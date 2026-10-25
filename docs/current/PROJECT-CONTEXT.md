@@ -66,3 +66,11 @@ npm.cmd run local:start
 Use the printed URL and keep its terminal open. Run `npm.cmd run doctor` for the project's environment checks. Preserve/backup an existing workspace before restoring local data or encryption keys. Provider/live-source/collector availability is a separate prerequisite from app startup.
 
 Do not infer live business results, SEO rankings, keyword volume, backlink completeness, AI visibility or paid-action success from fixtures, generated plans or model guesses. Record actual commits, commands, results, data scope and remaining blockers for new verification.
+
+## GitHub import verification
+
+The rc40.7 import was committed to `main` as `d83fde619a86aeea50abe1ae218c46b9c797462c`. Its complete 1,472-file snapshot was checked through GitHub: paths, file modes and blob hashes matched the prepared source with zero mismatches. That import also contains the v2 planning artifacts and this repository context.
+
+The initial GitHub Actions run `40230692021` reported `startup_failure` before any jobs ran. The API exposed no job logs or check-run diagnosis, so the cause is unresolved. Do not call CI green or claim application tests ran during this import. Inspect the workflow startup failure before relying on this repository's automated gate. The source import and artifact consistency checks are separate from application/runtime certification.
+
+CI run: https://github.com/genetac/growthfinal/actions/runs/40230692021
