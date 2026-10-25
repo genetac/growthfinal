@@ -1,5 +1,6 @@
 # Growth OS rc40.5 — client delivery and product alignment
 
+Retained current technical review: its unresolved acceptance gates still apply to rc40.7. Dated test counts are historical; consult [VALIDATION.md](VALIDATION.md) for the cleanup verification and current commands.
 Date: 24 October 2026. Baseline: dec570928e32c6c5f7bbb457e86993b1825e9027 (rc40.4).
 
 This release repairs the actual Node/PHP delivery path and its admin controls, and makes Node client installation reproducible. It retains rc40.4 security and core API recovery. It preserves rc40.3's confirmed-business research flow, horizontal dossier sections, evidence/connection/launch distinctions and saved-projection repairs. Growth OS remains an owner-private engineering release. The companion JSON retains all 20 audit tasks and their unfinished acceptance gates.

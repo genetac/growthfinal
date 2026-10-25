@@ -1,4 +1,6 @@
-# Growth OS client runtime baseline: v1.12.0-rc.15
+# Client runtimes: rc.15 source and current adapters
+
+Current downloads/generated projects select adapter 3 (`growth3`) in `public/client-kits/registry.json`. The [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md) records its later outbox, dependency and admin repairs. The rc.15 source observations below retain their original scope.
 
 The three supplied rc.15 archives now back the current delivery packages in
 Growth OS. The package cards, compiler source release, implementation exports,
@@ -67,8 +69,8 @@ same selection across dossier, presentation and export. The in-app design is a
 read-only reference. A separately running client website/admin opens in a new tab.
 
 For an **individual client website**, extract its kit and follow its included
-**README-GROWTH-OS.md**. Node uses `runtime-setup.mjs`, the pinned installer,
-`npm run build` and `npm start`. Getspace uses the one-time setup wizard followed
+**README-GROWTH-OS.md**. The current Node kit ships a committed npm lockfile; follow its setup guide,
+`npm ci`, `npm run build` and `npm start` in the extracted client folder. Getspace uses the one-time setup wizard followed
 by a PHP upload. Render uses the included Docker/Blueprint files. Those are
 different launch procedures from Growth OS itself.
 
@@ -94,7 +96,29 @@ The rc.14 reports remain historical; they are not rc.15 certification.
 
 Docker image/Apache execution, remote Render/Getspace deployment, live provider
 calls and browser certification were not repeated or completed here. The prior
-browser ZIP download-capture limitation remains unresolved. Stock/quantity,
-simultaneous order numbering, concurrent payment callbacks, provider delivery and
-backup restore remain client-launch acceptance work. PHP adapter limitations and
+browser ZIP download-capture limitation remains unresolved. Controlled stock/quantity, transactional numbering and recipient outbox repairs
+are documented in the later backend review. Live provider delivery, actual host
+scheduling, payment acceptance and backup restore remain client-launch gates. PHP adapter limitations and
 disabled marketing email are unchanged from the previous baseline.
+
+## Reusable backbone and client presentation
+
+`lib/client-backbone.ts` declares runtime/module choices and dependencies.
+`lib/client-runtime-packages.ts` selects checksum-pinned current kits.
+`lib/client-project-builder.ts` compiles supported staging source; a generated
+project still needs independent build, branding, provider and launch acceptance.
+`app/dossier/client-integration-presentation.tsx` presents the selected scope.
+The actual client test commands are in [client-runtime acceptance](../../tests/client-runtime/README.md).
+
+Keep one saved choice across dossier, presentation and exports. Selection is a
+proposal, not installation, connected-account verification or publishing authority.
+The read-only Alma Chaab demonstration is a reference, not a generic newly branded
+client website. Unsupported combinations stay explicit. PHP shared hosting and
+Node streaming/background capabilities are checked independently.
+
+A client delivery must preserve its database, uploads and original key, map the
+actual modules/accounts, configure its host scheduler, test the published health
+and customer/admin paths, and verify rollback before launch approval. Follow
+the included kit instructions rather than applying the Growth OS launcher to a
+client package. Current delivery and research sequencing is in the
+[unified plan](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md).

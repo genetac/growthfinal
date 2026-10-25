@@ -1,4 +1,4 @@
-# Growth OS Shared Core v0.7.0
+# Growth OS shared core
 
 This directory contains shared Growth OS engine packages, contracts, event and AI orchestration code.
 

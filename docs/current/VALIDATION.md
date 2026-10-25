@@ -1,21 +1,67 @@
-# Validation for the engine-integrity release
+# Current validation and verification limits
 
-Run `npm run typecheck`, `npm run lint`, `npm run build` and
-`node tests/run-all-tests.cjs`. The recursive battery includes Node, API/D1 and
-workerd contracts; the Python public-egress matrix is invoked by its own test.
+Application: rc40.7. Source-tree cleanup baseline: GitHub `89b4e320f6074c55f8762f4aa99d2897df34c29b`.
 
-Run `node scripts/check-schema-conformance.mjs` and
-`python3 scripts/verify-client-kits.py` for immutable migrations, writable scan
-projection, source checksums, sanitized seeds and repeated first setup.
+## Commands
 
-Actual client tests live in `tests/client-runtime`. They run inside an extracted
-kit using its Prisma/SQLite dependencies or PHP with PDO SQLite. Reference kit
-success does not certify generated source; generate a fresh client project and
-validate its compilation, empty catalog, module guards and staging manifest too.
+```text
+npm run verify:docs
+npm run typecheck
+node tests/run-all-tests.cjs
+npm run verify:schema
+npm run verify:client-kits
+```
 
-The dated results and honest verification limits are recorded in
-`ENGINE-INTEGRITY-VERIFICATION.json` and `ENGINE-INTEGRITY-RELEASE.md`.
-Two absent external historical bootstrap captures are explicitly skipped.
-Legacy lint warnings and deferred Scout source-text debt remain visible.
-No fixture, compilation or health response certifies production hosting, a
-licensed provider account, payment settlement, customer delivery or a restore.
+The recursive runner is the sole current test entry list. It includes nested content-intelligence tests directly. `node tests/run-all-tests.cjs --list` enumerates files without running them. Old version numbers remain on active regressions where their invariants still protect current code.
+
+For controlled browser/extension checks use [the browser guide](../../tests/browser/README.md). For extracted Node/PHP runtime acceptance use [client-runtime contracts](../../tests/client-runtime/README.md); run them only against isolated client data and instrumented providers. Public-source/provider, Windows, actual host, restore and production-load acceptance remain separate.
+
+The v2 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [84 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
+
+## Cleanup verification
+
+Before cleanup, the canonical Node battery completed: **745 tests, 743 passed, zero failed, two skipped**, Node 24.22.1 on Linux. The existing dependency cache was reused only after its lock matched this checkout apart from root version metadata. This is not a fresh network installation claim.
+
+The 44 superseded Markdown reports, two obsolete text inventories and 17 duplicate test aliases are removed from the active tree. Their underlying 210 canonical test implementations remain. The baseline hash inventory also protects 881 application/schema/fixture/client runtime files. The completed local results are below.
+
+The retained latest reviews and dated JSON evidence have their original scope; they are not rewritten to pretend an old test invocation ran under a new filename. Current commands are above, and earlier paths can be retrieved from Git history at the cleanup baseline.
+
+### Completed local checks
+
+| Check | Result |
+| --- | --- |
+| Canonical Node battery before cleanup | 743 passed, zero failed, two historical fixture skips |
+| Canonical Node battery after cleanup | **726 passed, zero failed, two historical fixture skips** |
+| Unique test implementations | **210 retained byte-for-byte**; only 17 duplicate entry aliases removed |
+| Protected application/schema/fixture/client files | **881 unchanged**, zero hash mismatches |
+| Documentation graph | **38 Markdown files**; all current pages reachable; 96 local links verified; no duplicate aliases |
+| TypeScript | PASS |
+| Changed maintenance-script ESLint | PASS |
+| Schema conformance | PASS, 2,171 columns checked |
+| Current Node/Getspace/Render client kit checks | PASS: archive/source integrity, sanitized seed and owner/key preservation |
+| Proposed blueprint integrity | PASS; all eight workflows disabled and 84 application scenarios still not-run |
+| Canonical runtime checksums | PASS; Scout fingerprint preserved |
+| Source SHA256 pair | PASS; inventory explicitly re-frozen for this cleanup |
+| Unified and Scout release packaging | PASS; both archive validators completed |
+
+The lower test count removes the same 17 duplicated entry executions; no canonical implementation or fixture was deleted. Markdown count falls from 80 to 38, and its total text is reduced by approximately 57%. Current machine-readable release evidence and unresolved review findings remain available through the index.
+
+These checks used the local Linux runtime. They do not claim a Windows installation, a fresh network dependency installation, a real browser journey, live external providers or production acceptance.
+
+## Release inventory
+
+The source SHA256 manifests must reflect an intentional source-tree cleanup. They are verified, not regenerated, in CI. After the final source changes, a maintainer explicitly records this operation:
+
+```text
+node scripts/freeze-release-manifests.mjs --operation documentation-cleanup --reason "Remove superseded reports and duplicate test aliases; preserve runtime and current regression implementations"
+sha256sum -c --strict SHA256SUMS.txt
+sha256sum -c --strict SHA256SUMS-COMMERCIAL.txt
+```
+
+The script preserves runtime checksums and immutable migrations; those are checked separately. A source archive is verified with `npm run package:release`. This does not deploy an app or run providers.
+
+## Open limits
+
+The import's GitHub Actions runs reported startup_failure before any jobs ran; the cause was not exposed by the API. Local controlled results do not resolve that GitHub startup gate. [Project context](PROJECT-CONTEXT.md) and the [current technical review](BACKEND-VISUAL-ALIGNMENT.md) retain the unresolved operational/security acceptance gates.
+
+No fixture, generated plan, compilation, health check or package test establishes live Maps discovery, licensed provider operation, customer delivery, payment settlement or a successful restore. The two missing external historical bootstrap captures remain explicitly skipped; no fixtures were invented to hide them.

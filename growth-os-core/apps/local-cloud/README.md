@@ -3,7 +3,7 @@
 Run from the repository root:
 
 ```sh
-node apps/local-cloud/server.mjs
+node growth-os-core/apps/local-cloud/server.mjs
 ```
 
 The server:

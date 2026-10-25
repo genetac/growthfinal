@@ -1,5 +1,6 @@
 # Growth OS rc40.7 — a business solutions platform
 
+This is the rc40.7 implementation/support boundary. For the current cross-product implementation order, use the [unified plan v2](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md); its sequence supersedes older roadmap sections below.
 25 October 2026. The product now has a shared, typed library of 61 solution areas across nine categories and 12 industry starter sets. The library covers every functional row in the supplied gym implementation reference. The reference prices and headline deal value are not used as pricing evidence or imported into the service catalog.
 
 ## The product model

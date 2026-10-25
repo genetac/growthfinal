@@ -1,76 +1,42 @@
-# Growth OS — current project context
+# Growth OS — project context
 
-Updated: 25 October 2026
+Updated: 25 October 2026. Repository: **genetac/growthfinal**, private, `main`.
 
-## Source and purpose
+## Baseline and priorities
 
-This branch imports the latest saved Growth OS application source available to this conversation, plus the unified integration/intelligence planning revision. The application is `1.0.0-rc.40.7-solutions`, retrieved from Site version 20 at source commit `f34d442760315a215bcbe840cff7f4fd62b39e55`. The application files are retained as that source snapshot; this synchronization adds documentation and planning artifacts rather than implementing the proposed engine.
+Current application: **1.0.0-rc.40.7-solutions**, imported from private Site version 20/source `f34d442760315a215bcbe840cff7f4fd62b39e55`. The verified GitHub import is `d83fde619a86aeea50abe1ae218c46b9c797462c`; context follow-up `89b4e320f6074c55f8762f4aa99d2897df34c29b` is the pre-cleanup recovery point. Its 1,472 source files matched the prepared snapshot. The older GROWTHOSS repository and hosted runtime are separate.
 
-The source Site remains the existing private Growth OS workspace. Repository backup does not deploy or change its audience. Runtime credentials, production databases, client account bindings, browser sessions and installed dependencies are not transferred by this source snapshot.
+Focus on standalone Growth OS; derive/polish Scout later. Alma Chaab is the first pilot, not a template whose facts can be copied to other businesses. Discovery must show candidates, persist exact identity confirmation, then run authorized research. Keep ordering/social links separate from owned sites, and unknown evidence separate from measured zero.
 
-The destination is the owner-created private repository `genetac/growthfinal`, on `main`. The older `genetac/GROWTHOSS` repository was rc40.1 when checked and is unchanged by this import. This repository receives the latest saved application snapshot plus current planning/context documents; runtime data and Sites hosting remain separate.
+The user wants a compact readable dossier, useful free findings, selected client-specific delivery plans, real priced services and dependable website/integration delivery. The longer-term engine connects permitted lead intelligence, own audits, Node/PHP backbones, CRM, messaging, the owner's inbound voice agent, ads and eventual SaaS/API access.
 
-## Product direction and user priorities
+## Reading order
 
-The owner is building an agency and eventual SaaS platform for business discovery, website/SEO/GEO auditing, service sales, website delivery and ongoing operations. Alma Chaab, a Lithuanian restaurant, is the first client/pilot. Its facts and design must not be copied into unrelated businesses.
+1. This context and [the documentation index](../README.md).
+2. The [unified plan v2](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md) for implementation direction.
+3. Only the relevant current implementation/review/test guide from the index.
 
-Prioritize standalone Growth OS; polish/derive Scout later. Support useful research without requiring Google billing or the extension. Discovery must show candidates, persist explicit identity confirmation/rejection, then start the authorized research flow. A Wolt link is an ordering platform, not an owned website. Preserve unknown and blocked states.
+Do not load every verification report or every versioned contract into context. Superseded Markdown is recoverable in Git history. The current [validation guide](VALIDATION.md) owns commands and new verification results.
 
-UI priorities: compact plain-language dossier, horizontal section navigation, minimized detail, optional All view, consistent progress/activity, selected client-specific 90-day scope, useful free reading and clear service ordering. No raw JSON as the default explanation. Settings, links and HTML/JSON exports must work consistently.
+## Implemented versus proposed
 
-Longer-term: self-owned permitted research corpus and deterministic audits; reusable Node/PHP client backbones; business-scoped CRM/messaging/integrations; the owner's inbound AI voice agent; advertising with actual account/budget/measurement controls; later a rights-filtered API and monthly/token plans.
+rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
-## What rc40.7 documents
+The v2 blueprint contains eight disabled workflows and seven unbound connection drafts. Its 84 application stress scenarios remain not-run. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
 
-- Solution catalog: 61 areas, nine categories and 12 industry starters, with proposed provider choices, scope/dependencies and acceptance boundaries.
-- Client plan selection, cart/estimate boundaries, interactive HTML/JSON, saved requests and agency handoff.
-- Imported client runtime foundations with explicit support matrices; source availability is not live client verification.
-- Encrypted workspace-administrator Sender account-read check. Campaign sends, contact sync, SMS and broader marketing execution are not implemented by that check.
-- Prior verification artifacts exist in the source. This repository transfer did not rerun or expand their application certification.
+## Next implementation
 
-## Authoritative planning documents
+1. Inventory actual endpoints, jobs, settings and supported runtimes.
+2. Connect source/evidence policies, legal entity/brand/location, website roles and durable confirmation/activity.
+3. Prove one bounded standalone audit through a source-linked dossier, including interruption and partial-result recovery.
+4. Add coverage-aware scoring, localized intent/competitor context, selected lab measurements and quality/cost evaluation.
+5. Bind findings, service prices, approved scope and acceptance in one manifest; add business-scoped connections and safe effect/reconciliation controls before operational writes.
+6. Pilot CRM/staff handoff, Sender, inbound voice/booking and advertising through their acceptance gates; expand industry operations/API later.
 
-1. [Unified master plan v2](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md)
-2. [Disabled integration blueprint v2](integration-plan-v2/Growth-OS-Integration-Blueprint.proposed.json)
-3. [84 planned stress scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json)
+## Cleanup and verification boundary
 
-These combine lead intelligence with service delivery and operational workflows. They supersede the earlier planning sequence. The blueprint has eight disabled workflow drafts, seven unbound connection drafts and seven source-policy descriptors. All 84 application scenarios are `not-run`. Artifact integrity checks are separate from application, browser, live-provider and production stress tests.
+The cleanup removes superseded reports and duplicate test entry aliases; underlying active regression implementations, migrations, client packages and runtime behavior are preserved. The new docs check catches broken local links, unreachable Markdown and duplicate test aliases. Current measured results and baseline comparison belong in [VALIDATION.md](VALIDATION.md).
 
-Optional artifact-only validation, with Python 3 installed:
+GitHub Actions reported startup_failure before any jobs ran on the import ([initial run](https://github.com/genetac/growthfinal/actions/runs/40230692021), [context run](https://github.com/genetac/growthfinal/actions/runs/40230912949)). The API supplied no cause; do not claim CI is green. Local tests and artifact checks do not resolve that hosted CI startup gate or certify live discovery, providers, Windows, production recovery or customer delivery.
 
-```text
-python docs/current/integration-plan-v2/validate_unified_spec.py
-```
-
-## Next implementation sequence
-
-1. Inventory the actual current endpoints/jobs/settings/runtime capabilities and establish a reproducible baseline.
-2. Add source/evidence policies, legal-entity/brand/location separation, website roles and durable confirmation/activity.
-3. Prove one bounded standalone audit from confirmation to source-linked dossier, including partial results and recovery.
-4. Add truthful coverage-aware scores, localized keyword/competitor context, selected lab measurements, ingestion and quality/cost benchmarks.
-5. Bind findings, real service prices, approved scope, runtime modules and delivery acceptance in one manifest.
-6. Add business-scoped connector ownership, durable effects, budgets, approval revisions, receipts and reconciliation before consequential actions.
-7. Pilot enquiry/CRM/staff, Sender, inbound voice/booking and advertising in that order as their gates pass.
-8. Expand industry operations, managed service and public API only after rights, data quality, runtime acceptance, costs and support are demonstrated.
-
-## Launch and verification
-
-For supported local use, enter the folder containing `package.json` and the lockfile, then run separately in regular PowerShell:
-
-```powershell
-npm.cmd ci
-npx.cmd playwright install chromium
-npm.cmd run local:start
-```
-
-Use the printed URL and keep its terminal open. Run `npm.cmd run doctor` for the project's environment checks. Preserve/backup an existing workspace before restoring local data or encryption keys. Provider/live-source/collector availability is a separate prerequisite from app startup.
-
-Do not infer live business results, SEO rankings, keyword volume, backlink completeness, AI visibility or paid-action success from fixtures, generated plans or model guesses. Record actual commits, commands, results, data scope and remaining blockers for new verification.
-
-## GitHub import verification
-
-The rc40.7 import was committed to `main` as `d83fde619a86aeea50abe1ae218c46b9c797462c`. Its complete 1,472-file snapshot was checked through GitHub: paths, file modes and blob hashes matched the prepared source with zero mismatches. That import also contains the v2 planning artifacts and this repository context.
-
-The initial GitHub Actions run `40230692021` reported `startup_failure` before any jobs ran. The API exposed no job logs or check-run diagnosis, so the cause is unresolved. Do not call CI green or claim application tests ran during this import. Inspect the workflow startup failure before relying on this repository's automated gate. The source import and artifact consistency checks are separate from application/runtime certification.
-
-CI run: https://github.com/genetac/growthfinal/actions/runs/40230692021
+Source checkout does not contain databases, credentials, encryption keys or browser sessions. Preserve those through the operator's existing backup process. A repository cleanup does not authorize deployment, messages, calls, campaigns or payments.

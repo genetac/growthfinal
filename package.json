@@ -76,7 +76,8 @@
     "verify:schema": "node scripts/check-schema-conformance.mjs",
     "verify:client-kits": "python3 scripts/verify-client-kits.py",
     "test:client-plan": "node --test tests/client-plan-experience.test.mjs",
-    "test:solutions": "node --test tests/solution-catalog.test.mjs tests/client-plan-experience.test.mjs"
+    "test:solutions": "node --test tests/solution-catalog.test.mjs tests/client-plan-experience.test.mjs",
+    "verify:docs": "node scripts/check-docs.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

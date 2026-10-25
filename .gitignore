@@ -100,3 +100,8 @@ Desktop.ini
 
 # Generated installers are distributed separately from Site source.
 /public/downloads/Growth-OS-Unified-*.zip
+
+# Generated operator findings are local evidence, not repository documentation.
+/Summarylive.md
+
+/public/downloads/Growth-OS-Scout-*.zip

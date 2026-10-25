@@ -1,4 +1,6 @@
-# Growth OS rc.40.2 · Engine integrity
+# Engine operations and migration reference
+
+Applies to the current rc40.7 source. Dated results below describe their original engine-integrity run; use [VALIDATION.md](VALIDATION.md) for current commands/results and [the backend review](BACKEND-VISUAL-ALIGNMENT.md) for later repairs and open launch gates.
 
 Growth OS is the primary platform. Scout is a derived commercial interface. The
 current dossier design and business identity confirmation gate are preserved.

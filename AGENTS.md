@@ -1,6 +1,6 @@
 # Growth OS repository context
 
-Read `docs/current/PROJECT-CONTEXT.md` before making changes. It identifies the imported application baseline, current user priorities, verification limits and the next implementation sequence.
+Read `docs/current/PROJECT-CONTEXT.md` and `docs/README.md` before making changes, then read only the relevant subsystem guide. Do not scan/load every historical verification record as onboarding. The current validation commands and results are in `docs/current/VALIDATION.md`.
 
 - Focus on standalone Growth OS. Scout is an optional interface to polish later; Google Places and Scout must not become mandatory research dependencies.
 - Keep confirmed business identity, source evidence, selected scope, prices, workflow actions and receipts connected through persisted records.
@@ -12,3 +12,5 @@ Read `docs/current/PROJECT-CONTEXT.md` before making changes. It identifies the 
 - A repository synchronization task does not authorize a website deployment, live campaign, message, call or payment. Follow the user's current task authorization.
 
 When code changes, update the project context and relevant implementation/verification records so later sessions can distinguish completed work from the backlog.
+
+Keep documentation current: update existing guides instead of adding build-by-build Markdown reports. Preserve unresolved review findings and live acceptance gates. Run `npm run verify:docs` after changing documentation or test entrypoints. Older version numbers do not make an active regression test obsolete.

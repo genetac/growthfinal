@@ -33,7 +33,7 @@ Extract the complete ZIP to a new folder. Use the inner folder containing `packa
 Run each line separately in regular PowerShell:
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\multi billionaire\Desktop\Growth-OS-Unified-v1.0.0-rc.40.6-client-plans'
+Set-Location -LiteralPath 'C:\dev\growthfinal'
 Get-ChildItem package.json, package-lock.json
 npm.cmd ci
 npx.cmd playwright install chromium
@@ -54,6 +54,6 @@ Controlled browser checks exercised the actual React client-plan component at de
 
 The production build passes with 28 emitted RSC browser assets. The full root regression reports **624 passed, zero failed, two skipped**. Exact commands and scope are recorded in `CLIENT-PLAN-VERIFICATION.json`. These checks do not certify a Windows install, a live Maps journey, paid research providers, a real client purchase, email delivery, or production recovery. Two historical fixture-dependent tests remain explicitly skipped. Previous audit findings and live-provider release gates remain applicable.
 
-The hosted version is owner-private. Its source is synchronized to the Site's source repository; this release is not a push to `genetac/GROWTHOSS` on GitHub.
+The hosted version is owner-private. Current source is also tracked in `genetac/growthfinal`; source synchronization does not transfer private runtime data or deploy a website.
 
-For the uploaded Website Intelligence Engine blueprint and the next implementation sequence, see `WEBSITE-INTELLIGENCE-ROADMAP.md`.
+For the current intelligence and integration sequence, see the [unified plan v2](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md).

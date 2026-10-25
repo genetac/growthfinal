@@ -1,23 +1,17 @@
-# Business solutions catalog · 25 October 2026
+# Current release — rc40.7
 
-Growth OS rc40.7 adds 61 solution areas, nine categories, 12 industry starter sets, proposed provider choices, dependency-aware scope and client-plan handoff. Sender has encrypted workspace credentials and a bounded read-only account check. Campaign execution and additional provider adapters remain implementation projects. See ALL-IN-ONE-IMPLEMENTATION.md, ALL-IN-ONE-CATALOG.md and SOLUTIONS-VERIFICATION.json for scope and evidence.
+The application version remains `1.0.0-rc.40.7-solutions`. This source cleanup changes documentation, test entry aliases and maintenance checks; it adds no product capability or database migration.
 
-# Client plans release · 25 October 2026
+## Retained product
 
-Growth OS rc40.6 adds the compact client plan, location-specific keyword ideas, observed social presence, interactive exports, a server-priced service cart and revocable client request links. See [CLIENT-PLAN-RELEASE.md](CLIENT-PLAN-RELEASE.md) for setup and verification, and [WEBSITE-INTELLIGENCE-ROADMAP.md](WEBSITE-INTELLIGENCE-ROADMAP.md) for the next stages.
+The [solutions catalog](ALL-IN-ONE-CATALOG.md) provides 61 solution areas, nine categories, 12 starters and proposed provider choices. [Implementation boundaries](ALL-IN-ONE-IMPLEMENTATION.md) explain the encrypted bounded Sender account-read check and capabilities that still require implementation.
 
-# Engine integrity release · 23 October 2026
+[Client plans](CLIENT-PLAN-RELEASE.md) retain readable findings, localized keyword ideas, observed social presence, selected service estimates, interactive exports and revocable request links. [Current client runtimes](CLIENT-RUNTIME-RC15-2026-10-23.md) retain the Node/PHP/Docker staging foundations.
 
-This release preserves the existing Growth OS agency layer and the existing Growth OS Agency Command Center. Raw evidence never crosses business scope.
-Legacy self mode remains backward-compatible; Growth OS's primary workspace
-uses one research-to-dossier flow. Scout remains a derived interface.
+This preserves the existing Growth OS agency layer and the existing Growth OS Agency Command Center. Raw evidence never crosses business scope. Legacy self mode remains backward-compatible; Growth OS is the primary product and Scout a derived interface.
 
-Evidence expiry, current-source resolution, pinned public egress, draft access,
-atomic scan settlement, quotas, billing reconciliation and client transaction
-repairs have behavioral tests. The new client generator produces staging source
-for supported Node/PHP modules. Provider credentials, commercial source rights,
-client-host recovery and production deployment remain independently verified.
+## Current direction and verification
 
-The recovered CSI test contracts are new behavioral tests against retained
-modules, not recovered historical test files. Two unavailable external historical
-bootstrap captures are explicitly skipped; no historical fixtures were invented.
+The [unified plan v2](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md) supersedes the earlier roadmaps. Its eight workflows remain disabled proposals, with 84 unexecuted application acceptance scenarios.
+
+[VALIDATION.md](VALIDATION.md) records current commands, cleanup results and the distinction between local controlled tests, browser/runtime acceptance, live providers and production. Unresolved technical/launch findings remain in the [backend review](BACKEND-VISUAL-ALIGNMENT.md), rather than being discarded with superseded build reports.
