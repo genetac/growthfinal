@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-25T20:59:28.493Z",
-  "fileCount": 1410,
+  "generatedAt": "2026-10-25T21:28:32.572Z",
+  "fileCount": 1411,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "documentation-cleanup",
-    "reason": "Remove superseded reports and duplicate test aliases; preserve runtime and current regression implementations"
+    "operation": "planning-update",
+    "reason": "Merge supplied addendum into unified plan v3; add current-source reconciliation and commercial-readiness gates; runtime and regression implementations unchanged"
   },
   "files": [
     {
@@ -47,8 +47,8 @@
     },
     {
       "path": "AGENTS.md",
-      "size": 2052,
-      "sha256": "bb0926ba15212b6195a8233523e8affe4e26ef573b749b3cff21ddccddf7ea3d"
+      "size": 2053,
+      "sha256": "a8653c4ee85fa9d21262d1066e9e5c2ed743b5d3f73b64609d9ca252faed70a6"
     },
     {
       "path": "ALMA-CHAAB-PHASE10-GO-LIVE-PLAN-v1.json",
@@ -1712,8 +1712,8 @@
     },
     {
       "path": "docs/README.md",
-      "size": 3890,
-      "sha256": "d5ba50fed8d90c2f4b822e241422d0d3ca447759850525334c83b3ba7b22af6e"
+      "size": 4014,
+      "sha256": "686f073f49f324b1a10c4019be851299fea8a284463099163ebbf55df4d95a6b"
     },
     {
       "path": "docs/RESEARCH_DATASET_CATALOG.md",
@@ -1852,8 +1852,8 @@
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 4444,
-      "sha256": "5d733344b209f3cb3504053b00462bbd439669a0ebe1a322293ed6a1b20eb9be"
+      "size": 5501,
+      "sha256": "e36ca2169960632809a570eddcfc578f4585c19c111ec49a27daa1fb84ddb61a"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -1867,8 +1867,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 5193,
-      "sha256": "c0c4f2e9effc04880721da4e5af03dce239f3e208d991f0738ed74f207399e1b"
+      "size": 6435,
+      "sha256": "18ac323beadca09c854c1777de83d30c3750b2460c8f99e68fb7e3a226e35d9e"
     },
     {
       "path": "docs/current/images/growth-os-ai-final-2026-10-22.jpg",
@@ -1907,33 +1907,38 @@
     },
     {
       "path": "docs/current/integration-plan-v2/Growth-OS-Integration-Blueprint.proposed.json",
+      "size": 62581,
+      "sha256": "ba1feb84f73bdf20c645e3350d139cc7336b8b8caa4472fb5fa5dfd5843d5b3c"
+    },
+    {
+      "path": "docs/current/integration-plan-v2/Growth-OS-Stress-Test-Specification.json",
+      "size": 78786,
+      "sha256": "735ef4fb76cd0b46222a0be80367e5fe7f0bef2630199aaaf8c18eba964d0624"
+    },
+    {
+      "path": "docs/current/integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md",
+      "size": 63787,
+      "sha256": "c5eae2d9e92fb9619714a08c44c99e3ac25d1d1202832785dea70616524b63f8"
+    },
+    {
+      "path": "docs/current/integration-plan-v2/artifact-validation-result.json",
+      "size": 1368,
+      "sha256": "b586fcc4db116edbf28133ce8e1ac8d51ef25f3f016231b8746d3dbb29c3630d"
+    },
+    {
+      "path": "docs/current/integration-plan-v2/baseline-Growth-OS-Integration-Blueprint.proposed.json",
       "size": 52224,
       "sha256": "0942d0b1d79094d0cf51ea63d01b1226d0e35884be984ae38a0b98595d746a9b"
     },
     {
-      "path": "docs/current/integration-plan-v2/Growth-OS-Stress-Test-Specification.json",
-      "size": 60272,
-      "sha256": "17e272e644b12d5b95798050d4386066f27c6a60c933888e322236fe4b14185a"
-    },
-    {
-      "path": "docs/current/integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md",
-      "size": 47040,
-      "sha256": "197d0d24161f5455ee40a09fbd595007e13ae92055902e9a196b1ad331a9f899"
-    },
-    {
-      "path": "docs/current/integration-plan-v2/artifact-validation-result.json",
-      "size": 756,
-      "sha256": "47878deb489a6e8eaf0e6ced0974b07fc3208a1f62ef8b3658ad5c4e8bc9142b"
-    },
-    {
-      "path": "docs/current/integration-plan-v2/baseline-Growth-OS-Integration-Blueprint.proposed.json",
-      "size": 12916,
-      "sha256": "a5c723c366400f7fb283679007d09443bbb8773c4bef95dde15e470a6038ff11"
+      "path": "docs/current/integration-plan-v2/execution-readiness.json",
+      "size": 43354,
+      "sha256": "8fa052d6e8711418a96604924d4454489a87138e80ae2dcffef599f7c777417d"
     },
     {
       "path": "docs/current/integration-plan-v2/validate_unified_spec.py",
-      "size": 9985,
-      "sha256": "20b137ef287b2dbda49f7af771af7ede2d9c65549b741e55b6f1ddc692c30c81"
+      "size": 20004,
+      "sha256": "9f9652322767b123911ce7ba3e7c46762ebadf666e75438a0b0378a189ca57e7"
     },
     {
       "path": "dossier.css",

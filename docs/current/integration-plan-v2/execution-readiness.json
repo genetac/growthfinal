@@ -1,0 +1,1172 @@
+{
+  "artifactKind": "implementation-readiness-plan",
+  "schemaVersion": "readiness-3.0",
+  "sourceCommit": "0e4bce8d883fb639619c3e6815e795897032940f",
+  "reviewDate": "2026-10-25",
+  "reviewInput": {
+    "archivePath": "inputs/review-addendum.original.md",
+    "sha256": "f1f487d435c1e986d2b4429162b740e413151f292e4a615ba2d2e8fb95d05e15",
+    "authority": "Supplied older-source review; current v3 plan resolves differences."
+  },
+  "completeAudit": false,
+  "capabilityInventoryComplete": false,
+  "collectorInventoryComplete": false,
+  "productTestsExecutedThisRevision": false,
+  "currentReleaseCertified": false,
+  "historicalBaseline": {
+    "commit": "0e4bce8d883fb639619c3e6815e795897032940f",
+    "passed": 726,
+    "failed": 0,
+    "historicalFixtureSkips": 2,
+    "notRerunForThisRevision": true,
+    "ci": "startup_failure-before-jobs; unresolved",
+    "receipt": "docs/current/VALIDATION.md"
+  },
+  "capabilityLedger": [
+    {
+      "id": "identity-confirmation",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/research-requests.ts",
+          "sha256": "69d6115f564a3a404f20e06003a29306fceab0e32a7fb223a9e10b8b092cf555"
+        },
+        {
+          "path": "lib/discovery-identity.ts",
+          "sha256": "ebdd9e000871e79d49ba450e99e6ff3e7ea213894d6a3445c1754e0e8f2b6c4e"
+        }
+      ],
+      "testPaths": [
+        "tests/research-requests.test.mjs",
+        "tests/discovery-flow-regression.test.mjs"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Persisted confirmation/revision/rejection and queued jobs exist; prove complete latest UI/server journey after policy changes."
+    },
+    {
+      "id": "evidence-truth-freshness",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/canonical-evidence.ts",
+          "sha256": "cfb967f5ad5f942b9b4e859caec191004a92a3d9ff569db6ede5170af289f651"
+        },
+        {
+          "path": "lib/evidence-field-registry.ts",
+          "sha256": "a5c0594b9c18304f06fffd200924a3b114565f727c7eb76530641b978fab4531"
+        }
+      ],
+      "testPaths": [
+        "tests/canonical-evidence-persistence-v921.test.mjs",
+        "tests/metric-truth-layer-v9558.test.js"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Reuse existing truth/freshness primitives; separated corpus and full fetch provenance remain independent."
+    },
+    {
+      "id": "standalone-public-egress",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/public-web-fetch.ts",
+          "sha256": "10a7517babfec2f3df3df6d84b4b38b6bf2754631a169091a7cf996c6933c22a"
+        },
+        {
+          "path": "collector/public-fetch.mjs",
+          "sha256": "4772d6cefb212dedf1036200d0ff803c5b4a0e03a62e2889a44579222bbea0b4"
+        }
+      ],
+      "testPaths": [
+        "tests/research-policy-and-intent.test.mjs"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Pinned transport exists; unify policy/robots/pacing and retain cache/policy headers on every request."
+    },
+    {
+      "id": "google-ui-discovery",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "collector/maps-browser.mjs",
+          "sha256": "8c40116f3faa97ee3d09dbd2afeb77faf09818cca2fdd8a2d48df7926f23ac64"
+        },
+        {
+          "path": "lib/standalone-discovery.ts",
+          "sha256": "8024e56c75e52acadc7182c95674f3de520c4a82ff8601bbbebc3d3c88c96696"
+        }
+      ],
+      "testPaths": [
+        "tests/standalone-discovery.test.mjs",
+        "tests/browser/research-workflow.spec.mjs"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Current search/detail extraction and automatic peer search need permission gating; manual-view label does not license automation."
+    },
+    {
+      "id": "python-sidecar",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "scrapling-service/server.py",
+          "sha256": "508852a5f73ab0e1444b95bf9b0bd0d8ced2b409b2f25794a7d047a2b0b5b49c"
+        },
+        {
+          "path": "scrapling-service/guard.py",
+          "sha256": "2fde567a1b01ec3b4eb1407d5d9646b127acc1c91b8db156bc90bc24f5f3abc1"
+        }
+      ],
+      "testPaths": [],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Bounds/auth and guarded helper coexist with direct Scrapling transports; remove stealth/error rendering fallback, fail-closed robots and enforce actual transport egress."
+    },
+    {
+      "id": "source-export-policy",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/research-source-policy.ts",
+          "sha256": "b660030fd2aa9b8a4001094aa4948a3b74f41ace3d66c4136135703df2aad111"
+        }
+      ],
+      "testPaths": [
+        "tests/research-policy-and-intent.test.mjs"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Policy/freshness filter exists; generic attributed Maps private export is not affirmative per-field permission or a public corpus boundary."
+    },
+    {
+      "id": "localized-plans-and-progress",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/research-planning.ts",
+          "sha256": "84a1d5c4014640f5aaa1baaa55711017958c1f877904f87530d79851b318a171"
+        },
+        {
+          "path": "lib/research-pipeline.ts",
+          "sha256": "fe60f1b87192f06ea9bc1e4375279f5d302c8bbf8a5370d2eeaffcf678eb9be4"
+        }
+      ],
+      "testPaths": [
+        "tests/keyword-workspace-visibility-and-provider-warning-v9576.test.js"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Reuse planning/UI primitives; verify requested city/category/language/radius and lower-case idea keys separately from natural title copy and measured demand."
+    },
+    {
+      "id": "grounded-content",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/content-intelligence/claim-grounding.ts",
+          "sha256": "b00fd46533fcc670290e061a9790ee9c7f42dba46b7f17bdda4795a76ec05beb"
+        },
+        {
+          "path": "lib/content-intelligence/canonical-grounding.ts",
+          "sha256": "d19fe027d067e00ee959db9df14ce5e6738146f4365ff37514072de48c2193c9"
+        }
+      ],
+      "testPaths": [
+        "tests/content-intelligence/csi03-claim-grounding.test.mjs"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Existing grounding is a reuse candidate; evaluate usefulness and injection rather than rebuilding from catalog names."
+    },
+    {
+      "id": "program-verification",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/growth-program.ts",
+          "sha256": "2ec1428af40065a3acdd2c993864f1a217918e8a21421ef195880a9654f34485"
+        },
+        {
+          "path": "lib/program-verification-receipts.ts",
+          "sha256": "f96a542c10d698781d432a8753ffcf6d23848895ae10a3e194e251c9d4e33ce4"
+        },
+        {
+          "path": "lib/verification-engine.ts",
+          "sha256": "b24fe1962a3ec6ec0e0a80dec965499c5acfe8b2fa252c81ec994a78c8668ff0"
+        }
+      ],
+      "testPaths": [
+        "tests/growth-program-verification-receipts-v170.test.mjs"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Existing program/receipt structures do not certify new client deployment or all older program claims."
+    },
+    {
+      "id": "scoped-authorization",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/policy-engine.ts",
+          "sha256": "dd2236e83f647bc27c8352a66a2e7c3a74ffb269ae20bb25ee011cc12480cd1b"
+        },
+        {
+          "path": "lib/request-auth-policy.ts",
+          "sha256": "443ac1119124ae475a1f9cdafb5b0af0ed690b5f6595e2affb226e1d3c759182"
+        }
+      ],
+      "testPaths": [
+        "tests/request-auth-policy.test.mjs"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Policy/autonomy/auth primitives exist; prove fresh authorization for each effect. MCP-layer assertion from older addendum remains unreconciled."
+    },
+    {
+      "id": "selected-client-plan",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/selected-delivery-plan.ts",
+          "sha256": "c3a59794caa488c8c66d2894f9a0f2e8d58c830f78a6f6245ab0338c3b31ffdb"
+        },
+        {
+          "path": "lib/client-plan.ts",
+          "sha256": "73b09b54ca13e6f79d7fff108b6acc22b90ceaaac645466792e34e8c4e66f20f"
+        },
+        {
+          "path": "lib/client-plan-html.ts",
+          "sha256": "26b2c16ae7f7b75119ec6e92d0f91506c6aea56ef0ad3b9d477732263f317393"
+        }
+      ],
+      "testPaths": [
+        "tests/client-plan-experience.test.mjs",
+        "tests/client-dossier-delivery.test.mjs"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Selections and HTML export exist; prove exact evidence/scope/price revisions, client-safe filtering and order parity."
+    },
+    {
+      "id": "node-php-delivery",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/site-delivery-plan.ts",
+          "sha256": "2eae4412be06046460969bea3f7b0befc25874972d68fe89e1607e4af46d1822"
+        },
+        {
+          "path": "lib/client-module-guards.ts",
+          "sha256": "4674ec07fdbfc69762eaa6f08a147ceda449d0a6c3d0d2c8b433d0af75c92e95"
+        }
+      ],
+      "testPaths": [
+        "tests/client-runtime/delivery-ports.mjs",
+        "tests/client-module-guards.test.mjs"
+      ],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Imported kits/adapter contracts exist; previous cleanup controlled checks remain historical; each advertised runtime/host needs actual acceptance."
+    },
+    {
+      "id": "outreach-and-sender",
+      "state": "partial",
+      "sourceFiles": [
+        {
+          "path": "lib/gmail-outreach.ts",
+          "sha256": "3d3e39abff7414cf7c112f953afcad881499089b101afdbaddcb1393155d4e38"
+        },
+        {
+          "path": "lib/content-intelligence/adapters/outreach-adapter.ts",
+          "sha256": "1cba1d8d573d3e46640ed69137f12b6f97ee6958d0a69396defb4e621803e68a"
+        }
+      ],
+      "testPaths": [],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Some outreach/account paths exist; account-read alone cannot certify sending, provider capabilities or suppression coverage."
+    },
+    {
+      "id": "jar-public-corpus",
+      "state": "needs-reconciliation",
+      "sourceFiles": [],
+      "testPaths": [],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "Current importer/corpus implementation not established by targeted review; inspect schema, import jobs and rights before building."
+    },
+    {
+      "id": "bitemporal-privacy-lifecycle",
+      "state": "needs-reconciliation",
+      "sourceFiles": [],
+      "testPaths": [],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "New proposal; reconcile actual history/deletion schema first, then implement missing contracts."
+    },
+    {
+      "id": "older-program-assertions",
+      "state": "needs-reconciliation",
+      "sourceFiles": [],
+      "testPaths": [],
+      "testsExecutedThisRevision": false,
+      "liveVerified": false,
+      "note": "A-C+, P0-P9, MEASURE_FIRST, locale packs, free audit, AI sampler and MCP claims are not accepted wholesale. Map each to concrete current code/tests/receipts."
+    }
+  ],
+  "collectorInventory": [
+    {
+      "id": "C1",
+      "sourceFiles": [
+        "collector/maps-browser.mjs",
+        "collector/server.mjs"
+      ],
+      "sourcePolicyRef": "google-ui-review",
+      "surface": "Automated Maps search/detail pages, browser frame/input",
+      "destination": "Browser session and workspace candidate observations",
+      "auditState": "partial-or-unverified",
+      "finding": "Search/detail goto and automatic peer discovery must be policy-gated before launch."
+    },
+    {
+      "id": "C2",
+      "sourceFiles": [
+        "collector/public-fetch.mjs",
+        "lib/public-web-fetch.ts"
+      ],
+      "sourcePolicyRef": "business-site",
+      "surface": "Pinned HTTP transport and Worker bridge",
+      "destination": "Workspace research evidence",
+      "auditState": "partial-or-unverified",
+      "finding": "DNS pinning/byte/deadline caps exist; no shared robots/pacing gate in this transport. Returned headers currently retain content-type/location; preserve source/cache/provenance headers."
+    },
+    {
+      "id": "C3",
+      "sourceFiles": [
+        "scrapling-service/server.py",
+        "scrapling-service/guard.py"
+      ],
+      "sourcePolicyRef": "business-site",
+      "surface": "Python HTTP/rendering, sitemap/assets/internal-link/404 probes",
+      "destination": "Private crawl response; downstream map incomplete",
+      "auditState": "partial-or-unverified",
+      "finding": "Stealth selectable, generic browser fallback on error and robots errors allow. Verify redirects/subresources on actual Scrapling path; preflight validation insufficient."
+    },
+    {
+      "id": "C4",
+      "sourceFiles": [
+        "background.js"
+      ],
+      "sourcePolicyRef": "per-request-source-required",
+      "surface": "Extension tabs, injected collectors and provider adapters",
+      "destination": "Extension evidence and connected engine bridge",
+      "auditState": "partial-or-unverified",
+      "finding": "Large surface requires classification of Google, directory, social and provider paths. Scout polishing later does not excuse shared bypasses."
+    },
+    {
+      "id": "C5",
+      "sourceFiles": [
+        "lib/standalone-discovery.ts"
+      ],
+      "sourcePolicyRef": "google-places-optional",
+      "surface": "Optional Places text search",
+      "destination": "Workspace candidates",
+      "auditState": "partial-or-unverified",
+      "finding": "Optional billable provider; verify account, region and field storage/export restrictions; no mandatory billing dependency."
+    },
+    {
+      "id": "C6",
+      "sourceFiles": [
+        "lib/product-data.ts"
+      ],
+      "sourcePolicyRef": "per-request-source-required",
+      "surface": "Worker scan/provider orchestration",
+      "destination": "Canonical scans/dossier",
+      "auditState": "partial-or-unverified",
+      "finding": "Trace every SDK/adapter, retry and auxiliary request; declare authority, purpose and data destination."
+    },
+    {
+      "id": "C7",
+      "sourceFiles": [
+        "lib/research-requests.ts"
+      ],
+      "sourcePolicyRef": "per-request-source-required",
+      "surface": "Confirmed durable research job and automatic peer discovery",
+      "destination": "research_jobs/events/candidates and scan",
+      "auditState": "partial-or-unverified",
+      "finding": "Confirmation/leases exist; collectResearchPeers invokes automated discovery. Policy hold must preserve partial results without silent paid fallback."
+    },
+    {
+      "id": "C8",
+      "sourceFiles": [],
+      "sourcePolicyRef": "jar-public",
+      "surface": "Proposed JAR importer",
+      "destination": "Proposed permitted legal-entity corpus",
+      "auditState": "partial-or-unverified",
+      "finding": "No current importer established or benchmarked by this targeted review; reconcile before additions."
+    }
+  ],
+  "networkSurfaceCandidates": [
+    {
+      "path": "app/agency-god-mode.tsx",
+      "matchedCallSites": 4,
+      "classification": "unclassified-candidate",
+      "sha256": "0dad0af9561bdc98b4b5f67514fc0e92a5b9a8fd22ec9999208fa804b814e53a"
+    },
+    {
+      "path": "app/agency-order-center.tsx",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "735528cbd43aa2ddb25fa32fe77fc3267c5da68f7079a9af5f20a2a1f16bd636"
+    },
+    {
+      "path": "app/agency-sales-pipeline.tsx",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "3ac4b61df1f31e0d496a1fbe0e4891bf3133618ba5b96f685f3cf279833818a3"
+    },
+    {
+      "path": "app/ai-router-workspace.tsx",
+      "matchedCallSites": 3,
+      "classification": "unclassified-candidate",
+      "sha256": "9c52bc876f9b1657ee08ace735d4daeb7674c839cb43b80b1e7a319928dde8a8"
+    },
+    {
+      "path": "app/api/campaign/image/route.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "37bb74e1d7a5bdfff5e747cf22153a71a9399c198a40880ed52d4f3708fa44e0"
+    },
+    {
+      "path": "app/api/client-project/route.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "017229cbf0e7d9479f5c48bd7138be9be06b89384317dc7b5a6826d7e13458dd"
+    },
+    {
+      "path": "app/business-outcomes.tsx",
+      "matchedCallSites": 3,
+      "classification": "unclassified-candidate",
+      "sha256": "d4c4e568c3347a27249fca692b89ff745eeebdf9bdb5b33169a86a92567832a6"
+    },
+    {
+      "path": "app/client-plan/[token]/client-plan-order.tsx",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "ff9f139d324c00b174e3e5cae6293125c53c03e3cc93ee0edbccd4c6d7dc9001"
+    },
+    {
+      "path": "app/commercial-workspace.tsx",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "3b7fac160212955758a4d6ad468de1df5c02c4f96a426ea5a4658498f722b13c"
+    },
+    {
+      "path": "app/dossier/[token]/client-dossier-review.tsx",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "8c0e16a18f53d9675161dcbbbec1dc6d21481dccf3900bd4223ee9c2c8ebb817"
+    },
+    {
+      "path": "app/dossier/client-plan-panel.tsx",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "491a54290d0bc372871f4c385bd914a204a89c3110904d601f0d898d65accd25"
+    },
+    {
+      "path": "app/dossier/client-project-panel.tsx",
+      "matchedCallSites": 4,
+      "classification": "unclassified-candidate",
+      "sha256": "48bd89ae7f3077143508dfac689e089774d2d2b0fd03d4c904f69679aabb2478"
+    },
+    {
+      "path": "app/dossier/measurement-collection.tsx",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "918ddfb44d03ec0bc93bcdf6146384f20026282c926c17391bd8c5190106d8a6"
+    },
+    {
+      "path": "app/dossier/use-client-selection.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "e20293adf613d5e257bc6f1e9cd71210fd2f4c96cc2c0ed93ff16b47c78b3b71"
+    },
+    {
+      "path": "app/extension/standalone-extension.tsx",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "9949daca90b499ad74fdc4374b7be549cba31e7c4ab891b2a0d18c34f8b914ac"
+    },
+    {
+      "path": "app/grow/[token]/order-form.tsx",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "72e4ddd80e5d8565067e6d64c1a06bf49699fd49b4ea8675560489c2dfbfee15"
+    },
+    {
+      "path": "app/growth-os-app.tsx",
+      "matchedCallSites": 67,
+      "classification": "unclassified-candidate",
+      "sha256": "0aca78af62080d31bbe4d6d00d6bb138162fda0cb880173bacb3e22f9ba5250d"
+    },
+    {
+      "path": "app/hosted-prospect-queue.tsx",
+      "matchedCallSites": 13,
+      "classification": "unclassified-candidate",
+      "sha256": "114fc95d1e50c6a8eed5202b57be08a4c965d7dfd58ae3fe16c1609c8bb863b9"
+    },
+    {
+      "path": "app/invite/[token]/invite-client.tsx",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "decfbaead6502c3f43e878fa1c8c6ccc752ad5384bd4ba90fd443a3d37304267"
+    },
+    {
+      "path": "app/launch-readiness/page.tsx",
+      "matchedCallSites": 3,
+      "classification": "unclassified-candidate",
+      "sha256": "5270bd0475ab2a671b4e55fa2713d0c265e0cc490f8c88adb7bbb515475f067c"
+    },
+    {
+      "path": "app/managed-client-onboarding.tsx",
+      "matchedCallSites": 8,
+      "classification": "unclassified-candidate",
+      "sha256": "d6355cc9ac64b21b2aa7a7c3ae34b7f341bb0a2b2f25ae31a7ceb34f49ad42d9"
+    },
+    {
+      "path": "app/mobile-operator-workspace.tsx",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "3d5dbe0341a766dd89c9ac4177332a5506b3c7de99782769ce86e99d924a9c6c"
+    },
+    {
+      "path": "app/proposal/[token]/proposal-response.tsx",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "c2f40fd48fa3347135d7d18a38926bb03b357808bf147bab0f672ac8f96e6401"
+    },
+    {
+      "path": "app/research/maps-workspace.tsx",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "2b6b62e3d476ffcdda2d254c711c4ea0fe83cc62a9cbdc3681547cc2bc0164b5"
+    },
+    {
+      "path": "app/research/research-workspace.tsx",
+      "matchedCallSites": 4,
+      "classification": "unclassified-candidate",
+      "sha256": "8a0cf2986ed95086588b5f840d6584633308056dcd93efef849f25d9b25de2ed"
+    },
+    {
+      "path": "app/resource-allocation.tsx",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "dd26076591a63d8ea3134ada818b2bd65db0f6165684fcc1be2fa640bf4b22c4"
+    },
+    {
+      "path": "app/settings/api-recovery.tsx",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "ddff81f104ab336290783af51a09542e951174efab428258c9d2a14a266d1c4f"
+    },
+    {
+      "path": "app/settings/integration-connections.tsx",
+      "matchedCallSites": 3,
+      "classification": "unclassified-candidate",
+      "sha256": "0219e1abf96f564719b7449a04d9a600bfaecd6a0d6eb98af821bf7b60d24c7f"
+    },
+    {
+      "path": "app/settings/workspace-settings.tsx",
+      "matchedCallSites": 3,
+      "classification": "unclassified-candidate",
+      "sha256": "68663146fa513c853a3e05376c230a2d8fcf36102434c58716502e0bb275ddb2"
+    },
+    {
+      "path": "app/unified-dossier.tsx",
+      "matchedCallSites": 5,
+      "classification": "unclassified-candidate",
+      "sha256": "e53ad64564ff0054076659abe572fb77d65ad0829d4ade9fd1e93b12eb697f2a"
+    },
+    {
+      "path": "app/website-studio.tsx",
+      "matchedCallSites": 3,
+      "classification": "unclassified-candidate",
+      "sha256": "89c39f51d430ea391a11e4e9e42d24e91e12af7a8edd481ceec16be5fa1bf11a"
+    },
+    {
+      "path": "app/wordpress-execution.tsx",
+      "matchedCallSites": 6,
+      "classification": "unclassified-candidate",
+      "sha256": "d25dc2b5259341b9903b0bc2fb7c23027c8882b548ef8f6514b10dfa092a9cf8"
+    },
+    {
+      "path": "background.js",
+      "matchedCallSites": 13,
+      "classification": "unclassified-candidate",
+      "sha256": "4b9ed52f354d87ba2d967527baf9d60675c415aec541aab3e772de2cf011cf3f"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/components/admin/AdminApp.tsx",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "446d0b86eb43cff2d9eb981f81e435a399023f1e803046a3dbee193b6a4ef8aa"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/lib/growth-outcomes.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "c39163d0838658569871f63aa5bbb0321e729eede65a67586eb1e180766df180"
+    },
+    {
+      "path": "client-runtime-adapters/shared/growth-delivery-launcher.js",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "aa2546e6ff773394347ca13a665a4aff2a3de5b58f0d19f75e229286234de4c8"
+    },
+    {
+      "path": "collector/maps-browser.mjs",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "8c40116f3faa97ee3d09dbd2afeb77faf09818cca2fdd8a2d48df7926f23ac64"
+    },
+    {
+      "path": "dossier.js",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "ab17a42789cc4c4bdb10282d347c86ea9750117abbdef9b7a0cfbcceafeb563d"
+    },
+    {
+      "path": "growth-os-core/apps/local-cloud/tests/server.test.mjs",
+      "matchedCallSites": 22,
+      "classification": "unclassified-candidate",
+      "sha256": "886d630e202e64e899242e49725ceb619606bb9d9e547818f7601d185482d285"
+    },
+    {
+      "path": "lib/ai-provider-connections.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "6a001064490855ffdce16ae04c2df414040c77d2493496f8844f13bc8f190100"
+    },
+    {
+      "path": "lib/billing.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "e8b973aaf0975502cde6ebb5c2b2f2691a90447ccd9004574eff295a70fc16fa"
+    },
+    {
+      "path": "lib/cloudflare-access.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "c7b7d98494afb76c433bd68b01d230ac158e8037133686a7818a574a42fe30b8"
+    },
+    {
+      "path": "lib/content-production.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "a4f6bc272876695a302536e14aafa013067e1b36947552191132015587b8f5c2"
+    },
+    {
+      "path": "lib/fetch-without-redirect.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "7b8730311794a2903cd0e125fc261f0a87cfca863ca2447dbb89235cfdf330e4"
+    },
+    {
+      "path": "lib/gmail-outreach.ts",
+      "matchedCallSites": 3,
+      "classification": "unclassified-candidate",
+      "sha256": "3d3e39abff7414cf7c112f953afcad881499089b101afdbaddcb1393155d4e38"
+    },
+    {
+      "path": "lib/google-analytics-connections.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "0d0ec455c02b6ba8be54b729012163241512233b8f98a24702547f6244ab8446"
+    },
+    {
+      "path": "lib/google-analytics-measurements.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "3a18c141211039eec151b15ab4ff6ebabc733445ab693757ecd4170bf856f89a"
+    },
+    {
+      "path": "lib/google-business-profile-connections.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "a48c104887b8c16fac101cf810d3f08670d77179d8ad0629fe18082a421c0149"
+    },
+    {
+      "path": "lib/google-search-console-connections.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "e1304c7fb2ea662bc763536d0df5c4826c59450b521c156321b9ae822416783b"
+    },
+    {
+      "path": "lib/openai-campaign.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "d5a995c1b68fcdc62563d55aa19b411a2589cc6919737545d0b278671ee2ab27"
+    },
+    {
+      "path": "lib/performance-evidence.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "b848f4e3a192fda51b69041f6d5735d93b2eaa52103f824861e1e3d49f4c8011"
+    },
+    {
+      "path": "lib/provider-orchestration.ts",
+      "matchedCallSites": 3,
+      "classification": "unclassified-candidate",
+      "sha256": "5bf749b2d3c5962e0c59fbf91599d3c528fb93363f2dc5c3fa7e2707fe37807b"
+    },
+    {
+      "path": "lib/providers.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "1b3b5ca868319900d67af786d83ed1fcefdd8b7fb36aebfc504e6f3a088d81cb"
+    },
+    {
+      "path": "lib/public-web-fetch.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "10a7517babfec2f3df3df6d84b4b38b6bf2754631a169091a7cf996c6933c22a"
+    },
+    {
+      "path": "lib/search-evidence.ts",
+      "matchedCallSites": 4,
+      "classification": "unclassified-candidate",
+      "sha256": "00136252480842f6e8d4b289940d1b2e1bae4a756497cf120b659f961dbfa18f"
+    },
+    {
+      "path": "lib/site-renderer.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "8ead2c1d4e564df79ad29fba3bdd0c6ad68ed438a536b24766f5774001e28fa4"
+    },
+    {
+      "path": "lib/site-studio.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "066611ad54e858a9a66d5a0159dcd52ff827e40f31d4298cf80f2ad48d6892ec"
+    },
+    {
+      "path": "lib/verification-observers.ts",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "e38720803df60ad58744ce3355c4b15a3daafe49f321ad57b88daf2637068507"
+    },
+    {
+      "path": "lib/webhook-delivery.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "7584b0fa2df055635d028fb35130d10d865a46eb870310589a7e730477c1cce7"
+    },
+    {
+      "path": "lib/wordpress-managed.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "ca63513be2b6b2808f610da49a38776e7105c938279a5c7525f6bc0a7fd5d98b"
+    },
+    {
+      "path": "scout-growth-os.js",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "4b4584daf74366225bd60cfdd07d60b03805d1aa7376b12baefd663171a2117c"
+    },
+    {
+      "path": "scout-research-orchestrator.js",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "bdff7e4213156706d03568363e6288736a98b9607a2c0ae88a70804bdfaa3233"
+    },
+    {
+      "path": "scout-source-reach.js",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "3ea30fab29380bc5772f5220422ab58ee177d7e6bc36b0e6ad44bd1356d768d2"
+    },
+    {
+      "path": "scout/extension/background.js",
+      "matchedCallSites": 13,
+      "classification": "unclassified-candidate",
+      "sha256": "4b9ed52f354d87ba2d967527baf9d60675c415aec541aab3e772de2cf011cf3f"
+    },
+    {
+      "path": "scout/extension/dossier.js",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "ab17a42789cc4c4bdb10282d347c86ea9750117abbdef9b7a0cfbcceafeb563d"
+    },
+    {
+      "path": "scout/extension/scout-growth-os.js",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "4b4584daf74366225bd60cfdd07d60b03805d1aa7376b12baefd663171a2117c"
+    },
+    {
+      "path": "scout/extension/scout-research-orchestrator.js",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "bdff7e4213156706d03568363e6288736a98b9607a2c0ae88a70804bdfaa3233"
+    },
+    {
+      "path": "scout/extension/scout-source-reach.js",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "3ea30fab29380bc5772f5220422ab58ee177d7e6bc36b0e6ad44bd1356d768d2"
+    },
+    {
+      "path": "scout/extension/scrapling-client.js",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "b1b4517c797ddcc2cc433a7fa1d48671c350eb4e0a24327153157fd41df4fdd8"
+    },
+    {
+      "path": "scout/extension/sidepanel.js",
+      "matchedCallSites": 4,
+      "classification": "unclassified-candidate",
+      "sha256": "070cc3e7f598be875ad76fab4dca815ab9f241b7ca57ef7a80a489759ac20fd8"
+    },
+    {
+      "path": "scrapling-client.js",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "b1b4517c797ddcc2cc433a7fa1d48671c350eb4e0a24327153157fd41df4fdd8"
+    },
+    {
+      "path": "scrapling-service/guard.py",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "2fde567a1b01ec3b4eb1407d5d9646b127acc1c91b8db156bc90bc24f5f3abc1"
+    },
+    {
+      "path": "scrapling-service/server.py",
+      "matchedCallSites": 5,
+      "classification": "unclassified-candidate",
+      "sha256": "508852a5f73ab0e1444b95bf9b0bd0d8ced2b409b2f25794a7d047a2b0b5b49c"
+    },
+    {
+      "path": "scrapling-service/tests/test_security_f06.py",
+      "matchedCallSites": 12,
+      "classification": "unclassified-candidate",
+      "sha256": "756d7db7f9608ee94b521ad6cc56659a3724035a2962146b93117d1acd36511b"
+    },
+    {
+      "path": "scripts/browser-readiness.mjs",
+      "matchedCallSites": 3,
+      "classification": "unclassified-candidate",
+      "sha256": "0a03b71f326abefb861198f5d3fb79d4912d1f03dfb64f42414137b444e18a52"
+    },
+    {
+      "path": "scripts/certify-rc29-browser.mjs",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "e3930c086f7769bab34844c26525b530123014960589059f2d0b7628731dd8c7"
+    },
+    {
+      "path": "scripts/certify-v1-live.mjs",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "abdb88e675f832220eb13b5dfae7712bf996682744c97d327ae6b1d8f015b190"
+    },
+    {
+      "path": "scripts/diagnose-browser-network.mjs",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "0ff5f4390709c5db4dca4da8ae8286ebcd7c769cb59f2c4d558b8c29cf44e5eb"
+    },
+    {
+      "path": "scripts/discover-alma-local.mjs",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "0c5f5000882b745895fc6de4d3c8687f79a311f4ffa082ebf303b1533a7c43b3"
+    },
+    {
+      "path": "scripts/lib/bounded-discovery.mjs",
+      "matchedCallSites": 5,
+      "classification": "unclassified-candidate",
+      "sha256": "8517f8779526bf483d63fd65195d9369961ed4805fae2e81802123ad06078567"
+    },
+    {
+      "path": "scripts/lib/maps-readiness.mjs",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "8619a172e5e7314035bef39987ee45334803dc4a344214334c10812530ef1cba"
+    },
+    {
+      "path": "scripts/smoke-extension-cdp.mjs",
+      "matchedCallSites": 2,
+      "classification": "unclassified-candidate",
+      "sha256": "e215ea1306c4ffc1ff1c96f58ea8ea64f7bb9b6cc3c5d03f3463623a68231013"
+    },
+    {
+      "path": "scripts/smoke-production.mjs",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "ef5c40f609b0cae2491296740441a20ab5dcbedfa74d254859e6e6a2518ac849"
+    },
+    {
+      "path": "scripts/smoke-worker-candidate.mjs",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "add73dae892cc5354dc0a618b8108d6d00cd1e35c0508d593db1f534ef6936f0"
+    },
+    {
+      "path": "scripts/start-local.mjs",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "65995dde05ddbefa0d921bf673ba68956d21460de6f414a1cb8d2325ea31d99b"
+    },
+    {
+      "path": "sidepanel.js",
+      "matchedCallSites": 4,
+      "classification": "unclassified-candidate",
+      "sha256": "070cc3e7f598be875ad76fab4dca815ab9f241b7ca57ef7a80a489759ac20fd8"
+    },
+    {
+      "path": "supabase/functions/generate-client-review/index.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "621341ee51089d41cb005db730fe8ef565534d4cb0f8e1b05ed030657c79220a"
+    },
+    {
+      "path": "supabase/functions/research-run/index.ts",
+      "matchedCallSites": 1,
+      "classification": "unclassified-candidate",
+      "sha256": "5834cbc9471a63debbadfff7d42b46846c7894be4b16190b510de597babda44d"
+    },
+    {
+      "path": "worker/index.ts",
+      "matchedCallSites": 4,
+      "classification": "unclassified-candidate",
+      "sha256": "5bfef534a911ffabd2101314602d30a6b30b6ccee58dbb449680329daf40c95b"
+    }
+  ],
+  "networkInventoryLimit": "Static direct-call seed only: SDKs, injected scripts, XHR/WebSocket, browser resources and dynamic dispatch require tracing. Complete inventory remains false.",
+  "implementationTickets": [
+    {
+      "id": "W0-01",
+      "phaseRef": "P0",
+      "title": "Complete current capability/collector reconciliation",
+      "after": [],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Map every proposal capability/workflow to current code/tests/receipts; classify direct and indirect network surfaces and destinations.",
+        "Repair/explain hosted CI startup_failure; establish applicable baseline without deleting coverage."
+      ]
+    },
+    {
+      "id": "W0-02",
+      "phaseRef": "P0",
+      "title": "Repair collectors S1-S4/S8-S9",
+      "after": [
+        "W0-01"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Red-first tests COL-01..COL-12; remove stealth and browser-on-error fallback.",
+        "Keep pinned public egress and enforce policy, robots, shared pacing, opt-outs, retries, headers, bounds and provenance across auxiliary requests/subresources."
+      ]
+    },
+    {
+      "id": "W1-01",
+      "phaseRef": "P1",
+      "title": "Enforce source permissions and corpus/privacy separation",
+      "after": [
+        "W0-02"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Restrictive explicit Google UI/directory/social defaults; unknown-policy collectors disabled; independent owner/import/approved source input retained.",
+        "Separate publication credentials/stores, field/derivative rights, purpose/basis, notices/DPIA screening and correction/deletion."
+      ]
+    },
+    {
+      "id": "W1-02",
+      "phaseRef": "P1",
+      "title": "Reconnect identity to durable bounded research",
+      "after": [
+        "W1-01"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Accept/reject/edit visible and persisted; changed identity cancels stale work.",
+        "One confirmed revision schedules one permitted job; wrong city/branch and Wolt/social role cases pass."
+      ]
+    },
+    {
+      "id": "W2-01",
+      "phaseRef": "P2",
+      "title": "Prove standalone website-to-dossier journey",
+      "after": [
+        "W1-02"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Approved website/import path works without Scout or Google billing.",
+        "Partial interruption/retry retains dated findings and unknowns; render/lab tasks optional and bounded."
+      ]
+    },
+    {
+      "id": "W2-02",
+      "phaseRef": "P2",
+      "title": "Unify compact client view and selected proposal",
+      "after": [
+        "W2-01"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Horizontal collapsed sections, plain language and diagnostics-only raw JSON.",
+        "City/language/radius, keyword ideas versus measured data and source roles agree across UI/HTML/JSON.",
+        "Separate coverage/integration/delivery bars; exact selected90day scope and real price totals/order revision."
+      ]
+    },
+    {
+      "id": "W3-01",
+      "phaseRef": "P3",
+      "title": "Evaluate permitted JAR/cache and quality pilot",
+      "after": [
+        "W1-01",
+        "W2-01"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Review actual feed schema/license/cadence, attribution, checkpoints and deletion.",
+        "Distinct legal/brand/location/domain keys, bitemporal corrections and auditable merge/split.",
+        "Measure held-out quality, useful-business cost, bounded controlled load and restore."
+      ]
+    },
+    {
+      "id": "W4-01",
+      "phaseRef": "P4",
+      "title": "Deliver supervised first client",
+      "after": [
+        "W2-02"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Bind quote currency/tax/recurrence, scope/runtime, exclusions, support and approval to exact revision.",
+        "Independently accepted Node/PHP host paths; staging, separately authorized launch, post-launch checks and rollback receipts."
+      ]
+    },
+    {
+      "id": "W4-02",
+      "phaseRef": "P4",
+      "title": "Prove repeatable service",
+      "after": [
+        "W3-01",
+        "W4-01"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Two unrelated paid deliveries with isolated facts/secrets and measured cost/operator effort.",
+        "Observable request/payment/task handoff, staffed support claims, backup restoration and critical release gates."
+      ]
+    },
+    {
+      "id": "W5-01",
+      "phaseRef": "P5",
+      "title": "Open one operational connector pilot",
+      "after": [
+        "W4-02"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Fresh scoped account/eligibility/suppression/content approval/budget.",
+        "Prove duplicate/out-of-order callbacks, uncertain effect reconciliation, cancellation and fallback; Sender read/sync/send/SMS are separate."
+      ]
+    },
+    {
+      "id": "W6-01",
+      "phaseRef": "P6",
+      "title": "Pilot inbound voice and paused advertising",
+      "after": [
+        "W5-01"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Hard first-interaction AI disclosure and separately reviewed recording/retention; capacity/language/transfer fallback.",
+        "Read-only ad reports/paused drafts before independently authorized tracking/budget/account activation."
+      ]
+    },
+    {
+      "id": "W8-01",
+      "phaseRef": "P8",
+      "title": "Launch public SaaS and permitted API",
+      "after": [
+        "W4-02",
+        "W5-01"
+      ],
+      "status": "not-started",
+      "owner": "operator-and-implementation-agent",
+      "acceptance": [
+        "Scoped keys, quotas/billing/abuse, asynchronous jobs, tenant isolation and support/restore.",
+        "Every public field/derivative has rights; recipient correction/removal tested; personal contacts withheld by default."
+      ]
+    }
+  ],
+  "releaseGates": [
+    {
+      "id": "internal",
+      "state": "not-certified",
+      "requires": [
+        "complete current ledger",
+        "collector repair evidence",
+        "one permitted standalone dossier path"
+      ]
+    },
+    {
+      "id": "supervised-paid-pilot",
+      "state": "not-certified",
+      "requires": [
+        "internal gate",
+        "exact service scope",
+        "staging and client-specific acceptance",
+        "operator handoff and recovery",
+        "authorized client pilot"
+      ]
+    },
+    {
+      "id": "repeatable-agency",
+      "state": "not-certified",
+      "requires": [
+        "two unrelated paid deliveries",
+        "measured cost and staffing",
+        "supported host acceptance",
+        "restore and security checks"
+      ]
+    },
+    {
+      "id": "selected-operations",
+      "state": "not-certified",
+      "requires": [
+        "paid-pilot proof",
+        "each provider/effect verified",
+        "shared authorization/reconciliation",
+        "voice transparency where applicable"
+      ]
+    },
+    {
+      "id": "public-saas-api",
+      "state": "not-certified",
+      "requires": [
+        "separate corpus publisher",
+        "per-field and derivative rights",
+        "privacy/recipient lifecycle",
+        "tenant abuse billing load cost support restore"
+      ]
+    }
+  ]
+}

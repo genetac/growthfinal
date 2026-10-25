@@ -16,7 +16,7 @@ The recursive runner is the sole current test entry list. It includes nested con
 
 For controlled browser/extension checks use [the browser guide](../../tests/browser/README.md). For extracted Node/PHP runtime acceptance use [client-runtime contracts](../../tests/client-runtime/README.md); run them only against isolated client data and instrumented providers. Public-source/provider, Windows, actual host, restore and production-load acceptance remain separate.
 
-The v2 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [84 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
+The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
 ## Cleanup verification
 
@@ -39,7 +39,7 @@ The retained latest reviews and dated JSON evidence have their original scope; t
 | Changed maintenance-script ESLint | PASS |
 | Schema conformance | PASS, 2,171 columns checked |
 | Current Node/Getspace/Render client kit checks | PASS: archive/source integrity, sanitized seed and owner/key preservation |
-| Proposed blueprint integrity | PASS; all eight workflows disabled and 84 application scenarios still not-run |
+| Proposed blueprint integrity at cleanup | PASS at v2; all eight workflows disabled and then84 application scenarios not-run |
 | Canonical runtime checksums | PASS; Scout fingerprint preserved |
 | Source SHA256 pair | PASS; inventory explicitly re-frozen for this cleanup |
 | Unified and Scout release packaging | PASS; both archive validators completed |
@@ -47,6 +47,14 @@ The retained latest reviews and dated JSON evidence have their original scope; t
 The lower test count removes the same 17 duplicated entry executions; no canonical implementation or fixture was deleted. Markdown count falls from 80 to 38, and its total text is reduced by approximately 57%. Current machine-readable release evidence and unresolved review findings remain available through the index.
 
 These checks used the local Linux runtime. They do not claim a Windows installation, a fresh network dependency installation, a real browser journey, live external providers or production acceptance.
+
+## Unified plan v3 artifact checks
+
+The current planning update is based on source commit0e4bce8d883fb639619c3e6815e795897032940f and the supplied review/addendum. It changes planning documents, proposed JSON and the artifact validator, with no application/runtime/test implementation change.
+
+Executed for this revision: Python artifact validator with --repo against this checkout, preserving all eight prior v2 workflow step contracts and the original84 scenarios; all112 scenarios remain not-run. It verifies ten policy descriptors, the16-row partial capability ledger, eight collector groups and current code/test pointers/fingerprints. All24 deliberately invalid contract mutations are rejected. These probes are artifact checks, not application stress tests or repaired collector regressions.
+
+The planning kit is checked as a ZIP with intact members, source/input hashes and successful isolated standard-library validation. Documentation links and source manifests are checked separately. The earlier726-pass suite is historical and is not claimed as rerun for this planning-only update. Hosted CI startup, actual collector repairs, complete inventory, live clients/providers and all product launch gates remain open.
 
 ## Release inventory
 

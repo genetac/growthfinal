@@ -5,7 +5,7 @@ Read `docs/current/PROJECT-CONTEXT.md` and `docs/README.md` before making change
 - Focus on standalone Growth OS. Scout is an optional interface to polish later; Google Places and Scout must not become mandatory research dependencies.
 - Keep confirmed business identity, source evidence, selected scope, prices, workflow actions and receipts connected through persisted records.
 - Preserve distinctions among observed facts, owner confirmations, inferred suggestions, unavailable evidence, controlled fixtures and live verification.
-- `docs/current/integration-plan-v2/` contains proposed work. Its eight workflow examples are disabled; its 84 application stress scenarios have not been executed. Do not describe these plans as implemented functionality.
+- `docs/current/integration-plan-v2/` contains proposed work. Its eight workflow examples are disabled; its 112 application stress scenarios have not been executed. Do not describe these plans as implemented functionality.
 - Keep Node and PHP support explicit and independently verified. Preserve existing runtime capabilities and client assets.
 - Keep credentials, local databases, browser profiles, generated runtime state and dependency directories out of Git. Use documented environment examples and scoped secret storage.
 - Run checks appropriate to actual changes and record limitations. Historical test totals must not be reported as new runs.

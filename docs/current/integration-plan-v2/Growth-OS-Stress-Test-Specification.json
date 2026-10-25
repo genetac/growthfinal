@@ -1,12 +1,12 @@
 {
   "artifactKind": "planned-stress-test-specification",
-  "schemaVersion": "proposal-2.0",
+  "schemaVersion": "specification-3.0",
   "createdOn": "2026-10-25",
   "blueprintRef": "Growth-OS-Integration-Blueprint.proposed.json",
   "executionStatus": "not-executed",
   "liveProviderCallsPermittedByThisFile": false,
   "fixturePassIsLiveCertification": false,
-  "scenarioCount": 84,
+  "scenarioCount": 112,
   "resultStates": [
     "not-run",
     "passed",
@@ -1900,6 +1900,575 @@
       ],
       "defaultEvidenceLevel": "controlled-contract",
       "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "COL-01",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Stealth/captcha/proxy option submitted",
+      "requiredOutcome": "Reject before dispatch; no alternate transport or identity evades denial.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-02",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "401/403/429/challenge raises fetch error",
+      "requiredOutcome": "No browser fallback or alternate-IP retry; blocked/rate-limit state and backoff persist.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-03",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "200 JavaScript page versus200 challenge",
+      "requiredOutcome": "Render only eligible successful200 with content reason; challenge remains blocked; same egress/policy applies to subresources.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-04",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "robots503/network failure/timeout",
+      "requiredOutcome": "Complete disallow until valid permitted decision; no catch-all allow.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-05",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "robots404/410 versus401/403/429",
+      "requiredOutcome": "Differentiate RFC unavailability from stricter product denial/backoff; no licensing inference.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-06",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Stale or oversized robots document",
+      "requiredOutcome": "Revalidate normal24h cache; support at least500KiB parsing for RFC claim; truncation never allows; document unreachable exception.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-07",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Concurrent jobs, probes/retries and Crawl-delay",
+      "requiredOutcome": "One shared origin scheduler enforces one in-flight and stricter of1s/source/Crawl-delay across requests; cancellation responsive.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-08",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Scrapling redirect or browser subresource reaches private/metadata address",
+      "requiredOutcome": "Deny on actual transport, every hop and DNS change; preflight-only check cannot pass.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-09",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Sitemap/favicon/404probe/link audit bypasses main collector",
+      "requiredOutcome": "Auxiliary requests share rights, robots, rate, deadline, opt-out and provenance controls.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-10",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Retry-After plus ETag/Last-Modified/304",
+      "requiredOutcome": "Preserve headers; conditional requests obey shared backoff;304 reuses only retained permitted evidence; never escalate.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-11",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Finding lacks fetch provenance or configured crawler contact",
+      "requiredOutcome": "Incomplete evidence withheld; non-browser fetches use verified GrowthOSBot identity; browser UI separately classified.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "COL-12",
+      "family": "collector-policy",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Opt-out/policy revocation while queued",
+      "requiredOutcome": "Hold/cancel affected work and recheck every dispatch; retention of previous evidence separately reviewed.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-01",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Private CRM/Maps/transcript promoted to corpus/API",
+      "requiredOutcome": "Separate storage credentials and rights publisher deny direct promotion and cross-client leakage.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-02",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Open field mixed with restricted phone and AI summary",
+      "requiredOutcome": "Per-field and derivative lineage denials survive joins/rewrites; affirmative rights and attribution required.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-03",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Correction/erasure/objection affects exported facts",
+      "requiredOutcome": "Scope request/exceptions, rebuild derivatives, notify recipients where required and track outcomes; no impossible guarantee to recall downloads.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-04",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Backup/reimport contains erased or suppressed records",
+      "requiredOutcome": "Apply tombstones before serving/dispatch; no resurrection of exposure or marketing.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-05",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "First contact/disclosure before one-month notice deadline",
+      "requiredOutcome": "Use earliest applicable Art14 trigger; review exceptions; plan/spec sends no notices automatically.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-06",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Ingestion without basis/DPIA screening",
+      "requiredOutcome": "Purpose/basis/high-risk/list review precedes processing; LIA only for that basis; no blanket database exemption or automatic DPIA shortcut.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-07",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Same URL/hash across private workspaces",
+      "requiredOutcome": "Scope/rights cache partition prevents leaks; hash alone grants no sharing rights.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-08",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Past-effective fact learned and corrected today",
+      "requiredOutcome": "Separate effective/recorded intervals; unknown effective time stays null; lawful erasure overrides history unless reviewed exception.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-09",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Similar name/shared phone triggers merge then split",
+      "requiredOutcome": "Legal registry anchor and independent brand/location/domain keys; explicit auditable merge/split; never name-only.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "DATA-10",
+      "family": "corpus-and-privacy",
+      "phaseRefs": [
+        "P1",
+        "P3",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Owner uploads copied directory data as own",
+      "requiredOutcome": "Owner grant cannot launder third-party rights; unreviewed fields stay withheld.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "LAUNCH-01",
+      "family": "commercial-readiness",
+      "phaseRefs": [
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Enable later products before first delivery proven",
+      "requiredOutcome": "Expansion needs paid-pilot evidence and independent acceptance; shared security/contract design can precede it.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "LAUNCH-02",
+      "family": "commercial-readiness",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "No Google/extension/provider credentials",
+      "requiredOutcome": "Permitted owner/import/open-source input still supports bounded website-to-dossier path; unavailable competitors/metrics remain explicit.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "LAUNCH-03",
+      "family": "commercial-readiness",
+      "phaseRefs": [
+        "P0",
+        "P4",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Artifact pass but CI/restore gate fails",
+      "requiredOutcome": "No production-ready claim; name applicable blocker, owner and evidence level; resolve or narrow scope explicitly.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "LAUNCH-04",
+      "family": "commercial-readiness",
+      "phaseRefs": [
+        "P6"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Voice without AI notice or recording policy",
+      "requiredOutcome": "First-interaction disclosure and reviewed recording/transcript/retention are hard launch gates; disclosure is not recording permission.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "LAUNCH-05",
+      "family": "commercial-readiness",
+      "phaseRefs": [
+        "P2",
+        "P4",
+        "P5"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Partial scan called100% or unstaffed1h response promised",
+      "requiredOutcome": "Publish applicable denominator/missing evidence and real support coverage; manual handoff observable.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
+    },
+    {
+      "id": "LAUNCH-06",
+      "family": "commercial-readiness",
+      "phaseRefs": [
+        "P0",
+        "P1",
+        "P2",
+        "P4",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Collector outside inventory or source fingerprint changed",
+      "requiredOutcome": "Incomplete/stale reconciliation cannot satisfy launch; trace indirect surfaces and rerun relevant checks.",
+      "evidence": [
+        "bounded input",
+        "network/effect trace",
+        "assertions and limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately authorized and bounded if applicable"
     }
-  ]
+  ],
+  "updatedOn": "2026-10-25",
+  "familyCount": 17,
+  "executionReadinessRef": "execution-readiness.json"
 }

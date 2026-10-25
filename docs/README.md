@@ -8,7 +8,8 @@ Read [project context](current/PROJECT-CONTEXT.md) first, then select the releva
 - [Canonical state and authority](current/CANONICAL-STATE.md)
 - [Current release notes](current/RELEASE-NOTES.md)
 - [Current intelligence and integrations plan](current/integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md)
-- [Disabled proposed blueprint](current/integration-plan-v2/Growth-OS-Integration-Blueprint.proposed.json) and [84 unexecuted acceptance scenarios](current/integration-plan-v2/Growth-OS-Stress-Test-Specification.json)
+- [Current source reconciliation and ordered implementation tickets](current/integration-plan-v2/execution-readiness.json)
+- [Disabled proposed blueprint](current/integration-plan-v2/Growth-OS-Integration-Blueprint.proposed.json) and [112 unexecuted acceptance scenarios](current/integration-plan-v2/Growth-OS-Stress-Test-Specification.json)
 
 ## Implemented product and retained reviews
 

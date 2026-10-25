@@ -1,14 +1,16 @@
 import copy
 import json
+import hashlib
+import argparse
 from pathlib import Path
 
 P = Path(__file__).resolve().parent
 
-def validate(b, spec, baseline):
+def validate(b, spec, baseline, ready):
     errors=[]
     def require(value, msg):
         if not value: errors.append(msg)
-    require(b['schemaVersion']=='proposal-2.0','unexpected proposal version')
+    require(b['schemaVersion']=='proposal-3.0','unexpected proposal version')
     require(b['executionEnabled'] is False and b['importableByCurrentGrowthOS'] is False,'proposal must not execute/import')
     require(b['standaloneResearchRequiresScout'] is False and b['standaloneResearchRequiresGoogleBilling'] is False,'mandatory dependencies contradict standalone plan')
     require(b['readinessEvidence']['productTestsExecutedThisRevision'] is False,'no product-test certification')
@@ -30,7 +32,7 @@ def validate(b, spec, baseline):
     require(set(w['id'] for w in baseline['workflows']) <= set(workflows),'prior workflow dropped')
     for old in baseline['workflows']:
         new=workflows.get(old['id'],{})
-        require({s['id']:s['capability'] for s in old['steps']} == {s['id']:s['capability'] for s in new.get('steps',[])},'prior workflow effect contract changed unexpectedly: '+old['id'])
+        require(old['steps'] == new.get('steps',[]),'prior workflow effect contract changed unexpectedly: '+old['id'])
     for c in connections.values():
         require(c['businessRef']==b['scope']['businessRef'],'connection crosses business: '+c['id'])
         require(c['bindingState']=='unbound' and c['vaultReference'] is None and c['liveVerified'] is False,'connection cannot claim live binding: '+c['id'])
@@ -91,26 +93,103 @@ def validate(b, spec, baseline):
     require(b['communicationPolicy']['reimportCanClearSuppression'] is False,'reimport can reactivate opt-outs')
     require(b['collectionProfile']['bypassAccessControls'] is False,'access bypass enabled')
     require(b['budgetPolicy']['unconfiguredBudgetBehavior']=='external-dispatch-disabled','unconfigured budgets must block dispatch')
-    require(spec['scenarioCount']==len(cases)==84,'unexpected scenario count')
+    require(spec['scenarioCount']==len(cases)==112,'unexpected scenario count')
     for c in cases.values():
         require(c['status']=='not-run','unexecuted scenario claims result: '+c['id'])
         for phase in c['phaseRefs']: require(phase in phases,'scenario references missing phase')
         require(c['severity'] in ('major','critical'),'unsupported severity')
     require(spec['releasePolicy']['blockedOrSkippedCountsAsPassed'] is False,'blocked/skipped cannot pass')
     require(spec['loadPlan']['targetsAlreadyAchieved'] is False,'load targets are not achieved results')
+    require(spec['schemaVersion']=='specification-3.0','unexpected test specification version')
+    require(spec['familyCount']==len({c['family'] for c in cases.values()})==17,'failure-family mismatch')
+    original_cases=spec['scenarios'][:84]
+    require(hashlib.sha256(json.dumps(original_cases,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()=='f97af910335221dca7a436b7492d3b90e169b6762bb206f453a862b6d39808fc','prior84 acceptance scenarios changed or reordered')
+    require({f'COL-{i:02}' for i in range(1,13)}|{f'DATA-{i:02}' for i in range(1,11)}|{f'LAUNCH-{i:02}' for i in range(1,7)} <= set(cases),'missing addendum acceptance case')
+    collection=b['collectionProfile']
+    require(all(collection.get(k) is False for k in ['stealthEnabled','proxyRotationEnabled','captchaSolvingEnabled','fingerprintSpoofingEnabled']),'evasion option enabled')
+    require(collection['unknownSourceBehavior']=='disabled-until-reviewed-policy','unknown collector allowed')
+    render=collection['renderEscalation']
+    require(render['requiredStatus']==200 and render['requiresContentReason'] and render['afterAccessDenialAllowed'] is False and render['subresourcesUseSamePolicy'],'unsafe render escalation')
+    robots=collection['robots']; polite=collection['politeness']
+    require(robots['unreachableBehavior']=='complete-disallow','robots network error fails open')
+    require(robots['normalCacheMaxSeconds']<=86400 and robots['minimumParserCapacityBytes']>=512000,'robots cache/parser contract invalid')
+    require(polite['sharedOriginScheduler'] and polite['maxInFlightPerOrigin']==1 and polite['minGapMs']>=1000 and polite['retryAfterRequired'] and polite['domainOptOutCheckedBeforeDispatch'],'politeness bypass')
+    require(polite['thirdPartyFormSubmissionAllowed'] is False and polite['loginAreaAllowed'] is False,'unauthorized interaction')
+    require({'userAgent','robotsDecision','sourcePolicyVersion','httpStatus','finalUrl','observedAt','transport','contentHash','retentionDecision'} <= set(collection['fetchProvenanceRequired']),'incomplete fetch provenance')
+    for sid in ['google-ui-review','rekvizitai-manual','social-profile-links']:
+        source=sources.get(sid,{})
+        require(source.get('automationAllowed') is False and source.get('defaultDeny') is True and source.get('allowedPurpose')==[],'unreviewed UI/directory/profile automation allowed: '+sid)
+    corpus=b['corpusContract']
+    require(corpus['implemented'] is False and corpus['privateStoreAndPublicCorpusPhysicallySeparated'] and corpus['separateStorageRolesCredentialsAndKeys'] and corpus['privateToPublicDirectWriteAllowed'] is False,'corpus separation/readiness invalid')
+    require(corpus['rawPagesPubliclyRedistributed'] is False and corpus['nameOnlyMergeAllowed'] is False and corpus['observedAtIsValidFrom'] is False,'corpus rights/identity/history invalid')
+    require({'validFrom','validTo','recordedFrom','recordedTo'}==set(corpus['bitemporalFields']),'incomplete temporal model')
+    require('apply-tombstones-before-restored-data-is-served' in corpus['downstreamCorrectionDeletion'],'restore can resurrect removed data')
+    privacy=b['privacyContract']
+    require(privacy['lawfulBasisPerPurposeRequired'] and privacy['liaWhenRelyingOnLegitimateInterests'],'missing purpose/basis review')
+    require(privacy['article14']['exceptionsRequireDocumentedReview'] and set(privacy['article14']['earliestTrigger'])=={'within-one-month','first-communication-if-earlier','first-disclosure-if-earlier'},'incorrect notice triggers')
+    require(privacy['dpia']['screenBeforeProcessing'] and privacy['dpia']['requiredWhenLikelyHighRiskOrApplicableList'] and privacy['dpia']['largeDatabaseAloneIsAutomaticRule'] is False,'DPIA scope misrepresented')
+    voice=b['voiceTransparency']
+    require(voice['discloseAiAtFirstInteraction'] and voice['hardLaunchRequirement'] and voice['disclosureIsRecordingPermission'] is False,'voice transparency gate invalid')
+    launch=b['commercialLaunchContract']
+    require(launch['currentStage']=='planning-not-release-certified' and launch['publicLaunchEnabled'] is False and launch['externalEffectsAuthorizedByThisArtifact'] is False,'false commercial launch readiness')
+    require(set(launch['laterWavesRequirePaidPilotEvidence'])=={'P5','P6','P7','P8'} and launch['earlySharedContractDesignAllowed'],'expansion gate missing or prerequisites delayed')
+    require(b['apiPlan']['publishedPersonalContactsAllowedByDefault'] is False,'personal contacts public by default')
+    require(ready['schemaVersion']=='readiness-3.0' and ready['sourceCommit']==b['readinessEvidence']['sourceCommit'],'readiness baseline mismatch')
+    require(all(ready.get(k) is False for k in ['completeAudit','capabilityInventoryComplete','collectorInventoryComplete','productTestsExecutedThisRevision','currentReleaseCertified']),'seed inventory falsely certified')
+    capability=index(ready['capabilityLedger'],'capability')
+    collectors=index(ready['collectorInventory'],'collector')
+    tickets=index(ready['implementationTickets'],'ticket')
+    require(bool(capability) and bool(collectors) and bool(ready['networkSurfaceCandidates']),'missing current-source seed')
+    for item in capability.values():
+        require(item['testsExecutedThisRevision'] is False and item['liveVerified'] is False,'seed capability falsely tested/live')
+        for file in item['sourceFiles']: require(len(file['sha256'])==64 and bool(file['path']),'invalid source fingerprint')
+    for collector in collectors.values(): require(collector['sourcePolicyRef'] in sources or collector['sourcePolicyRef']=='per-request-source-required','unknown collector policy')
+    require({'W0-01','W0-02'} <= set(tickets),'missing first execution tickets')
+    require(tickets.get('W0-02',{}).get('after')==['W0-01'],'collector repairs bypass inventory')
+    visiting=set(); finished=set()
+    def visit_ticket(tid):
+        if tid in visiting: errors.append('ticket dependency cycle: '+tid); return
+        if tid in finished or tid not in tickets: return
+        visiting.add(tid)
+        for dep in tickets[tid]['after']:
+            require(dep in tickets,'unknown ticket dependency: '+dep)
+            visit_ticket(dep)
+        visiting.remove(tid); finished.add(tid)
+    for ticket in tickets.values():
+        require(ticket['status']=='not-started' and ticket['phaseRef'] in phases and bool(ticket['acceptance']),'ticket falsely executed or lacks acceptance')
+        visit_ticket(ticket['id'])
+    require(all(g['state']=='not-certified' for g in ready['releaseGates']),'release gate falsely certified')
     return errors
 
 if __name__=='__main__':
     b=json.loads((P/'Growth-OS-Integration-Blueprint.proposed.json').read_text())
     spec=json.loads((P/'Growth-OS-Stress-Test-Specification.json').read_text())
     old=json.loads((P/'baseline-Growth-OS-Integration-Blueprint.proposed.json').read_text())
-    errors=validate(b,spec,old)
+    ready=json.loads((P/'execution-readiness.json').read_text())
+    args=argparse.ArgumentParser()
+    args.add_argument('--repo',type=Path,help='Optionally compare listed source/test pointers and fingerprints against this checkout; not a runtime test')
+    opts=args.parse_args()
+    if opts.repo:
+        root=opts.repo.resolve()
+        for item in ready['capabilityLedger']:
+            for file in item['sourceFiles']:
+                path=(root/file['path']).resolve()
+                if not path.is_relative_to(root) or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=file['sha256']:
+                    raise SystemExit('Source pointer/fingerprint mismatch: '+file['path'])
+            for path in item['testPaths']:
+                target=(root/path).resolve()
+                if not target.is_relative_to(root) or not target.is_file(): raise SystemExit('Missing scoped test pointer: '+path)
+        for item in ready['networkSurfaceCandidates']:
+            path=(root/item['path']).resolve()
+            if not path.is_relative_to(root) or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=item['sha256']:
+                raise SystemExit('Network inventory fingerprint mismatch: '+item['path'])
+    errors=validate(b,spec,old,ready)
     if errors: raise SystemExit('\n'.join(errors))
     probes=[]
     def rejected(name, mutate):
         changed=copy.deepcopy(b); changed_spec=copy.deepcopy(spec)
         mutate(changed,changed_spec)
-        if not validate(changed,changed_spec,old): raise AssertionError('validator failed to reject: '+name)
+        if not validate(changed,changed_spec,old,ready): raise AssertionError('validator failed to reject: '+name)
         probes.append(name)
     rejected('enabled workflow',lambda x,s:x['workflows'][0].update(enabled=True))
     rejected('missing external scope guard',lambda x,s:x['workflows'][0]['steps'][1]['guards'].remove('business_scope'))
@@ -122,9 +201,28 @@ if __name__=='__main__':
     rejected('unexecuted scenario marked passed',lambda x,s:s['scenarios'][0].update(status='passed'))
     rejected('restricted public API data',lambda x,s:x['apiPlan'].update(restrictedSourceContentExposed=True))
     rejected('suppression reset',lambda x,s:x['communicationPolicy'].update(reimportCanClearSuppression=True))
+    rejected('stealth enabled',lambda x,s:x['collectionProfile'].update(stealthEnabled=True))
+    rejected('browser escalation after denial',lambda x,s:x['collectionProfile']['renderEscalation'].update(afterAccessDenialAllowed=True))
+    rejected('robots failure allowed',lambda x,s:x['collectionProfile']['robots'].update(unreachableBehavior='allow'))
+    rejected('per-origin pacing bypass',lambda x,s:x['collectionProfile']['politeness'].update(sharedOriginScheduler=False))
+    rejected('missing fetch provenance',lambda x,s:x['collectionProfile']['fetchProvenanceRequired'].remove('robotsDecision'))
+    rejected('Google UI automation enabled',lambda x,s:next(p for p in x['sourcePolicies'] if p['id']=='google-ui-review').update(automationAllowed=True))
+    rejected('private to corpus direct write',lambda x,s:x['corpusContract'].update(privateToPublicDirectWriteAllowed=True))
+    rejected('observation date becomes effective date',lambda x,s:x['corpusContract'].update(observedAtIsValidFrom=True))
+    rejected('lost first-disclosure notice trigger',lambda x,s:x['privacyContract']['article14']['earliestTrigger'].remove('first-disclosure-if-earlier'))
+    rejected('voice disclosure optional',lambda x,s:x['voiceTransparency'].update(hardLaunchRequirement=False))
+    rejected('unverified public launch',lambda x,s:x['commercialLaunchContract'].update(publicLaunchEnabled=True))
+    rejected('old scenario silently rewritten',lambda x,s:s['scenarios'][0].update(requiredOutcome='Always pass'))
+    changed_ready=copy.deepcopy(ready); changed_ready['completeAudit']=True
+    if not validate(b,spec,old,changed_ready): raise AssertionError('false complete audit accepted')
+    probes.append('seed inventory falsely complete')
+    changed_ready=copy.deepcopy(ready); changed_ready['implementationTickets'][0]['after']=['W0-02']
+    if not validate(b,spec,old,changed_ready): raise AssertionError('ticket cycle accepted')
+    probes.append('implementation ticket cycle')
     result={'status':'ARTIFACT_CONSISTENCY_PASS','blueprintVersion':b['schemaVersion'],
       'disabledWorkflows':len(b['workflows']),'unboundConnections':len(b['connections']),
-      'sourcePolicies':len(b['sourcePolicies']),'plannedNotRunScenarios':len(spec['scenarios']),
+      'sourcePolicies':len(b['sourcePolicies']),
+      'failureFamilies':spec['familyCount'],'capabilityRows':len(ready['capabilityLedger']),'collectorGroups':len(ready['collectorInventory']),'sourcePointerCheckExecuted':bool(opts.repo),'plannedNotRunScenarios':len(spec['scenarios']),
       'negativeIntegrityProbesRejected':len(probes),'probeNames':probes,
       'productStressTestsExecuted':0,'liveProviderActionsExecuted':0,
       'limits':'Artifact consistency only. Does not validate current app implementation, provider support or production readiness.'}

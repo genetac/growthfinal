@@ -1,6 +1,6 @@
 {
   "artifactKind": "proposed-integration-blueprint",
-  "schemaVersion": "proposal-2.0",
+  "schemaVersion": "proposal-3.0",
   "createdOn": "2026-10-25",
   "baselineCatalogVersion": "2026-10-25.1",
   "executionEnabled": false,
@@ -50,7 +50,15 @@
     "EligibilityEvidence",
     "Suppression",
     "BusinessManifest",
-    "DeliveryTask"
+    "DeliveryTask",
+    "FieldFact",
+    "FieldRightsDecision",
+    "CorpusPublication",
+    "EntityMergeSplit",
+    "PrivacyRequest",
+    "RecipientNotice",
+    "DeletionTombstone",
+    "CollectorPolicyDecision"
   ],
   "guards": [
     "business_scope",
@@ -1158,7 +1166,8 @@
       "research-coverage",
       "integration-readiness",
       "delivery-progress"
-    ]
+    ],
+    "sourcePolicyBlock": "Actionable reason and independent permitted input; do not require Google Places or Scout."
   },
   "sources": [
     "https://docs.stripe.com/webhooks",
@@ -1180,18 +1189,30 @@
     "https://render.com/docs/disks",
     "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
     "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
-    "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+    "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+    "https://www.google.com/help/terms_maps/",
+    "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/obligations_en",
+    "https://www.edpb.europa.eu/topics/accountability-and-compliance-tools/data-protection-impact-assessment_en",
+    "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+    "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+    "https://digital-strategy.ec.europa.eu/en/policies/protection-databases",
+    "https://www.linkedin.com/legal/user-agreement",
+    "https://www.rfc-editor.org/rfc/rfc9309.html"
   ],
   "updatedOn": "2026-10-25",
-  "supersedes": "proposal-1.0",
+  "supersedes": "proposal-2.0",
   "standaloneResearchRequiresScout": false,
   "standaloneResearchRequiresGoogleBilling": false,
   "readinessEvidence": {
-    "basis": "saved rc40.7 catalog and guide; current application implementation not re-certified",
+    "basis": "Targeted current-source inspection, not complete re-audit; prior cleanup tests remain historical",
+    "sourceCommit": "0e4bce8d883fb639619c3e6815e795897032940f",
     "productTestsExecutedThisRevision": false,
     "liveSourceBusinessScanExecuted": false,
     "externalEffectsExecuted": false,
-    "artifactValidationOnly": true
+    "artifactValidationOnly": true,
+    "capabilityInventoryComplete": false,
+    "collectorInventoryComplete": false,
+    "releaseCertified": false
   },
   "dataAuthority": {
     "businessFacts": "owner-approved business profile with observations separately retained",
@@ -1323,6 +1344,51 @@
       "retention": "not used by blueprint",
       "redistribution": "not authorized by this blueprint",
       "fieldPolicy": "no systematic POI download or generic resale use of public endpoint"
+    },
+    {
+      "id": "google-ui-review",
+      "source": "Google Search/Maps consumer UI",
+      "access": "manual-or-link-only",
+      "metadataState": "review-required-before-automation",
+      "adapterVerified": false,
+      "credentialsRequired": false,
+      "defaultDeny": true,
+      "automationAllowed": false,
+      "allowedPurpose": [],
+      "retention": "private bounded source-specific policy; no blanket recording permission",
+      "redistribution": "deny without affirmative field rights",
+      "fieldPolicy": "Manual review only pending exact terms; user assistance does not license extraction. No unattended search/detail/peer collection or corpus/API publication.",
+      "attributionRequired": true
+    },
+    {
+      "id": "rekvizitai-manual",
+      "source": "rekvizitai.lt",
+      "access": "manual-or-link-only",
+      "metadataState": "review-required-before-automation",
+      "adapterVerified": false,
+      "credentialsRequired": false,
+      "defaultDeny": true,
+      "automationAllowed": false,
+      "allowedPurpose": [],
+      "retention": "private bounded source-specific policy; no blanket recording permission",
+      "redistribution": "deny without affirmative field rights",
+      "fieldPolicy": "Manual link only without individually reviewed automation permission. Prefer reviewed JAR for legal identity; do not promise owners or personal phones.",
+      "attributionRequired": true
+    },
+    {
+      "id": "social-profile-links",
+      "source": "URLs from approved business site or owner",
+      "access": "manual-or-link-only",
+      "metadataState": "review-required-before-automation",
+      "adapterVerified": false,
+      "credentialsRequired": false,
+      "defaultDeny": true,
+      "automationAllowed": false,
+      "allowedPurpose": [],
+      "retention": "private bounded source-specific policy; no blanket recording permission",
+      "redistribution": "deny without affirmative field rights",
+      "fieldPolicy": "Record sourced URL and role only. No automatic profile fetching. APIs require owner authority and provider permission.",
+      "attributionRequired": true
     }
   ],
   "evidenceContract": {
@@ -1381,7 +1447,8 @@
       "extractorVersion",
       "contentHash"
     ],
-    "publicExport": "each field and derivative requires affirmative rights decision; private records denied by default"
+    "publicExport": "each field and derivative requires affirmative rights decision; private records denied by default",
+    "fieldHistory": "Effective time and system-recorded time separate; unknown effective dates remain null; retention/erasure policy still applies."
   },
   "identityContract": {
     "candidateStageMayPrecedeConfirmation": true,
@@ -1408,7 +1475,7 @@
     "minimumCandidateInputs": "owner-supplied details OR reviewed source candidate; no compulsory JAR/Maps dependency"
   },
   "collectionProfile": {
-    "id": "bounded-public-v1-proposed",
+    "id": "bounded-public-v2-proposed",
     "implemented": false,
     "maxHtmlPages": 25,
     "maxDepth": 3,
@@ -1437,7 +1504,62 @@
     "robotsRequired": true,
     "bypassAccessControls": false,
     "blockedBehavior": "publish partial evidence and require explicit retry; do not cycle evasion paths",
-    "deadlineBehavior": "abort bounded work and retain truthful partial results"
+    "deadlineBehavior": "abort bounded work and retain truthful partial results",
+    "stealthEnabled": false,
+    "proxyRotationEnabled": false,
+    "captchaSolvingEnabled": false,
+    "fingerprintSpoofingEnabled": false,
+    "unknownSourceBehavior": "disabled-until-reviewed-policy",
+    "renderEscalation": {
+      "requiredStatus": 200,
+      "requiresContentReason": true,
+      "afterAccessDenialAllowed": false,
+      "subresourcesUseSamePolicy": true
+    },
+    "robots": {
+      "productToken": "GrowthOSBot",
+      "userAgentTemplate": "GrowthOSBot/1.0 (+<operator-verified-https-bot-info-url>)",
+      "productionContactConfigured": false,
+      "unreachableBehavior": "complete-disallow",
+      "missing404Or410": "may-proceed-only-if-source-policy-allows",
+      "authDeniedOr429": "pause-under-stricter-product-policy",
+      "normalCacheMaxSeconds": 86400,
+      "unreachableException": "RFC permits older cached copy; product denies without reviewed usable policy",
+      "minimumParserCapacityBytes": 512000,
+      "ambiguousOrTruncatedBehavior": "blocked-never-implicit-allow",
+      "crawlDelay": "nonstandard supported product extension; stricter delay wins"
+    },
+    "politeness": {
+      "sharedOriginScheduler": true,
+      "maxInFlightPerOrigin": 1,
+      "minGapMs": 1000,
+      "conditionalRequests": true,
+      "retryAfterRequired": true,
+      "domainOptOutCheckedBeforeDispatch": true,
+      "thirdPartyFormSubmissionAllowed": false,
+      "loginAreaAllowed": false
+    },
+    "fetchProvenanceRequired": [
+      "userAgent",
+      "robotsUrl",
+      "robotsHttpStatus",
+      "robotsDecision",
+      "robotsRuleDigest",
+      "robotsCheckedAt",
+      "sourcePolicyRef",
+      "sourcePolicyVersion",
+      "httpStatus",
+      "requestedUrl",
+      "finalUrl",
+      "redirectChain",
+      "observedAt",
+      "transport",
+      "methodVersion",
+      "collectionProfileVersion",
+      "contentHash",
+      "permissionBasis",
+      "retentionDecision"
+    ]
   },
   "metricContract": {
     "required": [
@@ -1546,7 +1668,8 @@
     "recheckAtDispatch": true,
     "reimportCanClearSuppression": false,
     "suppressionRetention": "minimal necessary evidence under approved policy",
-    "consentWorkflowExamples": "Sender example remains opted-in-only; alternate eligibility policies need independent validation"
+    "consentWorkflowExamples": "Sender example remains opted-in-only; alternate eligibility policies need independent validation",
+    "ltAddendumResolution": "April22 2026 change corroborated using current VDAI guidance/FAQ; exact subscriber class, purpose, objections, GDPR and provider rules remain separate. Sole traders are not automatically legal entities."
   },
   "deliveryContract": {
     "manifest": [
@@ -1606,8 +1729,16 @@
       "data-quality-benchmark",
       "cost-load-benchmark",
       "tenant-isolation",
-      "operated-support"
-    ]
+      "operated-support",
+      "basis-notices-review",
+      "database-rights-review",
+      "recipient-correction-deletion",
+      "bitemporal-merge-split-proof",
+      "separate-publication-credentials"
+    ],
+    "corpusContractRef": "corpusContract",
+    "privacyContractRef": "privacyContract",
+    "publishedPersonalContactsAllowedByDefault": false
   },
   "internalCapabilities": [
     "growth.ads.brief.validate",
@@ -1636,39 +1767,48 @@
   "implementationWaves": [
     {
       "id": "P0",
-      "name": "source-and-capability-alignment"
+      "name": "source-and-capability-alignment",
+      "gate": "complete-current-reconciliation"
     },
     {
       "id": "P1",
-      "name": "evidence-identity-and-policy"
+      "name": "evidence-identity-and-policy",
+      "gate": "early-revenue-scope"
     },
     {
       "id": "P2",
-      "name": "standalone-useful-audit"
+      "name": "standalone-useful-audit",
+      "gate": "early-revenue-scope"
     },
     {
       "id": "P3",
-      "name": "ingestion-evaluation-and-cost"
+      "name": "ingestion-evaluation-and-cost",
+      "gate": "early-revenue-scope"
     },
     {
       "id": "P4",
-      "name": "approved-client-delivery"
+      "name": "approved-client-delivery",
+      "gate": "early-revenue-scope"
     },
     {
       "id": "P5",
-      "name": "scoped-operational-actions"
+      "name": "scoped-operational-actions",
+      "gate": "paid-pilot-and-independent-capability-acceptance"
     },
     {
       "id": "P6",
-      "name": "voice-booking-and-ads"
+      "name": "voice-booking-and-ads",
+      "gate": "paid-pilot-and-independent-capability-acceptance"
     },
     {
       "id": "P7",
-      "name": "industry-operations"
+      "name": "industry-operations",
+      "gate": "paid-pilot-and-independent-capability-acceptance"
     },
     {
       "id": "P8",
-      "name": "saas-and-api"
+      "name": "saas-and-api",
+      "gate": "paid-pilot-and-independent-capability-acceptance"
     }
   ],
   "workflowPhases": {
@@ -1691,5 +1831,126 @@
     "legalStatusIsOperatingActivity": false,
     "ownerPhoneGuaranteed": false,
     "researchDoesNotRequireAllSources": true
-  }
+  },
+  "corpusContract": {
+    "implementationState": "proposed",
+    "implemented": false,
+    "privateStoreAndPublicCorpusPhysicallySeparated": true,
+    "separateStorageRolesCredentialsAndKeys": true,
+    "privateToPublicDirectWriteAllowed": false,
+    "promotionRequires": [
+      "affirmative-field-source-rights",
+      "purpose-personal-data-review",
+      "attribution",
+      "retention-expiry",
+      "correction-deletion-lineage",
+      "publication-receipt"
+    ],
+    "initialSources": [
+      "reviewed-open-license-fields",
+      "owner-granted-fields-after-rights-review",
+      "independently-collected-permitted-facts-after-rights-review"
+    ],
+    "privateOnly": [
+      "CRM",
+      "client-files",
+      "transcripts",
+      "Google-UI-observations",
+      "restricted-provider-observations",
+      "raw-page-snapshots"
+    ],
+    "derivedRights": "Denials propagate through full source lineage; aggregation, paraphrasing, hashing or AI cannot grant rights.",
+    "rawPagesPubliclyRedistributed": false,
+    "rawPageRetention": "necessary, private, bounded, source-authorized",
+    "bitemporalFields": [
+      "validFrom",
+      "validTo",
+      "recordedFrom",
+      "recordedTo"
+    ],
+    "observedAtIsValidFrom": false,
+    "unknownEffectiveDateAllowed": true,
+    "legalEntityKey": "jurisdiction+registry+code; brand/location/domain IDs distinct",
+    "nameOnlyMergeAllowed": false,
+    "mergeSplitHistoryRequired": true,
+    "erasureOverridesHistoryUnlessExceptionReviewed": true,
+    "downstreamCorrectionDeletion": [
+      "rebuild-projections-caches",
+      "revoke-stale-publications",
+      "notify-recipients-where-required",
+      "record-acknowledgment-or-exception",
+      "apply-tombstones-before-restored-data-is-served"
+    ]
+  },
+  "privacyContract": {
+    "implementationState": "proposed",
+    "publicBusinessDataMayBePersonal": true,
+    "lawfulBasisPerPurposeRequired": true,
+    "liaWhenRelyingOnLegitimateInterests": true,
+    "article14": {
+      "earliestTrigger": [
+        "within-one-month",
+        "first-communication-if-earlier",
+        "first-disclosure-if-earlier"
+      ],
+      "exceptionsRequireDocumentedReview": true,
+      "thisPlanSendsNotices": false
+    },
+    "dpia": {
+      "screenBeforeProcessing": true,
+      "requiredWhenLikelyHighRiskOrApplicableList": true,
+      "largeDatabaseAloneIsAutomaticRule": false
+    },
+    "controls": [
+      "controller-processor-allocation",
+      "records-of-processing-assessment",
+      "minimization-retention",
+      "correction-erasure-objection",
+      "recipient-lineage",
+      "marketing-suppression",
+      "public-bot-privacy-information"
+    ],
+    "businessRemovalIsIdenticalToGdprRight": false,
+    "unknownRightsDecision": "hold-affected-processing-or-publication-for-review"
+  },
+  "voiceTransparency": {
+    "implementationState": "proposed",
+    "discloseAiAtFirstInteraction": true,
+    "hardLaunchRequirement": true,
+    "silentHumanImpersonationAllowed": false,
+    "disclosureIsRecordingPermission": false,
+    "recordingTranscriptRetentionRequiresSeparateReview": true,
+    "recordingConsentUniversallyAssumedRequired": false
+  },
+  "commercialLaunchContract": {
+    "currentStage": "planning-not-release-certified",
+    "stageOrder": [
+      "internal",
+      "supervised-paid-pilot",
+      "repeatable-agency",
+      "selected-operations",
+      "public-saas-api"
+    ],
+    "earlyRevenueWaves": [
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "laterWavesRequirePaidPilotEvidence": [
+      "P5",
+      "P6",
+      "P7",
+      "P8"
+    ],
+    "earlySharedContractDesignAllowed": true,
+    "paidPilotReceiptExists": false,
+    "twoUnrelatedDeliveriesVerified": false,
+    "publicLaunchEnabled": false,
+    "fullScanMeans": "Completed applicable agreed profile with explicit missing evidence; not every possible API connected.",
+    "externalEffectsAuthorizedByThisArtifact": false,
+    "executionReadinessRef": "execution-readiness.json"
+  },
+  "reconciliationRef": "execution-readiness.json"
 }

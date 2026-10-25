@@ -1,8 +1,8 @@
 # Growth OS — unified intelligence, delivery and automation plan
 
-Planning version 2.0 · 25 October 2026 · Proposed implementation specification
+Planning version 3.0 · 25 October 2026 · Proposed implementation and commercial-readiness specification
 
-This revision combines the previous integration master plan and disabled blueprint with the self-owned discovery, enrichment, website-audit and outreach-readiness engine. It supersedes version 1's implementation sequence: research quality comes first; operational writes still require shared authorization and execution controls.
+This revision merges the v2 plan with the supplied review/addendum and a targeted inspection of current Growth OS source. It supersedes v2 as the implementation order while preserving its eight workflow effect contracts. The original supplied review is included unchanged in the downloadable kit as a non-operative input; this plan resolves its older-code assertions and legal overstatements. Research quality and one delivered paid service come first; consequential writes retain explicit authority.
 
 Build one accountable workspace to find opportunities, prove problems, sell appropriate services, deliver them and measure what happened. The defensible asset is a permitted, dated evidence corpus plus reliable implementation and support. Additional integrations matter when their actual daily workflows work.
 
@@ -16,6 +16,14 @@ Build one accountable workspace to find opportunities, prove problems, sell appr
 6. Research, paid implementation and managed operation have separate permissions, completion criteria and cost accounting.
 
 The first commercial version can be an agency engine where a person reviews exceptions and delivers work. A public intelligence API and wider self-service marketplace follow proven data rights, quality, isolation, costs and support capacity.
+
+### First commercial target
+
+The first product is a supervised research-to-delivery service: a user supplies a business/approved URL or reviewed candidate, confirms identity, receives a bounded source-linked audit, selects relevant services, reviews an exact priced scope and receives a verified supported delivery. Growth OS can present this as one clean workspace. A person can review exceptions and perform explicitly disclosed manual delivery steps while automation matures.
+
+Start with restaurant/local-service pilots in Lithuania. Keep Alma Chaab's demo as a demonstration, never as another client's identity or selected scope. A free snapshot should explain useful observed findings and offer appropriate paid work without hiding missing evidence or promising guaranteed rankings. “Complete” means the agreed applicable research profile completed with its limitations, not every API or catalog integration connected.
+
+Success is one authorized pilot delivered, then two unrelated paid deliveries with measured quality, cost, human effort and recovery. Public SaaS, a resold database/API, voice, advertising and industry operations have separate launch gates. Design shared authorization, rights and event contracts early; open later products only after paid-pilot evidence and their own acceptance.
 
 ## 2. Corrections to the supplied proposal
 
@@ -36,7 +44,11 @@ The first commercial version can be an agency engine where a person reviews exce
 
 The current saved rc40.7 catalog and implementation guide document 61 solution areas, nine categories, 12 industry starters, client solution/provider choices, interactive exports, agency service-request handoff and imported Node/PHP runtime foundations. Sender is a bounded encrypted workspace-admin account-read check, not campaign execution. These documents were read for this revision.
 
-This task does not re-audit the complete current application source or rerun its application/browser tests. Earlier results remain historical. The available physical checkout was older than the documented rc40.7 release; do not use it to certify current implementation state. First synchronize the authoritative latest source and map proposed capabilities to code and tests.
+The authoritative private application remote is https://github.com/genetac/growthfinal, branch main. Source baseline inspected for this revision: 0e4bce8d883fb639619c3e6815e795897032940f, application 1.0.0-rc.40.7-solutions. The older GROWTHOSS tree and hosted Site are separate; do not overlay their histories or deploy from this plan.
+
+The companion [execution-readiness.json](execution-readiness.json) contains 16 seed capability mappings, eight collector groups, 89 statically detected network-surface candidate files and 12 ordered implementation tickets. File fingerprints and source/test pointers bind observations to this baseline. This is targeted reconciliation, not a complete system audit. Its completeness and release-certified flags remain false. “Partial” means relevant code was found, not that every acceptance behavior is correct.
+
+The previous cleanup validation recorded 726 passed, zero failed and two historical-fixture skips; runtime/test implementations were preserved. Those results were not rerun as application tests in this planning task. Hosted CI still reported startup_failure before jobs began. A passed artifact validator cannot close this gate. Before implementation, inspect current repository AGENTS.md and the current docs index. The addendum's MASTER-PROGRAM.md path is not assumed to exist after cleanup.
 
 Preserve working features through compatibility adapters. A catalog entry, available source, configured credential, passing fixture and live client deployment are different readiness levels.
 
@@ -101,6 +113,24 @@ Proposed freshness defaults, overridden by stricter source rules: technical chec
 
 Private client records, transcripts and outcomes do not enter public or cross-client caches by default. A future intelligence API filters rights per field, including derivatives; an open field cannot authorize exporting an entire mixed-source record.
 
+### Corpus, personal data and rights lifecycle
+
+The database/API ambition needs a separate publication boundary from day one. **Product design:** use distinct private storage and a redistributable corpus with separate database roles, credentials, keys and service boundaries. A narrowly authorized publisher can copy only individually approved fields. CRM, transcripts, client files, restricted provider observations, Google UI observations and raw pages stay private. A shared table label or an API response filter alone is insufficient.
+
+Initial corpus sources are reviewed open-license fields, owner-granted fields with checked authority and independently collected permitted business facts. Website publication or an owner's upload does not itself grant redistribution rights. Review directory/database rights as well as copyright, terms, privacy and attribution; public individual facts do not settle database extraction rights [S27]. Restricted evidence cannot become public through aggregation, hashing, normalization or AI rewriting. Derivatives inherit source lineage and restrictions.
+
+Private page snapshots are necessary, source-permitted, bounded artifacts with expiry, never a public mirror. Hashes may still be identifying/linkable. Retention rules cover indexes, caches, embeddings, reports, backups and downstream recipients. Corrections produce evidence records; reviewed erasure/objection decisions remove or restrict affected projections. Record recipient notifications where required and their outcomes. Do not promise to recall copies outside the system. Restore/reimport must apply deletion and suppression tombstones before exposure or dispatch.
+
+**Legal review gate:** named owners, sole traders and personal business contact details can be personal data. Record purpose, appropriate basis and controller/processor role; assess legitimate interests when relying on that basis. For indirect collection, plan the applicable Article14 information deadline by the earliest relevant trigger: one month, first communication or first disclosure; exceptions need documented review [S23]. Screen DPIA requirements before processing: likely high risk and applicable authority lists matter, not merely the label “database” [S24]. Keep minimization, retention, request handling and processing records under the reviewed operating policy. This plan authorizes no notices or campaigns.
+
+Publish crawler identity/purpose, contact and correction/opt-out routes on a real operator-controlled URL. Separate a voluntary business opt-out policy from applicable personal-data rights and source license decisions. Every request has a scoped identity check, owner, deadline and resolution; do not require disproportionate personal proof or expose another person's data.
+
+### Queryable, correctable history
+
+A FieldFact binds stable subject/field, source, evidence, rights decision and method version to effective-time intervals (validFrom/validTo) and system-recorded intervals (recordedFrom/recordedTo). observedAt remains a separate observation timestamp. Unknown effective dates stay null; do not fabricate the date a fact became true. As-of queries use only permitted retained records; lawful erasure can override historical retention unless an exception is reviewed.
+
+Legal entities use jurisdiction + registry + company code. Brand, branch/location, domain and person/contact retain separate stable identifiers. Merge and split require explicit evidence, a decision event and reversible lineage; names, shared phones or ratings alone never authorize merging. Ownership/management claims require their own sourced role evidence. Rights changes must rebuild affected public/private read models without reviving suppressed facts.
+
 ## 6. Canonical records and confirmation
 
 One versioned **Business Manifest** binds confirmed identity/location/goals, selected solutions, prices/deliverables/exclusions, runtime, account mappings, workflow versions, autonomy, budgets and acceptance.
@@ -141,6 +171,28 @@ Preserve raw source text separately from normalization. Use an evidenced country
 | Retries | At most three eligible transient attempts, jitter/backoff/Retry-After; no repeated automatic blocked-source attempts |
 
 Bound sitemap expansion, decompression, browser requests, CPU/RAM and file types too. These limits are design defaults, not demonstrated capacity. Apply RFC 9309 plus stricter product/source policy [S14]. Enforce network egress and destination/IP validation for redirects, subresources and DNS changes; deny private, loopback, link-local and metadata targets [S15]. Private-site audits require a separately authorized worker. Keep browser sandboxing and non-root execution.
+
+### Current collector repairs, before feature expansion
+
+Source inspection confirms relevant issues still present in the current tree. These are **unfixed observations and required repairs**, not changes delivered by this planning package:
+
+| Area | Current evidence | Required acceptance |
+| --- | --- | --- |
+| S1 | Python server imports StealthyFetcher and accepts useStealth | Remove selectable stealth, captcha solving, proxy/fingerprint evasion; reject unsupported options before dispatch. |
+| S2 | fetch_page catches errors and calls DynamicFetcher | Render only an eligible successful200 with a content reason; denial/challenge/rate limit never triggers escalation. |
+| S3 | robots_allowed returns true on retrieval errors/exceptions | Distinguish missing robots from unreachable; never fail open on server/network errors. |
+| S4 | Python and Node transports identify differently; no common configured contact | One GrowthOSBot product token for non-browser crawling, verified bot-info URL, shared opt-out check; browser UI is a separately classified surface. |
+| S5 | Maps collector navigates search/detail pages; confirmed jobs can automatically collect peers | Gate automated consumer-UI extraction. Manual viewing is not a license exception; terms, storage and use still need review [S28]. Preserve permitted owner/import paths. |
+| S6 | Older extension includes rekvizitai lookup modes | Manual directory links until individually reviewed automation permission; JAR is the narrower legal-identity alternative, not an owner-phone replacement. |
+| S7 | Social links/content are separate potential collection surfaces | Extract sourced link and role only; no default profile crawl. Official API use needs owner authority and provider terms. LinkedIn's agreement restricts scraping [S29]. |
+| S8 | Guarded helpers coexist with direct Scrapling/render paths and auxiliary probes | Revalidate actual connections, redirects and subresources; share source policy, origin pacing, budgets, deadlines and opt-outs for sitemap/assets/link probes too. |
+| S9 | Existing Node public adapter returns a reduced response-header set | Retain policy/cache headers and fetch provenance, conditional validators, HTTP status/final URL and decision versions; missing evidence cannot silently pass. |
+
+RFC9309 distinguishes4xx unavailable robots (crawling may be permitted) from server/network-unreachable robots (assume disallow). It ordinarily recommends cache use no longer than24h, with an unreachable exception. Its parser minimum is500KiB. These distinctions do not grant access authorization [S14]. **Stricter product rules:** pause on401/403/429/challenges; block ambiguous/truncated policies; honor supported Crawl-delay as a nonstandard extension, at least one-second origin gap, Retry-After and stricter source limits. Source rights can deny even when robots allows.
+
+Use a shared origin scheduler across concurrent jobs, transports, retries and probes; an individual loop sleep cannot establish global pacing. Forward ETag/Last-Modified, Retry-After, X-Robots-Tag and necessary provenance headers. Conditional304 results can reuse only retained authorized evidence. Indexing/retention decisions honor relevant robots directives under the product policy. No third-party login areas or form submissions; owned-site conversion tests require explicit scope.
+
+Every eligible observation records UA, requested/final URLs, redirect chain, status, time, transport/version, robots decision/source/check time/digest, policy version, permission basis, content hash and retention decision. No collector without a reviewed policy can dispatch. The blueprint specifies the target; current enforcement still needs implementation and red-first tests.
 
 Each finding has rule version, evidence, observed condition/URLs, confidence basis, severity, suggested fix and acceptance test. Distinguish defects from recommendations. Missing FAQ, a particular word count, multiple H1s, copyright year or schema absence are not universal ranking failures. Validate purpose-appropriate structure and markup against visible approved facts. Avoid empty mass-produced city pages.
 
@@ -264,7 +316,7 @@ Keep impressions, clicks, provider conversions, website enquiries, qualified lea
 
 Place the user's own voice agent behind the same business-scoped tools, receipts and human queue. Begin with inbound reception and staff fallback. Owning the agent does not remove number/media transport/routing/usage costs.
 
-Test Lithuanian/selected languages, accents/noise, interruptions, turn latency, silence/dropouts, private questions, incorrect prices, availability conflicts, time zones/DST, call transfer and emergency-routing behavior. Agree disclosure/recording/transcript/retention for the actual deployment. Keep outbound marketing and sensitive tasks separate until policy and provider capabilities are verified.
+Test Lithuanian/selected languages, accents/noise, interruptions, turn latency, silence/dropouts, private questions, incorrect prices, availability conflicts, time zones/DST, call transfer and emergency-routing behavior. Make clear AI identification at the first interaction a hard product launch prerequisite, with an accessible script and a saved versioned configuration. Article50 addresses direct AI interaction transparency and Article113 gives the general2August2026 application date; review exact roles/exceptions and any current amendment for this deployment [S25–S26]. Separately review recording, transcript processing, notice/consent requirements where applicable and retention. AI disclosure is not recording permission; do not assume a universal recording-consent rule. Keep outbound marketing and sensitive tasks separate until policy and provider capabilities are verified.
 
 ## 14. CRM and outreach readiness
 
@@ -340,12 +392,24 @@ Compare competitors on matched country/category, verified fields, freshness, rig
 
 Offers can progress from useful free snapshot → deeper evidence audit → scoped implementation → monitoring/managed workflows → rights-filtered API. Initially route service orders to the operator with clear staffed hours, capacity, responsibilities and response targets; a one-hour contact target is not an unstaffed guarantee.
 
+### What “ready to serve” requires
+
+| Release stage | Exit evidence |
+| --- | --- |
+| Internal engine | Complete current capability/collector ledger; targeted repairs; identity-to-permitted-dossier path, bounded failures and usable next actions. |
+| Supervised paid pilot | Exact client, approved service scope, price revision, supported runtime, staging/client acceptance, operator handoff and recovery; separately authorized real delivery. |
+| Repeatable agency service | Two unrelated paid deliveries, measured quality/cost/operator effort, source/tenant isolation, truthful staffed support and demonstrated restore/rollback. |
+| Selected operational automation | Paid-pilot evidence plus each provider's scoped account, capabilities, fresh approvals/eligibility, budget, effects/receipts/reconciliation and human fallback. |
+| Public SaaS / data API | Separate publication store, field/derivative rights, personal-data/request/recipient lifecycle, billing/quota/abuse/isolation/load/cost and operated support. |
+
+All five stages are currently **not certified** by this plan. Agency delivery does not require building payroll, POS, memberships or a public database first. A supervised pilot can use disclosed manual work; unsupported automation must remain visibly unavailable. No service advertises every runtime or a one-hour response without acceptance/staffing evidence. Required checks and critical findings for the advertised scope cannot be waived by a high aggregate test count.
+
 ## 18. Implementation waves
 
 | Wave | Delivery | Exit evidence |
 | --- | --- | --- |
-| 0 | Sync authoritative source; capability/endpoints/jobs/settings/runtime inventory | Implemented/tested/missing ledger and reproducible baseline |
-| 1 | Source/evidence policy, brand/legal/location, domain roles, confirmation/activity and isolation | Wrong-match, role and rights gates pass; confirmation schedules research |
+| 0 | Use growthfinal/main; complete capability/collector/endpoint/settings/runtime reconciliation; repair S1–S4/S8–S9 before additions | Existing code/tests/receipts mapped; restrictive source defaults; actual-transport policy/egress regression proof and reproducible baseline |
+| 1 | Source/evidence/field-rights policy; private/corpus boundary and privacy lifecycle; reuse brand/legal/location, domain-role and confirmation/activity code | Wrong-match, role and rights gates pass; confirmation schedules research |
 | 2 | Standalone bounded HTTP audit, optional browser/Lighthouse, contacts/socials, rules/scores/local keywords and compact dossier | Google-free start-to-report journey, partial failure recovery and source-linked findings |
 | 3 | JAR incremental ingestion, cache/freshness/monitoring, golden corpus and quality/cost/load dashboard | Checkpoint/schema/deletion paths pass; held-out results and operating costs measured |
 | 4 | Price/deliverable manifest, exact client order, staging repair/generation, approvals/verification/rollback | Two unrelated businesses delivered using shared contracts; Node/PHP supported paths pass |
@@ -354,22 +418,21 @@ Offers can progress from useful free snapshot → deeper evidence audit → scop
 | 7 | Selected commerce/POS/accounting, memberships/classes/mobile, staff/payroll/devices | Actual industry/country/device/runtime acceptance and restore |
 | 8 | Public SaaS/API, scoped keys, field rights, async jobs, metering/billing/export/deletion and support | Isolation, abuse/load/cost controls, restore and customer lifecycle proof |
 
-Design the common event/action contract during waves 1–2. Use a durable minimal research runner; full consequential-write dispatch must pass before relevant delivery/operational actions. Avoid building a disposable crawler that cannot join the delivery engine.
+Waves0–4 are the early-revenue path. Start with one supervised authorized paid pilot; prove repeatability on two unrelated clients before expanding operational products. Waves5–8 open only with paid-pilot evidence and each separate provider/industry acceptance. This does not delay designing the shared contracts, privacy boundaries or authorization controls required by early delivery.
 
-First implementation tickets:
+Design the common event/action contract during waves1–2. Use a durable minimal research runner; full consequential-write dispatch must pass before relevant delivery/operational actions. Avoid building a disposable crawler that cannot join the delivery engine.
 
-1. Sync latest source and create capability ledger.
-2. Add source policies, observations/artifacts, freshness and field-level export rules.
-3. Add legal/brand/location, website roles and durable confirmation event.
-4. Connect confirmation to one bounded standalone audit with resumable progress.
-5. Add evidence-backed rules, coverage-aware scores and plain-language findings.
-6. Bind keyword city/radius and social/ordering roles in all reports/exports.
-7. Add selected lab measurements and monitored/versioned source ingestion.
-8. Evaluate corpus and failure/load targets before expanding claims.
-9. Bind findings, real services/prices, runtime modules and acceptance in one manifest.
-10. Add scoped provider ownership, action authorization and reconciliation.
-11. Prove CRM/handoff and own inbound voice/booking on a real authorized pilot.
-12. Expand advertising, commerce/finance and industry adapters through their gates.
+The canonical executable backlog is the 12-ticket dependency graph in [execution-readiness.json](execution-readiness.json), beginning W0-01 and W0-02. Every ticket is not-started. It replaces vague “rewrite everything” work:
+
+1. Complete current code/test/receipt and collector reconciliation; establish the actual baseline and investigate the hosted CI startup failure.
+2. Write failing controlled collector tests, then repair S1–S4/S8–S9 on all actual transports and probes.
+3. Add explicit restrictive policies for Google UI, directory and social sources; preserve Google-free inputs and separate private/corpus publication.
+4. Reconnect existing confirmation/revisions/jobs, then prove one bounded audit into the compact dossier.
+5. Align geography, honest coverage, selected90day plan, price/order and HTML/JSON exports.
+6. Evaluate permitted ingestion, quality/cost/load and supported Node/PHP delivery with recovery.
+7. Deliver supervised pilots, then expand one operational connector/voice/ads/API capability at a time through its own gates.
+
+Use current repository AGENTS.md and docs index, not obsolete program paths. Do not weaken tests, replace recorded observations with synthetic success, reset migrations, overwrite client facts/secrets, merge on names, expand live spend or publish merely to satisfy a gate. Mark blocked checks honestly. The supplied review is evidence to reconcile, never authority to bypass these boundaries.
 
 ## 19. Later API and long-term advantage
 
@@ -381,17 +444,17 @@ The durable advantage is accurate local identity, permitted historical changes, 
 
 ## 20. Deliverables and executed work
 
-This is the unified implementation/operating specification. Blueprint v2 extends the three previous workflow drafts with research, delivery, advertising and membership drafts, source/metric contracts and release gates. All accounts are unbound; all workflows disabled; current-app import/execution support is explicitly false.
+This is the version3 unified implementation/operating specification. Eight workflow drafts and seven connection drafts remain disabled/unbound; current-app import/execution support is false. Ten source-policy descriptors include explicit restrictive Google UI/directory/social entries. Full current capability and collector inventory, all runtime repairs and commercial release acceptance remain incomplete.
 
-The companion stress-test JSON contains 84 planned, unexecuted scenarios across 14 failure families. Local artifact validation checks JSON, references/IDs, workflow acyclicity, disabled execution, guards, phase/test mappings, scoring weights and prior workflow preservation. That validation cannot establish implementation or runtime correctness.
+The stress JSON now has112 planned scenarios across17 failure families: the original84 remain unchanged, with28 added collector, corpus/privacy and commercial-readiness cases. All are not-run. The included standard-library validator checks artifact references/graphs, disabled execution, source/corpus/privacy/voice gates and preservation of all eight prior v2 workflows. It rejects deliberately invalid contract mutations. Its generated result states exact counts; it is neither JSON Schema nor product certification.
 
-Executed artifact checks passed: eight disabled workflow graphs, seven unbound connection drafts, seven source-policy descriptors, all scenario/phase references and preservation of the previous three workflow definitions. Ten deliberately invalid blueprint mutations were rejected by the local consistency validator. This was not JSON Schema certification or application testing.
+This revision executed source inspection, primary-source review and local artifact checks only. No application/browser/live-source stress test, business scan, account connection, message, call, ad, payment or website deployment was executed. Prior cleanup results remain explicitly historical.
 
-No live business scan, account connection, message, call, ad activation, payment, website deployment or new production stress test occurred in this planning revision. Source verification and artifact consistency checks are separate from product certification.
+The historical folder name integration-plan-v2 is a stable compatibility path in the repository; the internal planning schema/version is3.0. Do not maintain a second copied “current” plan in a new version folder. The download kit includes this current plan, the original review input, a concise reading guide and the current validator/result.
 
-## 21. Primary sources checked on 25 October 2026
+## 21. Primary sources and review scope — 25 October 2026
 
-Source summaries are narrow; architectural choices, limits and targets are design judgments. Recheck terms/capabilities during implementation.
+SourcesS01–S22 were recorded in v2; this revision revisited S02/S08/S14 and added S23–S29. Other earlier citations are retained, not represented as newly rechecked. Source summaries are narrow; architecture, limits, product restrictions and targets are design judgments. Recheck exact terms/capabilities at implementation.
 
 - [S01] Google Search Console, free service/requirements: https://support.google.com/webmasters/answer/9128668?hl=en ; ownership: https://support.google.com/webmasters/answer/9008080?hl=en
 - [S02] Public JAR dataset 1484: https://data.gov.lt/datasets/1484/ ; linked feed: https://get.data.gov.lt/datasets/gov/rc/jar/iregistruoti/JuridinisAsmuo
@@ -416,4 +479,27 @@ Source summaries are narrow; architectural choices, limits and targets are desig
 - [S21] Google Ads spending limits: https://support.google.com/google-ads/answer/10486637?hl=en
 - [S22] n8n licensing: https://docs.n8n.io/n8n-community-license/community-license/license-faq
 
-Project baseline: current saved Growth-OS-All-in-One-Catalog.md and Growth-OS-rc40.7-Implementation-Guide.md, read for this revision. The prior generated image remains a concept; its visual connections and the reference's prices do not certify functionality or value.
+- [S23] European Commission, information duties, privacy by design and related operating obligations: https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/obligations_en
+- [S24] EDPB, DPIA high-risk trigger and authority lists: https://www.edpb.europa.eu/topics/accountability-and-compliance-tools/data-protection-impact-assessment_en
+- [S25] European Commission AI Act Service Desk, Article50: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+- [S26] AI Act Article113/application: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+- [S27] European Commission, database protection and independent database rights: https://digital-strategy.ec.europa.eu/en/policies/protection-databases
+- [S28] Google Maps consumer terms, observed revision27January2026: https://www.google.com/help/terms_maps/
+- [S29] LinkedIn agreement, section8.2: https://www.linkedin.com/legal/user-agreement
+
+S08 is independently corroborated: VDAI's19May2026 announcement and linked FAQ identify the22April2026 change. The addendum's uncertainty is resolved at that general-policy level; no specific campaign is approved. GDPR/EU-Lex direct pages and Meta's terms endpoint did not supply usable text in this review; use the retrieved Commission/EDPB guidance for the scoped summaries and re-review any exact provider/processing deployment. Product-default link-only social policy does not depend on claiming every platform has identical terms.
+
+## 22. Review disposition and implementation handoff
+
+| Supplied review item | Merged decision |
+| --- | --- |
+| Reuse A–C+/Master Program and existing tests | Accepted as reconciliation requirement. Current seed points to concrete code/tests; older program names, locale packs, MEASURE_FIRST and MCP assertions stay unverified until mapped. |
+| One private authoritative remote | growthfinal/main at the stated baseline; existing GitHub source and hosted runtime distinguished. |
+| Focus the solo operator on revenue | Waves0–4 and supervised delivery first; later operational products separately gated. |
+| Voice disclosure | Hard first-interaction product requirement, with separate recording/privacy review. |
+| GDPR/database lifecycle | Added basis, notice/DPIA screening, rights/recipient handling, separate corpus publisher and bitemporal identity/corrections; no automatic blanket legal conclusions. |
+| S1–S9 | Targeted current observations plus red-first acceptance. Google/manual viewing alone is not permission; no mandatory Places or extension substitution. |
+| Extra Markdown inventories | One linked execution-readiness.json avoids report proliferation after cleanup. Finish its incomplete inventories before declaring wave0 done. |
+| Full gate green | Applicable actual runtime/acceptance gates and hosted CI must be evidenced. Artifact validation or fixture totals cannot substitute. |
+
+Implementation handoff: read this plan, execution-readiness.json and current AGENTS.md. Execute W0-01, then W0-02. Map every proposed capability and collector first; preserve working code/tests and measure the baseline. Repair confirmed collector issues with meaningful controlled regressions, restrictive source defaults and shared fetch provenance. Prove the agreed standalone research-to-delivery path in order. Keep all new workflow drafts disabled until implemented and independently accepted. Record commit, command/exit, evidence level, actual outcomes and blockers. Never say “ready to serve” solely because this planning kit validates.

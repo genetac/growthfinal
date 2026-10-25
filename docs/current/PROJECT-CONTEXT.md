@@ -13,7 +13,7 @@ The user wants a compact readable dossier, useful free findings, selected client
 ## Reading order
 
 1. This context and [the documentation index](../README.md).
-2. The [unified plan v2](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md) for implementation direction.
+2. The [unified plan v3](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md) for implementation direction.
 3. Only the relevant current implementation/review/test guide from the index.
 
 Do not load every verification report or every versioned contract into context. Superseded Markdown is recoverable in Git history. The current [validation guide](VALIDATION.md) owns commands and new verification results.
@@ -22,9 +22,11 @@ Do not load every verification report or every versioned contract into context. 
 
 rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
-The v2 blueprint contains eight disabled workflows and seven unbound connection drafts. Its 84 application stress scenarios remain not-run. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. Current Python stealth/error rendering fallback and robots-error allow were observed, not fixed by the planning update. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
 
 ## Next implementation
+
+Use v3 as the current plan inside the stable integration-plan-v2 path. Revenue focus is the permitted audit → selected quote → verified client delivery journey, before independently gated voice/ads/industry/API expansion. Preserve first-party/approved input without mandatory Google billing. No consumer-UI/manual-view label grants extraction or database rights. The plan specifies separate private/corpus publication, temporal facts and privacy/correction controls; these are not newly implemented runtime capabilities.
 
 1. Inventory actual endpoints, jobs, settings and supported runtimes.
 2. Connect source/evidence policies, legal entity/brand/location, website roles and durable confirmation/activity.
