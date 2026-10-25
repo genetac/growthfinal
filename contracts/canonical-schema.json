@@ -1,0 +1,1015 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maps-seo-platform.local/contracts/canonical-v1.schema.json",
+  "title": "Maps SEO Platform Canonical Contracts v1.0.0",
+  "type": "object",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Lead"
+    },
+    {
+      "$ref": "#/$defs/EvidenceItem"
+    },
+    {
+      "$ref": "#/$defs/EvidenceBundle"
+    },
+    {
+      "$ref": "#/$defs/ApprovedFact"
+    },
+    {
+      "$ref": "#/$defs/Artifact"
+    },
+    {
+      "$ref": "#/$defs/AIGenerationRequest"
+    },
+    {
+      "$ref": "#/$defs/AIGenerationResult"
+    },
+    {
+      "$ref": "#/$defs/IntakeEvent"
+    },
+    {
+      "$ref": "#/$defs/OutboxMessage"
+    },
+    {
+      "$ref": "#/$defs/DeliveryAttempt"
+    },
+    {
+      "$ref": "#/$defs/ProviderQuery"
+    },
+    {
+      "$ref": "#/$defs/ProviderConnection"
+    },
+    {
+      "$ref": "#/$defs/ResearchRun"
+    },
+    {
+      "$ref": "#/$defs/SERPSnapshot"
+    },
+    {
+      "$ref": "#/$defs/KeywordMetric"
+    },
+    {
+      "$ref": "#/$defs/SearchConsoleMetric"
+    },
+    {
+      "$ref": "#/$defs/CompetitorCandidate"
+    },
+    {
+      "$ref": "#/$defs/ApprovedCompetitor"
+    },
+    {
+      "$ref": "#/$defs/CompetitorProfile"
+    },
+    {
+      "$ref": "#/$defs/BacklinkSnapshot"
+    },
+    {
+      "$ref": "#/$defs/KeywordCluster"
+    },
+    {
+      "$ref": "#/$defs/PageTarget"
+    },
+    {
+      "$ref": "#/$defs/RecoveryCheckpoint"
+    },
+    {
+      "$ref": "#/$defs/AuditEvent"
+    }
+  ],
+  "$defs": {
+    "BaseRecord": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "type": {
+          "type": "string"
+        },
+        "contractVersion": {
+          "const": "1.0.0"
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "contractVersion",
+        "schemaVersion",
+        "createdAt",
+        "updatedAt",
+        "status"
+      ],
+      "additionalProperties": true
+    },
+    "Lead": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "Lead"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "address": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "website": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "EvidenceItem": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "EvidenceItem"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "capturedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "leadId",
+            "evidenceType",
+            "capturedAt"
+          ]
+        }
+      ]
+    },
+    "EvidenceBundle": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^evidence-bundle:"
+        },
+        "type": {
+          "const": "EvidenceBundle"
+        },
+        "contractVersion": {
+          "const": "1.0.0"
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "const": "locked"
+        },
+        "leadId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lockedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "hashAlgorithm": {
+          "const": "SHA-256"
+        },
+        "payloadSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "contractVersion",
+        "schemaVersion",
+        "createdAt",
+        "updatedAt",
+        "status",
+        "leadId",
+        "sourceRevision",
+        "lockedAt",
+        "hashAlgorithm",
+        "payloadSha256",
+        "payload"
+      ],
+      "additionalProperties": true
+    },
+    "ApprovedFact": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "ApprovedFact"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceIds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "approvalStatus": {
+              "enum": [
+                "proposed",
+                "approved",
+                "revoked",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "leadId",
+            "statement",
+            "evidenceIds",
+            "approvalStatus"
+          ]
+        }
+      ]
+    },
+    "Artifact": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "Artifact"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "artifactType": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "leadId",
+            "artifactType"
+          ]
+        }
+      ]
+    },
+    "AIGenerationRequest": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "AIGenerationRequest"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requestType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceBundleId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "leadId",
+            "requestType",
+            "provider",
+            "model",
+            "evidenceBundleId"
+          ]
+        }
+      ]
+    },
+    "AIGenerationResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "AIGenerationResult"
+            },
+            "requestId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "requestId"
+          ]
+        }
+      ]
+    },
+    "IntakeEvent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "IntakeEvent"
+            },
+            "eventType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entityType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entityId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "leadId": {
+              "type": "string"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "eventType",
+            "entityType",
+            "entityId"
+          ]
+        }
+      ]
+    },
+    "OutboxMessage": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "OutboxMessage"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "channel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recipient": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "leadId",
+            "channel",
+            "recipient"
+          ]
+        }
+      ]
+    },
+    "DeliveryAttempt": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "DeliveryAttempt"
+            },
+            "messageId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attemptNumber": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "attemptedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "messageId",
+            "attemptNumber",
+            "attemptedAt"
+          ]
+        }
+      ]
+    },
+    "ProviderQuery": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "ProviderQuery"
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1
+            },
+            "queryType": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "provider",
+            "queryType"
+          ]
+        }
+      ]
+    },
+    "RecoveryCheckpoint": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "RecoveryCheckpoint"
+            },
+            "checkpointType": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "checkpointType"
+          ]
+        }
+      ]
+    },
+    "AuditEvent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "AuditEvent"
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1
+            },
+            "actorType": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "action",
+            "actorType"
+          ]
+        }
+      ]
+    },
+    "ProviderConnection": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "ProviderConnection"
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1
+            },
+            "connectionStatus": {
+              "type": "string",
+              "minLength": 1
+            },
+            "modules": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            }
+          },
+          "required": [
+            "provider",
+            "connectionStatus"
+          ]
+        }
+      ]
+    },
+    "ResearchRun": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "ResearchRun"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requestedModules": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "backlinks",
+                  "serp",
+                  "keywords",
+                  "localMarket"
+                ]
+              }
+            },
+            "requestedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "leadId",
+            "provider",
+            "requestedModules",
+            "requestedAt"
+          ]
+        }
+      ]
+    },
+    "SERPSnapshot": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "SERPSnapshot"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "researchRunId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "query": {
+              "type": "string",
+              "minLength": 1
+            },
+            "capturedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "rawSnapshotId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "leadId",
+            "researchRunId",
+            "query",
+            "capturedAt",
+            "rawSnapshotId"
+          ]
+        }
+      ]
+    },
+    "KeywordMetric": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "KeywordMetric"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "researchRunId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "keyword": {
+              "type": "string",
+              "minLength": 1
+            },
+            "database": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fetchedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "rawSnapshotId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "leadId",
+            "researchRunId",
+            "keyword",
+            "database",
+            "fetchedAt",
+            "rawSnapshotId"
+          ]
+        }
+      ]
+    },
+    "SearchConsoleMetric": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "SearchConsoleMetric"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "property": {
+              "type": "string",
+              "minLength": 1
+            },
+            "query": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page": {
+              "type": "string",
+              "minLength": 1
+            },
+            "startDate": {
+              "type": "string",
+              "minLength": 1
+            },
+            "endDate": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fetchedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "rawSnapshotId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "leadId",
+            "property",
+            "query",
+            "page",
+            "startDate",
+            "endDate",
+            "fetchedAt",
+            "rawSnapshotId"
+          ]
+        }
+      ]
+    },
+    "CompetitorCandidate": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "CompetitorCandidate"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "researchRunId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "domain": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceSerpSnapshotId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rawSnapshotId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "leadId",
+            "researchRunId",
+            "domain",
+            "sourceSerpSnapshotId",
+            "rawSnapshotId"
+          ]
+        }
+      ]
+    },
+    "ApprovedCompetitor": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "ApprovedCompetitor"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "candidateId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approvalStatus": {
+              "enum": [
+                "proposed",
+                "approved",
+                "rejected",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "leadId",
+            "candidateId",
+            "approvalStatus"
+          ]
+        }
+      ]
+    },
+    "CompetitorProfile": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "CompetitorProfile"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "competitorId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "profiledAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "rawSnapshotId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "leadId",
+            "competitorId",
+            "profiledAt",
+            "rawSnapshotId"
+          ]
+        }
+      ]
+    },
+    "BacklinkSnapshot": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "BacklinkSnapshot"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "researchRunId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target": {
+              "type": "string",
+              "minLength": 1
+            },
+            "capturedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "rawSnapshotId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "leadId",
+            "researchRunId",
+            "target",
+            "capturedAt",
+            "rawSnapshotId"
+          ]
+        }
+      ]
+    },
+    "KeywordCluster": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "KeywordCluster"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approvalStatus": {
+              "enum": [
+                "proposed",
+                "approved",
+                "rejected",
+                "superseded"
+              ]
+            },
+            "keywordMetricIds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "leadId",
+            "name",
+            "approvalStatus",
+            "keywordMetricIds"
+          ]
+        }
+      ]
+    },
+    "PageTarget": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/BaseRecord"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "PageTarget"
+            },
+            "leadId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "targetUrl": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approvalStatus": {
+              "enum": [
+                "proposed",
+                "approved",
+                "rejected",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "leadId",
+            "targetUrl",
+            "approvalStatus"
+          ]
+        }
+      ]
+    }
+  }
+}

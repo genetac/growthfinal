@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://growth-os.local/schemas/workspace-backup.schema.json",
+  "title": "GrowthOSWorkspaceBackup",
+  "type": "object",
+  "required": ["version", "leads", "projects", "settings"],
+  "properties": {
+    "version": {"type": "string"},
+    "leads": {"type": "array", "items": {"type": "object", "required": ["id", "name"], "additionalProperties": true}},
+    "projects": {"type": "array", "items": {"type": "object", "required": ["id", "businessName", "html", "status"], "additionalProperties": true}},
+    "settings": {"type": "object", "additionalProperties": true}
+  },
+  "additionalProperties": true
+}

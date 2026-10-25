@@ -1,0 +1,21 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const root = path.resolve(__dirname, '..');
+const background = fs.readFileSync(path.join(root, 'background.js'), 'utf8');
+const dossier = fs.readFileSync(path.join(root, 'dossier.js'), 'utf8');
+const sidepanel = fs.readFileSync(path.join(root, 'sidepanel.js'), 'utf8');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+
+assert.equal(manifest.version, JSON.parse(fs.readFileSync(path.join(root, 'product.config.json'), 'utf8')).extensionRuntimeVersion, 'manifest and canonical product configuration must agree');
+assert(background.includes("'no-results' : 'unavailable'"), 'local research must distinguish zero captured rows from completed evidence');
+assert(background.includes('resultCount') && background.includes('evidenceAvailable') && background.includes('successfulQueryCount'), 'local research must report a usable evidence summary');
+assert(background.includes("focus=research-providers") && background.includes('job: job || null'), 'setup routing and Final AI refresh must return actionable state');
+assert(dossier.includes('measurement-toast-v9568'), 'local research refresh must visibly report its result');
+assert(dossier.includes('Final AI Review status:') && dossier.includes('event.stopImmediatePropagation()'), 'both final-review and local-research refreshes must provide visible feedback');
+assert(dossier.includes('Local organic research was not completed'), 'local research failure must surface visible feedback');
+assert(dossier.includes('finalBody.appendChild(section)'), 'optional measurement actions must be positioned under Final AI Review');
+assert(dossier.includes('placeLeadPriorityAfterCompanyWorkflowV9568') && dossier.includes('orderedRailItems'), 'Lead priority must be placed and renumbered directly after Company workflow');
+assert(sidepanel.includes("route('research', 'providerConnectionsV900')"), 'provider setup must open the Research Providers category');
+assert(sidepanel.includes('AI connection is separate from AI-answer visibility measurement'), 'provider route must explain the AI-connection/measurement boundary');
+console.log('measurement-feedback-and-control-routing-v9568: passed');

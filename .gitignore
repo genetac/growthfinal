@@ -1,0 +1,102 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+**/node_modules/
+**/.temp/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# vercel
+.vercel
+
+# typescript
+next-env.d.ts
+*.tsbuildinfo
+/.vinext/
+/dist/
+/.wrangler/
+/.sites-runtime/
+/.growth-os-cache/
+/outputs/
+/output/
+/tmp/
+/work/
+/releases/
+GROWTH_OS_URL.txt
+GROWTH_OS_LAUNCH.log
+
+# Environment-specific Cloudflare production config generated from wrangler.example.jsonc
+/wrangler.jsonc
+/.growth-os-backups/
+/.growth-os-drills/
+/.growth-os-certification/
+.growth-os-first-deploy-secrets.env
+.growth-os-first-deploy-secrets.json
+
+# F-06: Python test tooling bytecode (scoped pattern; does not swallow general files)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Vite and browser tests
+/.vite/
+/test-results/
+/playwright-report/
+/tests/browser/artifacts/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Scout standalone product build output (scout/build.mjs)
+/scout/dist/
+
+# GIT-001 recurrence fix: the nested outer workspace ignores broad `test` /
+# `local-*` names, which would swallow these tracked product source files in
+# clean checkouts. Re-include them explicitly (deeper .gitignore wins).
+!app/api/connections/test/
+!app/api/local-profile/
+!growth-os-core/apps/local-cloud/
+
+/.growth-os-browser-profile/
+/artifacts/
+
+/.growth-os-collector-profile/
+
+# Generated installers are distributed separately from Site source.
+/public/downloads/Growth-OS-Unified-*.zip

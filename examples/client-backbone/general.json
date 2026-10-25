@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "clientId": "example-business",
+  "displayName": "Example Business",
+  "runtime": "php",
+  "vertical": "general",
+  "origin": "https://business.example",
+  "designId": "business-editorial",
+  "market": {"city": "Kėdainiai", "country": "Lithuania", "locale": "lt-LT", "timeZone": "Europe/Vilnius", "currency": "EUR"},
+  "modules": ["business", "admin", "content", "media", "seo", "email"]
+}

@@ -1,0 +1,1695 @@
+{
+  "artifactKind": "proposed-integration-blueprint",
+  "schemaVersion": "proposal-2.0",
+  "createdOn": "2026-10-25",
+  "baselineCatalogVersion": "2026-10-25.1",
+  "executionEnabled": false,
+  "importableByCurrentGrowthOS": false,
+  "scope": {
+    "workspaceRef": "workspace:example",
+    "businessRef": "business:example",
+    "revision": 2,
+    "approvalRef": null
+  },
+  "description": "Unified proposed research, delivery and operations contract. Disabled examples only; no current-app importer, credentials, live account bindings or application certification.",
+  "canonicalEntities": [
+    "Business",
+    "Location",
+    "Customer",
+    "Consent",
+    "Lead",
+    "Opportunity",
+    "Quote",
+    "Appointment",
+    "Resource",
+    "ProductSKU",
+    "Order",
+    "Payment",
+    "Subscription",
+    "Entitlement",
+    "StaffTask",
+    "Document",
+    "Event",
+    "Action",
+    "Receipt",
+    "Outcome",
+    "LegalEntity",
+    "Brand",
+    "ServiceArea",
+    "ResearchCandidate",
+    "SourcePolicy",
+    "Observation",
+    "EvidenceArtifact",
+    "CollectionJob",
+    "AuditRun",
+    "AuditCheck",
+    "KeywordIdea",
+    "QueryMeasurement",
+    "CompetitorObservation",
+    "Issue",
+    "EligibilityEvidence",
+    "Suppression",
+    "BusinessManifest",
+    "DeliveryTask"
+  ],
+  "guards": [
+    "business_scope",
+    "capability_supported",
+    "account_bound",
+    "mapping_approved",
+    "purpose_allowed",
+    "fresh_permission",
+    "approved_budget",
+    "approved_content_and_audience",
+    "marketing_consent_and_suppression",
+    "standing_policy_or_action_approval",
+    "source_policy_valid",
+    "source_adapter_verified",
+    "collection_budget",
+    "network_scope_valid",
+    "identity_confirmed",
+    "official_site_verified",
+    "operator_confirmation_or_approved_match_policy",
+    "evidence_supported",
+    "metric_method_bound",
+    "runtime_capability_supported",
+    "staging_passed",
+    "release_authorized",
+    "ad_account_ready",
+    "conversion_test_passed",
+    "campaign_revision_approved",
+    "provider_budget_semantics_reviewed",
+    "payment_state_verified",
+    "entitlement_rules_approved",
+    "candidate_available"
+  ],
+  "connections": [
+    {
+      "id": "sender-client",
+      "provider": "sender",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "sender.groups.read",
+        "sender.subscriber.upsert",
+        "sender.campaign.submit",
+        "sender.suppression.observe"
+      ],
+      "liveVerified": false,
+      "webhookPlanCheckRequired": true,
+      "baselineCodeScope": "workspace-administrator read-only check; per-business account binding proposed"
+    },
+    {
+      "id": "crm-client",
+      "provider": "to-be-selected",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "crm.contact.upsert",
+        "crm.task.create"
+      ],
+      "liveVerified": false
+    },
+    {
+      "id": "calendar-client",
+      "provider": "to-be-selected",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "calendar.availability.read",
+        "calendar.booking.create",
+        "calendar.booking.reconcile"
+      ],
+      "liveVerified": false
+    },
+    {
+      "id": "site-runtime",
+      "provider": "runtime-to-be-selected",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "site.staging.apply",
+        "site.release.publish",
+        "site.release.reconcile"
+      ],
+      "liveVerified": false
+    },
+    {
+      "id": "ads-client",
+      "provider": "ad-provider-to-be-selected",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "ads.campaign.draft-paused",
+        "ads.campaign.activate",
+        "ads.reporting.read",
+        "ads.campaign.reconcile"
+      ],
+      "liveVerified": false
+    },
+    {
+      "id": "billing-client",
+      "provider": "billing-provider-to-be-selected",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "billing.state.read"
+      ],
+      "liveVerified": false
+    },
+    {
+      "id": "access-client",
+      "provider": "membership-system-to-be-selected",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "membership.entitlement.update"
+      ],
+      "liveVerified": false
+    }
+  ],
+  "workflows": [
+    {
+      "id": "enquiry-to-staff-handoff",
+      "version": 2,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "lead.received",
+      "purpose": "service-enquiry",
+      "steps": [
+        {
+          "id": "validate",
+          "capability": "growth.input.validate",
+          "connectionRef": null,
+          "after": [],
+          "guards": [
+            "business_scope"
+          ],
+          "effect": "internal-validation",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "upsert-contact",
+          "capability": "crm.contact.upsert",
+          "connectionRef": "crm-client",
+          "after": [
+            "validate"
+          ],
+          "guards": [
+            "business_scope",
+            "account_bound",
+            "mapping_approved",
+            "purpose_allowed",
+            "fresh_permission",
+            "standing_policy_or_action_approval",
+            "capability_supported",
+            "approved_budget"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "assign-staff",
+          "capability": "crm.task.create",
+          "connectionRef": "crm-client",
+          "after": [
+            "upsert-contact"
+          ],
+          "guards": [
+            "business_scope",
+            "account_bound",
+            "fresh_permission",
+            "standing_policy_or_action_approval",
+            "capability_supported",
+            "purpose_allowed",
+            "mapping_approved",
+            "approved_budget"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptance": [
+        "Duplicate intake creates one contact/task effect",
+        "CRM outage retains the same action key",
+        "No marketing subscription without separate permission",
+        "Staff acknowledgement is visible"
+      ],
+      "acceptanceTestRefs": [
+        "JOB-01",
+        "JOB-02",
+        "SEC-02",
+        "UX-01"
+      ]
+    },
+    {
+      "id": "approved-sender-campaign",
+      "version": 2,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "campaign.approved",
+      "purpose": "opted-in-marketing",
+      "steps": [
+        {
+          "id": "build-audience",
+          "capability": "growth.audience.prepare",
+          "connectionRef": null,
+          "after": [],
+          "guards": [
+            "business_scope",
+            "marketing_consent_and_suppression",
+            "approved_content_and_audience"
+          ],
+          "effect": "internal-proposal",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "sync-eligible",
+          "capability": "sender.subscriber.upsert",
+          "connectionRef": "sender-client",
+          "after": [
+            "build-audience"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "mapping_approved",
+            "marketing_consent_and_suppression",
+            "approved_budget",
+            "standing_policy_or_action_approval",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "submit-campaign",
+          "capability": "sender.campaign.submit",
+          "connectionRef": "sender-client",
+          "after": [
+            "sync-eligible"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "fresh_permission",
+            "marketing_consent_and_suppression",
+            "approved_content_and_audience",
+            "approved_budget",
+            "standing_policy_or_action_approval",
+            "purpose_allowed",
+            "mapping_approved"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "reconcile-suppression",
+          "capability": "sender.suppression.observe",
+          "connectionRef": "sender-client",
+          "after": [
+            "submit-campaign"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "effect": "proposed-read",
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptance": [
+        "Unsubscribe prevents queued/retried sends",
+        "Audience stays within one business",
+        "Unknown provider outcome is reconciled before retry",
+        "Unsupported delivery information remains unknown",
+        "Selected account supports the required callback/suppression path"
+      ],
+      "acceptanceTestRefs": [
+        "COM-03",
+        "COM-04",
+        "COM-05",
+        "COM-06",
+        "JOB-04"
+      ]
+    },
+    {
+      "id": "assistant-booking-handoff",
+      "version": 2,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "appointment.requested",
+      "purpose": "customer-booking",
+      "steps": [
+        {
+          "id": "prepare-request",
+          "capability": "growth.ai.booking-proposal",
+          "connectionRef": null,
+          "after": [],
+          "guards": [
+            "business_scope",
+            "purpose_allowed"
+          ],
+          "effect": "internal-proposal",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "read-availability",
+          "capability": "calendar.availability.read",
+          "connectionRef": "calendar-client",
+          "after": [
+            "prepare-request"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "fresh_permission",
+            "purpose_allowed"
+          ],
+          "effect": "proposed-read",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "customer-accepts",
+          "capability": "growth.approval.customer-slot",
+          "connectionRef": null,
+          "after": [
+            "read-availability"
+          ],
+          "guards": [
+            "business_scope"
+          ],
+          "effect": "human-confirmation",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "reserve-slot",
+          "capability": "calendar.booking.create",
+          "connectionRef": "calendar-client",
+          "after": [
+            "customer-accepts"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "mapping_approved",
+            "fresh_permission",
+            "standing_policy_or_action_approval",
+            "purpose_allowed",
+            "approved_budget"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "reconcile-booking",
+          "capability": "calendar.booking.reconcile",
+          "connectionRef": "calendar-client",
+          "after": [
+            "reserve-slot"
+          ],
+          "guards": [
+            "business_scope",
+            "account_bound",
+            "capability_supported",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "effect": "proposed-read",
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptance": [
+        "Capacity/time-zone rules pass",
+        "Concurrent booking cannot create a false confirmation",
+        "Lost acknowledgement reconciles the same booking",
+        "Unresolved case reaches a staffed queue"
+      ],
+      "acceptanceTestRefs": [
+        "OPS-01",
+        "OPS-03",
+        "OPS-04",
+        "OPS-05"
+      ]
+    },
+    {
+      "id": "discover-confirm-audit",
+      "version": 2,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "research.requested",
+      "purpose": "business-research",
+      "steps": [
+        {
+          "id": "validate",
+          "capability": "growth.input.validate",
+          "after": [],
+          "effect": "internal-validation",
+          "guards": [
+            "business_scope"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "candidate-lookup",
+          "capability": "source.registry.candidate.read",
+          "after": [
+            "validate"
+          ],
+          "effect": "source-read",
+          "guards": [
+            "business_scope",
+            "source_policy_valid",
+            "source_adapter_verified",
+            "collection_budget",
+            "network_scope_valid"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": "jar-public",
+          "implementationState": "proposed",
+          "optional": true,
+          "condition": "reviewed registry lookup selected and available; owner-provided candidate remains eligible"
+        },
+        {
+          "id": "assemble-candidate",
+          "capability": "growth.candidate.prepare",
+          "after": [
+            "candidate-lookup"
+          ],
+          "effect": "internal-validation",
+          "guards": [
+            "business_scope"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "confirm",
+          "capability": "growth.identity.wait",
+          "after": [
+            "assemble-candidate"
+          ],
+          "effect": "internal-wait",
+          "guards": [
+            "business_scope",
+            "operator_confirmation_or_approved_match_policy",
+            "candidate_available"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed",
+          "event": "identity.confirmed-or-rejected"
+        },
+        {
+          "id": "classify-links",
+          "capability": "growth.website.roles",
+          "after": [
+            "confirm"
+          ],
+          "effect": "internal-validation",
+          "guards": [
+            "business_scope",
+            "identity_confirmed"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "crawl",
+          "capability": "source.website.audit.read",
+          "after": [
+            "classify-links"
+          ],
+          "effect": "source-read",
+          "guards": [
+            "business_scope",
+            "identity_confirmed",
+            "official_site_verified",
+            "source_policy_valid",
+            "source_adapter_verified",
+            "collection_budget",
+            "network_scope_valid"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": "business-site",
+          "implementationState": "proposed",
+          "condition": "verified official website exists; otherwise record reason and skip website checks"
+        },
+        {
+          "id": "compile",
+          "capability": "growth.audit.compile",
+          "after": [
+            "crawl"
+          ],
+          "effect": "internal-proposal",
+          "guards": [
+            "business_scope",
+            "identity_confirmed",
+            "evidence_supported",
+            "metric_method_bound"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "dossier",
+          "capability": "growth.dossier.persist",
+          "after": [
+            "compile"
+          ],
+          "effect": "internal-write",
+          "guards": [
+            "business_scope",
+            "identity_confirmed",
+            "evidence_supported"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptanceTestRefs": [
+        "ID-01",
+        "ID-02",
+        "WEB-01",
+        "SRC-01",
+        "MET-01",
+        "UX-01"
+      ],
+      "branchSemantics": "Explicit skipped/not-applicable branch outcomes unblock join only when allowed; blocked evidence is never invented."
+    },
+    {
+      "id": "audit-to-client-order",
+      "version": 2,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "audit.published",
+      "purpose": "service-selection",
+      "steps": [
+        {
+          "id": "scope",
+          "capability": "growth.scope.propose",
+          "after": [],
+          "effect": "internal-proposal",
+          "guards": [
+            "business_scope",
+            "identity_confirmed",
+            "evidence_supported"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "price",
+          "capability": "growth.quote.bind",
+          "after": [
+            "scope"
+          ],
+          "effect": "internal-proposal",
+          "guards": [
+            "business_scope",
+            "identity_confirmed"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "accept",
+          "capability": "growth.order.accept",
+          "after": [
+            "price"
+          ],
+          "effect": "internal-write",
+          "guards": [
+            "business_scope",
+            "standing_policy_or_action_approval"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "delivery",
+          "capability": "growth.delivery.tasks",
+          "after": [
+            "accept"
+          ],
+          "effect": "internal-write",
+          "guards": [
+            "business_scope",
+            "standing_policy_or_action_approval"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptanceTestRefs": [
+        "COM-01",
+        "COM-02",
+        "UX-04"
+      ],
+      "branchSemantics": "Explicit skipped/not-applicable branch outcomes unblock join only when allowed; blocked evidence is never invented."
+    },
+    {
+      "id": "site-repair-and-verification",
+      "version": 2,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "delivery.site-approved",
+      "purpose": "website-delivery",
+      "steps": [
+        {
+          "id": "validate",
+          "capability": "growth.manifest.validate",
+          "after": [],
+          "effect": "internal-validation",
+          "guards": [
+            "business_scope",
+            "identity_confirmed",
+            "runtime_capability_supported",
+            "standing_policy_or_action_approval"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "stage",
+          "capability": "site.staging.apply",
+          "after": [
+            "validate"
+          ],
+          "effect": "client-runtime-write",
+          "guards": [
+            "business_scope",
+            "runtime_capability_supported",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission",
+            "mapping_approved",
+            "standing_policy_or_action_approval",
+            "approved_budget"
+          ],
+          "connectionRef": "site-runtime",
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "test",
+          "capability": "growth.site.acceptance",
+          "after": [
+            "stage"
+          ],
+          "effect": "internal-validation",
+          "guards": [
+            "business_scope",
+            "runtime_capability_supported"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "publish",
+          "capability": "site.release.publish",
+          "after": [
+            "test"
+          ],
+          "effect": "client-runtime-write",
+          "guards": [
+            "business_scope",
+            "staging_passed",
+            "release_authorized",
+            "runtime_capability_supported",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission",
+            "mapping_approved",
+            "standing_policy_or_action_approval",
+            "approved_budget"
+          ],
+          "connectionRef": "site-runtime",
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "reconcile",
+          "capability": "site.release.reconcile",
+          "after": [
+            "publish"
+          ],
+          "effect": "proposed-read",
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "connectionRef": "site-runtime",
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "rescan",
+          "capability": "source.website.audit.read",
+          "after": [
+            "reconcile"
+          ],
+          "effect": "source-read",
+          "guards": [
+            "business_scope",
+            "identity_confirmed",
+            "official_site_verified",
+            "source_policy_valid",
+            "source_adapter_verified",
+            "collection_budget",
+            "network_scope_valid"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": "business-site",
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptanceTestRefs": [
+        "DEL-01",
+        "DEL-02",
+        "DEL-03",
+        "SEC-04"
+      ],
+      "branchSemantics": "Explicit skipped/not-applicable branch outcomes unblock join only when allowed; blocked evidence is never invented."
+    },
+    {
+      "id": "ads-draft-to-measured-results",
+      "version": 2,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "ads.brief-approved",
+      "purpose": "paid-advertising",
+      "steps": [
+        {
+          "id": "validate",
+          "capability": "growth.ads.brief.validate",
+          "after": [],
+          "effect": "internal-validation",
+          "guards": [
+            "business_scope",
+            "identity_confirmed",
+            "evidence_supported"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "draft",
+          "capability": "ads.campaign.draft-paused",
+          "after": [
+            "validate"
+          ],
+          "effect": "proposed-write",
+          "guards": [
+            "business_scope",
+            "ad_account_ready",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission",
+            "mapping_approved",
+            "standing_policy_or_action_approval",
+            "approved_budget"
+          ],
+          "connectionRef": "ads-client",
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "tracking",
+          "capability": "growth.conversion.test",
+          "after": [
+            "draft"
+          ],
+          "effect": "internal-validation",
+          "guards": [
+            "business_scope"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "activate",
+          "capability": "ads.campaign.activate",
+          "after": [
+            "tracking"
+          ],
+          "effect": "proposed-write",
+          "guards": [
+            "business_scope",
+            "ad_account_ready",
+            "campaign_revision_approved",
+            "conversion_test_passed",
+            "provider_budget_semantics_reviewed",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission",
+            "mapping_approved",
+            "standing_policy_or_action_approval",
+            "approved_budget"
+          ],
+          "connectionRef": "ads-client",
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "reconcile",
+          "capability": "ads.campaign.reconcile",
+          "after": [
+            "activate"
+          ],
+          "effect": "proposed-read",
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "connectionRef": "ads-client",
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "report",
+          "capability": "ads.reporting.read",
+          "after": [
+            "reconcile"
+          ],
+          "effect": "proposed-read",
+          "guards": [
+            "business_scope",
+            "metric_method_bound",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "connectionRef": "ads-client",
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptanceTestRefs": [
+        "ADS-01",
+        "ADS-02",
+        "ADS-03",
+        "ADS-04"
+      ],
+      "branchSemantics": "Explicit skipped/not-applicable branch outcomes unblock join only when allowed; blocked evidence is never invented."
+    },
+    {
+      "id": "membership-entitlement",
+      "version": 2,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "billing.state-changed",
+      "purpose": "membership-operations",
+      "steps": [
+        {
+          "id": "billing",
+          "capability": "billing.state.read",
+          "after": [],
+          "effect": "proposed-read",
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "connectionRef": "billing-client",
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "rules",
+          "capability": "growth.entitlement.evaluate",
+          "after": [
+            "billing"
+          ],
+          "effect": "internal-validation",
+          "guards": [
+            "business_scope",
+            "payment_state_verified",
+            "entitlement_rules_approved"
+          ],
+          "connectionRef": null,
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        },
+        {
+          "id": "update",
+          "capability": "membership.entitlement.update",
+          "after": [
+            "rules"
+          ],
+          "effect": "proposed-write",
+          "guards": [
+            "business_scope",
+            "payment_state_verified",
+            "entitlement_rules_approved",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission",
+            "mapping_approved",
+            "standing_policy_or_action_approval",
+            "approved_budget"
+          ],
+          "connectionRef": "access-client",
+          "sourcePolicyRef": null,
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptanceTestRefs": [
+        "OPS-01",
+        "OPS-02",
+        "OPS-03"
+      ],
+      "branchSemantics": "Explicit skipped/not-applicable branch outcomes unblock join only when allowed; blocked evidence is never invented."
+    }
+  ],
+  "actionContract": {
+    "requiredReferences": [
+      "workspaceId",
+      "businessId",
+      "workflowDefinitionVersion",
+      "workflowRunId",
+      "stepId",
+      "connectionId",
+      "subjectId",
+      "purpose",
+      "inputDigest",
+      "permissionOrConsentRef",
+      "approvalOrStandingPolicyRef",
+      "budgetReservationRef",
+      "idempotencyKey",
+      "expiresAt",
+      "manifestRevision",
+      "accountBindingRevision",
+      "contentOrMappingRevision",
+      "authorityDecisionRef",
+      "sourcePolicyDecisionIfApplicable"
+    ],
+    "dispatchPolicy": {
+      "durablyRecordBeforeDispatch": true,
+      "recheckPermissionAndSuppression": true,
+      "attemptLimit": 3,
+      "backoff": "bounded-provider-specific",
+      "unknownOutcome": "pause-and-reconcile",
+      "retryWithoutProviderIdempotencyOrReconciliation": false,
+      "leaseFencingRequired": true,
+      "staleApprovalBlocks": true,
+      "providerAcceptanceIsOutcome": false,
+      "externalSpendHardCapGuaranteed": false
+    }
+  },
+  "receiptContract": {
+    "states": [
+      "recorded",
+      "dispatched",
+      "accepted",
+      "confirmed",
+      "failed",
+      "uncertain",
+      "cancelled"
+    ],
+    "acceptedImpliesDelivered": false,
+    "requiredEvidence": [
+      "actionId",
+      "providerReferenceIfAvailable",
+      "observedAt",
+      "supportedOutcome",
+      "sourceOfVerification"
+    ],
+    "callbackDedupe": "connectionRef + providerEventId",
+    "ordering": "provider version or authoritative reconciliation; never timestamp alone"
+  },
+  "aiContract": {
+    "taskFamilies": [
+      "extraction",
+      "classification",
+      "grounded-drafting",
+      "translation",
+      "visual-checks",
+      "code-proposal",
+      "conversation"
+    ],
+    "providerCredentialsVisibleToModel": false,
+    "outputValidationRequired": true,
+    "directUnmediatedExternalWritesAllowed": false,
+    "fallbackDataPolicy": "preserve approved data routing and retention",
+    "untrustedInput": [
+      "pages",
+      "reviews",
+      "documents",
+      "source-code",
+      "transcripts",
+      "tool-output"
+    ],
+    "toolPermissionEnforcedOutsideModel": true,
+    "taskBenchmarkRequired": true,
+    "unsupportedMetricFabricationAllowed": false,
+    "record": [
+      "taskVersion",
+      "modelVersion",
+      "dataRoute",
+      "quality",
+      "abstention",
+      "latency",
+      "usage",
+      "costBasis"
+    ]
+  },
+  "budgetPolicy": {
+    "executionRequiresApprovedCap": true,
+    "currency": null,
+    "monthlyCapMinorUnits": null,
+    "measureSeparately": [
+      "implementation",
+      "provider-subscription",
+      "messages",
+      "call-minutes",
+      "ai-usage",
+      "transactions",
+      "hardware",
+      "hosting",
+      "support",
+      "crawler-compute",
+      "browser-compute",
+      "lighthouse-compute",
+      "data-licenses",
+      "storage-egress",
+      "operator-review"
+    ],
+    "unconfiguredBudgetBehavior": "external-dispatch-disabled",
+    "adSemantics": "provider budgets/reporting lag reviewed; average daily budget is not an instantaneous absolute external spend cap"
+  },
+  "readinessStates": [
+    "proposed",
+    "scoped",
+    "adapter-implemented",
+    "account-configured",
+    "mapping-approved",
+    "sandbox-passed",
+    "live-verified",
+    "degraded",
+    "paused",
+    "needs-attention"
+  ],
+  "uiContract": {
+    "authoritativeState": "saved manifest + persisted run/receipt read model",
+    "separateProgress": [
+      "research-coverage",
+      "integration-readiness",
+      "delivery-progress"
+    ],
+    "visualConnectionImpliesExecutable": false,
+    "clientDefault": "plain-language summary and next action",
+    "rawJsonDefault": false,
+    "candidateDecisionVisibleInActivity": true,
+    "dossierRevisionMustMatchExportsAndOrders": true,
+    "nodeReadiness": "capability-scoped persisted proof, never drawn connections or credentials alone",
+    "missingEvidenceAction": "explain unknown, cost/permission needed and targeted rescan, with dismissible guidance",
+    "threeProgressLabels": [
+      "research-coverage",
+      "integration-readiness",
+      "delivery-progress"
+    ]
+  },
+  "sources": [
+    "https://docs.stripe.com/webhooks",
+    "https://api.sender.net/account-webhooks/create-webhook/",
+    "https://docs.n8n.io/n8n-community-license/community-license/license-faq",
+    "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html",
+    "https://data.gov.lt/datasets/1484/",
+    "https://data.gov.lt/datasets/4034/?resource_version=1741",
+    "https://developers.google.com/maps/documentation/places/web-service/policies",
+    "https://operations.osmfoundation.org/policies/nominatim/",
+    "https://support.google.com/webmasters/answer/9128668?hl=en",
+    "https://developers.google.com/speed/docs/insights/v5/about",
+    "https://developers.google.com/search/docs/appearance/ai-features",
+    "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+    "https://vdai.lrv.lt/lt/naujienos/pokyciai-tiesiogine-rinkodara-juridiniu-asmenu-atzvilgiu-mrB/",
+    "https://support.google.com/google-ads/answer/10486637?hl=en",
+    "https://docs.bullmq.io/patterns/idempotent-jobs",
+    "https://render.com/docs/background-workers",
+    "https://render.com/docs/disks",
+    "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+  ],
+  "updatedOn": "2026-10-25",
+  "supersedes": "proposal-1.0",
+  "standaloneResearchRequiresScout": false,
+  "standaloneResearchRequiresGoogleBilling": false,
+  "readinessEvidence": {
+    "basis": "saved rc40.7 catalog and guide; current application implementation not re-certified",
+    "productTestsExecutedThisRevision": false,
+    "liveSourceBusinessScanExecuted": false,
+    "externalEffectsExecuted": false,
+    "artifactValidationOnly": true
+  },
+  "dataAuthority": {
+    "businessFacts": "owner-approved business profile with observations separately retained",
+    "legalIdentity": "dated authoritative registry observation; brand/location match separate",
+    "research": "scoped observations with field-level source rights, freshness and method",
+    "customer": "one scoped record with declared provider mappings; no cross-client merge",
+    "communication": "versioned eligibility + consent where required + current suppression + provider rules",
+    "bookingCapacity": "chosen booking authority and atomic reservation contract",
+    "stock": "declared POS/inventory authority and sync direction",
+    "payment": "verified provider state and reconciliation",
+    "entitlement": "approved rules derived from verified billing and permitted overrides",
+    "accountingPayroll": "qualified review and agreed accounting/payroll authority",
+    "content": "approved revision in declared CMS/runtime",
+    "workflow": "persisted manifest, run, action and receipt ledger, never UI memory or queue alone"
+  },
+  "storagePlan": {
+    "controlPlane": "retain current platform initially; sync latest authoritative source before implementation",
+    "researchWorkers": "isolated HTTP and browser/Lighthouse services",
+    "artifacts": "private encrypted lifecycle-managed object storage when source policy allows",
+    "postgresPostgis": "candidate after measured corpus/query/cost requirement; migration needs authority/cutover/restore plan",
+    "redisBullmq": "optional queue implementation; not sole durable record authority",
+    "dualWrites": "explicit outbox or recoverable handoff; no uncontrolled dual authority",
+    "publicCorpus": "only individually reviewed redistributable observations",
+    "privateBusiness": "tenant-scoped client sources, records, credentials, outcomes and transcripts"
+  },
+  "sourcePolicies": [
+    {
+      "id": "owner-import",
+      "source": "owner-authorized file/URL/profile",
+      "access": "approved-input",
+      "metadataState": "proposed",
+      "adapterVerified": false,
+      "credentialsRequired": false,
+      "retention": "explicit scoped policy",
+      "redistribution": "no unless separately granted",
+      "allowedPurpose": [
+        "research-for-authorized-business"
+      ],
+      "fieldPolicy": "manifest-specified",
+      "attributionRequired": true
+    },
+    {
+      "id": "jar-public",
+      "source": "https://data.gov.lt/datasets/1484/",
+      "endpoint": "https://get.data.gov.lt/datasets/gov/rc/jar/iregistruoti/JuridinisAsmuo",
+      "access": "public-metadata-verified",
+      "metadataState": "reviewed-2026-10-25",
+      "adapterVerified": false,
+      "credentialsRequired": false,
+      "license": "CC-BY-4.0",
+      "attributionRequired": true,
+      "changesNoticeRequired": true,
+      "allowedPurpose": [
+        "reviewed-legal-identity-and-candidate-seeding"
+      ],
+      "fieldPolicy": "validate actual schema; no promised owner phone, operating branch or current activity",
+      "freshness": "published-window; verify observed update cadence",
+      "retention": "reviewed per-field policy",
+      "redistribution": "reviewed licensed fields only",
+      "bulkIngestionExecuted": false
+    },
+    {
+      "id": "jar-restricted",
+      "source": "https://data.gov.lt/datasets/4034/?resource_version=1741",
+      "access": "restricted",
+      "metadataState": "reviewed-2026-10-25",
+      "adapterVerified": false,
+      "credentialsRequired": true,
+      "attributionRequired": true,
+      "allowedPurpose": [],
+      "defaultDeny": true,
+      "retention": "none without specific authorization",
+      "redistribution": "denied until explicitly authorized",
+      "fieldPolicy": "not a free public owner/contact feed"
+    },
+    {
+      "id": "business-site",
+      "source": "per-domain approved public or owner-authorized website",
+      "access": "domain-policy-check-required",
+      "metadataState": "per-domain-review-required",
+      "adapterVerified": false,
+      "credentialsRequired": false,
+      "attributionRequired": true,
+      "allowedPurpose": [
+        "scoped-website-audit"
+      ],
+      "retention": "per-domain/source policy; private artifacts by default",
+      "redistribution": "field-policy review required",
+      "fieldPolicy": "observed contacts, roles, links, technical and content evidence; no guessed personal contacts"
+    },
+    {
+      "id": "directory-reviewed",
+      "source": "individual approved directory",
+      "access": "per-source-review-required",
+      "metadataState": "unconfigured",
+      "adapterVerified": false,
+      "credentialsRequired": false,
+      "defaultDeny": true,
+      "attributionRequired": true,
+      "allowedPurpose": [],
+      "retention": "deny until configured",
+      "redistribution": "deny until configured",
+      "fieldPolicy": "individual allowlist required"
+    },
+    {
+      "id": "google-places-optional",
+      "source": "https://developers.google.com/maps/documentation/places/web-service/policies",
+      "access": "authorized-provider-optional",
+      "metadataState": "policy-reviewed-not-configured",
+      "adapterVerified": false,
+      "credentialsRequired": true,
+      "attributionRequired": true,
+      "allowedPurpose": [],
+      "defaultDeny": true,
+      "retention": "policy-specific exceptions only; place ID has explicit exception, not all content",
+      "redistribution": "current applicable terms and field policy",
+      "fieldPolicy": "no blanket permanent copying"
+    },
+    {
+      "id": "public-nominatim",
+      "source": "https://operations.osmfoundation.org/policies/nominatim/",
+      "access": "public-service-not-for-this-bulk-design",
+      "metadataState": "reviewed-2026-10-25",
+      "adapterVerified": false,
+      "credentialsRequired": false,
+      "attributionRequired": true,
+      "allowedPurpose": [],
+      "defaultDeny": true,
+      "retention": "not used by blueprint",
+      "redistribution": "not authorized by this blueprint",
+      "fieldPolicy": "no systematic POI download or generic resale use of public endpoint"
+    }
+  ],
+  "evidenceContract": {
+    "required": [
+      "id",
+      "workspaceId",
+      "businessId",
+      "subjectRef",
+      "field",
+      "value",
+      "state",
+      "kind",
+      "sourcePolicyRef",
+      "sourceRef",
+      "observedAt",
+      "methodVersion",
+      "collectionProfileVersion",
+      "freshnessStatus",
+      "rightsPolicyRef"
+    ],
+    "states": [
+      "observed",
+      "owner-confirmed",
+      "inferred",
+      "unknown",
+      "blocked",
+      "collection-error",
+      "not-applicable"
+    ],
+    "kinds": [
+      "measured-lab",
+      "measured-field",
+      "provider-reported",
+      "owner-confirmed",
+      "derived",
+      "inferred",
+      "sampled",
+      "unknown"
+    ],
+    "freshnessStatus": [
+      "current",
+      "stale",
+      "unverified"
+    ],
+    "notApplicableRequiresReason": true,
+    "missingValueIsZero": false,
+    "inferredCanReplaceObserved": false,
+    "heuristicConfidenceIsProbability": false,
+    "retention": "requires expiresAt or explicit policy-supported indefinite retention; source restrictions propagate to derivatives",
+    "cachePartition": [
+      "authorizationScope",
+      "sourcePolicyRef",
+      "licensePartition",
+      "normalizedSubjectOrUrl",
+      "collectionProfileVersion",
+      "extractorVersion",
+      "contentHash"
+    ],
+    "publicExport": "each field and derivative requires affirmative rights decision; private records denied by default"
+  },
+  "identityContract": {
+    "candidateStageMayPrecedeConfirmation": true,
+    "deepResearchRequiresConfirmation": true,
+    "confirmation": "explicit operator choice or separately approved bounded matching policy; persist event",
+    "ambiguousMatch": "human queue, no silent merge",
+    "legalEntityIsBrandOrBranch": false,
+    "websiteRoles": [
+      "official-site",
+      "social-profile",
+      "ordering-platform",
+      "booking-platform",
+      "marketplace",
+      "directory",
+      "parked",
+      "broken",
+      "ambiguous",
+      "none-discovered",
+      "owner-confirmed-none"
+    ],
+    "woltDefaultRole": "ordering-platform",
+    "failedFetchMeansNoWebsite": false,
+    "domainRoleChange": "new evidence/revision and affected approvals invalidated",
+    "minimumCandidateInputs": "owner-supplied details OR reviewed source candidate; no compulsory JAR/Maps dependency"
+  },
+  "collectionProfile": {
+    "id": "bounded-public-v1-proposed",
+    "implemented": false,
+    "maxHtmlPages": 25,
+    "maxDepth": 3,
+    "maxRedirects": 5,
+    "maxConcurrentPerOrigin": 1,
+    "minOriginGapMs": 1000,
+    "httpTimeoutMs": 15000,
+    "renderTimeoutMs": 30000,
+    "maxDecodedHtmlBytes": 2097152,
+    "maxTransferBytesPerSite": 52428800,
+    "maxRenderedPages": 3,
+    "maxAttemptDeadlineMs": 480000,
+    "maxAttempts": 3,
+    "lighthouse": "optional separate budget; one page, three comparable runs",
+    "limitsAreMeasuredCapacity": false,
+    "stricterSourcePolicyWins": true,
+    "redirectMode": "manual; validate destination/DNS on every hop including browser subresources",
+    "blockedNetwork": [
+      "private",
+      "loopback",
+      "link-local",
+      "metadata",
+      "unapproved-schemes-and-ports"
+    ],
+    "sitemapAndDecompressionBoundsRequired": true,
+    "robotsRequired": true,
+    "bypassAccessControls": false,
+    "blockedBehavior": "publish partial evidence and require explicit retry; do not cycle evasion paths",
+    "deadlineBehavior": "abort bounded work and retain truthful partial results"
+  },
+  "metricContract": {
+    "required": [
+      "subject",
+      "value",
+      "unit",
+      "kind",
+      "sourceRef",
+      "methodVersion",
+      "observedAt",
+      "scope",
+      "freshnessStatus",
+      "limitations"
+    ],
+    "keywordIdeasAreMeasuredVolumes": false,
+    "ownCrawlerIsCompleteBacklinkIndex": false,
+    "labMetricsAreFieldMetrics": false,
+    "missingCruxIsFailure": false,
+    "technicalReadinessIsObservedIndexing": false,
+    "geoReadinessIsAiVisibility": false,
+    "acceptedActionIsBusinessOutcome": false,
+    "keywordNormalization": "Unicode lowercase preserving diacritics; original retained; not asserted SEO requirement",
+    "queryContext": [
+      "country",
+      "confirmedCityOrServiceArea",
+      "language",
+      "category",
+      "exactQuery",
+      "source",
+      "observedAt",
+      "deviceIfApplicable"
+    ],
+    "competitorPolicy": "category/geography sample across ratings; disclose radius, coordinates, review counts, dates and coverage",
+    "aiVisibilityProtocol": [
+      "querySetVersion",
+      "providerProduct",
+      "modelVersionIfAvailable",
+      "languageLocale",
+      "groundingMode",
+      "observedAt",
+      "repeatedRunCount",
+      "mentionCitationMatchingVersion",
+      "allowedRetention"
+    ],
+    "health": {
+      "dimensions": [
+        {
+          "id": "technical",
+          "weight": 20
+        },
+        {
+          "id": "performance",
+          "weight": 20
+        },
+        {
+          "id": "local-entity",
+          "weight": 15
+        },
+        {
+          "id": "content-navigation",
+          "weight": 15
+        },
+        {
+          "id": "conversion",
+          "weight": 15
+        },
+        {
+          "id": "basic-accessibility-security",
+          "weight": 15
+        }
+      ],
+      "coverageFormula": "100 * measured applicable weight / all applicable weight",
+      "healthFormula": "100 * measured weighted result / measured applicable weight",
+      "noMeasuredChecks": null,
+      "noOwnedWebsite": "not-applicable; separate evidenced creation opportunity",
+      "provisionalBelowCoveragePercent": 70,
+      "unknownAsPassOrFail": false,
+      "missingApiIsNotApplicable": false,
+      "denominatorVersionRequired": true,
+      "criticalBlockersOverrideAverage": true
+    },
+    "scoresSeparated": [
+      "health",
+      "service-opportunity",
+      "evidence-coverage",
+      "outreach-eligibility"
+    ]
+  },
+  "communicationPolicy": {
+    "eligibilityDimensions": [
+      "jurisdiction",
+      "channel",
+      "subscriberRecipientClass",
+      "purpose",
+      "objection",
+      "providerTerms",
+      "policyVersion"
+    ],
+    "publicContactIsMarketingPermission": false,
+    "allB2bAllowed": false,
+    "everyB2bAlwaysRequiresConsent": false,
+    "ltPolicySource": "https://vdai.lrv.lt/lt/naujienos/pokyciai-tiesiogine-rinkodara-juridiniu-asmenu-atzvilgiu-mrB/",
+    "ltPolicyReviewDate": "2026-10-25",
+    "specificCampaignLegalityApproved": false,
+    "unknownEligibility": "human review; no automatic dispatch",
+    "recheckAtDispatch": true,
+    "reimportCanClearSuppression": false,
+    "suppressionRetention": "minimal necessary evidence under approved policy",
+    "consentWorkflowExamples": "Sender example remains opted-in-only; alternate eligibility policies need independent validation"
+  },
+  "deliveryContract": {
+    "manifest": [
+      "confirmedIdentity",
+      "goals",
+      "solutionIds",
+      "providerChoices",
+      "pricedDeliverables",
+      "exclusions",
+      "runtimeCapabilities",
+      "workflowVersions",
+      "accountBindings",
+      "autonomy",
+      "budget",
+      "acceptance",
+      "revision"
+    ],
+    "commercialLayers": [
+      "implementation",
+      "provider-infrastructure-usage",
+      "managed-support"
+    ],
+    "quoteRequiredIsFree": false,
+    "selectionIsExecutionApproval": false,
+    "clientPlanDays": 90,
+    "generatedWebsite": "approved facts/template, staging, supported runtime tests, release authority, rollback, comparable post-release audit",
+    "runtimeParity": "Node and PHP tested separately; unsupported capabilities remain explicit",
+    "uploadPolicy": "quarantine, path/type/size/count/decompression limits; no untrusted install script execution on control plane"
+  },
+  "apiPlan": {
+    "enabled": false,
+    "version": "proposed-v1",
+    "privateAndPublicPartitionsSeparate": true,
+    "capabilities": [
+      "business.lookup-permitted",
+      "audit.read-scoped",
+      "refresh.request-async",
+      "job.status-scoped"
+    ],
+    "requiredControls": [
+      "scoped-api-key",
+      "field-rights-filter",
+      "cursor-pagination",
+      "idempotent-job-submit",
+      "quota",
+      "budget",
+      "signed-result-callback",
+      "correction-removal",
+      "retention-deletion",
+      "usage-reconciliation",
+      "enumeration-limits"
+    ],
+    "jobResponse": "job ID; no long browser request",
+    "restrictedSourceContentExposed": false,
+    "launchNeeds": [
+      "rights-inventory",
+      "data-quality-benchmark",
+      "cost-load-benchmark",
+      "tenant-isolation",
+      "operated-support"
+    ]
+  },
+  "internalCapabilities": [
+    "growth.ads.brief.validate",
+    "growth.ai.booking-proposal",
+    "growth.approval.customer-slot",
+    "growth.audience.prepare",
+    "growth.audit.compile",
+    "growth.candidate.prepare",
+    "growth.conversion.test",
+    "growth.delivery.tasks",
+    "growth.dossier.persist",
+    "growth.entitlement.evaluate",
+    "growth.identity.wait",
+    "growth.input.validate",
+    "growth.manifest.validate",
+    "growth.order.accept",
+    "growth.quote.bind",
+    "growth.scope.propose",
+    "growth.site.acceptance",
+    "growth.website.roles"
+  ],
+  "sourceCapabilities": {
+    "source.registry.candidate.read": "jar-public",
+    "source.website.audit.read": "business-site"
+  },
+  "implementationWaves": [
+    {
+      "id": "P0",
+      "name": "source-and-capability-alignment"
+    },
+    {
+      "id": "P1",
+      "name": "evidence-identity-and-policy"
+    },
+    {
+      "id": "P2",
+      "name": "standalone-useful-audit"
+    },
+    {
+      "id": "P3",
+      "name": "ingestion-evaluation-and-cost"
+    },
+    {
+      "id": "P4",
+      "name": "approved-client-delivery"
+    },
+    {
+      "id": "P5",
+      "name": "scoped-operational-actions"
+    },
+    {
+      "id": "P6",
+      "name": "voice-booking-and-ads"
+    },
+    {
+      "id": "P7",
+      "name": "industry-operations"
+    },
+    {
+      "id": "P8",
+      "name": "saas-and-api"
+    }
+  ],
+  "workflowPhases": {
+    "discover-confirm-audit": "P2",
+    "audit-to-client-order": "P4",
+    "site-repair-and-verification": "P4",
+    "enquiry-to-staff-handoff": "P5",
+    "approved-sender-campaign": "P5",
+    "assistant-booking-handoff": "P6",
+    "ads-draft-to-measured-results": "P6",
+    "membership-entitlement": "P7"
+  },
+  "verificationSpecRef": "Growth-OS-Stress-Test-Specification.json",
+  "sourceIngestionContract": {
+    "enabled": false,
+    "checkpointBeforeAcknowledgement": true,
+    "schemaChange": "quarantine and alert",
+    "bulkImportAtomicPromotion": "stage snapshot, validate schema/counts/samples, promote revision; no partial deletion on failed snapshot",
+    "recordDisappearance": "do not infer closed business until source-specific complete-snapshot/deletion semantics verified",
+    "legalStatusIsOperatingActivity": false,
+    "ownerPhoneGuaranteed": false,
+    "researchDoesNotRequireAllSources": true
+  }
+}

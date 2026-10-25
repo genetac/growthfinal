@@ -1,0 +1,23 @@
+[
+  {
+    "target": "node-app",
+    "sourceArchive": "almachaab-website-v1.12.0-rc.15.zip",
+    "sourceSha256": "d3897bdbcc40f4585bb6b263f8b5d64cddc0c72e9323c55c7b96cd676c67eccc",
+    "comparedFiles": 3,
+    "matches": true
+  },
+  {
+    "target": "getspace-php",
+    "sourceArchive": "almachaab-getspace-upload-v1.12.0-rc.15.zip",
+    "sourceSha256": "06d68d53f787417ed708394012e793ae3cce513244641278aafa09aec8767d0b",
+    "comparedFiles": 275,
+    "matches": true
+  },
+  {
+    "target": "render-demo",
+    "sourceArchive": "almachaab-demo-render-v1.12.0-rc.15.zip",
+    "sourceSha256": "3da63d6f448979cf0ecb4fdb67184ee91ad0f07f8392aea056616e98b07600f2",
+    "comparedFiles": 275,
+    "matches": true
+  }
+]

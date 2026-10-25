@@ -1,0 +1,9 @@
+{
+  "name": "com.maps_seo_scanner.cloud_setup",
+  "description": "Maps SEO Scanner Cloud Setup Helper",
+  "path": "C:\\Users\\manda\\OneDrive\\Desktop\\PRODUCT_FULL_v8.7\\companion\\cloud-setup-helper\\native-host.cmd",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://enmjgmmiilicnigejkpenhbahfplmhmp/"
+  ]
+}

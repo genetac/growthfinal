@@ -1,0 +1,1 @@
+ALTER TABLE `scans` ADD `score_states_json` text DEFAULT '{}' NOT NULL;

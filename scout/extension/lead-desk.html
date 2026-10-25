@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.5, maximum-scale=5, user-scalable=yes">
+  <title>Lead Desk</title>
+  <link rel="stylesheet" href="lead-desk.css">
+  <link rel="stylesheet" href="lead-desk-extras.css">
+  <link rel="stylesheet" href="mobile-zoom.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div><p class="eyebrow">LEAD COMMAND CENTER</p><h1 id="businessName">Loading lead…</h1><p id="businessMeta" class="muted"></p></div>
+      <div class="top-actions"><button id="refreshBtn" title="Refresh">↻</button><button id="closeBtn" title="Close">×</button></div>
+    </header>
+    <section id="summary" class="summary" aria-live="polite"></section>
+    <section class="card mobile-outreach-card" id="mobileOutreachCardV47">
+      <div class="body">
+        <div class="mobile-outreach-head">
+          <div><p class="eyebrow">PHONE-FIRST OUTREACH</p><h2>Contact this prospect</h2><p class="muted" id="mobileOutreachBoundaryV47">Only source-linked public business contacts are offered. Opening an app is logged as an outreach intent, not as a sent message or completed call.</p></div>
+          <button id="nextProspectBtnV47" type="button" class="secondary-action">Next lead →</button>
+        </div>
+        <div id="mobileContactSummaryV47" class="mobile-contact-summary"></div>
+        <div class="mobile-outreach-actions" id="mobileOutreachActionsV47">
+          <button id="callProspectBtnV47" type="button" class="primary">☎ Call</button>
+          <button id="smsProspectBtnV47" type="button">SMS</button>
+          <button id="whatsappProspectBtnV47" type="button">WhatsApp</button>
+          <button id="emailProspectBtnV47" type="button" class="primary">✉ Email app</button>
+          <button id="dispatchEmailBtnV47" type="button" hidden>Send via connected email app</button>
+          <button id="suppressProspectBtnV47" type="button" class="mobile-suppress-action">Do not contact</button>
+        </div>
+        <details class="mobile-message-preview" id="mobileMessagePreviewV47">
+          <summary>Outreach copy &amp; sources</summary>
+          <div class="mobile-message-grid">
+            <label>Email subject<input id="mobileEmailSubjectV47" type="text"></label>
+            <label>Email body<textarea id="mobileEmailBodyV47" rows="8"></textarea></label>
+            <label>SMS / WhatsApp<textarea id="mobileMessageBodyV47" rows="4"></textarea></label>
+            <label>Call opener<textarea id="mobileCallOpenerV47" rows="4"></textarea></label>
+          </div>
+          <div id="mobileContactSourcesV47" class="mobile-contact-sources"></div>
+        </details>
+        <p id="mobileOutreachStatusV47" class="status"></p>
+      </div>
+    </section>
+    <details class="card" open id="leadPriorityCardV9581">
+      <summary><span><b>Lead-priority estimate</b><small>Calculated from one internal evidence model. It does not overwrite Maps observations, PageSpeed measurements, or captured website checks.</small></span><span>⌄</span></summary>
+      <div id="leadPriorityOutputV9581" class="body output-empty">Loading current lead-priority estimate…</div>
+    </details>
+    <section class="card focus-card"><div class="card-head"><div><p class="eyebrow">NEXT ACTION</p><h2 id="nextActionTitle">Not set</h2><p id="nextActionMeta" class="muted"></p></div><button id="openDossierBtn" class="primary">Open dossier</button></div><div id="whyNow" class="reason-list"></div></section>
+    <details class="card" open id="googlePlacesVerificationCardV9561"><summary><span><b>Google Places rating verification</b><small>Manual live verification of this business’s Google Maps rating and review count</small></span><span>⌄</span></summary><div id="googlePlacesVerificationOutputV9561" class="body output-empty">Loading Google Places verification state…</div></details>
+    <details class="card" open><summary><span><b>Call workspace</b><small>Log an outcome and save the next action</small></span><span>⌄</span></summary><div class="body"><label>Stage<select id="stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="proposal-sent">Proposal sent</option><option value="won">Won</option><option value="lost">Lost</option></select></label><label>Owner<input id="owner" placeholder="Unassigned"></label><label>Business email<input id="contactEmail" type="email" placeholder="name@business.com"></label><label>Outcome<select id="outcome"><option value="">Choose after the call</option><option>No answer</option><option>Interested</option><option>Follow-up requested</option><option>Meeting booked</option><option>Proposal requested</option><option>Not interested</option></select></label><label>Next action<input id="nextAction" placeholder="Call tomorrow at 10:00"></label><label>Follow-up date<input id="nextActionDate" type="date" aria-describedby="nextActionDateHelp"></label><small id="nextActionDateHelp" class="field-help">Use the calendar picker or YYYY-MM-DD. Your unsaved fields stay in place while the Lead Desk refreshes.</small><label>Call / note<textarea id="notes" rows="4" placeholder="What happened? What should the next caller know?"></textarea></label><div class="actions"><button id="saveWorkflowBtn" class="primary">Save lead update</button><button id="logCallBtn">Log call</button></div><p id="workflowDraftNotice" class="status" hidden>Unsaved changes are kept in this window.</p><p id="workspaceStatus" class="status"></p></div></details>
+    <details class="card" open><summary><span><b>Sales brief</b><small>Open, download, or copy the saved evidence-led call plan</small></span><span>⌄</span></summary><div id="briefOutput" class="body output-empty">No completed Sales Brief yet.</div></details>
+    <details class="card"><summary><span><b>Pitch deck</b><small>Open or download the saved client-ready deck</small></span><span>⌄</span></summary><div id="pitchOutput" class="body output-empty">No completed Pitch Deck yet.</div></details>
+    <details class="card"><summary><span><b>Schema draft</b><small>Evidence-led JSON-LD with review fields</small></span><span>⌄</span></summary><div id="schemaOutput" class="body output-empty">No completed Schema draft yet.</div></details>
+    <details class="card"><summary><span><b>Activity</b><small>Recent updates and AI delivery state</small></span><span>⌄</span></summary><div id="activityOutput" class="body output-empty">No activity recorded yet.</div></details>
+
+    <!-- Email & Threads section for unified outbox and reply tracking (Phase B/B2). -->
+    <details class="card"><summary><span><b>Email &amp; Threads</b><small>Queue outreach and retain a local thread log</small></span><span>⌄</span></summary>
+      <div id="emailThreadOutput" class="body output-empty">No queued emails yet.</div>
+      <p class="field-help">Queue email records a draft in the local outbox only. It does not send mail or receive replies until a future approved dispatcher connection is configured.</p>
+      <form id="emailComposeForm" class="email-compose-form" style="display:none;">
+        <label>Subject<input id="composeSubject" type="text" placeholder="Follow-up subject"></label>
+        <label>Body<textarea id="composeBody" rows="4" placeholder="Write your message"></textarea></label>
+        <div class="actions">
+          <button type="button" id="sendEmailBtn" class="primary">Queue email</button>
+          <button type="button" id="cancelEmailBtn">Cancel</button>
+        </div>
+      </form>
+      <button id="newEmailBtn" type="button" class="secondary-action">Compose email</button>
+    </details>
+
+    <!-- Approved Facts Memory section: only explicit, review-gated facts become reusable context. -->
+    <details class="card" open><summary><span><b>Approved facts memory</b><small>Reusable context must be evidence-linked and explicitly approved</small></span><span>⌄</span></summary>
+      <div class="body memory-guidance">
+        <p id="memoryGateStatus" class="memory-gate-status">Checking Final AI Client Review status…</p>
+        <p class="field-help">Call notes and workflow fields are never copied into memory automatically. Add a short fact only after this lead’s Final AI Client Review is complete, then retain its evidence link for verification.</p>
+        <form id="factApprovalForm">
+          <label>Verified fact<textarea id="factStatement" rows="3" maxlength="600" placeholder="Example: The website has no visible LocalBusiness JSON-LD in the captured audit."></textarea></label>
+          <label>Evidence link<select id="factEvidenceSource"><option value="client-review">Completed Final AI Client Review</option><option value="captured-scan">Captured scan evidence</option></select></label>
+          <div class="actions"><button type="button" id="approveFactBtn" class="primary">Approve fact for memory</button></div>
+          <p id="factApprovalStatus" class="status"></p>
+        </form>
+      </div>
+      <div id="memoryOutput" class="body output-empty">No approved facts yet.</div>
+    </details>
+  </main>
+  <script src="extension-context-recovery.js"></script>
+  <script src="mobile-zoom.js"></script>
+  <script type="module" src="workspace-links.js"></script>
+  <script src="lead-desk.js"></script>
+</body>
+</html>

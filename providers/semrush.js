@@ -1,0 +1,1 @@
+(() => {'use strict'; const plan=(domain,competitors=[])=>({provider:'semrush',domain,competitors,fields:['competitorKeywordOverlap','contentGap','historicalVisibility','authorityScore'],readOnly:true}); globalThis.ScoutSemrushAdapterV3400=Object.freeze({plan});})();

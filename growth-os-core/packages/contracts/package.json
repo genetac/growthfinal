@@ -1,0 +1,10 @@
+{
+  "name": "@growth-os/contracts",
+  "private": true,
+  "version": "0.6.0",
+  "type": "module",
+  "exports": {
+    ".": "./runtime.mjs",
+    "./types": "./src/index.ts"
+  }
+}

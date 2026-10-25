@@ -1,0 +1,1 @@
+(() => {'use strict'; const plan=(targets=[])=>({provider:'ahrefs',endpoint:'/v3/site-explorer/refdomains',select:['domain','domain_rating','dofollow_links','dofollow_refdomains','first_seen','last_seen','is_spam','traffic_domain'],targets,excludeSpam:true,readOnly:true}); globalThis.ScoutAhrefsAdapterV3400=Object.freeze({plan});})();

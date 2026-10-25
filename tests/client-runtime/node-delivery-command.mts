@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readDeliveryCommand as read} from './src/lib/delivery-command';
+const request=(body:any,headers:any={'content-type':'application/json'})=>new Request('https://client.example.test/api/admin/outbox',{method:'POST',headers,body,duplex:'half'} as any);
+assert.deepEqual(await read(request('{}')),{});
+for(const body of ['[]','null','{broken','{"unexpected":true}'])await assert.rejects(read(request(body)));
+await assert.rejects(read(request('{}',{'content-type':'text/plain'})));
+await assert.rejects(read(request('{"note":"'+'x'.repeat(5000)+'"}',{'content-type':'application/json','content-length':'2'})));
+await assert.rejects(read(request(new Uint8Array([0x7b,0x22,0xff]))));
+let cancelled=false;const stream=new ReadableStream({pull(){return new Promise(()=>{});},cancel(){cancelled=true;}});
+await assert.rejects(read(request(stream),25));assert.equal(cancelled,true);
+console.log(JSON.stringify({runtime:'actual Node Request/ReadableStream command reader',status:'PASS',checks:['small JSON accepted','object schema enforced','content type enforced','actual bytes bounded despite false length','invalid UTF-8 denied','whole-stream deadline cancels input']}));

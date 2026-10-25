@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "phase": "10B",
+  "business": "Alma Chaab",
+  "market": "Kėdainiai, Lithuania",
+  "mode": "research-only",
+  "suggestedWindow": {
+    "startDate": "2026-08-20",
+    "endDate": "2026-08-29",
+    "note": "The actual hosted Research Mode records its own 10-day sprint start when the operator presses START 10-DAY RESEARCH SPRINT."
+  },
+  "primaryBusinessOutcomes": ["bookings", "qualified_leads", "calls"],
+  "diagnosticsNotPrimaryOutcomes": ["search_impressions", "search_ctr", "average_position", "indexed_pages", "local_pack_visibility", "backlinks", "pagespeed", "ai_mentions"],
+  "days": [
+    { "day": 1, "date": "2026-08-20", "block": "business-foundation", "result": "business truth, offer, outcomes and constraint profile" },
+    { "day": 2, "date": "2026-08-21", "block": "competitors", "result": "observed same-market competitor evidence" },
+    { "day": 3, "date": "2026-08-22", "block": "competitive-gaps", "result": "evidence-backed strength/weakness/opportunity matrix" },
+    { "day": 4, "date": "2026-08-23", "block": "search-intent", "result": "intent -> destination -> CTA -> business outcome map" },
+    { "day": 5, "date": "2026-08-24", "block": "website-blueprint", "result": "page graph and conversion/entity/schema blueprint" },
+    { "day": 6, "date": "2026-08-25", "block": "content-system", "result": "adaptive content backlog based on observed demand and gaps" },
+    { "day": 7, "date": "2026-08-26", "block": "local-geo", "result": "Maps/GBP/entity/reputation/GEO blueprint" },
+    { "day": 8, "date": "2026-08-27", "block": "authority", "result": "legitimate local/topical authority candidate graph" },
+    { "day": 9, "date": "2026-08-28", "block": "technical-build", "result": "deployment/indexability/analytics/schema/performance implementation specification" },
+    { "day": 10, "date": "2026-08-29", "block": "master-plan", "result": "Foundation -> High impact -> Experiments -> Measurement -> Later roadmap" }
+  ],
+  "phoneLoop": [
+    "open /mobile?tab=research",
+    "start 10-day research sprint",
+    "read What should I research next?",
+    "open Maps or Scout",
+    "capture only observed source-bound evidence",
+    "use hosted AI Drafts only when evidence requirements are met",
+    "review research coverage and derived build plan",
+    "do not publish or execute from Research Mode"
+  ]
+}

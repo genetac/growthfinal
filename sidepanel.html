@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.5, maximum-scale=5, user-scalable=yes">
+  <title>Growth OS Scout · Phone Growth Operator</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <link rel="stylesheet" href="mobile-zoom.css">
+</head>
+<body>
+  <main>
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="app-logo">GO</span>
+        <h1>Scout</h1>
+      </div>
+      <div class="topbar-right">
+        <button id="minimizeToMapsV9120" type="button" class="icon-btn minimize-maps-btn-v9120" title="Minimize Scout to Google Maps" aria-label="Minimize Scout to Google Maps" hidden><span aria-hidden="true">−</span><b>Maps</b></button>
+        <button id="openGrowthOSV9630" type="button" class="icon-btn os-icon-btn-v9630" title="Open shared Growth OS research workspace" aria-label="Open shared Growth OS research workspace">OS</button>
+        <button id="openWorkspaceWindowV74" type="button" class="icon-btn" title="Open standalone workspace window" aria-label="Open standalone workspace window">↗</button>
+        <button id="openLeadDeskTop" type="button" class="icon-btn" title="Open phone prospect queue">▣</button>
+        <button id="helpGuideButton" type="button" class="icon-btn" title="Open the guided product tour">?</button>
+      </div>
+    </div>
+    <div id="mobileCompatibilityV9680" class="mobile-compatibility-v9680" role="status" hidden>
+      <b>Android workspace</b>
+      <span>Keep the Google Maps results tab open. Scout reads visible public listing evidence and returns here between mobile tab changes.</span>
+    </div>
+
+    <!-- Phase 10F: phone-first Scout workflow. The existing panels are reused;
+         only their product-facing navigation is simplified. -->
+    <nav class="tab-bar scout-primary-nav-v10f" role="tablist">
+      <button class="tab-btn tab-active" role="tab" data-tab="scanner" aria-selected="true">Scan</button>
+      <button class="tab-btn" role="tab" data-tab="reviews" aria-selected="false">Business</button>
+      <button class="tab-btn" role="tab" data-tab="ai" aria-selected="false">AI</button>
+      <button class="tab-btn" role="tab" data-tab="operations" aria-selected="false">Actions</button>
+      <button class="tab-btn" role="tab" data-tab="settings" aria-selected="false">More</button>
+      <button class="tab-btn legacy-tab-hidden-v10" role="tab" data-tab="insights" aria-selected="false" hidden>Insights</button>
+    </nav>
+
+    <section class="workflow-nav-v69 scout-workflow-v10f" aria-label="Scout workflow">
+      <span><b>Scan</b> evidence</span><i>→</i>
+      <span><b>AI</b> review</span><i>→</i>
+      <span><b>Dossier</b> keywords + authority + plan</span><i>→</i>
+      <span><b>Actions</b> implement + re-scan</span>
+    </section>
+
+    <!-- ═══ TAB: Reviews (new) ═══ -->
+    <div id="tab-reviews" class="tab-panel" hidden>
+      <section class="reviews-queue-v10" aria-label="Reviews queue">
+        <div class="reviews-queue-header-v10">
+          <div>
+            <h2>Businesses</h2>
+            <small class="reviews-manual-policy-v9650">Each scan stays evidence-first. Open the Unified Dossier for one business, then run AI review and planning only when you choose.</small>
+          </div>
+          <button id="reviewAllButtonV10" type="button" class="primary-action">Review all</button>
+        </div>
+        <div id="reviewsBatchProgressV10" class="reviews-batch-progress-v10" hidden></div>
+        <p class="reviews-storage-note-v9660"><b>Where reviews are saved:</b> live scans and AI reviews stay in this Chrome profile and remain available through Scan history and each Unified Dossier. <b>Dossier → Download HTML</b> saves a portable file to Chrome’s configured Downloads folder.</p>
+        <div id="reviewsQueueListV10" class="reviews-queue-list-v10">
+          <p class="reviews-empty-v10">No businesses are waiting on final review yet. Scan a business to add it here.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══ TAB: Scanner ═══ -->
+    <div id="tab-scanner" class="tab-panel tab-panel-active">
+      <!-- One physical flow prevents the side-panel from reserving a blank grid track between scan, sort and export controls. -->
+      <section class="scan-primary-flow-v813" aria-label="Primary scan controls">
+        <section class="scan-command-deck-v86" aria-label="Scan controls">
+          <details id="guidedGrowthRunV9650" class="guided-scan-v9610" aria-label="Guided growth scan">
+            <summary class="guided-scan-summary-v9650">
+              <div class="guided-scan-title-v9610">
+                <span>GROWTH RUN</span>
+                <strong>Choose a market or enter one website</strong>
+                <small>Minimized by default. Open it when you need to prepare a Maps market search.</small>
+              </div>
+              <span class="guided-scan-toggle-v9650" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="guided-scan-body-v9650">
+              <p class="guided-scan-promise-v9650">Each scan ends with evidence, a ranked command queue, and the next action—not a wall of disconnected metrics.</p>
+              <ol class="guided-scan-steps-v9610">
+                <li class="active"><b>1</b><span>Choose target</span></li>
+                <li><b>2</b><span>Capture evidence</span></li>
+                <li><b>3</b><span>Measure evidence</span></li>
+                <li><b>4</b><span>Build commands</span></li>
+              </ol>
+              <div class="maps-command-v9610">
+                <div class="maps-command-heading-v9610">
+                  <span>⌖</span>
+                  <div>
+                    <strong>Google Maps market</strong>
+                    <small>Search by business type and location, then scan the visible result list in deterministic order.</small>
+                  </div>
+                </div>
+                <label for="mapsBusinessTypeV9610">Business type</label>
+                <input id="mapsBusinessTypeV9610" type="text" autocomplete="off" placeholder="Restaurant, dentist, roofer…">
+                <label for="mapsLocationV9610">City or local area</label>
+                <input id="mapsLocationV9610" type="text" autocomplete="off" placeholder="Vilnius, Lithuania">
+                <button id="openMapsSearchV9610" type="button" class="secondary-action">Open prepared Maps search</button>
+                <p id="mapsSearchStatusV9610" aria-live="polite"></p>
+              </div>
+            </div>
+          </details>
+          <div class="scan-run-row-v86">
+            <div class="controls">
+              <button id="scanButton" type="button">Scan current Maps</button>
+              <button id="stopButton" type="button" disabled>Stop</button>
+            </div>
+            <p id="status" aria-live="polite">Step 1: prepare a Maps search above. Step 2: keep its result list visible, then scan the visible businesses.</p>
+          </div>
+          <div id="mobileProspectHandoffV47" class="mobile-prospect-handoff-v47" hidden>
+            <button id="openProspectQueueV47" type="button" class="primary-action">Open prospect pipeline</button>
+            <small>Continue from captured evidence to the next lead's public phone/email actions without leaving the prospect workflow.</small>
+          </div>
+          <details class="website-only-scan-v9569" id="websiteOnlyScanPanelV9569">
+            <summary><span>Or enter one website URL</span><small>Audit one public URL without changing the Maps workflow.</small></summary>
+            <div class="website-only-scan-body-v9569">
+              <label for="websiteOnlyUrlV9569">Website URL</label>
+              <div class="website-only-scan-controls-v9569">
+                <input id="websiteOnlyUrlV9569" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" aria-describedby="websiteOnlyScanNoteV9569">
+                <button id="websiteOnlyScanButtonV9569" type="button" class="secondary-action">Analyze website</button>
+              </div>
+              <label for="websiteOnlyTargetQueryV9570">Target Google query <small>(recommended)</small></label>
+              <input id="websiteOnlyTargetQueryV9570" type="text" autocomplete="off" placeholder="e.g. wedding photographer Vilnius">
+              <label for="websiteOnlyTargetMarketV9570">Target market or language <small>(optional)</small></label>
+              <input id="websiteOnlyTargetMarketV9570" type="text" autocomplete="off" placeholder="e.g. Vilnius, Lithuania · Lithuanian">
+              <small id="websiteOnlyScanNoteV9569">Runs the public on-page audit. If Scout performance measurement is connected, Lighthouse/CrUX can add measured mobile evidence; otherwise performance stays unmeasured. A target query remains a planning hypothesis until a dated search source is run.</small>
+              <p id="websiteOnlyScanStatusV9569" class="website-only-scan-status-v9569" aria-live="polite"></p>
+            </div>
+          </details>
+          <details class="business-lookup-v9130" id="businessLookupPanelV9130">
+            <summary><span>Or find one exact business</span><small>Name, Maps, website, Facebook or Instagram URL · then analyze the selected business + its local market</small></summary>
+            <div class="business-lookup-body-v9130">
+              <label for="businessLookupNameV9130">Company name <small>works alone</small></label>
+              <input id="businessLookupNameV9130" type="text" autocomplete="organization" placeholder="Grejaus namas">
+              <label for="businessLookupUrlV9130">Public business or Maps URL <small>works alone when the page exposes its name</small></label>
+              <input id="businessLookupUrlV9130" type="url" inputmode="url" autocomplete="url" placeholder="https://facebook.com/… · instagram.com/… · maps.app.goo.gl/…">
+              <label for="businessLookupCountryV9130">Country <small>optional name filter</small></label>
+              <input id="businessLookupCountryV9130" type="text" autocomplete="country-name" list="businessLookupCountriesV9130" placeholder="Any country">
+              <datalist id="businessLookupCountriesV9130">
+                <option value="Lithuania"></option><option value="Latvia"></option><option value="Estonia"></option><option value="Poland"></option><option value="Germany"></option><option value="United Kingdom"></option><option value="United States"></option>
+              </datalist>
+              <button id="businessLookupButtonV9130" type="button" class="secondary-action">Find business</button>
+              <small>Company name and URL are independent. Scout first locks the exact Maps identity and Rekvizitai evidence. After you confirm it, use Analyze business + local market: the target stays first, the category + city market fills the scan list, and Full Public Discovery runs for the target. Scout never auto-approves an ambiguous identity.</small>
+              <p id="businessLookupStatusV9130" class="business-lookup-status-v9130" aria-live="polite"></p>
+              <div id="businessLookupCandidatesV9130" class="business-lookup-candidates-v9130"></div>
+            </div>
+          </details>
+        </section>
+
+        <div class="scanner-toolbar" aria-label="Scanner sorting and export actions">
+        <div class="sort-row">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="no-website" selected>🌐 No website first</option>
+            <option value="opportunity">🔥 Evidence priority — highest first</option>
+            <option value="name">Name A–Z</option>
+            <option value="scan">Scan order</option>
+          </select>
+        </div>
+        <div class="export-row export-row-inline">
+          <button id="exportHtmlButton" type="button" class="export export-html" disabled title="Download the complete client visibility review as HTML">⬇ Client report</button>
+          <button id="openHtmlReportButton" type="button" class="export export-open" disabled title="Open the complete client visibility review" aria-label="Open client visibility review">↗</button>
+          <button id="exportCsvButton" type="button" class="export export-csv" disabled title="Download an Excel-compatible CSV with source-labeled lead readings, on-page checklist, AI-answer readiness, local-search readiness, stage and next action">↓ CSV / Excel</button>
+          <button id="clearButton" type="button" class="export export-clear" title="Clear scanned results">🗑</button>
+        </div>
+      </section>
+
+      <details class="scan-info-v87" open>
+        <summary><span>INFO</span><small>Scan setup, PageSpeed &amp; visibility layers</small></summary>
+        <div class="scan-info-body-v87">
+          <section id="tabGuideBarV70" class="tab-guide-bar-v70" aria-live="polite">
+            <div><p id="tabGuideEyebrowV70" class="settings-kicker">1 · SCAN</p><strong id="tabGuideTitleV70">Collect public business evidence</strong><small id="tabGuideTextV70">Open Google Maps, search an area, keep the left result list visible, then scan. Add measured performance from Scout → Sources when a website is confirmed.</small></div>
+            <button id="openTabGuideV70" type="button" class="secondary-action">How this tab works</button>
+          </section>
+          <section id="scanQualityNoticeV70" class="scan-quality-notice-v70" aria-live="polite">
+            <div><b>Best-result check</b><span>Use Scout performance evidence to measure Lighthouse mobile lab signals and CrUX PHONE real-user field signals after the website is confirmed.</span></div>
+            <button id="openPageSpeedSetupV70" type="button" class="secondary-action">Open performance evidence</button>
+          </section>
+          <section id="googlePlacesScanNoticeV9562" class="scan-quality-notice-v70 google-places-scan-notice-v9562" aria-live="polite">
+            <div><b>Google Places final Maps reading</b><span id="googlePlacesScanStatusV9562">Checking Google Places API connection…</span></div>
+            <button id="openGooglePlacesSetupV9562" type="button" class="secondary-action">Set up Google Places</button>
+          </section>
+          <section id="agencyScopePanelV3000" class="scan-quality-notice-v70 agency-scope-panel-v3000" aria-live="polite">
+            <div class="agency-scope-copy-v3000"><b>Scout operator scope</b><span id="agencyScopeStatusV3000">Self mode · one business context.</span></div>
+            <div class="agency-scope-controls-v3000">
+              <select id="agencyScopeModeV3000" aria-label="Scout operator scope"><option value="self">Self</option><option value="agency">Agency</option></select>
+              <select id="agencyBusinessSelectV3000" aria-label="Active agency business" hidden></select>
+              <button id="agencyQueueCurrentV3000" type="button" class="secondary-action" hidden>Queue current</button>
+              <button id="agencyRunNextV3000" type="button" class="secondary-action" hidden>Run next queued</button>
+            </div>
+            <small id="agencyScopeBoundaryV3000">Agency mode keeps raw browser evidence isolated per business and still permits only one global Google worker.</small>
+          </section>
+          <section class="geo-scanner-notice-v72" aria-live="polite">
+            <div><b>Two calculated readiness checklists are included</b><span>AI-answer readiness checks owned-site clarity, answer-ready content, attribution, and retrievability. It is not a measurement of visibility in an AI answer engine. Site-discovery research works without AI; AI-only implementation planning requires a connected model. Local-search readiness is separate: captured profile, NAP, LocalBusiness schema, reviews, local pages, and local-query context. It is not a local-pack ranking measurement.</span></div>
+          </section>
+        </div>
+      </details>
+
+      <details id="scanReadinessV920" class="scan-readiness-v920 scan-readiness-disclosure-v9542" aria-live="polite">
+        <summary>
+          <span class="scan-readiness-summary-copy-v9542">
+            <b>SCAN READINESS</b>
+            <small id="scanReadinessSummaryV920">Checking the evidence layers available for new scans…</small>
+          </span>
+          <span id="scanReadinessBadgeV920" class="scan-readiness-badge-v920">Checking</span>
+        </summary>
+        <div class="scan-readiness-content-v9542">
+          <p class="scan-readiness-intro-v9542">Start with public evidence. Connect more only when you need it.</p>
+          <div id="scanReadinessStepsV920" class="scan-readiness-steps-v920">
+            <article><b>Public Maps + website evidence</b><small>Included in the scanner when Google Maps results and a public website are available.</small></article>
+            <article><b>Mobile performance evidence</b><small>Scout can add Lighthouse lab metrics and CrUX PHONE real-user Core Web Vitals after the website is confirmed.</small></article>
+            <article><b>AI client review &amp; deliverables</b><small>Turn on AI to create the strict Final AI Client Review. Schema Draft, Sales Brief, and Pitch Deck are optional outputs after that review.</small></article>
+          </div>
+          <div class="scan-readiness-actions-v920">
+            <button id="scanReadinessAiV920" type="button" class="secondary-action">Configure AI</button>
+            <button id="scanReadinessPageSpeedV920" type="button" class="secondary-action">Open performance evidence</button>
+            <button id="scanReadinessCloudV920" type="button" class="secondary-action">Cloud backup</button>
+          </div>
+          <small class="scan-readiness-boundary-v920">Scout captures public Maps and website observations without optional credentials. Lighthouse/CrUX, private Google data, paid research and AI are separate evidence layers inside Scout and are never estimated when missing.</small>
+        </div>
+      </details>
+
+      <!-- Company-level workflow is intentionally below scan exports. It is shown only on Scan. -->
+      <section id="aiJobTray" class="ai-job-tray" hidden aria-live="polite">
+        <div class="ai-job-tray-header">
+          <div>
+            <strong>Company workflow</strong>
+            <span id="aiJobSummary" class="ai-job-summary"></span>
+          </div>
+          <div class="ai-job-tray-actions">
+            <button id="clearCompletedJobs" type="button" class="ai-job-clear" title="Remove completed, cancelled, and failed packs">Clear finished</button>
+          </div>
+        </div>
+        <div id="aiJobList" class="ai-job-list"></div>
+      </section>
+
+      <!-- Runtime controls stay immediately below Company workflow. They are
+           deliberately separate from the per-company log so Stop remains
+           reachable even when a long workflow body is being read. -->
+      <section id="companyWorkflowControlsV9550" class="company-workflow-controls-v9550" hidden aria-live="polite" aria-label="Company workflow generation controls">
+        <div class="company-workflow-controls-copy-v9550">
+          <b id="companyWorkflowControlsTitleV9550">Generation controls</b>
+          <small id="companyWorkflowControlsStatusV9550">Review all owns every listing currently shown in the scan log. It automatically verifies and retries each record in saved order, then processes Final AI Client Reviews one at a time until the batch finishes. A listing is never silently skipped.</small>
+          <div id="companyWorkflowVerificationV9604" class="company-workflow-verification-v9604" hidden aria-live="polite"></div>
+        </div>
+        <div class="company-workflow-controls-actions-v9550">
+          <button id="companyWorkflowBackToListV9550" type="button" class="secondary-action">← Back to list</button>
+          <button id="companyWorkflowEvidenceV9550" type="button" class="secondary-action">📖 Open Dossier</button>
+          <button id="companyWorkflowVerifyPlacesV9561" type="button" class="secondary-action">Verify with Google Places API</button>
+          <button id="companyWorkflowReviewAllV9552" type="button" class="secondary-action">Review all</button>
+          <button id="companyWorkflowContinueV9553" type="button" class="secondary-action">Continue</button>
+        </div>
+      </section>
+
+
+      <p id="scanAccuracyNoticeV11" class="scan-accuracy-notice-v11" aria-live="polite">Core public evidence works without optional services. Performance, private Google, and paid-provider layers are measured separately in Growth OS; connected does not mean measured, and missing data remains not measured.</p>
+
+      <section id="activeScanCardV11" class="active-scan-card-v11" hidden aria-live="polite">
+        <div class="active-scan-card-progress-v11"><span id="activeScanProgressV11">Scanning…</span></div>
+        <strong id="activeScanNameV11" class="active-scan-name-v11"></strong>
+        <span id="activeScanStageV11" class="active-scan-stage-v11"></span>
+      </section>
+
+      <section id="results" aria-live="polite"></section>
+    </div>
+
+    <!-- ═══ TAB: Insights ═══ -->
+    <div id="tab-insights" class="tab-panel" hidden>
+      <section class="insight-hero-v85" aria-labelledby="insightTitleV85">
+        <div>
+          <p class="settings-kicker">LOCAL-FIRST INTELLIGENCE</p>
+          <h2 id="insightTitleV85">Market patterns from your scanned leads</h2>
+          <p>See recurring evidence by niche and city without treating a small sample as a market fact. Insights aggregate only captured scans; missing measurements remain excluded.</p>
+        </div>
+        <button id="refreshInsightsV85" type="button" class="secondary-action">↻ Refresh</button>
+      </section>
+      <section id="insightStatusV85" class="insight-status-v85" aria-live="polite">Open this tab to summarize your saved scans.</section>
+      <section id="insightCoverageV85" class="insight-summary-grid-v85" aria-label="Insight coverage"></section>
+      <section class="insight-section-v85">
+        <div class="insight-section-head-v85"><div><p class="settings-kicker">REPEATING GAPS</p><h3>What appears most often</h3></div><small>Counts are based on captured scan evidence, not live market share.</small></div>
+        <div id="insightGapsV85" class="insight-gap-list-v85"></div>
+      </section>
+      <section class="insight-section-v85">
+        <div class="insight-section-head-v85"><div><p class="settings-kicker">MARKET RADAR</p><h3>Niche × city clusters</h3></div><small>Use as prospecting direction, then inspect each business evidence card.</small></div>
+        <div id="insightClustersV85" class="insight-cluster-list-v85"></div>
+      </section>
+      <section class="insight-section-v85">
+        <div class="insight-section-head-v85"><div><p class="settings-kicker">SEGMENT READINGS</p><h3>City and category averages</h3></div><small>Readiness averages are internal audit summaries, not rankings or business forecasts.</small></div>
+        <div id="insightSegmentsV85" class="insight-segment-grid-v85"></div>
+      </section>
+      <details class="insight-boundary-v85" open>
+        <summary>Evidence boundary</summary>
+        <p>Scout can measure mobile Lighthouse and CrUX evidence directly when PageSpeed is connected. AI-answer readiness remains a deterministic checklist and is separate from measured AI-answer visibility. Keyword, backlink, SERP, local-market, and AI/GEO signals are counted only after a connected source returns a completed measurement.</p>
+      </details>
+    </div>
+
+    <!-- ═══ TAB: AI Tools ═══ -->
+    <div id="tab-ai" class="tab-panel" hidden>
+      <section class="lead-desk-dock" aria-label="Lead desk focus window">
+        <div>
+          <p class="settings-kicker">LEAD WORKSPACE</p>
+          <h2>Work a lead without losing the scan</h2>
+          <p>Choose a business below, generate its pack, then open a detached Focus Window for calls, notes, next action, and finished deliverables.</p>
+        </div>
+        <button id="openLeadDeskBtn" type="button" class="settings-save">Open Focus Window</button>
+      </section>
+      <section class="ai-command-hero">
+        <p class="settings-kicker">LEAD DESK · PACKS, FOLLOW-UPS & OUTPUTS</p>
+        <h2>Turn one scan into one complete, usable lead pack.</h2>
+        <p>Each lead follows the same safe order: capture evidence, complete that lead’s Final AI Client Review, then optionally choose a Schema Draft, Sales Brief, or Pitch Deck. Reviews are required per lead—not as one global approval for every business.</p>
+      </section>
+
+      <section class="deep-analysis-card" aria-label="Deep analysis and lead pack">
+        <div class="deep-analysis-heading">
+          <div><span class="deep-analysis-icon">✦</span><div><p class="settings-kicker">RECOMMENDED</p><h3>Client Review &amp; Unified Lead Pack</h3><p>Every selected lead keeps its own locked evidence snapshot. Its complete, validated Final AI Client Review unlocks optional Schema Draft, Sales Brief, and Pitch Deck outputs. For all-lead work, queue missing reviews first; each lead unlocks only after its own review completes.</p></div></div>
+          <span class="instant-badge">Client review included</span>
+        </div>
+        <div class="ai-business-picker ai-business-picker--command">
+          <label for="aiBizSelect" class="settings-label">Selected business</label>
+          <select id="aiBizSelect"><option value="">— scan some businesses first —</option></select>
+        </div>
+        <div class="deliverable-choice-grid" role="group" aria-label="Lead pack deliverables">
+          <label class="deliverable-choice deliverable-choice--included"><input id="packClientReviewV80" type="checkbox" checked disabled><span class="deliverable-choice-icon">🧾</span><span><b>Client visibility review</b><small>Required AI step • generate a complete evidence-led review before Lead Desk outputs unlock</small></span></label>
+          <label class="deliverable-choice deliverable-choice--included"><input id="packDossier" type="checkbox" checked disabled><span class="deliverable-choice-icon">📖</span><span><b>Unified HTML dossier</b><small>Instant • client review, all captured readings, sources, workflow and finished deliverables</small></span></label>
+          <label class="deliverable-choice"><input id="packSchema" type="checkbox"><span class="deliverable-choice-icon">⚡</span><span><b>Optional Schema draft</b><small>Optional evidence-led JSON-LD with verification checklist</small></span></label>
+          <label class="deliverable-choice"><input id="packBrief" type="checkbox"><span class="deliverable-choice-icon">📋</span><span><b>Optional Sales brief</b><small>Optional priorities, call preparation, email and follow-up sequence</small></span></label>
+          <label class="deliverable-choice"><input id="packPitch" type="checkbox"><span class="deliverable-choice-icon">🏆</span><span><b>Optional Pitch deck</b><small>Optional client-ready 5-slide proposal from the evidence</small></span></label>
+        </div>
+        <div class="deep-analysis-actions">
+          <button id="aiDeepAnalysisBtn" type="button" class="settings-save" disabled>✦ Generate selected optional outputs</button>
+          <button id="aiOpenDossierBtn" type="button" class="secondary-action" disabled>📖 Open unified dossier</button>
+          <button id="aiDeepAllBtn" type="button" class="secondary-action" disabled>✦ Generate unlocked packs for eligible leads</button>
+        </div>
+        <div id="aiReviewRuntimeControlsV953" class="ai-review-runtime-controls-v953" aria-live="polite">
+          <div class="ai-review-runtime-copy-v953">
+            <b>Final AI Review runtime</b>
+            <small id="aiReviewRuntimeStatusV953">Select a business to see review status and recovery controls.</small>
+          </div>
+          <div class="ai-review-runtime-actions-v953">
+            <button id="aiReviewRefreshV953" type="button" class="secondary-action">↻ Refresh status</button>
+            <button id="aiReviewStopV953" type="button" class="secondary-action" hidden>Stop review</button>
+            <button id="aiReviewRetryV953" type="button" class="secondary-action" hidden>Retry review</button>
+          </div>
+          <small class="ai-review-runtime-help-v953">Refresh checks the local queue and recovers an interrupted extension worker. Stop cancels only this lead’s Final AI Review and its waiting dependent pack jobs; the locked evidence snapshot stays unchanged.</small>
+        </div>
+        <p id="aiPackStatus" class="connection-inline-status" aria-live="polite"></p>
+        <details class="ai-automation-panel">
+          <summary><span><b>Pack automation schedule</b><small>Run the selected deliverables for all eligible leads after a scan or at a daily time.</small></span><span class="disclosure-arrow">⌄</span></summary>
+          <div class="ai-automation-content">
+            <div class="automation-grid">
+              <label><span>When to run</span><select id="aiAutomationMode"><option value="manual">Manual only</option><option value="after-scan">After every completed scan</option><option value="daily">Daily schedule</option></select></label>
+              <label><span>Eligible leads</span><select id="aiAutomationScope"><option value="all">All scanned leads</option><option value="new">New leads only</option><option value="contacted">Contacted leads only</option><option value="proposal-sent">Proposal-sent leads only</option></select></label>
+              <label id="aiAutomationTimeWrap" hidden><span>Daily time</span><input id="aiAutomationTime" type="time" value="09:00"></label>
+            </div>
+            <div class="automation-deliverables" role="group" aria-label="Scheduled pack deliverables">
+              <label><input id="autoPackSchema" type="checkbox"> Optional Schema draft</label>
+              <label><input id="autoPackBrief" type="checkbox"> Optional Sales brief</label>
+              <label><input id="autoPackPitch" type="checkbox"> Optional Pitch deck</label>
+            </div>
+            <div class="deep-analysis-actions">
+              <button id="saveAiAutomationBtn" type="button" class="secondary-action">Save automation</button>
+              <button id="runAiAutomationNowBtn" type="button" class="secondary-action">Run saved plan now</button>
+            </div>
+            <p id="aiAutomationStatus" class="connection-inline-status" aria-live="polite"></p>
+          </div>
+        </details>
+      </section>
+
+      <div class="ai-tools-intro"><p class="ai-tools-desc">One-off tools stay available below for exceptional cases. For normal work, use the Deep Analysis lead pack above so the scan, deliverables, and follow-up record stay together.</p></div>
+      <details class="ai-single-tools">
+        <summary><span><b>Individual tools</b><small>Queue one deliverable only</small></span><span class="disclosure-arrow">⌄</span></summary>
+      <div class="ai-tools-intro">
+        <p class="ai-tools-desc">Need one deliverable right away? Pick a business below. Every job remains available in the compact production queue above the Scanner.</p>
+      </div>
+
+      <div class="ai-tool-cards">
+        <div class="ai-tool-card">
+          <div class="ai-tool-icon">⚡</div>
+          <div class="ai-tool-info">
+            <strong>Schema Generator</strong>
+            <p>Builds an evidence-led JSON-LD draft with a checklist for website ownership, hours, geo, reviews, and Restaurant fields.</p>
+          </div>
+          <button id="aiSchemaBtn" type="button" class="ai-tool-btn ai-btn-schema" disabled>Queue schema</button>
+        </div>
+        <div class="ai-tool-card">
+          <div class="ai-tool-icon">🏆</div>
+          <div class="ai-tool-info">
+            <strong>Pitch Deck Generator</strong>
+            <p>Creates a print-ready five-slide proposal from the captured SEO, GBP, PageSpeed, review, and competitor evidence.</p>
+          </div>
+          <button id="aiPitchBtn" type="button" class="ai-tool-btn ai-btn-pitch" disabled>Queue pitch</button>
+        </div>
+        <div class="ai-tool-card">
+          <div class="ai-tool-icon">📋</div>
+          <div class="ai-tool-info">
+            <strong>Sales Brief</strong>
+            <p>Turns the audit into an evidence-led outreach plan: priorities, discovery questions, email copy, and follow-up sequence.</p>
+          </div>
+          <button id="aiBriefBtn" type="button" class="ai-tool-btn" style="background:#edf7f5;color:#0f766e" disabled>Queue brief</button>
+        </div>
+        <div class="ai-tool-card">
+          <div class="ai-tool-icon">📖</div>
+          <div class="ai-tool-info">
+            <strong>Portfolio Report</strong>
+            <p>Open every scanned lead in a readable browser report with filters, sort, and print support.</p>
+          </div>
+          <button id="aiReportBtn" type="button" class="ai-tool-btn" style="background:#e8f0fe;color:#1967d2">Open</button>
+        </div>
+        <div class="ai-tool-card">
+          <div class="ai-tool-icon">🧩</div>
+          <div class="ai-tool-info">
+            <strong>Unified HTML Dossier</strong>
+            <p>Open the selected lead's complete scanner record, evidence, workflow and generated outputs. No model call required.</p>
+          </div>
+          <button id="aiDossierBtn" type="button" class="ai-tool-btn" style="background:#f0ecff;color:#5a35b5" disabled>Open dossier</button>
+        </div>
+      </div>
+      </details>
+
+      <div id="aiProviderStatus" class="ai-provider-status"></div>
+    </div>
+
+    <!-- ═══ TAB: Operations ═══ -->
+    <div id="tab-operations" class="tab-panel" hidden>
+      <section class="operations-hero">
+        <p class="settings-kicker">STEP 3 · PIPELINE &amp; FOLLOW-UPS</p>
+        <h2>Every scan becomes a clear lead file your team can act on.</h2>
+        <p>Your team sees a clear priority, what to say, what to do next, and the evidence behind it. You control scoring, connections, and automation.</p>
+      </section>
+
+      <section class="ops-overview-grid" aria-label="Lead operations summary">
+        <article class="ops-kpi-card"><span>Scanned leads</span><strong id="opsLeadCount">0</strong><small>in the current scan</small></article>
+        <article class="ops-kpi-card"><span>Follow-ups due</span><strong id="opsNextActionCount">0</strong><small>next action recorded</small></article>
+        <article class="ops-kpi-card"><span>Deliverables ready</span><strong id="opsReadyCount">0</strong><small>schema, brief, or pitch</small></article>
+        <article class="ops-kpi-card"><span>Production queue</span><strong id="opsQueueCount">0</strong><small>waiting or generating</small></article>
+      </section>
+
+      <details class="ops-card lead-workspace-card ops-disclosure" open>
+        <summary><span><b>Lead Desk</b><small>Priority, owners, follow-ups, notes and client-ready documents</small></span><span id="leadWorkspaceSummary" class="ops-disclosure-summary">0 leads</span><span class="disclosure-arrow">⌄</span></summary>
+        <div class="ops-disclosure-content">
+        <div class="ops-heading">
+          <div><h3>Lead Desk</h3><p>Use one record per business: priority, status, owner, comments, call/email history, next action, evidence, and client-ready documents.</p></div>
+          <select id="pipelineFilter" aria-label="Filter lead pipeline"><option value="all">All stages</option><option value="new">New</option><option value="contacted">Contacted</option><option value="proposal-sent">Proposal sent</option><option value="won">Won</option><option value="lost">Lost</option></select>
+        </div>
+        <div id="pipelineSummary" class="pipeline-summary"></div>
+        <div id="pipelineList" class="pipeline-list"></div>
+        </div>
+      </details>
+
+      <details class="ops-card agency-os-card ops-disclosure" id="agencyOsDisclosure">
+        <summary><span><b>Lead-priority model & operator controls</b><small>Automatic scoring, playbooks, and settings that support the Lead Desk</small></span><span id="agencyOsSummary" class="ops-disclosure-summary">Loading…</span><span class="disclosure-arrow">⌄</span></summary>
+        <div class="ops-disclosure-content"><div id="agencyOsPanel" class="agency-os-panel"><div class="pipeline-empty">Loading agency controls…</div></div></div>
+      </details>
+
+      <details class="ops-card comparison-card ops-disclosure" id="leadComparisonDisclosure" hidden>
+        <summary><span><b>Lead comparison</b><small>Compare up to four opportunities before spending premium analysis time</small></span><span id="comparisonSummary" class="ops-disclosure-summary">0 selected</span><span class="disclosure-arrow">⌄</span></summary>
+        <div class="ops-disclosure-content"><div id="leadComparisonPanel" class="lead-comparison-panel"><div class="pipeline-empty">Run a scan to compare leads.</div></div></div>
+      </details>
+
+      <details class="ops-card dossier-card ops-disclosure">
+        <summary><span><b>Unified lead dossiers</b><small>One HTML document with every scanner reading, source, follow-up and output</small></span><span class="disclosure-arrow">⌄</span></summary>
+        <div class="ops-disclosure-content"><div class="ops-heading"><div><h3>Unified lead dossiers</h3><p>Readable HTML documents that combine all captured scanner data, evidence links, AI deliverables, and the follow-up timeline. Open them from each lead workspace.</p></div></div>
+        <div id="dossierSummary" class="dossier-summary"></div></div>
+      </details>
+
+      <details class="ops-card destinations-card ops-disclosure">
+        <summary><span><b>Destinations &amp; webhooks</b><small>Optional copy to Google Sheets, CRM, Slack, or a private gateway</small></span><span id="destinationSummary" class="ops-disclosure-summary">Not connected</span><span class="disclosure-arrow">⌄</span></summary>
+        <div class="ops-disclosure-content"><div class="ops-heading"><div><h3>Destinations &amp; webhooks</h3><p>Your internal workspace is already active. Connect a destination only when you need a selected pipeline copy in Google Sheets, a CRM, Slack, Make/Zapier, or a private gateway.</p></div></div>
+        <div id="destinationCards" class="destination-cards"></div>
+        <div class="ops-actions"><button id="configureCrmBtn" type="button" class="secondary-action">Configure destinations</button><button id="testCrmBtn" type="button" class="secondary-action">Test connection</button><button id="syncCrmBtn" type="button" class="settings-save">Sync selected pipeline</button></div>
+        <div id="crmSyncStatus" class="connection-inline-status"></div></div>
+      </details>
+
+      <details class="ops-card ops-disclosure">
+        <summary><span><b>Production &amp; scan health</b><small>AI history, queue state and automatic scanner recovery</small></span><span id="productionSummary" class="ops-disclosure-summary">0 jobs</span><span class="disclosure-arrow">⌄</span></summary>
+        <div class="ops-disclosure-content"><div class="ops-heading"><div><h3>Production &amp; scan health</h3><p>Completed work stays attached to its lead. The scanner monitors stalled tabs and resumes saved queue state automatically.</p></div></div>
+        <div id="watchdogSummary" class="watchdog-summary">Scan recovery is ready.</div>
+        <div id="jobHistoryList" class="job-history-list"></div></div>
+      </details>
+    </div>
+
+    <!-- ═══ TAB: Settings ═══ -->
+    <div id="tab-settings" class="tab-panel" hidden>
+      <section class="controls-more-workspaces-v10" aria-label="More workspaces">
+        <span class="controls-more-label-v10">More:</span>
+        <button type="button" class="tab-btn-link-v10" data-jump-tab-v10="insights">Insights</button>
+        <button type="button" class="tab-btn-link-v10" data-jump-tab-v10="ai">Lead Desk (legacy)</button>
+      </section>
+      <section class="setup-hero">
+        <div>
+          <p class="settings-kicker">CONTROL CENTER · GUIDED SETUP</p>
+          <h2>Set up the evidence layers that make scans more useful</h2>
+          <p>Start with the public Scout flow, then connect only the evidence sources the business actually needs. Scout can run AI, performance, keyword/SERP/backlink/local-market research, and authorized first-party Google evidence from the phone; Growth OS remains the deeper execution and automation layer.</p>
+        </div>
+        <div id="connectionSummary" class="connection-summary">No connection saved yet</div>
+      </section>
+
+      <section id="cloudCenterV910" class="settings-section cloud-center-card-v910" aria-live="polite">
+        <div class="settings-section-heading">
+          <span class="settings-step">☁</span>
+          <div><h3>Cloud Center</h3><p>Guided workspace status for this browser. Use it for backup, recovery, and later team access without opening raw Supabase settings.</p></div>
+        </div>
+        <div id="cloudCenterSummaryV910" class="cloud-center-summary-v910">Checking cloud workspace…</div>
+        <div id="cloudCenterStepsV910" class="cloud-center-steps-v910">
+          <article class="cloud-center-step-v910"><span>1</span><div><b>Cloud account</b><small>Checking sign-in…</small></div></article>
+          <article class="cloud-center-step-v910"><span>2</span><div><b>Workspace</b><small>Checking workspace…</small></div></article>
+          <article class="cloud-center-step-v910"><span>3</span><div><b>Backup</b><small>Checking sync status…</small></div></article>
+          <article class="cloud-center-step-v910"><span>4</span><div><b>Recovery</b><small>Checking checkpoint status…</small></div></article>
+          <article class="cloud-center-step-v910"><span>5</span><div><b>Team access</b><small>Single-workspace shell; invitations arrive with the hosted dashboard.</small></div></article>
+        </div>
+        <div class="integration-actions cloud-center-actions-v910">
+          <button id="openCloudAccountV910" type="button" class="settings-save">Connect cloud account</button>
+          <button id="cloudCenterBackupV910" type="button" class="secondary-action">Back up now</button>
+          <button id="cloudCenterCheckpointV910" type="button" class="secondary-action">Create checkpoint</button>
+          <button id="cloudCenterRefreshV910" type="button" class="secondary-action">Refresh status</button>
+        </div>
+        <div id="cloudCenterStatusV910" class="connection-inline-status">Cloud Center uses the existing Cloud Vault. It does not create a separate hosted customer portal in this build.</div>
+        <details class="cloud-center-boundary-v910"><summary>What is ready now and what comes later</summary><div><p><b>Ready now:</b> Cloud sign-in, browser-to-workspace pairing, manual or automatic backup, pull/restore, recovery checkpoints, and workspace-scoped provider connections.</p><p><b>Hosted launch later:</b> product-account onboarding, team invitations, customer-facing workspace management, and a browser-hosted dashboard. Raw Supabase setup stays under Advanced for own-project users.</p></div></details>
+      </section>
+
+      <section id="savedIntegrationMemory" class="settings-section settings-memory-card" aria-live="polite">
+        <div class="settings-section-heading">
+          <span class="settings-step">✓</span>
+          <div><h3>Saved connection overview</h3><p>Quick status across AI, data sources, research, destinations, outreach, and cloud. Secrets are never displayed here.</p></div>
+        </div>
+        <div id="savedIntegrationList" class="saved-integration-list">Loading saved connection status…</div>
+        <small class="field-help">Cloud Vault backs up the workspace. Destinations copy selected records elsewhere. Outreach sends approved draft or delivery payloads through a separate connection. Saved settings remain after closing Chrome or reloading the extension.</small>
+      </section>
+
+      <section id="aiConnectionSetup" class="settings-section ai-connection-setup-card" aria-label="Main AI connection setup">
+        <div class="ai-connection-setup-heading">
+          <span class="settings-step">AI</span>
+          <div><h3>Main AI connection</h3><p>Choose one engine for reviews, plans, content, and implementation work. Gemini can use this same connection for official Search/Maps grounding; other engines use only Google evidence you explicitly record.</p></div>
+        </div>
+
+        <div class="connection-picker-card">
+          <div class="settings-section-heading">
+            <span class="settings-step">1</span>
+            <div><h3>Choose connection type</h3><p>This determines which setup panel opens.</p></div>
+          </div>
+          <label class="choice-label" for="connectionMode">AI runs through</label>
+          <select id="connectionMode" class="connection-mode-select">
+            <option value="local">Local server URL — Ollama / LM Studio / vLLM</option>
+            <option value="cloud">Cloud API key — Gemini, OpenAI, Claude, DeepSeek, etc.</option>
+            <option value="custom">Custom API gateway — OpenAI-compatible</option>
+          </select>
+        </div>
+
+        <!-- LOCAL SERVER -->
+      <section id="localConnectionPanel" class="integration-panel" hidden>
+        <div class="settings-section-heading">
+          <span class="settings-step">2</span>
+          <div><h3>Local server connection</h3><p>Use this for Ollama, including an Ollama instance running inside WSL.</p></div>
+        </div>
+        <details class="setup-disclosure" open>
+          <summary>Server URL &amp; installed models</summary>
+          <div class="setup-disclosure-content">
+            <div class="settings-field">
+              <label for="ollamaHost">Server URL</label>
+              <input type="text" id="ollamaHost" value="http://localhost:11434" autocomplete="off" spellcheck="false" placeholder="http://172.23.x.x:11436">
+              <small class="field-help">Enter the root URL only. Do not add <code>/api</code>.</small>
+            </div>
+            <div class="local-server-actions">
+              <button type="button" id="testLocalServerBtn" class="secondary-action">Test server</button>
+              <button type="button" id="ollamaRefresh" class="secondary-action">⟳ Load installed models</button>
+            </div>
+            <div class="settings-field">
+              <label for="ollamaModel">Selected model</label>
+              <select id="ollamaModel"><option value="">— Test server or load models first —</option></select>
+              <div id="localPrimaryActionSlot" class="primary-ai-action-slot" aria-label="Local AI connection actions"></div>
+              <div id="ollamaStatus" class="connection-inline-status"></div>
+            </div>
+          </div>
+        </details>
+        <div class="settings-tip"><strong>WSL:</strong> use the WSL IP and port that works in Windows Chrome, for example <code>http://172.23.x.x:11436</code>. Local Ollama does not need an API key.</div>
+      </section>
+
+      <!-- CLOUD API -->
+      <section id="cloudConnectionPanel" class="integration-panel" hidden>
+        <div class="settings-section-heading">
+          <span class="settings-step">2</span>
+          <div><h3>Cloud API connection</h3><p>Choose one vendor, paste its key, select a model, then test and save.</p></div>
+        </div>
+        <div class="settings-field">
+          <label for="providerSelect">API provider</label>
+          <select id="providerSelect">
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI</option>
+            <option value="anthropic">Anthropic Claude</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="groq">Groq</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="mistral">Mistral</option>
+            <option value="ollama-cloud">Ollama Cloud</option>
+          </select>
+          <div id="cloudProviderMeta" class="provider-meta"></div>
+        </div>
+
+        <div id="geminiField" class="provider-field" hidden>
+          <div class="settings-field"><label for="geminiKey">Gemini API key <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer" class="settings-link">Get key ↗</a></label><div class="key-input-row"><input type="password" id="geminiKey" placeholder="AIza…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="geminiKey" aria-label="Show or hide Gemini key">👁</button></div></div>
+          <div class="settings-field"><label for="geminiModel">Model <button type="button" class="settings-link action-link provider-model-refresh" data-provider="gemini">⟳ Refresh models</button></label><select id="geminiModel"><option value="gemini-3.6-flash">Gemini 3.6 Flash · Search + Maps</option><option value="gemini-3.5-flash">Gemini 3.5 Flash · Search + Maps</option><option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite · text only here</option><option value="gemini-2.5-flash">Gemini 2.5 Flash · text only here</option><option value="gemini-2.5-pro">Gemini 2.5 Pro · text only here</option></select><div id="cloudPrimaryActionSlot-gemini" class="primary-ai-action-slot" aria-label="Gemini AI connection actions"></div><div id="geminiStatus" class="connection-inline-status"></div></div>
+        </div>
+
+        <div id="openaiField" class="provider-field" hidden>
+          <div class="settings-field"><label for="openaiKey">OpenAI API key <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer" class="settings-link">Get key ↗</a></label><div class="key-input-row"><input type="password" id="openaiKey" placeholder="sk-…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="openaiKey" aria-label="Show or hide OpenAI key">👁</button></div></div>
+          <div class="settings-field"><label for="openaiModel">Model <button type="button" class="settings-link action-link provider-model-refresh" data-provider="openai">⟳ Refresh models</button></label><select id="openaiModel"><option value="gpt-4.1-mini">GPT-4.1 mini</option><option value="gpt-4.1">GPT-4.1</option></select><div id="cloudPrimaryActionSlot-openai" class="primary-ai-action-slot" aria-label="OpenAI connection actions"></div><div id="openaiStatus" class="connection-inline-status"></div></div>
+        </div>
+
+        <div id="anthropicField" class="provider-field" hidden>
+          <div class="settings-field"><label for="anthropicKey">Anthropic API key <a href="https://console.anthropic.com/" target="_blank" rel="noreferrer" class="settings-link">Get key ↗</a></label><div class="key-input-row"><input type="password" id="anthropicKey" placeholder="sk-ant-…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="anthropicKey" aria-label="Show or hide Anthropic key">👁</button></div></div>
+          <div class="settings-field"><label for="anthropicModel">Model</label><select id="anthropicModel"><option value="claude-haiku-4-5-20251001">Claude Haiku</option><option value="claude-sonnet-4-6">Claude Sonnet</option><option value="claude-opus-4-6">Claude Opus</option></select><div id="cloudPrimaryActionSlot-anthropic" class="primary-ai-action-slot" aria-label="Anthropic connection actions"></div></div>
+        </div>
+
+        <div id="deepseekField" class="provider-field" hidden>
+          <div class="settings-field"><label for="deepseekKey">DeepSeek API key <a href="https://api-docs.deepseek.com" target="_blank" rel="noreferrer" class="settings-link">Get key ↗</a></label><div class="key-input-row"><input type="password" id="deepseekKey" placeholder="Paste your key" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="deepseekKey" aria-label="Show or hide DeepSeek key">👁</button></div><small class="field-help">A saved key is not treated as working until the extension receives a successful test response.</small></div>
+          <div class="settings-field"><label for="deepseekModel">Model <button type="button" class="settings-link action-link provider-model-refresh" data-provider="deepseek">⟳ Refresh models</button></label><select id="deepseekModel"><option value="">— Refresh models, then choose one —</option></select><div id="cloudPrimaryActionSlot-deepseek" class="primary-ai-action-slot" aria-label="DeepSeek connection actions"></div><small class="field-help">The list is loaded from DeepSeek. If no model is selected, Save/Test will load the verified catalog and choose an available model automatically; no hard-coded model is assumed.</small><div id="deepseekStatus" class="connection-inline-status"></div></div>
+        </div>
+
+        <div id="groqField" class="provider-field" hidden>
+          <div class="settings-field"><label for="groqKey">Groq API key <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer" class="settings-link">Get key ↗</a></label><div class="key-input-row"><input type="password" id="groqKey" placeholder="gsk_…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="groqKey" aria-label="Show or hide Groq key">👁</button></div></div>
+          <div class="settings-field"><label for="groqModel">Model <button type="button" class="settings-link action-link provider-model-refresh" data-provider="groq">⟳ Refresh models</button></label><select id="groqModel"><option value="">— Refresh models —</option></select><div id="cloudPrimaryActionSlot-groq" class="primary-ai-action-slot" aria-label="Groq connection actions"></div><div id="groqStatus" class="connection-inline-status"></div></div>
+        </div>
+
+        <div id="openrouterField" class="provider-field" hidden>
+          <div class="settings-field"><label for="openrouterKey">OpenRouter API key <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer" class="settings-link">Get key ↗</a></label><div class="key-input-row"><input type="password" id="openrouterKey" placeholder="sk-or-…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="openrouterKey" aria-label="Show or hide OpenRouter key">👁</button></div></div>
+          <div class="settings-field"><label for="openrouterModel">Model <button type="button" class="settings-link action-link provider-model-refresh" data-provider="openrouter">⟳ Refresh catalog</button></label><select id="openrouterModel"><option value="">— Refresh catalog —</option></select><div id="cloudPrimaryActionSlot-openrouter" class="primary-ai-action-slot" aria-label="OpenRouter connection actions"></div><div id="openrouterStatus" class="connection-inline-status"></div></div>
+        </div>
+
+        <div id="mistralField" class="provider-field" hidden>
+          <div class="settings-field"><label for="mistralKey">Mistral API key <a href="https://console.mistral.ai/api-keys" target="_blank" rel="noreferrer" class="settings-link">Get key ↗</a></label><div class="key-input-row"><input type="password" id="mistralKey" placeholder="…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="mistralKey" aria-label="Show or hide Mistral key">👁</button></div></div>
+          <div class="settings-field"><label for="mistralModel">Model <button type="button" class="settings-link action-link provider-model-refresh" data-provider="mistral">⟳ Refresh models</button></label><select id="mistralModel"><option value="mistral-small-latest">Mistral Small</option><option value="mistral-large-latest">Mistral Large</option></select><div id="cloudPrimaryActionSlot-mistral" class="primary-ai-action-slot" aria-label="Mistral connection actions"></div><div id="mistralStatus" class="connection-inline-status"></div></div>
+        </div>
+
+        <div id="ollamaCloudField" class="provider-field" hidden>
+          <div class="settings-field"><label for="ollamaCloudKey">Ollama Cloud API key <a href="https://ollama.com/settings/keys" target="_blank" rel="noreferrer" class="settings-link">Get key ↗</a></label><div class="key-input-row"><input type="password" id="ollamaCloudKey" placeholder="Bearer token…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="ollamaCloudKey" aria-label="Show or hide Ollama Cloud key">👁</button></div></div>
+          <div class="settings-field"><label for="ollamaCloudModel">Model <button type="button" id="ollamaCloudRefresh" class="settings-link action-link">⟳ Refresh cloud models</button></label><select id="ollamaCloudModel"><option value="">— Refresh models —</option></select><div id="cloudPrimaryActionSlot-ollama-cloud" class="primary-ai-action-slot" aria-label="Ollama Cloud connection actions"></div><div id="ollamaCloudStatus" class="connection-inline-status"></div></div>
+        </div>
+      </section>
+
+      <!-- CUSTOM GATEWAY -->
+      <section id="customConnectionPanel" class="integration-panel" hidden>
+        <div class="settings-section-heading"><span class="settings-step">2</span><div><h3>Custom gateway connection</h3><p>For a private proxy, LiteLLM, LM Studio, vLLM, Together, Fireworks, or another OpenAI-compatible service.</p></div></div>
+        <details class="setup-disclosure" open>
+          <summary>Gateway endpoint, key &amp; model</summary>
+          <div class="setup-disclosure-content">
+            <div class="settings-field"><label for="customBaseUrl">Base URL</label><input type="text" id="customBaseUrl" placeholder="https://gateway.example/v1" autocomplete="off" spellcheck="false"><small class="field-help">Use the API root ending in <code>/v1</code>, without <code>/chat/completions</code>.</small></div>
+            <div class="settings-field"><label for="customAuthType">Authentication</label><select id="customAuthType"><option value="bearer">Bearer token</option><option value="none">No authentication</option></select></div>
+            <div id="customKeyField" class="settings-field"><label for="customApiKey">API key / token</label><div class="key-input-row"><input type="password" id="customApiKey" placeholder="Token…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="customApiKey" aria-label="Show or hide custom key">👁</button></div></div>
+            <div class="settings-field"><label for="customModel">Model <button type="button" id="customModelRefresh" class="settings-link action-link">⟳ Refresh models</button></label><select id="customModel"><option value="">— Enter endpoint, then refresh —</option></select><div id="customPrimaryActionSlot" class="primary-ai-action-slot" aria-label="Custom AI connection actions"></div><div id="customStatus" class="connection-inline-status"></div></div>
+          </div>
+        </details>
+      </section>
+      </section>
+
+      <section id="aiPrimaryActionsV9545" class="ai-primary-actions-v812" aria-label="Active AI connection actions">
+        <div class="settings-actions settings-actions-primary">
+          <button type="button" id="saveSettings" class="settings-save">Save connection</button>
+          <button type="button" id="testAiBtn" class="settings-save settings-test">Test &amp; save connection</button>
+          <span id="settingsSaved" class="settings-saved-msg" hidden>✓ Saved</span>
+        </div>
+        <div id="testAiResult" class="test-ai-result" aria-live="polite"></div>
+        <div id="connectionTruthStatusV9544" class="connection-inline-status connection-truth-status-v9544" aria-live="polite">Checking saved connection state…</div>
+      </section>
+
+      <details class="pitch-branding-disclosure" id="metricCoverageDisclosure">
+        <summary><span>Company insights &amp; metric sources</span><small>What strengthens each report</small></summary>
+        <div class="pitch-branding-content">
+          <div class="integration-explainer"><b>Prospecting uses public evidence first.</b> Your score remains evidence-led even without private client access. Scout can add measured PageSpeed/CrUX and licensed research evidence when you connect those sources.</div>
+          <div class="google-client-grid">
+            <section class="google-connection-card"><strong>Recommended for every prospect scan</strong><ul class="compact-source-list"><li><b>Google Maps / public profile:</b> business details, category, address, phone, hours, rating and reviews.</li><li><b>Website audit:</b> headings, title/meta, local schema, canonical, phone/address, social and technical checks.</li><li><b>Performance evidence:</b> Scout mobile Lighthouse lab data plus CrUX real-user phone field data when available.</li><li><b>Competitor context:</b> public organic-search comparison saved with the scan.</li></ul><div class="integration-actions"><button id="metricOpenPageSpeedV70" type="button" class="secondary-action">Open performance evidence</button><button id="metricOpenGoogleClientV71" type="button" class="secondary-action">Set up client metrics</button></div></section>
+            <section class="google-connection-card"><strong>Only after the client signs and grants access</strong><ul class="compact-source-list"><li><b>GA4 Data API:</b> users, sessions, events and conversions.</li><li><b>Search Console API:</b> clicks, impressions, CTR, average position, queries and landing pages.</li><li><b>Google Business Profile APIs:</b> client-owned location, review and profile management.</li></ul><small class="field-help">These private integrations improve client reporting; they do not reveal a prospect’s private analytics.</small></section>
+          </div>
+          <small class="field-help">Optional later: Google Places can add deterministic business lookup; GA4, Search Console and Business Profile are private client data only after access is granted. Public scans never depend on them.</small>
+        </div>
+      </details>
+
+      <details class="pitch-branding-disclosure" id="pageSpeedDisclosure">
+        <summary><span>PageSpeed + CrUX performance evidence</span><small id="pageSpeedSummary">Optional · not configured</small></summary>
+        <div class="pitch-branding-content">
+          <div class="integration-explainer"><b>Measured performance, directly in Scout.</b> Lighthouse supplies mobile lab diagnostics. CrUX supplies real-user phone Core Web Vitals when Google has enough field data. Missing CrUX stays unknown; TBT is never mislabeled as INP.</div>
+          <div class="google-client-grid">
+            <section class="google-connection-card"><strong>Lighthouse lab</strong><ul class="compact-source-list"><li>Mobile performance score</li><li>Lab LCP, TBT, CLS, FCP and Speed Index</li><li>Useful for diagnosing a prospect before private access exists.</li></ul></section>
+            <section class="google-connection-card"><strong>CrUX field</strong><ul class="compact-source-list"><li>Real-user PHONE LCP p75</li><li>Real-user PHONE INP p75</li><li>Real-user PHONE CLS p75</li><li>Exact URL preferred; origin fallback is labeled separately.</li></ul></section>
+          </div>
+          <label class="toggle-row"><input type="checkbox" id="pageSpeedEnabled"><span><b>Enable Scout performance measurement</b><small>Recommended when you regularly audit websites from the phone.</small></span></label>
+          <div class="settings-field"><label for="pageSpeedApiKey">Google API key</label><div class="key-input-row"><input type="password" id="pageSpeedApiKey" placeholder="AIza…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="pageSpeedApiKey" aria-label="Show or hide PageSpeed API key">👁</button></div><small class="field-help">Enable PageSpeed Insights API and Chrome UX Report API for the same Google Cloud project. This personal phone build stores the key in this Chrome profile; commercial Scout should move it to the server vault.</small></div>
+          <div class="settings-field"><label for="pageSpeedTestUrl">Test URL</label><input type="url" id="pageSpeedTestUrl" placeholder="https://example.com/" autocomplete="off" spellcheck="false"></div>
+          <div class="integration-actions"><button type="button" id="savePageSpeedBtn" class="secondary-action">Save performance setup</button><button type="button" id="testPageSpeedBtn" class="secondary-action">Test PageSpeed + CrUX</button><span id="pageSpeedStatus" class="connection-inline-status" aria-live="polite">Connect only if you want measured performance evidence in Scout.</span></div>
+        </div>
+      </details>
+
+      <details class="pitch-branding-disclosure" id="googlePlacesDisclosureV9559" hidden>
+        <summary><span>Google Places API final Maps verification</span><small id="googlePlacesSummaryV9559">Optional · not configured</small></summary>
+        <div class="pitch-branding-content">
+          <div class="integration-explainer"><b>Manual final Maps reading only.</b> This never runs during a scan. It looks up one selected business with Google Places API, blocks uncertain matches, then shows a live final Google Maps rating and review-count reading only after a test-verified connection and an exact Place Details match succeed.</div>
+          <label class="toggle-row"><input type="checkbox" id="googlePlacesEnabledV9559"><span><b>Enable manual rating verification</b><small>Use your own Google Maps Platform key with Places API (New), billing, and suitable key restrictions.</small></span></label>
+          <div class="settings-field"><label for="googlePlacesApiKeyV9559">Google Places API key <a href="https://console.cloud.google.com/google/maps-apis/apis/places-backend.googleapis.com" target="_blank" rel="noreferrer" class="settings-link">Enable Places API ↗</a></label><div class="key-input-row"><input type="password" id="googlePlacesApiKeyV9559" placeholder="AIza…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="googlePlacesApiKeyV9559" aria-label="Show or hide Google Places API key">👁</button></div><small class="field-help">The key stays in this Chrome extension profile in this local build. A secure server-side vault is the production target.</small></div>
+          <div class="settings-two-col"><div class="settings-field"><label for="googlePlacesRegionV9559">Region code</label><input type="text" id="googlePlacesRegionV9559" maxlength="2" value="LT" autocomplete="off" spellcheck="false"></div><div class="settings-field"><label for="googlePlacesLanguageV9559">Language code</label><input type="text" id="googlePlacesLanguageV9559" maxlength="5" value="lt" autocomplete="off" spellcheck="false"></div></div>
+          <div class="settings-field"><label for="googlePlacesTestQueryV9559">Test business query</label><input type="text" id="googlePlacesTestQueryV9559" placeholder="e.g. Rock'n'Grill, Kaunas" autocomplete="off" spellcheck="false"><small class="field-help">Test &amp; save verifies the stored key and route. It does not make a scan rating become verified.</small></div>
+          <div class="integration-actions"><button type="button" id="saveGooglePlacesBtnV9559" class="secondary-action">Save Places setup</button><button type="button" id="testGooglePlacesBtnV9559" class="secondary-action">Test &amp; save Places API</button><span id="googlePlacesStatusV9559" class="connection-inline-status" aria-live="polite"></span></div>
+          <small class="field-help">In the scanner, use <b>Verify with Google Places API</b> on one company. The verified result is a live final Maps reading for this session. The extension retains only the Place ID/match reference, not the returned rating or review count.</small>
+        </div>
+      </details>
+
+      <details id="pitchBrandingDetails" class="pitch-branding-disclosure">
+        <summary><span>Pitch deck branding</span><small id="pitchBrandingSummary">Not saved in this session</small></summary>
+        <div class="pitch-branding-content">
+          <p class="settings-tip">Shown only in proposal output. This section saves independently from your AI connection.</p>
+          <div class="settings-field"><label for="pitchAgencyName">Agency / sender name</label><input type="text" id="pitchAgencyName" value="[Your Agency]" autocomplete="organization"></div>
+          <div class="settings-two-col"><div class="settings-field"><label for="pitchCurrency">Currency</label><input type="text" id="pitchCurrency" value="€" maxlength="5" autocomplete="off"></div><div class="settings-field"><label for="pitchQuickWinsPrice">Quick wins</label><input type="text" id="pitchQuickWinsPrice" placeholder="€299" autocomplete="off"></div></div>
+          <div class="settings-two-col"><div class="settings-field"><label for="pitchGrowthPrice">Growth</label><input type="text" id="pitchGrowthPrice" placeholder="€199/mo" autocomplete="off"></div><div class="settings-field"><label for="pitchFullServicePrice">Full service</label><input type="text" id="pitchFullServicePrice" placeholder="€399/mo" autocomplete="off"></div></div>
+          <div class="integration-actions"><button type="button" id="savePitchBrandingBtn" class="secondary-action">Save branding</button><span id="pitchBrandingStatus" class="connection-inline-status" aria-live="polite"></span></div>
+        </div>
+      </details>
+
+      <details class="pitch-branding-disclosure" id="reliabilityDisclosure" hidden>
+        <summary><span>Reliability &amp; model fallback</span><small id="fallbackSummary">Disabled</small></summary>
+        <div class="pitch-branding-content">
+          <p class="field-help">Used only after your primary model fails. This is not a second active AI connection.</p>
+          <label class="toggle-row"><input type="checkbox" id="fallbackEnabled"><span>Enable one fallback attempt for pitch narrative jobs</span></label>
+          <div class="settings-two-col">
+            <div><label for="fallbackProvider">Fallback provider</label><select id="fallbackProvider"><option value="groq">Groq</option><option value="openrouter">OpenRouter</option><option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option><option value="mistral">Mistral</option><option value="ollama">Local Ollama</option><option value="custom">Custom gateway</option></select></div>
+            <div><label for="fallbackModel">Fallback model</label><input type="text" id="fallbackModel" placeholder="e.g. qwen2.5:7b-instruct"></div>
+          </div>
+          <div class="integration-actions"><button type="button" id="saveFallbackBtn" class="secondary-action">Save fallback policy</button><button type="button" id="testFallbackBtn" class="secondary-action">Test fallback model</button><span id="fallbackStatus" class="connection-inline-status" aria-live="polite"></span></div>
+        </div>
+      </details>
+
+      <details class="pitch-branding-disclosure" id="googleClientDataDisclosure" hidden>
+        <summary><span>Google Client Performance Data</span><small id="googleClientSummary">Not connected</small></summary>
+        <div class="pitch-branding-content google-client-panel">
+          <div class="integration-explainer"><b>Not lead or team tracking.</b> GA4 and Search Console read a signed client’s website performance. Calls, stages, owners and follow-ups stay in the built-in Lead Workspace.</div>
+          <p class="field-help">For immediate phone use, Scout can read GA4 and Search Console with a client-authorized short-lived OAuth token. For a commercial agency deployment, use server OAuth and refresh-token storage rather than asking operators to paste expiring tokens.</p>
+          <div class="google-connection-card">
+            <div><strong>Google OAuth access token</strong><small>Paste a client-authorized, short-lived token with only the scopes you need. It remains in this Chrome profile until replaced or cleared.</small></div>
+            <div class="key-input-row"><input type="password" id="googleClientAccessToken" placeholder="ya29.…" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="googleClientAccessToken" aria-label="Show or hide Google access token">👁</button></div>
+            <div class="integration-actions"><button type="button" id="saveGoogleTokenBtn" class="secondary-action">Save Google token</button><button type="button" id="testGoogleTokenBtn" class="secondary-action">Test token access</button><button type="button" id="clearGoogleTokenBtn" class="secondary-action">Clear token</button><span id="googleTokenStatus" class="connection-inline-status" aria-live="polite"></span></div>
+            <small class="field-help">GA4 scope: <code>analytics.readonly</code>. Search Console scope: <code>webmasters.readonly</code>. Only connect properties the business owner has authorized you to access.</small>
+          </div>
+          <div class="google-client-grid">
+            <section class="google-connection-card">
+              <label class="toggle-row"><input id="googleGa4Enabled" type="checkbox"><span><b>GA4 client reporting</b><small>Reads sessions and active users after the client grants property access.</small></span></label>
+              <label for="googleGa4PropertyId">GA4 property ID<input id="googleGa4PropertyId" type="text" inputmode="numeric" placeholder="e.g. 123456789" autocomplete="off"></label>
+              <div class="integration-actions"><button type="button" id="saveGa4Btn" class="secondary-action">Save GA4 settings</button><button type="button" id="testGa4Btn" class="secondary-action">Test GA4</button></div>
+              <div id="ga4Status" class="connection-inline-status" aria-live="polite"></div>
+            </section>
+            <section class="google-connection-card">
+              <label class="toggle-row"><input id="googleSearchConsoleEnabled" type="checkbox"><span><b>Search Console client reporting</b><small>Reads owner-authorized clicks, impressions, CTR, position and query/page evidence. Detail rows remain bounded top-row evidence.</small></span></label>
+              <label for="googleSearchConsoleSite">Search Console property<input id="googleSearchConsoleSite" type="text" placeholder="sc-domain:example.com or https://example.com/" autocomplete="off"></label>
+              <div class="integration-actions"><button type="button" id="saveSearchConsoleBtn" class="secondary-action">Save Search Console</button><button type="button" id="testSearchConsoleBtn" class="secondary-action">Test Search Console</button></div>
+              <div id="searchConsoleStatus" class="connection-inline-status" aria-live="polite"></div>
+            </section>
+          </div>
+          <div id="googleClientDataStatus" class="connection-inline-status" aria-live="polite"></div>
+        </div>
+      </details>
+
+      <details class="pitch-branding-disclosure" id="emailAutomationDisclosure">
+        <summary><span>Outreach &amp; Automation</span><small id="emailAutomationSummary">Not connected</small></summary>
+        <div class="pitch-branding-content">
+          <div class="integration-explainer"><b>Connect the sending app you already use.</b> Send approved Sales Brief copy to Make, Zapier, n8n, Pipedream, your CRM, or a private mail gateway. The extension stores no mailbox password and does not send anything until you explicitly enable this connection.</div>
+          <p class="field-help">Recommended default: <b>Create draft / approval queue</b>. Your automation can create a Gmail or Outlook draft first. Automatic delivery is optional and runs only for a Sales Brief marked <b>Client-ready</b>, with a saved business email and your daily cap.</p>
+          <div class="settings-field"><label for="emailAutomationApp">Sending app</label><select id="emailAutomationApp"><option value="none">Not connected</option><option value="make">Make.com webhook</option><option value="zapier">Zapier Catch Hook</option><option value="n8n">n8n webhook</option><option value="pipedream">Pipedream workflow</option><option value="custom">Custom email / CRM gateway</option></select></div>
+          <div class="settings-field"><label for="emailAutomationEndpoint">HTTPS webhook URL</label><input id="emailAutomationEndpoint" type="url" placeholder="https://hooks.example.com/..." autocomplete="off" spellcheck="false"><small class="field-help">Configure your app to accept the structured lead, recipient, subject and body payload. A test sends <code>event: email_connection_test</code> only.</small></div>
+          <div class="settings-field"><label for="emailAutomationToken">Optional bearer token</label><div class="key-input-row"><input id="emailAutomationToken" type="password" placeholder="Token (only if your automation requires one)" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="emailAutomationToken" aria-label="Show or hide email automation token">👁</button></div></div>
+          <div class="google-client-grid">
+            <section class="google-connection-card"><label for="emailSenderName">From name (optional)<input id="emailSenderName" type="text" placeholder="Your agency name" maxlength="120" autocomplete="off"></label><label for="emailDailyLimit">Daily sending cap<input id="emailDailyLimit" type="number" min="1" max="100" value="15" inputmode="numeric"></label></section>
+            <section class="google-connection-card"><label class="toggle-row"><input id="emailAutomationEnabled" type="checkbox"><span><b>Enable email automation</b><small>Allows manual “Send via app” from a completed Sales Brief.</small></span></label><label for="emailDeliveryMode">Delivery action<select id="emailDeliveryMode"><option value="draft">Create draft / approval queue</option><option value="send">Send after explicit approval</option></select></label><label class="toggle-row"><input id="emailAutoSendApproved" type="checkbox"><span><b>Automatically send client-ready Sales Briefs</b><small>Only when a saved business email exists. Disabled by default.</small></span></label></section>
+          </div>
+          <div class="integration-actions"><button type="button" id="saveEmailAutomationBtn" class="secondary-action">Save email automation</button><button type="button" id="testEmailAutomationBtn" class="secondary-action">Test sending app</button><span id="emailAutomationStatus" class="connection-inline-status" aria-live="polite"></span></div>
+          <small class="field-help">You are responsible for consent, opt-out handling, identity and local outreach rules. Direct Gmail/Outlook OAuth can be added later; this app connection works today without exposing mailbox credentials.</small>
+        </div>
+      </details>
+
+      <details class="pitch-branding-disclosure" id="crmDisclosure">
+        <summary><span>Destinations &amp; webhooks</span><small id="crmSummary">Not connected</small></summary>
+        <div class="pitch-branding-content">
+          <p class="field-help">Optional outbound copy only. Your lead records, calls, and follow-ups remain in the built-in workspace. Connect Google Sheets, a CRM, Slack, or another secure HTTPS webhook when you want selected records copied elsewhere.</p>
+          <div class="settings-field"><label for="crmType">Destination</label><select id="crmType"><option value="none">Not connected</option><option value="sheets-webhook">Google Sheets Apps Script webhook</option><option value="webhook">CRM / automation webhook</option></select></div>
+          <div class="settings-field"><label for="crmEndpoint">HTTPS endpoint</label><input type="url" id="crmEndpoint" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false"></div>
+          <div class="settings-field"><label for="crmToken">Optional bearer token</label><div class="key-input-row"><input type="password" id="crmToken" placeholder="Token (if your endpoint requires one)" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="crmToken" aria-label="Show or hide CRM token">👁</button></div></div>
+          <label class="toggle-row"><input type="checkbox" id="crmEnabled"><span>Enable external sync</span></label>
+          <div class="integration-actions"><button type="button" id="saveCrmSettingsBtn" class="secondary-action">Save destination</button><button type="button" id="testCrmSettingsBtn" class="secondary-action">Test destination</button><span id="crmSettingsStatus" class="connection-inline-status"></span></div>
+        </div>
+      </details>
+
+            <details class="pitch-branding-disclosure" id="productReadinessDisclosure">
+        <summary><span>Launch &amp; product readiness</span><small id="productReadinessSummary">Guided setup available</small></summary>
+        <div class="pitch-branding-content">
+          <div class="integration-explainer"><b>Commercial-release checklist.</b> The extension is ready to guide a buyer through setup; Chrome Web Store publication itself is completed from your developer account and requires a listing, privacy disclosures, support contact and store assets.</div>
+          <ol class="launch-checklist-v69">
+            <li><b>Run the first-time guide</b><span>Connect AI if needed, then run a first public-evidence scan. Add PageSpeed/CrUX or DataForSEO only when the business question needs measured evidence.</span></li>
+            <li><b>Test a real workflow</b><span>Scan → Lead Pack → Unified Dossier → PDF/CSV export.</span></li>
+            <li><b>Prepare store assets</b><span>Create final icon, screenshots, listing copy, privacy policy and support URL before submitting.</span></li>
+          </ol>
+          <div class="integration-actions"><button id="replayOnboardingBtn" type="button" class="secondary-action">Open first-time guide</button><button id="openProductReadinessBtn" type="button" class="secondary-action">Open product checklist</button><button id="clearDedupHistoryBtn" type="button" class="secondary-action">Clear saved scan history</button><span id="productReadinessStatus" class="connection-inline-status"></span></div>
+        </div>
+      </details>
+
+      <section id="cloudSyncSectionV84" class="settings-section cloud-vault-card-v84" aria-live="polite">
+        <div class="settings-section-heading">
+          <span class="settings-step">3</span>
+          <div><h3>Cloud connection &amp; workspace</h3><p>Sign in, create the first workspace backup, or repair a cloud vault. Own-Supabase developer controls stay inside the Advanced disclosure.</p></div>
+        </div>
+        <div id="cloudSyncSummaryV84" class="cloud-sync-summary-v84">Offline only · no cloud vault connected</div>
+        <details id="cloudSyncDisclosureV84" class="setup-disclosure">
+          <summary>Advanced: own Supabase project &amp; workspace connection</summary>
+          <div class="setup-disclosure-content cloud-sync-body-v84">
+            <details id="cloudSelfManagedSetupV910" class="cloud-self-managed-v910">
+              <summary>Developer / agency: project URL, key &amp; setup fallback</summary>
+              <div class="cloud-self-managed-body-v910">
+            <section class="cloud-helper-card-v89" aria-live="polite">
+              <div class="cloud-helper-head-v89"><div><h4>Developer setup fallback</h4><p>For an own-project Supabase deployment only. This local companion is not the recommended customer onboarding path and runs fixed setup actions only.</p></div><span id="cloudHelperBadgeV89" class="cloud-helper-badge-v89">Not checked</span></div>
+              <div class="cloud-helper-id-v89"><span>Chrome extension ID</span><code id="cloudHelperExtensionIdV89">Loading…</code><button id="copyCloudHelperInstallV89" type="button" class="settings-link action-link">Copy install / repair command</button></div>
+              <div class="cloud-helper-command-v901"><span>Run once in this unpacked project folder after replacing files or loading a new folder:</span><code id="cloudHelperRepairCommandV901">Preparing command…</code></div>
+              <div class="integration-actions cloud-helper-actions-v89"><button id="checkCloudHelperV89" type="button" class="secondary-action">Check helper</button><button id="openCloudHelperSetupV89" type="button" class="secondary-action">Open setup assistant</button><button id="useCloudHelperSettingsV89" type="button" class="secondary-action">Use helper settings</button><button id="repairCloudHelperV901" type="button" class="secondary-action">Copy repair command</button></div>
+              <div id="cloudHelperStatusV89" class="connection-inline-status">The helper is registered to one Chrome extension ID. If this build was loaded from a new folder, run the repair command once, then select Check helper.</div>
+              <small class="field-help">The setup assistant asks for Supabase deployment credentials in a local terminal only. Chrome never stores your Supabase personal-access token or database password. The repair command keeps prior helper settings when it can find the earlier helper registration.</small>
+            </section>
+            <div class="settings-field"><label for="cloudProjectUrlV84">Project URL</label><input type="url" id="cloudProjectUrlV84" value="" placeholder="https://your-project.supabase.co" autocomplete="off" spellcheck="false"><small class="field-help">Use the project URL, not a database password or service-role key.</small></div>
+            <div class="settings-field"><label for="cloudPublishableKeyV84">Publishable key</label><div class="key-input-row"><input type="password" id="cloudPublishableKeyV84" value="" placeholder="sb_publishable_… or anon key" autocomplete="off" spellcheck="false"><button type="button" class="key-reveal" data-target="cloudPublishableKeyV84" aria-label="Show or hide publishable key">👁</button></div><small class="field-help">A publishable/anon key is permitted in the extension only with Row Level Security enabled. Never paste a secret or service-role key here.</small></div>
+              </div>
+            </details>
+            <div class="settings-field cloud-workspace-field-v910"><label for="cloudWorkspaceNameV84">Workspace name</label><input type="text" id="cloudWorkspaceNameV84" value="My workspace" maxlength="120" autocomplete="organization" spellcheck="false"><small class="field-help">Your first backup creates or reopens this workspace. The current browser is paired through a private device ID; no device identifier appears in reports or exports.</small></div>
+            <label class="toggle-row"><input type="checkbox" id="cloudAutoSyncV84" checked><span>Back up after meaningful scan, review, artifact, or approved-fact changes</span></label>
+            <div class="cloud-auth-divider-v84"><span>Cloud account sign-in</span></div>
+            <p class="cloud-simple-path-v910">After you explicitly configure a cloud workspace, sign in and make the first backup to link it to this browser.</p>
+            <div class="settings-field"><label for="cloudEmailV84">Email</label><input type="email" id="cloudEmailV84" value="" placeholder="you@company.com" autocomplete="email" spellcheck="false"></div>
+            <div class="settings-field"><label for="cloudPasswordV84">Password</label><div class="key-input-row"><input type="password" id="cloudPasswordV84" placeholder="Your Supabase account password" autocomplete="current-password" spellcheck="false"><button type="button" class="key-reveal" data-target="cloudPasswordV84" aria-label="Show or hide password">👁</button></div><small class="field-help">Enter your password manually when signing in. It is sent only to Supabase and is never saved or embedded in this project.</small></div>
+            <div class="integration-actions cloud-sync-actions-v84">
+              <button id="saveCloudConfigV84" type="button" class="secondary-action">Save vault setup</button>
+              <button id="cloudSignInV84" type="button" class="secondary-action">Sign in</button>
+              <button id="cloudSignUpV84" type="button" class="secondary-action">Create account</button>
+              <button id="cloudTestV84" type="button" class="secondary-action">Test vault</button>
+              <button id="cloudSyncNowV84" type="button" class="settings-save">Back up now</button>
+              <button id="cloudPullV84" type="button" class="secondary-action">Pull latest vault</button>
+              <button id="cloudDisconnectV84" type="button" class="secondary-action">Disconnect</button>
+            </div>
+            <div id="cloudSyncStatusV84" class="connection-inline-status">Cloud backup is optional. Configure and test your own cloud workspace before enabling it; no cloud project is preconfigured in this build.</div>
+            <p class="cloud-sync-boundary-v84">Sync scope: scanned leads, evidence snapshots, approved facts, and approved client-ready artifacts. Provider keys, CRM tokens, passwords, local AI settings, and raw connection secrets are excluded.</p>
+            <section class="cloud-foundation-card-v821" aria-live="polite">
+              <div class="cloud-foundation-head-v821"><div><h4>Cloud Foundation</h4><p>Conflict-aware sync, recovery checkpoints, a conservative retention policy, and audit diagnostics. Nothing is automatically deleted.</p></div><span class="cloud-foundation-badge-v821">v8.21</span></div>
+              <div class="cloud-foundation-policy-v821"><span><b>Live leads &amp; approved artifacts</b> Keep until an owner deletes them</span><span><b>Rolling snapshots</b> 30 records / 30 days</span><span><b>Audit events</b> 365 days</span><span><b>Files</b> Private Storage/S3-ready; no public bucket created</span></div>
+              <div class="integration-actions cloud-foundation-actions-v821"><button id="cloudCheckpointV821" type="button" class="secondary-action">Create recovery checkpoint</button><button id="cloudDownloadRecoveryV821" type="button" class="secondary-action">Download recovery JSON</button><button id="cloudDiagnosticsV821" type="button" class="secondary-action">Run access self-check</button></div>
+              <div id="cloudFoundationStatusV821" class="connection-inline-status">A new device must pull the latest vault before it can push, preventing silent cross-device overwrite.</div>
+              <details class="cloud-foundation-diagnostics-v821"><summary>Vault diagnostics</summary><pre id="cloudDiagnosticsOutputV821">Run access self-check after deploying the Phase A migration.</pre></details>
+            </section>
+          </div>
+        </details>
+      </section>
+
+      <section id="providerConnectionsV900" class="settings-section provider-connections-card-v900" aria-live="polite">
+        <div class="settings-section-heading">
+          <span class="settings-step">4</span>
+          <div><h3>Research datasets &amp; BYOK</h3><p>Register an optional protected connection for licensed backlink, keyword, or SERP research. A saved provider is not a completed measurement and never changes a lead score by itself.</p></div>
+        </div>
+        <div id="providerConnectionsSummaryV900" class="provider-connections-summary-v900">Sign in to the Cloud Vault and back up once before connecting a research provider.</div>
+        <section class="provider-catalog-v9571" aria-labelledby="providerCatalogHeadingV9571">
+          <div class="provider-catalog-heading-v9571"><div><h4 id="providerCatalogHeadingV9571">Integrated dataset contracts</h4><p>Connection wiring is included below. DataForSEO has a live protected server adapter in v1.20; other providers remain protected alternatives until their source-specific executors are implemented and tested.</p></div><span>NO IMPLIED DATA</span></div>
+          <div id="providerCatalogV9571" class="provider-catalog-grid-v9571">Loading supported dataset contracts…</div>
+        </section>
+        <details id="providerConnectionsDisclosureV900" class="setup-disclosure">
+          <summary>Connect a protected research dataset</summary>
+          <div class="setup-disclosure-content provider-connections-body-v900">
+            <div class="provider-connections-boundary-v900"><b>How BYOK works:</b> your workspace pays the provider directly. The browser sends the credential once to the authenticated workspace route, which stores encrypted ciphertext only. Credentials never enter Chrome storage, scans, client exports, or dossiers. <b>Save</b> and <b>Check protected storage</b> do not contact a paid provider, and therefore do not prove a key is accepted or a dataset is active.</div>
+            <details class="byok-setup-guide-v910"><summary>Which source should I connect?</summary><div><p><b>DataForSEO:</b> backlinks, SERP, keywords, local-market and Google AI Mode visibility research. <b>Ahrefs / Semrush:</b> backlinks, keywords, and SERP/rank context. <b>Moz:</b> backlink/link-profile only. <b>SerpAPI / ValueSERP:</b> SERP snapshots only. <b>Google Search Console:</b> owner-authorized site performance; open its separate configuration below.</p></div></details>
+            <div class="settings-field"><label for="byokProviderV900">Provider</label><select id="byokProviderV900"><option value="dataforseo">DataForSEO — API login + password</option><option value="ahrefs">Ahrefs — API key</option><option value="semrush">Semrush — API key</option><option value="moz">Moz — API access token</option><option value="serpapi">SerpAPI — API key</option><option value="valueserp">ValueSERP — API key</option></select><small id="byokProviderCapabilitiesV9571" class="field-help"></small></div>
+            <div class="settings-field" id="byokLabelFieldV900"><label for="byokConnectionLabelV900">Connection label</label><input id="byokConnectionLabelV900" type="text" maxlength="80" placeholder="e.g. Agency research account" autocomplete="off" spellcheck="false"></div>
+            <div class="settings-field" id="byokLoginFieldV900"><label for="byokLoginV900">DataForSEO API login</label><input id="byokLoginV900" type="text" autocomplete="username" spellcheck="false" placeholder="API login / email"></div>
+            <div class="settings-field"><label for="byokSecretV900" id="byokSecretLabelV900">DataForSEO API password</label><div class="key-input-row"><input id="byokSecretV900" type="password" autocomplete="new-password" spellcheck="false" placeholder="Entered once; never stored in Chrome"><button type="button" class="key-reveal" data-target="byokSecretV900" aria-label="Show or hide provider credential">👁</button></div><small class="field-help">The browser transmits this value to the authenticated server route over HTTPS. That route encrypts it before database storage and returns metadata only.</small></div>
+            <div class="settings-field"><label for="byokMonthlyCapV900">Monthly research-unit cap</label><input id="byokMonthlyCapV900" type="number" min="0" max="100000000" step="1" value="0" inputmode="numeric"><small class="field-help">0 means no Scout request-count cap. This limits completed Scout provider requests only; DataForSEO billing is separate and its actual returned task cost is recorded with each run.</small></div>
+            <fieldset class="byok-modules-v900"><legend>Permit research modules supported by this source</legend><label data-provider-module-row="backlinks"><input id="byokBacklinksV900" type="checkbox" checked> Backlinks &amp; referring domains</label><label data-provider-module-row="serp"><input id="byokSerpV900" type="checkbox" checked> SERP &amp; competitors</label><label data-provider-module-row="keywords"><input id="byokKeywordsV900" type="checkbox" checked> Keyword research</label><label data-provider-module-row="localMarket"><input id="byokLocalV900" type="checkbox" checked> Local-market research</label><label data-provider-module-row="aiVisibility"><input id="byokAiVisibilityV120" type="checkbox" checked> Google AI Mode / GEO visibility</label></fieldset>
+            <div class="integration-actions provider-connections-actions-v900"><button id="saveProviderConnectionV900" type="button" class="settings-save">Save protected connection</button><button id="testProviderConnectionV900" type="button" class="secondary-action">Check protected storage</button><button id="removeProviderConnectionV900" type="button" class="secondary-action">Remove selected provider</button><button id="refreshProviderConnectionsV900" type="button" class="secondary-action">Refresh status</button></div>
+            <div id="providerConnectionsStatusV900" class="connection-inline-status">Provider credentials belong in Control, not in a client dossier. Connect the Cloud Vault first; the provider route must be deployed before this setup can save.</div>
+            <details class="provider-connections-list-v900"><summary>Saved protected-provider status</summary><div id="providerConnectionsListV900" class="provider-connections-list-body-v900">No provider connections loaded.</div></details>
+          </div>
+        </details>
+        <section class="provider-gsc-route-v9571" aria-live="polite"><div><b>Google Search Console — owner-authorized performance dataset</b><small id="searchConsoleRouteStatusV9571">Checks for an existing Search Console configuration in this Chrome profile.</small></div><button id="openSearchConsoleSetupV9571" type="button" class="secondary-action">Open Search Console setup</button></section>
+      </section>
+
+      <section id="platformFoundationV900" class="settings-section platform-foundation-card-v900" aria-live="polite">
+        <div class="settings-section-heading">
+          <span class="settings-step">5</span>
+          <div><h3>Production Foundation</h3><p>Local migration ledger, rollback snapshot, source-adapter contracts, and diagnostics. This is a compatibility layer; it preserves existing saved scans and AI artifacts.</p></div>
+        </div>
+        <div class="integration-actions platform-foundation-actions-v900"><button id="platformDiagnosticsV900" type="button" class="secondary-action">Run local diagnostics</button><button id="platformCheckpointV900" type="button" class="secondary-action">Create local rollback snapshot</button><button id="platformRestoreV900" type="button" class="secondary-action">Restore last local rollback</button></div>
+        <div id="platformFoundationStatusV900" class="connection-inline-status">Phase A keeps the scanner local-first. Use a Cloud recovery checkpoint before any major extension update.</div>
+        <details class="platform-foundation-diagnostics-v900"><summary>Local compatibility diagnostics</summary><pre id="platformDiagnosticsOutputV900">Run local diagnostics to inspect schema, migration, adapter, and permission status.</pre></details>
+
+        <section id="phaseA2ReliabilityV9564" class="phase-a2-reliability-v9564" aria-live="polite">
+          <div class="phase-a2-heading-v9564"><div><h4>Reliability, recovery &amp; export integrity</h4><p>Truthful local health checks, hash-verified recovery checkpoints, explicit batch-review limits, and deterministic export manifests. Empty checkpoints are identified as empty; this browser staging layer does not claim cloud authority.</p></div><span>Phase A.2</span></div>
+          <div class="phase-a2-actions-v9564">
+            <button id="phaseA2DiagnosticsV9564" type="button" class="secondary-action">Run truthful health check</button>
+            <button id="phaseA2CheckpointV9564" type="button" class="secondary-action">Create verified checkpoint</button>
+            <button id="phaseA2VerifyCheckpointV9564" type="button" class="secondary-action">Verify latest checkpoint</button>
+            <button id="phaseA2DryRunRestoreV9564" type="button" class="secondary-action">Dry-run restore</button>
+            <button id="phaseA2RestoreV9564" type="button" class="secondary-action">Restore verified checkpoint</button>
+            <button id="phaseA2ExportManifestV9564" type="button" class="secondary-action">Build export manifest</button>
+          </div>
+          <div class="phase-a2-budget-v9564">
+            <div><b>Batch Final AI Review budget</b><small>Review all stays blocked until you explicitly enable it and set a daily request cap. Individual Continue remains manual.</small></div>
+            <label class="toggle-row"><input id="phaseA2BatchEnabledV9564" type="checkbox"><span>Allow Review all within configured daily limits</span></label>
+            <div class="phase-a2-budget-grid-v9564">
+              <label>Daily requests<input id="phaseA2DailyRequestsV9564" type="number" min="0" step="1" value="0"></label>
+              <label>Daily token limit<input id="phaseA2DailyTokensV9564" type="number" min="0" step="1" value="0"></label>
+              <label>Daily cost cap<input id="phaseA2DailyCostV9564" type="number" min="0" step="0.01" value="0"></label>
+              <label>Input / 1M tokens<input id="phaseA2InputCostV9564" type="number" min="0" step="0.0001" value="0"></label>
+              <label>Output / 1M tokens<input id="phaseA2OutputCostV9564" type="number" min="0" step="0.0001" value="0"></label>
+              <label>Currency<input id="phaseA2CurrencyV9564" type="text" maxlength="3" value="USD" autocomplete="off"></label>
+            </div>
+            <div class="phase-a2-actions-v9564"><button id="phaseA2SaveBudgetV9564" type="button" class="settings-save">Save batch budget</button></div>
+            <div id="phaseA2UsageV9564" class="phase-a2-usage-v9564">No Phase A.2 AI usage recorded today.</div>
+          </div>
+          <div id="phaseA2ReliabilityStatusV9564" class="connection-inline-status">Run a truthful health check before relying on local recovery or batch review.</div>
+          <section class="release-safety-gate-v9584" aria-live="polite">
+            <div><b>Release safety &amp; rollback gate</b><small>Checks runtime startup wiring and the immutable research-dataset foundation. It does not replace the required manual Chrome smoke test before a production release.</small></div>
+            <button id="releaseSafetyRuntimeCheckV9584" type="button" class="secondary-action">Run runtime boot check</button>
+            <p id="releaseSafetyRuntimeStatusV9584" class="connection-inline-status">Not checked in this panel yet.</p>
+          </section>
+          <details class="platform-foundation-diagnostics-v900"><summary>Phase A.2 health report</summary><pre id="phaseA2ReliabilityOutputV9564">No report has been run in this session.</pre></details>
+        </section>
+      </section>
+
+<section class="settings-section security-card"><div class="security-icon">🔐</div><div><strong>Key safety</strong><p>AI, PageSpeed, destination, and local connection settings remain in this Chrome profile. BYOK research credentials are an exception: they are sent to the protected workspace route and are not saved in Chrome. Clearing extension data removes local settings; it does not delete cloud vault records.</p></div></section>
+
+    </div>
+
+    <div id="onboardingOverlayV69" class="onboarding-overlay-v69" hidden role="dialog" aria-modal="true" aria-labelledby="onboardingTitleV69">
+      <section class="onboarding-card-v69">
+        <div class="onboarding-progress-v69"><span id="onboardingProgressV69">Step 1 of 4</span><div class="onboarding-header-actions-v71"><button id="onboardingMinimizeV71" type="button" class="onboarding-minimize-v71">Minimize</button><button id="closeOnboardingV69" type="button" class="onboarding-close-v69" aria-label="Minimize guide" title="Minimize guide">×</button></div></div>
+        <div id="onboardingBodyV69"></div>
+        <div class="onboarding-actions-v69"><button id="onboardingSkipV69" type="button" class="secondary-action">Skip guide</button><button id="onboardingBackV69" type="button" class="secondary-action" hidden>Back</button><button id="onboardingActionV71" type="button" class="secondary-action">Configure now</button><button id="onboardingNextV69" type="button" class="settings-save">Next</button></div>
+      </section>
+    </div>
+    <button id="onboardingResumeV71" type="button" class="onboarding-resume-v71" hidden>Resume setup guide</button>
+
+  </main>
+  <script src="ui-projection-v1.js"></script>
+  <script src="extension-context-recovery.js"></script>
+  <script src="mobile-zoom.js"></script>
+  <script src="phase-a1-runtime.js"></script>
+  <script src="research-provider-catalog.js"></script>
+  <script type="module" src="workspace-links.js"></script>
+  <script src="sidepanel.js"></script>
+  <script src="visibility-source-control-v120.js"></script>
+  <script src="workflow-control-final-v9598.js"></script>
+  <script src="scout-simple-mode-v1.js"></script>
+</body>
+</html>

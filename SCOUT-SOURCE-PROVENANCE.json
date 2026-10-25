@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "source": "unified-root",
+  "unifiedVersion": "1.0.0-rc.40.1-launch-verified",
+  "scoutVersion": "1.50.1",
+  "extensionRuntimeVersion": "9.67.1.0",
+  "hotfixLabel": "rc.40.1 launch verified",
+  "fileCount": 85,
+  "sourceFingerprint": "c90a1948ba986d0b6ef72da75116f17191f328dc589ae1c34989f266c7912a2e",
+  "files": [
+    {
+      "path": "artifact-view.css",
+      "sha256": "34132f347e55528677368b024915972cf7e3e5462a8ab94711fc6e8d7fff379a",
+      "bytes": 1984
+    },
+    {
+      "path": "artifact-view.html",
+      "sha256": "96fbf9877f63e9f2fa4f998008c048c64ad57e290b2d302d70f9fcff08e6ffbc",
+      "bytes": 1167
+    },
+    {
+      "path": "artifact-view.js",
+      "sha256": "baa4d1a8ead88f40971e593a5daa6aff5e7a97d803f38f2f7b32bf52b61fd0c3",
+      "bytes": 7616
+    },
+    {
+      "path": "background.js",
+      "sha256": "270f3143ef6c016423feddb131e39d2c1c762e370886a83423c2a8373026153b",
+      "bytes": 1657904
+    },
+    {
+      "path": "dossier.css",
+      "sha256": "958223c7b037037dd446a044837d86029792d402b90cb3f553c99b079ca6d278",
+      "bytes": 81308
+    },
+    {
+      "path": "dossier.html",
+      "sha256": "ae09ab5d4ac0050800048cd8392866da6c0974ea3018cfd8c6887586ee78fcc6",
+      "bytes": 1630
+    },
+    {
+      "path": "dossier.js",
+      "sha256": "ab062d272f34316daf51becccf386a281c248767c19fe0412295898b4c9882e2",
+      "bytes": 358580
+    },
+    {
+      "path": "event-bus.js",
+      "sha256": "e94d09a6c77e7cfe74bae2525dbfcf4b8f036e352b6ca744bc7a894cdd41ebb3",
+      "bytes": 3480
+    },
+    {
+      "path": "extension-context-recovery.js",
+      "sha256": "3accb072631d2168e8b82e37fe664b746accd6bcd43e9cf5d9080b0b4f10e5e0",
+      "bytes": 11988
+    },
+    {
+      "path": "launcher.css",
+      "sha256": "18ba5786271dd2b0f29ec42f04f6576205155e593b61531355074a33e33654e9",
+      "bytes": 2997
+    },
+    {
+      "path": "launcher.html",
+      "sha256": "15ab1dd507d6a7ee550f51ae806150a405b60582d621c5bdf1a28cb0abb6a2be",
+      "bytes": 2809
+    },
+    {
+      "path": "launcher.js",
+      "sha256": "dc8b7049413578b7d8a91aff287d12de81922d43df6690299fcacb1079ad1929",
+      "bytes": 6583
+    },
+    {
+      "path": "lead-desk-extras.css",
+      "sha256": "48c8dcf42fa84cf4db57dc958b9bcb5c57c83d0a1b3c5b0108289f54327d82f2",
+      "bytes": 1713
+    },
+    {
+      "path": "lead-desk.css",
+      "sha256": "c2e1a436c88545a4d2285b32fe7af01e096e6932c05e799b1c7c976086943332",
+      "bytes": 5905
+    },
+    {
+      "path": "lead-desk.html",
+      "sha256": "4cfce498fb16f4dac25ec61a1d97d90b0637261766afd264e5c98e2d0a9916b5",
+      "bytes": 9284
+    },
+    {
+      "path": "lead-desk.js",
+      "sha256": "29107ce236417b18fff76c1de4827eae54251b82243a1fffd10826cfe0570332",
+      "bytes": 50778
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "f0f86d8d102df913987be5aa6ee176d8b6158cfd0a0cd38fcd533d8738909b7a",
+      "bytes": 2805
+    },
+    {
+      "path": "maps-workspace-toggle-v9120.js",
+      "sha256": "ef75d22151a7b4a7575a3e7f765269f604a47305d8d0416d2e557fc662ca227c",
+      "bytes": 28167
+    },
+    {
+      "path": "memory.js",
+      "sha256": "c2b2c770b94207fd5d1319a38bf2f896615df18138cc6729f2086abcf0ec9b47",
+      "bytes": 3949
+    },
+    {
+      "path": "mobile-outreach.js",
+      "sha256": "99a2ead03bf579d949041b80c51d3b64b33639fc1a2f52055175283b4c40ad3e",
+      "bytes": 10971
+    },
+    {
+      "path": "mobile-zoom.css",
+      "sha256": "6dd959d52446789d7b72f240cad8cd1fc724d19a8288b417e93305d80f3daea8",
+      "bytes": 1931
+    },
+    {
+      "path": "mobile-zoom.js",
+      "sha256": "f4826ebad19cef733d7bfb9f933cae72dfcf1b7ca0bbc235c9299eab02390bc8",
+      "bytes": 4534
+    },
+    {
+      "path": "phase-a1-runtime.js",
+      "sha256": "f06debfc9ff8fc04849fc5609189e1c74aab17400602ac434057c384d5f79871",
+      "bytes": 11224
+    },
+    {
+      "path": "phase-a2-runtime.js",
+      "sha256": "dcf6094648f6f1d821ac55fbe91e0e8176d1595809e109d7baacd34aa51c71d0",
+      "bytes": 25720
+    },
+    {
+      "path": "product.config.json",
+      "sha256": "ab54ce2512745cfdeb8a15e87f9cfc7381a4d68eb52c543c502af5299d06742d",
+      "bytes": 298
+    },
+    {
+      "path": "public/icons/growth-os-192.png",
+      "sha256": "4feff1d2fe178cd1cb0546f607934a0fb9e588b5bae12e707b305b27afb24b8b",
+      "bytes": 2891
+    },
+    {
+      "path": "public/icons/growth-os-512.png",
+      "sha256": "626e780fe0f8b8d6fcb9c5fe700bd00a574885a2222fd72809785c1607565fd9",
+      "bytes": 8068
+    },
+    {
+      "path": "release-safety-manifest-v9584.json",
+      "sha256": "505668f02959e15402fadc125018de65414adc29f811c6ced6feba99cd9a2bd8",
+      "bytes": 1724
+    },
+    {
+      "path": "research-dataset-foundation.js",
+      "sha256": "1dd7ae9abf63592031798df2d38197f4c64cdcfee1c67279004777b08894b1c3",
+      "bytes": 13830
+    },
+    {
+      "path": "research-provider-catalog.js",
+      "sha256": "4ef169761a5771093f04cbb2455560c2ef558dd4eef1ad566685943810f21064",
+      "bytes": 5861
+    },
+    {
+      "path": "runtime-file-checksums-v9660.sha256",
+      "sha256": "e69e7746f6c966a658b9c3bd9f302cb0b496b3a848b7af472ba021ad95b0d53b",
+      "bytes": 2489
+    },
+    {
+      "path": "scout-architecture-compiler.js",
+      "sha256": "300fc50b4d7a0c12d83f6337558e36bde6aa5dc0dfbaf786659712df9028f678",
+      "bytes": 5969
+    },
+    {
+      "path": "scout-audit-engine.js",
+      "sha256": "d6bdb67fb75a0ee2b043afbcb5755b26bf6b3a0405f5ff962b360200bfcfed08",
+      "bytes": 5608
+    },
+    {
+      "path": "scout-authority-model.js",
+      "sha256": "4d03ac0c7b94119a0e6ecccca757fcd21c8fcb3a64cc17899ab0736161d29d14",
+      "bytes": 2475
+    },
+    {
+      "path": "scout-check-registry.js",
+      "sha256": "64836729d5927c57b3026e72e5086c0a608294c76126e7e11f91989abb0adf6b",
+      "bytes": 51288
+    },
+    {
+      "path": "scout-competitor-map.js",
+      "sha256": "378edb3caba7c50c49cccc1e7ad243c390de4ac772ec61c214b359d53e7d7d97",
+      "bytes": 4140
+    },
+    {
+      "path": "scout-content-intelligence.js",
+      "sha256": "f794012a532136ef1bace7c3aba84fda25475b39ee0c636fa797c755f7622f7c",
+      "bytes": 21872
+    },
+    {
+      "path": "scout-evidence-graph.js",
+      "sha256": "5980fb699c3f4cc8141c14141533e38023046da79398860b3975e87442f5c751",
+      "bytes": 18332
+    },
+    {
+      "path": "scout-experiment-engine.js",
+      "sha256": "edf122c801b1249b5921dedb69092482de77c6d488afee5be9f25fc213cfc475",
+      "bytes": 20185
+    },
+    {
+      "path": "scout-fixture-world.js",
+      "sha256": "148896678a290de4a27751030669a9ff6a31e60cd079a8a60c0415b41f293a86",
+      "bytes": 15685
+    },
+    {
+      "path": "scout-growth-intelligence.js",
+      "sha256": "2daa1b6571ae84d74a2763a638b2b84448d8ea8bd5e44b5e659d11fc63afff3d",
+      "bytes": 5938
+    },
+    {
+      "path": "scout-growth-ledger.js",
+      "sha256": "5d753b93a6f524a77147a60a0517b552c46b38c4a18da83da3948515c1a9216d",
+      "bytes": 7654
+    },
+    {
+      "path": "scout-growth-os.js",
+      "sha256": "4b4584daf74366225bd60cfdd07d60b03805d1aa7376b12baefd663171a2117c",
+      "bytes": 44330
+    },
+    {
+      "path": "scout-growth-store.js",
+      "sha256": "7db4621946e5464ad0438bcb7df640214d65b985067112857ea67fc284738c1c",
+      "bytes": 5445
+    },
+    {
+      "path": "scout-implementation-compiler.js",
+      "sha256": "c4c5ec2278d8d10f0c1d9f0ecb7c04e50d555fe42e5954b7745f768f92560d41",
+      "bytes": 6128
+    },
+    {
+      "path": "scout-keyword-engine.js",
+      "sha256": "50723e43ea70832635a9a9d3e7e62752d2bc8336f5e84a89a61284f25d7ac438",
+      "bytes": 7749
+    },
+    {
+      "path": "scout-lead-service-demand.js",
+      "sha256": "6ea5bb3ed7366ef0661b9c38eaf98f3b1d1ba938bb10c09a9a69fc15a46006c9",
+      "bytes": 6322
+    },
+    {
+      "path": "scout-learning.js",
+      "sha256": "bbcaa5c20b3c7fbad9157a91bac70b8439a32b3018463cde76017d1d77d90b65",
+      "bytes": 12580
+    },
+    {
+      "path": "scout-legacy-rc34-bridge.js",
+      "sha256": "ca04fbb753d1c11e74bf296dd716128a83fc5cf07179d53ccf90bff915704bec",
+      "bytes": 22454
+    },
+    {
+      "path": "scout-market-memory.js",
+      "sha256": "f70f3c274e897900faeaefb4707f5f76d48bc86e97865f8a063eae87ae13e6c8",
+      "bytes": 14240
+    },
+    {
+      "path": "scout-oil-agent-tools.js",
+      "sha256": "7e01d0580d114bccc1610827a53b9ea0c1bd6d3985b32aeb1ddd003a66975715",
+      "bytes": 49585
+    },
+    {
+      "path": "scout-oil-analytics.js",
+      "sha256": "2022b10edc47d6ee50480c49712de3a5ee52254c901b2159322ff2fec95651f0",
+      "bytes": 15249
+    },
+    {
+      "path": "scout-oil-core.js",
+      "sha256": "2a2097434345c4acbf54fd86fb3efead6d722bbf7f5b3678d8bb96dc60b01177",
+      "bytes": 38781
+    },
+    {
+      "path": "scout-oil-crm.js",
+      "sha256": "a24f6ebfacdf954c21e79d9ab51e12ded4f5bb10485853b2a6976bd9d5920bfc",
+      "bytes": 9915
+    },
+    {
+      "path": "scout-oil-ledger.js",
+      "sha256": "eead97ee1bc0055c9871810c6bb33cbc147dc9003595e0e985402aeb84f1ab11",
+      "bytes": 7233
+    },
+    {
+      "path": "scout-oil-model-router.js",
+      "sha256": "26bfe7cee6d0a44887d5db00a7d14a33298089f73399fe4c6ca5b79753a49467",
+      "bytes": 9042
+    },
+    {
+      "path": "scout-oil-outreach.js",
+      "sha256": "4e188abd09b2b91b66c0db332a1cd9b6f509fb0ceb8d9c08dd622d37c91d4370",
+      "bytes": 9412
+    },
+    {
+      "path": "scout-oil-scheduler.js",
+      "sha256": "da0987c59f1d91dd545288ce162968aeb08dd7003a0ac0a4ff977bc3e1ec6789",
+      "bytes": 12429
+    },
+    {
+      "path": "scout-oil-store.js",
+      "sha256": "47d621830a35c6ddfa1bb33c0fbb2a1e00703aa634d81fb1b5010346720204a2",
+      "bytes": 4199
+    },
+    {
+      "path": "scout-oil-verifier.js",
+      "sha256": "7e33e5d8e8a4b899cdf996a9d861bd7fde96fc5f700375022e95eceb29371414",
+      "bytes": 13837
+    },
+    {
+      "path": "scout-opportunity-queue.js",
+      "sha256": "410112be879d7c34fa2458e49667009268632ee6c1c0145424407b2575fd3782",
+      "bytes": 3638
+    },
+    {
+      "path": "scout-platform-loader.js",
+      "sha256": "bbe196faae34941a6b9920e3af90d6a4afe7d21f2cfab9adbca6273340ef8e85",
+      "bytes": 1250
+    },
+    {
+      "path": "scout-program-compiler.js",
+      "sha256": "c5f84f7db128f2eec31e9440dc20eea0a875fdd8b614b933d14ff8e12092a9d5",
+      "bytes": 2895
+    },
+    {
+      "path": "scout-provider-catalog.js",
+      "sha256": "8f40540364876032c3e1c83177cc1ceaecd930b7db78500b10c4602b725b7b98",
+      "bytes": 2557
+    },
+    {
+      "path": "scout-provider-sync.js",
+      "sha256": "dd6c40dd3f2f6f5ab019db887feed207a6e6d104153752b48efa076845018c73",
+      "bytes": 1855
+    },
+    {
+      "path": "scout-rc34-engine.js",
+      "sha256": "f54ff4d8855a76bd6b91682f9a4ad0ea9077cdfe254a719054b709b913ab7715",
+      "bytes": 4902
+    },
+    {
+      "path": "scout-research-facade.js",
+      "sha256": "273910505ca30364f4fd70bba4e62b44e89321715968a81ed4486ebf469670e4",
+      "bytes": 14999
+    },
+    {
+      "path": "scout-research-orchestrator.js",
+      "sha256": "bdff7e4213156706d03568363e6288736a98b9607a2c0ae88a70804bdfaa3233",
+      "bytes": 38778
+    },
+    {
+      "path": "scout-sales-convergence.js",
+      "sha256": "9b0d311a29b66ba4153fb5828fb2be50ed50e8e569ba6ace067bfb9ff3a7859f",
+      "bytes": 8385
+    },
+    {
+      "path": "scout-segment-compiler.js",
+      "sha256": "e10323283bad468cfe8cc3bef4d6f3d51cb5b82c5b509637abb8d5c844634297",
+      "bytes": 21613
+    },
+    {
+      "path": "scout-segment-packs.js",
+      "sha256": "f0a7d4592bb5dab73613837da3dcc3cd740fb4a785758cb26a0bd925b21b83d7",
+      "bytes": 48446
+    },
+    {
+      "path": "scout-simple-mode-v1.js",
+      "sha256": "37a6c20c8c467835555170929a0f1ab3c835bbb4fc26ddbd429f65b9859e11a9",
+      "bytes": 6821
+    },
+    {
+      "path": "scout-site-audit.js",
+      "sha256": "ca1694ab18ef1e1c09805a1887109e9ca7cd20d790d86f6e58a433c92286a386",
+      "bytes": 14560
+    },
+    {
+      "path": "scout-site-observation.js",
+      "sha256": "1e6ca778f310af076ea23fffb371ee79406073f3e74372c359c47af799fb9b52",
+      "bytes": 9721
+    },
+    {
+      "path": "scout-source-reach.js",
+      "sha256": "3ea30fab29380bc5772f5220422ab58ee177d7e6bc36b0e6ad44bd1356d768d2",
+      "bytes": 29661
+    },
+    {
+      "path": "scout-system-contract-v3.js",
+      "sha256": "76b2c90d4796ef671de383aed85010ee7ffd835cde952e73f69bfa7f0fa6c968",
+      "bytes": 52532
+    },
+    {
+      "path": "scout-system-contract-v4.js",
+      "sha256": "160c19da9dcb9953770acb9a8e840242461688536586bd29b062f02d1cde5181",
+      "bytes": 3034
+    },
+    {
+      "path": "scout-verification-engine.js",
+      "sha256": "5481e24a52a4d997841099532f1d0fca60eb0ea928eb710e2936cdc506df5c8a",
+      "bytes": 2459
+    },
+    {
+      "path": "scrapling-client.js",
+      "sha256": "b1b4517c797ddcc2cc433a7fa1d48671c350eb4e0a24327153157fd41df4fdd8",
+      "bytes": 4284
+    },
+    {
+      "path": "sidepanel.css",
+      "sha256": "939b835da036460ced4d0ecb14bc9589da43f5157071db415cbce1ed9afa6280",
+      "bytes": 182756
+    },
+    {
+      "path": "sidepanel.html",
+      "sha256": "812b95515c57c3a6b03e4c08dd4a61feedcfc9dd20e1929d9201a3a1c8e01f2e",
+      "bytes": 104644
+    },
+    {
+      "path": "sidepanel.js",
+      "sha256": "c8010ef1a5b3b316a94d5b25474da437f4999b0cb099e6853e42d5819858a4b6",
+      "bytes": 765715
+    },
+    {
+      "path": "ui-projection-v1.js",
+      "sha256": "e6eab2c8cb32b041ecf4ea76834429a3e8f253f1a296a1968700408c4cc4c076",
+      "bytes": 4589
+    },
+    {
+      "path": "visibility-source-control-v120.js",
+      "sha256": "7d9c4a4268ffe2a1f1aa75a693ee7ca714f50ffccb53ed44abb4828d241173d8",
+      "bytes": 10134
+    },
+    {
+      "path": "workflow-control-final-v9598.js",
+      "sha256": "ad232c4c212838edd47415d92d5c548834bb6946dac4a419cd89f979f7209d64",
+      "bytes": 12800
+    }
+  ]
+}

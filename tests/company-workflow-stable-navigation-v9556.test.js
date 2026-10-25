@@ -1,0 +1,24 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const { atLeast } = require('./helpers/version');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'sidepanel.html'), 'utf8');
+const sidepanel = fs.readFileSync(path.join(root, 'sidepanel.js'), 'utf8');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+
+assert.ok(atLeast(manifest.version, '9.21.0.0'), 'compatible workflow patch expected');
+assert(!html.includes('id="companyWorkflowStopSelectedV9553"'));
+assert(!html.includes('>Stop selected review<'));
+assert(html.includes('id="companyWorkflowContinueV9553"'));
+assert(sidepanel.includes("type:'cancel-all-final-ai-reviews-v9551'"), 'Review all may become Stop all while the queue is active.');
+assert(sidepanel.includes("type:'cancel-final-ai-review-v953'"), 'Current-review stop must use the single-review cancellation route.');
+assert(sidepanel.includes('v9.5.5.6 — Preserve Company workflow navigation'));
+assert(sidepanel.includes('captureWorkflowNavigationV9556'));
+assert(sidepanel.includes('restoreWorkflowNavigationV9556'));
+assert(sidepanel.includes(".ai-company-pack[data-company-lead-id-v9550]"));
+assert(sidepanel.includes('details.open = Boolean(previous.open);'));
+assert(sidepanel.includes('list.scrollTop = Number(snapshot.listTop || 0);'));
+assert(!sidepanel.includes('root.scrollTop = Number(snapshot.pageTop || 0);'), 'Company workflow may preserve its internal tray but must not move the page during background updates.');
+assert(!sidepanel.includes("collapseWorkflowToListV9555();\n  });\n\n  document.getElementById('aiJobList')"), 'Back-to-list must only run from its dedicated action, not company row clicks.');
+console.log('v9.5.6.1 stable Company workflow navigation checks passed.');

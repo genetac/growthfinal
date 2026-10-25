@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "phase": "10",
+  "name": "Production Go-Live + First Live Client Run Controller",
+  "release": "1.0.0-rc.40.1-launch-verified",
+  "modes": [
+    "plan",
+    "preflight",
+    "deploy",
+    "certify",
+    "status"
+  ],
+  "mutationGuard": "GROWTH_OS_PHASE10_ALLOW_LIVE_MUTATION=GO-LIVE-1-0-0-RC-30-AGENCY-CONVERGENCE",
+  "delegatesProductionMutationTo": "npm run production:launch",
+  "directClientExecutionAuthority": false,
+  "directApprovalAuthority": false,
+  "directPolicyAuthority": false,
+  "directVerificationAuthority": false,
+  "directOutcomeFabricationAuthority": false,
+  "databaseMigration": null,
+  "phoneOperation": "Trigger workflow_dispatch from GitHub on phone, then continue in hosted /mobile Phase 9 card after production certification.",
+  "secretBoundary": "Phase 10 evidence never stores secret values. First-deploy secrets are written only to an ephemeral chmod/umask-protected file and removed after the workflow.",
+  "completionBoundary": "Phase 10 can certify production infrastructure, but a client is not live/certified until Phase 9 and Phase 8 prove the real client execution, independent verification, primary business outcome, and next evidence-informed decision."
+}

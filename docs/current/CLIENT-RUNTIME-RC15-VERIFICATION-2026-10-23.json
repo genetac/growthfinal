@@ -1,0 +1,203 @@
+{
+  "date": "2026-10-23",
+  "sourceRelease": "1.12.0-rc.15",
+  "supersedes": "1.12.0-rc.14",
+  "growthOs": {
+    "typecheck": "PASS",
+    "focusedStandalone": {
+      "passed": 116,
+      "failed": 0
+    },
+    "productionBuild": "PASS"
+  },
+  "node": {
+    "frozenInstall": "PASS with retained verified repaired lock; dependency inputs unchanged",
+    "productionBuild": "PASS",
+    "builtHealthHandler": {
+      "status": 200,
+      "ok": true,
+      "version": "1.12.0-rc.15",
+      "runtime": "node"
+    },
+    "fullHttpServerTested": false
+  },
+  "php": {
+    "sourceRelease": "1.12.0-rc.15",
+    "syntax": {
+      "passed": 44,
+      "failed": 0
+    },
+    "runtime": {
+      "health": true,
+      "nodePasswordVerifiedByPhp": true,
+      "encryptedSessionReadable": true,
+      "anonymousAdminDenied": true,
+      "version": "1.12.0-rc.15"
+    },
+    "containerInitializerCli": {
+      "freshSeed": true,
+      "preservesOwnerOnRestart": true,
+      "rejectsChangedKey": true,
+      "mediaCopied": true,
+      "dockerImageExecuted": false
+    }
+  },
+  "sourceFidelity": [
+    {
+      "target": "node-app",
+      "sourceArchive": "almachaab-website-v1.12.0-rc.15.zip",
+      "sourceSha256": "d3897bdbcc40f4585bb6b263f8b5d64cddc0c72e9323c55c7b96cd676c67eccc",
+      "comparedFiles": 3,
+      "matches": true
+    },
+    {
+      "target": "getspace-php",
+      "sourceArchive": "almachaab-getspace-upload-v1.12.0-rc.15.zip",
+      "sourceSha256": "06d68d53f787417ed708394012e793ae3cce513244641278aafa09aec8767d0b",
+      "comparedFiles": 275,
+      "matches": true
+    },
+    {
+      "target": "render-demo",
+      "sourceArchive": "almachaab-demo-render-v1.12.0-rc.15.zip",
+      "sourceSha256": "3da63d6f448979cf0ecb4fdb67184ee91ad0f07f8392aea056616e98b07600f2",
+      "comparedFiles": 275,
+      "matches": true
+    }
+  ],
+  "registry": {
+    "schemaVersion": 1,
+    "release": "1.12.0-rc.15",
+    "packages": [
+      {
+        "schemaVersion": 1,
+        "target": "node-app",
+        "sourceRelease": "1.12.0-rc.15",
+        "adapterVersion": 1,
+        "sourceArchive": "almachaab-website-v1.12.0-rc.15.zip",
+        "sourceSha256": "d3897bdbcc40f4585bb6b263f8b5d64cddc0c72e9323c55c7b96cd676c67eccc",
+        "sourceChecksums": "SOURCE-CHECKSUMS.json",
+        "preservedSourceFiles": 405,
+        "adapterOverrides": [
+          ".gitignore",
+          "bun.lock",
+          "package.json"
+        ],
+        "referenceBusiness": "Alma Chaab",
+        "sanitized": true,
+        "seedCounts": {
+          "Setting": 14,
+          "Category": 8,
+          "Media": 37,
+          "Article": 10,
+          "Location": 1,
+          "LoyaltyProfile": 0,
+          "LoyaltyTransaction": 0,
+          "Reward": 5,
+          "RewardRedemption": 0,
+          "MenuItem": 37,
+          "PushSubscription": 0,
+          "Account": 0,
+          "User": 0,
+          "Settings": 1,
+          "Order": 0
+        },
+        "databaseIncluded": false,
+        "providerCredentialsIncluded": false,
+        "runtime": "node",
+        "containerExecutionVerified": false,
+        "clientProvisioning": "Reference kit; business replacement and acceptance remain explicit.",
+        "file": "Alma-Chaab-Node-v1.12.0-rc.15-growth1.zip",
+        "bytes": 7412312,
+        "sha256": "37d7031c8c25380b19f0dc2bccb7612bbf465c85a1d8d506d0f097b46c9b98ce",
+        "entries": 454
+      },
+      {
+        "schemaVersion": 1,
+        "target": "getspace-php",
+        "sourceRelease": "1.12.0-rc.15",
+        "adapterVersion": 1,
+        "sourceArchive": "almachaab-getspace-upload-v1.12.0-rc.15.zip",
+        "sourceSha256": "06d68d53f787417ed708394012e793ae3cce513244641278aafa09aec8767d0b",
+        "sourceChecksums": "SOURCE-CHECKSUMS.json",
+        "preservedSourceFiles": 280,
+        "adapterOverrides": [],
+        "referenceBusiness": "Alma Chaab",
+        "sanitized": true,
+        "seedCounts": {
+          "Setting": 14,
+          "Category": 8,
+          "Media": 37,
+          "Article": 10,
+          "Location": 1,
+          "LoyaltyProfile": 0,
+          "LoyaltyTransaction": 0,
+          "Reward": 5,
+          "RewardRedemption": 0,
+          "MenuItem": 37,
+          "PushSubscription": 0,
+          "Account": 0,
+          "User": 0,
+          "Settings": 1,
+          "Order": 0
+        },
+        "databaseIncluded": false,
+        "providerCredentialsIncluded": false,
+        "runtime": "php",
+        "containerExecutionVerified": false,
+        "clientProvisioning": "Reference kit; business replacement and acceptance remain explicit.",
+        "file": "Alma-Chaab-Getspace-v1.12.0-rc.15-growth1.zip",
+        "bytes": 8064543,
+        "sha256": "8cc5a0156aef0f12139d388574459802b267ce35acbf79dc0596739f08075e3f",
+        "entries": 323
+      },
+      {
+        "schemaVersion": 1,
+        "target": "render-demo",
+        "sourceRelease": "1.12.0-rc.15",
+        "adapterVersion": 1,
+        "sourceArchive": "almachaab-demo-render-v1.12.0-rc.15.zip",
+        "sourceSha256": "3da63d6f448979cf0ecb4fdb67184ee91ad0f07f8392aea056616e98b07600f2",
+        "sourceChecksums": "SOURCE-CHECKSUMS.json",
+        "preservedSourceFiles": 277,
+        "adapterOverrides": [
+          "Dockerfile",
+          "docker/entrypoint.sh",
+          "render.yaml"
+        ],
+        "referenceBusiness": "Alma Chaab",
+        "sanitized": true,
+        "seedCounts": {
+          "Setting": 14,
+          "Category": 8,
+          "Media": 37,
+          "Article": 10,
+          "Location": 1,
+          "LoyaltyProfile": 0,
+          "LoyaltyTransaction": 0,
+          "Reward": 5,
+          "RewardRedemption": 0,
+          "MenuItem": 37,
+          "PushSubscription": 0,
+          "Account": 0,
+          "User": 0,
+          "Settings": 1,
+          "Order": 0
+        },
+        "databaseIncluded": false,
+        "providerCredentialsIncluded": false,
+        "runtime": "php",
+        "containerExecutionVerified": false,
+        "clientProvisioning": "Reference kit; business replacement and acceptance remain explicit.",
+        "file": "Alma-Chaab-Render-Docker-v1.12.0-rc.15-growth1.zip",
+        "bytes": 8065867,
+        "sha256": "57c3d97d4921d419236c80f05af56150a6b2bbdaaa7520662d753108d89039a6",
+        "entries": 328
+      }
+    ]
+  },
+  "browserCertification": "Not repeated for rc.15; static reference assets checked in tests",
+  "liveProvidersVerified": false,
+  "dockerImageExecuted": false,
+  "externalClientHostDeployment": false
+}

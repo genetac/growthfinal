@@ -1,0 +1,1036 @@
+{
+  "nodeRouteFiles": 55,
+  "nodeMethodPathPairs": 82,
+  "phpMethodPatternPairs": 78,
+  "models": [
+    "Setting",
+    "Settings",
+    "User",
+    "Account",
+    "Category",
+    "MenuItem",
+    "Order",
+    "Media",
+    "Location",
+    "PushSubscription",
+    "LoyaltyProfile",
+    "LoyaltyTransaction",
+    "Reward",
+    "RewardRedemption",
+    "Article",
+    "RateLimit"
+  ],
+  "phpPortComparison": {
+    "identicalFiles": 38,
+    "changed": [
+      "shared.json"
+    ],
+    "sourceOnly": [],
+    "deploymentOnly": []
+  },
+  "nodeRoutes": [
+    {
+      "path": "/api/admin/articles/[id]",
+      "methods": [
+        "DELETE",
+        "PUT"
+      ],
+      "source": "src/app/api/admin/articles/[id]/route.ts"
+    },
+    {
+      "path": "/api/admin/articles",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/admin/articles/route.ts"
+    },
+    {
+      "path": "/api/admin/bootstrap",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/admin/bootstrap/route.ts"
+    },
+    {
+      "path": "/api/admin/cms",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "source": "src/app/api/admin/cms/route.ts"
+    },
+    {
+      "path": "/api/admin/content",
+      "methods": [
+        "GET",
+        "PUT"
+      ],
+      "source": "src/app/api/admin/content/route.ts"
+    },
+    {
+      "path": "/api/admin/crm/winback",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/admin/crm/winback/route.ts"
+    },
+    {
+      "path": "/api/admin/customers",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/admin/customers/route.ts"
+    },
+    {
+      "path": "/api/admin/email-preview",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/admin/email-preview/route.ts"
+    },
+    {
+      "path": "/api/admin/email-test",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/admin/email-test/route.ts"
+    },
+    {
+      "path": "/api/admin/help/attachment",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/admin/help/attachment/route.ts"
+    },
+    {
+      "path": "/api/admin/help",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "source": "src/app/api/admin/help/route.ts"
+    },
+    {
+      "path": "/api/admin/kitchen",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/admin/kitchen/route.ts"
+    },
+    {
+      "path": "/api/admin/locations",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "source": "src/app/api/admin/locations/route.ts"
+    },
+    {
+      "path": "/api/admin/login",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/admin/login/route.ts"
+    },
+    {
+      "path": "/api/admin/logout",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/admin/logout/route.ts"
+    },
+    {
+      "path": "/api/admin/loyalty",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "source": "src/app/api/admin/loyalty/route.ts"
+    },
+    {
+      "path": "/api/admin/media",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "source": "src/app/api/admin/media/route.ts"
+    },
+    {
+      "path": "/api/admin/menu",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PATCH",
+        "POST"
+      ],
+      "source": "src/app/api/admin/menu/route.ts"
+    },
+    {
+      "path": "/api/admin/orders/[id]",
+      "methods": [
+        "DELETE",
+        "PATCH"
+      ],
+      "source": "src/app/api/admin/orders/[id]/route.ts"
+    },
+    {
+      "path": "/api/admin/orders",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/admin/orders/route.ts"
+    },
+    {
+      "path": "/api/admin/overview",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/admin/overview/route.ts"
+    },
+    {
+      "path": "/api/admin/push",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/admin/push/route.ts"
+    },
+    {
+      "path": "/api/admin/session",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/admin/session/route.ts"
+    },
+    {
+      "path": "/api/admin/settings",
+      "methods": [
+        "GET",
+        "PUT"
+      ],
+      "source": "src/app/api/admin/settings/route.ts"
+    },
+    {
+      "path": "/api/admin/staff",
+      "methods": [
+        "GET",
+        "PUT"
+      ],
+      "source": "src/app/api/admin/staff/route.ts"
+    },
+    {
+      "path": "/api/admin/upload",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/admin/upload/route.ts"
+    },
+    {
+      "path": "/api/auth/[nextauth]",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/auth/[...nextauth]/route.ts"
+    },
+    {
+      "path": "/api/auth/login",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/login/route.ts"
+    },
+    {
+      "path": "/api/auth/logout",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/logout/route.ts"
+    },
+    {
+      "path": "/api/auth/me",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/auth/me/route.ts"
+    },
+    {
+      "path": "/api/auth/register",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/register/route.ts"
+    },
+    {
+      "path": "/api/auth/social/bridge",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/auth/social/bridge/route.ts"
+    },
+    {
+      "path": "/api/auth/social-config",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/auth/social-config/route.ts"
+    },
+    {
+      "path": "/api/auth/telegram",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/auth/telegram/route.ts"
+    },
+    {
+      "path": "/api/checkout/paypal/capture",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/checkout/paypal/capture/route.ts"
+    },
+    {
+      "path": "/api/checkout/paypal/existing",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/checkout/paypal/existing/route.ts"
+    },
+    {
+      "path": "/api/checkout/paypal",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/checkout/paypal/route.ts"
+    },
+    {
+      "path": "/api/checkout/stripe/existing",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/checkout/stripe/existing/route.ts"
+    },
+    {
+      "path": "/api/checkout/stripe",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/checkout/stripe/route.ts"
+    },
+    {
+      "path": "/api/checkout/stripe/verify",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/checkout/stripe/verify/route.ts"
+    },
+    {
+      "path": "/api/cron/winback",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/cron/winback/route.ts"
+    },
+    {
+      "path": "/api/files/[name]",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/files/[name]/route.ts"
+    },
+    {
+      "path": "/api/me/loyalty",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/me/loyalty/route.ts"
+    },
+    {
+      "path": "/api/me/orders",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/me/orders/route.ts"
+    },
+    {
+      "path": "/api/me/push",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "source": "src/app/api/me/push/route.ts"
+    },
+    {
+      "path": "/api/me/redeem",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/me/redeem/route.ts"
+    },
+    {
+      "path": "/api/orders",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/orders/route.ts"
+    },
+    {
+      "path": "/api/orders/stream",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/orders/stream/route.ts"
+    },
+    {
+      "path": "/api/payments/config",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/payments/config/route.ts"
+    },
+    {
+      "path": "/api/recommendations",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/recommendations/route.ts"
+    },
+    {
+      "path": "/api/",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/route.ts"
+    },
+    {
+      "path": "/api/site",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/site/route.ts"
+    },
+    {
+      "path": "/api/track/[number]",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/track/[number]/route.ts"
+    },
+    {
+      "path": "/api/track/[number]/stream",
+      "methods": [
+        "GET"
+      ],
+      "source": "src/app/api/track/[number]/stream/route.ts"
+    },
+    {
+      "path": "/api/webhooks/stripe",
+      "methods": [
+        "POST"
+      ],
+      "source": "src/app/api/webhooks/stripe/route.ts"
+    }
+  ],
+  "phpRoutes": [
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/session$#",
+      "handler": "AdminApi::session",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/session$#",
+      "handler": "AdminApi::sessionPost",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/login$#",
+      "handler": "AdminApi::login",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/logout$#",
+      "handler": "AdminApi::logout",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/staff$#",
+      "handler": "AdminApi::staffList",
+      "source": "routes.php"
+    },
+    {
+      "method": "PUT",
+      "pattern": "#^/api/admin/staff$#",
+      "handler": "AdminApi::staffSave",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/settings$#",
+      "handler": "AdminApi::settingsGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "PUT",
+      "pattern": "#^/api/admin/settings$#",
+      "handler": "AdminApi::settingsPut",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/bootstrap$#",
+      "handler": "AdminApi::bootstrap",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/preview$#",
+      "handler": "AdminApi::preview",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/help$#",
+      "handler": "AdminApi::helpList",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/help$#",
+      "handler": "AdminApi::helpCreate",
+      "source": "routes.php"
+    },
+    {
+      "method": "PUT",
+      "pattern": "#^/api/admin/help$#",
+      "handler": "AdminApi::helpUpdate",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/help/attachment$#",
+      "handler": "AdminApi::helpAttachmentGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/help/attachment$#",
+      "handler": "AdminApi::helpAttachmentPost",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/email-preview$#",
+      "handler": "AdminApi::emailPreview",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/email-test$#",
+      "handler": "AdminApi::emailTest",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/publish$#",
+      "handler": "AdminApi::publishStatus",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/publish$#",
+      "handler": "AdminApi::publishNow",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/build/snapshot$#",
+      "handler": "AdminApi::snapshot",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/cms$#",
+      "handler": "CmsApi::get",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/cms$#",
+      "handler": "CmsApi::create",
+      "source": "routes.php"
+    },
+    {
+      "method": "PUT",
+      "pattern": "#^/api/admin/cms$#",
+      "handler": "CmsApi::put",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/content$#",
+      "handler": "CmsApi::contentGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "PUT",
+      "pattern": "#^/api/admin/content$#",
+      "handler": "CmsApi::contentPut",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/menu$#",
+      "handler": "CmsApi::menuGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/menu$#",
+      "handler": "CmsApi::menuPost",
+      "source": "routes.php"
+    },
+    {
+      "method": "PATCH",
+      "pattern": "#^/api/admin/menu$#",
+      "handler": "CmsApi::menuPatch",
+      "source": "routes.php"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "#^/api/admin/menu$#",
+      "handler": "CmsApi::menuDelete",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/articles$#",
+      "handler": "CmsApi::articlesGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/articles$#",
+      "handler": "CmsApi::articlesPost",
+      "source": "routes.php"
+    },
+    {
+      "method": "PUT",
+      "pattern": "#^/api/admin/articles/([A-Za-z0-9_-]+)$#",
+      "handler": "CmsApi::articlePut",
+      "source": "routes.php"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "#^/api/admin/articles/([A-Za-z0-9_-]+)$#",
+      "handler": "CmsApi::articleDelete",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/media$#",
+      "handler": "CmsApi::mediaGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "PATCH",
+      "pattern": "#^/api/admin/media$#",
+      "handler": "CmsApi::mediaPatch",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/upload$#",
+      "handler": "CmsApi::upload",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/customers$#",
+      "handler": "CustomersApi::list",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/orders$#",
+      "handler": "OrdersApi::list",
+      "source": "routes.php"
+    },
+    {
+      "method": "PATCH",
+      "pattern": "#^/api/admin/orders/([A-Za-z0-9_-]+)$#",
+      "handler": "OrdersApi::patch",
+      "source": "routes.php"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "#^/api/admin/orders/([A-Za-z0-9_-]+)$#",
+      "handler": "OrdersApi::delete",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/overview$#",
+      "handler": "OrdersApi::overview",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/kitchen$#",
+      "handler": "OrdersApi::kitchen",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/push$#",
+      "handler": "OrdersApi::pushGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/push$#",
+      "handler": "OrdersApi::pushPost",
+      "source": "routes.php"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "#^/api/admin/push$#",
+      "handler": "OrdersApi::pushDelete",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/locations$#",
+      "handler": "OrdersApi::locationsGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/locations$#",
+      "handler": "OrdersApi::locationsPost",
+      "source": "routes.php"
+    },
+    {
+      "method": "PUT",
+      "pattern": "#^/api/admin/locations$#",
+      "handler": "OrdersApi::locationsPut",
+      "source": "routes.php"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "#^/api/admin/locations$#",
+      "handler": "OrdersApi::locationsDelete",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/loyalty$#",
+      "handler": "LoyaltyApi::get",
+      "source": "routes.php"
+    },
+    {
+      "method": "PUT",
+      "pattern": "#^/api/admin/loyalty$#",
+      "handler": "LoyaltyApi::put",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/loyalty$#",
+      "handler": "LoyaltyApi::post",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/admin/crm/winback$#",
+      "handler": "LoyaltyApi::winbackGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/admin/crm/winback$#",
+      "handler": "LoyaltyApi::winbackPost",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/cron/winback$#",
+      "handler": "LoyaltyApi::cron",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/cron/winback$#",
+      "handler": "LoyaltyApi::cron",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/auth/login$#",
+      "handler": "CustomerApi::login",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/auth/register$#",
+      "handler": "CustomerApi::register",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/auth/logout$#",
+      "handler": "CustomerApi::logout",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/me/orders$#",
+      "handler": "CustomerApi::orders",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/me/loyalty$#",
+      "handler": "CustomerApi::loyalty",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/me/redeem$#",
+      "handler": "CustomerApi::redeem",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/me/push$#",
+      "handler": "CustomerApi::pushGet",
+      "source": "routes.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/me/push$#",
+      "handler": "CustomerApi::pushPost",
+      "source": "routes.php"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "#^/api/me/push$#",
+      "handler": "CustomerApi::pushDelete",
+      "source": "routes.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/?$#",
+      "handler": "PublicApi::hello",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/site$#",
+      "handler": "PublicApi::site",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/page$#",
+      "handler": "PublicApi::page",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/article$#",
+      "handler": "PublicApi::article",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/health$#",
+      "handler": "PublicApi::health",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "POST",
+      "pattern": "#^/api/orders$#",
+      "handler": "PublicApi::createOrder",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/track/([^/]+)$#",
+      "handler": "PublicApi::track",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/files/([^/]+)$#",
+      "handler": "PublicApi::file",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/recommendations$#",
+      "handler": "PublicApi::recommendations",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/payments/config$#",
+      "handler": "PublicApi::paymentsConfig",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/auth/social-config$#",
+      "handler": "PublicApi::socialConfig",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/auth/me$#",
+      "handler": "PublicApi::me",
+      "source": "src/Router.php"
+    },
+    {
+      "method": "GET",
+      "pattern": "#^/api/(orders/stream|track/[^/]+/stream)$#",
+      "handler": "PublicApi::noStream",
+      "source": "src/Router.php"
+    }
+  ],
+  "nodeSourceFiles": 346,
+  "phpSourceFiles": 169,
+  "sharedManifestComparison": {
+    "sourceKeys": [
+      "_note",
+      "defaultNavigation",
+      "emailTemplateKeys",
+      "emailTemplates",
+      "orderStatuses",
+      "peopleDefaults",
+      "reservationStatuses",
+      "settingsDefaults",
+      "statusLt",
+      "visitorDefaults"
+    ],
+    "deploymentKeys": [
+      "_note",
+      "defaultNavigation",
+      "emailTemplateKeys",
+      "emailTemplates",
+      "orderStatuses",
+      "peopleDefaults",
+      "reservationStatuses",
+      "settingsDefaults",
+      "statusLt",
+      "visitorDefaults"
+    ],
+    "differentTopLevelKeys": [
+      "defaultNavigation"
+    ]
+  },
+  "auditedAt": "2026-10-22",
+  "verification": {
+    "method": "read-only static source inspection",
+    "clientCodeExecuted": false,
+    "databaseRead": false,
+    "providerAccountsVerified": false,
+    "productionDeploymentVerified": false
+  },
+  "archives": [
+    {
+      "name": "almachaab-website-v1.12.0-rc.6.zip",
+      "entries": 566,
+      "sha256": "3c0c58832c201956ba33661b4d60cf22998ea46402b3cda2617974f6581e0148"
+    },
+    {
+      "name": "almachaab-getspace-upload-v1.12.0-rc.6.zip",
+      "entries": 306,
+      "sha256": "133448394f07b5efe0f8bb16eb1c33fb65e6d8a2a67f3fca3337a514557b223e"
+    }
+  ],
+  "inspectedSourceHashes": [
+    {
+      "path": "prisma/schema.prisma",
+      "sha256": "e4140c284a2c67c748c20c0d061b9e9bbc1f224d7f169cedef77613278531ca8"
+    },
+    {
+      "path": "src/lib/auth.ts",
+      "sha256": "19ba409b805ff7301b98c8cf9bc37c85d768d801eb1c2ee011357b6d2a2c344b"
+    },
+    {
+      "path": "src/lib/staff.ts",
+      "sha256": "16b6f2698661d274e14675ab95cdfa9acf098c6fbf2e31f411e040eb5cda35c5"
+    },
+    {
+      "path": "src/lib/cms.ts",
+      "sha256": "56a8e1441e2507e38a10fc455bd8884b156db04a2ff2f59084fe6e74fcc92311"
+    },
+    {
+      "path": "src/lib/orders.ts",
+      "sha256": "cc3948c16611b83113b84cb8409419c4ed573f5016d6bdfa21ca509f9102f4d8"
+    },
+    {
+      "path": "src/lib/checkout.ts",
+      "sha256": "e7edb7b70c72d880854e6283924328b402fb1857204f28d997992a9c24325bcb"
+    },
+    {
+      "path": "src/lib/fulfill.ts",
+      "sha256": "dcffc6f687c4dce0de5bfa580977f14282ae2b288c9a5952fa256931bdbd8f77"
+    },
+    {
+      "path": "src/lib/settings.ts",
+      "sha256": "cd3977c057a50d411e1728c2b35adeacc3e2cb7d3740e3fbc3eb805b8149870b"
+    },
+    {
+      "path": "src/lib/events.ts",
+      "sha256": "35856b2adda027adc644f8aeadfcf964fc24cd9bd42be9d1036488a209526da4"
+    },
+    {
+      "path": "src/lib/crm.ts",
+      "sha256": "647a49645b793a382f2fadc4cce0fc18ac9542822821eee77aadd5320b20fdb6"
+    },
+    {
+      "path": "src/app/api/webhooks/stripe/route.ts",
+      "sha256": "f17f7ae392dbe062e25e9905b70f4b361fde10e96bcbe0cbaa4a9e1e30d8b6fb"
+    },
+    {
+      "path": "src/app/robots.ts",
+      "sha256": "932d498e937373c4f1f71e6eafd0e5642d754c80290b06e95e73a9a863a45aa3"
+    },
+    {
+      "path": "src/app/sitemap.ts",
+      "sha256": "6fb9f45d60f54f863ea273f283b6605602b74c91a481f08aa6a405cfd288d352"
+    },
+    {
+      "path": "php/app/src/Db.php",
+      "sha256": "588e23292adc718011d398f4f2c498bba81887be87f10207876fe46cdebf3f15"
+    },
+    {
+      "path": "php/app/src/Api/PublicApi.php",
+      "sha256": "a0b35b9c8cd8d99c9855da82864ccdcde779733417a1df6f984b4ef1a93dd761"
+    },
+    {
+      "path": "php/app/src/Publish.php",
+      "sha256": "0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4"
+    },
+    {
+      "path": "php/app/src/Health.php",
+      "sha256": "db63c93f6f3c4dd5900f0eb50604fa9d4e9994ab7f101ad10de0d8126967a940"
+    }
+  ]
+}

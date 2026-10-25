@@ -1,0 +1,15 @@
+import { productRelease, releaseGuard } from "./product-release.mjs";
+const release = productRelease;
+const args = process.argv.slice(2);
+const arg = (name, fallback = "") => { const i = args.indexOf(`--${name}`); return i >= 0 ? String(args[i + 1] || "").trim() : fallback; };
+const origin = arg("origin", process.env.GROWTH_OS_PUBLIC_ORIGIN || process.env.GROWTH_OS_CERTIFICATION_ORIGIN || "").replace(/\/+$/g, "");
+if (!/^https:\/\//i.test(origin)) throw new Error("Use --origin https://your-growth-os-hostname or set GROWTH_OS_PUBLIC_ORIGIN.");
+const response = await fetch(`${origin}/_health/live`, { cache: "no-store", signal: AbortSignal.timeout(10_000) });
+if (!response.ok) throw new Error(`Public liveness probe failed with HTTP ${response.status}.`);
+const payload = await response.json();
+if (payload?.ok !== true || payload?.service !== "growth-os") throw new Error(`Unexpected liveness payload: ${JSON.stringify(payload)}`);
+if (String(payload?.release || "") !== release) throw new Error(`Liveness reached Growth OS ${String(payload?.release || "unknown")}, expected ${release}.`);
+const workerVersionId = String(payload?.workerVersion?.id || "").trim();
+if (!workerVersionId) throw new Error("Liveness did not expose a Cloudflare Worker version ID; CF_VERSION_METADATA is required for v1 promotion evidence.");
+console.log(`PASS: ${origin}/_health/live reports Growth OS ${release} on Worker version ${workerVersionId}.`);
+console.log("Protected readiness and active certification can be run by an owner/admin session or by the v1 certification-only Access service-token boundary with the independent Growth OS certification secret.");

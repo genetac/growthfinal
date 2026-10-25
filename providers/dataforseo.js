@@ -1,0 +1,2 @@
+/* RC34 DataForSEO batching helper — up to 700 keywords/request; no network side effects here. */
+(() => {'use strict'; const chunk=(a,n=700)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;}; globalThis.ScoutDataForSeoAdapterV3400=Object.freeze({batchKeywords:keywords=>chunk([...new Set((keywords||[]).map(String).filter(Boolean))],700),endpoint:'/v3/keywords-data/google/search_volume/live',maxKeywordsPerRequest:700});})();

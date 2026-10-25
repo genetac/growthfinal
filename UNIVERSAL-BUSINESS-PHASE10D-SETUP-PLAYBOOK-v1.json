@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "phase": "10D",
+  "name": "Universal Business Post-Scan Setup Playbook",
+  "goal": "After any business scan, turn evidence + optional AI review into a step-by-step setup sequence and prepare all safe assets needed for manual implementation.",
+  "sequence": [
+    {
+      "order": 1,
+      "stage": "Scan",
+      "result": "One active business + source-bound evidence + missing-evidence list"
+    },
+    {
+      "order": 2,
+      "stage": "AI review",
+      "result": "Optional non-authoritative synthesis/draft overlay"
+    },
+    {
+      "order": 3,
+      "stage": "Blueprint",
+      "result": "What / where / why / how / verification cards"
+    },
+    {
+      "order": 4,
+      "stage": "Setup navigator",
+      "result": "Only the integrations that genuinely unlock better evidence or measurement"
+    },
+    {
+      "order": 5,
+      "stage": "Assisted asset pack",
+      "result": "Copy/code/checklists/drafts/specifications ready before external changes"
+    },
+    {
+      "order": 6,
+      "stage": "Manual or governed implementation",
+      "result": "Operator applies work manually or later through existing policy-governed execution"
+    },
+    {
+      "order": 7,
+      "stage": "Re-scan",
+      "result": "Observed public postcondition and updated remaining-gap list"
+    }
+  ],
+  "phonePriority": [
+    "Maps/Scout evidence",
+    "Unified Dossier",
+    "Setup Navigator",
+    "AI Drafts when useful",
+    "Asset Pack",
+    "manual admin change",
+    "re-scan / phone evidence capture"
+  ],
+  "recommendedOptionalProviders": {
+    "searchAndSerp": [
+      "DataForSEO",
+      "SerpApi",
+      "ValueSERP"
+    ],
+    "performance": [
+      "PageSpeed"
+    ],
+    "firstPartySearch": [
+      "Google Search Console"
+    ],
+    "local": [
+      "Google Business Profile"
+    ],
+    "measurement": [
+      "GA4/first-party analytics"
+    ],
+    "authority": [
+      "Measured provider only when available; otherwise manual qualification"
+    ]
+  },
+  "truthRules": [
+    "Unknown ≠ zero",
+    "AI output ≠ evidence",
+    "SEO diagnostics ≠ business outcome",
+    "Backlink candidate ≠ verified placement",
+    "Workflow success ≠ independent verification",
+    "Observed improvement ≠ causal proof"
+  ]
+}

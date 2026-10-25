@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.5, maximum-scale=5, user-scalable=yes">
+  <title>Saved deliverable</title>
+  <link rel="stylesheet" href="artifact-view.css">
+  <link rel="stylesheet" href="mobile-zoom.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">SAVED LEAD DELIVERABLE</span>
+      <strong id="artifactTitle">Loading deliverable…</strong>
+      <span id="artifactMeta" class="meta"></span>
+    </div>
+    <div class="actions">
+      <button id="openDossierBtn">Open dossier</button>
+      <button id="downloadBtn" class="primary">Download HTML</button>
+      <button id="copyEmailBtn" hidden>Copy email</button>
+      <button id="copyOpenerBtn" hidden>Copy call opener</button>
+      <button id="printBtn">Print</button>
+    </div>
+  </header>
+  <main id="app" class="app" aria-live="polite"><p class="loading">Loading the saved output…</p></main>
+  <script src="extension-context-recovery.js"></script>
+  <script src="mobile-zoom.js"></script>
+  <script src="artifact-view.js"></script>
+</body>
+</html>

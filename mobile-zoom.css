@@ -1,0 +1,65 @@
+/* v9.14.0.0 — Android extension-page zoom.
+   Pinch zoom remains the primary gesture. The floating controls are a reliable
+   fallback for Android extension hosts that suppress pinch on chrome-extension
+   pages even when the viewport explicitly permits it. */
+html.growth-os-mobile-zoom-v9140,
+html.growth-os-mobile-zoom-v9140 body {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+html.growth-os-css-zoom-fallback-v9140 body > :not(.growth-os-zoom-controls-v9140):not(script) {
+  zoom: var(--growth-os-css-zoom-v9140, 1);
+  width: var(--growth-os-css-zoom-width-v9140, 100%);
+}
+
+.growth-os-zoom-controls-v9140 {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgba(16, 50, 79, .2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 8px 24px rgba(14, 45, 73, .25);
+  backdrop-filter: blur(12px);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.growth-os-zoom-controls-v9140 button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 10px;
+  background: #edf4fb;
+  color: #164f7e;
+  font: 900 18px/1 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.growth-os-zoom-controls-v9140 button[data-growth-os-zoom-reset-v9140] {
+  min-width: 58px;
+  background: #164f7e;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+
+.growth-os-zoom-controls-v9140 button:focus-visible {
+  outline: 3px solid rgba(31, 111, 184, .38);
+  outline-offset: 2px;
+}
+
+@media print {
+  .growth-os-zoom-controls-v9140 { display: none !important; }
+  html.growth-os-css-zoom-fallback-v9140 body > :not(.growth-os-zoom-controls-v9140):not(script) { width: 100%; zoom: 1; }
+}

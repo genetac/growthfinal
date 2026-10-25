@@ -1,0 +1,107 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "growth-os-unified",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-08-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "upload_source_maps": true,
+  "secrets": {
+    "required": [
+      "GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY",
+      "GROWTH_OS_CERTIFICATION_SERVICE_KEY",
+      "GOOGLE_OAUTH_CLIENT_SECRET"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.25
+    }
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  "images": {
+    "binding": "IMAGES"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "growth-os-d1",
+      "database_id": "REPLACE_D1_DATABASE_ID",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "growth-os-r2"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BUSINESS_COORDINATOR",
+        "class_name": "BusinessCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v9.36-business-coordinator",
+      "new_sqlite_classes": [
+        "BusinessCoordinator"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "binding": "GROWTH_ACTION_WORKFLOW",
+      "name": "growth-os-action-v936",
+      "class_name": "GrowthActionWorkflow"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "EXECUTION_QUEUE",
+        "queue": "growth-os-execution-v936"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "growth-os-execution-v936",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 5,
+        "dead_letter_queue": "growth-os-execution-v936-dlq",
+        "retry_delay": 15
+      }
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "vars": {
+    "GROWTH_OS_REQUIRE_AUTH": "true",
+    "GROWTH_OS_PUBLIC_ORIGIN": "REPLACE_PUBLIC_ORIGIN",
+    "GROWTH_OS_CLOUDFLARE_ACCESS_TEAM_DOMAIN": "",
+    "GROWTH_OS_CLOUDFLARE_ACCESS_AUD": "",
+    "GROWTH_OS_OUTREACH_DAILY_SEND_LIMIT": "15",
+    "GROWTH_OS_RELEASE_VERSION": "1.0.0-rc.30-agency-convergence",
+    "GROWTH_OS_CERTIFICATION_OWNER_EMAIL": "REPLACE_WORKSPACE_OWNER_EMAIL",
+    "GOOGLE_OAUTH_CLIENT_ID": "REPLACE_GOOGLE_OAUTH_CLIENT_ID"
+  },
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  }
+}

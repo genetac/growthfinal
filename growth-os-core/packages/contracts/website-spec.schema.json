@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://growth-os.local/schemas/website-spec.schema.json",
+  "title": "WebsiteSpecification",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "business",
+    "template",
+    "style",
+    "truthState"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "business": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidenceState": {
+          "enum": [
+            "measured",
+            "observed",
+            "calculated",
+            "not-measured"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "template": {
+      "enum": [
+        "local-service",
+        "restaurant"
+      ]
+    },
+    "style": {
+      "enum": [
+        "clean",
+        "bold",
+        "warm"
+      ]
+    },
+    "accent": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "offer": {
+      "type": "string"
+    },
+    "cta": {
+      "type": "string"
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20
+    },
+    "truthState": {
+      "const": "generated-draft"
+    },
+    "intakeId": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "tagline": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "hours": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "primaryColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "logoImage": {
+          "type": "string"
+        },
+        "coverImage": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

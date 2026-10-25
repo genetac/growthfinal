@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "unifiedVersion": "1.0.0-rc.40.7-solutions",
+  "scoutVersion": "1.50.2",
+  "extensionRuntimeVersion": "9.67.1.1",
+  "minimumNodeVersion": "22.13.0",
+  "localPortStart": 4173,
+  "localPortEnd": 4199,
+  "hostedOrigin": "",
+  "hotfixLabel": "rc.40.7 business solutions catalog"
+}

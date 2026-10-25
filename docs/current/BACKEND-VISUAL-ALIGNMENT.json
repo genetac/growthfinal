@@ -1,0 +1,449 @@
+{
+  "date": "2026-10-24",
+  "release": "1.0.0-rc.40.5-client-delivery",
+  "baselineCommit": "dec570928e32c6c5f7bbb457e86993b1825e9027",
+  "scope": "Recipient-specific Node/PHP delivery, readable shared admin review, reproducible Node client installation and dependency repairs. rc40.4 core security/recovery and rc40.3 dossier contracts retained. Full 20-task roadmap remains incomplete.",
+  "recommendations": [
+    {
+      "id": "T01",
+      "title": "Capture immutable baseline and promote counterexamples",
+      "status": "partial — audited counterexamples promoted to core, Worker-entry, stream, receipt, concurrency and billing regressions; historical captures remain unavailable",
+      "acceptance": [
+        "Every reproduced defect has a failing acceptance test before its implementation change.",
+        "CI never labels fixtures or skipped browser/live tests as production certification."
+      ]
+    },
+    {
+      "id": "T02",
+      "title": "Repair dependency inputs and clean client installations",
+      "status": "partial — root Linux install verified previously; Node client now ships a matching npm lock and shell-free installer; cold Linux client install and actual Next build pass; SMTP 10.2.1 isolated from unused optional auth email peer, Sharp 0.35.5; 20 root and 10 client affected dependency entries remain; Windows and broader reachability qualification remain",
+      "acceptance": [
+        "Cold Windows/Linux root and Node-client installs, builds and smoke journeys pass.",
+        "Root and client dependency risk gates pass or have explicit bounded non-reachability decisions."
+      ]
+    },
+    {
+      "id": "T03",
+      "title": "Enforce deployment identity and tenant context",
+      "status": "partial — unconfigured hosted owner fallback denied; configured Sites/Access identity required; explicit local loopback mode, session capability, origin/host/content checks and foreign workspace denial; real multi-tenant sign-in and stable-subject lifecycle remain",
+      "acceptance": [
+        "The negative tenant/role/origin matrix blocks all read/write/export/build/cancel paths before side effects.",
+        "Current local owner workflow and verified hosted sign-in still function."
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "Centralize bounded input and outbound network policy",
+      "status": "partial — bounded byte/deadline/encoding admission for workspace, signed API, billing and client generation; hosted arbitrary AI targets denied without isolated egress; wider capability/webhook/registry egress and abuse fairness remain",
+      "acceptance": [
+        "Chunked/oversized/slow/disconnected inputs are controlled.",
+        "IPv4/IPv6/private/mixed-DNS/redirect tests pass across all arbitrary URL paths.",
+        "One tenant cannot monopolize shared egress."
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "Make API receipts and idempotency recoverable",
+      "status": "partial — fenced accepted/processing/completed/review states; response plus audit intent atomic; bounded receipt outbox and visible repair; pre-execution expiry recovers; unknown effects need business/provider-specific reconciliation, not blind replay",
+      "acceptance": [
+        "Fault injection before/after every commit/response boundary preserves one effect and a recoverable result.",
+        "Expired processing and concurrent replay tests pass."
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "Strengthen quota and settlement invariants",
+      "status": "partial — input validation, reacquisition and settlement scope checks; database constraints/reconciliation remain",
+      "acceptance": [
+        "Valid quota contention remains bounded in actual workerd.",
+        "Negative/malformed values and every cross-scope/stale-lease mismatch roll back atomically."
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "Unify job recovery and collector cancellation",
+      "status": "partial — dossier job continuation, bounded projection repair and scoped cancellation; wider scheduler qualification remains",
+      "acceptance": [
+        "Poison jobs do not block healthy tenants; exhaustion is visible and bounded.",
+        "Cancel/retry/restart/revision changes cannot accept late results or double-charge."
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "Repair Node and PHP delivery outboxes",
+      "status": "partial — actual Node/Prisma and PHP/PDO SQLite recipient-level delivery contracts pass; malformed-job isolation, bounded attempts, configuration waits, leases/CAS, historical review-only sends and signed outcome recovery implemented; common admin page and regenerated adapter 3 kits; live SMTP/push, native PHP/Getspace and container/Windows acceptance remain",
+      "acceptance": [
+        "SMTP/push fail, partial success, timeout, worker death, duplicate triggers and manual review pass in both actual runtimes.",
+        "Regenerated reference and client kits contain the same fixed contracts."
+      ]
+    },
+    {
+      "id": "T09",
+      "title": "Converge billing on provider authority",
+      "status": "partial — same-second/reverse notifications reconcile current Stripe state under workspace lease; duplicate and expired-holder guards; full replacement/refund/payment/periodic reconciliation qualification remains",
+      "acceptance": [
+        "All event permutations converge to the authoritative current subscription.",
+        "Unpaid/refunded/failed states never grant service accidentally; credit settlement remains auditable."
+      ]
+    },
+    {
+      "id": "T10",
+      "title": "Remove remaining agency query cliffs",
+      "status": "partial — webhook bind-limit repair; pagination and wider scale qualification remain",
+      "acceptance": [
+        "99/100/101/1,000 subscriptions and 1,000-business synthetic workspaces load within explicit budgets.",
+        "No cross-tenant rows or unbounded IN queries."
+      ]
+    },
+    {
+      "id": "T11",
+      "title": "Define one research and dossier product contract",
+      "status": "partial — rc40.3 shared research/dossier lifecycle retained; Settings shows truthful bounded recovery with totals and permission-aware retry; full keyboard/mobile and live product acceptance remain; shared client delivery page has collapsed jobs, readable per-recipient states, audited review controls and permission denial; controlled DOM acceptance passes",
+      "acceptance": [
+        "A user can find, accept/decline, resume and reach the same dossier after refresh without knowing internal engines.",
+        "No raw JSON or duplicate simple/expert affordances in the default path.",
+        "Keyboard/mobile/accessibility/download-new-tab journeys pass in a real browser."
+      ]
+    },
+    {
+      "id": "T12",
+      "title": "Make source scope and reusable market cohorts trustworthy",
+      "status": "existing behavior retained; source contract/retention work remains",
+      "acceptance": [
+        "Lithuanian target-city fixtures cannot silently become the collector’s current location.",
+        "No fabricated search volume/backlinks/rank or personal owner phones.",
+        "Blocked/consent/partial/zero-result states have honest next steps."
+      ]
+    },
+    {
+      "id": "T13",
+      "title": "Add provider-neutral AI and spend control",
+      "status": "partial — named-provider endpoint restrictions, no credential reuse across endpoint changes and no redirect forwarding; monetary admission, actual usage settlement and model eval/rollback remain",
+      "acceptance": [
+        "No required task exceeds its reserved ceiling through fallback/concurrency.",
+        "Untrusted source content cannot authorize writes, leak another tenant or change a canonical measured fact.",
+        "A model upgrade passes quality/latency/cost/false-refusal gates and can be reversed without data migration."
+      ]
+    },
+    {
+      "id": "T14",
+      "title": "Compile complete brand and runtime configuration",
+      "status": "remaining",
+      "acceptance": [
+        "Cross-brand/locale/DST/currency and disabled-module matrices pass for Node and PHP.",
+        "Unsupported PHP payments/social/automatic ratings/SSE stay clearly gated."
+      ]
+    },
+    {
+      "id": "T15",
+      "title": "Render selected public modules and approved SEO pages",
+      "status": "remaining",
+      "acceptance": [
+        "Every selected supported customer journey passes in the generated site and actual backend.",
+        "SEO pages use source-bound claims; staging stays noindex and launch checks catch accidental production noindex.",
+        "Untrusted upload traversal, bomb, secret, executable and network-isolation checks pass before analysis."
+      ]
+    },
+    {
+      "id": "T16",
+      "title": "Attest and verify exact client releases",
+      "status": "partial — staging wording corrected; independent release attestation remains",
+      "acceptance": [
+        "Forged health echo or modified source cannot satisfy production acceptance.",
+        "Node, PHP/Getspace and Docker have separate real deployment receipts.",
+        "Launch/rollback are repeatable and protect customer data."
+      ]
+    },
+    {
+      "id": "T17",
+      "title": "Prove full recovery and incident operations",
+      "status": "remaining",
+      "acceptance": [
+        "A clean-room drill meets the agreed RPO/RTO and can decrypt the expected secrets without exposing them.",
+        "Restored pending work resumes safely and terminal billing states remain correct.",
+        "An incident drill shows who can revoke, pause, restore, communicate and reconcile."
+      ]
+    },
+    {
+      "id": "T18",
+      "title": "Qualify scale, soak and public SaaS release",
+      "status": "partial — full local regression, Linux install, typecheck/build, real Settings browser interactions and local D1 migration checks; live/remote/soak and independent security qualification remain; client runtime and controlled delivery/DOM contracts now pass; no new live-source or hosted user journey certification",
+      "acceptance": [
+        "No cross-tenant data, duplicated financial effects, unbounded retry or unrecoverable accepted jobs.",
+        "Agreed latency/error/cost/memory budgets pass with explicit headroom and error-budget alerts.",
+        "Independent security review closes the public boundary before opening access."
+      ]
+    },
+    {
+      "id": "T19",
+      "title": "Earn repeat use through verified maintenance value",
+      "status": "remaining",
+      "acceptance": [
+        "Pilot customers can understand the next action and verify what changed without an engineer.",
+        "Retention and time-to-value improve in the observed pilot; do not advertise an unmeasured target as achieved.",
+        "Plans cannot run negative gross margin through unbounded provider or support work."
+      ]
+    },
+    {
+      "id": "T20",
+      "title": "Derive Scout and later verticals from the proven engine",
+      "status": "remaining — Scout metadata synchronized only",
+      "acceptance": [
+        "A Scout operation uses the same identity, tenant, job, evidence and permission contracts as Growth OS.",
+        "A new vertical passes its own customer and operations acceptance suite before being sold."
+      ]
+    }
+  ],
+  "browserChecks": [
+    {
+      "check": "Local Settings page loads and same-origin save succeeds with server-issued HttpOnly capability",
+      "status": "passed",
+      "scope": "isolated local preview"
+    },
+    {
+      "check": "Unknown operation renders plain-language review state and original key",
+      "status": "passed",
+      "scope": "synthetic local records"
+    },
+    {
+      "check": "Click Retry saved receipts repairs audit delivery and preserves unknown operation review",
+      "status": "passed",
+      "scope": "synthetic local preview",
+      "after": {
+        "receiptState": "complete",
+        "unknownOperationState": "review-needed",
+        "auditReceipts": 1,
+        "scans": 0,
+        "charges": 0
+      }
+    },
+    {
+      "check": "Custom private HTTP AI endpoint is rejected by Save; no credential or provider test submitted",
+      "status": "passed",
+      "scope": "isolated local preview",
+      "savedAiConnections": 0
+    }
+  ],
+  "remaining": [
+    "Remaining root/client dependency advisories, reachability decisions and cold Windows installation qualification",
+    "Provider/business-specific reconciliation of ambiguous effects; complete stable-subject tenant lifecycle and independent security review",
+    "Live recipient delivery, native PHP/Getspace/Render certification and durable scheduled draining on intended hosts",
+    "Full billing lifecycle and monetary AI budgets",
+    "Generic branding/locale, complete generated customer modules, capability registry and independent release attestation",
+    "Complete D1/R2/key restore, hosted scheduler qualification, live providers and production scale/soak"
+  ],
+  "launchVerdict": "Owner-private engineering release. Public SaaS and generated client production acceptance remain blocked.",
+  "migration": {
+    "new": "0075_api_recovery.sql",
+    "historicalFilesRewritten": false,
+    "chainLength": 74
+  },
+  "dependencyRisk": {
+    "before": {
+      "total": 26,
+      "critical": 1,
+      "high": 18,
+      "moderate": 6,
+      "low": 1
+    },
+    "after": {
+      "total": 20,
+      "critical": 0,
+      "high": 13,
+      "moderate": 6,
+      "low": 1
+    },
+    "reachability": "Counts are affected package entries, not proven exploits or additive vulnerability totals. Remaining risk is not signed off.",
+    "productionClassification": {
+      "critical": 0,
+      "high": 0,
+      "moderate": 1,
+      "low": 0,
+      "note": "npm omit=dev classification is not an attestation of everything bundled into the Worker. Vinext/build dependencies still require reachability review."
+    },
+    "client": {
+      "before": {
+        "total": 12,
+        "critical": 0,
+        "high": 8,
+        "moderate": 4,
+        "low": 0
+      },
+      "after": {
+        "total": 10,
+        "critical": 0,
+        "high": 6,
+        "moderate": 4,
+        "low": 0
+      },
+      "remainingDirect": [
+        "@mdxeditor/editor",
+        "@puckeditor/core",
+        "prisma",
+        "react-syntax-highlighter"
+      ],
+      "boundary": "npm audit affected package entries, not exploit counts or a security sign-off. Native image smoke and synthetic verified TLS SMTP pass; no live mailbox/host certification."
+    }
+  },
+  "verification": {
+    "tests": {
+      "tests": 725,
+      "pass": 723,
+      "fail": 0,
+      "skipped": 2
+    },
+    "historicalSkips": "Two missing pre-refactor bootstrap captures; not fabricated or counted as passed",
+    "typescript": "PASS",
+    "cleanLinuxInstall": "PASS; exact root lockfile, 529 packages",
+    "productionBuild": "PASS; ESM Worker and 26 RSC browser assets",
+    "schema": "PASS; 2171 ORM columns match fresh migration chain",
+    "localD1Migrations": "PASS; 74-file chain",
+    "upgradePreservation": "PASS; full chain and existing sentinel records preserved",
+    "browser": "Actual local preview: Settings save, plain recovery guidance, saved-receipt repair, unsafe AI destination denied; synthetic records only",
+    "workerStartup": "PASS in actual workerd; session randomness is initialized during a request, not module load",
+    "deploymentCorrection": "Initial private publication rejected global-scope randomness. Source corrected, startup regression added and complete suite rerun; final publication outcome is recorded in the release artifact.",
+    "cleanNodeClientInstall": "PASS; exact committed npm lock, portable installer, Linux/Node 24.22.1, 937 packages",
+    "nodeClientBuild": "PASS; Next 16.4.3, TypeScript and standalone public assets",
+    "currentBrowserBoundary": "rc40.4 core browser checks retained as prior evidence. New delivery UI is exercised in a controlled DOM; no new real-browser client or signed-in hosted certificate.",
+    "clientContracts": {
+      "node-delivery": {
+        "runtime": "actual Node + Prisma + isolated SQLite; controlled notification ports",
+        "status": "PASS",
+        "checks": [
+          "malformed JSON isolated; private bytes retained; settings unaffected",
+          "partial success preserved; recipient retry; unknown send requires audited review",
+          "five-attempt ceiling",
+          "missing configuration waits without exhausting attempts",
+          "expired send becomes uncertain; independent recipient continues",
+          "live lease blocks sends and manual mutation",
+          "provider accepted / DB receipt failure never auto-resends",
+          "stale worker cannot overwrite replacement holder",
+          "historical false completion exposed without blind replay",
+          "legacy unknown send can be reviewed without granting replay",
+          "future jobs and active leases do not starve ready work",
+          "safe preparation failure visible and explicitly recoverable",
+          "idempotent outcome recovery; legacy PHP kind normalized",
+          "concurrent drain respects persisted parent lease",
+          "actual signed API review response stops replay; explicit retry retains stable operation key"
+        ]
+      },
+      "node-smtp": {
+        "runtime": "actual Node + Nodemailer, certificate-verified synthetic loopback TLS; no live mailbox",
+        "status": "PASS",
+        "checks": [
+          "accepted DATA / lost QUIT",
+          "matching Message-ID",
+          "lost acceptance uncertain",
+          "permanent rejection stops",
+          "pre-connect rejection retries",
+          "disabled mail waits",
+          "credentials never sent without TLS"
+        ]
+      },
+      "php-delivery": {
+        "runtime": "actual PHP + PDO SQLite; controlled notification ports",
+        "status": "PASS",
+        "checks": [
+          "malformed JSON isolated; private bytes retained",
+          "partial success preserved; recipient retry; audited manual review",
+          "five-attempt ceiling",
+          "missing configuration does not exhaust attempts",
+          "expired external send becomes uncertain",
+          "active lease protects sends and review",
+          "provider accepted / DB receipt failure never auto-resends",
+          "stale worker cannot overwrite replacement",
+          "historical false completion exposed without blind replay",
+          "legacy unknown can be reviewed without granting replay",
+          "future jobs and live leases do not starve ready work",
+          "preparation failure visible and recoverable",
+          "idempotent outcome recovery and legacy kind normalization",
+          "concurrent drain respects saved lease"
+        ]
+      },
+      "php-smtp": {
+        "runtime": "actual PHP; controlled SMTP stream boundary, no live network",
+        "status": "PASS",
+        "checks": [
+          "accepted DATA / lost QUIT",
+          "matching Message-ID",
+          "lost acceptance uncertain",
+          "4xx retry",
+          "5xx stop",
+          "send state reset",
+          "malformed acceptance uncertain"
+        ]
+      },
+      "client-delivery-ui": {
+        "runtime": "controlled DOM executing the shipped shared admin page; not a real browser",
+        "status": "PASS",
+        "checks": [
+          "initial load sends nothing",
+          "collapsed jobs",
+          "status counts",
+          "untrusted text escaped",
+          "review note required",
+          "recipient-specific action",
+          "successful recipient preserved",
+          "permission denial guidance and disabled mutation"
+        ]
+      },
+      "client-delivery-command": {
+        "runtime": "actual Node Request/ReadableStream command reader",
+        "status": "PASS",
+        "checks": [
+          "small JSON accepted",
+          "object schema enforced",
+          "content type enforced",
+          "actual bytes bounded despite false length",
+          "invalid UTF-8 denied",
+          "whole-stream deadline cancels input"
+        ]
+      },
+      "node-image": {
+        "status": "PASS",
+        "runtime": "actual Sharp 0.35.5",
+        "checks": [
+          "native image decode/resize/WebP encode",
+          "expected dimensions"
+        ]
+      }
+    },
+    "clientDrainCli": {
+      "status": "PASS",
+      "scope": "one-shot actual Node client command against an empty controlled client database",
+      "result": {
+        "effects": {
+          "processed": 0
+        },
+        "expired": 0
+      },
+      "scheduledHost": "not certified"
+    },
+    "phpSyntax": {
+      "status": "PASS",
+      "runtime": "PHP 8.5.10 WebAssembly",
+      "files": [
+        "client-runtime-adapters/overlays/php/almachaab-app/cron.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/routes.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Api/OrdersApi.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Api/OutboxApi.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Api/PublicApi.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/GrowthOutcomes.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Loyalty.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Mail.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Orders.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Outbox.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Push.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Settings.php",
+        "client-runtime-adapters/overlays/php/almachaab-app/src/Smtp.php"
+      ]
+    }
+  },
+  "clientPackages": {
+    "adapterVersion": 3,
+    "sourceRelease": "1.12.0-rc.15",
+    "historicalBaseRewritten": false,
+    "downloadReferences": "Growth OS and project-builder tests select adapter 3; root archives include latest and pinned growth1 base only",
+    "providerAcceptance": "Does not prove inbox delivery, reading or financial settlement"
+  }
+}

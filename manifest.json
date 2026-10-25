@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "Growth OS Scout \u2014 Local SEO & GEO",
+  "version": "9.67.1.1",
+  "description": "Research businesses, capture public evidence, diagnose competitive gaps, compile implementation packages, and verify changes without ranking promises.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "scripting",
+    "tabs",
+    "storage",
+    "sidePanel",
+    "alarms",
+    "windows",
+    "unlimitedStorage",
+    "nativeMessaging",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://maps.google.com/*",
+    "https://www.google.lt/*",
+    "https://maps.google.lt/*",
+    "https://www.google.co.uk/*",
+    "https://maps.google.co.uk/*",
+    "https://consent.google.com/*",
+    "https://*.supabase.co/*",
+    "https://www.googleapis.com/*",
+    "https://places.googleapis.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.groq.com/*",
+    "https://openrouter.ai/*",
+    "https://api.mistral.ai/*",
+    "https://api.deepseek.com/*",
+    "https://ollama.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://search.google.com/*",
+    "https://*.facebook.com/*",
+    "https://*.instagram.com/*",
+    "https://rekvizitai.vz.lt/*",
+    "https://rekvizitai.lt/*",
+    "https://chromeuxreport.googleapis.com/*",
+    "https://analyticsdata.googleapis.com/*",
+    "https://analyticsadmin.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/maps*",
+        "https://maps.google.com/maps*",
+        "https://www.google.lt/maps*",
+        "https://maps.google.lt/maps*",
+        "https://www.google.co.uk/maps*",
+        "https://maps.google.co.uk/maps*"
+      ],
+      "js": [
+        "maps-workspace-toggle-v9120.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Growth OS Scout",
+    "default_popup": "launcher.html"
+  },
+  "options_ui": {
+    "page": "sidepanel.html",
+    "open_in_tab": true
+  },
+  "externally_connectable": {
+    "matches": [
+      "http://localhost/*",
+      "http://127.0.0.1/*"
+    ]
+  },
+  "version_name": "9.67.1.0 \u00b7 rc.40.1 launch verified",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4sc50nimGkc80prZV+IlVjim0pAz6R9ocyZDY1ndiCtlDkZCLhAtEcEHnIhHBBL/szAutaNuscUn3m83RsA8GpkQge6KDZ9Q2XIz/JGAAVx5OThApArP9w/uu0azP3JlsisttVxSgF2iU/vvlFYSG5qlKk/TBkfei6fOvAf1YwwINgp+WQGRCrWU3xfkRBLCdbgdgI4kUpTJhq1kEjt9DAcZ7sOPHZ2HqfgTZ3oDmDte6OCr6tuM8qEu5DS5aLOpRck3SSUBwrrKVjYsqZRHcdb8WU8GbaSmO+hbNRSfJZHHxfOXFKGmF7iIko0f+jEY9MV3SQ0Zs/TXXnb07P5BZwIDAQAB",
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
+}

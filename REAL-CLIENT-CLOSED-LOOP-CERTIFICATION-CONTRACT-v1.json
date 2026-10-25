@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "1.0",
+  "phase": "8",
+  "name": "Real-Client Closed-Loop Certification",
+  "purpose": "Certify, without executing, that one real managed client can be traced through the canonical Growth OS growth loop using durable evidence and exact identity bindings.",
+  "requiredGates": [
+    "real-client",
+    "program",
+    "source-provenance",
+    "evidence-baseline",
+    "opportunity",
+    "program-action",
+    "approval-when-required",
+    "policy-authorization",
+    "execution",
+    "independent-verification",
+    "program-proof",
+    "business-outcome",
+    "next-decision"
+  ],
+  "advisoryGates": ["economics"],
+  "primaryBusinessOutcomeEventMapping": {
+    "qualified_leads": ["lead.qualified"],
+    "bookings": ["booking.created", "booking.completed"],
+    "calls": ["call.received"],
+    "form_submits": ["form.submitted"],
+    "sales": ["sale.recorded"],
+    "revenue": ["revenue.recorded"],
+    "gross_profit": ["gross_profit.recorded"]
+  },
+  "diagnosticMetricsThatCannotCloseOutcomeGate": [
+    "search_impressions",
+    "search_ctr",
+    "average_position",
+    "indexed_pages",
+    "local_pack_visibility",
+    "lcp_ms",
+    "inp_ms",
+    "cls",
+    "verified_thematic_backlinks",
+    "qualified_referring_domains",
+    "branded_mentions",
+    "ai_answer_mention_rate",
+    "ai_citation_rate"
+  ],
+  "identityBindings": {
+    "opportunityToProgramAction": ["compilerRunId", "opportunityId", "actionId"],
+    "approvalToAction": ["actionId", "actionContractHash"],
+    "policyToAction": ["actionId", "actionContractHash"],
+    "workflowToAction": ["actionId", "actionContractHash"],
+    "verificationToExecution": ["workflowId", "actionId", "actionContractHash"],
+    "programProofToCompilationAndVerification": ["compilationId", "commitmentId", "actionId", "actionContractHash", "verificationReceiptId"]
+  },
+  "strengths": {
+    "incomplete": "One or more required gates remain unresolved.",
+    "supported-owner-reported-outcome": "The full loop is proven and the qualifying business outcome is durably owner/operator reported.",
+    "verified-outcome": "The full loop is proven and at least one qualifying business outcome is first-party measured. This still does not prove causality."
+  },
+  "rules": {
+    "realNonDemoManagedClientRequired": true,
+    "approvedProgramScopeRequired": true,
+    "hashedAuthoritativeProgramSourceRequired": true,
+    "exactProgramBoundGrowthActionRequired": true,
+    "policyAndApprovalCannotBeBypassed": true,
+    "durableExecutionRequired": true,
+    "independentVerificationRequired": true,
+    "workflowSuccessIsNotProgramCompletion": true,
+    "primaryBusinessOutcomeRequired": true,
+    "seoDiagnosticsCannotSubstituteForBusinessOutcome": true,
+    "nextDecisionMustBeCreatedAfterOutcome": true,
+    "updatedAtCannotRefreshOldDecision": true,
+    "outcomeObservationDoesNotProveCausality": true,
+    "certificationCannotExecute": true
+  },
+  "persistence": {
+    "table": "real_client_closed_loop_certifications",
+    "kind": "immutable-audit-checkpoint",
+    "traceHashUnique": true,
+    "canonicalStateRemainsInExistingExecutionVerificationOutcomeStores": true
+  },
+  "boundary": "Certification reads canonical durable records and may persist an immutable checkpoint. It cannot create/approve/authorize/execute/verify a GrowthAction or fabricate a business outcome."
+}

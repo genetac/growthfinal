@@ -1,0 +1,91 @@
+name: Growth OS unified validation
+
+# F-05 automatic quality gate (remediation plan item 0.2, ledger REL-002).
+# Runs on every pull request and push to main; workflow_dispatch is retained
+# for ad-hoc validation. The production/certification chains remain in the
+# dedicated manual-dispatch workflows.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '24.19.0'
+
+jobs:
+  validate:
+    name: Validation gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '24.19.0'
+
+      - name: Gate 1 — clean locked dependency install
+        run: npm run install:ci
+
+      # Read-only verification of the frozen release manifests. CI never
+      # regenerates them (re-freeze is an evidence-gated manual procedure,
+      # see scripts/freeze-release-manifests.mjs).
+      - name: Gate 2 — frozen main + commercial manifest verification
+        run: |
+          sha256sum -c --strict SHA256SUMS.txt
+          sha256sum -c --strict SHA256SUMS-COMMERCIAL.txt
+          cmp SHA256SUMS.txt SHA256SUMS-COMMERCIAL.txt
+
+      - name: Gate 3 — runtime checksums + release safety + release identity
+        run: |
+          sha256sum -c --strict runtime-file-checksums-v9660.sha256
+          node scripts/verify-runtime-checksums.mjs
+          node tests/release-safety-gate-v9584.test.js
+          node tests/release-identity-v1.test.mjs
+
+      - name: Gate 4 — targeted authentication regression tests (F-02 forged-header matrix)
+        run: node --experimental-strip-types --test tests/request-auth-policy.test.mjs tests/fail-closed-auth-f02.test.mjs
+
+      - name: Gate 5 — schema and sanitized client packages
+        run: |
+          node scripts/check-schema-conformance.mjs
+          python3 scripts/verify-client-kits.py
+
+      - name: Gate 6 — typecheck, lint, verified production build
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run build
+
+      - name: Gate 7 — full nested test suite + release artifact + archive pair
+        run: |
+          node tests/run-all-tests.cjs
+          npm run validate:artifact
+          npm run package:all
+          node scripts/validate-release-archive.mjs --kind unified "public/downloads/Growth-OS-Unified-v$(node -p "require('./product.config.json').unifiedVersion").zip"
+          node scripts/validate-release-archive.mjs --kind scout "public/downloads/Growth-OS-Scout-v$(node -p "require('./product.config.json').scoutVersion").zip"
+
+      # Read-only audit scanner. Findings are governed by the explicit,
+      # reviewed exception policy in scripts/audit-finding-policy.json:
+      # a present finding without an active policy entry fails the gate, and
+      # a stale policy entry for a fixed finding fails the gate too.
+      - name: Gate 8 — read-only audit scanner with finding policy
+        run: node scripts/audit-readonly.mjs --out .growth-os-validation
+
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: growth-os-validation-${{ github.run_id }}
+          path: .growth-os-validation/
+          if-no-files-found: ignore
+          retention-days: 30

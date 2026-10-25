@@ -1,0 +1,164 @@
+{
+  "date": "2026-10-22",
+  "sourceRelease": "1.12.0-rc.14",
+  "growthOs": {
+    "focusedStandalone": {
+      "passed": 116,
+      "failed": 0
+    },
+    "typecheck": "PASS",
+    "productionBuild": "PASS"
+  },
+  "node": {
+    "frozenInstall": "PASS with repaired lock",
+    "prismaGenerate": "PASS",
+    "productionBuild": "PASS",
+    "builtHealthHandler": {
+      "status": 200,
+      "ok": true
+    },
+    "fullHttpServerTested": false
+  },
+  "php": {
+    "phpRuntime": {
+      "health": true,
+      "nodePasswordVerifiedByPhp": true,
+      "encryptedSessionReadable": true,
+      "anonymousAdminDenied": true
+    },
+    "containerInitializerCli": {
+      "freshSeed": true,
+      "preservesOwnerOnRestart": true,
+      "rejectsChangedKey": true,
+      "mediaCopied": true,
+      "dockerImageExecuted": false
+    }
+  },
+  "phpSyntax": {
+    "files": 45,
+    "failed": 0
+  },
+  "browser": {
+    "packageSelectionSavedAndReloaded": true,
+    "referenceCssAndImagesRendered": true,
+    "deviceWidthSelectionObserved": true,
+    "archiveDownload": "automation event timeout; no completed download claimed"
+  },
+  "dockerImageExecuted": false,
+  "externalClientDeployment": false,
+  "liveProviderCertification": false,
+  "registry": {
+    "schemaVersion": 1,
+    "release": "1.12.0-rc.14",
+    "packages": [
+      {
+        "schemaVersion": 1,
+        "target": "node-app",
+        "sourceRelease": "1.12.0-rc.14",
+        "adapterVersion": 1,
+        "sourceArchive": "almachaab-website-v1.12.0-rc.14.zip",
+        "sourceSha256": "177eae5b9738b22ba6c673a0da58ac888f5899cc5e9324d1412bb89df3d6073d",
+        "referenceBusiness": "Alma Chaab",
+        "sanitized": true,
+        "seedCounts": {
+          "Setting": 14,
+          "Category": 8,
+          "Media": 37,
+          "Article": 10,
+          "Location": 1,
+          "LoyaltyProfile": 0,
+          "LoyaltyTransaction": 0,
+          "Reward": 5,
+          "RewardRedemption": 0,
+          "MenuItem": 37,
+          "PushSubscription": 0,
+          "Account": 0,
+          "User": 0,
+          "Settings": 1,
+          "Order": 0
+        },
+        "databaseIncluded": false,
+        "providerCredentialsIncluded": false,
+        "runtime": "node",
+        "containerExecutionVerified": false,
+        "clientProvisioning": "Reference kit; business replacement and acceptance remain explicit.",
+        "file": "Alma-Chaab-Node-v1.12.0-rc.14-growth1.zip",
+        "bytes": 7392276,
+        "sha256": "94719d1faaafe8cd5bc7968ec8ed4d2679a9e816294bd7ba737443121e42510a",
+        "entries": 453
+      },
+      {
+        "schemaVersion": 1,
+        "target": "getspace-php",
+        "sourceRelease": "1.12.0-rc.14",
+        "adapterVersion": 1,
+        "sourceArchive": "almachaab-getspace-upload-v1.12.0-rc.14.zip",
+        "sourceSha256": "e7967b7afa86f39516730d499fbb785cc1ee572dae99fdb721d6743378fcbc96",
+        "referenceBusiness": "Alma Chaab",
+        "sanitized": true,
+        "seedCounts": {
+          "Setting": 14,
+          "Category": 8,
+          "Media": 37,
+          "Article": 10,
+          "Location": 1,
+          "LoyaltyProfile": 0,
+          "LoyaltyTransaction": 0,
+          "Reward": 5,
+          "RewardRedemption": 0,
+          "MenuItem": 37,
+          "PushSubscription": 0,
+          "Account": 0,
+          "User": 0,
+          "Settings": 1,
+          "Order": 0
+        },
+        "databaseIncluded": false,
+        "providerCredentialsIncluded": false,
+        "runtime": "php",
+        "containerExecutionVerified": false,
+        "clientProvisioning": "Reference kit; business replacement and acceptance remain explicit.",
+        "file": "Alma-Chaab-Getspace-v1.12.0-rc.14-growth1.zip",
+        "bytes": 7593570,
+        "sha256": "ae04b65e552b9012f7f49c2f8d20418e76337db721cc67885d273fd2274a07be",
+        "entries": 233
+      },
+      {
+        "schemaVersion": 1,
+        "target": "render-demo",
+        "sourceRelease": "1.12.0-rc.14",
+        "adapterVersion": 1,
+        "sourceArchive": "almachaab-demo-render-v1.12.0-rc.14.zip",
+        "sourceSha256": "69ccd17ebcf76d40ef0aee5968be2c82f3d08aeec00453f941f40c1ac736102c",
+        "referenceBusiness": "Alma Chaab",
+        "sanitized": true,
+        "seedCounts": {
+          "Setting": 14,
+          "Category": 8,
+          "Media": 37,
+          "Article": 10,
+          "Location": 1,
+          "LoyaltyProfile": 0,
+          "LoyaltyTransaction": 0,
+          "Reward": 5,
+          "RewardRedemption": 0,
+          "MenuItem": 37,
+          "PushSubscription": 0,
+          "Account": 0,
+          "User": 0,
+          "Settings": 1,
+          "Order": 0
+        },
+        "databaseIncluded": false,
+        "providerCredentialsIncluded": false,
+        "runtime": "php",
+        "containerExecutionVerified": false,
+        "clientProvisioning": "Reference kit; business replacement and acceptance remain explicit.",
+        "file": "Alma-Chaab-Render-Docker-v1.12.0-rc.14-growth1.zip",
+        "bytes": 7594974,
+        "sha256": "e2bb80d1a371e85a2fc4d5650ee8834bd45e82bdb05de0893745f29d785131bf",
+        "entries": 238
+      }
+    ]
+  }
+}

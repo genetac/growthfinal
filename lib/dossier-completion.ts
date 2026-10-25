@@ -1,0 +1,20 @@
+import type { UnifiedDossier } from './unified-dossier';
+export type CompletionStep = {id:string;label:string;state:'ready'|'needed'|'optional'|'unavailable';why:string;action:string;href:string;section:string};
+export function dossierCompletion(data:UnifiedDossier) {
+  const p=data.presentation, ids=p.providerEvidence?.measuredDatasetIds||[], control='/app/advanced?view=controls&businessId='+encodeURIComponent(data.businessId);
+  const linked=(key:string)=>(data.connections||[]).some(row=>row.providerId===key&&row.status==='connected');
+  const steps:CompletionStep[]=[
+    {id:'identity',label:'Confirmed business',state:data.research.length?'ready':'needed',why:'All research must refer to the business you accepted.',action:'Review identity',href:'',section:'identity'},
+    {id:'maps',label:'Maps profile',state:p.identity.mapsUrl?'ready':'needed',why:'Retains the observed listing, rating, reviews and location.',action:'Review profile',href:'',section:'identity'},
+    {id:'website',label:'Website audit',state:p.pages.length?'ready':'needed',why:p.identity.website?'Inspect public pages, titles, headings, robots and sitemap.':'Confirm an owned website, or use the site blueprint to create one.',action:p.identity.website?'Re-scan website':'Review website links',href:'',section:p.identity.website?'website':'identity'},
+    {id:'market',label:'Local comparisons',state:data.areaObservations.some(area=>area.listings.length)?'ready':'needed',why:'A bounded local sample helps compare real public listings.',action:'Review comparisons',href:'',section:'competitors'},
+    {id:'plans',label:'Keyword & site blueprint',state:data.zeroBudgetPlan.keywords.length&&data.masterPlan.websiteArchitecture.length?'ready':'needed',why:'Creates proposals from the business and city; search demand is separate.',action:'Review blueprint',href:'',section:'content'},
+    {id:'performance',label:'Mobile performance',state:data.evidence.some(row=>String(row.field)==='performance.lab.status'&&row.value==='measured')?'ready':'optional',why:'PageSpeed adds lab results. CrUX can add field data only for eligible sites.',action:'Connect PageSpeed / CrUX',href:'/settings?integration=pagespeed&businessId='+encodeURIComponent(data.businessId),section:'integrations'},
+    {id:'keywords',label:'Measured search demand',state:ids.includes('keywords')?'ready':'optional',why:'A licensed source measures keywords; AI can propose ideas without measuring demand.',action:'Connect keyword provider',href:'/settings?integration=dataforseo&businessId='+encodeURIComponent(data.businessId),section:'keywords'},
+    {id:'links',label:'Measured backlinks',state:ids.some(id=>/backlink|referring-domain/.test(id))?'ready':'optional',why:'An index is needed for backlink totals. Public citation research stays available.',action:'Connect backlink provider',href:'/settings?integration=dataforseo&businessId='+encodeURIComponent(data.businessId),section:'authority'},
+    {id:'owner',label:'Owner search & outcomes',state:linked('search-console')?'ready':'optional',why:'Owner-approved Search Console and Analytics measure your actual search and outcomes.',action:'Connect business accounts',href:control,section:'integrations'},
+    {id:'ai',label:'AI interpretation',state:data.primaryAI?.status==='connected'?'ready':'optional',why:'Uses a verified primary AI connection to draft ideas or review the saved plan.',action:'Configure primary AI',href:'/ai-router',section:'analysis'},
+  ];
+  const core=steps.filter(step=>['identity','maps','website','market','plans'].includes(step.id)), ready=core.filter(step=>step.state==='ready').length;
+  return {steps,coreReady:ready,coreTotal:core.length,corePercent:Math.round(100*ready/core.length),next:steps.find(step=>step.state==='needed')||steps.find(step=>step.state==='optional'),boundary:'Public research readiness and the recorded scan coverage measure different things. Optional data does not block a plan. Connections do not create measurements until a successful collection is saved; some datasets may never be available for a site.'};
+}

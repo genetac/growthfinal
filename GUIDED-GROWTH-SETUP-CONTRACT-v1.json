@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "phase": "10D",
+  "modeVersion": "10D-v1",
+  "name": "Guided Growth Setup + Assisted Asset Pack Contract",
+  "businessScope": "Any single scanned business",
+  "inputAuthority": [
+    "Phase 10C Unified Growth Blueprint",
+    "canonical evidence / dossier",
+    "provider connection state",
+    "provider measurements",
+    "hosted AI draft receipts",
+    "optional imported Scout final AI review as analysis-only"
+  ],
+  "setupLayers": [
+    "scan-evidence",
+    "ai-review",
+    "research-providers",
+    "search-console",
+    "analytics",
+    "business-profile",
+    "website-cms",
+    "technical-platform",
+    "content-system",
+    "authority-system",
+    "measurement-loop"
+  ],
+  "assetPackExamples": [
+    "implementation checklist",
+    "verification sheet",
+    "page/article blueprint",
+    "title/meta/headings",
+    "internal-link map",
+    "evidence-bound draft",
+    "image brief",
+    "schema draft",
+    "GBP correction worksheet",
+    "GBP post draft",
+    "backlink qualification sheet",
+    "manual outreach draft",
+    "linkable asset brief",
+    "GA4/outcome event specification",
+    "technical correction specification"
+  ],
+  "aiRule": "AI review/drafts may synthesize or prepare assets, but cannot become canonical evidence or increase evidence confidence by themselves.",
+  "manualRule": "Manual implementation is a first-class completion path for website, GBP, DNS, content, analytics and authority work when API execution is unavailable or undesirable.",
+  "executionBoundary": "No direct external mutation. Governed execution remains canonical GrowthAction → Policy/Approval → durable Workflow → Execution → independent Verification.",
+  "rankingBoundary": "No #1 ranking guarantee. Missing keyword volume, traffic, authority, conversions or rankings remain unavailable until measured/observed."
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-22",
+  "sourceBaseCommit": "85e4396f8758f6c37ec8ede1c9035f1f41e092e1",
+  "scope": "Read-only Node/PHP source audit and reusable client integration planner; Scout and client backends unchanged",
+  "focused": {
+    "command": "npm run verify:standalone",
+    "passed": 104,
+    "failed": 0
+  },
+  "backbone": {
+    "command": "npm run test:backbone",
+    "passed": 8,
+    "failed": 0,
+    "note": "Included in the focused count; rerun after the portable CLI launch adjustment."
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "status": "pass"
+  },
+  "build": {
+    "command": "node <Sites plugin>/scripts/build-site.mjs",
+    "status": "pass",
+    "workerArtifactValidated": true,
+    "emittedRscAssetsVerified": 26
+  },
+  "browser": {
+    "environment": "Supported managed preview; labelled synthetic UI TEST business",
+    "observed": [
+      "Dossier delivery plan renders the shared module compiler",
+      "PHP runtime choice updates source capability notes",
+      "Selecting PHP online payments produces one adapter blocker",
+      "Module and integration details expand/collapse",
+      "Profile download contains PHP plus the selected payment module",
+      "Dossier stays open after downloading the profile"
+    ],
+    "screenshot": "images/growth-os-backbone-2026-10-22.jpg"
+  },
+  "broaderSuite": {
+    "rerunInThisChange": false,
+    "previousRelease": {
+      "tests": 628,
+      "passed": 577,
+      "failed": 51
+    },
+    "note": "Historical fixture, old UI/Scout/release checks remain unresolved. Do not describe the whole repository as green."
+  },
+  "clientRuntimeVerification": {
+    "sourceInspected": true,
+    "dependenciesInstalled": false,
+    "databaseRead": false,
+    "nodeRuntimeExecuted": false,
+    "phpRuntimeExecuted": false,
+    "providerAccountsVerified": false,
+    "clientDeploymentVerified": false
+  },
+  "limits": [
+    "Runtime source extraction and portable bootstrap remain implementation work.",
+    "The new durable automation event format is a contract, not an installed event outbox.",
+    "Existing client source/data/secrets were not copied into the reusable repository.",
+    "Windows installation and provider calls were not executed here."
+  ]
+}

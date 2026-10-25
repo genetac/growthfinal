@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "phase": "9",
+  "name": "Production Real-Client Activation Harness",
+  "purpose": "Hash-lock one exact real-client production preflight before the existing canonical Policy/Approval/Workflow/Verification chain is used.",
+  "statuses": ["preparing", "blocked", "ready-to-arm", "live", "drifted", "certified", "failed"],
+  "requiredGates": [
+    "production-runtime",
+    "real-client",
+    "mobile-business",
+    "program",
+    "source-provenance",
+    "evidence-freshness",
+    "strategy",
+    "program-action",
+    "connector",
+    "policy",
+    "outcome-capture",
+    "phase8-certifier"
+  ],
+  "staleAfterDays": 35,
+  "primaryOutcomeMappings": {
+    "qualified_leads": ["lead.qualified"],
+    "bookings": ["booking.created", "booking.completed"],
+    "calls": ["call.received"],
+    "form_submits": ["form.submitted"],
+    "sales": ["sale.recorded"],
+    "revenue": ["revenue.recorded"],
+    "gross_profit": ["gross_profit.recorded"]
+  },
+  "rules": {
+    "productionCertificationRequired": true,
+    "realManagedClientRequired": true,
+    "phoneBusinessMustMatch": true,
+    "approvedHashedProgramRequired": true,
+    "freshCanonicalEvidenceRequired": true,
+    "freshStrategyRequired": true,
+    "exactPhase6CompilationRequired": true,
+    "exactConnectorReadinessRequired": true,
+    "policyRequiredButNotGrantedByActivation": true,
+    "primaryBusinessOutcomePathRequired": true,
+    "seoDiagnosticsCannotCloseActivation": true,
+    "activationCannotApproveOrExecute": true,
+    "activationDriftRequiresRearm": true
+  },
+  "persistence": {
+    "table": "real_client_activation_sessions",
+    "migration": "0051_real_client_production_activation.sql",
+    "immutableArmRecord": true
+  },
+  "api": {
+    "read": "GET /api/real-client-activation?businessId=...",
+    "arm": "POST /api/real-client-activation",
+    "armOperation": { "operation": "arm" }
+  },
+  "boundary": "Arming is a production checkpoint only. It never grants approval, Policy authorization, workflow execution, verification authority or outcome evidence."
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "phase": "6",
+  "name": "Program to Canonical GrowthAction Bridge",
+  "purpose": "Permit one exact already-canonical GrowthAction to cross from approved Growth Program scope into the existing Policy -> Approval -> Workflow chain without creating a second execution engine.",
+  "inputs": [
+    "active GrowthProgram",
+    "approved ProgramCommitment source authority",
+    "fresh ProgramOpportunityBridge binding",
+    "dynamic execution item",
+    "existing canonical GrowthAction",
+    "canonical evidence claim identities"
+  ],
+  "eligibility": {
+    "programStatus": "active",
+    "approvedAuthorities": ["contractual", "client-approved", "operator-approved"],
+    "opportunityFreshness": "fresh",
+    "executionWindow": "now",
+    "readiness": "ready",
+    "actionStatus": "ready",
+    "exactCompilerRun": true,
+    "exactOpportunityId": true,
+    "exactActionType": true,
+    "requiredEvidenceClaimsContained": true
+  },
+  "locks": {
+    "actionContractHash": "sha256(stable exact protected canonical GrowthAction snapshot)",
+    "bindingHash": "sha256(program + commitment + opportunity + action + execution state + evidence identities)",
+    "immutableCompilationReceipt": true
+  },
+  "canonicalEvidenceProjection": {
+    "field": "program.growth-action.compilation",
+    "meaning": "control-plane execution target only",
+    "externalMutationEvidence": false
+  },
+  "authority": {
+    "aiMayCompile": false,
+    "bridgeMayApprove": false,
+    "bridgeMayExecute": false,
+    "bridgeMayCreateWorkflow": false,
+    "bridgeMayMutateExternalSystem": false,
+    "policyRequired": true,
+    "approvalRequiredAccordingToPolicy": true,
+    "durableWorkflowRequired": true,
+    "independentVerificationRequiredAfterExecution": true
+  },
+  "programEnabledSelection": {
+    "connectorDiscovery": "compiled Program action only",
+    "wordpressPreparation": "current Program-bound action only; protected mutation invalidates old compilation hash",
+    "legacyAiStrategist": "current Program-bound action only; draft/augmentation authority only",
+    "publicApiApprovalExecution": "compiled Program action only"
+  },
+  "legacyCompatibility": {
+    "businessWithoutGrowthProgram": "existing Strategy Compiler Next Best Action behavior preserved"
+  },
+  "optimizationBoundary": {
+    "businessOutcomesPrimary": true,
+    "seoGeoMetricsDiagnostic": true,
+    "rankingIsNotExecutionAuthority": true,
+    "fixed90DayCalendarIsNotExecutionAuthority": true
+  }
+}

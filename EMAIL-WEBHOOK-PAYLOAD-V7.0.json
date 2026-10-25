@@ -1,0 +1,29 @@
+{
+  "event": "lead_outreach",
+  "source": "maps-seo-scanner",
+  "schemaVersion": "1.0",
+  "deliveryIntent": "create_draft",
+  "recipient": "owner@example.com",
+  "email": {
+    "to": "owner@example.com",
+    "subject": "A quick idea for Example Business",
+    "bodyText": "Hello\u2026"
+  },
+  "lead": {
+    "identity": "maps-place-or-name-address",
+    "business": {
+      "name": "Example Business"
+    },
+    "audit": {
+      "opportunityScore": 78,
+      "seoScore": 54,
+      "mobileScore": 42
+    }
+  },
+  "approvals": {
+    "salesBrief": "client-ready",
+    "userConfirmed": true,
+    "autoSendApproved": false
+  },
+  "idempotencyKey": "lead-example-brief-job"
+}

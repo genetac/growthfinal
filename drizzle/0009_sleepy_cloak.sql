@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `provider_measurements_period_idx` ON `provider_measurements` (`business_id`,`provider_id`,`metric`,`period_start`,`period_end`);

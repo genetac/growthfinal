@@ -1,0 +1,52 @@
+{
+  "name": "Growth OS Mobile Operator",
+  "short_name": "Growth OS",
+  "description": "Phone-first Scout evidence, AI, source research, planning and Growth OS operations.",
+  "id": "/mobile",
+  "start_url": "/mobile",
+  "scope": "/mobile",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d100c",
+  "theme_color": "#10130f",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icons/growth-os-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/growth-os-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Control",
+      "short_name": "Control",
+      "url": "/mobile?tab=research"
+    },
+    {
+      "name": "Sources",
+      "short_name": "Sources",
+      "url": "/mobile?tab=sources"
+    },
+    {
+      "name": "Plan",
+      "short_name": "Plan",
+      "url": "/mobile?tab=plan"
+    },
+    {
+      "name": "AI",
+      "short_name": "AI",
+      "url": "/mobile?tab=ai-drafts"
+    }
+  ]
+}

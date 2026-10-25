@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "business": "Alma Chaab",
+  "phase": "9",
+  "state": "prepared-not-armed",
+  "operatingPrinciple": "Choose the first live action from current canonical evidence, current constraints, approved Growth Program scope and fresh business-outcome opportunity. Do not choose work merely because an older 90-day calendar places it on a certain day.",
+  "primaryBusinessOutcomes": ["bookings", "qualified_leads", "calls"],
+  "eligibleOutcomeEvents": ["booking.created", "booking.completed", "lead.qualified", "call.received"],
+  "activationPrerequisites": [
+    "Deploy the hosted Growth OS release to the real Cloudflare account.",
+    "Apply D1 migrations through 0051.",
+    "Run the active production infrastructure certification and obtain passed/passed-with-warnings status.",
+    "Pin Alma Chaab as the Mobile Operator active business.",
+    "Confirm the active Growth Program still reflects the approved scope and all authoritative sources remain hash-bound.",
+    "Refresh canonical business evidence so the baseline is current.",
+    "Compile a fresh Strategy Compiler opportunity/action decision.",
+    "Compile the exact Phase 6 Program-bound GrowthAction for the current now window.",
+    "Connect the exact execution connector required by that action, if external.",
+    "Confirm the client Policy/autonomy boundary exists.",
+    "Use the phone Phase 9 card to arm the exact live client fingerprint."
+  ],
+  "phoneRun": [
+    "Open /mobile with Alma Chaab active.",
+    "Resolve the next Phase 9 gate shown on Today.",
+    "When status is ready-to-arm, press Arm exact live client.",
+    "Continue to canonical Policy/Approval; Phase 9 itself grants no permission.",
+    "Execute through the durable workflow.",
+    "Wait for independent verification and Program proof.",
+    "Observe a real booking, qualified lead or call.",
+    "Run the next evidence-informed Strategy Compiler decision.",
+    "Phase 8 becomes loop-closed and Phase 9 becomes certified only from those real records."
+  ],
+  "seoRule": "Search impressions, CTR, average position, indexation, local-pack visibility, backlinks, Core Web Vitals and AI visibility may influence prioritization but cannot satisfy the primary business-outcome gate.",
+  "noSyntheticPass": true
+}

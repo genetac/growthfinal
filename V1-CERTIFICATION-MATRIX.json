@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "release": "1.0.0-rc.40.1-launch-verified",
+  "generatedAt": "2026-09-15T21:03:35.703Z",
+  "boundary": "Automated source/build checks do not imply real-device, live-source, OAuth, external execution, production rollback, or real-client certification.",
+  "automatedGroups": [
+    "clean dependency marker",
+    "typecheck",
+    "lint",
+    "production build",
+    "repository regression suite",
+    "runtime checksums",
+    "release identity derivation",
+    "projection unit tests",
+    "artifact validation",
+    "rc29 certification compatibility",
+    "rc30 agency convergence"
+  ],
+  "manualChecks": [
+    {
+      "id": "android_interruption_resume",
+      "group": "Device and browser",
+      "requiredForFinal": true,
+      "evidence": "Interrupt active research, reopen Scout, and confirm the same business, locked seed, cursor and captured evidence resume without restart."
+    },
+    {
+      "id": "live_google_extractor_canary",
+      "group": "Live public sources",
+      "requiredForFinal": true,
+      "evidence": "Run a live Google query with normal results and confirm the extractor canary passes; suspect layouts must pause without storing false empty evidence."
+    },
+    {
+      "id": "live_google_block_taxonomy",
+      "group": "Live public sources",
+      "requiredForFinal": true,
+      "evidence": "Verify consent/CAPTCHA/unusual-traffic is Blocked with operator recovery and preserved evidence."
+    },
+    {
+      "id": "worker_tab_close_recovery",
+      "group": "Device and browser",
+      "requiredForFinal": true,
+      "evidence": "Close the active Google worker tab and confirm tab-closed classification plus exact cursor/evidence resume."
+    },
+    {
+      "id": "live_maps_rekvizitai_confirmation",
+      "group": "Live public sources",
+      "requiredForFinal": true,
+      "evidence": "Find one business; verify Maps + Rekvizitai populate the confirmation card before Confirm/Decline; Confirm starts the full canonical lifecycle and Decline does not."
+    },
+    {
+      "id": "android_maps_scan",
+      "group": "Device and browser",
+      "requiredForFinal": true,
+      "evidence": "Scan one bounded live Google Maps result list from a supported phone/browser host."
+    },
+    {
+      "id": "agency_queue_isolation",
+      "group": "Agency scope",
+      "requiredForFinal": true,
+      "evidence": "Queue two or more clients and prove one global Google lease, cooldown/query limits, context restoration, and no cross-client raw-evidence leakage."
+    },
+    {
+      "id": "hosted_prospect_sync",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Confirm Scout outbox sync survives browser restart and hosted state reconciles safely."
+    },
+    {
+      "id": "proposal_roundtrip",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Create, send, accept/decline and observe proposal state round-trip."
+    },
+    {
+      "id": "managed_client_onboarding",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Convert an accepted test prospect and complete managed-client launch."
+    },
+    {
+      "id": "google_oauth_gmail",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Connect Gmail send-only OAuth and send one controlled reviewed test email."
+    },
+    {
+      "id": "google_oauth_gbp",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Connect one authorized GBP location and import first-party performance."
+    },
+    {
+      "id": "google_oauth_search_console",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Connect one authorized Search Console property and sync measurements."
+    },
+    {
+      "id": "google_oauth_ga4",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Connect one authorized GA4 property and sync measurements."
+    },
+    {
+      "id": "governed_wordpress_execution",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "On a controlled WordPress sandbox, approve and execute one reversible compatible change."
+    },
+    {
+      "id": "verification_receipt",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Confirm independent public/REST verification receipt exists for the controlled change."
+    },
+    {
+      "id": "continuous_autopilot",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Run a due monitoring profile and confirm policy cannot self-create approval."
+    },
+    {
+      "id": "agency_attention_queue",
+      "group": "Hosted/client operations",
+      "requiredForFinal": true,
+      "evidence": "Confirm a real follow-up/failure/approval appears and opens the correct workspace."
+    },
+    {
+      "id": "backup_restore_drill",
+      "group": "Production operations",
+      "requiredForFinal": true,
+      "evidence": "Run production backup plus isolated restore drill successfully."
+    },
+    {
+      "id": "worker_rollback_drill",
+      "group": "Production operations",
+      "requiredForFinal": true,
+      "evidence": "Exercise a controlled Worker rollback and confirm liveness afterward."
+    },
+    {
+      "id": "alma_chaab_closed_loop",
+      "group": "Real client",
+      "requiredForFinal": true,
+      "evidence": "Complete the Alma Chaab research → managed action → approval → application → independent verification → observed outcome → next-decision loop without claiming unsupported causality."
+    }
+  ]
+}

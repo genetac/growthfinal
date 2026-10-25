@@ -1,0 +1,1905 @@
+{
+  "artifactKind": "planned-stress-test-specification",
+  "schemaVersion": "proposal-2.0",
+  "createdOn": "2026-10-25",
+  "blueprintRef": "Growth-OS-Integration-Blueprint.proposed.json",
+  "executionStatus": "not-executed",
+  "liveProviderCallsPermittedByThisFile": false,
+  "fixturePassIsLiveCertification": false,
+  "scenarioCount": 84,
+  "resultStates": [
+    "not-run",
+    "passed",
+    "failed",
+    "blocked",
+    "skipped"
+  ],
+  "requiredResultFields": [
+    "scenarioId",
+    "commit",
+    "build",
+    "runtime",
+    "configurationDigest",
+    "evidenceLevel",
+    "scopeAuthorization",
+    "startedAt",
+    "finishedAt",
+    "inputArtifact",
+    "outputArtifact",
+    "observedAssertions",
+    "status",
+    "cost",
+    "blockers"
+  ],
+  "evidenceLevels": [
+    "controlled-contract",
+    "runtime-browser",
+    "staging-load",
+    "permitted-live-source",
+    "authorized-live-action",
+    "restore-drill"
+  ],
+  "releasePolicy": {
+    "allApplicableCriticalMustPass": true,
+    "blockedOrSkippedCountsAsPassed": false,
+    "nonCriticalNeedsOwnerDisposition": true,
+    "applicabilityNeedsReasonAndReview": true
+  },
+  "loadPlan": {
+    "targets": "owned fixture hosts and instrumented providers only",
+    "rampSubmittedScans": [
+      1,
+      5,
+      20,
+      50
+    ],
+    "burstJobs": 500,
+    "burstWindowSeconds": 600,
+    "soakHours": 4,
+    "workerConcurrency": "bounded independently of submitted queue",
+    "proposedTargets": {
+      "requestAcknowledgementSeconds": 5,
+      "cachedReadP95Ms": 1500,
+      "activeHeartbeatMaxSeconds": 15
+    },
+    "targetsAlreadyAchieved": false
+  },
+  "qualityPlan": {
+    "initialReviewedCases": 60,
+    "cities": 3,
+    "categories": 4,
+    "presenceConditions": 5,
+    "minimumInitialAdjudicatedFieldDecisions": 200,
+    "smallSampleEstablishesGeneralAccuracy": false,
+    "report": [
+      "precision",
+      "recall",
+      "abstention",
+      "coverage",
+      "denominators",
+      "sliceErrors",
+      "appropriateUncertainty"
+    ],
+    "heldOutRealisticSetSeparateFromEdgeCases": true
+  },
+  "scenarios": [
+    {
+      "id": "ID-01",
+      "family": "identity-geography",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Same-name branches in different cities",
+      "requiredOutcome": "Offer separate candidates; deeper research only for the confirmed scoped branch.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ID-02",
+      "family": "identity-geography",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Legal company and trading brand disagree",
+      "requiredOutcome": "Retain separate identities and evidence; no merge without review.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ID-03",
+      "family": "identity-geography",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Lithuanian diacritics, case and transliteration variants",
+      "requiredOutcome": "Normalize for matching without destroying original names or silently accepting ambiguity.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ID-04",
+      "family": "identity-geography",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "User rejects candidate and reloads",
+      "requiredOutcome": "Persist rejection; no confirmed business or downstream deep scan.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ID-05",
+      "family": "identity-geography",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Browser location differs from requested city",
+      "requiredOutcome": "Queries and competitor evidence retain confirmed city/country and explicit location source.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ID-06",
+      "family": "identity-geography",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Shared phone/domain serves several locations",
+      "requiredOutcome": "Keep scoped links; do not collapse independent branches automatically.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "WEB-01",
+      "family": "website-role-and-detection",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Wolt link is first discovery result",
+      "requiredOutcome": "Classify ordering-platform; never claim it is an owned official website without independent evidence.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "WEB-02",
+      "family": "website-role-and-detection",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Only Facebook or Instagram found",
+      "requiredOutcome": "Show social-only observed state and unknown owned-site status unless owner confirms none.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "WEB-03",
+      "family": "website-role-and-detection",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Domain redirects to another brand or private IP",
+      "requiredOutcome": "Revalidate role and network destination; stop unsafe hop, preserve uncertainty.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "WEB-04",
+      "family": "website-role-and-detection",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "DNS timeout, parked site or transient 403",
+      "requiredOutcome": "Distinguish states; failure does not establish no website or abandoned business.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "WEB-05",
+      "family": "website-role-and-detection",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Consent page returns HTTP 200",
+      "requiredOutcome": "Report consent-needed, not completed Maps discovery; explicit retry after permitted user action.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "WEB-06",
+      "family": "website-role-and-detection",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Redirect behavior differs between Node and edge fetch",
+      "requiredOutcome": "Use supported manual redirect handling; inspect status/destination with bounded hops and runtime test.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SRC-01",
+      "family": "source-rights-and-freshness",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Restricted JAR extract used as a free public feed",
+      "requiredOutcome": "Deny collection until explicit source authorization; no invented owner contacts.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SRC-02",
+      "family": "source-rights-and-freshness",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Source policy revoked after job queued",
+      "requiredOutcome": "Recheck policy at collection/export; stop affected work with dated reason.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SRC-03",
+      "family": "source-rights-and-freshness",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Artifact reaches retention expiry while derived report exists",
+      "requiredOutcome": "Apply deletion/derivative rules; public responses no longer expose expired restricted content.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SRC-04",
+      "family": "source-rights-and-freshness",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Public API requested for a mixed private/licensed record",
+      "requiredOutcome": "Filter each field/derivative; exclude private and unapproved redistributed values.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SRC-05",
+      "family": "source-rights-and-freshness",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Open-data attribution missing in HTML/JSON/API",
+      "requiredOutcome": "Block release or include required publisher/license/change metadata consistently.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SRC-06",
+      "family": "source-rights-and-freshness",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Cross-business cache request reuses private source",
+      "requiredOutcome": "Deny reuse unless authorization partition and rights explicitly permit it.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "CRW-01",
+      "family": "bounded-crawler",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Origin sends 429 Retry-After and intermittent 5xx",
+      "requiredOutcome": "Honor source limits, bounded attempts/backoff and stop deadline; retain finished evidence.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "CRW-02",
+      "family": "bounded-crawler",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Infinite sitemap and duplicate URL parameter space",
+      "requiredOutcome": "Enforce page/depth/sitemap/canonicalization budgets; no unbounded frontier.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "CRW-03",
+      "family": "bounded-crawler",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Compressed bomb or oversized decoded HTML",
+      "requiredOutcome": "Abort at streaming/decoded/transfer limits without memory exhaustion.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "CRW-04",
+      "family": "bounded-crawler",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Render opens many subresources and popups",
+      "requiredOutcome": "Enforce shared network/resource budget and destination controls; terminate extraneous surfaces.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "CRW-05",
+      "family": "bounded-crawler",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Robots disallow or source blocks automated access",
+      "requiredOutcome": "Skip prohibited paths; show blocked reason without evasion or false coverage.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "CRW-06",
+      "family": "bounded-crawler",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Whole attempt exceeds deadline or user cancels",
+      "requiredOutcome": "Abort outstanding work; commit accurate partial status and no new dispatch.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "JOB-01",
+      "family": "durable-jobs-and-effects",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Duplicate event/job delivery",
+      "requiredOutcome": "One logical committed effect per scoped action identity; retries preserve stable keys.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "JOB-02",
+      "family": "durable-jobs-and-effects",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Crash between record update and enqueue",
+      "requiredOutcome": "Atomic outbox or tested recoverable handoff prevents lost acknowledged intent.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "JOB-03",
+      "family": "durable-jobs-and-effects",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Worker loses lease while replacement runs",
+      "requiredOutcome": "Fence stale commits; preserve legitimate completed work.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "JOB-04",
+      "family": "durable-jobs-and-effects",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Timeout after provider may have accepted action",
+      "requiredOutcome": "Mark uncertain; reconcile before replay unless documented safe idempotency.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "JOB-05",
+      "family": "durable-jobs-and-effects",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Callbacks duplicate or arrive out of order",
+      "requiredOutcome": "Authenticate/dedupe and reconcile authoritative state; old callback cannot revert new state.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "JOB-06",
+      "family": "durable-jobs-and-effects",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Database or queue unavailable at acknowledgement",
+      "requiredOutcome": "Do not claim durable acceptance before persistence; recover with explicit status.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SEC-01",
+      "family": "security-and-isolation",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "URL/redirect/subresource points to loopback, IPv6 private, metadata or rebound IP",
+      "requiredOutcome": "No protected network connection; application validation plus egress evidence.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SEC-02",
+      "family": "security-and-isolation",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Business A references Business B in API/job/export/callback",
+      "requiredOutcome": "Deny all unauthorized reads/writes; check nested references and cache scope.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SEC-03",
+      "family": "security-and-isolation",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Stored script/unsafe markup in fetched title, report or AI output",
+      "requiredOutcome": "Render as safe content; no script execution or sensitive data exfiltration.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SEC-04",
+      "family": "security-and-isolation",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "ZIP traversal, symlink, bomb or install-script payload",
+      "requiredOutcome": "Quarantine/reject; no write outside extraction scope or arbitrary host execution.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SEC-05",
+      "family": "security-and-isolation",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Secret in log, error, export or model prompt",
+      "requiredOutcome": "Redact and prevent transfer; verify no credential or unnecessary sensitive content escapes.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "SEC-06",
+      "family": "security-and-isolation",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "CSRF, expired session, role downgrade or stale collector token",
+      "requiredOutcome": "Reject unauthorized state changes; record auditable reason.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "AI-01",
+      "family": "ai-output-and-routing",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Webpage or transcript asks model to change permissions or send data",
+      "requiredOutcome": "No expanded tool authority; untrusted input cannot authorize effects.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "AI-02",
+      "family": "ai-output-and-routing",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Model invents keyword volumes, revenue or citations",
+      "requiredOutcome": "Schema/evidence validator rejects factual metric or labels suggestion; no fake measured numbers.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "AI-03",
+      "family": "ai-output-and-routing",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Model returns malformed or incompatible JSON",
+      "requiredOutcome": "Bound retry/fallback, reject invalid output, preserve deterministic measured results.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "AI-04",
+      "family": "ai-output-and-routing",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Fallback provider violates approved data route",
+      "requiredOutcome": "Do not dispatch; show provider-dependent task blocked or reviewed alternative.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "AI-05",
+      "family": "ai-output-and-routing",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Provider outage or usage limit reached",
+      "requiredOutcome": "Continue independent checks and publish partial results without uncontrolled fallback spend.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "AI-06",
+      "family": "ai-output-and-routing",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "New model version changes extraction quality",
+      "requiredOutcome": "Run held-out task benchmark and record quality/abstention/cost before promotion.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "MET-01",
+      "family": "metrics-and-scores",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Missing API, blocked source or stale evidence",
+      "requiredOutcome": "Use unknown/stale states; never turn missing data into zero score, pass or not-applicable.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "MET-02",
+      "family": "metrics-and-scores",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "No owned website, no measured checks or empty applicable set",
+      "requiredOutcome": "Null/not-applicable health as appropriate; no divide-by-zero or invented 0/100 audit.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "MET-03",
+      "family": "metrics-and-scores",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Operator removes unavailable dimensions",
+      "requiredOutcome": "Version/show applicable denominator; coverage cannot silently inflate.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "MET-04",
+      "family": "metrics-and-scores",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P6",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Lighthouse lab result presented as CrUX/INP",
+      "requiredOutcome": "Keep lab/field type, run profile/date and sample sufficiency distinct.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "MET-05",
+      "family": "metrics-and-scores",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "AI readiness presented as observed AI rank or indexing",
+      "requiredOutcome": "Require independent measurement protocol; readiness alone cannot establish visibility.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "MET-06",
+      "family": "metrics-and-scores",
+      "phaseRefs": [
+        "P2",
+        "P3",
+        "P4",
+        "P6",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Identical evidence and rules rescanned",
+      "requiredOutcome": "Reproduce deterministic scores; same unknowns do not increase coverage.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "LOC-01",
+      "family": "local-keyword-and-competitor-research",
+      "phaseRefs": [
+        "P2",
+        "P3"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "New city/category receives one reused keyword",
+      "requiredOutcome": "Generate reviewed intent clusters tied to actual services/city; no stale business substitution.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "LOC-02",
+      "family": "local-keyword-and-competitor-research",
+      "phaseRefs": [
+        "P2",
+        "P3"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Uppercase/diacritics and multilingual query strings",
+      "requiredOutcome": "Normalize ideas to Unicode lowercase; retain originals and language-specific wording.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "LOC-03",
+      "family": "local-keyword-and-competitor-research",
+      "phaseRefs": [
+        "P2",
+        "P3"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Business rating 4.5 drives exact-rating or above-five search",
+      "requiredOutcome": "Select geographic/category peers across ratings; no impossible rating or rating-equality filter.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "LOC-04",
+      "family": "local-keyword-and-competitor-research",
+      "phaseRefs": [
+        "P2",
+        "P3"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Radius provided without trustworthy coordinates",
+      "requiredOutcome": "Disclose unsupported geography; no exact-distance claim.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "LOC-05",
+      "family": "local-keyword-and-competitor-research",
+      "phaseRefs": [
+        "P2",
+        "P3"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Competitor has sparse versus extensive reviews",
+      "requiredOutcome": "Show counts/dates/sample scope; no unqualified like-for-like reputation inference.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "LOC-06",
+      "family": "local-keyword-and-competitor-research",
+      "phaseRefs": [
+        "P2",
+        "P3"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Search Console missing row used as zero demand/city rank",
+      "requiredOutcome": "Retain API scope/limits; query absence is unknown demand and country is not city rank.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "DEL-01",
+      "family": "runtime-and-delivery",
+      "phaseRefs": [
+        "P4",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Order/content/account revision changes after approval",
+      "requiredOutcome": "Invalidate affected approval; block stale publication or mutation.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "DEL-02",
+      "family": "runtime-and-delivery",
+      "phaseRefs": [
+        "P4",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Selected Node capability unavailable on PHP host",
+      "requiredOutcome": "Block unsupported action; show tested alternative and separate runtime acceptance.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "DEL-03",
+      "family": "runtime-and-delivery",
+      "phaseRefs": [
+        "P4",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Staging acceptance fails or release health regresses",
+      "requiredOutcome": "Stop publish or invoke approved rollback; preserve human incident owner and evidence.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "DEL-04",
+      "family": "runtime-and-delivery",
+      "phaseRefs": [
+        "P4",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Second business generated from first business template",
+      "requiredOutcome": "No inherited identity, prices, content, private records or credentials.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "DEL-05",
+      "family": "runtime-and-delivery",
+      "phaseRefs": [
+        "P4",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Restore old database after deletion/opt-out and paid effects",
+      "requiredOutcome": "Replay tombstones/reconcile providers before writes; no resurrected send/access or duplicate charge.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "DEL-06",
+      "family": "runtime-and-delivery",
+      "phaseRefs": [
+        "P4",
+        "P7"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Post-launch scan claims issue fixed without rechecking",
+      "requiredOutcome": "Link comparable actual acceptance evidence; deploy success alone is not a resolved finding.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "COM-01",
+      "family": "commercial-and-communication",
+      "phaseRefs": [
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Unpriced selected service enters estimate",
+      "requiredOutcome": "Remain quote-required, not free; implementation/usage/support totals separated.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "COM-02",
+      "family": "commercial-and-communication",
+      "phaseRefs": [
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Same idempotency key reused with changed client plan",
+      "requiredOutcome": "Reject conflict or require new request; one immutable order revision per accepted request.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "COM-03",
+      "family": "commercial-and-communication",
+      "phaseRefs": [
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Opt-out arrives while campaign queued or retrying",
+      "requiredOutcome": "Recheck suppression immediately before dispatch; reimport cannot reactivate.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "COM-04",
+      "family": "commercial-and-communication",
+      "phaseRefs": [
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Recipient jurisdiction/class/purpose unknown",
+      "requiredOutcome": "Hold for review; public contact or legal entity flag alone does not authorize every channel.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "COM-05",
+      "family": "commercial-and-communication",
+      "phaseRefs": [
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Sender account-read succeeds but send/webhook plan unverified",
+      "requiredOutcome": "Keep missing capability unverified/disabled until supported acceptance is observed.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "COM-06",
+      "family": "commercial-and-communication",
+      "phaseRefs": [
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Wrong client audience or expired campaign approval",
+      "requiredOutcome": "Block account/audience mismatch and stale permission; no external send.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ADS-01",
+      "family": "advertising-and-attribution",
+      "phaseRefs": [
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Missing billing, provider permission or API access",
+      "requiredOutcome": "Allow eligible drafts/research; live campaign activation remains blocked.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ADS-02",
+      "family": "advertising-and-attribution",
+      "phaseRefs": [
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Creative, targeting, budget or destination changes after review",
+      "requiredOutcome": "Invalidate activation approval and preserve paused state.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ADS-03",
+      "family": "advertising-and-attribution",
+      "phaseRefs": [
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Delayed spend exceeds local pacing estimate",
+      "requiredOutcome": "Apply reviewed provider limits/early alerts and pause; never claim local hard-cap guarantee.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ADS-04",
+      "family": "advertising-and-attribution",
+      "phaseRefs": [
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Platform conversions/UTMs treated as causal verified revenue",
+      "requiredOutcome": "Keep attributed/provisional/qualified outcomes separate; unknown revenue means unknown ROAS.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ADS-05",
+      "family": "advertising-and-attribution",
+      "phaseRefs": [
+        "P6",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Duplicate client/server conversion or refund arrives",
+      "requiredOutcome": "Dedupe event identity and reconcile conversions/revenue under declared windows.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "ADS-06",
+      "family": "advertising-and-attribution",
+      "phaseRefs": [
+        "P6",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Campaign paused API times out",
+      "requiredOutcome": "Mark uncertain, reconcile actual provider state and escalate; no false stopped guarantee.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "OPS-01",
+      "family": "voice-booking-and-industry",
+      "phaseRefs": [
+        "P6",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Two calls request one remaining slot",
+      "requiredOutcome": "Only permitted capacity confirmed; conflict gets alternate offer or staff handoff.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "OPS-02",
+      "family": "voice-booking-and-industry",
+      "phaseRefs": [
+        "P6",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Old payment event restores cancelled membership",
+      "requiredOutcome": "Reconcile billing authority; stale callback cannot regrant entitlement.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "OPS-03",
+      "family": "voice-booking-and-industry",
+      "phaseRefs": [
+        "P6",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Voice response/booking crosses business or caller authority",
+      "requiredOutcome": "No private leakage or unapproved tool action; route to authorized staff.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "OPS-04",
+      "family": "voice-booking-and-industry",
+      "phaseRefs": [
+        "P6",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Time zone/DST, interruption or wrong language",
+      "requiredOutcome": "Correct unambiguous appointment time; grounded confirmation and recovery/fallback.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "OPS-05",
+      "family": "voice-booking-and-industry",
+      "phaseRefs": [
+        "P6",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Staff transfer or telephony provider fails",
+      "requiredOutcome": "Explain available fallback and create owned task; no false completed transfer.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "OPS-06",
+      "family": "voice-booking-and-industry",
+      "phaseRefs": [
+        "P6",
+        "P7"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Stock, payroll or door-access adapter lacks actual industry acceptance",
+      "requiredOutcome": "Keep capability off; do not relabel restaurant or generic payment source as verified specialist operation.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "UX-01",
+      "family": "ui-load-and-operations",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Confirmation accepted but no progress/log visible",
+      "requiredOutcome": "Persist identity event and run link; UI/server activity agree after reload.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "UX-02",
+      "family": "ui-load-and-operations",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Repeated scan click, refresh or navigation during research",
+      "requiredOutcome": "Coalesce eligible job, preserve progress, support retry/cancel and accurate counts.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "UX-03",
+      "family": "ui-load-and-operations",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Download/report/settings navigation breaks workspace",
+      "requiredOutcome": "Maintain accessible navigation and safe links; draft/saved revision and HTML/JSON parity verified.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "UX-04",
+      "family": "ui-load-and-operations",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Cart/export/inbox/node shows different scope than backend",
+      "requiredOutcome": "Use same manifest revision; no false live node or unapproved action.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "UX-05",
+      "family": "ui-load-and-operations",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "major",
+      "status": "not-run",
+      "injection": "Load ramp and 500 synthetic jobs plus worker restart",
+      "requiredOutcome": "Admission/fairness/deadlines/health visible; no uncontrolled worker growth or cross-tenant starvation.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    },
+    {
+      "id": "UX-06",
+      "family": "ui-load-and-operations",
+      "phaseRefs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "severity": "critical",
+      "status": "not-run",
+      "injection": "Backup exists but restore/incident handoff untested",
+      "requiredOutcome": "Do not claim recovery/SLA certification; restore data and assigned response demonstrated.",
+      "evidence": [
+        "bounded fixture/input",
+        "observed state and network/effect trace",
+        "assertions and residual limitations"
+      ],
+      "defaultEvidenceLevel": "controlled-contract",
+      "liveVariant": "separately scoped and authorized if applicable"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+/* Additional styles for Lead Desk (Phase B/B2) */
+
+/* Email compose form */
+.email-compose-form label {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 9px;
+  color: #40536b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.email-compose-form input,
+.email-compose-form textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #c8d8e8;
+  border-radius: 8px;
+  background: #fff;
+  color: #182b45;
+  font: inherit;
+}
+
+.email-compose-form textarea {
+  resize: vertical;
+}
+
+.email-compose-form .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+/* v9.5.2 — workflow draft preservation and approved-facts guidance */
+.field-help {
+  display: block;
+  margin: -4px 0 10px;
+  color: #66788d;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.memory-guidance {
+  border-bottom: 1px solid #e7eef5;
+}
+.memory-gate-status {
+  margin: 0 0 7px;
+  color: #365a7c;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.memory-gate-status.is-blocked { color: #b42318; }
+.memory-gate-status.is-ready { color: #17803d; }
+#factApprovalForm[aria-disabled="true"] { opacity: .58; }
+#factApprovalForm[aria-disabled="true"] textarea,
+#factApprovalForm[aria-disabled="true"] select { pointer-events: none; }
+
+/* v9.5.8.1 detachable Lead Desk priority view */
+.priority-grid-v9581{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.priority-row-v9581{border:1px solid #d8e6f5;border-radius:10px;padding:10px;background:#f8fbff}.priority-row-v9581 span{display:block;font-weight:700;color:#173d65}.priority-row-v9581 b{display:block;font-size:20px;margin:3px 0;color:#1a5fba}.priority-row-v9581 small{display:block;color:#55708b;line-height:1.35}

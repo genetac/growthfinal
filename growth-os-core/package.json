@@ -1,0 +1,22 @@
+{
+  "name": "unified-growth-platform",
+  "private": true,
+  "version": "0.7.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test:extension": "node ../tests/run-all-tests.cjs",
+    "test:mobile": "node tests/current-mobile-pwa.test.mjs",
+    "test:cloud": "node apps/local-cloud/tests/server.test.mjs",
+    "typecheck": "tsc -p packages/contracts/tsconfig.json --noEmit",
+    "quality": "npm run test:extension && npm run test:core && npm run test:mobile && npm run test:cloud && npm run test:alignment && npm run typecheck",
+    "serve:mobile": "cd .. && npm run dev",
+    "test:core": "node --test packages/core-engine/tests/*.test.mjs packages/event-system/tests/*.test.mjs packages/ai-orchestrator/tests/*.test.mjs",
+    "test:alignment": "node --test tests/spec-conformance.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

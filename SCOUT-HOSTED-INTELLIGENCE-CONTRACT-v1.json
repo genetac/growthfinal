@@ -1,0 +1,31 @@
+{
+  "phase": "4C",
+  "runtimeVersion": "9.35.1.0",
+  "standaloneScoutVersion": "1.18.1",
+  "defaultIntelligenceMode": "hosted",
+  "legacyDirectAiEnabledByDefault": false,
+  "legacyCredentialsMigration": "retain-in-place-but-inert",
+  "scoutOwns": [
+    "google-maps-observation",
+    "browser-evidence-capture",
+    "bounded-prospect-acquisition",
+    "active-business-handoff",
+    "maps-scout-hosted-navigation"
+  ],
+  "hostedGrowthOsOwns": [
+    "ai-provider-secrets",
+    "ai-job-recipes",
+    "ai-routing",
+    "structured-output-validation",
+    "independent-ai-verification",
+    "ai-draft-receipts",
+    "growth-program",
+    "policy-and-approval",
+    "canonical-execution",
+    "verification-and-outcomes"
+  ],
+  "mobileDeepLinks": ["today", "evidence", "ai-drafts", "approvals", "business"],
+  "externalBridge": ["get-scout-intelligence", "open-google-maps", "open-scout"],
+  "directAiBoundary": "blocked unless explicit compatibility mode is enabled",
+  "executionAuthority": "unchanged"
+}

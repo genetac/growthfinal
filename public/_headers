@@ -1,0 +1,7 @@
+/client-kits/*.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment
+  X-Content-Type-Options: nosniff
+
+/client-reference/*
+  X-Robots-Tag: noindex, nofollow

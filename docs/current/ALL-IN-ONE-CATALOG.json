@@ -1,0 +1,1679 @@
+{
+  "version": "2026-10-25.1",
+  "solutions": [
+    {
+      "id": "public-research",
+      "title": "Business discovery & competitor research",
+      "group": "visibility",
+      "outcome": "Understand the business, its observed competitors and missing public information.",
+      "acceptance": "Confirm identity, city and source dates; retain unknown values and source links.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [
+        "lib/research-requests.ts",
+        "lib/unified-dossier.ts"
+      ],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "engine"
+    },
+    {
+      "id": "local-seo",
+      "title": "Local SEO & business profiles",
+      "group": "visibility",
+      "outcome": "Make location and service information easier to find and understand.",
+      "acceptance": "Owner approves business facts; verify each edited listing and record a dated baseline.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [
+        "seo",
+        "business"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "Confirmed service area",
+        "Owner access to listings"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "keyword-research",
+      "title": "Keyword & search-intent research",
+      "group": "visibility",
+      "outcome": "Plan useful pages around city, category and customer intent.",
+      "acceptance": "Separate ideas from licensed measurements and bind every measured query to location and date.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [
+        "lib/zero-budget-growth.ts"
+      ],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "engine"
+    },
+    {
+      "id": "content-program",
+      "title": "Content & article program",
+      "group": "visibility",
+      "outcome": "Keep service pages, guides and articles useful and consistent.",
+      "acceptance": "Approve factual claims and intent mapping before publishing; check duplication.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [
+        "content",
+        "seo"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "reputation",
+      "title": "Reviews & reputation workflow",
+      "group": "visibility",
+      "outcome": "Request honest feedback and track public reputation with dated sources.",
+      "acceptance": "Review consent and platform rules; verify the request path and human response queue.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Approved review request policy",
+        "Staff response owner"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising & campaign operations",
+      "group": "visibility",
+      "outcome": "Connect approved offers, audience plans, landing pages and conversion reporting.",
+      "acceptance": "Owner approves account, budget, creative and tracking; verify spend limits before activation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "analytics"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Advertising account access",
+        "Approved media budget and claims"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "citations",
+      "title": "Directories & authority building",
+      "group": "visibility",
+      "outcome": "Keep useful business citations consistent and identify relevant partnerships.",
+      "acceptance": "Review each destination, publication rights and resulting link; no ranking guarantee.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "local-seo"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "website",
+      "title": "Website design & rebuild",
+      "group": "website",
+      "outcome": "Present the business with clear pages and a consistent customer journey.",
+      "acceptance": "Approve a staging design; test mobile, forms and rollback before release.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [
+        "content",
+        "media",
+        "seo",
+        "admin"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "visual-editor",
+      "title": "Visual editor & owner admin",
+      "group": "website",
+      "outcome": "Let staff update approved text, photos and page layouts.",
+      "acceptance": "Test role permissions, draft previews, responsive layouts and separate publish approval.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [
+        "visual-editor",
+        "admin"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "multilingual",
+      "title": "Multilingual website",
+      "group": "website",
+      "outcome": "Help customers read important pages in their preferred language.",
+      "acceptance": "Review translations, localized URLs and search metadata with the owner.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "website"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Approved languages",
+        "Human translation review"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility & usability improvements",
+      "group": "website",
+      "outcome": "Make core tasks easier to complete on phones and assistive technology.",
+      "acceptance": "Test keyboard, labels, contrast and representative customer journeys; record remaining issues.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "managed-service"
+    },
+    {
+      "id": "online-intake",
+      "title": "Online forms, joining & intake",
+      "group": "website",
+      "outcome": "Turn an enquiry or joining request into a trackable handoff.",
+      "acceptance": "Test validation, consent, duplicate submissions, spam controls and staff acknowledgement.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Required intake fields",
+        "Retention policy and staff recipient"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "customer-portal",
+      "title": "Customer accounts & portal",
+      "group": "website",
+      "outcome": "Give customers an authenticated place for their history and enabled services.",
+      "acceptance": "Verify recovery and that one customer cannot read another customer’s records.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [
+        "accounts"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "crm",
+      "title": "Unified CRM & sales pipeline",
+      "group": "sales",
+      "outcome": "Keep leads, customers, follow-ups and ownership in one reviewed process.",
+      "acceptance": "Verify field mapping, deduplication, consent, assignments and permitted two-way updates.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [
+        "hubspot",
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Current CRM/data export",
+        "Agreed customer record ownership"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "quotes",
+      "title": "Quotes, proposals & approval",
+      "group": "sales",
+      "outcome": "Present scope, exclusions, estimates and approvals clearly.",
+      "acceptance": "Verify quote revision, currency, expiration, acceptance and the exact approved scope.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [
+        "lib/agency-sales-pipeline.ts"
+      ],
+      "needs": [
+        "Service catalog and terms",
+        "Client adaptation of the agency proposal workflow"
+      ],
+      "delivery": "engine"
+    },
+    {
+      "id": "esign",
+      "title": "Document & signature workflow",
+      "group": "sales",
+      "outcome": "Route reviewed documents to the right people with a traceable receipt.",
+      "acceptance": "Verify signer access, document version, evidence retention and applicable signature needs.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "online-intake"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Reviewed document templates",
+        "Selected signature provider"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "payments",
+      "title": "Checkout & payment integration",
+      "group": "sales",
+      "outcome": "Collect payment through the chosen provider and reconcile the result.",
+      "acceptance": "Test signed callbacks, duplicate events, failed payments, refunds and reconciliation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [
+        "stripe"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Merchant onboarding",
+        "Refund and settlement process"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "invoicing",
+      "title": "Invoicing & payment reminders",
+      "group": "sales",
+      "outcome": "Keep approved invoices, due dates and reconciliation organized.",
+      "acceptance": "Accountant reviews tax fields and numbering; verify payment and reminder suppression.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "accounting"
+      ],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Accounting requirements",
+        "Approved invoice templates"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "transactional-email",
+      "title": "Transactional email",
+      "group": "messaging",
+      "outcome": "Send receipts and service updates after the right business event.",
+      "acceptance": "Verify sender domain, templates, delivery receipts, retry limits and suppression.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [
+        "sender"
+      ],
+      "modules": [
+        "email"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "email-marketing",
+      "title": "Email campaigns & automation",
+      "group": "messaging",
+      "outcome": "Welcome subscribers, share offers and follow up with eligible customer groups.",
+      "acceptance": "Test permission capture, unsubscribe, suppression, segmentation and an approved test campaign.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "consent"
+      ],
+      "providers": [
+        "sender"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Permissioned mailing list",
+        "Authenticated sending domain",
+        "Approved frequency and campaign budget"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "sms-marketing",
+      "title": "SMS campaigns & reminders",
+      "group": "messaging",
+      "outcome": "Send opted-in reminders and approved time-sensitive messages.",
+      "acceptance": "Verify destination support, opt-out, quiet hours, spend cap and delivery receipts.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "consent"
+      ],
+      "providers": [
+        "sender",
+        "twilio"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Approved sender identity",
+        "Opted-in phone list",
+        "Country coverage and message budget"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "whatsapp",
+      "title": "WhatsApp customer messaging",
+      "group": "messaging",
+      "outcome": "Organize eligible customer conversations and approved notifications.",
+      "acceptance": "Verify business onboarding, consent, templates and staff handoff.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "consent",
+        "human-handoff"
+      ],
+      "providers": [
+        "whatsapp"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "web-chat",
+      "title": "AI text & website chat assistant",
+      "group": "messaging",
+      "outcome": "Answer approved questions and pass unresolved requests to staff.",
+      "acceptance": "Test grounded answers, private-data isolation, adversarial prompts and human escalation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "human-handoff",
+        "ai-budgets"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Approved knowledge sources",
+        "Permitted assistant actions"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "voice-receptionist",
+      "title": "AI voice receptionist",
+      "group": "messaging",
+      "outcome": "Answer incoming enquiries and help callers reach the right next step.",
+      "acceptance": "Test language, interruption, consent notices, booking boundaries, call transfer and fallback.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "human-handoff",
+        "ai-budgets"
+      ],
+      "providers": [
+        "twilio"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Business phone number",
+        "Approved call script and recording policy",
+        "Telephony and AI budgets"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "back-office-ai",
+      "title": "Back-office AI assistant",
+      "group": "messaging",
+      "outcome": "Prepare summaries, classify requests and draft routine internal work.",
+      "acceptance": "Scope each tool, protect secrets and require approval before consequential changes.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "ai-budgets"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Approved data sources",
+        "Explicit read/write permissions"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "campaign-ai",
+      "title": "AI campaign builder",
+      "group": "messaging",
+      "outcome": "Prepare offers, audience suggestions and campaign drafts for review.",
+      "acceptance": "Review claims, list permissions and spend before any send or advertising activation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "ai-budgets",
+        "consent"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Approved brand and offers",
+        "Campaign reviewer"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "human-handoff",
+      "title": "Support inbox & human handoff",
+      "group": "messaging",
+      "outcome": "Give staff clear ownership of unresolved calls, chats and enquiries.",
+      "acceptance": "Verify assignment, acknowledgement, escalation and an offline fallback.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Staffed support hours",
+        "Named escalation owner"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "ai-budgets",
+      "title": "AI, messaging & usage controls",
+      "group": "messaging",
+      "outcome": "Keep AI requests and communications within approved limits.",
+      "acceptance": "Test per-client budgets, alerts, exhaustion behavior and usage reconciliation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Approved monthly budget",
+        "Cost and usage sources"
+      ],
+      "delivery": "managed-service"
+    },
+    {
+      "id": "product-catalog",
+      "title": "Product & service catalog",
+      "group": "commerce",
+      "outcome": "Maintain current offerings, variants, availability and reviewed prices.",
+      "acceptance": "Verify ownership, variants, currency and synchronized stock/price fields.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "ecommerce",
+      "title": "Online store & ecommerce",
+      "group": "commerce",
+      "outcome": "Turn a browsable catalog into a tested ordering and fulfilment journey.",
+      "acceptance": "Test cart prices, inventory races, payment outcomes, returns and fulfilment.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "product-catalog",
+        "payments"
+      ],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "point-of-sale",
+      "title": "Point of sale",
+      "group": "commerce",
+      "outcome": "Connect counter sales with the chosen product, payment and staff workflow.",
+      "acceptance": "Pilot the real devices, offline behavior, tax settings and daily reconciliation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "product-catalog"
+      ],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "POS devices and current vendor access",
+        "Payment terminal and local fiscal requirements"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory & purchasing",
+      "group": "commerce",
+      "outcome": "Track stock movement, reorder needs and receiving.",
+      "acceptance": "Test returns, counts, simultaneous sales and reconciliation against the stock authority.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "product-catalog"
+      ],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "restaurant-menu",
+      "title": "Restaurant menu & dietary information",
+      "group": "commerce",
+      "outcome": "Keep menu prices, availability and owner-reviewed dietary details current.",
+      "acceptance": "Review allergens and dietary claims; verify changes in the public menu.",
+      "bestFor": [
+        "restaurant"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [
+        "menu"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "pickup-delivery",
+      "title": "Pickup & fulfilment workflow",
+      "group": "commerce",
+      "outcome": "Route customer pickup orders to staff with visible progress.",
+      "acceptance": "Verify correct prices, duplicate prevention, staff acknowledgement and status tracking.",
+      "bestFor": [
+        "restaurant"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [
+        "pickup",
+        "email"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "Pickup rules and staff process",
+        "Separate courier adapter if delivery is required"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "table-reservations",
+      "title": "Restaurant reservation requests",
+      "group": "commerce",
+      "outcome": "Capture table requests and let staff check capacity before confirming.",
+      "acceptance": "Test duplicate requests, capacity review and customer confirmation.",
+      "bestFor": [
+        "restaurant"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [
+        "reservations"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "appointments",
+      "title": "Appointments & calendar booking",
+      "group": "commerce",
+      "outcome": "Let customers request or reserve a supported service time.",
+      "acceptance": "Test resource availability, time zones, double booking, cancellation and staff changes.",
+      "bestFor": [
+        "beauty",
+        "services",
+        "fitness",
+        "health",
+        "education"
+      ],
+      "requires": [],
+      "providers": [
+        "cal-com"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "classes",
+      "title": "Classes, calendar & personal training",
+      "group": "commerce",
+      "outcome": "Coordinate classes, instructors, spaces and eligible participants.",
+      "acceptance": "Test capacity, waitlists, recurring schedules, cancellations and membership eligibility.",
+      "bestFor": [
+        "fitness",
+        "education"
+      ],
+      "requires": [
+        "appointments"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "field-service",
+      "title": "Field jobs, dispatch & estimates",
+      "group": "commerce",
+      "outcome": "Move a service request from estimate to appointment and completion.",
+      "acceptance": "Verify dispatch permissions, offline needs, job status and customer handoff.",
+      "bestFor": [
+        "trades",
+        "services"
+      ],
+      "requires": [],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "memberships",
+      "title": "Member management & recurring billing",
+      "group": "members",
+      "outcome": "Organize plans, renewals, freezes and access entitlements.",
+      "acceptance": "Test failed renewals, cancellation, proration and access changes against confirmed billing.",
+      "bestFor": [
+        "fitness",
+        "education",
+        "nonprofit"
+      ],
+      "requires": [
+        "customer-portal",
+        "payments"
+      ],
+      "providers": [
+        "stripe",
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "check-in",
+      "title": "Front-desk check-in",
+      "group": "members",
+      "outcome": "Show staff whether an arriving member or guest is eligible.",
+      "acceptance": "Test expired plans, duplicate scans, staff overrides and manual fallback.",
+      "bestFor": [
+        "fitness",
+        "education",
+        "events"
+      ],
+      "requires": [
+        "memberships"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "door-access",
+      "title": "Door & physical access control",
+      "group": "members",
+      "outcome": "Link approved entitlements to compatible access hardware.",
+      "acceptance": "Use a device/vendor survey and supervised pilot; test emergency and offline behavior.",
+      "bestFor": [
+        "fitness",
+        "accommodation"
+      ],
+      "requires": [
+        "memberships"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Compatible access controller and vendor API",
+        "On-site safety and emergency review"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "member-mobile",
+      "title": "Member mobile app: iOS & Android",
+      "group": "members",
+      "outcome": "Offer an agreed mobile experience for accounts, bookings and notifications.",
+      "acceptance": "Test both platforms, app-store requirements, updates, recovery and push permissions.",
+      "bestFor": [
+        "fitness",
+        "education",
+        "nonprofit"
+      ],
+      "requires": [
+        "customer-portal"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Mobile feature specification",
+        "Store accounts and device test matrix"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "loyalty",
+      "title": "Loyalty, rewards & referrals",
+      "group": "members",
+      "outcome": "Recognize eligible repeat customers using sustainable reward rules.",
+      "acceptance": "Test eligibility, reversals, expiry and agreed reward costs.",
+      "bestFor": [
+        "restaurant"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [
+        "loyalty"
+      ],
+      "sourcePaths": [],
+      "needs": [
+        "A sustainable reward policy",
+        "Other-industry adapters require scoping"
+      ],
+      "delivery": "client-kit"
+    },
+    {
+      "id": "staff-planning",
+      "title": "Staff scheduling & time tracking",
+      "group": "team",
+      "outcome": "Give teams a clear shift schedule and reviewed time record.",
+      "acceptance": "Test permissions, time zones, changes, approvals and payroll export.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "staff-onboarding",
+      "title": "Staff onboarding & HR records",
+      "group": "team",
+      "outcome": "Organize onboarding tasks and role-appropriate staff records.",
+      "acceptance": "Review collected fields, retention, access and offboarding.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "access-security"
+      ],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "payroll",
+      "title": "Payroll integration & staff finance",
+      "group": "team",
+      "outcome": "Transfer approved time and pay inputs into a qualified payroll process.",
+      "acceptance": "A qualified local reviewer verifies calculations, filings, permissions and reconciliation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "staff-planning",
+        "accounting"
+      ],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Country-supported payroll provider",
+        "Qualified payroll reviewer",
+        "Approved employee data access"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "accounting",
+      "title": "Accounting system integration",
+      "group": "team",
+      "outcome": "Keep agreed sales, payments and finance records reconciled with accounting.",
+      "acceptance": "Accountant approves mapping and tax treatment; verify duplicate and correction handling.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Existing accounting system",
+        "Accountant-approved data mapping"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "expenses",
+      "title": "Expenses & purchasing approvals",
+      "group": "team",
+      "outcome": "Route purchases and receipts through an agreed approval process.",
+      "acceptance": "Verify approval thresholds, receipt access, duplicate detection and accounting handoff.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "accounting"
+      ],
+      "providers": [
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "migration",
+      "title": "Data migration & system handover",
+      "group": "automation",
+      "outcome": "Move agreed customer, product and history records with a reversible cutover.",
+      "acceptance": "Dry-run export/import, reconcile counts and sampled records, and prove restore.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Permission and export rights",
+        "Source/target field mapping",
+        "Backup and rollback window"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "workflow-automation",
+      "title": "Cross-system workflow automation",
+      "group": "automation",
+      "outcome": "Connect approved events and actions across business tools.",
+      "acceptance": "Authenticate callbacks, deduplicate events, cap retries and handle partial failures.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [
+        "n8n"
+      ],
+      "modules": [],
+      "sourcePaths": [
+        "lib/webhook-delivery.ts"
+      ],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "analytics",
+      "title": "Attribution & reporting dashboard",
+      "group": "automation",
+      "outcome": "Show dated enquiry and conversion evidence alongside known measurement gaps.",
+      "acceptance": "Verify consent, event mapping, conversion tests and reporting windows.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [
+        "lib/google-analytics-connections.ts",
+        "lib/google-search-console-connections.ts"
+      ],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "engine"
+    },
+    {
+      "id": "customer-retention",
+      "title": "Segmentation & retention workflows",
+      "group": "automation",
+      "outcome": "Review eligible customer groups and approve useful follow-ups.",
+      "acceptance": "Verify consent, eligibility, frequency, suppression and observed outcomes.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "crm",
+        "consent"
+      ],
+      "providers": [
+        "sender",
+        "hubspot"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "data-sync",
+      "title": "Data sync & business intelligence",
+      "group": "automation",
+      "outcome": "Keep selected systems and dashboards aligned with a declared data authority.",
+      "acceptance": "Test conflict rules, deletions, replay, permissions and reconciliation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [
+        "n8n",
+        "odoo"
+      ],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Field-level data ownership",
+        "Sync direction and frequency"
+      ],
+      "delivery": "integration-project"
+    },
+    {
+      "id": "hosting",
+      "title": "Hosting, domains & deployment",
+      "group": "care",
+      "outcome": "Operate the selected runtime on a compatible host with a repeatable release process.",
+      "acceptance": "Verify domains, HTTPS, environment isolation, health checks and rollback.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "managed-service"
+    },
+    {
+      "id": "backups",
+      "title": "Backups, restore & recovery",
+      "group": "care",
+      "outcome": "Retain recoverable copies of agreed application data and configuration.",
+      "acceptance": "Complete a restore drill and document retention, encryption and recovery targets.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "managed-service"
+    },
+    {
+      "id": "access-security",
+      "title": "Permissions & security hardening",
+      "group": "care",
+      "outcome": "Restrict access by role and improve the agreed security controls.",
+      "acceptance": "Test tenant isolation, session recovery, secret handling and offboarding.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "managed-service"
+    },
+    {
+      "id": "payment-security",
+      "title": "Payment security & reconciliation",
+      "group": "care",
+      "outcome": "Keep payment credentials out of the app and verify payment state transitions.",
+      "acceptance": "Review provider responsibilities; test signatures, refunds, disputes and reconciliation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [
+        "payments"
+      ],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "managed-service"
+    },
+    {
+      "id": "consent",
+      "title": "Consent, preferences & retention",
+      "group": "care",
+      "outcome": "Record communication preferences and apply agreed retention and deletion rules.",
+      "acceptance": "Test permission evidence, opt-out, suppression and permitted data removal.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "managed-service"
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring, maintenance & performance",
+      "group": "care",
+      "outcome": "Watch agreed availability, errors and dated performance measurements.",
+      "acceptance": "Verify alerts, incident ownership, update testing and recovery procedures.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "managed-service"
+    },
+    {
+      "id": "training",
+      "title": "Staff training & rollout",
+      "group": "care",
+      "outcome": "Help staff complete the actual daily tasks in the agreed system.",
+      "acceptance": "Complete role-based walkthroughs, record acceptance and provide operating guides.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "managed-service"
+    },
+    {
+      "id": "engineering-support",
+      "title": "Dedicated engineering & support",
+      "group": "care",
+      "outcome": "Provide an agreed maintenance and improvement process after launch.",
+      "acceptance": "Agree staffed hours, priorities, response targets, exclusions and escalation.",
+      "bestFor": [
+        "all"
+      ],
+      "requires": [],
+      "providers": [],
+      "modules": [],
+      "sourcePaths": [],
+      "needs": [
+        "Owner-approved scope",
+        "Access to the selected existing systems"
+      ],
+      "delivery": "managed-service"
+    }
+  ],
+  "providers": [
+    {
+      "id": "sender",
+      "name": "Sender",
+      "docs": "https://api.sender.net/",
+      "pricing": "https://www.sender.net/pricing/",
+      "status": "Read-only connection check implemented. Campaign execution needs implementation.",
+      "cost": "Published free email tier: 2,500 subscribers / 15,000 emails per month, with branding. SMS has separate plan/credit conditions; confirm current terms.",
+      "checkedAt": "2026-10-25",
+      "settings": "/settings?integration=sender"
+    },
+    {
+      "id": "twilio",
+      "name": "Twilio",
+      "docs": "https://www.twilio.com/docs/voice/api",
+      "pricing": "",
+      "status": "Integration project; no live Growth OS voice or SMS adapter.",
+      "cost": "Phone numbers, destination, messages and call minutes require a current provider quote.",
+      "checkedAt": "2026-10-25",
+      "settings": ""
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "docs": "https://docs.stripe.com/billing/subscriptions/overview",
+      "pricing": "",
+      "status": "Node client checkout source exists. New recurring-billing workflows need implementation and verification.",
+      "cost": "Provider processing, billing and usage charges are separate from implementation.",
+      "checkedAt": "2026-10-25",
+      "settings": ""
+    },
+    {
+      "id": "cal-com",
+      "name": "Cal.com",
+      "docs": "https://cal.com/docs/api-reference/v2/introduction",
+      "pricing": "",
+      "status": "Integration project; generic appointment scheduling is not the restaurant reservation adapter.",
+      "cost": "Confirm account plan, API access, seats and booking requirements.",
+      "checkedAt": "2026-10-25",
+      "settings": ""
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "docs": "https://developers.hubspot.com/docs/api-reference/latest/overview",
+      "pricing": "",
+      "status": "Integration project; no live Growth OS contact-sync adapter.",
+      "cost": "Confirm required CRM tier, seats, permissions and API limits.",
+      "checkedAt": "2026-10-25",
+      "settings": ""
+    },
+    {
+      "id": "odoo",
+      "name": "Odoo",
+      "docs": "https://www.odoo.com/app/point-of-sale-features",
+      "pricing": "",
+      "status": "Integration project; assess installed modules, hosting, country support and external API access.",
+      "cost": "Licensing, implementation, devices, localization and support require a reviewed quote.",
+      "checkedAt": "2026-10-25",
+      "settings": ""
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp Business Platform",
+      "docs": "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started",
+      "pricing": "",
+      "status": "Integration project; business onboarding, templates and consent need verification.",
+      "cost": "Current Meta/provider messaging and account charges apply.",
+      "checkedAt": "2026-10-25",
+      "settings": ""
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "docs": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook",
+      "pricing": "",
+      "status": "Integration project using authenticated webhooks; each workflow needs testing.",
+      "cost": "Hosting, licensing, execution volume and maintenance depend on the selected deployment.",
+      "checkedAt": "2026-10-25",
+      "settings": ""
+    }
+  ],
+  "industries": [
+    {
+      "id": "restaurant",
+      "label": "Restaurants & cafés",
+      "ids": [
+        "website",
+        "restaurant-menu",
+        "pickup-delivery",
+        "table-reservations",
+        "email-marketing",
+        "analytics"
+      ]
+    },
+    {
+      "id": "fitness",
+      "label": "Gyms & membership clubs",
+      "ids": [
+        "website",
+        "memberships",
+        "classes",
+        "check-in",
+        "member-mobile",
+        "voice-receptionist"
+      ]
+    },
+    {
+      "id": "retail",
+      "label": "Retail & ecommerce",
+      "ids": [
+        "website",
+        "ecommerce",
+        "point-of-sale",
+        "inventory",
+        "email-marketing",
+        "analytics"
+      ]
+    },
+    {
+      "id": "beauty",
+      "label": "Beauty & wellness",
+      "ids": [
+        "website",
+        "appointments",
+        "sms-marketing",
+        "crm",
+        "reputation"
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Professional services",
+      "ids": [
+        "website",
+        "online-intake",
+        "crm",
+        "quotes",
+        "appointments",
+        "transactional-email"
+      ]
+    },
+    {
+      "id": "trades",
+      "label": "Trades & field services",
+      "ids": [
+        "website",
+        "field-service",
+        "quotes",
+        "crm",
+        "invoicing"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Clinics & care providers",
+      "ids": [
+        "website",
+        "appointments",
+        "online-intake",
+        "human-handoff",
+        "access-security"
+      ]
+    },
+    {
+      "id": "accommodation",
+      "label": "Accommodation & property",
+      "ids": [
+        "website",
+        "online-intake",
+        "crm",
+        "transactional-email",
+        "human-handoff"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education & training",
+      "ids": [
+        "website",
+        "classes",
+        "online-intake",
+        "customer-portal",
+        "email-marketing"
+      ]
+    },
+    {
+      "id": "events",
+      "label": "Events & venues",
+      "ids": [
+        "website",
+        "online-intake",
+        "check-in",
+        "email-marketing",
+        "analytics"
+      ]
+    },
+    {
+      "id": "nonprofit",
+      "label": "Nonprofits & communities",
+      "ids": [
+        "website",
+        "online-intake",
+        "memberships",
+        "email-marketing",
+        "consent"
+      ]
+    },
+    {
+      "id": "general",
+      "label": "Any other business",
+      "ids": [
+        "public-research",
+        "website",
+        "online-intake",
+        "crm",
+        "analytics",
+        "monitoring"
+      ]
+    }
+  ],
+  "referenceCoverage": [
+    [
+      "Member management and billing engine",
+      [
+        "memberships"
+      ]
+    ],
+    [
+      "Point of sale and inventory",
+      [
+        "point-of-sale",
+        "inventory"
+      ]
+    ],
+    [
+      "Classes, calendar and personal training",
+      [
+        "classes"
+      ]
+    ],
+    [
+      "Unified CRM",
+      [
+        "crm"
+      ]
+    ],
+    [
+      "Payroll and staff management",
+      [
+        "payroll",
+        "staff-planning"
+      ]
+    ],
+    [
+      "Member mobile app (iOS and Android)",
+      [
+        "member-mobile"
+      ]
+    ],
+    [
+      "Front desk check-in and door access",
+      [
+        "check-in",
+        "door-access"
+      ]
+    ],
+    [
+      "Moving your data over",
+      [
+        "migration"
+      ]
+    ],
+    [
+      "Back-office AI agent",
+      [
+        "back-office-ai"
+      ]
+    ],
+    [
+      "24/7 AI voice receptionist",
+      [
+        "voice-receptionist"
+      ]
+    ],
+    [
+      "AI text and web chat agent",
+      [
+        "web-chat"
+      ]
+    ],
+    [
+      "Attribution and reporting dashboard",
+      [
+        "analytics"
+      ]
+    ],
+    [
+      "AI campaign builder",
+      [
+        "campaign-ai"
+      ]
+    ],
+    [
+      "Website rebuild, all locations",
+      [
+        "website",
+        "local-seo"
+      ]
+    ],
+    [
+      "Online join and intake",
+      [
+        "online-intake"
+      ]
+    ],
+    [
+      "Hosting, security and backups",
+      [
+        "hosting",
+        "access-security",
+        "backups"
+      ]
+    ],
+    [
+      "Payment security",
+      [
+        "payment-security"
+      ]
+    ],
+    [
+      "AI usage and messaging",
+      [
+        "ai-budgets"
+      ]
+    ],
+    [
+      "Staff training and rollout",
+      [
+        "training"
+      ]
+    ],
+    [
+      "Dedicated engineering and support",
+      [
+        "engineering-support"
+      ]
+    ]
+  ]
+}

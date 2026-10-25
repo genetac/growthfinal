@@ -1,0 +1,23 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const { atLeast } = require('./helpers/version');
+const root = path.resolve(__dirname, '..');
+const sidepanelHtml = fs.readFileSync(path.join(root, 'sidepanel.html'), 'utf8');
+const sidepanelJs = fs.readFileSync(path.join(root, 'sidepanel.js'), 'utf8');
+const backgroundJs = fs.readFileSync(path.join(root, 'background.js'), 'utf8');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+
+assert.ok(atLeast(manifest.version, '9.21.0.0'));
+assert(!sidepanelHtml.includes('Continue to packs'), 'Pack continuation must not remain in Company workflow.');
+assert(!sidepanelHtml.includes('Generate this lead’s pack'), 'Company workflow must not expose pack actions.');
+assert(sidepanelHtml.includes('companyWorkflowContinueV9553'), 'Continue control must remain available.');
+assert(sidepanelJs.includes("continue-final-review-queue-v9555"), 'Side panel must call the sequential queue continuation handler.');
+assert(sidepanelJs.includes("continueButton.textContent = 'Continue'"), 'Continue control must not be labeled as pack generation.');
+assert(sidepanelJs.includes('the queue pauses again after that review finishes.'), 'UI must state one-review-at-a-time pause behavior.');
+assert(backgroundJs.includes("FINAL_REVIEW_SEQUENCE_KEY_V9555"), 'Background must persist review sequence state.');
+assert(backgroundJs.includes("pauseFinalReviewSequenceV9555({ jobId, leadId: job.leadId, status: 'complete'"), 'Final completion must pause the review sequence before next dispatch.');
+assert(backgroundJs.includes("isAiClientReviewJobV82(job)"), 'Dispatcher must identify final review jobs.');
+assert(backgroundJs.includes("continue-final-review-queue-v9555"), 'Background must handle manual Continue.');
+assert(backgroundJs.includes("if (sequence.paused || runningFinalReview || finalSelected) continue;"), 'Dispatcher must allow at most one unpaused Final AI Review.');
+console.log('v9.5.5.6 sequential Final AI Review static checks passed.');

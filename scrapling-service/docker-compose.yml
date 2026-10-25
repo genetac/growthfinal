@@ -1,0 +1,39 @@
+# F-06 hardened local-container deployment for the Scrapling research service.
+#
+# Trust boundary: the service is published ONLY on host loopback and requires
+# a shared service credential (SCRAPLING_AUTH_TOKEN) that the extension must
+# also be configured with (globalThis.__GROWTH_OS_SCRAPLING_AUTH_TOKEN).
+# The server refuses to boot when a non-loopback bind has no credential.
+#
+# Resource and privilege limits (defense in depth behind the application
+# guard): no-new-privileges, all Linux capabilities dropped, bounded
+# memory/CPU/PIDs, tmpfs scratch, and no host mounts or host credentials.
+#
+# Usage:
+#   echo "SCRAPLING_AUTH_TOKEN=$(openssl rand -hex 32)" > scrapling-service/.env
+#   # configure the same value in the extension, then:
+#   docker compose -f scrapling-service/docker-compose.yml up --build
+services:
+  scrapling:
+    build:
+      context: ..
+      dockerfile: scrapling-service/Dockerfile
+    image: growth-os-scrapling:hardened
+    env_file:
+      - path: .env
+        required: true # SCRAPLING_AUTH_TOKEN must be provided; boot fails closed without it
+    environment:
+      SCRAPLING_HOST: 0.0.0.0 # inside the container namespace; exposure is governed by the loopback port mapping below
+      SCRAPLING_MAX_CONCURRENT_CRAWLS: "2"
+    ports:
+      - "127.0.0.1:8765:8765" # loopback-only publication: the service is never reachable from other hosts
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=268435456,mode=1777
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 128
+    restart: unless-stopped

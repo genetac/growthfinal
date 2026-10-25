@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "clientId": "example-restaurant",
+  "displayName": "Example Restaurant",
+  "runtime": "node",
+  "vertical": "restaurant",
+  "origin": "https://restaurant.example",
+  "designId": "restaurant-editorial",
+  "market": {"city": "Kėdainiai", "country": "Lithuania", "locale": "lt-LT", "timeZone": "Europe/Vilnius", "currency": "EUR"},
+  "modules": ["locations", "menu", "pickup", "reservations", "accounts", "email"]
+}

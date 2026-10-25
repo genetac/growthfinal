@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "packages": [
+    {
+      "target": "node-app",
+      "archiveHash": "PASS",
+      "privateDataExcluded": "PASS",
+      "seed": "PASS",
+      "firstInstall": "PASS",
+      "repeatPreservesOwnerAndKey": "PASS",
+      "sourceClassesPreserved": "PASS"
+    },
+    {
+      "target": "getspace-php",
+      "archiveHash": "PASS",
+      "privateDataExcluded": "PASS",
+      "seed": "PASS",
+      "firstInstall": "PASS",
+      "repeatPreservesOwnerAndKey": "PASS",
+      "sourceClassesPreserved": "PASS"
+    },
+    {
+      "target": "render-demo",
+      "archiveHash": "PASS",
+      "privateDataExcluded": "PASS",
+      "seed": "PASS",
+      "firstInstall": "PASS",
+      "repeatPreservesOwnerAndKey": "PASS",
+      "sourceClassesPreserved": "PASS"
+    }
+  ]
+}

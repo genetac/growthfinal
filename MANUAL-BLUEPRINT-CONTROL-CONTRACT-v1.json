@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "phase": "10E",
+  "name": "Manual Blueprint Control Center",
+  "modeVersion": "10E-v1",
+  "purpose": "Reduce the phone/operator workflow to one controlled sequence: scan, AI review, required data/setup, one Blueprint implementation action, and source-bound re-scan closure.",
+  "stages": ["scan", "ai-review", "data-setup", "implementation", "rescan"],
+  "manualLedgerStates": ["not-started", "prepared", "applied-awaiting-observation", "observed-complete", "still-missing", "blocked"],
+  "preparedPackRules": {
+    "deterministic": "Implementation and verification specifications may be prepared directly from the evidence-bound Blueprint action.",
+    "aiDraft": "AI drafts are optional and may use only the existing Internal AI Job Router when a valid Program commitment/recipe mapping exists.",
+    "manualInput": "Owner-approved or otherwise unavailable facts remain manual inputs and are never invented."
+  },
+  "closureRule": "A manual action may be labelled observed-complete only after a public http/https result is re-opened and a source-bound direct-observation evidence claim is recorded.",
+  "verificationBoundary": "Observed-complete closes the manual guidance loop only. Program completion still requires the existing independent Verification engine and Program verification receipt.",
+  "executionBoundary": "No Blueprint preparation, checkbox, manual ledger event, asset pack, AI draft or re-scan observation may approve a GrowthAction, authorize Policy, start a workflow, mutate an external system or claim a business outcome.",
+  "navigation": {
+    "primaryDossier": ["Control Center", "Blueprint", "Evidence", "Implement", "Delivery"],
+    "advancedAnalysis": ["Overview", "Market", "Search proof", "Plan", "Strategy", "Website", "90-day growth", "Authority"],
+    "primaryMobile": ["Control", "Evidence", "AI", "Business"],
+    "secondaryMobile": ["Today", "Approvals"]
+  }
+}

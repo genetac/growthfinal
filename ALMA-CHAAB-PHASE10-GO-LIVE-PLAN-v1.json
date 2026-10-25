@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "phase": "10",
+  "business": "Alma Chaab",
+  "state": "deployment-not-claimed",
+  "objective": "Move the frozen Growth OS architecture into the real hosted production loop and hand off to the existing Phase 9 exact-client activation from the phone.",
+  "steps": [
+    "Trigger Growth OS Phase 10 first live client workflow from GitHub Actions on the phone using plan or preflight first.",
+    "Run deploy only with confirm_live_mutation enabled and production environment approval granted.",
+    "The workflow delegates deployment and infrastructure certification to the existing production:launch controller; it does not execute a client GrowthAction.",
+    "After production-certified evidence exists, open the hosted Mobile Operator for Alma Chaab.",
+    "Resolve Phase 9 gates: real-client lifecycle, exact active business, approved Program/source hashes, fresh evidence, fresh Strategy Compiler decision, exact Program GrowthAction compilation, connector, Policy, outcome path.",
+    "Arm the exact live client fingerprint from the Phase 9 card.",
+    "Continue through canonical Policy/Approval/Workflow/Verification only.",
+    "Record or ingest a real booking, qualified lead or call without raw customer PII in canonical outcome receipts.",
+    "Compile the next evidence-informed Strategy Compiler decision.",
+    "Accept LOOP CLOSED / CERTIFIED only when Phase 8 + Phase 9 prove it from real records."
+  ],
+  "primaryBusinessOutcomes": ["bookings", "qualified_leads", "calls"],
+  "diagnosticsOnly": ["search_impressions", "search_ctr", "average_position", "indexed_pages", "local_pack_visibility", "verified_thematic_backlinks", "ai_answer_mention_rate", "ai_citation_rate"],
+  "noSyntheticPass": true
+}

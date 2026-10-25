@@ -1,0 +1,1 @@
+export default async function BusinessPage({params}:{params:Promise<{id:string}>}){const {id}=await params;return <><h1>Unified Dossier</h1><div className="card">Business {id}: dossier, scores, evidence boundaries, findings, and priority tasks.</div></>}

@@ -1,0 +1,72 @@
+{
+  "release": "1.0.0-rc.40.7-solutions",
+  "date": "2026-10-25",
+  "baseCommit": "bbb680a003b7602ac8464106177714f5212c62c8",
+  "catalog": {
+    "solutionAreas": 61,
+    "categories": 9,
+    "industryStarters": 12,
+    "referenceItems": 20
+  },
+  "checks": [
+    {
+      "name": "TypeScript",
+      "command": "npm run typecheck",
+      "status": "pass"
+    },
+    {
+      "name": "Full root regression",
+      "command": "node --test tests/*.test.mjs",
+      "tests": 633,
+      "passed": 631,
+      "failed": 0,
+      "skipped": 2,
+      "skipReason": "Unavailable historical bootstrap fixtures"
+    },
+    {
+      "name": "Solution catalog and Sender contracts",
+      "command": "node --test tests/solution-catalog.test.mjs",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "Client plan and presentation regression",
+      "tests": 21,
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "name": "Production build",
+      "command": "Sites build-site.mjs",
+      "status": "pass",
+      "emittedRscAssets": 28
+    },
+    {
+      "name": "Controlled browser",
+      "status": "pass",
+      "scope": [
+        "Actual React client-plan component with synthetic business and prices",
+        "61-area library, industry starter, provider choice and search",
+        "Proposed scope count and dependency updates",
+        "390px frame with no horizontal overflow"
+      ],
+      "notVerified": [
+        "Live authenticated provider account",
+        "Campaign sending/contact sync/SMS/voice",
+        "Native Windows execution",
+        "Real hardware or client delivery"
+      ]
+    }
+  ],
+  "executionNotes": [
+    "An initial broad-run status check was rejected by automatic approval review because of possible Scout/Cloudflare activity. Inspection established the packaging paths create local archives and perform no deployment. The unavailable incomplete session was not counted; a separate full Growth OS test run completed successfully."
+  ],
+  "boundaries": [
+    "A solution selection is a quote request, not installation or authorization to execute.",
+    "Source and integration readiness are distinct from a live customer deployment.",
+    "Sender verification is read-only; no contacts imported and no messages sent.",
+    "No paid provider, payment, call or client deployment executed.",
+    "Existing private hosting audience preserved.",
+    "No GitHub push performed."
+  ]
+}

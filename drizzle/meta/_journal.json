@@ -1,0 +1,524 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1784981935001,
+      "tag": "0000_nasty_proteus",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1784983200873,
+      "tag": "0001_smooth_the_stranger",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1784983580354,
+      "tag": "0002_colorful_kronos",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1785172092115,
+      "tag": "0003_worthless_vin_gonzales",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1785412302707,
+      "tag": "0004_unusual_invaders",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1785508929590,
+      "tag": "0005_exotic_polaris",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1785509221657,
+      "tag": "0006_lively_rumiko_fujikawa",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1785525976810,
+      "tag": "0007_loud_magik",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1785526141495,
+      "tag": "0008_large_nebula",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1785526186084,
+      "tag": "0009_sleepy_cloak",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1785527931690,
+      "tag": "0010_sparkling_karen_page",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1785530829687,
+      "tag": "0011_fast_cargill",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1785533656331,
+      "tag": "0012_nosy_thing",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1785570338763,
+      "tag": "0013_tiresome_cargill",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1785575751345,
+      "tag": "0014_flimsy_dormammu",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1785577822329,
+      "tag": "0015_short_ultimatum",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1785581793746,
+      "tag": "0016_living_blockbuster",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1785674765854,
+      "tag": "0017_condemned_tinkerer",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1785677667180,
+      "tag": "0018_neat_veda",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1786207151477,
+      "tag": "0019_easy_puck",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1786207152477,
+      "tag": "0020_surgical_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1786207153477,
+      "tag": "0021_business_economics_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1786207154477,
+      "tag": "0022_strategy_compiler_next_best_action",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1786207155477,
+      "tag": "0023_ai_strategy_augmentation",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1786207156477,
+      "tag": "0024_policy_autonomy",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1786207157477,
+      "tag": "0025_durable_workflow_orchestration",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1786207158477,
+      "tag": "0026_formal_verification_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1786207159477,
+      "tag": "0027_continuous_monitoring_change_detection",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1786207160477,
+      "tag": "0028_monitoring_runtime_stabilization",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1786207161477,
+      "tag": "0029_closed_loop_growth_action",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1786207162477,
+      "tag": "0030_cloudflare_native_orchestration",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "6",
+      "when": 1786207163477,
+      "tag": "0031_experiments_outcome_measurement",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "6",
+      "when": 1786207164477,
+      "tag": "0032_outcome_learning_playbook_statistics",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "6",
+      "when": 1786207165477,
+      "tag": "0033_public_api_signed_webhooks",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "6",
+      "when": 1786207166477,
+      "tag": "0034_agency_god_mode",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "6",
+      "when": 1786207167477,
+      "tag": "0035_agency_sales_pipeline",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "6",
+      "when": 1786207168477,
+      "tag": "0036_agency_order_qualification",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "6",
+      "when": 1786207169477,
+      "tag": "0037_hosted_mobile_prospect_pipeline",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "6",
+      "when": 1786207170477,
+      "tag": "0038_mobile_sales_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "6",
+      "when": 1786207171477,
+      "tag": "0039_business_outcome_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "6",
+      "when": 1786207172477,
+      "tag": "0040_resource_allocation_scenarios",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "6",
+      "when": 1786207173477,
+      "tag": "0041_ai_task_router_health",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "6",
+      "when": 1786207174477,
+      "tag": "0042_continuous_autopilot",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "6",
+      "when": 1786207175477,
+      "tag": "0043_agency_attention_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "6",
+      "when": 1786207176477,
+      "tag": "0044_production_certification",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "6",
+      "when": 1786207177477,
+      "tag": "0045_growth_program_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "6",
+      "when": 1786207178477,
+      "tag": "0046_internal_ai_job_draft_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "6",
+      "when": 1786207179477,
+      "tag": "0047_mobile_single_business_operator",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "6",
+      "when": 1786207180477,
+      "tag": "0048_program_growth_action_compilation",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "6",
+      "when": 1786207181477,
+      "tag": "0049_program_verification_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "6",
+      "when": 1786207182477,
+      "tag": "0050_real_client_closed_loop_certification",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "6",
+      "when": 1786207183477,
+      "tag": "0051_real_client_production_activation",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "6",
+      "when": 1786207184477,
+      "tag": "0052_versioned_analysis_artifacts",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "6",
+      "when": 1786207185477,
+      "tag": "0053_rc34_competitive_intelligence",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "6",
+      "when": 1786207186477,
+      "tag": "0056_rc36_operational_intelligence",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "6",
+      "when": 1786207187477,
+      "tag": "0057_rc37_source_reach_research",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "6",
+      "when": 1786207188477,
+      "tag": "0058_rc38_evidence_market_memory",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "6",
+      "when": 1786207189477,
+      "tag": "0059_rc39_experiments_learning",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "6",
+      "when": 1786207190477,
+      "tag": "0060_rc40_workspaces_artifacts",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "6",
+      "when": 1786207191477,
+      "tag": "0061_content_sales_intelligence",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "6",
+      "when": 1786207192477,
+      "tag": "0062_csi07_outreach_artifact_link",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "6",
+      "when": 1786207193477,
+      "tag": "0063_csi14_content_outcome_learning",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "6",
+      "when": 1786207194477,
+      "tag": "0064_csi15_production_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "6",
+      "when": 1786207195477,
+      "tag": "0065_verification_receipt_schema_convergence",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "6",
+      "when": 1786207196477,
+      "tag": "0066_sales_campaign_convergence",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "6",
+      "when": 1786207197477,
+      "tag": "0067_discovery_location_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "6",
+      "when": 1786207198477,
+      "tag": "0068_research_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "6",
+      "when": 1786207199477,
+      "tag": "0069_standalone_discovery",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "6",
+      "when": 1786207199478,
+      "tag": "0070_market_research_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "6",
+      "when": 1786207199479,
+      "tag": "0071_research_analysis_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "6",
+      "when": 1786207199480,
+      "tag": "0072_workspace_research_credentials",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "6",
+      "when": 1792770135056,
+      "tag": "0073_engine_integrity",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "6",
+      "when": 1792770135057,
+      "tag": "0074_canonical_scan_projection",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "6",
+      "when": 1792796400000,
+      "tag": "0075_api_recovery",
+      "breakpoints": true
+    }
+  ]
+}

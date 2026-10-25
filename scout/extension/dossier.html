@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.5, maximum-scale=5, user-scalable=yes">
+  <title>Unified Lead Dossier</title>
+  <link rel="stylesheet" href="dossier.css">
+  <link rel="stylesheet" href="mobile-zoom.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="eyebrow">LIVE LEAD DOSSIER</span><strong id="leadTitle">Loading dossier…</strong></div>
+    <div class="topbar-actions">
+      <span id="refreshState" class="refresh-state">Connecting…</span>
+      <button id="refreshBtn" class="btn btn-secondary">Refresh now</button>
+      <button id="collapseDeliverablesBtn" class="btn btn-secondary">Collapse outputs</button>
+      <button id="toggleDossierSectionsBtn" class="btn btn-secondary" type="button">Collapse all sections</button>
+      <button id="downloadHtmlBtn" class="btn btn-primary">Download HTML</button>
+      <button id="printBtn" class="btn btn-secondary">Print / Save PDF</button>
+      <a id="openHostedSaasV9620" class="btn btn-secondary dossier-hosted-link-v9620" href="http://127.0.0.1:4173/app?source=extension&amp;view=dossier" target="_blank" rel="noreferrer">Open unified dossier in OS</a>
+    </div>
+  </header>
+  <main id="app" class="app" aria-live="polite">
+    <section class="loading-card"><div class="spinner"></div><p>Loading the latest scan, workflow, and AI deliverables…</p></section>
+  </main>
+  <script src="extension-context-recovery.js"></script>
+  <script src="mobile-zoom.js"></script>
+  <script type="module" src="workspace-links.js"></script>
+  <script type="module" src="dossier.js"></script>
+</body>
+</html>

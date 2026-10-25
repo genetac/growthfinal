@@ -1,0 +1,9 @@
+{
+ "schemaVersion":1,
+ "status":"engine-integrity-implementation",
+ "primaryProduct":"Growth OS",
+ "identityConfirmationRequired":true,
+ "sourceOfTruth":"docs/current/CANONICAL-STATE.md",
+ "clientDelivery":"Generated staging source; independent build, provider, restore and launch verification required",
+ "liveCertification":"No live provider or client production certification is implied"
+}

@@ -1,0 +1,453 @@
+{
+  "artifactKind": "proposed-integration-blueprint",
+  "schemaVersion": "proposal-1.0",
+  "createdOn": "2026-10-25",
+  "baselineCatalogVersion": "2026-10-25.1",
+  "executionEnabled": false,
+  "importableByCurrentGrowthOS": false,
+  "scope": {
+    "workspaceRef": "workspace:example",
+    "businessRef": "business:example",
+    "revision": 1,
+    "approvalRef": null
+  },
+  "description": "Planning contract for future validators and adapters. No credentials or live account identifiers. All external capabilities require implementation and observed verification.",
+  "canonicalEntities": [
+    "Business",
+    "Location",
+    "Customer",
+    "Consent",
+    "Lead",
+    "Opportunity",
+    "Quote",
+    "Appointment",
+    "Resource",
+    "ProductSKU",
+    "Order",
+    "Payment",
+    "Subscription",
+    "Entitlement",
+    "StaffTask",
+    "Document",
+    "Event",
+    "Action",
+    "Receipt",
+    "Outcome"
+  ],
+  "guards": [
+    "business_scope",
+    "capability_supported",
+    "account_bound",
+    "mapping_approved",
+    "purpose_allowed",
+    "fresh_permission",
+    "approved_budget",
+    "approved_content_and_audience",
+    "marketing_consent_and_suppression",
+    "standing_policy_or_action_approval"
+  ],
+  "connections": [
+    {
+      "id": "sender-client",
+      "provider": "sender",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "sender.groups.read",
+        "sender.subscriber.upsert",
+        "sender.campaign.submit",
+        "sender.suppression.observe"
+      ],
+      "liveVerified": false,
+      "webhookPlanCheckRequired": true,
+      "baselineCodeScope": "workspace-administrator read-only check; per-business account binding proposed"
+    },
+    {
+      "id": "crm-client",
+      "provider": "to-be-selected",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "crm.contact.upsert",
+        "crm.task.create"
+      ],
+      "liveVerified": false
+    },
+    {
+      "id": "calendar-client",
+      "provider": "to-be-selected",
+      "businessRef": "business:example",
+      "bindingState": "unbound",
+      "vaultReference": null,
+      "existingCapability": [],
+      "proposedCapabilities": [
+        "calendar.availability.read",
+        "calendar.booking.create",
+        "calendar.booking.reconcile"
+      ],
+      "liveVerified": false
+    }
+  ],
+  "workflows": [
+    {
+      "id": "enquiry-to-staff-handoff",
+      "version": 1,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "lead.received",
+      "purpose": "service-enquiry",
+      "steps": [
+        {
+          "id": "validate",
+          "capability": "growth.input.validate",
+          "connectionRef": null,
+          "after": [],
+          "guards": [
+            "business_scope"
+          ],
+          "effect": "internal-validation",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "upsert-contact",
+          "capability": "crm.contact.upsert",
+          "connectionRef": "crm-client",
+          "after": [
+            "validate"
+          ],
+          "guards": [
+            "business_scope",
+            "account_bound",
+            "mapping_approved",
+            "purpose_allowed",
+            "fresh_permission",
+            "standing_policy_or_action_approval",
+            "capability_supported"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "assign-staff",
+          "capability": "crm.task.create",
+          "connectionRef": "crm-client",
+          "after": [
+            "upsert-contact"
+          ],
+          "guards": [
+            "business_scope",
+            "account_bound",
+            "fresh_permission",
+            "standing_policy_or_action_approval",
+            "capability_supported",
+            "purpose_allowed",
+            "mapping_approved"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptance": [
+        "Duplicate intake creates one contact/task effect",
+        "CRM outage retains the same action key",
+        "No marketing subscription without separate permission",
+        "Staff acknowledgement is visible"
+      ]
+    },
+    {
+      "id": "approved-sender-campaign",
+      "version": 1,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "campaign.approved",
+      "purpose": "opted-in-marketing",
+      "steps": [
+        {
+          "id": "build-audience",
+          "capability": "growth.audience.prepare",
+          "connectionRef": null,
+          "after": [],
+          "guards": [
+            "business_scope",
+            "marketing_consent_and_suppression",
+            "approved_content_and_audience"
+          ],
+          "effect": "internal-proposal",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "sync-eligible",
+          "capability": "sender.subscriber.upsert",
+          "connectionRef": "sender-client",
+          "after": [
+            "build-audience"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "mapping_approved",
+            "marketing_consent_and_suppression",
+            "approved_budget",
+            "standing_policy_or_action_approval",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "submit-campaign",
+          "capability": "sender.campaign.submit",
+          "connectionRef": "sender-client",
+          "after": [
+            "sync-eligible"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "fresh_permission",
+            "marketing_consent_and_suppression",
+            "approved_content_and_audience",
+            "approved_budget",
+            "standing_policy_or_action_approval",
+            "purpose_allowed",
+            "mapping_approved"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "reconcile-suppression",
+          "capability": "sender.suppression.observe",
+          "connectionRef": "sender-client",
+          "after": [
+            "submit-campaign"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "effect": "proposed-read",
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptance": [
+        "Unsubscribe prevents queued/retried sends",
+        "Audience stays within one business",
+        "Unknown provider outcome is reconciled before retry",
+        "Unsupported delivery information remains unknown",
+        "Selected account supports the required callback/suppression path"
+      ]
+    },
+    {
+      "id": "assistant-booking-handoff",
+      "version": 1,
+      "enabled": false,
+      "businessRef": "business:example",
+      "trigger": "appointment.requested",
+      "purpose": "customer-booking",
+      "steps": [
+        {
+          "id": "prepare-request",
+          "capability": "growth.ai.booking-proposal",
+          "connectionRef": null,
+          "after": [],
+          "guards": [
+            "business_scope",
+            "purpose_allowed"
+          ],
+          "effect": "internal-proposal",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "read-availability",
+          "capability": "calendar.availability.read",
+          "connectionRef": "calendar-client",
+          "after": [
+            "prepare-request"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "fresh_permission",
+            "purpose_allowed"
+          ],
+          "effect": "proposed-read",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "customer-accepts",
+          "capability": "growth.approval.customer-slot",
+          "connectionRef": null,
+          "after": [
+            "read-availability"
+          ],
+          "guards": [
+            "business_scope"
+          ],
+          "effect": "human-confirmation",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "reserve-slot",
+          "capability": "calendar.booking.create",
+          "connectionRef": "calendar-client",
+          "after": [
+            "customer-accepts"
+          ],
+          "guards": [
+            "business_scope",
+            "capability_supported",
+            "account_bound",
+            "mapping_approved",
+            "fresh_permission",
+            "standing_policy_or_action_approval",
+            "purpose_allowed"
+          ],
+          "effect": "proposed-write",
+          "implementationState": "proposed"
+        },
+        {
+          "id": "reconcile-booking",
+          "capability": "calendar.booking.reconcile",
+          "connectionRef": "calendar-client",
+          "after": [
+            "reserve-slot"
+          ],
+          "guards": [
+            "business_scope",
+            "account_bound",
+            "capability_supported",
+            "purpose_allowed",
+            "fresh_permission"
+          ],
+          "effect": "proposed-read",
+          "implementationState": "proposed"
+        }
+      ],
+      "acceptance": [
+        "Capacity/time-zone rules pass",
+        "Concurrent booking cannot create a false confirmation",
+        "Lost acknowledgement reconciles the same booking",
+        "Unresolved case reaches a staffed queue"
+      ]
+    }
+  ],
+  "actionContract": {
+    "requiredReferences": [
+      "workspaceId",
+      "businessId",
+      "workflowDefinitionVersion",
+      "workflowRunId",
+      "stepId",
+      "connectionId",
+      "subjectId",
+      "purpose",
+      "inputDigest",
+      "permissionOrConsentRef",
+      "approvalOrStandingPolicyRef",
+      "budgetReservationRef",
+      "idempotencyKey",
+      "expiresAt"
+    ],
+    "dispatchPolicy": {
+      "durablyRecordBeforeDispatch": true,
+      "recheckPermissionAndSuppression": true,
+      "attemptLimit": 3,
+      "backoff": "bounded-provider-specific",
+      "unknownOutcome": "pause-and-reconcile",
+      "retryWithoutProviderIdempotencyOrReconciliation": false
+    }
+  },
+  "receiptContract": {
+    "states": [
+      "recorded",
+      "dispatched",
+      "accepted",
+      "confirmed",
+      "failed",
+      "uncertain",
+      "cancelled"
+    ],
+    "acceptedImpliesDelivered": false,
+    "requiredEvidence": [
+      "actionId",
+      "providerReferenceIfAvailable",
+      "observedAt",
+      "supportedOutcome",
+      "sourceOfVerification"
+    ],
+    "callbackDedupe": "connectionRef + providerEventId",
+    "ordering": "provider version or authoritative reconciliation; never timestamp alone"
+  },
+  "aiContract": {
+    "taskFamilies": [
+      "extraction",
+      "classification",
+      "grounded-drafting",
+      "translation",
+      "visual-checks",
+      "code-proposal",
+      "conversation"
+    ],
+    "providerCredentialsVisibleToModel": false,
+    "outputValidationRequired": true,
+    "directUnmediatedExternalWritesAllowed": false,
+    "fallbackDataPolicy": "preserve approved data routing and retention"
+  },
+  "budgetPolicy": {
+    "executionRequiresApprovedCap": true,
+    "currency": null,
+    "monthlyCapMinorUnits": null,
+    "measureSeparately": [
+      "implementation",
+      "provider-subscription",
+      "messages",
+      "call-minutes",
+      "ai-usage",
+      "transactions",
+      "hardware",
+      "hosting",
+      "support"
+    ],
+    "unconfiguredBudgetBehavior": "external-dispatch-disabled"
+  },
+  "readinessStates": [
+    "proposed",
+    "scoped",
+    "adapter-implemented",
+    "account-configured",
+    "mapping-approved",
+    "sandbox-passed",
+    "live-verified",
+    "degraded",
+    "paused",
+    "needs-attention"
+  ],
+  "uiContract": {
+    "authoritativeState": "saved manifest + persisted run/receipt read model",
+    "separateProgress": [
+      "research-coverage",
+      "integration-readiness",
+      "delivery-progress"
+    ],
+    "visualConnectionImpliesExecutable": false,
+    "clientDefault": "plain-language summary and next action"
+  },
+  "sources": [
+    "https://docs.stripe.com/webhooks",
+    "https://api.sender.net/account-webhooks/create-webhook/",
+    "https://docs.n8n.io/n8n-community-license/community-license/license-faq",
+    "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html"
+  ]
+}

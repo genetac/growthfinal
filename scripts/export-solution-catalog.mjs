@@ -1,0 +1,12 @@
+import {writeFileSync} from 'node:fs';
+import {solutions,solutionGroups,solutionProviders,industryStarters,referenceSolutionMap,compileSolutionScope,solutionCatalogVersion} from '../lib/solution-catalog.ts';
+const cell=value=>String(value).replaceAll('|','/').replaceAll('\n',' ');
+let md=`# Growth OS — all-in-one solutions catalog\n\nCatalog ${solutionCatalogVersion}. ${solutions.length} solution areas; ${solutionGroups.length} categories; ${industryStarters.length} industry starters.\n\nSelection proposes scope. A source record, provider API or managed service is not a verified client deployment. Implementation, subscriptions, usage, hardware and support require a reviewed quote.\n\n`;
+for(const [id,title] of solutionGroups){md+=`## ${title}\n\n| Solution | Intended value | Current delivery path | Acceptance gate |\n| --- | --- | --- | --- |\n`;for(const row of solutions.filter(item=>item.group===id)){const status=compileSolutionScope([row.id]).find(item=>item.id===row.id).readiness;md+=`| ${cell(row.title)} | ${cell(row.outcome)} | ${cell(status)} | ${cell(row.acceptance)} |\n`;}md+='\n';}
+md+='## Industry starter ideas\n\n';for(const row of industryStarters)md+=`- **${row.label}:** ${row.ids.map(id=>solutions.find(item=>item.id===id).title).join('; ')}.\n`;
+md+='\n## Coverage of the supplied reference\n\nThe functional rows below are mapped; its headline and prices are not adopted.\n\n| Reference item | Growth OS scope areas |\n| --- | --- |\n';for(const [title,ids] of referenceSolutionMap)md+=`| ${cell(title)} | ${ids.map(id=>solutions.find(row=>row.id===id).title).join('; ')} |\n`;
+md+='\n## Proposed providers\n\n';for(const row of solutionProviders)md+=`### ${row.name}\n\n${row.status}\n\n${row.cost}\n\nDocumentation: ${row.docs}\n\n`;
+md+='## What to implement next\n\nBind priced service packages to included scope; implement Sender per-business audiences, consent and campaign outbox; pilot booking/voice; then CRM/POS/accounting, memberships and access hardware. See ALL-IN-ONE-IMPLEMENTATION.md for gates and operating requirements.\n';
+writeFileSync('docs/current/ALL-IN-ONE-CATALOG.md',md);
+writeFileSync('docs/current/ALL-IN-ONE-CATALOG.json',JSON.stringify({version:solutionCatalogVersion,solutions,providers:solutionProviders,industries:industryStarters.map(({match,...row})=>row),referenceCoverage:referenceSolutionMap},null,2)+'\n');
+console.log(JSON.stringify({solutions:solutions.length,categories:solutionGroups.length,industryStarters:industryStarters.length,referenceItems:referenceSolutionMap.length}));

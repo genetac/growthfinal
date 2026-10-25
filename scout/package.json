@@ -1,0 +1,15 @@
+{
+  "name": "growth-os-scout",
+  "version": "1.50.2",
+  "private": true,
+  "description": "Growth OS Scout \u2014 Chrome MV3 extension for local SEO & GEO research. Standalone product home: build, validate, and distribute Scout on its own.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "node sync-extension.mjs",
+    "clean": "node -e \"import('node:fs').then((fs)=>fs.rmSync('dist',{recursive:true,force:true}))\""
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

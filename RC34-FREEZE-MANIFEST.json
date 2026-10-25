@@ -1,0 +1,43 @@
+{
+  "release": "1.0.0-rc.34-competitive-intelligence-engine",
+  "scoutVersion": "1.50.0",
+  "extensionRuntimeVersion": "9.67.0.0",
+  "schema": "RC34 additive v4 mirror + existing v3 compatibility",
+  "tests": {
+    "rc34": "PASS",
+    "rc31_rc32_rc33_targeted": "PASS",
+    "python_compile": "PASS",
+    "node_check_background": "PASS"
+  },
+  "files": {
+    "scout-check-registry.js": "64836729d5927c57b3026e72e5086c0a608294c76126e7e11f91989abb0adf6b",
+    "scout-site-observation.js": "1e6ca778f310af076ea23fffb371ee79406073f3e74372c359c47af799fb9b52",
+    "scout-audit-engine.js": "d6bdb67fb75a0ee2b043afbcb5755b26bf6b3a0405f5ff962b360200bfcfed08",
+    "scout-keyword-engine.js": "50723e43ea70832635a9a9d3e7e62752d2bc8336f5e84a89a61284f25d7ac438",
+    "scout-competitor-map.js": "378edb3caba7c50c49cccc1e7ad243c390de4ac772ec61c214b359d53e7d7d97",
+    "scout-architecture-compiler.js": "300fc50b4d7a0c12d83f6337558e36bde6aa5dc0dfbaf786659712df9028f678",
+    "scout-authority-model.js": "4d03ac0c7b94119a0e6ecccca757fcd21c8fcb3a64cc17899ab0736161d29d14",
+    "scout-opportunity-queue.js": "410112be879d7c34fa2458e49667009268632ee6c1c0145424407b2575fd3782",
+    "scout-program-compiler.js": "c5f84f7db128f2eec31e9440dc20eea0a875fdd8b614b933d14ff8e12092a9d5",
+    "scout-implementation-compiler.js": "c4c5ec2278d8d10f0c1d9f0ecb7c04e50d555fe42e5954b7745f768f92560d41",
+    "scout-verification-engine.js": "5481e24a52a4d997841099532f1d0fca60eb0ea928eb710e2936cdc506df5c8a",
+    "scout-provider-catalog.js": "8f40540364876032c3e1c83177cc1ceaecd930b7db78500b10c4602b725b7b98",
+    "scout-provider-sync.js": "dd6c40dd3f2f6f5ab019db887feed207a6e6d104153752b48efa076845018c73",
+    "scout-system-contract-v4.js": "160c19da9dcb9953770acb9a8e840242461688536586bd29b062f02d1cde5181",
+    "scout-rc34-engine.js": "f54ff4d8855a76bd6b91682f9a4ad0ea9077cdfe254a719054b709b913ab7715",
+    "providers/google-search-console.js": "266d5278fbbfcc2782414c07dc5a25ae2b5c3d8979e0758b8db3fe92945d598c",
+    "providers/dataforseo.js": "d9019154f0fb78b681e683f1f4a8355e69e45b49e5785100a660fb54c1753e61",
+    "providers/ahrefs.js": "a606f80cb7c6252445042daa3162ea43aae53c4248fa06b6821438347c2c30d4",
+    "providers/semrush.js": "2ecf565687d4615442fb3a4a8be79b784d2af3496cce5c978b6d1665a693d4e1",
+    "providers/google-business-profile.js": "5c2b48b6afc222ac74958913988cda623a296d7a7f98c77b478a6b2b480db831",
+    "providers/pagespeed-crux.js": "ebde96935ecd9d8892bbbeb68fd7d135433b4519f2461e419dbad4cfe4a710c7",
+    "providers/brightlocal.js": "b132a9b112522aec7aabc6b134b5802eabda01d2b22169f5b7fc52538a11774c",
+    "drizzle/0053_rc34_competitive_intelligence.sql": "31ba1c0394739d96700b9c7f28026c8f4123276dfb247966ca3af930c87353b4",
+    "docs/current/RELEASE-NOTES-v1.0.0-rc.34-competitive-intelligence-engine.md": "ad9f7fd6afdbd3fde1a4427d962e637d64f8bc257ccc6b29c2a6f39c3f01fd75",
+    "docs/current/RC34-CONTRACT-MANIFEST.md": "d49a6e7ca14659dd1536661a7e94186f053f94a7d8938f2846019445086154b5",
+    "tests/rc34-closed-loop.test.mjs": "3130ceefe93cf6ecec404683bd045ef32736a8456598b82dcb3361e9d5238053",
+    "tests/rc34-engine-contracts.test.mjs": "169abc3e8c6f0b6d282307f1f3604275158ecc41fc4701e0ed6e222dcd7c7a88",
+    "tests/rc34-provider-program.test.mjs": "76f0cc58891f69ed5bf09aa505cd6ebb6eb7426824515dcaced47b0c8c048663",
+    "tests/rc34-spec-conformance.test.mjs": "51587d993653e39dede3a534c6a33b6df2370b19ba9cde7a1fc744560119ee40"
+  }
+}

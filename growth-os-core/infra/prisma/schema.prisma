@@ -1,0 +1,173 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+enum UserRole { ADMIN MEMBER VIEWER }
+enum ScanStatus { QUEUED RUNNING COMPLETED FAILED CANCELLED }
+enum TaskStatus { PENDING IN_PROGRESS COMPLETED SKIPPED }
+
+model Tenant {
+  id String @id @default(uuid())
+  name String
+  plan String @default("starter")
+  stripeId String? @unique
+  settings Json @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  users User[]
+  businesses Business[]
+}
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  tenantId String
+  role UserRole @default(MEMBER)
+  authProvider String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
+  @@index([tenantId])
+}
+model Business {
+  id String @id @default(uuid())
+  tenantId String
+  name String
+  address String?
+  phone String?
+  website String?
+  mapsKey String?
+  category String?
+  city String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tenant Tenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
+  scans Scan[]
+  findings Finding[]
+  tasks Task[]
+  artifacts Artifact[]
+  reviews Review[]
+  workflows Workflow[]
+  @@unique([tenantId,mapsKey])
+  @@index([tenantId])
+}
+model Scan {
+  id String @id @default(uuid())
+  tenantId String
+  businessId String
+  status ScanStatus @default(QUEUED)
+  version String
+  startedAt DateTime?
+  completedAt DateTime?
+  createdAt DateTime @default(now())
+  business Business @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  evidence Evidence[]
+  bundles EvidenceBundle[]
+  @@index([tenantId,businessId])
+}
+model Evidence {
+  id String @id @default(uuid())
+  tenantId String
+  businessId String
+  scanId String
+  type String
+  state String
+  sourceUrl String?
+  payload Json
+  payloadSha256 String
+  capturedAt DateTime
+  scan Scan @relation(fields:[scanId],references:[id],onDelete:Cascade)
+  @@index([tenantId,businessId,scanId])
+}
+model EvidenceBundle {
+  id String @id @default(uuid())
+  tenantId String
+  businessId String
+  scanId String
+  sha256 String
+  payload Json
+  lockedAt DateTime
+  scan Scan @relation(fields:[scanId],references:[id],onDelete:Cascade)
+  reviews Review[]
+  @@index([tenantId,businessId,scanId])
+}
+model Finding {
+  id String @id @default(uuid())
+  tenantId String
+  businessId String
+  category String
+  severity String
+  title String
+  payload Json
+  completed Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  business Business @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  @@index([tenantId,businessId])
+}
+model Task {
+  id String @id @default(uuid())
+  tenantId String
+  businessId String
+  findingId String?
+  category String
+  priority String
+  status TaskStatus @default(PENDING)
+  assignee String?
+  dueDate DateTime?
+  payload Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  business Business @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  @@index([tenantId,businessId,status])
+}
+model AIGeneration {
+  id String @id @default(uuid())
+  tenantId String
+  businessId String
+  type String
+  status String
+  provider String
+  model String?
+  result Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([tenantId,businessId,status])
+}
+model Artifact {
+  id String @id @default(uuid())
+  tenantId String
+  businessId String
+  type String
+  format String
+  payload Json
+  createdAt DateTime @default(now())
+  business Business @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  @@index([tenantId,businessId])
+}
+model Review {
+  id String @id @default(uuid())
+  tenantId String
+  businessId String
+  evidenceBundleId String
+  headline String
+  summary String
+  content Json
+  status String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  business Business @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  evidenceBundle EvidenceBundle @relation(fields:[evidenceBundleId],references:[id],onDelete:Restrict)
+  @@index([tenantId,businessId])
+}
+model Workflow {
+  id String @id @default(uuid())
+  tenantId String
+  businessId String
+  stage String
+  owner String?
+  nextAction String?
+  notes String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  business Business @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  @@index([tenantId,businessId])
+}

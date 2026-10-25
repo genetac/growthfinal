@@ -1,0 +1,82 @@
+{
+  "release": "1.0.0-rc.40.6-client-plans",
+  "date": "2026-10-25",
+  "baseCommit": "ca7a5a36d00792a898a948fb806697255dc75b87",
+  "checks": [
+    {
+      "name": "TypeScript",
+      "command": "npm run typecheck",
+      "status": "pass"
+    },
+    {
+      "name": "Focused regression",
+      "tests": 90,
+      "passed": 90,
+      "failed": 0
+    },
+    {
+      "name": "Full root MJS regression",
+      "command": "node --test tests/*.test.mjs",
+      "tests": 626,
+      "passed": 624,
+      "failed": 0,
+      "skipped": 2,
+      "skipReason": "Unavailable historical bootstrap fixtures; no replacement captures invented."
+    },
+    {
+      "name": "Client plan fault verification",
+      "command": "node --test tests/client-plan-experience.test.mjs",
+      "passed": 13,
+      "failed": 0,
+      "includes": [
+        "atomic inbox rollback",
+        "concurrent idempotent submissions",
+        "downstream qualification failure still acknowledges durable request",
+        "authenticated installer redirect rejects unsafe/unconfigured targets"
+      ]
+    },
+    {
+      "name": "Production build",
+      "command": "Sites build-site.mjs",
+      "status": "pass",
+      "emittedRscAssets": 28
+    },
+    {
+      "name": "Scout derived source",
+      "status": "pass",
+      "note": "Version metadata synchronized; Scout feature work deferred."
+    },
+    {
+      "name": "Controlled browser",
+      "status": "pass",
+      "scope": [
+        "actual React client plan with synthetic data",
+        "390px mobile layout",
+        "collapsed sections",
+        "cart updates",
+        "standalone HTML cart",
+        "JSON download leaves original page open"
+      ],
+      "excluded": [
+        "real client submission through hosted authentication",
+        "live Maps discovery",
+        "provider APIs",
+        "Windows runtime"
+      ]
+    }
+  ],
+  "boundaries": [
+    "Hosting stays owner-private.",
+    "No GitHub push performed.",
+    "No payment or external email/SMS was executed.",
+    "One-hour contact wording is a target.",
+    "Keywords are ideas unless measured by a connected source.",
+    "Node/PHP client kits remain at rc40.5 retained versions.",
+    "Prior audit and live-provider release gates remain open."
+  ],
+  "packaging": {
+    "sourceRepository": "Installer archive excluded from Git and hosted assets",
+    "download": "Owner-private release destination through authenticated app redirect",
+    "buildRevalidatedAfterRecovery": true
+  }
+}

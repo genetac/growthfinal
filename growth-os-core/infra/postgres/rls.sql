@@ -1,0 +1,50 @@
+-- Production RLS blueprint. Application sessions must set app.tenant_id.
+ALTER TABLE "Business" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Scan" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Evidence" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "EvidenceBundle" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Finding" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Task" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "AIGeneration" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Artifact" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Review" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Workflow" ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY tenant_business ON "Business" USING ("tenantId" = current_setting('app.tenant_id', true));
+CREATE POLICY tenant_scan ON "Scan" USING ("tenantId" = current_setting('app.tenant_id', true));
+CREATE POLICY tenant_evidence ON "Evidence" USING ("tenantId" = current_setting('app.tenant_id', true));
+CREATE POLICY tenant_bundle ON "EvidenceBundle" USING ("tenantId" = current_setting('app.tenant_id', true));
+CREATE POLICY tenant_finding ON "Finding" USING ("tenantId" = current_setting('app.tenant_id', true));
+CREATE POLICY tenant_task ON "Task" USING ("tenantId" = current_setting('app.tenant_id', true));
+CREATE POLICY tenant_ai ON "AIGeneration" USING ("tenantId" = current_setting('app.tenant_id', true));
+CREATE POLICY tenant_artifact ON "Artifact" USING ("tenantId" = current_setting('app.tenant_id', true));
+CREATE POLICY tenant_review ON "Review" USING ("tenantId" = current_setting('app.tenant_id', true));
+CREATE POLICY tenant_workflow ON "Workflow" USING ("tenantId" = current_setting('app.tenant_id', true));
+
+-- RC34 tenant-scoped competitive-intelligence tables. app.tenant_id is the workspace/tenant boundary.
+ALTER TABLE site_observations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE audit_findings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE keyword_clusters ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cluster_coverage ENABLE ROW LEVEL SECURITY;
+ALTER TABLE competitor_profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE architecture_proposals ENABLE ROW LEVEL SECURITY;
+ALTER TABLE link_edges ENABLE ROW LEVEL SECURITY;
+ALTER TABLE authority_candidates ENABLE ROW LEVEL SECURITY;
+ALTER TABLE opportunities ENABLE ROW LEVEL SECURITY;
+ALTER TABLE program_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE implementation_packages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE verification_receipts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE provider_syncs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY rc34_site_observations_tenant ON site_observations USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_audit_findings_tenant ON audit_findings USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_keyword_clusters_tenant ON keyword_clusters USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_cluster_coverage_tenant ON cluster_coverage USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_competitor_profiles_tenant ON competitor_profiles USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_architecture_proposals_tenant ON architecture_proposals USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_link_edges_tenant ON link_edges USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_authority_candidates_tenant ON authority_candidates USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_opportunities_tenant ON opportunities USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_program_items_tenant ON program_items USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_implementation_packages_tenant ON implementation_packages USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_verification_receipts_tenant ON verification_receipts USING (workspace_id = current_setting('app.tenant_id', true));
+CREATE POLICY rc34_provider_syncs_tenant ON provider_syncs USING (workspace_id = current_setting('app.tenant_id', true));

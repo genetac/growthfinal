@@ -1,0 +1,24 @@
+{
+  "status": "ARTIFACT_CONSISTENCY_PASS",
+  "blueprintVersion": "proposal-2.0",
+  "disabledWorkflows": 8,
+  "unboundConnections": 7,
+  "sourcePolicies": 7,
+  "plannedNotRunScenarios": 84,
+  "negativeIntegrityProbesRejected": 10,
+  "probeNames": [
+    "enabled workflow",
+    "missing external scope guard",
+    "workflow cycle",
+    "foreign business binding",
+    "false live verification",
+    "unknown source policy",
+    "broken score weights",
+    "unexecuted scenario marked passed",
+    "restricted public API data",
+    "suppression reset"
+  ],
+  "productStressTestsExecuted": 0,
+  "liveProviderActionsExecuted": 0,
+  "limits": "Artifact consistency only. Does not validate current app implementation, provider support or production readiness."
+}

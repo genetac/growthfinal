@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "name": "Growth Program ↔ Opportunity Bridge",
+  "mode": "deterministic-derived-planning",
+  "defaultStaleAfterDays": 35,
+  "minimumAlignmentScore": 60,
+  "inputs": [
+    "approved Growth Program",
+    "latest persisted canonical Strategy Compiler run",
+    "canonical evidence references"
+  ],
+  "outputs": [
+    "opportunity-to-commitment bindings",
+    "unscoped opportunities",
+    "evidence-bound observed opportunity signals",
+    "opportunity-aware dynamic execution windows"
+  ],
+  "rules": {
+    "canonicalOpportunityEvidenceOnly": true,
+    "aiCannotTriggerOpportunity": true,
+    "approvedProgramScopeImmutable": true,
+    "unscopedOpportunityDoesNotCreateCommitment": true,
+    "staleOpportunityDoesNotReprioritize": true,
+    "businessOutcomePriorityRemainsPrimary": true,
+    "directExecutionForbidden": true
+  },
+  "nextExecutionBoundary": "Program commitment + canonical opportunity must still compile into the existing canonical GrowthAction before Policy/Approval/Workflow execution can occur."
+}

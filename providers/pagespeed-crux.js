@@ -1,0 +1,1 @@
+(() => {'use strict'; const plan=url=>({provider:'pagespeed-crux',url,fields:['lcp','inp','cls','labOpportunities'],readOnly:true}); globalThis.ScoutPageSpeedCruxAdapterV3400=Object.freeze({plan});})();

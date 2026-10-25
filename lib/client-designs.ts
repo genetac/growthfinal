@@ -1,0 +1,1 @@
+export const clientDesigns=[{id:'calm-local',name:'Calm local',accent:'#326351',background:'#f6f4ee'},{id:'bold-hospitality',name:'Bold hospitality',accent:'#90432f',background:'#f6efe4'},{id:'editorial-service',name:'Editorial service',accent:'#284d81',background:'#f1f4f8'}];

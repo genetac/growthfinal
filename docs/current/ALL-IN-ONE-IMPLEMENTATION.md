@@ -1,0 +1,86 @@
+# Growth OS rc40.7 — a business solutions platform
+
+25 October 2026. The product now has a shared, typed library of 61 solution areas across nine categories and 12 industry starter sets. The library covers every functional row in the supplied gym implementation reference. The reference prices and headline deal value are not used as pricing evidence or imported into the service catalog.
+
+## The product model
+
+Growth OS owns the confirmed business profile, research, proposed scope, selected providers, commercial estimate, approval history and delivery evidence. Specialist providers can supply messaging, payments, scheduling, CRM, POS and other operational systems. Each implementation still needs the client's permissions, appropriate account plan, data mapping and acceptance tests.
+
+Clients select outcomes in **Dossier → Explore business solutions**. They can search, browse nine categories, choose an industry starter, select up to 24 explicit areas and propose providers. Required scope dependencies are added to the review automatically. Those dependencies are planning requirements; they do not connect accounts or execute work. A gym's membership selection cannot silently activate the restaurant checkout backend.
+
+The proposed areas, dependencies and provider preferences appear in the 90-day plan, JSON/HTML presentation and agency request record. The client can download their current choices rather than only the original operator snapshot. Confirmation remains tied to the exact business and snapshot, with server-validated solution/provider pairs and server-calculated service prices. Changing scope under the same submitted operation key is rejected rather than overwriting an earlier request.
+
+**Source available**, **engine source**, **integration project** and **managed service** are different readiness states. None is a claim of a live, verified customer deployment. Vendor documentation and dated checks support feasibility, not a promise that every vendor plan, country or existing installation is compatible.
+
+The 90-day presentation is a proposed sequence. A large ERP, multi-location rollout, mobile app or hardware project requires its own schedule and statement of work; selection in this interface is not a 90-day delivery guarantee.
+
+## Sender implementation
+
+Settings now includes encrypted, workspace-specific Sender credentials and a read-only account test. It calls only `GET https://api.sender.net/v2/groups?page=1&limit=1`. The endpoint is fixed, redirects are not followed, the response is bounded, and no returned group/contact information is exposed or imported. Errors do not reflect upstream account details or tokens. Restricted business-scoped team members cannot manage or test this workspace-wide account. Sender credentials cannot fall back to a shared deployment token.
+
+Sender's published pricing currently includes a branded free email tier with 2,500 subscribers and 15,000 emails a month. SMS plan eligibility and credit charges are separate. The UI records the check date and links to the current official terms. Live credentials were not used during development.
+
+This release does not implement campaign sends, contact sync, SMS execution or marketing workflows. Before enabling them, implement per-business audience routing, permission evidence, suppression/unsubscribe synchronization, frequency and quiet-hour rules, approved content, usage caps, an outbox, delivery callbacks, duplicate protection and a human escalation path. A workspace account check is not sufficient authorization to contact a client's audience.
+
+## Commercial structure
+
+Keep three commercial layers visible:
+
+1. **Implementation:** discovery, configuration, migration, integration, testing and training, with clear deliverables and exclusions.
+2. **Provider and infrastructure charges:** subscriptions, seats, phone numbers, messages, AI tokens/minutes, transactions, devices, hosting and storage. Confirm current terms for the client's country and account plan.
+3. **Managed operation:** agreed support hours, monitoring, backups, updates, reporting and improvement work. State response targets, capacity and escalation explicitly.
+
+Only active, publicly orderable services from the agency's real catalog produce price totals. Broader solution requests remain quote-required unless their deliverables are explicitly included. The system does not add fictional prices, label unpriced work free, or treat the screenshot as a benchmark for what a client should pay.
+
+Useful service families are a researched website foundation, acquisition and conversion, sales and customer relationships, operational systems, retention and communications, and managed operation. A particular client should receive a coherent subset with one accountable delivery owner, rather than an indiscriminate list of everything available.
+
+## Integration contract for the next implementation
+
+Every executable adapter should declare capability, provider API/version, required scopes, business-level identity, consent/purpose, input/output schema, data authority, costs, budgets, event IDs, deduplication, retry/uncertainty handling, callback verification, human approval, acceptance tests, monitoring and rollback. Provider and implementation readiness must be recorded separately from credentials being configured.
+
+Keep the existing Node/PHP client-runtime support matrix. Generic bookings, membership billing, payroll, door access and mobile apps need their own implementations. Restaurant reservations and checkout cannot be relabelled to cover those workflows. The engine's agency CRM/proposal code also needs explicit client adaptation before selling it as a client's own CRM.
+
+## Next implementation sequence
+
+| Priority | Delivery | Completion gate |
+| --- | --- | --- |
+| 1 | Bind priced services to included solution areas, backend modules, page limits and explicit exclusions | Changing a bundle updates scope and estimate together; custom work remains quote-required |
+| 2 | Sender permissioned audience sync, campaign drafts, suppression, outbox and receipts | Per-business isolation, opt-out replay, consent checks, budgets and approved test audience pass |
+| 3 | Generic booking and inbound voice/chat pilot | Resource/time-zone/capacity tests, verified language behavior, staff transfer and outage fallback pass |
+| 4 | CRM, accounting/POS and inventory adapter pilot | Owner-approved mapping, licensing/API access, reconciliation, refunds and restore pass |
+| 5 | Fitness memberships, classes, member app and physical access | Billing entitlements, cancellations, device compatibility, offline/safety review and staged rollout pass |
+| 6 | Ongoing managed service and broader SaaS access | Staffed support, usage reconciliation, incident ownership, restore drill and tenant lifecycle pass |
+
+Country-specific payroll, fiscal POS, sensitive health/HR data and physical access require specialist review of the actual implementation. Do not advertise a country, safety or compliance certification on the basis of a catalog entry.
+
+## Use and local launch
+
+The hosted workspace retains its private audience. Configure an agency catalog before issuing priced client order links. Open a business dossier, expand **Explore business solutions**, choose a starter or individual areas, choose proposed providers, then save. Reissue a client link when changing its saved operator plan. Client-side adjustments are recorded when the service request is confirmed; an offline file cannot send a request.
+
+For local use, extract the rc40.7 ZIP, enter the folder containing `package.json`, then run these lines separately in regular PowerShell:
+
+```powershell
+npm.cmd ci
+npx.cmd playwright install chromium
+npm.cmd run local:start
+```
+
+Keep the terminal open and use the printed URL. Preserve the previous local workspace and take a backup before restoring its database, configuration or encrypted key into a new folder. Scout and Google Places remain optional for standalone browser collection. Hosted Maps research still needs a reachable configured collector or supported provider.
+
+## Sources and verification boundaries
+
+The accompanying `ALL-IN-ONE-CATALOG.md` is generated from the same definitions used by the app. `SOLUTIONS-VERIFICATION.json` records the executed checks. Controlled tests and synthetic browser previews do not certify live vendor accounts, messages, a Windows installation, a hardware rollout or a real client deployment. Earlier open security/operations audit gates remain applicable.
+
+Official provider references checked on 25 October 2026:
+
+- Sender pricing: https://www.sender.net/pricing/
+- Sender API and group list: https://api.sender.net/ and https://api.sender.net/groups/list-all/
+- Twilio Voice: https://www.twilio.com/docs/voice/api
+- Stripe subscriptions: https://docs.stripe.com/billing/subscriptions/overview
+- Cal.com API: https://cal.com/docs/api-reference/v2/introduction
+- HubSpot API: https://developers.hubspot.com/docs/api-reference/latest/overview
+- Odoo POS: https://www.odoo.com/app/point-of-sale-features
+- WhatsApp onboarding: https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started
+- n8n webhooks: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook
+
+These are scoped provider options and implementation paths. No external account was connected and no campaign, email, SMS, call, payment or deployment to a client's business was executed during this release work.

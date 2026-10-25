@@ -1,0 +1,76 @@
+{
+  "release": "1.0.0-rc.40.2-engine-integrity",
+  "verifiedOn": "2026-10-23",
+  "scope": "Controlled engine and client-runtime verification. Live external sources and production are separate.",
+  "regression": {
+    "tests": 699,
+    "pass": 697,
+    "fail": 0,
+    "skipped": 2
+  },
+  "historicalSkips": [
+    "Two missing external historical bootstrap captures; no substitute historical evidence invented."
+  ],
+  "typescript": "PASS",
+  "lint": {
+    "errors": 0,
+    "warnings": 499,
+    "boundary": "Legacy warnings remain; no blanket suppression added."
+  },
+  "productionBuild": {
+    "state": "PASS",
+    "checks": [
+      "bounded vinext build via Sites helper",
+      "ESM Worker default.fetch",
+      "hosting manifest",
+      "26 emitted RSC browser assets",
+      "runtime checksums"
+    ]
+  },
+  "schema": {
+    "freshLocalD1Migrations": 73,
+    "ormColumnsChecked": 2156,
+    "state": "PASS",
+    "workerdWritableViewAtomicRollback": "PASS",
+    "legacyCompatibility": "PASS"
+  },
+  "clientKits": {
+    "sourceIntegrity": "PASS",
+    "privateDataExclusion": "PASS",
+    "repeatFirstSetupPreservesOwnerAndKey": "PASS",
+    "node": {
+      "runtime": "Prisma + SQLite",
+      "integrity": "PASS",
+      "concurrentUniqueOrderNumbers": 30,
+      "typescript": "PASS"
+    },
+    "php": {
+      "runtime": "PHP 8.3 + PDO SQLite",
+      "integrity": "PASS",
+      "concurrentUniqueOrderNumbers": 20,
+      "syntax": "PASS"
+    },
+    "generatedNodeTypeScript": "PASS",
+    "generatedPhpSyntaxAndModuleDenial": "PASS",
+    "generatedSourceClientCatalogAndRatings": "cleared",
+    "actualGenerationApi": "PASS: scoped source receipt, checksum-pinned template, manifest mismatch rejection and foreign workspace denial"
+  },
+  "browserQa": {
+    "researchLayout": "Observed before temporary checkout maintenance",
+    "finalManagedPreview": "NOT_VERIFIED: supervisor did not become healthy; no alternate browser harness used."
+  },
+  "independentAcceptanceStillRequired": [
+    "Live Google Maps/consent in the local or workspace-bound collector",
+    "Configured paid-provider accounts, prices and commercial source-data rights",
+    "Payment/email/push sandbox and actual delivery receipts",
+    "Target-host/Docker execution, client content review and restore drill",
+    "Production launch approval and exact deployed manifest",
+    "Multi-instance client live-event transport before horizontal scaling"
+  ],
+  "deferredLegacyDebt": [
+    "Scout monolith polish",
+    "Legacy source-text tests and lint warnings",
+    "Large-history pagination"
+  ],
+  "deployment": "Owner-private Site update is handled separately from this source verification."
+}

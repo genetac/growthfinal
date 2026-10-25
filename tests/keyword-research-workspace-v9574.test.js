@@ -1,0 +1,23 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const root = path.resolve(__dirname, '..');
+const background = fs.readFileSync(path.join(root, 'background.js'), 'utf8');
+const dossier = fs.readFileSync(path.join(root, 'dossier.js'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'dossier.css'), 'utf8');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+
+assert.equal(manifest.version, JSON.parse(fs.readFileSync(path.join(root, 'product.config.json'), 'utf8')).extensionRuntimeVersion, 'manifest and canonical product configuration must agree');
+assert(background.includes('normalizeKeywordResearchWorkspaceV9574'), 'all normalized leads must receive a keyword research workspace');
+assert(background.includes('backfillKeywordResearchWorkspacesV9574'), 'existing stored scans must be backfilled at startup');
+assert(background.includes("status: 'provider-required'"), 'workspace must remain explicitly provider-required before research runs');
+assert(background.includes('No backlink, referring-domain, keyword volume, difficulty, ranking, competitor position, local-market, or traffic result is inferred from the scan.'), 'truth boundary must prohibit inferred external research data');
+assert(background.includes("save-keyword-research-workspace-v9574"), 'operator research brief save route must exist');
+assert(background.includes("open-keyword-research-providers-v9574"), 'provider setup route must exist without dispatching a provider request');
+assert(dossier.includes('Keyword research workspace'), 'Dossier must render a dedicated keyword workspace');
+assert(dossier.includes('AUTOMATICALLY ATTACHED TO EVERY SCAN'), 'Dossier must communicate automatic coverage for Maps and website-only scans');
+assert(dossier.includes('Accurate external keyword research is not connected.'), 'Dossier must visibly warn that external data is required');
+assert(dossier.includes('Save research brief') && dossier.includes('Open Research Providers'), 'workspace must expose manual-testable actions');
+assert(dossier.includes('keywordResearchStageV9574'), 'workspace must become its own staged Dossier block');
+assert(css.includes('keyword-workspace-v9574') && css.includes('keyword-warning-v9574'), 'workspace needs scoped styles');
+console.log('keyword-research-workspace-v9574: passed');

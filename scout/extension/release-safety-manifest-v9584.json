@@ -1,0 +1,32 @@
+{
+  "version": "9.67.1.1",
+  "requiredRuntimeFiles": [
+    "scout-system-contract-v3.js",
+    "background.js",
+    "sidepanel.js",
+    "lead-desk.js",
+    "mobile-outreach.js",
+    "dossier.js",
+    "research-provider-catalog.js",
+    "research-dataset-foundation.js",
+    "workflow-control-final-v9598.js",
+    "extension-context-recovery.js",
+    "launcher.html",
+    "launcher.js",
+    "launcher.css",
+    "mobile-zoom.js",
+    "mobile-zoom.css",
+    "maps-workspace-toggle-v9120.js",
+    "visibility-source-control-v120.js",
+    "ui-projection-v1.js",
+    "scout-simple-mode-v1.js",
+    "workspace-links.js"
+  ],
+  "requiredHeartbeats": [
+    "sidepanel",
+    "dossier",
+    "lead-desk"
+  ],
+  "manualGate": "Load the manifest runtime version declared by product.config.json and verify it matches release-safety-manifest-v9584.json. Read SCOUT_SYSTEM_CONTRACT.md L1\u2013L23 first. Verify rc.20\u2013rc.30 focused regressions remain green. rc.30 activates scoped self|agency operation under amended L13/L15/L17/L18 and L19: each business keeps an isolated canonical businessResearchJobV3, raw evidence never crosses business scope, derived dossiers/reports may be delivered, max active agency jobs is 25, daily global Google queries are capped at 100, exactly one global Google worker is permitted, and different businesses observe a 120-second cooldown. Run npm run certify:rc30:automated and preserve the rc.29 certification gates. Real Android/browser suspension, live Google/Maps/Rekvizitai source behavior, consent/CAPTCHA handling, browser execution certification, and an end-to-end Alma Chaab run remain manual 1.0 RC gates and must not be marked certified from Node/container tests.",
+  "checksumsFile": "runtime-file-checksums-v9660.sha256"
+}

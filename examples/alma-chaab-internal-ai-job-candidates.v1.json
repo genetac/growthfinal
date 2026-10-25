@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-19T19:28:00.000Z",
+  "programId": "alma_phase3_1",
+  "businessId": "business_alma_chaab",
+  "commitmentCount": 31,
+  "commitmentsWithAIJobs": 24,
+  "commitmentsWithoutAIJobs": 7,
+  "recipeCandidateCounts": {
+    "competitor_analysis": 2,
+    "keyword_intent_cluster": 1,
+    "content_gap": 2,
+    "backlink_qualification": 3,
+    "page_blueprint": 7,
+    "technical_qa": 6,
+    "article_brief": 2,
+    "content_creation": 1,
+    "outcome_review": 2
+  },
+  "boundary": "Candidate listing only. No AI provider call, approval, execution, canonical evidence mutation or GrowthAction compilation occurs in Phase 3.",
+  "commitments": [
+    {
+      "commitmentId": "alma_phase3_4",
+      "title": "Build direct and indirect competitor landscape",
+      "workstream": "foundation",
+      "deliverableType": "competitor-evidence-set",
+      "candidates": [
+        {
+          "recipeId": "competitor_analysis",
+          "commitmentId": "alma_phase3_4",
+          "reason": "Observed competitor evidence requires structured comparison or differentiation analysis.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_5",
+      "title": "Identify evidence-backed differentiation opportunities",
+      "workstream": "foundation",
+      "deliverableType": "competitive-gap-analysis",
+      "candidates": [
+        {
+          "recipeId": "competitor_analysis",
+          "commitmentId": "alma_phase3_5",
+          "reason": "Observed competitor evidence requires structured comparison or differentiation analysis.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_6",
+      "title": "Build keyword, intent and destination-page map",
+      "workstream": "content",
+      "deliverableType": "keyword-intent-map",
+      "candidates": [
+        {
+          "recipeId": "keyword_intent_cluster",
+          "commitmentId": "alma_phase3_6",
+          "reason": "Approved/search-evidence-backed queries need intent clustering and destination mapping.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_7",
+      "title": "Maintain a prioritized content topic reserve",
+      "workstream": "content",
+      "deliverableType": "content-topic-reserve",
+      "candidates": [
+        {
+          "recipeId": "content_gap",
+          "commitmentId": "alma_phase3_7",
+          "reason": "Topic reserve should come from observed unanswered intents and content gaps.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_8",
+      "title": "Research legitimate local authority and backlink opportunities",
+      "workstream": "authority",
+      "deliverableType": "authority-opportunity-set",
+      "candidates": [
+        {
+          "recipeId": "backlink_qualification",
+          "commitmentId": "alma_phase3_8",
+          "reason": "Observed publisher/partner candidates require legitimacy and topical-fit qualification before outreach.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_9",
+      "title": "Prepare final website information architecture",
+      "workstream": "website",
+      "deliverableType": "website-information-architecture",
+      "candidates": [
+        {
+          "recipeId": "page_blueprint",
+          "commitmentId": "alma_phase3_9",
+          "reason": "Page architecture can be drafted from approved facts, intent evidence and conversion goals.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_10",
+      "title": "Prepare multiple design directions",
+      "workstream": "website",
+      "deliverableType": "design-direction",
+      "candidates": []
+    },
+    {
+      "commitmentId": "alma_phase3_11",
+      "title": "Complete pre-launch readiness package",
+      "workstream": "foundation",
+      "deliverableType": "readiness-package",
+      "candidates": []
+    },
+    {
+      "commitmentId": "alma_phase3_12",
+      "title": "Deploy final production website",
+      "workstream": "website",
+      "deliverableType": "production-website",
+      "candidates": []
+    },
+    {
+      "commitmentId": "alma_phase3_13",
+      "title": "Connect domain, DNS and HTTPS without interrupting business email",
+      "workstream": "technical",
+      "deliverableType": "dns-https-cutover",
+      "candidates": [
+        {
+          "recipeId": "technical_qa",
+          "commitmentId": "alma_phase3_13",
+          "reason": "Observed technical state can be classified conservatively before any governed change is considered.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_14",
+      "title": "Connect Google Analytics 4",
+      "workstream": "measurement",
+      "deliverableType": "analytics-integration",
+      "candidates": []
+    },
+    {
+      "commitmentId": "alma_phase3_15",
+      "title": "Connect Google Search Console Domain property",
+      "workstream": "measurement",
+      "deliverableType": "search-console-integration",
+      "candidates": []
+    },
+    {
+      "commitmentId": "alma_phase3_16",
+      "title": "Implement and verify technical SEO baseline",
+      "workstream": "technical",
+      "deliverableType": "technical-seo-baseline",
+      "candidates": [
+        {
+          "recipeId": "technical_qa",
+          "commitmentId": "alma_phase3_16",
+          "reason": "Observed technical state can be classified conservatively before any governed change is considered.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_17",
+      "title": "Implement Restaurant / LocalBusiness structured data",
+      "workstream": "technical",
+      "deliverableType": "structured-data",
+      "candidates": [
+        {
+          "recipeId": "technical_qa",
+          "commitmentId": "alma_phase3_17",
+          "reason": "Observed technical state can be classified conservatively before any governed change is considered.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_18",
+      "title": "Verify mobile experience and conversion actions",
+      "workstream": "website",
+      "deliverableType": "conversion-qa",
+      "candidates": [
+        {
+          "recipeId": "technical_qa",
+          "commitmentId": "alma_phase3_18",
+          "reason": "Observed technical state can be classified conservatively before any governed change is considered.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_19",
+      "title": "Run first full technical launch verification",
+      "workstream": "measurement",
+      "deliverableType": "launch-verification",
+      "candidates": [
+        {
+          "recipeId": "technical_qa",
+          "commitmentId": "alma_phase3_19",
+          "reason": "Observed technical state can be classified conservatively before any governed change is considered.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_20",
+      "title": "Standardize and strengthen Google Business Profile foundation",
+      "workstream": "local",
+      "deliverableType": "gbp-foundation",
+      "candidates": []
+    },
+    {
+      "commitmentId": "alma_phase3_21",
+      "title": "Prepare legitimate customer review system",
+      "workstream": "local",
+      "deliverableType": "review-system",
+      "candidates": []
+    },
+    {
+      "commitmentId": "alma_phase3_22",
+      "title": "Create and optimize: Libanietiškas maistas Kėdainiuose",
+      "workstream": "website",
+      "deliverableType": "target-page",
+      "candidates": [
+        {
+          "recipeId": "page_blueprint",
+          "commitmentId": "alma_phase3_22",
+          "reason": "Page architecture can be drafted from approved facts, intent evidence and conversion goals.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_23",
+      "title": "Create and optimize: Degustacijos Kėdainiuose",
+      "workstream": "website",
+      "deliverableType": "target-page",
+      "candidates": [
+        {
+          "recipeId": "page_blueprint",
+          "commitmentId": "alma_phase3_23",
+          "reason": "Page architecture can be drafted from approved facts, intent evidence and conversion goals.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_24",
+      "title": "Create and optimize: Restoranas Kėdainiuose",
+      "workstream": "website",
+      "deliverableType": "target-page",
+      "candidates": [
+        {
+          "recipeId": "page_blueprint",
+          "commitmentId": "alma_phase3_24",
+          "reason": "Page architecture can be drafted from approved facts, intent evidence and conversion goals.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_25",
+      "title": "Create and optimize: Šventės ir privatūs renginiai Kėdainiuose",
+      "workstream": "website",
+      "deliverableType": "target-page",
+      "candidates": [
+        {
+          "recipeId": "page_blueprint",
+          "commitmentId": "alma_phase3_25",
+          "reason": "Page architecture can be drafted from approved facts, intent evidence and conversion goals.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_26",
+      "title": "Create and optimize: Įmonių renginiai Kėdainiuose",
+      "workstream": "website",
+      "deliverableType": "target-page",
+      "candidates": [
+        {
+          "recipeId": "page_blueprint",
+          "commitmentId": "alma_phase3_26",
+          "reason": "Page architecture can be drafted from approved facts, intent evidence and conversion goals.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_27",
+      "title": "Create and optimize: Šeimos šventės restorane Kėdainiuose",
+      "workstream": "website",
+      "deliverableType": "target-page",
+      "candidates": [
+        {
+          "recipeId": "page_blueprint",
+          "commitmentId": "alma_phase3_27",
+          "reason": "Page architecture can be drafted from approved facts, intent evidence and conversion goals.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_28",
+      "title": "Publish at least seven evidence-backed SEO content units",
+      "workstream": "content",
+      "deliverableType": "seo-content-unit",
+      "candidates": [
+        {
+          "recipeId": "article_brief",
+          "commitmentId": "alma_phase3_28",
+          "reason": "Evidence-backed content requires a factual brief before drafting.",
+          "draftOnly": true
+        },
+        {
+          "recipeId": "content_creation",
+          "commitmentId": "alma_phase3_28",
+          "reason": "Approved brief and facts can be used for draft content production.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_29",
+      "title": "Build FAQ and internal-link coverage around priority services",
+      "workstream": "content",
+      "deliverableType": "faq-and-internal-links",
+      "candidates": [
+        {
+          "recipeId": "content_gap",
+          "commitmentId": "alma_phase3_29",
+          "reason": "FAQ coverage should answer observed customer/search questions rather than fill word-count targets.",
+          "draftOnly": true
+        },
+        {
+          "recipeId": "article_brief",
+          "commitmentId": "alma_phase3_29",
+          "reason": "The resulting FAQ/internal-link work can be structured as an approved content brief.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_30",
+      "title": "Acquire at least one legitimate thematic backlink",
+      "workstream": "authority",
+      "deliverableType": "verified-backlink",
+      "candidates": [
+        {
+          "recipeId": "backlink_qualification",
+          "commitmentId": "alma_phase3_30",
+          "reason": "A real source/partner must be qualified before outreach or any backlink claim.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_31",
+      "title": "Prepare and conduct approved local partnership outreach",
+      "workstream": "authority",
+      "deliverableType": "partner-outreach",
+      "candidates": [
+        {
+          "recipeId": "backlink_qualification",
+          "commitmentId": "alma_phase3_31",
+          "reason": "A real source/partner must be qualified before outreach or any backlink claim.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_32",
+      "title": "Use real Search Console evidence to prioritize improvements",
+      "workstream": "measurement",
+      "deliverableType": "organic-opportunity-review",
+      "candidates": [
+        {
+          "recipeId": "outcome_review",
+          "commitmentId": "alma_phase3_32",
+          "reason": "Observed business outcomes and leading signals require a non-causal measurement review.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_33",
+      "title": "Measure and improve material performance constraints",
+      "workstream": "technical",
+      "deliverableType": "performance-review",
+      "candidates": [
+        {
+          "recipeId": "technical_qa",
+          "commitmentId": "alma_phase3_33",
+          "reason": "Observed technical state can be classified conservatively before any governed change is considered.",
+          "draftOnly": true
+        }
+      ]
+    },
+    {
+      "commitmentId": "alma_phase3_34",
+      "title": "Produce outcome report and compile the next evidence-led growth program",
+      "workstream": "measurement",
+      "deliverableType": "outcome-review-and-next-program",
+      "candidates": [
+        {
+          "recipeId": "outcome_review",
+          "commitmentId": "alma_phase3_34",
+          "reason": "Observed business outcomes and leading signals require a non-causal measurement review.",
+          "draftOnly": true
+        }
+      ]
+    }
+  ]
+}

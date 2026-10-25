@@ -1,0 +1,204 @@
+name: Growth OS v1 release-candidate certification
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Certification depth
+        required: true
+        default: source
+        type: choice
+        options:
+          - bootstrap
+          - source
+          - candidate
+          - production
+      provision_resources:
+        description: Create missing D1/R2/Queues during bootstrap
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  account-bootstrap:
+    if: ${{ inputs.mode == 'bootstrap' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GROWTH_OS_PUBLIC_ORIGIN: ${{ vars.GROWTH_OS_PUBLIC_ORIGIN }}
+      GROWTH_OS_CLOUDFLARE_ACCESS_TEAM_DOMAIN: ${{ vars.GROWTH_OS_CLOUDFLARE_ACCESS_TEAM_DOMAIN }}
+      GROWTH_OS_CLOUDFLARE_ACCESS_AUD: ${{ vars.GROWTH_OS_CLOUDFLARE_ACCESS_AUD }}
+      GROWTH_OS_CERTIFICATION_OWNER_EMAIL: ${{ vars.GROWTH_OS_CERTIFICATION_OWNER_EMAIL }}
+      GOOGLE_OAUTH_CLIENT_ID: ${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+      - name: Resolve current release provision guard
+        if: ${{ inputs.provision_resources }}
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE' >> "$GITHUB_ENV"
+          import { releaseGuard } from './scripts/product-release.mjs';
+          console.log(`GROWTH_OS_ALLOW_ACCOUNT_PROVISION=${releaseGuard('PROVISION')}`);
+          NODE
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.19.0'
+          cache: npm
+      - run: npm run install:ci
+      - name: Inspect/provision Cloudflare account resources
+        run: npm run launch:bootstrap -- --mode ${{ inputs.provision_resources && 'provision' || 'check' }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: growth-os-v1-account-bootstrap
+          path: .growth-os-certification/v1-account-bootstrap-*.json
+          if-no-files-found: error
+
+  source-certification:
+    if: ${{ inputs.mode != 'bootstrap' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.19.0'
+          cache: npm
+      - name: Locked clean dependency install
+        run: npm run install:ci
+      - name: Generate isolated dry-run Wrangler config
+        run: >-
+          npm run launch:configure --
+          --database-id 00000000-0000-0000-0000-000000000001
+          --origin https://release-candidate.invalid
+          --access-team-domain https://release-candidate.cloudflareaccess.com
+          --access-aud release-candidate-aud
+          --certification-owner-email release-ci@example.invalid
+      - name: Source + build + bundle certification
+        run: npm run certify:source
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: growth-os-v1-source-certification
+          path: .growth-os-certification/v1-source-certification-*.json
+          if-no-files-found: error
+
+  candidate-smoke:
+    if: ${{ inputs.mode == 'candidate' }}
+    needs: source-certification
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+      CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+      GROWTH_OS_CERTIFICATION_ORIGIN: ${{ vars.GROWTH_OS_PUBLIC_ORIGIN }}
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.19.0'
+          cache: npm
+      - run: npm run install:ci
+      - name: Generate exact production binding config
+        run: >-
+          npm run launch:configure --
+          --database-id '${{ vars.CLOUDFLARE_D1_DATABASE_ID }}'
+          --origin '${{ vars.GROWTH_OS_PUBLIC_ORIGIN }}'
+          --access-team-domain '${{ vars.GROWTH_OS_CLOUDFLARE_ACCESS_TEAM_DOMAIN }}'
+          --access-aud '${{ vars.GROWTH_OS_CLOUDFLARE_ACCESS_AUD }}'
+          --certification-owner-email '${{ vars.GROWTH_OS_CERTIFICATION_OWNER_EMAIL }}'
+          --google-oauth-client-id '${{ vars.GOOGLE_OAUTH_CLIENT_ID }}'
+      - run: npm run launch:check
+      - run: npm run cloudflare:secrets:check
+      - name: Stage candidate at 0% normal traffic
+        run: npm run production:candidate:stage
+      - name: Smoke exact candidate with Worker version override
+        run: npm run production:candidate:smoke
+      - name: Restore stable deployment after candidate-only smoke
+        if: ${{ always() }}
+        run: npm run production:candidate:unstage
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: growth-os-v1-candidate-smoke
+          path: |
+            .growth-os-certification/v1-candidate-stage-*.json
+            .growth-os-certification/v1-candidate-smoke-*.json
+          if-no-files-found: error
+
+  production-certification:
+    if: ${{ inputs.mode == 'production' }}
+    needs: source-certification
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+      CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+      GROWTH_OS_CERTIFICATION_SERVICE_KEY: ${{ secrets.GROWTH_OS_CERTIFICATION_SERVICE_KEY }}
+      GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY: ${{ secrets.GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+      GROWTH_OS_CERTIFICATION_ORIGIN: ${{ vars.GROWTH_OS_PUBLIC_ORIGIN }}
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+      - name: Resolve current release launch guard
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE' >> "$GITHUB_ENV"
+          import { releaseGuard } from './scripts/product-release.mjs';
+          console.log(`GROWTH_OS_ALLOW_PRODUCTION_LAUNCH=${releaseGuard('LAUNCH')}`);
+          NODE
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.19.0'
+          cache: npm
+      - run: npm run install:ci
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: growth-os-v1-source-certification
+          path: .growth-os-certification
+      - name: Generate exact production binding config
+        run: >-
+          npm run launch:configure --
+          --database-id '${{ vars.CLOUDFLARE_D1_DATABASE_ID }}'
+          --origin '${{ vars.GROWTH_OS_PUBLIC_ORIGIN }}'
+          --access-team-domain '${{ vars.GROWTH_OS_CLOUDFLARE_ACCESS_TEAM_DOMAIN }}'
+          --access-aud '${{ vars.GROWTH_OS_CLOUDFLARE_ACCESS_AUD }}'
+          --certification-owner-email '${{ vars.GROWTH_OS_CERTIFICATION_OWNER_EMAIL }}'
+          --google-oauth-client-id '${{ vars.GOOGLE_OAUTH_CLIENT_ID }}'
+      - name: Prepare ephemeral first-deploy secret bundle
+        shell: bash
+        run: |
+          umask 077
+          printf '%s\n' \
+            "GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY=$GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY" \
+            "GROWTH_OS_CERTIFICATION_SERVICE_KEY=$GROWTH_OS_CERTIFICATION_SERVICE_KEY" \
+            "GOOGLE_OAUTH_CLIENT_SECRET=$GOOGLE_OAUTH_CLIENT_SECRET" \
+            > .growth-os-first-deploy-secrets.env
+      - name: Controlled first-deploy/upgrade launch + live certification
+        env:
+          GROWTH_OS_FIRST_DEPLOY_SECRETS_FILE: .growth-os-first-deploy-secrets.env
+          GROWTH_OS_DELETE_FIRST_DEPLOY_SECRETS_FILE: 'true'
+        run: npm run production:launch -- --mode auto --skip-source
+      - name: Remove ephemeral first-deploy secret bundle
+        if: ${{ always() }}
+        run: rm -f .growth-os-first-deploy-secrets.env
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: growth-os-v1-production-certification
+          path: |
+            .growth-os-certification/v1-launch-controller-*.json
+            .growth-os-certification/v1-live-certification-*.json
+            .growth-os-certification/v1-candidate-stage-*.json
+            .growth-os-certification/v1-candidate-smoke-*.json
+            .growth-os-certification/v1-candidate-promotion-*.json
+            .growth-os-certification/v1-first-deploy-*.json
+          if-no-files-found: warn

@@ -1,0 +1,1 @@
+(() => {'use strict'; const plan=(businessId,keywords=[])=>({provider:'brightlocal',businessId,keywords,fields:['localRankTracking','citationConsistency'],readOnly:true}); globalThis.ScoutBrightLocalAdapterV3400=Object.freeze({plan});})();

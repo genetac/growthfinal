@@ -1,0 +1,13 @@
+{
+  "name": "@growth-os/core-engine",
+  "private": true,
+  "version": "0.6.0",
+  "type": "module",
+  "exports": {
+    ".": "./runtime.mjs",
+    "./types": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

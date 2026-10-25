@@ -1,0 +1,177 @@
+{
+  "phase": "4",
+  "version": "v1.4.0",
+  "flow": [
+    "Growth Program commitment",
+    "versioned Internal AI Job",
+    "compiled/tamper-checked request",
+    "AI Task Router",
+    "provider route",
+    "structured validator",
+    "optional different-provider verifier",
+    "persisted AI draft receipt"
+  ],
+  "recipes": [
+    {
+      "id": "competitor_analysis",
+      "version": 1,
+      "taskClass": "reasoning",
+      "riskClass": "normal",
+      "independentVerificationRecommended": true,
+      "requiredOutputFields": [
+        "competitors",
+        "observedStrengths",
+        "observedGaps",
+        "differentiationOpportunities",
+        "missingEvidence"
+      ]
+    },
+    {
+      "id": "keyword_intent_cluster",
+      "version": 1,
+      "taskClass": "reasoning",
+      "riskClass": "normal",
+      "independentVerificationRecommended": true,
+      "requiredOutputFields": [
+        "clusters",
+        "intentMap",
+        "destinationMap",
+        "cannibalizationRisks",
+        "unmeasuredMetrics",
+        "missingEvidence"
+      ]
+    },
+    {
+      "id": "content_gap",
+      "version": 1,
+      "taskClass": "reasoning",
+      "riskClass": "normal",
+      "independentVerificationRecommended": false,
+      "requiredOutputFields": [
+        "gaps",
+        "priorityQuestions",
+        "proofNeeded",
+        "recommendedDestinations",
+        "missingEvidence"
+      ]
+    },
+    {
+      "id": "page_blueprint",
+      "version": 1,
+      "taskClass": "reasoning",
+      "riskClass": "normal",
+      "independentVerificationRecommended": false,
+      "requiredOutputFields": [
+        "pagePurpose",
+        "sections",
+        "proofRequirements",
+        "internalLinks",
+        "schemaCandidates",
+        "conversionActions",
+        "missingEvidence"
+      ]
+    },
+    {
+      "id": "article_brief",
+      "version": 1,
+      "taskClass": "reasoning",
+      "riskClass": "normal",
+      "independentVerificationRecommended": false,
+      "requiredOutputFields": [
+        "audienceNeed",
+        "angle",
+        "outline",
+        "factsAllowed",
+        "proofNeeded",
+        "internalLinks",
+        "cta",
+        "missingEvidence"
+      ]
+    },
+    {
+      "id": "content_creation",
+      "version": 1,
+      "taskClass": "copywriting",
+      "riskClass": "normal",
+      "independentVerificationRecommended": true,
+      "requiredOutputFields": [
+        "title",
+        "body",
+        "metaTitle",
+        "metaDescription",
+        "internalLinkSuggestions",
+        "factRefsUsed",
+        "missingEvidence"
+      ]
+    },
+    {
+      "id": "backlink_qualification",
+      "version": 1,
+      "taskClass": "reasoning",
+      "riskClass": "high",
+      "independentVerificationRecommended": true,
+      "requiredOutputFields": [
+        "relevance",
+        "legitimacySignals",
+        "risks",
+        "businessFit",
+        "recommendedAngle",
+        "qualification",
+        "missingEvidence"
+      ]
+    },
+    {
+      "id": "gbp_content",
+      "version": 1,
+      "taskClass": "copywriting",
+      "riskClass": "normal",
+      "independentVerificationRecommended": false,
+      "requiredOutputFields": [
+        "postText",
+        "cta",
+        "factRefsUsed",
+        "missingEvidence"
+      ]
+    },
+    {
+      "id": "technical_qa",
+      "version": 1,
+      "taskClass": "verification",
+      "riskClass": "high",
+      "independentVerificationRecommended": true,
+      "requiredOutputFields": [
+        "confirmedIssues",
+        "nonIssues",
+        "severity",
+        "evidenceRefs",
+        "recommendedChecks",
+        "missingEvidence"
+      ]
+    },
+    {
+      "id": "outcome_review",
+      "version": 1,
+      "taskClass": "reasoning",
+      "riskClass": "high",
+      "independentVerificationRecommended": true,
+      "requiredOutputFields": [
+        "businessOutcomeChanges",
+        "leadingSignalChanges",
+        "confidence",
+        "possibleExplanations",
+        "nextEvidence",
+        "noCausalityClaims"
+      ]
+    }
+  ],
+  "receiptTable": "internal_ai_job_runs",
+  "actualCostPolicy": "unavailable unless real provider usage/pricing evidence is added later",
+  "boundaries": {
+    "draftOnly": true,
+    "externalMutation": false,
+    "canonicalEvidence": false,
+    "directGrowthActionCompilation": false,
+    "executionReceipt": false,
+    "humanApprovalBeforeExternalUse": true
+  }
+}

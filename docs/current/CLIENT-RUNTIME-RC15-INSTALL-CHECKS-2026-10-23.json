@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "packages": [
+    {
+      "target": "node-app",
+      "sourceRelease": "1.12.0-rc.15",
+      "archiveHash": "PASS",
+      "importedSourceIntegrity": "PASS",
+      "preservedSourceFiles": 405,
+      "privateDataExcluded": "PASS",
+      "seed": "PASS",
+      "firstInstall": "PASS",
+      "repeatPreservesOwnerAndKey": "PASS",
+      "sourceClassesPreserved": "PASS"
+    },
+    {
+      "target": "getspace-php",
+      "sourceRelease": "1.12.0-rc.15",
+      "archiveHash": "PASS",
+      "importedSourceIntegrity": "PASS",
+      "preservedSourceFiles": 280,
+      "privateDataExcluded": "PASS",
+      "seed": "PASS",
+      "firstInstall": "PASS",
+      "repeatPreservesOwnerAndKey": "PASS",
+      "sourceClassesPreserved": "PASS"
+    },
+    {
+      "target": "render-demo",
+      "sourceRelease": "1.12.0-rc.15",
+      "archiveHash": "PASS",
+      "importedSourceIntegrity": "PASS",
+      "preservedSourceFiles": 277,
+      "privateDataExcluded": "PASS",
+      "seed": "PASS",
+      "firstInstall": "PASS",
+      "repeatPreservesOwnerAndKey": "PASS",
+      "sourceClassesPreserved": "PASS"
+    }
+  ]
+}

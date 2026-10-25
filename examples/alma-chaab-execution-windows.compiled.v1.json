@@ -1,0 +1,1408 @@
+{
+  "schemaVersion": 1,
+  "programId": "id_1",
+  "businessId": "business_alma_chaab",
+  "generatedAt": "2026-08-19T19:17:00.000Z",
+  "optimizationObjective": "business-outcomes",
+  "sourceCommitmentCount": 31,
+  "sourceConstraintCount": 4,
+  "windows": [
+    {
+      "key": "now",
+      "label": "Now / Today",
+      "items": [
+        {
+          "commitmentId": "id_4",
+          "title": "Build direct and indirect competitor landscape",
+          "workstream": "foundation",
+          "priority": "P0",
+          "required": true,
+          "window": "now",
+          "readiness": "ready",
+          "planningPriorityScore": 67,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 0,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 10,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 67,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "qualified_leads"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": "2026-08-19T00:00:00.000Z",
+          "targetEndAt": "2026-08-20T23:59:59.000Z",
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "No active blocking constraint or incomplete dependency prevents planning this work now.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "next-7-days",
+      "label": "Next 7 days",
+      "items": [
+        {
+          "commitmentId": "id_6",
+          "title": "Build keyword, intent and destination-page map",
+          "workstream": "content",
+          "priority": "P0",
+          "required": true,
+          "window": "next-7-days",
+          "readiness": "ready",
+          "planningPriorityScore": 83,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 10,
+            "urgencyWeight": 10,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 83,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": "2026-08-23T00:00:00.000Z",
+          "targetEndAt": "2026-08-24T23:59:59.000Z",
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "No active blocking constraint or incomplete dependency prevents planning this work now.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_5",
+          "title": "Identify evidence-backed differentiation opportunities",
+          "workstream": "foundation",
+          "priority": "P0",
+          "required": true,
+          "window": "next-7-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 67,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 0,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 10,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 67,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "qualified_leads"
+          ],
+          "unmetDependencyIds": [
+            "id_4"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": "2026-08-21T00:00:00.000Z",
+          "targetEndAt": "2026-08-22T23:59:59.000Z",
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 1 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_8",
+          "title": "Research legitimate local authority and backlink opportunities",
+          "workstream": "authority",
+          "priority": "P1",
+          "required": true,
+          "window": "next-7-days",
+          "readiness": "ready",
+          "planningPriorityScore": 39,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 0,
+            "conversionWeight": 0,
+            "diagnosticWeight": 2,
+            "dependencyUnlockWeight": 6,
+            "urgencyWeight": 6,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 39,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "qualified_referring_domains",
+            "verified_thematic_backlinks",
+            "branded_mentions"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": "2026-08-25T00:00:00.000Z",
+          "targetEndAt": "2026-08-26T23:59:59.000Z",
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "No active blocking constraint or incomplete dependency prevents planning this work now.",
+            "SEO/GEO/technical metrics are diagnostic only and receive only a small tie-break weight."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "next-14-days",
+      "label": "Next 14 days",
+      "items": [
+        {
+          "commitmentId": "id_9",
+          "title": "Prepare final website information architecture",
+          "workstream": "website",
+          "priority": "P0",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "ready",
+          "planningPriorityScore": 71,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 6,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 71,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "form_submits",
+            "calls",
+            "bookings"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": "2026-08-27T23:59:59.000Z",
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "No active blocking constraint or incomplete dependency prevents planning this work now.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_10",
+          "title": "Prepare multiple design directions",
+          "workstream": "website",
+          "priority": "P1",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "ready",
+          "planningPriorityScore": 61,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 6,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 61,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": "2026-08-27T23:59:59.000Z",
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "No active blocking constraint or incomplete dependency prevents planning this work now.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_11",
+          "title": "Complete pre-launch readiness package",
+          "workstream": "foundation",
+          "priority": "P0",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 61,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 0,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 6,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 61,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "qualified_leads"
+          ],
+          "unmetDependencyIds": [
+            "id_5",
+            "id_6",
+            "id_7",
+            "id_8",
+            "id_9",
+            "id_10"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": "2026-08-28T23:59:59.000Z",
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 6 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_7",
+          "title": "Maintain a prioritized content topic reserve",
+          "workstream": "content",
+          "priority": "P1",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 57,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 4,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 57,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads"
+          ],
+          "unmetDependencyIds": [
+            "id_6"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 1 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_28",
+          "title": "Publish at least seven evidence-backed SEO content units",
+          "workstream": "content",
+          "priority": "P1",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 57,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 4,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 57,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_6",
+            "id_7",
+            "id_12"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 3 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_23",
+          "title": "Create and optimize: Degustacijos Kėdainiuose",
+          "workstream": "website",
+          "priority": "P1",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 53,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 53,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_6",
+            "id_12"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 2 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_26",
+          "title": "Create and optimize: Įmonių renginiai Kėdainiuose",
+          "workstream": "website",
+          "priority": "P1",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 53,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 53,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_6",
+            "id_12"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 2 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_22",
+          "title": "Create and optimize: Libanietiškas maistas Kėdainiuose",
+          "workstream": "website",
+          "priority": "P1",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 53,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 53,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_6",
+            "id_12"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 2 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_24",
+          "title": "Create and optimize: Restoranas Kėdainiuose",
+          "workstream": "website",
+          "priority": "P1",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 53,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 53,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_6",
+            "id_12"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 2 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_27",
+          "title": "Create and optimize: Šeimos šventės restorane Kėdainiuose",
+          "workstream": "website",
+          "priority": "P1",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 53,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 53,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_6",
+            "id_12"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 2 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_25",
+          "title": "Create and optimize: Šventės ir privatūs renginiai Kėdainiuose",
+          "workstream": "website",
+          "priority": "P1",
+          "required": true,
+          "window": "next-14-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 53,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 53,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "qualified_leads",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_6",
+            "id_12"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 2 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "next-30-days",
+      "label": "Next 30 days",
+      "items": [
+        {
+          "commitmentId": "id_29",
+          "title": "Build FAQ and internal-link coverage around priority services",
+          "workstream": "content",
+          "priority": "P2",
+          "required": true,
+          "window": "next-30-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 43,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 5,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 43,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "form_submits",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_28"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 1 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_31",
+          "title": "Prepare and conduct approved local partnership outreach",
+          "workstream": "authority",
+          "priority": "P2",
+          "required": true,
+          "window": "next-30-days",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 35,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 5,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 0,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 35,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "verified_thematic_backlinks",
+            "branded_mentions",
+            "qualified_leads"
+          ],
+          "unmetDependencyIds": [
+            "id_8"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 1 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "later",
+      "label": "Later",
+      "items": [
+        {
+          "commitmentId": "id_32",
+          "title": "Use real Search Console evidence to prioritize improvements",
+          "workstream": "measurement",
+          "priority": "P1",
+          "required": true,
+          "window": "later",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 55,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 55,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "search_ctr",
+            "qualified_leads",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_15"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 1 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric.",
+            "Execution window moved later to respect incomplete dependency sequencing (later)."
+          ]
+        },
+        {
+          "commitmentId": "id_34",
+          "title": "Produce outcome report and compile the next evidence-led growth program",
+          "workstream": "measurement",
+          "priority": "P1",
+          "required": true,
+          "window": "later",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 53,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 53,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "bookings",
+            "qualified_leads",
+            "calls",
+            "organic_clicks",
+            "verified_thematic_backlinks"
+          ],
+          "unmetDependencyIds": [
+            "id_32",
+            "id_33",
+            "id_28",
+            "id_30"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 4 incomplete dependency/dependencies.",
+            "Commitment is directly connected to a primary company outcome metric.",
+            "Execution window moved later to respect incomplete dependency sequencing (later)."
+          ]
+        },
+        {
+          "commitmentId": "id_30",
+          "title": "Acquire at least one legitimate thematic backlink",
+          "workstream": "authority",
+          "priority": "P1",
+          "required": true,
+          "window": "later",
+          "readiness": "waiting-dependency",
+          "planningPriorityScore": 29,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 0,
+            "conversionWeight": 0,
+            "diagnosticWeight": 2,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 29,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "verified_thematic_backlinks",
+            "qualified_referring_domains",
+            "branded_mentions"
+          ],
+          "unmetDependencyIds": [
+            "id_8",
+            "id_12"
+          ],
+          "blockingConstraintIds": [],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Waiting for 2 incomplete dependency/dependencies.",
+            "SEO/GEO/technical metrics are diagnostic only and receive only a small tie-break weight."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "blocked",
+      "label": "Blocked",
+      "items": [
+        {
+          "commitmentId": "id_12",
+          "title": "Deploy final production website",
+          "workstream": "website",
+          "priority": "P0",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 73,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 10,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 73,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "bookings",
+            "form_submits",
+            "calls"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [
+            "id_35"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": "2026-08-31T00:00:00.000Z",
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": "2026-08-31T00:00:00.000Z",
+          "reasons": [
+            "Blocked by 1 active blocking constraint(s).",
+            "Expected constraint resolution 2026-08-31T00:00:00.000Z is forecast-only and does not auto-resolve the blocker.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_19",
+          "title": "Run first full technical launch verification",
+          "workstream": "measurement",
+          "priority": "P0",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 69,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 6,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 69,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "qualified_leads",
+            "bookings",
+            "organic_clicks"
+          ],
+          "unmetDependencyIds": [
+            "id_12",
+            "id_14",
+            "id_15",
+            "id_16",
+            "id_18"
+          ],
+          "blockingConstraintIds": [
+            "id_35"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": "2026-09-01T23:59:59.000Z",
+          "deadlineAt": null,
+          "projectedUnblockAt": "2026-08-31T00:00:00.000Z",
+          "reasons": [
+            "Blocked by 1 active blocking constraint(s).",
+            "Expected constraint resolution 2026-08-31T00:00:00.000Z is forecast-only and does not auto-resolve the blocker.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_14",
+          "title": "Connect Google Analytics 4",
+          "workstream": "measurement",
+          "priority": "P0",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 65,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 65,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "bookings",
+            "form_submits",
+            "calls"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [
+            "id_35",
+            "id_36"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": "2026-08-31T00:00:00.000Z",
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Blocked by 2 active blocking constraint(s).",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_18",
+          "title": "Verify mobile experience and conversion actions",
+          "workstream": "website",
+          "priority": "P0",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 65,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 65,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "bookings",
+            "form_submits",
+            "calls"
+          ],
+          "unmetDependencyIds": [
+            "id_12"
+          ],
+          "blockingConstraintIds": [
+            "id_35"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": "2026-08-31T00:00:00.000Z",
+          "reasons": [
+            "Blocked by 1 active blocking constraint(s).",
+            "Expected constraint resolution 2026-08-31T00:00:00.000Z is forecast-only and does not auto-resolve the blocker.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_20",
+          "title": "Standardize and strengthen Google Business Profile foundation",
+          "workstream": "local",
+          "priority": "P0",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 63,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 63,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "gbp_calls",
+            "gbp_website_clicks",
+            "gbp_direction_requests",
+            "bookings"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [
+            "id_36"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Blocked by 1 active blocking constraint(s).",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_21",
+          "title": "Prepare legitimate customer review system",
+          "workstream": "local",
+          "priority": "P1",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 53,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 53,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "gbp_calls",
+            "gbp_website_clicks",
+            "bookings"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [
+            "id_36"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Blocked by 1 active blocking constraint(s).",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_15",
+          "title": "Connect Google Search Console Domain property",
+          "workstream": "measurement",
+          "priority": "P0",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 47,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 0,
+            "conversionWeight": 8,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 4,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 47,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "organic_clicks",
+            "search_impressions",
+            "search_ctr"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [
+            "id_35",
+            "id_36",
+            "id_37"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": "2026-08-31T00:00:00.000Z",
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Blocked by 3 active blocking constraint(s)."
+          ]
+        },
+        {
+          "commitmentId": "id_16",
+          "title": "Implement and verify technical SEO baseline",
+          "workstream": "technical",
+          "priority": "P0",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 39,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 0,
+            "conversionWeight": 0,
+            "diagnosticWeight": 2,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 39,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "indexed_pages",
+            "lcp_ms",
+            "inp_ms",
+            "cls"
+          ],
+          "unmetDependencyIds": [
+            "id_12"
+          ],
+          "blockingConstraintIds": [
+            "id_35"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": "2026-08-31T00:00:00.000Z",
+          "reasons": [
+            "Blocked by 1 active blocking constraint(s).",
+            "Expected constraint resolution 2026-08-31T00:00:00.000Z is forecast-only and does not auto-resolve the blocker.",
+            "SEO/GEO/technical metrics are diagnostic only and receive only a small tie-break weight."
+          ]
+        },
+        {
+          "commitmentId": "id_13",
+          "title": "Connect domain, DNS and HTTPS without interrupting business email",
+          "workstream": "technical",
+          "priority": "P0",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 37,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 25,
+            "businessOutcomeWeight": 0,
+            "conversionWeight": 0,
+            "diagnosticWeight": 2,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 37,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "indexed_pages"
+          ],
+          "unmetDependencyIds": [],
+          "blockingConstraintIds": [
+            "id_35",
+            "id_37",
+            "id_38"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": "2026-08-31T00:00:00.000Z",
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": null,
+          "reasons": [
+            "Blocked by 3 active blocking constraint(s).",
+            "SEO/GEO/technical metrics are diagnostic only and receive only a small tie-break weight."
+          ]
+        },
+        {
+          "commitmentId": "id_33",
+          "title": "Measure and improve material performance constraints",
+          "workstream": "technical",
+          "priority": "P2",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 37,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 5,
+            "businessOutcomeWeight": 20,
+            "conversionWeight": 0,
+            "diagnosticWeight": 0,
+            "dependencyUnlockWeight": 2,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 37,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "lcp_ms",
+            "inp_ms",
+            "cls",
+            "bookings"
+          ],
+          "unmetDependencyIds": [
+            "id_12"
+          ],
+          "blockingConstraintIds": [
+            "id_35"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": "2026-08-31T00:00:00.000Z",
+          "reasons": [
+            "Blocked by 1 active blocking constraint(s).",
+            "Expected constraint resolution 2026-08-31T00:00:00.000Z is forecast-only and does not auto-resolve the blocker.",
+            "Commitment is directly connected to a primary company outcome metric."
+          ]
+        },
+        {
+          "commitmentId": "id_17",
+          "title": "Implement Restaurant / LocalBusiness structured data",
+          "workstream": "technical",
+          "priority": "P1",
+          "required": true,
+          "window": "blocked",
+          "readiness": "constraint-blocked",
+          "planningPriorityScore": 27,
+          "priorityTrace": {
+            "requiredWeight": 10,
+            "programPriorityWeight": 15,
+            "businessOutcomeWeight": 0,
+            "conversionWeight": 0,
+            "diagnosticWeight": 2,
+            "dependencyUnlockWeight": 0,
+            "urgencyWeight": 0,
+            "observedOpportunityWeight": 0,
+            "constraintRiskPenalty": 0,
+            "total": 27,
+            "note": "Planning priority only. It is not an estimated SEO, revenue or ranking outcome; observed opportunity can influence it only when evidence references are supplied."
+          },
+          "outcomeMetricKeys": [
+            "indexed_pages"
+          ],
+          "unmetDependencyIds": [
+            "id_12"
+          ],
+          "blockingConstraintIds": [
+            "id_35"
+          ],
+          "riskConstraintIds": [],
+          "earliestStartAt": null,
+          "targetStartAt": null,
+          "targetEndAt": null,
+          "deadlineAt": null,
+          "projectedUnblockAt": "2026-08-31T00:00:00.000Z",
+          "reasons": [
+            "Blocked by 1 active blocking constraint(s).",
+            "Expected constraint resolution 2026-08-31T00:00:00.000Z is forecast-only and does not auto-resolve the blocker.",
+            "SEO/GEO/technical metrics are diagnostic only and receive only a small tie-break weight."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "label": "Completed",
+      "items": []
+    }
+  ],
+  "summary": {
+    "now": 1,
+    "next7Days": 3,
+    "next14Days": 11,
+    "next30Days": 2,
+    "later": 3,
+    "blocked": 11,
+    "completed": 0,
+    "cancelledExcluded": 0
+  },
+  "rules": {
+    "approvedCommitmentsRemainImmutable": true,
+    "sourceAuthorityRemainsImmutable": true,
+    "rankingsCannotBecomePrimaryObjective": true,
+    "noSyntheticPerformanceEstimates": true,
+    "expectedConstraintResolutionIsForecastOnly": true,
+    "directExecutionForbidden": true
+  }
+}

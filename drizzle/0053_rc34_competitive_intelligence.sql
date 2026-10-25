@@ -1,0 +1,31 @@
+-- RC34 — Competitive Intelligence Engine closed-loop persistence.
+CREATE TABLE IF NOT EXISTS site_observations (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, source text NOT NULL, requested_url text NOT NULL, final_url text NOT NULL, captured_at text NOT NULL, coverage_ratio real DEFAULT 0 NOT NULL, page_count integer DEFAULT 0 NOT NULL, observation_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_site_obs_business_time_idx ON site_observations (business_id, captured_at);
+CREATE TABLE IF NOT EXISTS audit_findings (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, observation_id text NOT NULL, run_id text NOT NULL, check_id text NOT NULL, state text NOT NULL, severity text NOT NULL, affected_count integer DEFAULT 0 NOT NULL, evidence_refs_json text DEFAULT '[]' NOT NULL, finding_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_audit_business_check_idx ON audit_findings (business_id, check_id, created_at);
+CREATE TABLE IF NOT EXISTS keyword_clusters (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, cluster_id text NOT NULL, head_term text NOT NULL, modifier_classes_json text DEFAULT '[]' NOT NULL, signals_json text DEFAULT '{}' NOT NULL, measurement_boundary_json text DEFAULT '{}' NOT NULL, cluster_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS rc34_cluster_identity_idx ON keyword_clusters (business_id, run_id, cluster_id);
+CREATE TABLE IF NOT EXISTS cluster_coverage (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, cluster_id text NOT NULL, entity_id text NOT NULL, entity_type text NOT NULL, coverage_score integer DEFAULT 0 NOT NULL, matched_url text DEFAULT '' NOT NULL, evidence_refs_json text DEFAULT '[]' NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_cluster_coverage_idx ON cluster_coverage (business_id, run_id, cluster_id);
+CREATE TABLE IF NOT EXISTS competitor_profiles (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, competitor_id text NOT NULL, audit_score real, profile_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_comp_profile_idx ON competitor_profiles (business_id, run_id);
+CREATE TABLE IF NOT EXISTS architecture_proposals (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, proposal_id text NOT NULL, status text NOT NULL, reason text DEFAULT '' NOT NULL, proposal_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_arch_proposal_idx ON architecture_proposals (business_id, run_id, status);
+CREATE TABLE IF NOT EXISTS link_edges (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, edge_key text NOT NULL, implementation_state text DEFAULT 'proposed' NOT NULL, edge_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS rc34_link_edge_idx ON link_edges (business_id, run_id, edge_key);
+CREATE TABLE IF NOT EXISTS authority_candidates (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, candidate_id text NOT NULL, authority_opportunity real DEFAULT 0 NOT NULL, candidate_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_authority_idx ON authority_candidates (business_id, run_id, authority_opportunity);
+CREATE TABLE IF NOT EXISTS opportunities (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, opportunity_id text NOT NULL, type text NOT NULL, score real NOT NULL, priority text NOT NULL, components_json text DEFAULT '{}' NOT NULL, evidence_refs_json text DEFAULT '[]' NOT NULL, precision_json text DEFAULT '[]' NOT NULL, opportunity_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_opportunity_rank_idx ON opportunities (business_id, run_id, score);
+CREATE TABLE IF NOT EXISTS program_items (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, week integer NOT NULL, opportunity_id text NOT NULL, depends_on_json text DEFAULT '[]' NOT NULL, acceptance_criteria text DEFAULT '' NOT NULL, item_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_program_week_idx ON program_items (business_id, run_id, week);
+CREATE TABLE IF NOT EXISTS implementation_packages (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, run_id text NOT NULL, package_hash text NOT NULL, package_text text NOT NULL, appendix_json text DEFAULT '{}' NOT NULL, created_at text NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS rc34_impl_package_hash_idx ON implementation_packages (business_id, package_hash);
+-- IMPORTANT: RC34 verification receipts are a compatibility record, not the
+-- canonical execution/verification receipt from migration 0026. Keep a
+-- dedicated table so fresh D1 migrations never map two incompatible shapes
+-- onto verification_receipts.
+CREATE TABLE IF NOT EXISTS rc34_verification_receipts (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, baseline_run_id text NOT NULL, verify_run_id text NOT NULL, receipt_json text DEFAULT '{}' NOT NULL, receipt_hash text NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_verification_idx ON rc34_verification_receipts (business_id, verify_run_id);
+CREATE TABLE IF NOT EXISTS provider_syncs (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text NOT NULL, provider text NOT NULL, fields_json text DEFAULT '[]' NOT NULL, request_cost real DEFAULT 0 NOT NULL, quota_state_json text DEFAULT '{}' NOT NULL, fetched_at text NOT NULL, sync_json text DEFAULT '{}' NOT NULL);
+CREATE INDEX IF NOT EXISTS rc34_provider_sync_idx ON provider_syncs (business_id, provider, fetched_at);

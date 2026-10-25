@@ -1,0 +1,829 @@
+
+> unified-growth-platform@0.6.0 quality
+> npm run test:extension && npm run test:core && npm run test:mobile && npm run test:cloud && npm run test:alignment && npm run typecheck
+
+
+> unified-growth-platform@0.6.0 test:extension
+> node apps/extension/tests/run-all-tests.cjs
+
+TAP version 13
+# active-scan-card-v11: passed
+# Subtest: tests/active-scan-card-v11.test.js
+ok 1 - tests/active-scan-card-v11.test.js
+  ---
+  duration_ms: 29.339177
+  type: 'test'
+  ...
+# AI connection repair static checks passed.
+# Subtest: tests/ai-connection-repair.test.js
+ok 2 - tests/ai-connection-repair.test.js
+  ---
+  duration_ms: 28.654701
+  type: 'test'
+  ...
+# AI connection verification-state static checks passed.
+# Subtest: tests/ai-connection-verification-state.static.test.js
+ok 3 - tests/ai-connection-verification-state.static.test.js
+  ---
+  duration_ms: 30.291191
+  type: 'test'
+  ...
+# AI connection verification-state behavior checks passed.
+# Subtest: tests/ai-connection-verification-state.test.js
+ok 4 - tests/ai-connection-verification-state.test.js
+  ---
+  duration_ms: 740.345676
+  type: 'test'
+  ...
+# tests/ai-review-audit.test.js — 24 assertions passed.
+# Subtest: tests/ai-review-audit.test.mjs
+ok 5 - tests/ai-review-audit.test.mjs
+  ---
+  duration_ms: 27.991426
+  type: 'test'
+  ...
+# tests/ai-review-workspace-isolation.test.js — 11 assertions passed.
+# Subtest: tests/ai-review-workspace-isolation.test.mjs
+ok 6 - tests/ai-review-workspace-isolation.test.mjs
+  ---
+  duration_ms: 33.565975
+  type: 'test'
+  ...
+# api-accuracy-notice-v11: passed
+# Subtest: tests/api-accuracy-notice-v11.test.js
+ok 7 - tests/api-accuracy-notice-v11.test.js
+  ---
+  duration_ms: 25.909563
+  type: 'test'
+  ...
+# API liveness persistence static checks passed.
+# Subtest: tests/api-liveness-persistence.test.js
+ok 8 - tests/api-liveness-persistence.test.js
+  ---
+  duration_ms: 21.907645
+  type: 'test'
+  ...
+# API liveness storage behavior checks passed.
+# Subtest: tests/api-liveness-storage.behavior.test.js
+ok 9 - tests/api-liveness-storage.behavior.test.js
+  ---
+  duration_ms: 737.339281
+  type: 'test'
+  ...
+# API truth and sticky navigation static checks passed.
+# Subtest: tests/api-truth-and-sticky-nav.test.js
+ok 10 - tests/api-truth-and-sticky-nav.test.js
+  ---
+  duration_ms: 23.110707
+  type: 'test'
+  ...
+# tests/audit-logger-redaction.test.mjs — 22 assertions passed.
+# Subtest: tests/audit-logger-redaction.test.mjs
+ok 11 - tests/audit-logger-redaction.test.mjs
+  ---
+  duration_ms: 26.833976
+  type: 'test'
+  ...
+# tests/b0-security-hardening-migration.test.js — 26 assertions passed.
+# Subtest: tests/b0-security-hardening-migration.test.mjs
+ok 12 - tests/b0-security-hardening-migration.test.mjs
+  ---
+  duration_ms: 22.166985
+  type: 'test'
+  ...
+# tests/canonical-schema-conformance.test.mjs — 123 assertions passed.
+# (validated with hand-rolled fallback validator)
+# Subtest: tests/canonical-schema-conformance.test.mjs
+ok 13 - tests/canonical-schema-conformance.test.mjs
+  ---
+  duration_ms: 40.558662
+  type: 'test'
+  ...
+# tests/cloud-setup-helper.test.js — 32 assertions passed.
+# Subtest: tests/cloud-setup-helper.test.mjs
+ok 14 - tests/cloud-setup-helper.test.mjs
+  ---
+  duration_ms: 24.776882
+  type: 'test'
+  ...
+# collapsible-history-v11: passed
+# Subtest: tests/collapsible-history-v11.test.js
+ok 15 - tests/collapsible-history-v11.test.js
+  ---
+  duration_ms: 23.680573
+  type: 'test'
+  ...
+# Company workflow sequential review controls v9.5.6.1 passed.
+# Subtest: tests/company-workflow-continue-resume-v9554.test.js
+ok 16 - tests/company-workflow-continue-resume-v9554.test.js
+  ---
+  duration_ms: 24.171833
+  type: 'test'
+  ...
+# Manual review workflow v9.5.5.1 static checks passed.
+# Subtest: tests/company-workflow-controls-v9550.test.js
+ok 17 - tests/company-workflow-controls-v9550.test.js
+  ---
+  duration_ms: 26.307434
+  type: 'test'
+  ...
+# Company workflow individual-stop v9.5.5.2 static checks passed.
+# Subtest: tests/company-workflow-individual-stop-v9552.test.js
+ok 18 - tests/company-workflow-individual-stop-v9552.test.js
+  ---
+  duration_ms: 25.125829
+  type: 'test'
+  ...
+# Company workflow selected-control v9.5.6.1 checks passed.
+# Subtest: tests/company-workflow-selected-controls-v9553.test.js
+ok 19 - tests/company-workflow-selected-controls-v9553.test.js
+  ---
+  duration_ms: 25.530921
+  type: 'test'
+  ...
+# company-workflow-single-owner-v9593: passed
+# Subtest: tests/company-workflow-single-owner-v9593.test.js
+ok 20 - tests/company-workflow-single-owner-v9593.test.js
+  ---
+  duration_ms: 26.091333
+  type: 'test'
+  ...
+# v9.5.6.1 stable Company workflow navigation checks passed.
+# Subtest: tests/company-workflow-stable-navigation-v9556.test.js
+ok 21 - tests/company-workflow-stable-navigation-v9556.test.js
+  ---
+  duration_ms: 22.637057
+  type: 'test'
+  ...
+# tests/contracts-doc-sync.test.js — 67 assertions passed.
+# Subtest: tests/contracts-doc-sync.test.mjs
+ok 22 - tests/contracts-doc-sync.test.mjs
+  ---
+  duration_ms: 23.325711
+  type: 'test'
+  ...
+# tests/contracts-types-sync.test.js — 125 assertions passed.
+# Subtest: tests/contracts-types-sync.test.mjs
+ok 23 - tests/contracts-types-sync.test.mjs
+  ---
+  duration_ms: 23.911817
+  type: 'test'
+  ...
+# deterministic-maps-and-final-review-v9602: passed
+# Subtest: tests/deterministic-maps-and-final-review-v9602.test.js
+ok 24 - tests/deterministic-maps-and-final-review-v9602.test.js
+  ---
+  duration_ms: 23.155353
+  type: 'test'
+  ...
+# direct-final-ai-execution-v9598 MV3 serial behavior passed
+# Subtest: tests/direct-final-ai-execution-v9597.behavior.test.js
+ok 25 - tests/direct-final-ai-execution-v9597.behavior.test.js
+  ---
+  duration_ms: 24.569413
+  type: 'test'
+  ...
+# direct-final-ai-stop-v9599 behavior: passed
+# Subtest: tests/direct-final-ai-stop-v9599.behavior.test.js
+ok 26 - tests/direct-final-ai-stop-v9599.behavior.test.js
+  ---
+  duration_ms: 25.887416
+  type: 'test'
+  ...
+# tests/docs-drift.test.js — 31 assertions passed.
+# Subtest: tests/docs-drift.test.mjs
+ok 27 - tests/docs-drift.test.mjs
+  ---
+  duration_ms: 21.908911
+  type: 'test'
+  ...
+# dossier-collapsible-readiness-and-report-leads-v9575: OK
+# Subtest: tests/dossier-collapsible-readiness-and-report-leads-v9575.test.js
+ok 28 - tests/dossier-collapsible-readiness-and-report-leads-v9575.test.js
+  ---
+  duration_ms: 20.612215
+  type: 'test'
+  ...
+# dossier-external-research-and-priority-recovery-v9581: passed
+# Subtest: tests/dossier-external-research-and-priority-recovery-v9581.test.js
+ok 29 - tests/dossier-external-research-and-priority-recovery-v9581.test.js
+  ---
+  duration_ms: 40.741544
+  type: 'test'
+  ...
+# dossier-first-repair-and-report-consolidation-v9578: passed
+# Subtest: tests/dossier-first-repair-and-report-consolidation-v9578.test.js
+ok 30 - tests/dossier-first-repair-and-report-consolidation-v9578.test.js
+  ---
+  duration_ms: 20.999176
+  type: 'test'
+  ...
+# dossier-first-scan-actions-v9585: passed
+# Subtest: tests/dossier-first-scan-actions-v9585.test.js
+ok 31 - tests/dossier-first-scan-actions-v9585.test.js
+  ---
+  duration_ms: 27.773092
+  type: 'test'
+  ...
+# Dossier priority + unified readiness v9.5.7.2 static checks passed.
+# Subtest: tests/dossier-priority-and-unified-readiness-v9572.test.js
+ok 32 - tests/dossier-priority-and-unified-readiness-v9572.test.js
+  ---
+  duration_ms: 18.323526
+  type: 'test'
+  ...
+# Dossier Lead Priority score + actions consolidation v9.5.7.3 static checks passed.
+# Subtest: tests/dossier-priority-score-and-actions-v9573.test.js
+ok 33 - tests/dossier-priority-score-and-actions-v9573.test.js
+  ---
+  duration_ms: 17.532181
+  type: 'test'
+  ...
+# dossier-stable-accordion-viewport-v9577: passed
+# Subtest: tests/dossier-stable-accordion-viewport-v9577.test.js
+ok 34 - tests/dossier-stable-accordion-viewport-v9577.test.js
+  ---
+  duration_ms: 18.485436
+  type: 'test'
+  ...
+# dossier-visual-status-and-final-review-collapse-v9583: passed
+# Subtest: tests/dossier-visual-status-and-final-review-collapse-v9583.test.js
+ok 35 - tests/dossier-visual-status-and-final-review-collapse-v9583.test.js
+  ---
+  duration_ms: 38.701464
+  type: 'test'
+  ...
+# durable-logged-lead-review-v9600: passed
+# Subtest: tests/durable-logged-lead-review-v9600.test.js
+ok 36 - tests/durable-logged-lead-review-v9600.test.js
+  ---
+  duration_ms: 23.32867
+  type: 'test'
+  ...
+# tests/edge-functions-cors-hardening.test.js — 21 assertions passed across 3 edge functions.
+# Subtest: tests/edge-functions-cors-hardening.test.mjs
+ok 37 - tests/edge-functions-cors-hardening.test.mjs
+  ---
+  duration_ms: 21.771938
+  type: 'test'
+  ...
+# tests/event-bus-idempotency.test.mjs — 20 assertions passed.
+# Subtest: tests/event-bus-idempotency.test.mjs
+ok 38 - tests/event-bus-idempotency.test.mjs
+  ---
+  duration_ms: 26.702271
+  type: 'test'
+  ...
+# tests/event-registry-aliases.test.js — 40 assertions passed.
+# Subtest: tests/event-registry-aliases.test.mjs
+ok 39 - tests/event-registry-aliases.test.mjs
+  ---
+  duration_ms: 24.389716
+  type: 'test'
+  ...
+# Final AI Review evidence-lock persistence regression checks passed.
+# Subtest: tests/final-review-evidence-lock-persistence-v9566.test.js
+ok 40 - tests/final-review-evidence-lock-persistence-v9566.test.js
+  ---
+  duration_ms: 51.546362
+  type: 'test'
+  ...
+# final-review-implementation-and-priority-continuity-v9586: passed
+# Subtest: tests/final-review-implementation-and-priority-continuity-v9586.test.js
+ok 41 - tests/final-review-implementation-and-priority-continuity-v9586.test.js
+  ---
+  duration_ms: 51.603627
+  type: 'test'
+  ...
+# v9.5.5.6 sequential Final AI Review static checks passed.
+# Subtest: tests/final-review-sequence-v9555.static.test.js
+ok 42 - tests/final-review-sequence-v9555.static.test.js
+  ---
+  duration_ms: 24.296658
+  type: 'test'
+  ...
+# google-places-scan-status-and-final-reading-v9562.test.js passed
+# Subtest: tests/google-places-scan-status-and-final-reading-v9562.test.js
+ok 43 - tests/google-places-scan-status-and-final-reading-v9562.test.js
+  ---
+  duration_ms: 24.751684
+  type: 'test'
+  ...
+# google-places-verified-rating-v9559.test.js passed
+# Subtest: tests/google-places-verified-rating-v9559.test.js
+ok 44 - tests/google-places-verified-rating-v9559.test.js
+  ---
+  duration_ms: 23.13986
+  type: 'test'
+  ...
+# individual-review-v10: passed
+# Subtest: tests/individual-review-v10.test.js
+ok 45 - tests/individual-review-v10.test.js
+  ---
+  duration_ms: 23.767181
+  type: 'test'
+  ...
+# keyword-research-workspace-v9574: passed
+# Subtest: tests/keyword-research-workspace-v9574.test.js
+ok 46 - tests/keyword-research-workspace-v9574.test.js
+  ---
+  duration_ms: 23.757307
+  type: 'test'
+  ...
+# keyword-workspace-visibility-and-provider-warning-v9576: passed
+# Subtest: tests/keyword-workspace-visibility-and-provider-warning-v9576.test.js
+ok 47 - tests/keyword-workspace-visibility-and-provider-warning-v9576.test.js
+  ---
+  duration_ms: 18.965951
+  type: 'test'
+  ...
+# tests/lead-desk-event-emission-full.test.mjs — 7 assertions passed.
+# Subtest: tests/lead-desk-event-emission-full.test.mjs
+ok 48 - tests/lead-desk-event-emission-full.test.mjs
+  ---
+  duration_ms: 24.66163
+  type: 'test'
+  ...
+# tests/lead-desk-event-emission.test.js — 8 assertions passed (alias-acceptance portion).
+# NOTE: the lead-desk.js caller-side portion of this test (plan §C.1.3 lines L313/L366)
+#       is BLOCKED until lead-desk.js is dropped into the workspace. See BLOCKED.md.
+# Subtest: tests/lead-desk-event-emission.test.mjs
+ok 49 - tests/lead-desk-event-emission.test.mjs
+  ---
+  duration_ms: 24.662322
+  type: 'test'
+  ...
+# lead-desk-truth-and-optional-measurements-v9567: passed
+# Subtest: tests/lead-desk-truth-and-optional-measurements-v9567.test.js
+ok 50 - tests/lead-desk-truth-and-optional-measurements-v9567.test.js
+  ---
+  duration_ms: 23.507476
+  type: 'test'
+  ...
+# Manual Final AI Review recovery static tests passed
+# Subtest: tests/manual-final-review-recovery-v9560.test.js
+ok 51 - tests/manual-final-review-recovery-v9560.test.js
+  ---
+  duration_ms: 22.896198
+  type: 'test'
+  ...
+# Manual review workflow v9.5.5.1 static checks passed.
+# Subtest: tests/manual-review-workflow-v9551.test.js
+ok 52 - tests/manual-review-workflow-v9551.test.js
+  ---
+  duration_ms: 24.34543
+  type: 'test'
+  ...
+# maximize-workspace-v11: passed
+# Subtest: tests/maximize-workspace-v11.test.js
+ok 53 - tests/maximize-workspace-v11.test.js
+  ---
+  duration_ms: 20.579937
+  type: 'test'
+  ...
+# measurement-feedback-and-control-routing-v9568: passed
+# Subtest: tests/measurement-feedback-and-control-routing-v9568.test.js
+ok 54 - tests/measurement-feedback-and-control-routing-v9568.test.js
+  ---
+  duration_ms: 24.821438
+  type: 'test'
+  ...
+# tests/memory-contract-conformance.test.mjs — 14 assertions passed.
+# Subtest: tests/memory-contract-conformance.test.mjs
+ok 55 - tests/memory-contract-conformance.test.mjs
+  ---
+  duration_ms: 27.958467
+  type: 'test'
+  ...
+# tests/memory-revoke.test.mjs — 9 assertions passed.
+# Subtest: tests/memory-revoke.test.mjs
+ok 56 - tests/memory-revoke.test.mjs
+  ---
+  duration_ms: 24.125534
+  type: 'test'
+  ...
+# metric-truth-layer-v9558.test.js passed
+# Subtest: tests/metric-truth-layer-v9558.test.js
+ok 57 - tests/metric-truth-layer-v9558.test.js
+  ---
+  duration_ms: 30.424565
+  type: 'test'
+  ...
+# tests/migration-harness.test.mjs — 23 assertions passed.
+# Subtest: tests/migration-harness.test.mjs
+ok 58 - tests/migration-harness.test.mjs
+  ---
+  duration_ms: 29.468435
+  type: 'test'
+  ...
+# Phase A.1 canonical contract, deterministic ID, and non-overlap gate tests passed.
+# Subtest: tests/phase-a1-contracts.test.mjs
+ok 59 - tests/phase-a1-contracts.test.mjs
+  ---
+  duration_ms: 36.770921
+  type: 'test'
+  ...
+# Phase A.1 classic-runtime and ESM contract parity checks passed.
+# Subtest: tests/phase-a1-runtime-parity.test.mjs
+ok 60 - tests/phase-a1-runtime-parity.test.mjs
+  ---
+  duration_ms: 29.314511
+  type: 'test'
+  ...
+# Phase A.1 classic runtime bridge behavior checks passed.
+# Subtest: tests/phase-a1-runtime.behavior.test.js
+ok 61 - tests/phase-a1-runtime.behavior.test.js
+  ---
+  duration_ms: 23.296372
+  type: 'test'
+  ...
+# Phase A.1 static integrity checks passed.
+# Subtest: tests/phase-a1-static-integrity.test.js
+ok 62 - tests/phase-a1-static-integrity.test.js
+  ---
+  duration_ms: 21.734602
+  type: 'test'
+  ...
+# Phase A.2 empty-state and evidence-lock repair checks passed.
+# Subtest: tests/phase-a2-empty-state-and-evidence-lock-repair.test.js
+ok 63 - tests/phase-a2-empty-state-and-evidence-lock-repair.test.js
+  ---
+  duration_ms: 30.652027
+  type: 'test'
+  ...
+# Phase A.2 reliability runtime behavior checks passed.
+# Subtest: tests/phase-a2-runtime.behavior.test.js
+ok 64 - tests/phase-a2-runtime.behavior.test.js
+  ---
+  duration_ms: 29.372798
+  type: 'test'
+  ...
+# Phase A.2 static integrity checks passed.
+# Subtest: tests/phase-a2-static-integrity.test.js
+ok 65 - tests/phase-a2-static-integrity.test.js
+  ---
+  duration_ms: 21.188382
+  type: 'test'
+  ...
+# portable-dossier-tabs-v11: passed
+# Subtest: tests/portable-dossier-tabs-v11.test.js
+ok 66 - tests/portable-dossier-tabs-v11.test.js
+  ---
+  duration_ms: 20.743281
+  type: 'test'
+  ...
+# priority-recalculation-feedback-and-dossier-guard-v9582: passed
+# Subtest: tests/priority-recalculation-feedback-and-dossier-guard-v9582.test.js
+ok 67 - tests/priority-recalculation-feedback-and-dossier-guard-v9582.test.js
+  ---
+  duration_ms: 42.719822
+  type: 'test'
+  ...
+# tests/provider-connections-naming.test.js — 9 assertions passed.
+# Subtest: tests/provider-connections-naming.test.mjs
+ok 68 - tests/provider-connections-naming.test.mjs
+  ---
+  duration_ms: 22.89093
+  type: 'test'
+  ...
+# queue-before-ai-v9596 behavior: passed
+# Subtest: tests/queue-before-ai-v9596.behavior.test.js
+ok 69 - tests/queue-before-ai-v9596.behavior.test.js
+  ---
+  duration_ms: 85.816268
+  type: 'test'
+  ...
+# queue-before-ai-v9596: passed
+# Subtest: tests/queue-before-ai-v9596.test.js
+ok 70 - tests/queue-before-ai-v9596.test.js
+  ---
+  duration_ms: 22.62888
+  type: 'test'
+  ...
+# release-safety-gate-v9584: passed
+# Subtest: tests/release-safety-gate-v9584.test.js
+ok 71 - tests/release-safety-gate-v9584.test.js
+  ---
+  duration_ms: 91.744353
+  type: 'test'
+  ...
+# research-dataset-catalog-v9571: passed
+# Subtest: tests/research-dataset-catalog-v9571.test.js
+ok 72 - tests/research-dataset-catalog-v9571.test.js
+  ---
+  duration_ms: 25.67828
+  type: 'test'
+  ...
+# tests/research-dataset-foundation-constants.test.mjs — 6 assertions passed.
+# Subtest: tests/research-dataset-foundation-constants.test.mjs
+ok 73 - tests/research-dataset-foundation-constants.test.mjs
+  ---
+  duration_ms: 23.507076
+  type: 'test'
+  ...
+# research-dataset-foundation-v9584: passed
+# Subtest: tests/research-dataset-foundation-v9584.test.js
+ok 74 - tests/research-dataset-foundation-v9584.test.js
+  ---
+  duration_ms: 27.568533
+  type: 'test'
+  ...
+# review-all-automatic-step-by-step-v9604: passed
+# Subtest: tests/review-all-automatic-step-by-step-v9604.test.js
+ok 75 - tests/review-all-automatic-step-by-step-v9604.test.js
+  ---
+  duration_ms: 25.073652
+  type: 'test'
+  ...
+# review-all-batch-completion-v9591: passed
+# Subtest: tests/review-all-batch-completion-v9591.test.js
+ok 76 - tests/review-all-batch-completion-v9591.test.js
+  ---
+  duration_ms: 26.16248
+  type: 'test'
+  ...
+# review-all-durable-coverage-v9603: passed
+# Subtest: tests/review-all-durable-coverage-v9603.test.js
+ok 77 - tests/review-all-durable-coverage-v9603.test.js
+  ---
+  duration_ms: 23.303674
+  type: 'test'
+  ...
+# review-all-sequential-v10: passed
+# Subtest: tests/review-all-sequential-v10.test.js
+ok 78 - tests/review-all-sequential-v10.test.js
+  ---
+  duration_ms: 29.482531
+  type: 'test'
+  ...
+# review-all-start-preflight-v9592: passed
+# Subtest: tests/review-all-start-preflight-v9592.test.js
+ok 79 - tests/review-all-start-preflight-v9592.test.js
+  ---
+  duration_ms: 24.88368
+  type: 'test'
+  ...
+# review-completion-auto-deliverables-v10: passed
+# Subtest: tests/review-completion-auto-deliverables-v10.test.js
+ok 80 - tests/review-completion-auto-deliverables-v10.test.js
+  ---
+  duration_ms: 24.662782
+  type: 'test'
+  ...
+# review-controls-and-places-surfaces-v9561.test.js passed
+# Subtest: tests/review-controls-and-places-surfaces-v9561.test.js
+ok 81 - tests/review-controls-and-places-surfaces-v9561.test.js
+  ---
+  duration_ms: 24.186264
+  type: 'test'
+  ...
+# reviewed-queue-removal-history-retention-v10: passed
+# Subtest: tests/reviewed-queue-removal-history-retention-v10.test.js
+ok 82 - tests/reviewed-queue-removal-history-retention-v10.test.js
+  ---
+  duration_ms: 23.366316
+  type: 'test'
+  ...
+# tests/rls-direct-write-blocked.test.js — 12 assertions passed.
+# NOTE: full integration test (live INSERT attempt → 42501) deferred to B1 per plan §C.5.2.
+# Subtest: tests/rls-direct-write-blocked.test.mjs
+ok 83 - tests/rls-direct-write-blocked.test.mjs
+  ---
+  duration_ms: 23.636617
+  type: 'test'
+  ...
+# v9.5.8.0 runtime parse and single-binding checks passed.
+# Subtest: tests/runtime-parse-and-single-binding-v9579.test.js
+ok 84 - tests/runtime-parse-and-single-binding-v9579.test.js
+  ---
+  duration_ms: 131.884009
+  type: 'test'
+  ...
+# sidepanel-bootstrap-asi-v9580: passed
+# Subtest: tests/sidepanel-bootstrap-asi-v9580.test.js
+ok 85 - tests/sidepanel-bootstrap-asi-v9580.test.js
+  ---
+  duration_ms: 25.217576
+  type: 'test'
+  ...
+# All smoke tests passed
+# Subtest: tests/smoke.test.js
+ok 86 - tests/smoke.test.js
+  ---
+  duration_ms: 25.246159
+  type: 'test'
+  ...
+# three-tab-navigation-v11: passed
+# Subtest: tests/three-tab-navigation-v11.test.js
+ok 87 - tests/three-tab-navigation-v11.test.js
+  ---
+  duration_ms: 21.654554
+  type: 'test'
+  ...
+# website-audit-bridge-and-organic-plan-v9570: passed
+# Subtest: tests/website-audit-bridge-and-organic-plan-v9570.test.js
+ok 88 - tests/website-audit-bridge-and-organic-plan-v9570.test.js
+  ---
+  duration_ms: 25.218978
+  type: 'test'
+  ...
+# website-only-scan-runtime-v9570: passed
+# Subtest: tests/website-only-scan-runtime-v9570.test.js
+ok 89 - tests/website-only-scan-runtime-v9570.test.js
+  ---
+  duration_ms: 41.514382
+  type: 'test'
+  ...
+# website-only-scan-v9569: passed
+# Subtest: tests/website-only-scan-v9569.test.js
+ok 90 - tests/website-only-scan-v9569.test.js
+  ---
+  duration_ms: 24.552929
+  type: 'test'
+  ...
+# v9.5.5.7 website SEO and PageSpeed decoupling checks passed.
+# Subtest: tests/website-seo-pagespeed-decoupling-v9557.test.js
+ok 91 - tests/website-seo-pagespeed-decoupling-v9557.test.js
+  ---
+  duration_ms: 22.535402
+  type: 'test'
+  ...
+# workflow-auto-final-review-v9595: passed
+# Subtest: tests/workflow-auto-final-review-v9595.test.js
+ok 92 - tests/workflow-auto-final-review-v9595.test.js
+  ---
+  duration_ms: 23.795263
+  type: 'test'
+  ...
+# workflow-control-stop-and-serial-v9599: passed
+# Subtest: tests/workflow-control-stop-and-serial-v9599.test.js
+ok 93 - tests/workflow-control-stop-and-serial-v9599.test.js
+  ---
+  duration_ms: 22.302426
+  type: 'test'
+  ...
+1..93
+# tests 93
+# suites 0
+# pass 93
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1385.962507
+
+> unified-growth-platform@0.6.0 test:core
+> node --test packages/core-engine/tests/*.test.mjs packages/event-system/tests/*.test.mjs packages/ai-orchestrator/tests/*.test.mjs
+
+TAP version 13
+# Subtest: route verification key includes route/provider/fingerprint
+ok 1 - route verification key includes route/provider/fingerprint
+  ---
+  duration_ms: 0.575115
+  type: 'test'
+  ...
+# Subtest: budget policy blocks exceeded requests
+ok 2 - budget policy blocks exceeded requests
+  ---
+  duration_ms: 0.123914
+  type: 'test'
+  ...
+# Subtest: job sanitizer removes secrets recursively
+ok 3 - job sanitizer removes secrets recursively
+  ---
+  duration_ms: 0.710455
+  type: 'test'
+  ...
+# Subtest: no-website opportunity formula follows specification
+ok 4 - no-website opportunity formula follows specification
+  ---
+  duration_ms: 0.651398
+  type: 'test'
+  ...
+# Subtest: priority uses impact, severity weight, and hours
+ok 5 - priority uses impact, severity weight, and hours
+  ---
+  duration_ms: 0.656355
+  type: 'test'
+  ...
+# Subtest: analysis produces locked evidence, findings, tasks, dossier, and content plan
+ok 6 - analysis produces locked evidence, findings, tasks, dossier, and content plan
+  ---
+  duration_ms: 1.920523
+  type: 'test'
+  ...
+# Subtest: stable stringify sorts object keys
+ok 7 - stable stringify sorts object keys
+  ---
+  duration_ms: 0.112928
+  type: 'test'
+  ...
+# Subtest: all specification canonical events are registered
+ok 8 - all specification canonical events are registered
+  ---
+  duration_ms: 0.561625
+  type: 'test'
+  ...
+# Subtest: legacy aliases preserve compatibility
+ok 9 - legacy aliases preserve compatibility
+  ---
+  duration_ms: 0.223362
+  type: 'test'
+  ...
+# Subtest: audit events use canonical contract metadata
+ok 10 - audit events use canonical contract metadata
+  ---
+  duration_ms: 0.186738
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.242616
+
+> unified-growth-platform@0.6.0 test:mobile
+> node apps/mobile-pwa/tests/validate.mjs
+
+Mobile PWA validation passed.
+
+> unified-growth-platform@0.6.0 test:cloud
+> node apps/local-cloud/tests/server.test.mjs
+
+Role-enabled local cloud validation passed.
+
+> unified-growth-platform@0.6.0 test:alignment
+> node --test tests/spec-conformance.test.mjs
+
+TAP version 13
+# Subtest: master specification is the retained source of truth
+ok 1 - master specification is the retained source of truth
+  ---
+  duration_ms: 1.060165
+  type: 'test'
+  ...
+# Subtest: canonical metric truth states exactly match the specification
+ok 2 - canonical metric truth states exactly match the specification
+  ---
+  duration_ms: 0.470619
+  type: 'test'
+  ...
+# Subtest: canonical events and compatibility aliases are present
+ok 3 - canonical events and compatibility aliases are present
+  ---
+  duration_ms: 0.251954
+  type: 'test'
+  ...
+# Subtest: four architectural surfaces and adapters exist
+ok 4 - four architectural surfaces and adapters exist
+  ---
+  duration_ms: 0.191124
+  type: 'test'
+  ...
+# Subtest: specification REST surface is implemented by local inspection adapter
+ok 5 - specification REST surface is implemented by local inspection adapter
+  ---
+  duration_ms: 0.160729
+  type: 'test'
+  ...
+# Subtest: dashboard navigation and mobile inspection surfaces match product modules
+ok 6 - dashboard navigation and mobile inspection surfaces match product modules
+  ---
+  duration_ms: 0.32296
+  type: 'test'
+  ...
+# Subtest: Prisma target schema includes the specification core tables and tenant scope
+ok 7 - Prisma target schema includes the specification core tables and tenant scope
+  ---
+  duration_ms: 0.338223
+  type: 'test'
+  ...
+# Subtest: extension release manifest is clean
+ok 8 - extension release manifest is clean
+  ---
+  duration_ms: 0.158986
+  type: 'test'
+  ...
+# Subtest: security controls are visible in the local adapter
+ok 9 - security controls are visible in the local adapter
+  ---
+  duration_ms: 0.91516
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.821571
+
+> unified-growth-platform@0.6.0 typecheck
+> tsc -p packages/contracts/tsconfig.json --noEmit
+

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "phase": "10B",
+  "name": "Single-Business Phone Research & Build Mode",
+  "modeVersion": "10B-v1",
+  "scope": "one active managed business",
+  "operatorSurface": "/mobile?tab=research",
+  "allowed": [
+    "read canonical business data",
+    "capture source-bound operator observations",
+    "compare observed evidence",
+    "compile missing research signals",
+    "prepare draft-only internal AI jobs",
+    "derive an implementation roadmap from approved Growth Program commitments"
+  ],
+  "forbidden": [
+    "approve GrowthAction",
+    "authorize Policy",
+    "start workflow",
+    "publish content",
+    "contact third parties",
+    "mutate website or DNS",
+    "claim independent verification",
+    "invent SEO, traffic, revenue, ranking or backlink metrics"
+  ],
+  "researchBlocks": [
+    "business-foundation",
+    "competitors",
+    "competitive-gaps",
+    "search-intent",
+    "website-blueprint",
+    "content-system",
+    "local-geo",
+    "authority",
+    "technical-build",
+    "master-plan"
+  ],
+  "evidencePolicy": {
+    "unknownMeans": "unavailable until observed or measured",
+    "coverageMeaning": "percentage of required research signal categories currently evidenced",
+    "coverageDoesNotMean": ["business quality", "SEO score", "ranking forecast", "revenue estimate", "probability of success"],
+    "manualObservation": "must include a concrete observed fact and an http/https source URL; stored as supported direct-observation evidence"
+  },
+  "sprintPersistence": "research sprint start is recorded in existing activity_events; no new database truth store is introduced",
+  "buildPlanBuckets": ["foundation", "highImpact", "experiments", "measurement", "later"],
+  "executionBoundary": "existing GrowthAction -> Policy/Approval -> durable workflow remains the only external mutation path"
+}

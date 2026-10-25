@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "phase": "10C",
+  "name": "Unified Growth Blueprint Compiler Freeze Manifest",
+  "baseline": {
+    "phase": "10B",
+    "zipSha256": "7de9586f7ffe844cb1fbce83aa54875819c78701404561e30040992433112a1b"
+  },
+  "runtimeChanges": [
+    "app/globals.css",
+    "app/growth-os-app.tsx",
+    "app/mobile-operator-workspace.tsx",
+    "lib/mobile-operator.ts",
+    "lib/types.ts",
+    "lib/unified-growth-blueprint.ts"
+  ],
+  "contractArtifacts": [
+    "UNIFIED-GROWTH-BLUEPRINT-CONTRACT-v1.json",
+    "ALMA-CHAAB-PHASE10C-BLUEPRINT-PLAYBOOK-v1.json"
+  ],
+  "latestMigration": "0051_real_client_production_activation.sql",
+  "newMigrationCount": 0,
+  "focusedRegression": {
+    "passed": 196,
+    "failed": 0,
+    "skipped": 0
+  },
+  "protectedByteParity": {
+    "lib/policy-engine.ts": {
+      "sha256": "dd2236e83f647bc27c8352a66a2e7c3a74ffb269ae20bb25ee011cc12480cd1b",
+      "matchesBaseline": true
+    },
+    "lib/workflow-orchestrator.ts": {
+      "sha256": "1bae0060addf42718862cc9fdf26f88480d774b837961badc7357407fd6b03e5",
+      "matchesBaseline": true
+    },
+    "lib/connector-framework.ts": {
+      "sha256": "be592a371d6fea0ea8e116d4678030ee51348c8ace26d460c48999d26130042e",
+      "matchesBaseline": true
+    },
+    "lib/verification-engine.ts": {
+      "sha256": "b24fe1962a3ec6ec0e0a80dec965499c5acfe8b2fa252c81ec994a78c8668ff0",
+      "matchesBaseline": true
+    },
+    "lib/verification-observers.ts": {
+      "sha256": "e38720803df60ad58744ce3355c4b15a3daafe49f321ad57b88daf2637068507",
+      "matchesBaseline": true
+    },
+    "lib/ai-task-router.ts": {
+      "sha256": "140246e8923e286c919db4b5b0247c96c687c3f2d3186d4b550d4a2ca31d1dba",
+      "matchesBaseline": true
+    },
+    "lib/internal-ai-job-runner.ts": {
+      "sha256": "aa8286d0751a923549791b704e197abf15f30c6f9bf5622a3807f04197d4b1b8",
+      "matchesBaseline": true
+    },
+    "lib/growth-program-opportunity-bridge.ts": {
+      "sha256": "6d8d558a083ec6c7daaf2e471fdc343994b1d3eaca79812e1f4bd468c0dbf341",
+      "matchesBaseline": true
+    },
+    "lib/program-growth-action-bridge.ts": {
+      "sha256": "04059dcc2fb6267c59cab9c796533cdcfaa9953ab9683f5c6500028e632f00b1",
+      "matchesBaseline": true
+    },
+    "lib/program-verification-receipts.ts": {
+      "sha256": "f96a542c10d698781d432a8753ffcf6d23848895ae10a3e194e251c9d4e33ce4",
+      "matchesBaseline": true
+    },
+    "lib/real-client-closed-loop-certification.ts": {
+      "sha256": "8d12c0e9e4fb5f30acc449d9cfb73bb69b8a6315be867dee665bbdb393a261a2",
+      "matchesBaseline": true
+    },
+    "lib/real-client-production-activation.ts": {
+      "sha256": "d56a39d1694979bf3cb4a3b9ff17bfcfc1941dd9375a375fbed534c7dc104b06",
+      "matchesBaseline": true
+    },
+    "scripts/phase10-live-client-controller.mjs": {
+      "sha256": "ceb844e2e316d360150079c4a73b95c4851276a0fc67f8b9de089ef9342dd39d",
+      "matchesBaseline": true
+    }
+  },
+  "architectureBoundary": "Derived guidance/assistance only; no new GrowthAction, Policy, Approval, Workflow, Connector, external mutation or Verification authority.",
+  "freeze": "Phase 10C semantics frozen. Next phase must consume this contract without silently changing its execution boundary.",
+  "nextPhase": "10D — Assisted Blueprint Asset Packs + Manual Completion Loop"
+}

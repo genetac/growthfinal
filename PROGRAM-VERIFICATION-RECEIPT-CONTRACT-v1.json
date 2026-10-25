@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "phase": "7",
+  "name": "Program Verification + Proof Receipt Contract",
+  "version": "1.7.0",
+  "boundary": "Workflow success is execution state, not Program completion. A Program commitment completes only from current independent verification of the exact Program-compiled canonical GrowthAction. Delayed business-outcome measurement remains separate and does not imply causality.",
+  "canonicalChain": [
+    "Growth Program commitment",
+    "Phase 6 exact GrowthAction compilation",
+    "Policy",
+    "Approval",
+    "Durable Workflow",
+    "Execution",
+    "Independent Verification",
+    "Program Verification Receipt",
+    "Program progress",
+    "Delayed outcome measurement"
+  ],
+  "eligibility": {
+    "programCompilationStatus": "compiled",
+    "workflowState": "succeeded",
+    "actionIdentityMustMatch": true,
+    "actionContractHashMustMatch": true,
+    "sourceVerificationReceiptStatus": "verified",
+    "sourceVerificationAttemptStatus": "verified",
+    "independentObservationHashRequired": true
+  },
+  "completionRules": {
+    "workflowSuccessCompletesCommitment": false,
+    "independentVerificationRequired": true,
+    "distinctCanonicalActionCountsAtMostOnce": true,
+    "minimumQuantityMustBeMet": true,
+    "verificationRegressionRemovesCurrentProgress": true,
+    "delayedOutcomeMeasurementRequiredForOperationalCompletion": false,
+    "outcomeMeasurementImpliesCausality": false
+  },
+  "states": [
+    "not-started",
+    "awaiting-verification",
+    "verification-failed",
+    "partially-verified",
+    "verified-complete",
+    "verification-regressed"
+  ],
+  "persistence": {
+    "table": "program_verification_receipts",
+    "migration": "drizzle/0049_program_verification_receipts.sql",
+    "uniqueCountBoundary": ["program_id", "commitment_id", "action_id"]
+  },
+  "canonicalEvidenceFields": [
+    "program.commitment.verification-gate",
+    "program.commitment.verification.receipt",
+    "program.commitment.verification.progress"
+  ],
+  "mobile": {
+    "readAndReconcileOnly": true,
+    "directExternalVerificationAuthority": false,
+    "directExecutionAuthority": false
+  },
+  "prohibited": [
+    "marking a Program commitment complete only because workflow state is succeeded",
+    "counting one GrowthAction more than once toward quantity",
+    "allowing a stale verified receipt to override a current failed or inconclusive verification state",
+    "using delayed outcome correlation as proof of causality",
+    "creating a second execution or independent verification engine"
+  ]
+}

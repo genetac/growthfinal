@@ -1,0 +1,12 @@
+/** Shared commercial capability ledger. A proposal or connected API is never
+ * treated as proof of delivery. Ads remain draft-only until a governed adapter exists. */
+export const engineCapabilities=[
+ {id:'public-research',title:'Public business research',state:'implemented',owner:'workspace operator',inputs:['confirmed business','scoped collector'],acceptance:'Discovery → identity → public evidence → unified dossier',check:'tests/standalone-connected-flow.test.mjs'},
+ {id:'website-audit',title:'Public website inspection',state:'implemented',owner:'research engine',inputs:['website candidate','public-egress adapter'],acceptance:'Bounded public DNS-pinned requests; retained page sources',check:'tests/engine-trust-repairs.test.mjs'},
+ {id:'provider-enrichment',title:'Keywords and backlink measurements',state:'requires-credentials',owner:'workspace owner',inputs:['private provider connection','approved per-run budget','source agreement'],acceptance:'Budget reserved before every attempt; measured dataset retained',check:'tests/provider-budget-reservation.test.mjs'},
+ {id:'client-source',title:'Node and PHP client source',state:'implemented',owner:'delivery operator',inputs:['saved module choices','market settings','selected design'],acceptance:'Client-bound source, empty client data and module denials',check:'tests/client-project-builder.test.mjs'},
+ {id:'client-outcomes',title:'Operational outcome bridge',state:'requires-credentials',owner:'client owner',inputs:['business-scoped outcomes:write credential','private client runtime configuration'],acceptance:'Signed idempotent receipt without customer PII',check:'tests/client-runtime-contracts.test.mjs'},
+ {id:'launch',title:'Client production launch',state:'requires-certification',owner:'release approver',inputs:['build receipt','staging health','provider sandbox tests','restore rehearsal','exact approval'],acceptance:'Approved release, live read-back and reversible rollback',check:'tests/engine-integrity-runtime.test.mjs'},
+ {id:'advertising',title:'Google Ads and Meta Ads',state:'draft-only',owner:'advertising account owner',inputs:['account permission','consent-aware conversion tracking','hard spend budget','reviewed campaign'],acceptance:'No campaign can execute until an account-scoped adapter, approval and read-back exist',check:'No certified advertising execution adapter'},
+] as const;
+export function commercialCapability(id:string){const capability=engineCapabilities.find(row=>row.id===id);if(!capability)throw Error('Unknown delivery capability.');return capability;}

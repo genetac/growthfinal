@@ -1,0 +1,2 @@
+/* RC34 Search Console adapter contract — transport is injected by the existing connection layer. */
+(() => {'use strict'; const plan=(urls=[],days=28)=>({provider:'google-search-console',mode:'read-only',dateRangeDays:days,searchAnalytics:{dimensions:['query','page'],urls:urls.slice(0,2000)},urlInspection:{urls:urls.slice(0,2000),reason:'verificationExpectations only'},quotaBoundary:{urlInspectionPerDay:2000}}); globalThis.ScoutGscAdapterV3400=Object.freeze({plan});})();

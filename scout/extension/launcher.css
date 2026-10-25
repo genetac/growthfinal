@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f0e9;
+  color: #17211f;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  width: 100%;
+  min-width: 0;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  width: 340px;
+  min-width: 300px;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background:
+    radial-gradient(circle at 100% 0, rgba(212, 119, 81, .22), transparent 38%),
+    #f4f0e9;
+}
+
+button,
+a { font: inherit; }
+
+.launcher-shell {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.launcher-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.launcher-brand > span {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: #17211f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -.03em;
+}
+
+.launcher-brand div { display: grid; gap: 2px; }
+.launcher-brand strong { font-size: 13px; }
+.launcher-brand small { color: #68716f; font-size: 9px; }
+
+.launcher-copy {
+  padding: 15px;
+  border: 1px solid #ded9d0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .72);
+}
+
+.launcher-eyebrow {
+  margin: 0 0 8px;
+  color: #b75c39;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.launcher-copy h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.launcher-copy > p:last-child {
+  margin: 9px 0 0;
+  color: #68716f;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.launcher-action {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 13px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.launcher-action b { font-size: 18px; }
+
+.launcher-primary {
+  border: 1px solid #b75c39;
+  background: #d47751;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(183, 92, 57, .2);
+}
+
+.launcher-secondary {
+  border: 1px solid #c9c2b6;
+  background: #fff;
+  color: #17211f;
+}
+
+.launcher-secondary[hidden] { display: none; }
+
+.launcher-hosted {
+  justify-self: start;
+  color: #557168;
+  font-size: 10px;
+  font-weight: 750;
+  text-underline-offset: 3px;
+}
+
+.launcher-status {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #ded9d0;
+  color: #68716f;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+@media (max-width: 360px) {
+  body { width: 100vw; min-width: 280px; }
+  .launcher-shell { padding: 14px; }
+}
+
+.launcher-current-business{display:grid;gap:3px;padding:11px 13px;border:1px solid #ded9d0;border-radius:13px;background:rgba(255,255,255,.7)}.launcher-current-business small{color:#68716f;font-size:9px}.launcher-current-business strong{font-size:12px}.launcher-advanced{justify-self:start;color:#68716f;font-size:9px;font-weight:750;text-underline-offset:3px}

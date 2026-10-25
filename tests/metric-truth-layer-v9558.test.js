@@ -1,0 +1,31 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const { atLeast } = require('./helpers/version');
+const root = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const background = read('background.js');
+const panel = read('sidepanel.js');
+const dossier = read('dossier.js');
+const manifest = JSON.parse(read('manifest.json'));
+const performance = read('lib/performance-evidence.ts');
+
+assert.ok(atLeast(manifest.version, '9.21.0.0'), 'manifest version must include the truth-layer release or a compatible patch');
+assert.ok(background.includes("const METRIC_TRUTH_VERSION_V9558 = '9.5.5.8'"), 'central metric truth contract missing');
+assert.ok(performance.includes('measurementType: "lighthouse-mobile-lab"'), 'PageSpeed must be marked as a mobile Lighthouse lab measurement in the server-side performance authority');
+assert.ok(performance.includes('TBT is a lab diagnostic and must never be relabeled as INP'), 'lab TBT must remain distinct from field INP');
+assert.ok(background.includes("source: (r || c) ? 'maps-page-observation' : 'not-captured'"), 'review data must retain the observed Maps-page provenance');
+assert.ok(background.includes("status: 'observed'"), 'observed values must be represented in the metric contract');
+assert.ok(background.includes("status: 'calculated'"), 'calculated values must be represented in the metric contract');
+assert.ok(background.includes("status: 'measured'"), 'measured values must be represented in the metric contract');
+assert.ok(panel.includes('AI-answer readiness'), 'side panel must use AI-answer readiness wording');
+assert.ok(dossier.includes('AI-answer readiness'), 'dossier must use AI-answer readiness wording');
+assert.ok(panel.includes('Maps-page rating observed'), 'side panel must label rating as an observation');
+assert.ok(panel.includes('not API-verified'), 'side panel must not present Maps-page capture as verified');
+assert.ok(panel.includes('On-page audit checklist'), 'on-page score must be labeled as a checklist');
+assert.ok(panel.includes('Mobile PageSpeed measurement'), 'mobile score must be labeled as a measurement');
+assert.ok(panel.includes('Lead-priority estimate'), 'opportunity score must be labeled as an estimate');
+assert.ok(!panel.includes("'GEO — AI-search visibility'"), 'legacy AI-visibility title must not remain in sidepanel render labels');
+assert.ok(!dossier.includes("'GEO — AI-search visibility'"), 'legacy AI-visibility title must not remain in dossier render labels');
+console.log('metric-truth-layer-v9558.test.js passed');

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "phase": "10E",
+  "business": "Alma Chaab",
+  "purpose": "Phone-first 10-day operating sequence for turning the first real scan into evidence, AI-assisted interpretation, complete setup guidance and a prioritized manual build plan.",
+  "startSequence": [
+    {
+      "order": 1,
+      "action": "Open Growth OS Mobile Control and pin Alma Chaab",
+      "success": "The Control Center shows Alma Chaab as the active business."
+    },
+    {
+      "order": 2,
+      "action": "Open Scout and complete the Maps + website/business scan",
+      "success": "Canonical scan evidence appears and Control Stage 1 becomes complete."
+    },
+    {
+      "order": 3,
+      "action": "Run Final AI Review after the scan",
+      "success": "AI review appears as a non-authoritative synthesis overlay; no AI claim is promoted to evidence automatically."
+    },
+    {
+      "order": 4,
+      "action": "Return to Control Center and follow the single next setup step",
+      "success": "Growth OS identifies only genuinely required integrations/data such as Search Console, GA4/outcome measurement, GBP or provider research."
+    },
+    {
+      "order": 5,
+      "action": "Open the first evidence-ready Blueprint action and prepare its Asset Pack",
+      "success": "Implementation brief, relevant worksheet/specification and re-scan checklist are prepared."
+    },
+    {
+      "order": 6,
+      "action": "Apply the change manually from the phone or later desktop/admin interface",
+      "success": "Ledger state becomes applied-awaiting-observation rather than completed."
+    },
+    {
+      "order": 7,
+      "action": "Re-open the public result, re-scan with Scout and record the observed result/source URL",
+      "success": "The manual ledger becomes observed-complete only when source-bound public evidence exists."
+    }
+  ],
+  "primaryBusinessOutcomes": ["bookings", "qualified leads", "calls"],
+  "diagnosticOnly": ["rankings", "impressions", "CTR", "PageSpeed", "backlink count", "AI visibility"],
+  "tenDayFocus": [
+    "business truth and offer structure",
+    "competitor evidence and conversion differences",
+    "keyword/search-intent architecture",
+    "website/page architecture",
+    "content and entity coverage",
+    "local/GBP/GEO consistency",
+    "authority/backlink opportunities",
+    "technical SEO and deployment requirements",
+    "first-party measurement setup",
+    "master prioritized implementation queue"
+  ],
+  "rule": "Work one evidence-backed action at a time. Do not connect every API by default and do not treat a manual checkbox as verification."
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "phase": "10C",
+  "business": "Alma Chaab",
+  "purpose": "Phone-first guided research and implementation design. This file contains planning rules only and does not assert unmeasured current rankings, traffic, authority metrics or competitor facts.",
+  "primaryOutcomePriority": ["reservations", "qualified event enquiries", "calls"],
+  "researchToBlueprintFlow": [
+    "capture business/Maps/site evidence",
+    "capture competitor evidence",
+    "capture/search keyword-intent evidence",
+    "measure provider datasets only when configured",
+    "compile Blueprint Action Cards",
+    "prepare manual/assisted implementation assets",
+    "apply manually when access is available",
+    "re-scan and verify",
+    "observe real business outcomes"
+  ],
+  "blueprintSystems": [
+    "business entity",
+    "competitive intelligence",
+    "keyword and intent architecture",
+    "website architecture",
+    "technical SEO",
+    "local/GEO",
+    "content system",
+    "authority/backlinks",
+    "measurement/outcomes",
+    "implementation roadmap"
+  ],
+  "contentCompilerRule": "Recommend pages/articles only when supported by observed/measured search intent, customer questions, competitor gaps, approved business facts or legitimate authority opportunities. Do not publish merely to satisfy an article count.",
+  "authorityCompilerRule": "Treat backlink/link-gap data as candidates only. Manually verify topical/local relevance, editorial legitimacy and contact route before outreach. Prefer genuine local/topical relationships and useful linkable assets.",
+  "rankingBoundary": "Objective: build the strongest evidence-backed, useful and technically complete digital representation practical for the business. No #1 ranking guarantee is made."
+}

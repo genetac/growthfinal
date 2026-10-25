@@ -1,0 +1,46 @@
+{
+  "policyVersion": 1,
+  "description": "Explicit exception policy for unresolved audit findings emitted by scripts/audit-readonly.mjs (F-05 CI gate 8). Every PRESENT finding must have an active entry (owner, reason, expiry). An entry whose finding is no longer detected is STALE and fails the gate until removed \u2014 removal is the explicit authorized action, gated on the stated removal criteria. DB-002 (PostgreSQL syntax in D1 migrations) and PROD-001 (roadmap-scope note) are ledger-tracked without a scanner detector and are intentionally absent here. SCRAPE-001 entry removed by F-06 after its removal criteria were met (sidecar authenticated with a fail-closed bearer service credential, egress-allowlisted by scrapling-service/guard.py, endpoint covered by tests/request-auth-policy.test.mjs + the F-06 behavioral suites); removal evidence: growth-os-audit/evidence/F-06/REMEDIATION-REPORT.md.",
+  "entries": [
+    {
+      "findingId": "ARCH-001",
+      "severity": "P1",
+      "ledgerRef": "AUDIT-REPORT E1",
+      "title": "Extension runtime relies on repeated top-level monkey-patching",
+      "owner": "Phase 2 de-duplication workstream",
+      "reason": "background.js is a 25,530-line service worker. F-16 families 1\u20135 are collapsed to single definitions composing registered layers around their cores, with behavior tests recorded before each refactor: family 1 of 5 (enqueueAiJob, 11 definitions incl. original), family 2 of 5 (saveState, 9 definitions incl. original + 8 reassignments; 107 call sites; 2 intentional sub-chain checkpoints preserved as depth-frozen snapshots), family 3 of 5 (executeAiJob, 7 definitions incl. original + 6 reassignments; 4 call sites; former full-replacement head V60 preserved as the non-delegating terminal layer), family 4 of 5 (dispatchAiQueue, 5 definitions incl. original + 4 reassignments; 41 call sites; dead V82Base/V9555Base captures removed; V9563 the only true wrapper) and family 5 of 5 (initialize, 4 definitions incl. original + 3 reassignments; 2 executable call sites; all three layers former true wrappers; all Base captures internal so no checkpoints were needed) (growth-os-audit/evidence/ARCH-001/ + family-2-saveState/ + family-3-executeAiJob/ + family-4-dispatchAiQueue/ + family-5-initialize/). No top-level function reassignments remain; background.js remains above the 20,000-line threshold pending the receipt-gated module-extraction closure phase.",
+      "expires": "2026-12-31",
+      "removalCriteria": "background.js restructured below 20000 lines with the monkey-patch chains collapsed; then delete this entry."
+    },
+    {
+      "findingId": "ARCH-002",
+      "severity": "INFO",
+      "ledgerRef": "AUDIT-REPORT W6",
+      "title": "growth-os-core is not completely unused",
+      "owner": "Phase 2 de-duplication workstream",
+      "reason": "growth-os-core still contains packages referenced by tests/tools; retirement (move to lib/ or mark reference/) is Phase 2 item 2.5.",
+      "expires": "2026-12-31",
+      "removalCriteria": "growth-os-core retired per plan item 2.5 (concepts moved or directory marked reference/); then delete this entry."
+    },
+    {
+      "findingId": "EXT-001",
+      "severity": "P1",
+      "ledgerRef": "AUDIT-REPORT E5",
+      "title": "Side panel sends a message with no matching background handler",
+      "owner": "Phase 2 de-duplication workstream (E5 orphaned message)",
+      "reason": "sidepanel.js sends resume-canonical-research with no background onMessage handler; implement the handler or remove the call (plan item 2.7).",
+      "expires": "2026-12-31",
+      "removalCriteria": "The orphaned message is handled in background.js or the sidepanel call is removed; then delete this entry."
+    },
+    {
+      "findingId": "TEST-002",
+      "severity": "P1",
+      "ledgerRef": "AUDIT-REPORT T-series test debt",
+      "title": "Many tests appear source-text-oriented; behavioral coverage needs proof",
+      "owner": "Phase 5 test modernization",
+      "reason": "Legacy source-text contracts remain; new integrity repairs have behavioral tests. Scout modernization is separate.",
+      "expires": "2026-12-31",
+      "removalCriteria": "Replace legacy source-text tests until the scanner count is below 100, then remove this entry."
+    }
+  ]
+}

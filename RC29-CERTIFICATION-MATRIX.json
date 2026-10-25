@@ -1,0 +1,42 @@
+{
+  "release": "1.0.0-rc.29-certification",
+  "contractLaw": "L23",
+  "generatedAt": "2026-08-27",
+  "automated": {
+    "rc20_to_rc29_focused_chain": {
+      "status": "PASS",
+      "tests": 13
+    },
+    "failure_taxonomy": {
+      "status": "PASS",
+      "classes": [
+        "blocked",
+        "layout",
+        "network",
+        "tab-closed",
+        "extension-context",
+        "bug"
+      ]
+    },
+    "google_extractor_canary": {
+      "status": "PASS",
+      "note": "suspect populated page rejected before canonical append"
+    },
+    "interruption_recovery_matrix": {
+      "status": "PASS",
+      "note": "cursor/seed/results/evidence preserved"
+    },
+    "browser_execution": {
+      "status": "BLOCKED_ENVIRONMENT",
+      "note": "Playwright package absent; installed Chromium headless timed out in this container. Not counted as PASS."
+    }
+  },
+  "manual": {
+    "real_android_suspend_resume": "PENDING",
+    "live_google_layout": "PENDING",
+    "live_consent_captcha": "PENDING",
+    "live_maps_rekvizitai": "PENDING",
+    "alma_chaab_end_to_end": "PENDING"
+  },
+  "boundary": "Automated certification does not imply real Android/live-source certification."
+}

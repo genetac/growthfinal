@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "phase": "10C",
+  "name": "Unified Growth Blueprint Compiler",
+  "modeVersion": "10C-v1",
+  "purpose": "Translate canonical observed/measured business, competitor, search, content, authority and technical evidence into exact manual guidance, assisted draft requirements and governed-handoff eligibility without creating another execution authority.",
+  "inputs": [
+    "Business",
+    "Unified Dossier evidence",
+    "canonical evidence claims",
+    "Search Evidence workspace",
+    "provider-measured keyword/backlink datasets when available",
+    "authority targets when available",
+    "Phase 10B research plan when available",
+    "approved Growth Program commitments when available"
+  ],
+  "outputs": [
+    "SEO/GEO completion matrix",
+    "top five evidence-ready next actions",
+    "blocked evidence-gathering actions",
+    "Blueprint Action Cards",
+    "keyword -> intent -> destination -> CTA architecture",
+    "authority/backlink opportunity graph",
+    "content/page recommendations linked to search and authority evidence",
+    "manual implementation steps",
+    "assisted asset requirements",
+    "verification checklists",
+    "governed execution eligibility marker"
+  ],
+  "modes": {
+    "guidance": "What/where/why/how instructions only. No external mutation.",
+    "assisted": "Growth OS may prepare draft/specification assets for manual application. No external mutation from Blueprint mode.",
+    "governed": "Eligible approved Program work may later enter the existing canonical GrowthAction -> Policy/Approval -> Workflow chain. Blueprint itself never executes."
+  },
+  "truthRules": [
+    "Unknown or unavailable metrics remain unavailable.",
+    "Provider search volume/rank/backlink values are described only as captured dataset measurements.",
+    "A link-gap candidate is not an approved prospect or promised placement.",
+    "AI/draft output is not canonical evidence unless separately observed/approved under existing evidence rules.",
+    "SEO/GEO/search metrics remain diagnostic/leading signals and do not replace business outcomes.",
+    "No ranking, traffic, revenue or AI-visibility guarantee is generated."
+  ],
+  "executionBoundary": {
+    "may": ["read", "compare", "compile guidance", "prepare draft requirements", "show manual steps", "show verification checklist"],
+    "mayNot": ["publish", "change website", "change DNS", "change GBP", "send outreach", "approve GrowthAction", "authorize Policy", "start Workflow", "claim verification", "claim causality"]
+  },
+  "persistence": "Derived on read. No new D1 table or duplicate truth store is introduced.",
+  "latestMigration": "0051_real_client_production_activation.sql"
+}

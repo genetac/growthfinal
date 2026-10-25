@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "phase": "8",
+  "businessFixtureId": "business_alma_chaab",
+  "businessName": "Alma Chaab",
+  "programTitle": "Alma Chaab — Adaptive Growth Program",
+  "mode": "live-certification-plan",
+  "certificationStatus": "not-executed-in-this-environment",
+  "primaryBusinessGoal": "Increase qualified reservations, calls and high-value private or company event enquiries",
+  "primaryOutcomeMetrics": ["bookings", "qualified_leads", "calls"],
+  "eligibleOutcomeReceipts": ["booking.created", "booking.completed", "lead.qualified", "call.received"],
+  "actionSelectionPolicy": {
+    "hardCodedAction": false,
+    "selection": "At runtime choose the current in-Program, fresh-opportunity, NOW/ready, exact canonical GrowthAction that is not blocked and has independently verifiable postconditions.",
+    "priority": "Business outcome value and constraints outrank a fixed 90-day calendar or an isolated SEO score.",
+    "preferredFirstLiveActionCharacteristics": [
+      "inside approved Program scope",
+      "supported by current canonical evidence",
+      "currently unblocked",
+      "small enough to observe safely",
+      "reversible where the connector/action supports rollback",
+      "independently verifiable",
+      "linked to bookings, qualified leads, calls or another primary business outcome"
+    ]
+  },
+  "requiredLiveGateOrder": [
+    "real non-demo managed-client lifecycle",
+    "persisted active Growth Program",
+    "hashed client-approved/contractual source provenance",
+    "current canonical evidence",
+    "deterministic Strategy Compiler opportunity",
+    "exact Program → canonical GrowthAction compilation",
+    "exact approval when required",
+    "canonical Policy authorization",
+    "durable workflow execution",
+    "independent postcondition verification",
+    "Program verification receipt",
+    "post-verification primary business outcome receipt",
+    "new Strategy Compiler run created after the outcome"
+  ],
+  "productionEvidenceExamples": [
+    "Scout/Maps/website observations promoted into canonical evidence",
+    "real website/Google/provider measurements",
+    "first-party reservation, lead or call observation where available",
+    "owner-reported outcome only when direct first-party measurement is not yet connected, with lower confidence retained"
+  ],
+  "explicitNonProof": [
+    "AI claim that an action worked",
+    "workflow HTTP success without independent observation",
+    "Google ranking improvement by itself",
+    "search impressions by themselves",
+    "estimated traffic",
+    "estimated revenue",
+    "estimated bookings",
+    "a stale Strategy Compiler run whose updatedAt changed after the outcome"
+  ],
+  "liveAccessReadinessToCheck": [
+    "hosted Growth OS deployment",
+    "active workspace/business lifecycle state",
+    "website/Cloudflare access for the action actually selected",
+    "Google/measurement access only when needed by the selected action or outcome measurement",
+    "hosted AI Router only when the selected Program task needs AI assistance",
+    "phone Mobile Operator + Scout handoff"
+  ],
+  "passCondition": "Do not call this client loop-closed until the deployed Phase 8 engine returns loop-closed from genuine durable production records."
+}

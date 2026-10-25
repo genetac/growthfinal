@@ -1,0 +1,13 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const root = path.resolve(__dirname, '..');
+const dossier = fs.readFileSync(path.join(root, 'dossier.js'), 'utf8');
+const sidepanel = fs.readFileSync(path.join(root, 'sidepanel.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'sidepanel.html'), 'utf8');
+assert(dossier.includes('if (!rail || !scan) return;') && dossier.includes('const readinessHost = readiness || local || null;'), 'Partial stage merger must guard missing readiness before .dataset access');
+assert(dossier.includes('details.dossier-stage-v81'), 'Unified Dossier must retain collapsible workflow stages');
+assert(dossier.includes('Final AI client review'), 'Unified Dossier must retain a Final AI Client Review stage');
+assert(sidepanel.includes('openUnifiedDossierV58(target.item)'), 'Company Workflow navigation must open the selected Dossier');
+assert(/>[^<]*Open Dossier<\/button>/.test(html), 'Company Workflow button must say Open Dossier');
+console.log('dossier-first-repair-and-report-consolidation-v9578: passed');
