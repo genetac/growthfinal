@@ -150,6 +150,76 @@ These are source/configuration options. They were inventoried, not connected or 
 | Local Ollama | Local model endpoint source; a hosted Worker cannot use a customer PC loopback address. No model connection verified here. | lib/ai-provider-connections.ts |
 | Custom AI gateway | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
 
+## Alma Chaab kit coverage
+
+Alma Chaab restaurant kit only. Source presence is separate from setup and live acceptance. AI OS deployment, research and orchestration are excluded. Existing categories and prices remain unchanged.
+
+| Catalog area | Kit status | Node foundation | PHP foundation | Scope / remaining work |
+| --- | --- | --- | --- | --- |
+| Business discovery & competitor research | Outside Alma review | not-applicable | not-applicable | Business research belongs to the separate Growth OS engine.  |
+| Local SEO & business profiles | Partly in Alma kit | source-present | limited | Website metadata and business facts are included. Business-profile updates, citation delivery and search outcomes need separate work. |
+| Keyword & search-intent research | Outside Alma review | not-applicable | not-applicable | Research and keyword measurements are outside this restaurant kit review.  |
+| Content & article program | Delivery service | source-present | limited | The kit supplies article and page tools; writing and editorial delivery are a scoped service.  |
+| Reviews & reputation workflow | Partly in Alma kit | source-present | adapter-required | Rating display is included; a complete reputation workflow is not. Review-request eligibility, delivery and a staff response process. |
+| Advertising & campaign operations | Outside Alma review | not-applicable | not-applicable | Advertising operations are outside this Alma kit review.  |
+| Directories & authority building | Delivery service | not-applicable | not-applicable | Directory and partnership work is a delivery service, not an installed kit module.  |
+| Website design & rebuild | In Alma kit | source-present | limited | The existing restaurant website, sections and owner tools are source foundations.  |
+| Visual editor & owner admin | In Alma kit | source-present | source-present | The Puck builder, document editor, device previews and draft controls exist.  |
+| Multilingual website | Not in Alma kit | not-applicable | not-applicable | The supplied restaurant is not a complete multilingual implementation. Reviewed translations, language routing, localized metadata and hreflang. |
+| Accessibility & usability improvements | Delivery service | not-applicable | not-applicable | The mobile booking and menu journey can be demonstrated; accessibility review remains a scoped service.  |
+| Online forms, joining & intake | Partly in Alma kit | source-present | source-present | Restaurant request forms exist. Generic joining/intake fields, validation and the receiving staff workflow. |
+| Customer accounts & portal | In Alma kit | source-present | source-present | Customer accounts and own-order history exist; configuration and acceptance remain required.  |
+| Unified CRM & sales pipeline | Partly in Alma kit | limited | limited | Customer profiles and bounded dormant-customer follow-up exist. A generic sales pipeline and external CRM sync. Marketing email remains blocked pending consent/unsubscribe implementation. |
+| Quotes, proposals & approval | Outside Alma review | not-applicable | not-applicable | Agency proposal tools are separate from the Alma restaurant kit.  |
+| Document & signature workflow | Not in Alma kit | not-applicable | not-applicable | No signature-provider workflow is part of the restaurant kit. Signer access, document versioning and a reviewed signature adapter. |
+| Checkout & payment integration | Partly in Alma kit | source-present | adapter-required | Node has Stripe/PayPal checkout source; the PHP kit disables online gateways. PHP checkout/webhook adapters. Merchant setup, failed/duplicate payment checks and settlement reconciliation. |
+| Invoicing & payment reminders | Not in Alma kit | not-applicable | not-applicable | Order receipts are not a complete invoice and reminder integration. Approved invoice numbering, tax mapping, accounting and reminder suppression. |
+| Transactional email | In Alma kit | source-present | source-present | SMTP templates and transactional notification source exist; delivery must be verified.  |
+| Email campaigns & automation | Partly in Alma kit | limited | limited | Audience information exists, but campaign email sending is explicitly blocked. Marketing eligibility, unsubscribe, suppression and an approved sending adapter. |
+| SMS campaigns & reminders | Not in Alma kit | not-applicable | not-applicable | The kit has no working SMS campaign adapter. Provider onboarding, opt-out, destination support and spend limits. |
+| WhatsApp customer messaging | Not in Alma kit | not-applicable | not-applicable | WhatsApp Business messaging is not installed in the kit. Business onboarding, approved templates and staff handoff. |
+| AI text & website chat assistant | Not in Alma kit | not-applicable | not-applicable | The restaurant editing assistant is not a customer chat agent. A grounded customer assistant, permitted tools and a support handoff. |
+| AI voice receptionist | Outside Alma review | not-applicable | not-applicable | Voice and the AI OS automation layer are excluded from this review.  |
+| Back-office AI assistant | Outside Alma review | not-applicable | not-applicable | General AI operations are excluded; the optional restaurant document editor is inventoried separately.  |
+| AI campaign builder | Outside Alma review | not-applicable | not-applicable | AI campaign orchestration is outside this Alma review.  |
+| Support inbox & human handoff | Partly in Alma kit | source-present | source-present | Internal staff help tickets exist. A customer support inbox, channel assignment and external escalation. |
+| AI, messaging & usage controls | Outside Alma review | not-applicable | not-applicable | OS-wide AI usage routing and budgets are outside this review.  |
+| Product & service catalog | Partly in Alma kit | source-present | source-present | Restaurant menu items and availability exist. Generic variants, stock authority and cross-system product sync. |
+| Online store & ecommerce | Partly in Alma kit | source-present | adapter-required | Restaurant checkout is an existing foundation. Generic store variants, fulfilment, returns and stock reconciliation. |
+| Point of sale | Not in Alma kit | not-applicable | not-applicable | Kitchen orders are not a fiscal point-of-sale integration. Selected POS adapter, real terminals/devices, fiscal rules and reconciliation. |
+| Inventory & purchasing | Not in Alma kit | not-applicable | not-applicable | A sold-out flag is not an inventory ledger. Stock movements, recipes/ingredients if required, purchasing, counts and returns. |
+| Restaurant menu & dietary information | In Alma kit | source-present | source-present | Menu categories, dishes, prices, stock flags and owner-reviewed dietary fields exist.  |
+| Pickup & fulfilment workflow | Partly in Alma kit | source-present | source-present | Pickup ordering, kitchen views and customer tracking exist. A courier/dispatch adapter if actual delivery is required. |
+| Restaurant reservation requests | In Alma kit | source-present | source-present | Table requests with menu selections share the order lifecycle. Capacity and table allocation remain staff-reviewed; no automatic table-capacity engine is claimed. |
+| Appointments & calendar booking | Not in Alma kit | not-applicable | not-applicable | Restaurant requests do not implement a general appointment calendar. Resource availability, time zones, cancellations and double-booking protection. |
+| Classes, calendar & personal training | Not in Alma kit | not-applicable | not-applicable | Classes and personal training are not restaurant kit features. A separate scheduling and participant-capacity implementation. |
+| Field jobs, dispatch & estimates | Not in Alma kit | not-applicable | not-applicable | Field dispatch is not in the restaurant kit. Job estimates, technician assignment and field completion workflow. |
+| Member management & recurring billing | Not in Alma kit | not-applicable | not-applicable | Loyalty points are not recurring membership billing. Plans, renewals, failed billing, cancellation and entitlements. |
+| Front-desk check-in | Not in Alma kit | not-applicable | not-applicable | Front-desk membership check-in is not in the kit. Eligibility checks, scanning and manual fallback. |
+| Door & physical access control | Not in Alma kit | not-applicable | not-applicable | Physical access-control hardware is not integrated. Controller survey, vendor adapter and supervised emergency/offline testing. |
+| Member mobile app: iOS & Android | Not in Alma kit | not-applicable | not-applicable | A responsive website and browser push are not native iOS/Android apps. Native app scope, store accounts, release and device acceptance. |
+| Loyalty, rewards & referrals | In Alma kit | source-present | source-present | Points, stamps and rewards exist as a gated pilot, disabled by default. Owner-approved pilot rules and award/reversal acceptance before activation. |
+| Staff scheduling & time tracking | Not in Alma kit | not-applicable | not-applicable | Staff roles do not implement shift scheduling or time tracking. Shift calendars, attendance approvals and payroll export. |
+| Staff onboarding & HR records | Partly in Alma kit | source-present | source-present | Staff accounts, roles and internal help tools exist. HR records, onboarding tasks, retention and offboarding procedures. |
+| Payroll integration & staff finance | Not in Alma kit | not-applicable | not-applicable | There is no payroll integration in the restaurant kit. A country-supported provider, qualified review and pay/time reconciliation. |
+| Accounting system integration | Not in Alma kit | not-applicable | not-applicable | There is no accounting-system sync in the restaurant kit. Accountant-approved mappings, corrections and reconciliation. |
+| Expenses & purchasing approvals | Not in Alma kit | not-applicable | not-applicable | Expense and purchase approvals are not in the kit. Approval thresholds, receipts and accounting handoff. |
+| Data migration & system handover | Delivery service | not-applicable | not-applicable | Data mapping, migration and handover need a scoped delivery process.  |
+| Cross-system workflow automation | Outside Alma review | not-applicable | not-applicable | General cross-system automation is outside this Alma review.  |
+| Attribution & reporting dashboard | Partly in Alma kit | source-present | source-present | Website measurement configuration is a foundation. A verified attribution/event dashboard; Growth OS owner-data connectors are separate. |
+| Segmentation & retention workflows | Partly in Alma kit | limited | limited | Gated loyalty and opt-in push follow-up exist. Marketing email eligibility/unsubscribe and accepted delivery/retry handling. |
+| Data sync & business intelligence | Outside Alma review | not-applicable | not-applicable | General system synchronization is outside this restaurant kit review.  |
+| Hosting, domains & deployment | Delivery service | not-applicable | not-applicable | Hosting and deployment are services with runtime-specific requirements.  |
+| Backups, restore & recovery | Delivery service | not-applicable | not-applicable | A backup configuration and successful restore drill must be agreed and verified.  |
+| Permissions & security hardening | Partly in Alma kit | source-present | source-present | Roles, sessions and encrypted settings are source foundations. Client-specific hardening, access review and security acceptance. |
+| Payment security & reconciliation | Partly in Alma kit | source-present | adapter-required | Node gateway checks exist; PHP parity and operational reconciliation remain open. Provider responsibilities, refunds/disputes and real settlement acceptance. |
+| Consent, preferences & retention | Partly in Alma kit | limited | limited | Order preferences and cookie controls exist. A complete marketing unsubscribe/suppression and retention/deletion process. |
+| Monitoring, maintenance & performance | Delivery service | not-applicable | not-applicable | Monitoring, update checks and incident response are scoped operational services.  |
+| Staff training & rollout | Delivery service | not-applicable | not-applicable | Role-based training and handover are delivered services.  |
+| Dedicated engineering & support | Delivery service | not-applicable | not-applicable | Support hours, maintenance scope and escalation are agreed services.  |
+
+The private administrator offers view also maps the 13 reference modules and distinguishes bundled code, missing catalog entries and new implementation work. Internal AI-review pricing is not part of this public catalog export.
+
 ## Capability details and acceptance
 
 ## Discovery & growth

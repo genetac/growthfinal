@@ -1,5 +1,1110 @@
 {
   "version": "2026-10-25.1",
+  "almaKit": {
+    "scope": "Alma Chaab restaurant kit only. Source presence is separate from setup and live acceptance. AI OS deployment, research and orchestration are excluded.",
+    "coverage": [
+      {
+        "id": "public-research",
+        "title": "Business discovery & competitor research",
+        "group": "visibility",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "Business research belongs to the separate Growth OS engine.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "local-seo",
+        "title": "Local SEO & business profiles",
+        "group": "visibility",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "seo",
+          "business"
+        ],
+        "note": "Website metadata and business facts are included.",
+        "remaining": [
+          "Business-profile updates, citation delivery and search outcomes need separate work."
+        ],
+        "node": "source-present",
+        "php": "limited",
+        "liveVerified": false
+      },
+      {
+        "id": "keyword-research",
+        "title": "Keyword & search-intent research",
+        "group": "visibility",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "Research and keyword measurements are outside this restaurant kit review.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "content-program",
+        "title": "Content & article program",
+        "group": "visibility",
+        "presence": "service",
+        "label": "Delivery service",
+        "moduleIds": [
+          "content",
+          "seo"
+        ],
+        "note": "The kit supplies article and page tools; writing and editorial delivery are a scoped service.",
+        "remaining": [],
+        "node": "source-present",
+        "php": "limited",
+        "liveVerified": false
+      },
+      {
+        "id": "reputation",
+        "title": "Reviews & reputation workflow",
+        "group": "visibility",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "ratings"
+        ],
+        "note": "Rating display is included; a complete reputation workflow is not.",
+        "remaining": [
+          "Review-request eligibility, delivery and a staff response process."
+        ],
+        "node": "source-present",
+        "php": "adapter-required",
+        "liveVerified": false
+      },
+      {
+        "id": "advertising",
+        "title": "Advertising & campaign operations",
+        "group": "visibility",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "Advertising operations are outside this Alma kit review.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "citations",
+        "title": "Directories & authority building",
+        "group": "visibility",
+        "presence": "service",
+        "label": "Delivery service",
+        "moduleIds": [],
+        "note": "Directory and partnership work is a delivery service, not an installed kit module.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "website",
+        "title": "Website design & rebuild",
+        "group": "website",
+        "presence": "in-kit",
+        "label": "In Alma kit",
+        "moduleIds": [
+          "content",
+          "media",
+          "seo",
+          "admin"
+        ],
+        "note": "The existing restaurant website, sections and owner tools are source foundations.",
+        "remaining": [],
+        "node": "source-present",
+        "php": "limited",
+        "liveVerified": false
+      },
+      {
+        "id": "visual-editor",
+        "title": "Visual editor & owner admin",
+        "group": "website",
+        "presence": "in-kit",
+        "label": "In Alma kit",
+        "moduleIds": [
+          "visual-editor"
+        ],
+        "note": "The Puck builder, document editor, device previews and draft controls exist.",
+        "remaining": [],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "multilingual",
+        "title": "Multilingual website",
+        "group": "website",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "The supplied restaurant is not a complete multilingual implementation.",
+        "remaining": [
+          "Reviewed translations, language routing, localized metadata and hreflang."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "accessibility",
+        "title": "Accessibility & usability improvements",
+        "group": "website",
+        "presence": "service",
+        "label": "Delivery service",
+        "moduleIds": [],
+        "note": "The mobile booking and menu journey can be demonstrated; accessibility review remains a scoped service.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "online-intake",
+        "title": "Online forms, joining & intake",
+        "group": "website",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "reservations",
+          "pickup"
+        ],
+        "note": "Restaurant request forms exist.",
+        "remaining": [
+          "Generic joining/intake fields, validation and the receiving staff workflow."
+        ],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "customer-portal",
+        "title": "Customer accounts & portal",
+        "group": "website",
+        "presence": "in-kit",
+        "label": "In Alma kit",
+        "moduleIds": [
+          "accounts"
+        ],
+        "note": "Customer accounts and own-order history exist; configuration and acceptance remain required.",
+        "remaining": [],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "crm",
+        "title": "Unified CRM & sales pipeline",
+        "group": "sales",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "accounts",
+          "crm"
+        ],
+        "note": "Customer profiles and bounded dormant-customer follow-up exist.",
+        "remaining": [
+          "A generic sales pipeline and external CRM sync.",
+          "Marketing email remains blocked pending consent/unsubscribe implementation."
+        ],
+        "node": "limited",
+        "php": "limited",
+        "liveVerified": false
+      },
+      {
+        "id": "quotes",
+        "title": "Quotes, proposals & approval",
+        "group": "sales",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "Agency proposal tools are separate from the Alma restaurant kit.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "esign",
+        "title": "Document & signature workflow",
+        "group": "sales",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "No signature-provider workflow is part of the restaurant kit.",
+        "remaining": [
+          "Signer access, document versioning and a reviewed signature adapter."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "payments",
+        "title": "Checkout & payment integration",
+        "group": "sales",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "payments"
+        ],
+        "note": "Node has Stripe/PayPal checkout source; the PHP kit disables online gateways.",
+        "remaining": [
+          "PHP checkout/webhook adapters.",
+          "Merchant setup, failed/duplicate payment checks and settlement reconciliation."
+        ],
+        "node": "source-present",
+        "php": "adapter-required",
+        "liveVerified": false
+      },
+      {
+        "id": "invoicing",
+        "title": "Invoicing & payment reminders",
+        "group": "sales",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Order receipts are not a complete invoice and reminder integration.",
+        "remaining": [
+          "Approved invoice numbering, tax mapping, accounting and reminder suppression."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "transactional-email",
+        "title": "Transactional email",
+        "group": "messaging",
+        "presence": "in-kit",
+        "label": "In Alma kit",
+        "moduleIds": [
+          "email"
+        ],
+        "note": "SMTP templates and transactional notification source exist; delivery must be verified.",
+        "remaining": [],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "email-marketing",
+        "title": "Email campaigns & automation",
+        "group": "messaging",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "crm"
+        ],
+        "note": "Audience information exists, but campaign email sending is explicitly blocked.",
+        "remaining": [
+          "Marketing eligibility, unsubscribe, suppression and an approved sending adapter."
+        ],
+        "node": "limited",
+        "php": "limited",
+        "liveVerified": false
+      },
+      {
+        "id": "sms-marketing",
+        "title": "SMS campaigns & reminders",
+        "group": "messaging",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "The kit has no working SMS campaign adapter.",
+        "remaining": [
+          "Provider onboarding, opt-out, destination support and spend limits."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "whatsapp",
+        "title": "WhatsApp customer messaging",
+        "group": "messaging",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "WhatsApp Business messaging is not installed in the kit.",
+        "remaining": [
+          "Business onboarding, approved templates and staff handoff."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "web-chat",
+        "title": "AI text & website chat assistant",
+        "group": "messaging",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "The restaurant editing assistant is not a customer chat agent.",
+        "remaining": [
+          "A grounded customer assistant, permitted tools and a support handoff."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "voice-receptionist",
+        "title": "AI voice receptionist",
+        "group": "messaging",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "Voice and the AI OS automation layer are excluded from this review.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "back-office-ai",
+        "title": "Back-office AI assistant",
+        "group": "messaging",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "General AI operations are excluded; the optional restaurant document editor is inventoried separately.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "campaign-ai",
+        "title": "AI campaign builder",
+        "group": "messaging",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "AI campaign orchestration is outside this Alma review.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "human-handoff",
+        "title": "Support inbox & human handoff",
+        "group": "messaging",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "admin"
+        ],
+        "note": "Internal staff help tickets exist.",
+        "remaining": [
+          "A customer support inbox, channel assignment and external escalation."
+        ],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "ai-budgets",
+        "title": "AI, messaging & usage controls",
+        "group": "messaging",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "OS-wide AI usage routing and budgets are outside this review.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "product-catalog",
+        "title": "Product & service catalog",
+        "group": "commerce",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "menu"
+        ],
+        "note": "Restaurant menu items and availability exist.",
+        "remaining": [
+          "Generic variants, stock authority and cross-system product sync."
+        ],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "ecommerce",
+        "title": "Online store & ecommerce",
+        "group": "commerce",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "menu",
+          "pickup",
+          "payments"
+        ],
+        "note": "Restaurant checkout is an existing foundation.",
+        "remaining": [
+          "Generic store variants, fulfilment, returns and stock reconciliation."
+        ],
+        "node": "source-present",
+        "php": "adapter-required",
+        "liveVerified": false
+      },
+      {
+        "id": "point-of-sale",
+        "title": "Point of sale",
+        "group": "commerce",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Kitchen orders are not a fiscal point-of-sale integration.",
+        "remaining": [
+          "Selected POS adapter, real terminals/devices, fiscal rules and reconciliation."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "inventory",
+        "title": "Inventory & purchasing",
+        "group": "commerce",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "A sold-out flag is not an inventory ledger.",
+        "remaining": [
+          "Stock movements, recipes/ingredients if required, purchasing, counts and returns."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "restaurant-menu",
+        "title": "Restaurant menu & dietary information",
+        "group": "commerce",
+        "presence": "in-kit",
+        "label": "In Alma kit",
+        "moduleIds": [
+          "menu"
+        ],
+        "note": "Menu categories, dishes, prices, stock flags and owner-reviewed dietary fields exist.",
+        "remaining": [],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "pickup-delivery",
+        "title": "Pickup & fulfilment workflow",
+        "group": "commerce",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "pickup",
+          "email"
+        ],
+        "note": "Pickup ordering, kitchen views and customer tracking exist.",
+        "remaining": [
+          "A courier/dispatch adapter if actual delivery is required."
+        ],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "table-reservations",
+        "title": "Restaurant reservation requests",
+        "group": "commerce",
+        "presence": "in-kit",
+        "label": "In Alma kit",
+        "moduleIds": [
+          "reservations"
+        ],
+        "note": "Table requests with menu selections share the order lifecycle.",
+        "remaining": [
+          "Capacity and table allocation remain staff-reviewed; no automatic table-capacity engine is claimed."
+        ],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "appointments",
+        "title": "Appointments & calendar booking",
+        "group": "commerce",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Restaurant requests do not implement a general appointment calendar.",
+        "remaining": [
+          "Resource availability, time zones, cancellations and double-booking protection."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "classes",
+        "title": "Classes, calendar & personal training",
+        "group": "commerce",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Classes and personal training are not restaurant kit features.",
+        "remaining": [
+          "A separate scheduling and participant-capacity implementation."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "field-service",
+        "title": "Field jobs, dispatch & estimates",
+        "group": "commerce",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Field dispatch is not in the restaurant kit.",
+        "remaining": [
+          "Job estimates, technician assignment and field completion workflow."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "memberships",
+        "title": "Member management & recurring billing",
+        "group": "members",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Loyalty points are not recurring membership billing.",
+        "remaining": [
+          "Plans, renewals, failed billing, cancellation and entitlements."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "check-in",
+        "title": "Front-desk check-in",
+        "group": "members",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Front-desk membership check-in is not in the kit.",
+        "remaining": [
+          "Eligibility checks, scanning and manual fallback."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "door-access",
+        "title": "Door & physical access control",
+        "group": "members",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Physical access-control hardware is not integrated.",
+        "remaining": [
+          "Controller survey, vendor adapter and supervised emergency/offline testing."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "member-mobile",
+        "title": "Member mobile app: iOS & Android",
+        "group": "members",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "A responsive website and browser push are not native iOS/Android apps.",
+        "remaining": [
+          "Native app scope, store accounts, release and device acceptance."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "loyalty",
+        "title": "Loyalty, rewards & referrals",
+        "group": "members",
+        "presence": "in-kit",
+        "label": "In Alma kit",
+        "moduleIds": [
+          "loyalty"
+        ],
+        "note": "Points, stamps and rewards exist as a gated pilot, disabled by default.",
+        "remaining": [
+          "Owner-approved pilot rules and award/reversal acceptance before activation."
+        ],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "staff-planning",
+        "title": "Staff scheduling & time tracking",
+        "group": "team",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Staff roles do not implement shift scheduling or time tracking.",
+        "remaining": [
+          "Shift calendars, attendance approvals and payroll export."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "staff-onboarding",
+        "title": "Staff onboarding & HR records",
+        "group": "team",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "admin"
+        ],
+        "note": "Staff accounts, roles and internal help tools exist.",
+        "remaining": [
+          "HR records, onboarding tasks, retention and offboarding procedures."
+        ],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "payroll",
+        "title": "Payroll integration & staff finance",
+        "group": "team",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "There is no payroll integration in the restaurant kit.",
+        "remaining": [
+          "A country-supported provider, qualified review and pay/time reconciliation."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "accounting",
+        "title": "Accounting system integration",
+        "group": "team",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "There is no accounting-system sync in the restaurant kit.",
+        "remaining": [
+          "Accountant-approved mappings, corrections and reconciliation."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "expenses",
+        "title": "Expenses & purchasing approvals",
+        "group": "team",
+        "presence": "not-in-kit",
+        "label": "Not in Alma kit",
+        "moduleIds": [],
+        "note": "Expense and purchase approvals are not in the kit.",
+        "remaining": [
+          "Approval thresholds, receipts and accounting handoff."
+        ],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "migration",
+        "title": "Data migration & system handover",
+        "group": "automation",
+        "presence": "service",
+        "label": "Delivery service",
+        "moduleIds": [],
+        "note": "Data mapping, migration and handover need a scoped delivery process.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "workflow-automation",
+        "title": "Cross-system workflow automation",
+        "group": "automation",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "General cross-system automation is outside this Alma review.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "analytics",
+        "title": "Attribution & reporting dashboard",
+        "group": "automation",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "business"
+        ],
+        "note": "Website measurement configuration is a foundation.",
+        "remaining": [
+          "A verified attribution/event dashboard; Growth OS owner-data connectors are separate."
+        ],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "customer-retention",
+        "title": "Segmentation & retention workflows",
+        "group": "automation",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "crm",
+          "loyalty",
+          "push"
+        ],
+        "note": "Gated loyalty and opt-in push follow-up exist.",
+        "remaining": [
+          "Marketing email eligibility/unsubscribe and accepted delivery/retry handling."
+        ],
+        "node": "limited",
+        "php": "limited",
+        "liveVerified": false
+      },
+      {
+        "id": "data-sync",
+        "title": "Data sync & business intelligence",
+        "group": "automation",
+        "presence": "outside-scope",
+        "label": "Outside Alma review",
+        "moduleIds": [],
+        "note": "General system synchronization is outside this restaurant kit review.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "hosting",
+        "title": "Hosting, domains & deployment",
+        "group": "care",
+        "presence": "service",
+        "label": "Delivery service",
+        "moduleIds": [],
+        "note": "Hosting and deployment are services with runtime-specific requirements.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "backups",
+        "title": "Backups, restore & recovery",
+        "group": "care",
+        "presence": "service",
+        "label": "Delivery service",
+        "moduleIds": [],
+        "note": "A backup configuration and successful restore drill must be agreed and verified.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "access-security",
+        "title": "Permissions & security hardening",
+        "group": "care",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "admin",
+          "accounts"
+        ],
+        "note": "Roles, sessions and encrypted settings are source foundations.",
+        "remaining": [
+          "Client-specific hardening, access review and security acceptance."
+        ],
+        "node": "source-present",
+        "php": "source-present",
+        "liveVerified": false
+      },
+      {
+        "id": "payment-security",
+        "title": "Payment security & reconciliation",
+        "group": "care",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "payments"
+        ],
+        "note": "Node gateway checks exist; PHP parity and operational reconciliation remain open.",
+        "remaining": [
+          "Provider responsibilities, refunds/disputes and real settlement acceptance."
+        ],
+        "node": "source-present",
+        "php": "adapter-required",
+        "liveVerified": false
+      },
+      {
+        "id": "consent",
+        "title": "Consent, preferences & retention",
+        "group": "care",
+        "presence": "partial",
+        "label": "Partly in Alma kit",
+        "moduleIds": [
+          "accounts",
+          "crm"
+        ],
+        "note": "Order preferences and cookie controls exist.",
+        "remaining": [
+          "A complete marketing unsubscribe/suppression and retention/deletion process."
+        ],
+        "node": "limited",
+        "php": "limited",
+        "liveVerified": false
+      },
+      {
+        "id": "monitoring",
+        "title": "Monitoring, maintenance & performance",
+        "group": "care",
+        "presence": "service",
+        "label": "Delivery service",
+        "moduleIds": [],
+        "note": "Monitoring, update checks and incident response are scoped operational services.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "training",
+        "title": "Staff training & rollout",
+        "group": "care",
+        "presence": "service",
+        "label": "Delivery service",
+        "moduleIds": [],
+        "note": "Role-based training and handover are delivered services.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      },
+      {
+        "id": "engineering-support",
+        "title": "Dedicated engineering & support",
+        "group": "care",
+        "presence": "service",
+        "label": "Delivery service",
+        "moduleIds": [],
+        "note": "Support hours, maintenance scope and escalation are agreed services.",
+        "remaining": [],
+        "node": "not-applicable",
+        "php": "not-applicable",
+        "liveVerified": false
+      }
+    ],
+    "referenceModules": [
+      {
+        "id": "public-site",
+        "title": "Public marketing site",
+        "group": "website",
+        "moduleIds": [
+          "business",
+          "content",
+          "media",
+          "seo"
+        ],
+        "solutionIds": [
+          "website",
+          "local-seo"
+        ],
+        "catalog": "explicit"
+      },
+      {
+        "id": "content-cms",
+        "title": "Content CMS",
+        "group": "website",
+        "moduleIds": [
+          "content"
+        ],
+        "solutionIds": [
+          "website",
+          "visual-editor"
+        ],
+        "catalog": "bundled"
+      },
+      {
+        "id": "visual-editor",
+        "title": "Visual editor & builder",
+        "group": "website",
+        "moduleIds": [
+          "visual-editor"
+        ],
+        "solutionIds": [
+          "visual-editor"
+        ],
+        "catalog": "explicit"
+      },
+      {
+        "id": "ordering",
+        "title": "Ordering & restaurant requests",
+        "group": "commerce",
+        "moduleIds": [
+          "pickup",
+          "reservations",
+          "payments"
+        ],
+        "solutionIds": [
+          "pickup-delivery",
+          "table-reservations",
+          "payments"
+        ],
+        "catalog": "explicit"
+      },
+      {
+        "id": "tracking",
+        "title": "Customer order tracking",
+        "group": "commerce",
+        "moduleIds": [
+          "pickup",
+          "live-updates"
+        ],
+        "solutionIds": [
+          "pickup-delivery"
+        ],
+        "catalog": "bundled"
+      },
+      {
+        "id": "kitchen",
+        "title": "Kitchen display & order board",
+        "group": "commerce",
+        "moduleIds": [
+          "pickup"
+        ],
+        "solutionIds": [
+          "pickup-delivery"
+        ],
+        "catalog": "bundled"
+      },
+      {
+        "id": "accounts",
+        "title": "Customer accounts & sign-in",
+        "group": "website",
+        "moduleIds": [
+          "accounts",
+          "social-login"
+        ],
+        "solutionIds": [
+          "customer-portal"
+        ],
+        "catalog": "explicit"
+      },
+      {
+        "id": "loyalty",
+        "title": "Loyalty pilot",
+        "group": "members",
+        "moduleIds": [
+          "loyalty"
+        ],
+        "solutionIds": [
+          "loyalty"
+        ],
+        "catalog": "explicit"
+      },
+      {
+        "id": "crm",
+        "title": "Customer profiles & bounded follow-up",
+        "group": "sales",
+        "moduleIds": [
+          "accounts",
+          "crm"
+        ],
+        "solutionIds": [
+          "crm",
+          "customer-retention"
+        ],
+        "catalog": "explicit"
+      },
+      {
+        "id": "messaging",
+        "title": "Web push & transactional email",
+        "group": "messaging",
+        "moduleIds": [
+          "push",
+          "email"
+        ],
+        "solutionIds": [
+          "transactional-email"
+        ],
+        "catalog": "bundled"
+      },
+      {
+        "id": "ai-assist",
+        "title": "Optional restaurant editing assistant",
+        "group": "messaging",
+        "moduleIds": [
+          "site-ai"
+        ],
+        "solutionIds": [],
+        "catalog": "not-listed"
+      },
+      {
+        "id": "admin-suite",
+        "title": "Admin, staff roles & internal help",
+        "group": "care",
+        "moduleIds": [
+          "admin"
+        ],
+        "solutionIds": [
+          "access-security",
+          "human-handoff"
+        ],
+        "catalog": "bundled"
+      },
+      {
+        "id": "delivery",
+        "title": "Node / PHP delivery & release checks",
+        "group": "care",
+        "moduleIds": [],
+        "solutionIds": [
+          "hosting"
+        ],
+        "catalog": "bundled"
+      }
+    ]
+  },
   "solutions": [
     {
       "id": "public-research",

@@ -1,3 +1,4 @@
+import {almaReviewReference} from './alma-review-reference';
 import {normalizeModuleChoices} from './module-presentation';
 import { env } from 'cloudflare:workers';
 import { and, desc, eq, like } from 'drizzle-orm';
@@ -32,7 +33,7 @@ export async function welcomeAdminState(request: Request) { const workspace = aw
     id: string;
     identity_state: string;
     selected_business_id: string;
-}>(); return { offers: rows.length ? offers : welcomeProposalOffers, catalogHash: await catalogHash(offers), pricingState: rows.length ? 'saved' : 'proposal', portals, requests: intake.filter(r => parse(r.intakeSnapshotJson)?.welcomePlan).map(r => { const data = parse(r.intakeSnapshotJson); return { id: r.id, reference: r.publicReference, businessName: r.businessName, category: r.category, city: r.city, country: r.country, website: r.website, contactName: r.contactName, contactEmail: r.contactEmail, contactPhone: r.contactPhone, submittedAt: r.submittedAt, status: r.status, confirmedBusinessId: linkedResearch.results.find(item => item.id === 'welcome_' + r.id && item.identity_state === 'confirmed')?.selected_business_id || '', plan: data.welcomePlan }; }), terms: welcomeServiceTerms, archiveStorageConfigured: Boolean(env.BUCKET) }; }
+}>(); return { offers: rows.length ? offers : welcomeProposalOffers, catalogHash: await catalogHash(offers), pricingState: rows.length ? 'saved' : 'proposal', portals, requests: intake.filter(r => parse(r.intakeSnapshotJson)?.welcomePlan).map(r => { const data = parse(r.intakeSnapshotJson); return { id: r.id, reference: r.publicReference, businessName: r.businessName, category: r.category, city: r.city, country: r.country, website: r.website, contactName: r.contactName, contactEmail: r.contactEmail, contactPhone: r.contactPhone, submittedAt: r.submittedAt, status: r.status, confirmedBusinessId: linkedResearch.results.find(item => item.id === 'welcome_' + r.id && item.identity_state === 'confirmed')?.selected_business_id || '', plan: data.welcomePlan }; }), terms: welcomeServiceTerms, archiveStorageConfigured: Boolean(env.BUCKET), kitReview: almaReviewReference }; }
 export async function publishWelcomeOffers(request: Request, input: Record<string, unknown>) {
     const workspace = await admin(request);
     if (input.confirmPricing !== true)

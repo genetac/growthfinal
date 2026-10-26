@@ -9,6 +9,7 @@ import "./client-presentation.css";
 import "./client-packages.css";
 import "./services/services.css";
 import "./welcome/welcome.css";
+import "./welcome/alma-kit.css";
 import { WorkspaceNavigation } from './workspace-navigation';
 
 const geistSans = Geist({

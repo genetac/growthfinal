@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-26T20:40:18.758Z",
-  "fileCount": 1451,
+  "generatedAt": "2026-10-26T21:22:08.256Z",
+  "fileCount": 1457,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "restaurant-showcase-and-itemized-currency-pricing",
-    "reason": "Show original reservation/menu and full visual editor source in isolated demos; expose all module prices, dated display-only conversion and compact suggested plans; preserve runtime adapters, client archives, migrations and Scout"
+    "operation": "alma-kit-review-and-design-polish",
+    "reason": "Preserve categories and prices; classify Alma-only source coverage and gaps, protect internal AI review references, and polish the existing showcase"
   },
   "files": [
     {
@@ -241,6 +241,11 @@
       "sha256": "3a1a757bbb226e84617600c57dbff328014c95fc3a39b082fef00cd83dd6f9ba"
     },
     {
+      "path": "app/admin/alma-kit-readiness.tsx",
+      "size": 5156,
+      "sha256": "f2678b00608c5c0176d36804e6dd6df02d7a4e58442465f7c9bc7127a63a681d"
+    },
+    {
       "path": "app/admin/page.tsx",
       "size": 538,
       "sha256": "85183f151222f570f14effc732a29160cd61d7934b0f452dae2ea45006558798"
@@ -252,8 +257,8 @@
     },
     {
       "path": "app/admin/welcome-admin.tsx",
-      "size": 11058,
-      "sha256": "33bdc921fd44bc7990a514016251fb3c8ebfc9ca7eee932d49d7c6726a3da756"
+      "size": 11262,
+      "sha256": "2903d4b6e02fa811c963a50ef506c0092f48f89d31d9a18287aad8ab119b9f71"
     },
     {
       "path": "app/agency-god-mode.tsx",
@@ -1187,8 +1192,8 @@
     },
     {
       "path": "app/layout.tsx",
-      "size": 1222,
-      "sha256": "c227f28149aaae9a3715ff96cd29885919b0ffd76041c884dab0357ea5b25046"
+      "size": 1255,
+      "sha256": "47ab0241a2b9d56ba5c35a62c12a7e59827691b42700975f429fa9f0dd953a7d"
     },
     {
       "path": "app/managed-client-onboarding.tsx",
@@ -1336,6 +1341,16 @@
       "sha256": "89c39f51d430ea391a11e4e9e42d24e91e12af7a8edd481ceec16be5fa1bf11a"
     },
     {
+      "path": "app/welcome/alma-kit-status.tsx",
+      "size": 1510,
+      "sha256": "a1f3ac8d86d5864f50235ccdea7e3475ce15e6024fe3ad2de133acfbfb4c3e2d"
+    },
+    {
+      "path": "app/welcome/alma-kit.css",
+      "size": 7350,
+      "sha256": "70b101b84575248a2ce1b4c3de8470cdd0b71d942c6466c7f0cf28b6bab7d9f2"
+    },
+    {
       "path": "app/welcome/delivery-terms.tsx",
       "size": 4282,
       "sha256": "4f4af5e0b599e2c5d1c2297f91f3b06626946e3ed91aafb0fa6e26c1ac4d1a34"
@@ -1347,8 +1362,8 @@
     },
     {
       "path": "app/welcome/module-explorer.tsx",
-      "size": 19380,
-      "sha256": "1ce1023f93a46957883e059f43709028091522d4c3085e9683c51e7a5165f9c0"
+      "size": 19803,
+      "sha256": "2da59d82d0d529b87c188bc1b0cc7faadc397cd4eb38ec84062f59943e29a455"
     },
     {
       "path": "app/welcome/page.tsx",
@@ -1807,18 +1822,18 @@
     },
     {
       "path": "docs/current/ALL-IN-ONE-CATALOG.json",
-      "size": 101314,
-      "sha256": "7078c003ee8dd79af12299ce0e9212d7ab7e83783aabd698d714336a72208ba5"
+      "size": 135653,
+      "sha256": "3110f51b6aa8f936f621d4997559d341a7078dc50211e6a5ac0eff7a7abb78b9"
     },
     {
       "path": "docs/current/ALL-IN-ONE-CATALOG.md",
-      "size": 40698,
-      "sha256": "ea9eda472ada6716ff13980eb78b7d429c40209a368c5a03db7b3dc92da30ea6"
+      "size": 53348,
+      "sha256": "09588d7ab644f016fa9e04bcbbb34d5ea529b0f8bb136fb9a2a03c6f7f994487"
     },
     {
       "path": "docs/current/ALL-IN-ONE-IMPLEMENTATION.md",
-      "size": 16923,
-      "sha256": "e9cdb03531c783a382834ba0ecdddaca43efd962c32f2b49b5ab60d8682bd869"
+      "size": 19120,
+      "sha256": "1267a80598b4e8254584cb67cd7066d6908257d5d7adbe025b4bcca27bba5896"
     },
     {
       "path": "docs/current/ALMA-BACKEND-INVENTORY-2026-10-22.json",
@@ -1937,13 +1952,13 @@
     },
     {
       "path": "docs/current/MODULE-EXPLORER-VERIFICATION.json",
-      "size": 8249,
-      "sha256": "d18acb0cba28d68113611f1b5f2defdb37a6632684a572788974373d215076a2"
+      "size": 9345,
+      "sha256": "651032a7b80138c3ca31ffda49558677cea5a9c93b967f87a4439a70f9065b61"
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 11762,
-      "sha256": "399a58e7f25d37b45b2d1178103137fba6398e44b2e63a6b6d48bb59a4c691b0"
+      "size": 13914,
+      "sha256": "9b68f854fe5aa0597181063da08e8a559c0fa73e13ac8816ab5f94d0b3f25de1"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -1962,8 +1977,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 16717,
-      "sha256": "ab67661cc083214fac2cbf61264b6b83b3364ccdf1f8a41a5f9fb78fbe45bb1b"
+      "size": 19265,
+      "sha256": "84cb9bbad440a1c9eff8ead74aae03588e61d682b6c959929943dc75beee39ea"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -3041,6 +3056,16 @@
       "sha256": "5569945fe3b91513f28c799e2a62b528548c6c6a8662aed33c3a7ef62492015b"
     },
     {
+      "path": "lib/alma-kit-capabilities.ts",
+      "size": 12750,
+      "sha256": "5b55288e002066802e83138ea76c190ea3f71d721bbe6628453b21b071fc8627"
+    },
+    {
+      "path": "lib/alma-review-reference.ts",
+      "size": 11693,
+      "sha256": "dad4146a53977caf768910c06ef6916a8f8ca0cef7ca06605577010cea653906"
+    },
+    {
       "path": "lib/application-business-intelligence.ts",
       "size": 3962,
       "sha256": "54cdc253c9aeee3c95da3f59abd41a2f3cd09c259b2d38f1bc0211be7e7d404a"
@@ -4062,8 +4087,8 @@
     },
     {
       "path": "lib/welcome-intake.ts",
-      "size": 25385,
-      "sha256": "285a91884b102d2cce14816fb0ef4125cd8c9e2eab1b4015d1dbef5fb501e63f"
+      "size": 25478,
+      "sha256": "b3ec9573418ba3a7cec987ae8ab02379e52f3aa59acbbb62bbb8f0faac706a8c"
     },
     {
       "path": "lib/wordpress-action-preparation.ts",
@@ -5597,8 +5622,8 @@
     },
     {
       "path": "scripts/export-solution-catalog.mjs",
-      "size": 9425,
-      "sha256": "6dff79b2e8b0e7c61084662e7b55180aca1857cd911c0b73d7d1c61d5803b9f7"
+      "size": 10248,
+      "sha256": "b2e5697818c6a584cf36e81d8a1b406524d432d0f259411100570e808218f8ef"
     },
     {
       "path": "scripts/finalize-v1-certification.mjs",
@@ -5964,6 +5989,11 @@
       "path": "tests/ai-task-router-v056.test.mjs",
       "size": 4452,
       "sha256": "50cf68e5b698cfb272a319cb8cc1fd8e0fe769d25eb699e63c1f5c267142680a"
+    },
+    {
+      "path": "tests/alma-kit-capabilities.test.mjs",
+      "size": 3988,
+      "sha256": "4bd45043d5c95858cc81c2dbe4ca9af77a8d63addb2f5171e6cac04c55ac6216"
     },
     {
       "path": "tests/api-accuracy-notice-v11.test.js",
@@ -7172,8 +7202,8 @@
     },
     {
       "path": "tests/welcome-journey.test.mjs",
-      "size": 17703,
-      "sha256": "4fb7d4d6bb5d2f37b9abe16e533e2037de6ea0cfe87e62ec5366feaf8685dac8"
+      "size": 17856,
+      "sha256": "30b7fbdff7ae3cc94fd5bfdc3eb4327a42677b7d58dae95d7b2ee4c5ada9dfb2"
     },
     {
       "path": "tests/worker-request-boundary.test.mjs",

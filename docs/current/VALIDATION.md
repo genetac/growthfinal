@@ -18,6 +18,21 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Alma-only review map and design polish — 26 October 2026
+
+Baseline: GitHub PR source `d3346239e5b9ecaf5c1c8c412449fcb1536ea15d`, matching Site source `0d864601878a92a9168541c7ed21ffcf689d47c3`, tree `acaa5ad7c38794262b7ef3a808219692475e8138`. Existing nine categories, 61 solution IDs, offer prices and terms are preserved.
+
+- Full recursive Node battery: **768 total, 766 passed, zero failed, two pre-existing missing historical-fixture skips**.
+- Focused coverage, module and welcome checks: **26 passed, zero failed**. Four new tests distinguish kit source from generic integration, preserve all category IDs, qualify Node/PHP differences and validate the 13-row reference crosswalk.
+- Actual welcome administration/intake tests retain workspace-wide administrator enforcement and verify the public catalog omits internal review data.
+- TypeScript: PASS. Production Worker build and artifact checks: PASS, including 28 emitted RSC browser assets. The source workflow builds the final packaged source again.
+- Documentation: PASS, 38 Markdown files, 113 local links, 216 canonical test files.
+- Compiled client assets are separately checked for internal review/version/price markers; private reference content must remain server-projected after administrator authorization.
+
+All four supplied review sections and the Base44 rate-card source were read. Input hashes, reproducible source-count definitions, 11 claim assessments and four ordered acceptance phases are retained in the administrator-only review reference. Public source coverage separates seven in-kit areas, 16 partial areas, 19 not-in-kit areas, nine services and ten outside-review areas. The 13-row commercial crosswalk identifies six bundled catalog areas plus the restaurant editing assistant's missing dedicated offer; these are separate from code implementation gaps.
+
+This update changes the presentation and source inventory, not restaurant runtime behavior. Client kits/adapters, migrations, Scout, original reference assets and all prices remain unchanged. General AI OS automation is excluded; the optional restaurant document-proposal tool remains a scoped client feature. No provider, campaign, payment, price-profile activation or live restaurant action was performed. New browser/mobile appearance and interaction are not certified: the prior managed-preview timeout and owner-private sign-in gate remain unresolved. GitHub CI startup, intended-host, restore and live-client/provider gates remain open. All 112 separate OS planning stress cases remain not-run.
+
 ## Restaurant showcase and EUR/USD price update — 26 October 2026
 
 Baseline: GitHub main `091548d4bfb89d0b8a51f075dd189f5251bc6489`; matching Site source `be3f08229e6838958908ffdb6f57a3dfc7282ac5`. This is a separate executed update; the historical results below retain their original scope.

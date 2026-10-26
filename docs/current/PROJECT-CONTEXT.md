@@ -42,6 +42,16 @@ The chosen managed/custom voice approach, LT/EN content languages and GA4/GSC me
 
 A generic Lithuanian 10-page proposal/agreement and 30-day plan was created from the supplied accepted documents, with client names and private payment/contact data removed. Reproducible authoring source: `templates/client-service/build_template.py`; rendered DOCX/PDF deliverables are separate. The original client agreements remain authoritative for that client. Current module and contract checks are in `MODULE-EXPLORER-VERIFICATION.json` and the validation guide.
 
+## Current Alma Chaab review scope
+
+The latest user direction preserves all existing categories and navigation, adds restrained visual polish, and excludes the AI OS automation layer from this review. `lib/alma-kit-capabilities.ts` is the shared Alma-only coverage registry: all 61 existing areas are classified as seven in-kit source foundations, 16 partial areas, 19 not-in-kit areas, nine delivery services and ten outside this review. These are source classifications, never live deployment counts or completion percentages.
+
+Public module cards, the price list and the new **Kit coverage** detail show the same status, Node/PHP source limitations and remaining work. No category, offer ID, price, quote, provider credential or activation was changed. A website cannot acquire inventory, fiscal POS, recurring memberships or a native app by selecting a catalog row.
+
+In **/admin?view=offers**, workspace-wide administrators can expand **Alma Chaab kit & remaining work**. It maps Base44's 13 commercial reference rows onto the existing categories, identifies six bundled areas and the restaurant editing assistant's missing dedicated catalog item, lists implementation gaps and four ordered acceptance phases, and records all four supplied reviews (Grok, Google Gemini, Lovable, Base44). The review reference is returned only by the already protected welcome-admin state; internal price opinions are not imported into public client bundles or public catalog responses. The restaurant's optional document editing assistant is retained as a client-kit feature; general AI orchestration, research and automated deployment remain excluded.
+
+The reviews are references rather than certification or market evidence. PHP payments/social/SSE/automatic rating parity, generic dispatch/capacity, enterprise multi-tenancy, valuation/effort claims and mandatory price/care rules require correction or remain unestablished. Actual source counters and uploaded-input hashes are recorded in `lib/alma-review-reference.ts`. Current verification belongs in [validation](VALIDATION.md); the prior private browser/preview and CI startup limitations remain relevant.
+
 ## Next implementation
 
 Use v3 as the current plan inside the stable integration-plan-v2 path. Revenue focus is the permitted audit → selected quote → verified client delivery journey, before independently gated voice/ads/industry/API expansion. Preserve first-party/approved input without mandatory Google billing. No consumer-UI/manual-view label grants extraction or database rights. The plan specifies separate private/corpus publication, temporal facts and privacy/correction controls; these are not newly implemented runtime capabilities.
