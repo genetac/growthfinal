@@ -4,13 +4,23 @@
   "sourceSha256": "2964d686a2e8d7f59585628358cff00b47bef76c75f8683cfcdecfcdaab78c5d",
   "scope": "Actual client React components; synthetic in-memory data; no backend, real login, payment, notification or campaign calls.",
   "networkPolicy": "connect-src none; sandbox allow-scripts without same-origin",
+  "menuDataSource": "scripts/seed-data.json in the pinned archive",
+  "menuCategories": 8,
+  "menuItems": 37,
   "presentationAdaptations": [
-    "CRM explanation requires consent and suppression-list review; no marketing adapter is active."
+    "CRM explanation requires consent and suppression-list review; no marketing adapter is active.",
+    "Actual MenuBrowser and Checkout share the pinned reference menu, local embedded images and an in-memory request adapter.",
+    "Sample checkout redirects become a local receipt event. Payment providers and notifications stay disabled.",
+    "Visitor information tooltip omitted from the sample checkout.",
+    "The menu wrapper adds mouse dragging, scroll-end category selection and previous/next controls."
   ],
   "uiSources": {
     "src/app/admin/admin-shell.css": "429f0e0d5b3520256b23b6ddc20e2e9f053714fe2ed9f5f76be5f570d57cebaa",
     "src/app/admin/admin.css": "9a48eb515d724812b95d7c7e6ba0c022005ef0f8962a7700a95f9213d203acd0",
     "src/app/mano/account.css": "0867e0b0f80b7ecc04fb0b3eb16ba20c6bd33f996824260368fbea86f1736d00",
+    "src/app/site-addendum.css": "43478453671715569367c43afe54fbfc544f57b0431e3d0f8480e5a464ab7bb7",
+    "src/app/site-mobile.css": "e81e189bb1dc57d685d1cd9940d89ba5d8e1230893a5d935cd48769e5362a1cb",
+    "src/app/site-scoped.css": "15a968dcfde3f96b196e3bd7f9771cfa10baba55ac739edf4c715165cee0c13f",
     "src/components/admin/CustomersTab.tsx": "29446941c2ef2704e0ccc453513e0a1f7ae50a23233433a8dd7057b0a261a8bc",
     "src/components/admin/EnterpriseTabs.tsx": "9388b297be855e8e1d86cd519665dea544ca0c108edb142da2cd500d99435644",
     "src/components/admin/KitchenApp.tsx": "43dc63b492fae992b7a07b0d1b49b56654558e1770d3b8e237aca663b6873187",
@@ -18,12 +28,17 @@
     "src/components/admin/kitchen.css": "a3d8d10fbefe7c15bc9f0f8cbc494f3e03cc5080f6ecffccb4d8c137ff718898",
     "src/components/admin/ui.tsx": "82a5073f65778f7979c18d70122e04e1b7f1b7f6a95935eaf94d1d22effac989",
     "src/components/site/AccountClient.tsx": "4d63f841a27fe529cf9175f09563106c5c65eda55c55349857858abd7dd50670",
+    "src/components/site/Checkout.tsx": "20931d0c049c7d3087ba760267488c7e721cd85c6848cceefaf9837c30a579e3",
+    "src/components/site/MenuBrowser.tsx": "41db76fbd91a374233ea814b95f9fcae764d5e47a5bd698d8fe9b876e6d189c4",
     "src/components/site/OrderTracker.tsx": "dec0cb170574b9b25090f81174136f5330e1201263490204382db6bd4836ecde",
     "src/components/site/PayLaterBox.tsx": "53b89adedcf4160fc19b8ce7fe94b45e679d2d05ec07222f4f26a1cd08bfcc1a",
     "src/components/site/PayMarks.tsx": "bc5676e2ad2299107f2414dfb4c4c4c37eee85db2736c44f1faf2fe1e27e0cc2",
+    "src/components/site/helpers.ts": "c79b662a1b1d9500b5db59492f508235181e78d0049600f96e078ba5ea8a012a",
     "src/components/site/icons.tsx": "b1d0cf664ba9d40afdcfc5f77aa0318f04333e8afa8a9dd78638370b09136e2a",
-    "src/hooks/use-load-effect.ts": "26a621749ccce32a5218335662abd3007abed656d74dc0111d92befd4fd89770"
+    "src/hooks/use-load-effect.ts": "26a621749ccce32a5218335662abd3007abed656d74dc0111d92befd4fd89770",
+    "src/lib/hours.ts": "2a225f694663cd09482e027aebf5fd22e7b2ba165d63ecd7381a6d1b075259fb",
+    "src/lib/visitor.ts": "4a12fd6245a3d82ae4a093582881fb6c751f87964e774d8a8e464a66e124cac7"
   },
-  "scriptSha256": "SrKxJ7FwM/NCA5xhh2ojDVJmahd0ANxZJn9haDTP754=",
-  "htmlSha256": "5feefc8bd66cdab9fce17126e3112d548bf2e6864c67f0c3d9f2ff06051f1b3d"
+  "scriptSha256": "iLKExqQTgoba7H+qYMSHtLxLdu49GxcjRp9l954Uazo=",
+  "htmlSha256": "477b3cafc262027f48f7931e3d3833585a47fbca08fa92a06717b3d1de678b97"
 }

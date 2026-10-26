@@ -1,3 +1,4 @@
+import {dualPriceLabel} from './price-conversion.ts';
 export type ClientService={id:string;name:string;description:string;currency:string;priceType:string;amount:number|null;billingCadence:string;deliverables:string[]};
 /** Money is grouped by currency AND cadence. A custom quote is never zero. */
 export function clientServiceEstimate(catalog:ClientService[],ids:string[]) {
@@ -12,4 +13,4 @@ export function clientServiceEstimate(catalog:ClientService[],ids:string[]) {
   }
   return {selected,totals:[...groups.values()].map(({cents,...row})=>({...row,amount:cents/100})).sort((a,b)=>a.currency.localeCompare(b.currency)||(a.cadence===b.cadence?0:a.cadence==='one-time'?-1:1)),quoteRequired:selected.filter(row=>row.priceType==='custom'||row.amount===null).length,notice:'Planning estimate. One-time and monthly charges are separate. Taxes, third-party usage and additional work are confirmed in the final quote. No payment is taken here.'};
 }
-export function serviceMoney(amount:number,currency:string){return new Intl.NumberFormat('en-GB',{style:'currency',currency,maximumFractionDigits:2}).format(amount);}
+export function serviceMoney(amount:number,currency:string){return dualPriceLabel(amount,currency);}

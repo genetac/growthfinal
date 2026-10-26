@@ -1,3 +1,4 @@
+import {priceReference} from './price-conversion.ts';
 import {normalizeModuleChoices} from './module-presentation';
 import { env } from 'cloudflare:workers';
 import { and, desc, eq, like } from 'drizzle-orm';
@@ -89,7 +90,7 @@ export async function registerWelcomeProject(input: Record<string, unknown>) {
     if (input.catalogHash !== catalog.catalogHash)
         throw Error('Prices or scope changed. Reload and review the current estimate.');
     const cart = validateWelcomeCart(input.cart, catalog.offers), business: WelcomeBusiness = { name: clean(input.businessName, 200), website: clean(input.website, 500), category: clean(input.category, 160), city: clean(input.city, 120), country: clean(input.country, 80) }, roadmap = welcomeRoadmap(business, cart), estimate = welcomeEstimate(cart);
-    const welcomePlan = { schemaVersion:2,moduleChoices,terms:{...welcomeServiceTerms},paymentSchedule:welcomePaymentSchedule(cart), catalogVersion: welcomeCatalogVersion, catalogHash: catalog.catalogHash, fingerprint, cart: cart.map(({ key, serviceId, name, amount, currency, cadence, availability, leadTime, solutionIds }) => ({ key, serviceId, name, amount, currency, cadence, availability, leadTime, solutionIds })), estimate, roadmap, termsVersion: welcomeServiceTerms.version, note: clean(input.note, 1800), archiveRequested: input.archiveRequested === true };
+    const welcomePlan = { schemaVersion:2,displayCurrencyReference:priceReference,moduleChoices,terms:{...welcomeServiceTerms},paymentSchedule:welcomePaymentSchedule(cart), catalogVersion: welcomeCatalogVersion, catalogHash: catalog.catalogHash, fingerprint, cart: cart.map(({ key, serviceId, name, amount, currency, cadence, availability, leadTime, solutionIds }) => ({ key, serviceId, name, amount, currency, cadence, availability, leadTime, solutionIds })), estimate, roadmap, termsVersion: welcomeServiceTerms.version, note: clean(input.note, 1800), archiveRequested: input.archiveRequested === true };
     const result = await submitPublicAgencyOrder(catalog.token, { ...input, businessName: business.name, website: business.website, category: business.category, city: business.city, country: business.country, selectedServiceIds: cart.map(r => r.serviceId), goal: business.website ? 'fix-existing-website' : 'launch-new-website', goalDetail: clean(input.note, 1800), budgetCurrency: cart[0].currency, autonomyPreference: 'approve-before-changes', desiredStart: 'this-month' }, undefined, welcomePlan);
     const row = await getDb().query.agencyOrderRequests.findFirst({ where: and(eq(agencyOrderRequests.workspaceId, catalog.workspaceId), eq(agencyOrderRequests.portalId, catalog.portalId), eq(agencyOrderRequests.publicReference, result.reference)) });
     if (!row)

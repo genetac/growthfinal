@@ -1,3 +1,4 @@
+import {priceReference} from './price-conversion.ts';
 import {compileSolutionScope,solutionCatalogVersion} from './solution-catalog.ts';
 import {solutionDeliveryPhases} from './solution-plan.ts';
 import type {UnifiedDossier} from './unified-dossier';
@@ -13,7 +14,7 @@ export function buildClientPlan(data:UnifiedDossier,selection?:ClientPresentatio
  const services=data.clientServices||[],available=new Set(services.map(row=>row.id)),unavailableServices=(chosen.serviceIds||[]).filter(id=>!available.has(id));
  const scope=compileSolutionScope(chosen.solutionIds,chosen.runtime,chosen.providerChoices);
  const estimate=clientServiceEstimate(services,(chosen.serviceIds||[]).filter(id=>available.has(id)));
- return {schemaVersion:1 as const,generatedAt:data.generatedAt,
+ return {schemaVersion:1 as const,generatedAt:data.generatedAt,currencyReference:priceReference,
   deliveryProposal:{days:30,supportDays:30,technicalWarrantyMonths:2,start:'After the deposit, approved scope and required content/access are received.',payments:'50% before work starts; 50% after completion and acceptance of the agreed project.',support:'30 days after final payment for small adjustments, tutorials and reported blockers within the agreed scope. Two calendar months of technical warranty from acceptance.',boundary:'Proposed terms for a new agreement. Scope, timing and third-party dependencies need written review; earlier accepted agreements are unchanged.'},
   business:{name:p.identity.name,category:data.planningCategory||p.identity.category,city:data.researchTarget.city,country:data.researchTarget.country,phone:p.identity.phone,address:p.identity.address,website:p.identity.website,mapsUrl:p.identity.mapsUrl,rating:p.identity.rating,reviews:p.identity.reviewCount},
   headline:p.identity.website?'Turn your next website investment into a clear plan.':'Give customers a clearer way to find and choose you.',

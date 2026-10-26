@@ -1,0 +1,2 @@
+import {priceReference,referenceAgeDays} from '@/lib/price-conversion';
+export function PriceReferenceNote(){return <small className="me-fx-note">EUR / USD estimates use <a href={priceReference.url} target="_blank" rel="noopener noreferrer">ECB {priceReference.date}</a>: €1 = ${priceReference.rate}. {referenceAgeDays()>7?'Historical reference; refresh before quoting. ':''}The selected quote currency applies. Provider fees and tax treatment are confirmed separately.</small>;}
