@@ -1,3 +1,4 @@
+import type {AddressInfo} from 'node:net';
 /** Real Nodemailer + verified TLS against a synthetic loopback SMTP server.
  * Certificate/key paths are fixture-only. No live mailbox is contacted. */
 import assert from 'node:assert/strict';
@@ -32,7 +33,7 @@ const server=createServer({key:readFileSync(process.argv[2]),cert:readFileSync(p
     else if(line==='QUIT')socket.end('221 bye\r\n');
   }});
 });
-await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));const port=(server.address() as any).port;
+await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));const port=(server.address() as AddressInfo).port;
 try{
  await setSetting('email',{enabled:true,host:'127.0.0.1',port,secure:true,user:'synthetic@example.test',pass:'fixture-only',from:'synthetic@example.test',fromName:'Fixture'});
  const result=await sendMail('recipient@example.test','Controlled fixture','<p>Fixture only</p>');assert.equal(result.state,'delivered');assert.equal(result.receiptId,messageId);assert.equal(accepted,1);
@@ -40,7 +41,7 @@ try{
  behavior='rejected';assert.equal((await sendMail('recipient@example.test','Rejected fixture','Fixture')).state,'failed');
  await new Promise<void>(resolve=>server.close(()=>resolve()));assert.equal((await sendMail('recipient@example.test','Closed fixture','Fixture')).state,'pending');
  let authCommands=0;const plain=plainServer(socket=>{socket.on('error',()=>{});socket.write('220 controlled cleartext\r\n');socket.on('data',chunk=>{const command=chunk.toString();if(command.startsWith('EHLO'))socket.write('250-controlled\r\n250 AUTH PLAIN\r\n');else if(command.startsWith('STARTTLS'))socket.end('454 secure transport unavailable\r\n');else if(command.startsWith('AUTH')){authCommands++;socket.end('535 not permitted\r\n');}});});
- await new Promise<void>(resolve=>plain.listen(0,'127.0.0.1',resolve));await setSetting('email',{enabled:true,host:'127.0.0.1',port:(plain.address() as any).port,secure:false,user:'synthetic@example.test',pass:'fixture-only',from:'synthetic@example.test'});
+ await new Promise<void>(resolve=>plain.listen(0,'127.0.0.1',resolve));await setSetting('email',{enabled:true,host:'127.0.0.1',port:(plain.address() as AddressInfo).port,secure:false,user:'synthetic@example.test',pass:'fixture-only',from:'synthetic@example.test'});
  const noTLS=await sendMail('recipient@example.test','TLS required','Fixture');assert.equal(noTLS.ok,false);assert.equal(authCommands,0);await new Promise<void>(resolve=>plain.close(()=>resolve()));
  await setSetting('email',{...original,enabled:false});assert.equal(deliveryResult(await sendMail('recipient@example.test','Disabled','Fixture')).state,'waiting');
  console.log(JSON.stringify({runtime:'actual Node + Nodemailer, certificate-verified synthetic loopback TLS; no live mailbox',status:'PASS',checks:['accepted DATA / lost QUIT','matching Message-ID','lost acceptance uncertain','permanent rejection stops','pre-connect rejection retries','disabled mail waits','credentials never sent without TLS']}));

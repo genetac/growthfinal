@@ -18,6 +18,32 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Welcome journey and audit repair verification — 26 October 2026
+
+Baseline: GitHub main 4a140ab2b8d074e85492bb1802dca3c804dfbbfd, source tree 55fa58b5bb3f2ef66ea215a9a4e00aff01829f0b. All 1,425 baseline blobs were checked. Reused Linux dependencies match the package lock apart from cached root version metadata; this is not a fresh dependency installation. The source package version remains rc40.7.
+
+| Current check | Measured result |
+| --- | --- |
+| Final recursive Node battery | **756 total; 754 passed, zero failed, two pre-existing historical fixture skips** |
+| New welcome route/domain checks | **14 passed**, including real D1 routes and controlled R2, current prices, exact confirmation, scope import, upload retries and bounded retention |
+| New access/history/registry checks | **5 passed**, including direct Node/PHP scope saves, the actual internal AI listing route and scoped-admin credential/provider denials |
+| Worker/auth rerun after scheduled-handler addition | **12 passed**, with the enumerated import fixtures updated; boundary assertions retained |
+| Full TypeScript | PASS |
+| Full ESLint | **0 errors, 508 warnings** (506 existing and two internal navigation advisories); baseline had 20 errors |
+| Worker production build | PASS; default.fetch/hosting verified, 28 emitted RSC assets |
+| Schema | PASS, **2,171 columns**; no migration changed |
+| Node/Getspace/Render source packages | PASS: source/archive hashes, private seed exclusions and preserved owner/key behavior |
+| Scout runtime fingerprints | PASS; no extension runtime change |
+| Existing Python security suite, baseline audit | **63 tests passed**; collector implementation was not changed by the welcome update |
+
+The broad run initially caught four VM-import fixture failures after adding the retention scheduler import. Those fixtures now enumerate the new module. A subsequent documentation update retained the protected agency/isolation contracts; their 60 checks pass. The final full run above is green. No regression was deleted or disabled. Two absent historical bootstrap captures remain explicit skips, not invented evidence.
+
+Desktop managed-browser checks observed the four priced plans, all eight restaurant cart names, pagination/search/empty state, minimization/expansion, explanatory dialog focus/Escape, the script-disabled Alma iframe, four-stage recommendations, and disabled registration before profile activation. Registration requires business details. The UI distinguishes a price proposal from an activated intake link. Browser QA used synthetic business details; the private admin/provider flow and mobile widths were not browser-certified. Controlled route tests do not substitute for those gates.
+
+The machine-readable [welcome/audit receipt](WELCOME-JOURNEY-VERIFICATION.json) records commands, scope and open findings. Source manifests are explicitly re-frozen for this operation; all **312** protected migration, Scout, client-runtime, client-kit and read-only reference files match the baseline hashes. Intended-host retention scheduling, active price profile, a delivered staff notification/callback, live discovery/providers, generic Node/PHP customer forms, AI monetary budgets, Windows/native PHP/Docker, restore and multi-user acceptance remain open. No production scans, customer intakes, provider calls or client deployments were executed.
+
+All 112 proposed application stress scenarios remain NOT-RUN; the blueprint validator is artifact consistency only. Historical results below keep their original scope.
+
 ## Cleanup verification
 
 Before cleanup, the canonical Node battery completed: **745 tests, 743 passed, zero failed, two skipped**, Node 24.22.1 on Linux. The existing dependency cache was reused only after its lock matched this checkout apart from root version metadata. This is not a fresh network installation claim.
@@ -74,7 +100,7 @@ The planning kit is checked as a ZIP with intact members, source/input hashes an
 The source SHA256 manifests must reflect an intentional source-tree cleanup. They are verified, not regenerated, in CI. After the final source changes, a maintainer explicitly records this operation:
 
 ```text
-node scripts/freeze-release-manifests.mjs --operation documentation-cleanup --reason "Remove superseded reports and duplicate test aliases; preserve runtime and current regression implementations"
+node scripts/freeze-release-manifests.mjs --operation welcome-intake-and-audit-repairs --reason "Customer welcome, priced intake, scope handoff and scoped-access repairs; preserve migrations, client archives and Scout runtime"
 sha256sum -c --strict SHA256SUMS.txt
 sha256sum -c --strict SHA256SUMS-COMMERCIAL.txt
 ```

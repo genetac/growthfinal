@@ -25,16 +25,16 @@ process.env.SITE_URL='https://client.example.test';
 delete process.env.GROWTH_OS_OUTCOME_ORIGIN;delete process.env.GROWTH_OS_OUTCOME_TOKEN;delete process.env.GROWTH_OS_BUSINESS_ID;
 const order=await db.order.create({data:{id:'delivery-fixture',number:'DELIVERY-TEST',type:'pickup',customerName:'Synthetic',phone:'+37060000000',email:'synthetic@example.test',total:5}});
 const checks:string[]=[];
-const harness={calls:[] as string[],send:async (_channel:string):Promise<any>=>({ok:true,state:'delivered',receiptId:'controlled-receipt'})};
-(globalThis as any).deliveryHarness=harness;
+const harness={calls:[] as string[],send:async (_channel:string):Promise<Record<string,unknown>>=>({ok:true,state:'delivered',receiptId:'controlled-receipt'})};
+(globalThis as typeof globalThis & {deliveryHarness:typeof harness}).deliveryHarness=harness;
 const key='outbox:created:'+order.id;
-async function put(value:any,target=key){await db.setting.upsert({where:{key:target},create:{key:target,value:typeof value==='string'?value:JSON.stringify(value)},update:{value:typeof value==='string'?value:JSON.stringify(value)}});}
+async function put(value:unknown,target=key){await db.setting.upsert({where:{key:target},create:{key:target,value:typeof value==='string'?value:JSON.stringify(value)},update:{value:typeof value==='string'?value:JSON.stringify(value)}});}
 async function read(target=key){return JSON.parse((await db.setting.findUniqueOrThrow({where:{key:target}})).value);}
 async function reset(){await db.setting.deleteMany({where:{key:{startsWith:'outbox'}}});await db.pushSubscription.deleteMany();harness.calls=[];harness.send=async()=>({ok:true,state:'delivered',receiptId:'controlled-receipt'});}
-const job=(effects?:any)=>({kind:'created',orderId:order.id,state:'pending',attempts:0,...effects?{effects}:{}});
+const job=(effects?:Record<string,unknown>)=>({kind:'created',orderId:order.id,state:'pending',attempts:0,...effects?{effects}:{}});
 const pending=()=>({state:'pending',attempts:0});
 const past='2000-01-01T00:00:00.000Z';
-async function due(){const value=await read();delete value.nextAttemptAt;for(const effect of Object.values(value.effects||{}) as any[])delete effect.nextAttemptAt;await put(value);}
+async function due(){const value=await read();delete value.nextAttemptAt;for(const effect of Object.values(value.effects||{}) as Array<{nextAttemptAt?:string}>)delete effect.nextAttemptAt;await put(value);}
 
 await put('{broken');await getSettings();await drain();assert.equal((await read()).kind,'quarantined');
 assert.equal(JSON.parse((await db.setting.findFirstOrThrow({where:{key:{startsWith:'outbox-quarantine:'}}})).value).rawValue,'{broken');
@@ -69,8 +69,8 @@ await reset();await put({kind:'outcome-paid',orderId:order.id,state:'running',at
 await reset();await put(job({customer:pending()}));harness.send=async()=>{await drain();return {ok:true,state:'delivered'};};await drain();assert.equal(harness.calls.length,1);assert.equal((await read()).state,'complete');checks.push('concurrent drain respects persisted parent lease');
 await reset();
 process.env.GROWTH_OS_OUTCOME_ORIGIN='https://growth.example.test';process.env.GROWTH_OS_OUTCOME_TOKEN='gos_test.fixture.fixture-secret';process.env.GROWTH_OS_BUSINESS_ID='fixture-business';
-const realFetch=globalThis.fetch,keys:string[]=[];globalThis.fetch=async(_url:any,init:any)=>{keys.push(init.headers['Idempotency-Key']);return Response.json({error:{code:'operation_review_required'}},{status:409});};
+const realFetch=globalThis.fetch,keys:string[]=[];globalThis.fetch=async(_url:Parameters<typeof fetch>[0],init:RequestInit={})=>{keys.push(new Headers(init.headers).get('Idempotency-Key')||'');return Response.json({error:{code:'operation_review_required'}},{status:409});};
 await put({kind:'outcome',sourceKind:'paid',orderId:order.id,state:'pending',attempts:0});await drain();assert.equal((await read()).state,'uncertain');await drain();assert.equal(keys.length,1);
-await resolve(key,'retry','Original outcome was reconciled','outcome','staff:fixture');globalThis.fetch=async(_url:any,init:any)=>{keys.push(init.headers['Idempotency-Key']);return Response.json({data:{id:'controlled-outcome-receipt'}});};await drain();assert.equal((await read()).state,'complete');assert.equal((await read()).effects.outcome.receiptId,'controlled-outcome-receipt');assert.equal(keys[0],keys[1]);globalThis.fetch=realFetch;checks.push('actual signed API review response stops replay; explicit retry retains stable operation key');
+await resolve(key,'retry','Original outcome was reconciled','outcome','staff:fixture');globalThis.fetch=async(_url:Parameters<typeof fetch>[0],init:RequestInit={})=>{keys.push(new Headers(init.headers).get('Idempotency-Key')||'');return Response.json({data:{id:'controlled-outcome-receipt'}});};await drain();assert.equal((await read()).state,'complete');assert.equal((await read()).effects.outcome.receiptId,'controlled-outcome-receipt');assert.equal(keys[0],keys[1]);globalThis.fetch=realFetch;checks.push('actual signed API review response stops replay; explicit retry retains stable operation key');
 await reset();await db.order.delete({where:{id:order.id}});
 console.log(JSON.stringify({runtime:'actual Node + Prisma + isolated SQLite; controlled notification ports',status:'PASS',checks}));await db.$disconnect();rmSync(scratch,{recursive:true,force:true});

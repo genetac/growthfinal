@@ -320,7 +320,7 @@ test("legitimately public endpoints remain public even in locked strict deployme
   const worker = loadTsInto(lockedContext, "../worker/index.ts", {
     "vinext/server/image-optimization": {},
     "vinext/server/app-router-entry": { fetch: async (req) => { downstream.push(req); return Response.json({ email: req.headers.get("oai-authenticated-user-email") }); } },
-    "./orchestration": {}, "../lib/webhook-delivery": {}, "../lib/agency-command-center": {}, "../lib/product-data": {}, "../lib/research-requests": {},
+    "./orchestration": {}, "../lib/webhook-delivery": {}, "../lib/agency-command-center": {}, "../lib/product-data": {}, "../lib/research-requests": {}, "../lib/welcome-intake": {},
     "../lib/cloudflare-access": loadTsInto(lockedContext, "../lib/cloudflare-access.ts", {}),
     "../lib/request-auth-policy": loadTsInto(lockedContext, "../lib/request-auth-policy.ts", {}),
     "../lib/request-boundary": boundary, "../lib/local-session": localSession, "../lib/public-api-receipts": {},

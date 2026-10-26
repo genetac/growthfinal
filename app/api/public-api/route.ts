@@ -4,13 +4,15 @@ import {
   getApiRecoveryState,
   runPublicApiControlOperation,
 } from "@/lib/public-api-runtime";
-import { actorFromRequest, ownerFromRequest } from "@/lib/runtime";
+import { actorFromRequest } from "@/lib/runtime";
+import {assertRequestPermission} from '@/lib/access';
 
 export const dynamic = "force-dynamic";
+async function unrestricted(request:Request){const access=await assertRequestPermission(request,'manage-team');if(access.businessIds!==null)throw Error('API credentials and recovery require workspace-wide administrator access.');return access.ownerEmail;}
 
 export async function GET(request: Request) {
   try {
-    const owner = await ownerFromRequest(request, "manage-team");
+    const owner = await unrestricted(request);
     return NextResponse.json(await (new URL(request.url).searchParams.get('view')==='recovery'?getApiRecoveryState(owner):getPublicApiControlState(owner)), {
       headers: { "Cache-Control": "no-store" },
     });
@@ -24,7 +26,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const owner = await ownerFromRequest(request, "manage-team");
+    const owner = await unrestricted(request);
     const body = (await request.json()) as Record<string, unknown>;
     const operation = String(body.operation || "");
     if (!operation) throw new Error("Public API control operation is required.");

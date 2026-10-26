@@ -745,6 +745,7 @@ export async function submitPublicAgencyOrder(
   tokenValue: string,
   input: Record<string, unknown>,
   clientPlan?: {businessId:string;snapshotId:string;selection:unknown;solutionScope?:unknown;estimate:ReturnType<typeof clientServiceEstimate>},
+  welcomePlan?: Record<string,unknown>,
 ) {
   const shared = await getPublicAgencyOrderPortal(tokenValue);
   if (!shared) throw new Error("This order portal is unavailable or expired.");
@@ -790,6 +791,7 @@ export async function submitPublicAgencyOrder(
   if (services.length !== normalized.selectedServiceIds.length) {
     throw new Error("One or more selected services are no longer available.");
   }
+  if(welcomePlan){const cart=welcomePlan.cart as Array<{serviceId:string;name:string;amount:number|null;currency:string;cadence:string}>;if(!Array.isArray(cart)||cart.length!==services.length||services.some(row=>!cart.some(item=>item.serviceId===row.id&&item.name===row.name&&item.amount===row.amount&&item.currency===row.currency&&item.cadence===row.billingCadence)))throw Error('Starting prices changed during confirmation. Reload and review the current estimate.');}
   if(clientPlan&&stableAgencyOrderJson(clientServiceEstimate(catalogRows.map(catalogOrderSummary),normalized.selectedServiceIds))!==stableAgencyOrderJson(clientPlan.estimate))throw Error('The service catalog changed during confirmation. Reload and review the current estimate.');
   const snapshot = {
     schemaVersion: 1,
@@ -804,6 +806,7 @@ export async function submitPublicAgencyOrder(
     boundary: AGENCY_ORDER_BOUNDARY,
     privacyNotice: AGENCY_ORDER_PRIVACY_NOTICE,
     ...(clientPlan?{clientPlan}:{}),
+    ...(welcomePlan?{welcomePlan}:{}),
   };
   const intakeHash = await sha256Hex(stableAgencyOrderJson(snapshot));
   const requestHash = await sha256Hex(
@@ -870,6 +873,7 @@ export async function submitPublicAgencyOrder(
       requestHash,
       status: "new",
       ...(clientPlan?{linkedBusinessId:clientPlan.businessId,source:'client-plan',linkedAt:timestamp,linkedBy:'operator-issued-client-plan'}:{}),
+      ...(welcomePlan?{source:'welcome-intake'}:{}),
       contactName: normalized.contactName,
       contactEmail: normalized.contactEmail,
       contactPhone: normalized.contactPhone,
@@ -892,7 +896,7 @@ export async function submitPublicAgencyOrder(
       submittedAt: timestamp,
       updatedAt: timestamp,
     });
-    if(clientPlan)await getDb().batch([insertOrder,getDb().insert(activityEvents).values({id:'client-plan-order:'+orderId,workspaceId:portal.workspaceId,businessId:clientPlan.businessId,actor:'client-plan-visitor',action:'agency-order-received',detail:`${publicReference} received with saved client plan ${clientPlan.snapshotId}. Review the selected services and contact the requester. No payment or deployment was authorized.`,createdAt:timestamp})]);
+    if(clientPlan||welcomePlan)await getDb().batch([insertOrder,getDb().insert(activityEvents).values({id:'client-plan-order:'+orderId,workspaceId:portal.workspaceId,businessId:clientPlan?.businessId||null,actor:'client-plan-visitor',action:'agency-order-received',detail:`${publicReference} received with saved plan ${clientPlan?.snapshotId||'welcome intake'}. Review the selected services and contact the requester. No payment or deployment was authorized.`,createdAt:timestamp})]);
     else await insertOrder;
   } catch (error) {
     const concurrent = await getDb().query.agencyOrderRequests.findFirst({
@@ -911,7 +915,7 @@ export async function submitPublicAgencyOrder(
     }
     throw error;
   }
-  if(!clientPlan)await emitOrderActivity({
+  if(!clientPlan&&!welcomePlan)await emitOrderActivity({
     workspaceId: portal.workspaceId,
     actor: "public-order-portal",
     action: "agency-order-received",
@@ -926,7 +930,7 @@ export async function submitPublicAgencyOrder(
   // Staff can rerun qualification from the order center.
   let qualification = 'complete';
   try { await persistQualification(order, "deterministic-order-engine"); }
-  catch(error) { if(!clientPlan)throw error; qualification = 'pending-review'; }
+  catch(error) { if(!clientPlan&&!welcomePlan)throw error; qualification = 'pending-review'; }
   return {
     duplicate: false,
     reference: publicReference,

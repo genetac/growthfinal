@@ -1,23 +1,24 @@
-# Current release — rc40.7
+# Current release — rc40.7 welcome journey and alignment repairs
 
-The application version remains `1.0.0-rc.40.7-solutions`. This source cleanup changes documentation, test entry aliases and maintenance checks; it adds no product capability or database migration.
+The application version remains `1.0.0-rc.40.7-solutions`. The 26 October source update replaces the customer entry and unifies internal navigation without adding a database migration or modifying the client runtime archives/Scout source.
 
-## Retained product
+## Customer and operator behavior
 
-The [solutions catalog](ALL-IN-ONE-CATALOG.md) provides 61 solution areas, nine categories, 12 starters and proposed provider choices. [Implementation boundaries](ALL-IN-ONE-IMPLEMENTATION.md) explain the encrypted bounded Sender account-read check and capabilities that still require implementation.
+- **/welcome** introduces four stages, four priced recommended starting plans and all 61 service areas. Search/pagination, explanatory dialogs, a read-only Alma design example and a collapsible cart keep scope understandable. Every selected name remains available; one-time and monthly estimates are separate.
+- Business/website details propose a selected roadmap. Price proposals become orderable only after the administrator reviews capacity/terms and saves the actual agency service catalog. Activation returns an expiring/revocable customer link; default-page intake requires its configured profile token.
+- Project registration saves the exact scope/prices and an agency inbox receipt. ZIP/RAR is a private professional-review submission, limited to 8 MiB with a 24-hour upload ticket and 30-day archive retention. It is never installed automatically. The callback target is 1–2 working hours during staffed hours; the correction window covers agreed delivered scope after handover.
+- **/admin** combines research, businesses/dossiers, readiness, offers, registered projects, settings and the AI router. Exact business confirmation precedes operator-approved scope import. Legacy links redirect with their parameters intact.
 
-[Client plans](CLIENT-PLAN-RELEASE.md) retain readable findings, localized keyword ideas, observed social presence, selected service estimates, interactive exports and revocable request links. [Current client runtimes](CLIENT-RUNTIME-RC15-2026-10-23.md) retain the Node/PHP/Docker staging foundations.
+## Repaired audit findings
 
-This preserves the existing Growth OS agency layer and the existing Growth OS Agency Command Center. Raw evidence never crosses business scope. Legacy self mode remains backward-compatible; Growth OS is the primary product and Scout a derived interface.
+Business-restricted viewers cannot broaden internal AI-job receipt listings by omitting businessId. Restricted administrators cannot issue workspace-wide API credentials or change workspace provider secrets. Setup history is filtered before row limits. Registry attribution rejects lookalike hostnames and fetches use manual redirects. Selected solution requirements expand the saved backend proposal. Core lint errors and affected runtime-fixture typings are repaired without deleting tests.
 
-## Current direction and verification
+See [validation](VALIDATION.md) for measured results and [the backend/visual review](BACKEND-VISUAL-ALIGNMENT.md) for unresolved findings. The [verification receipt](WELCOME-JOURNEY-VERIFICATION.json) distinguishes controlled routes/browser preview from live acceptance.
 
-The [unified plan v2](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md) supersedes the earlier roadmaps. Its eight workflows remain disabled proposals, with 84 unexecuted application acceptance scenarios.
+## Retained boundaries
 
-[VALIDATION.md](VALIDATION.md) records current commands, cleanup results and the distinction between local controlled tests, browser/runtime acceptance, live providers and production. Unresolved technical/launch findings remain in the [backend review](BACKEND-VISUAL-ALIGNMENT.md), rather than being discarded with superseded build reports.
+The 61-area catalog, 12 industry starters, selected client plans, revocable shares and Node/PHP/Docker staging kits remain. Sender is still a bounded account-read check; campaigns, voice and specialist services need implementation and individual review. The Site audience remains owner-private. No real provider, campaign, call, payment, customer archive, client deployment or production offer activation was executed.
 
-## Service presentation and administrator console — 26 October 2026
+This preserves the existing Growth OS agency layer and the existing Growth OS Agency Command Center. The isolation contract remains: Raw evidence never crosses business scope. Legacy self mode remains backward-compatible; Growth OS is the primary product and Scout a derived interface.
 
-Root entry now explains connected services with a shared-catalog module map and selected plan draft. Confirmed business dossiers retain authority through explicit apply/save. /admin exposes actual setup, scoped check history, dependencies, runtime support and voice preparation. Setup review is administrator-only and records configuration evidence without running providers or automations. Only the static catalog root is public at the application policy layer; workspace access and the existing private Site audience are preserved.
-
-Voice/industry projects remain planned, and current Node/PHP sources still require client-specific launch acceptance. See current VALIDATION.md for executed checks and open gates.
+The current [unified plan v3](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md) owns the implementation order. Its eight workflows remain disabled and all 112 application stress scenarios remain unexecuted. Collector safety/permission handling, complete generic frontend fulfillment, monetary AI budgets, staffing/notifications and live operational acceptance remain launch gates.

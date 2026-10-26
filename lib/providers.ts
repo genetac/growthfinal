@@ -932,6 +932,7 @@ async function collectLithuanianRegistryEvidence(
     if (business.city) url.searchParams.set("city", business.city);
     if (business.website) url.searchParams.set("website", business.website);
     const response = await fetch(url, {
+      redirect: "manual",
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${apiKey}`,
@@ -943,7 +944,7 @@ async function collectLithuanianRegistryEvidence(
     const sourceUrl = normalizedUrl(
       String(payload.sourceUrl || "https://rekvizitai.vz.lt/en/"),
     );
-    if (!new URL(sourceUrl).hostname.endsWith("rekvizitai.vz.lt")) {
+    if (!(new URL(sourceUrl).hostname === "rekvizitai.vz.lt" || new URL(sourceUrl).hostname.endsWith(".rekvizitai.vz.lt"))) {
       throw new Error("licensed gateway did not return a Rekvizitai source URL");
     }
     const contacts = [
@@ -1612,6 +1613,7 @@ async function checkedFetch(
 ) {
   const response = await fetch(url, {
     ...init,
+    redirect: "manual",
     signal: AbortSignal.timeout(15_000),
   });
   if (!response.ok) {

@@ -11,13 +11,15 @@ test("presents services first and preserves the protected unified workspace", as
     read("app/chatgpt-auth.ts"),
     read("lib/billing.ts"),
   ]);
-  assert.match(landing, /ServiceExperience/);
+  assert.match(landing, /redirect\('\/welcome'\)/);
+  const welcome=await read('app/welcome/page.tsx');assert.match(welcome,/WelcomeExperience/);
   const services = await read('app/services/service-experience.tsx');
   assert.match(services, /href="\/app\?view=scan"/);
   assert.match(services, /href="\/admin"/);
   assert.doesNotMatch(landing, /dangerouslySetInnerHTML/);
-  assert.match(appPage, /GROWTH_OS_REQUIRE_AUTH/);
-  assert.match(appPage, /chatGPTSignInPath\("\/app"\)/);
+  assert.match(appPage,/redirect\('\/admin'/);
+  const admin=await read('app/admin/page.tsx');assert.match(admin,/GROWTH_OS_REQUIRE_AUTH/);
+  assert.match(admin, /chatGPTSignInPath\('\/admin'\)/);
   assert.match(auth, /oai-authenticated-user-email/);
   assert.match(billing, /success_url: `\$\{origin\}\/app\?billing=success`/);
 });

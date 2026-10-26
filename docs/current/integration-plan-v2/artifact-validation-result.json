@@ -7,7 +7,7 @@
   "failureFamilies": 17,
   "capabilityRows": 16,
   "collectorGroups": 8,
-  "sourcePointerCheckExecuted": false,
+  "sourcePointerCheckExecuted": true,
   "plannedNotRunScenarios": 112,
   "negativeIntegrityProbesRejected": 24,
   "probeNames": [

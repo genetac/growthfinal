@@ -214,7 +214,7 @@
         },
         {
           "path": "lib/request-auth-policy.ts",
-          "sha256": "443ac1119124ae475a1f9cdafb5b0af0ed690b5f6595e2affb226e1d3c759182"
+          "sha256": "dca51e20736aa70aaa86038f4303c05fc70b17cd189a0649aa736019db002036"
         }
       ],
       "testPaths": [
@@ -234,7 +234,7 @@
         },
         {
           "path": "lib/client-plan.ts",
-          "sha256": "73b09b54ca13e6f79d7fff108b6acc22b90ceaaac645466792e34e8c4e66f20f"
+          "sha256": "95ebaa93240516775809971e605fa2a4ead6ec3f9d276184a1b9a8f5c2e3ed2c"
         },
         {
           "path": "lib/client-plan-html.ts",
@@ -430,7 +430,7 @@
       "path": "app/ai-router-workspace.tsx",
       "matchedCallSites": 3,
       "classification": "unclassified-candidate",
-      "sha256": "9c52bc876f9b1657ee08ace735d4daeb7674c839cb43b80b1e7a319928dde8a8"
+      "sha256": "71fa613c2e8fe50bce54473cdfa15977d8515fd7532a3877d2d71b0906d889d9"
     },
     {
       "path": "app/api/campaign/image/route.ts",
@@ -454,13 +454,13 @@
       "path": "app/client-plan/[token]/client-plan-order.tsx",
       "matchedCallSites": 1,
       "classification": "unclassified-candidate",
-      "sha256": "ff9f139d324c00b174e3e5cae6293125c53c03e3cc93ee0edbccd4c6d7dc9001"
+      "sha256": "cd6cfe2104cab5496a01c85e8df429270e32e22c1182bd96f5bdfa6376fd7ce2"
     },
     {
       "path": "app/commercial-workspace.tsx",
       "matchedCallSites": 1,
       "classification": "unclassified-candidate",
-      "sha256": "3b7fac160212955758a4d6ad468de1df5c02c4f96a426ea5a4658498f722b13c"
+      "sha256": "4a21dfea45c0c856f8c2e9f5f9fd00b6a9e0f355817c3fc6e54acdf1c9614821"
     },
     {
       "path": "app/dossier/[token]/client-dossier-review.tsx",
@@ -472,7 +472,7 @@
       "path": "app/dossier/client-plan-panel.tsx",
       "matchedCallSites": 1,
       "classification": "unclassified-candidate",
-      "sha256": "491a54290d0bc372871f4c385bd914a204a89c3110904d601f0d898d65accd25"
+      "sha256": "8a451a8b018fdf9928202e7dad4c19d57d7f2eb30acdab42b5492c4693acb2f3"
     },
     {
       "path": "app/dossier/client-project-panel.tsx",
@@ -568,7 +568,7 @@
       "path": "app/settings/api-recovery.tsx",
       "matchedCallSites": 2,
       "classification": "unclassified-candidate",
-      "sha256": "ddff81f104ab336290783af51a09542e951174efab428258c9d2a14a266d1c4f"
+      "sha256": "53b43ca715e6ed2e0cdeafcfb8c310ffc2b66eaa80de0f5c1b2c8e1a9e98e359"
     },
     {
       "path": "app/settings/integration-connections.tsx",
@@ -580,7 +580,7 @@
       "path": "app/settings/workspace-settings.tsx",
       "matchedCallSites": 3,
       "classification": "unclassified-candidate",
-      "sha256": "68663146fa513c853a3e05376c230a2d8fcf36102434c58716502e0bb275ddb2"
+      "sha256": "b0c8b82cc3ea1817325538c4467e46cf92993c4c8286c8a1c8f2746e26658165"
     },
     {
       "path": "app/unified-dossier.tsx",
@@ -724,7 +724,7 @@
       "path": "lib/providers.ts",
       "matchedCallSites": 2,
       "classification": "unclassified-candidate",
-      "sha256": "1b3b5ca868319900d67af786d83ed1fcefdd8b7fb36aebfc504e6f3a088d81cb"
+      "sha256": "18d0f80446806f6688bfc91443024bf4ced885e12adb77465b4a44453cae961e"
     },
     {
       "path": "lib/public-web-fetch.ts",
@@ -940,7 +940,7 @@
       "path": "worker/index.ts",
       "matchedCallSites": 4,
       "classification": "unclassified-candidate",
-      "sha256": "5bfef534a911ffabd2101314602d30a6b30b6ccee58dbb449680329daf40c95b"
+      "sha256": "3ad409139a344fde59ac59ff7ae7078fde2f34f7196bb483fb12701f3e6bad1d"
     }
   ],
   "networkInventoryLimit": "Static direct-call seed only: SDKs, injected scripts, XHR/WebSocket, browser resources and dynamic dispatch require tracing. Complete inventory remains false.",
@@ -1168,5 +1168,23 @@
         "tenant abuse billing load cost support restore"
       ]
     }
-  ]
+  ],
+  "pointerRefresh": {
+    "date": "2026-10-26",
+    "scope": "Source-pointer refresh for welcome/admin alignment; baseline and disabled plan-state assertions remain historical.",
+    "changedPaths": [
+      "lib/request-auth-policy.ts",
+      "lib/client-plan.ts",
+      "app/ai-router-workspace.tsx",
+      "app/client-plan/[token]/client-plan-order.tsx",
+      "app/commercial-workspace.tsx",
+      "app/dossier/client-plan-panel.tsx",
+      "app/settings/api-recovery.tsx",
+      "app/settings/workspace-settings.tsx",
+      "lib/providers.ts",
+      "worker/index.ts"
+    ],
+    "verificationReceipt": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
+    "planApplicationScenariosExecuted": false
+  }
 }

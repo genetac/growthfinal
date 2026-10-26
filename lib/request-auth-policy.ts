@@ -11,13 +11,15 @@ export function requestAuthPolicy(request: Request): RequestAuthPolicy {
   if (path.includes("//") || /\\|%(?!3a)/i.test(path)) return "workspace";
   const segment = "[A-Za-z0-9_:-]+";
   const apiPath = path.replace(/%3a/gi, ":");
+  if (read && /^\/client-reference\/rc15\/[A-Za-z0-9_./-]+$/.test(path) && !path.split('/').includes('..')) return 'asset';
   if (read && /^\/assets\/[A-Za-z0-9_./-]+$/.test(path)) return "asset";
   if (read && ["/favicon.svg", "/file.svg", "/globe.svg", "/window.svg"].includes(path)) return "asset";
   if (read && /^\/managed\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_./-]*)?$/.test(path) && !path.split("/").includes("..")) return "public";
   if (["POST", "OPTIONS"].includes(method) && path === "/api/analytics/events") return "public";
   if (read && path === "/_health/live") return "public";
   // The services landing contains public catalog data only. All workspace/admin APIs remain protected.
-  if (read && path === "/") return "public";
+  if (read && ["/", "/welcome"].includes(path)) return "public";
+  if (method === "POST" && ["/api/welcome-intake", "/api/welcome-upload"].includes(path)) return "capability";
   if (read && new RegExp(`^/(proposal|grow|dossier)/${segment}$`).test(path)) return "capability";
   if (read && /^\/(?:api\/)?client-plan\/[A-Za-z0-9_-]{40,160}$/.test(path)) return "capability";
   if (method === 'POST' && /^\/api\/client-plan\/[A-Za-z0-9_-]{40,160}\/request$/.test(path)) return 'capability';

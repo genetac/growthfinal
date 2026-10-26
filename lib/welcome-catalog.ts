@@ -1,0 +1,67 @@
+import { solutions, compileSolutionScope, industryStarters } from './solution-catalog.ts';
+import { backboneModules } from './client-backbone.ts';
+export const welcomeCatalogVersion = '2026-10-26.1';
+export const welcomeStages = [{ id: 'discover', number: '01', title: 'Understand', subtitle: 'Research & a clear direction', groups: ['visibility'] }, { id: 'build', number: '02', title: 'Build', subtitle: 'Your website & customer experience', groups: ['website'] }, { id: 'connect', number: '03', title: 'Connect', subtitle: 'Less manual work, better service', groups: ['sales', 'messaging', 'commerce', 'members', 'team', 'automation'] }, { id: 'care', number: '04', title: 'Improve', subtitle: 'Security, support & measurement', groups: ['care'] }] as const;
+export type WelcomeOffer = {
+    key: string;
+    serviceId?: string;
+    name: string;
+    description: string;
+    stage: string;
+    solutionIds: string[];
+    amount: number | null;
+    currency: string;
+    cadence: 'one-time' | 'monthly';
+    priceType: 'from' | 'custom' | 'fixed';
+    availability: 'review-first' | 'custom-project' | 'consultation';
+    leadTime: string;
+    enabled: boolean;
+    bundle: boolean;
+};
+const prices: Record<string, number> = { 'public-research': 149, 'keyword-research': 149, 'local-seo': 290, 'website': 1490, 'visual-editor': 390, 'content-program': 290, 'restaurant-menu': 290, 'pickup-delivery': 490, 'table-reservations': 290, 'customer-portal': 490, 'transactional-email': 190, 'loyalty': 490, 'analytics': 190, 'quotes': 190, 'monitoring': 149, 'hosting': 49, 'backups': 49, 'engineering-support': 290 };
+const customOnly = new Set(['voice-receptionist', 'payroll', 'door-access', 'member-mobile', 'point-of-sale', 'health', 'accounting', 'payment-security']);
+export const welcomeProposalOffers: WelcomeOffer[] = [
+    { key: 'plan-discover', name: 'Clarity first', description: 'A reviewed business audit, keyword directions and a practical next-step plan.', stage: 'discover', solutionIds: ['public-research', 'keyword-research', 'quotes'], amount: 290, currency: 'EUR', cadence: 'one-time', priceType: 'from', availability: 'review-first', leadTime: 'Usually 2–3 working days after scope review', enabled: true, bundle: true },
+    { key: 'plan-build', name: 'A stronger website', description: 'A supported website foundation, owner editing and essential local SEO.', stage: 'build', solutionIds: ['website', 'visual-editor', 'local-seo'], amount: 1490, currency: 'EUR', cadence: 'one-time', priceType: 'from', availability: 'review-first', leadTime: 'Usually 1–2 weeks after content and scope approval', enabled: true, bundle: true },
+    { key: 'plan-connect', name: 'Connected operations', description: 'Scope useful workflows, transactional messages and a clear human handoff.', stage: 'connect', solutionIds: ['workflow-automation', 'transactional-email', 'human-handoff'], amount: 990, currency: 'EUR', cadence: 'one-time', priceType: 'from', availability: 'custom-project', leadTime: 'Usually 1–2 weeks; custom systems may take longer', enabled: true, bundle: true },
+    { key: 'plan-care', name: 'Keep it working', description: 'Agreed monitoring, backup checks and ongoing maintenance for your delivered scope.', stage: 'care', solutionIds: ['monitoring', 'backups', 'access-security'], amount: 149, currency: 'EUR', cadence: 'monthly', priceType: 'from', availability: 'review-first', leadTime: 'Starts after onboarding and scope approval', enabled: true, bundle: true },
+    ...solutions.map(s => { const custom = s.delivery === 'integration-project', consultation = customOnly.has(s.id); return { key: s.id, name: s.title, description: s.outcome, stage: welcomeStages.find(c => (c.groups as readonly string[]).includes(s.group))!.id, solutionIds: [s.id], amount: consultation ? null : prices[s.id] ?? (custom ? 490 : s.delivery === 'managed-service' ? 149 : 290), currency: 'EUR', cadence: (s.group === 'care' && ['monitoring', 'hosting', 'backups', 'engineering-support'].includes(s.id) ? 'monthly' : 'one-time') as WelcomeOffer['cadence'], priceType: (consultation ? 'custom' : 'from') as WelcomeOffer['priceType'], availability: (consultation ? 'consultation' : custom ? 'custom-project' : 'review-first') as WelcomeOffer['availability'], leadTime: consultation ? 'Individual scope and availability review required' : custom ? 'Usually 1–2 weeks after technical review' : 'Available for a professional scope review', enabled: true, bundle: false }; }),
+];
+export function welcomeServiceCode(key: string) { if (!welcomeProposalOffers.some(o => o.key === key))
+    throw Error('Unknown service offer.'); return 'service.welcome-' + key; }
+export function welcomePrice(offer: WelcomeOffer) { return offer.amount === null ? 'Personal quote' : `${offer.priceType === 'from' ? 'From ' : ''}${new Intl.NumberFormat('en-IE', { style: 'currency', currency: offer.currency, maximumFractionDigits: offer.amount % 1 ? 2 : 0 }).format(offer.amount)}${offer.cadence === 'monthly' ? ' / month' : ''}`; }
+export function validateWelcomeCart(value: unknown, offers: WelcomeOffer[]) { if (!Array.isArray(value) || !value.length || value.length > 12 || value.some(id => typeof id !== 'string'))
+    throw Error('Choose between one and twelve services or plans.'); const keys = [...new Set(value as string[])]; if (keys.length !== value.length)
+    throw Error('Remove duplicate selections.'); const selected = keys.map(key => offers.find(o => o.key === key && o.enabled)); if (selected.some(o => !o))
+    throw Error('A selected service is no longer offered. Reload the page.'); const rows = selected as WelcomeOffer[], seen = new Set<string>(); for (const o of rows)
+    for (const id of o.solutionIds) {
+        if (seen.has(id))
+            throw Error('A service is included in more than one selected plan. Remove the overlap.');
+        seen.add(id);
+    } compileSolutionScope([...seen]); return rows; }
+export function toggleWelcomeCart(current: string[], key: string, offers: WelcomeOffer[]) { if (current.includes(key))
+    return current.filter(k => k !== key); const offer = offers.find(o => o.key === key && o.enabled); if (!offer)
+    throw Error('This service needs an availability review.'); const overlap = current.filter(k => offers.find(o => o.key === k)?.solutionIds.some(id => offer.solutionIds.includes(id))); if (overlap.length && !offer.bundle)
+    throw Error('This service is already included in your selected plan.'); const next = [...current.filter(k => !overlap.includes(k)), key]; validateWelcomeCart(next, offers); return next; }
+export function recommendedWelcomeCart(category: string, offers: WelcomeOffer[]) { const starter = industryStarters.find(s => s.match.test(category)), keys: string[] = [], covered = new Set<string>(); for (const key of ['plan-discover', 'plan-build', 'transactional-email', 'plan-care', ...(starter?.ids || [])]) {
+    const offer = offers.find(o => o.key === key && o.enabled && o.availability === 'review-first');
+    if (!offer || offer.solutionIds.some(id => covered.has(id)) || keys.length >= 12)
+        continue;
+    keys.push(key);
+    offer.solutionIds.forEach(id => covered.add(id));
+} if (keys.length)
+    validateWelcomeCart(keys, offers); return keys; }
+export function welcomeEstimate(rows: WelcomeOffer[]) { return [...new Set(rows.map(o => o.currency))].flatMap(currency => (['one-time', 'monthly'] as const).map(cadence => { const part = rows.filter(o => o.currency === currency && o.cadence === cadence); return { currency, cadence, amount: Math.round(part.reduce((n, o) => n + (o.amount || 0), 0) * 100) / 100, quoted: part.filter(o => o.amount === null).length, count: part.length }; }).filter(r => r.count)); }
+export type WelcomeBusiness = {
+    name: string;
+    website: string;
+    category: string;
+    city: string;
+    country: string;
+};
+export function welcomeRoadmap(business: WelcomeBusiness, rows: WelcomeOffer[]) { const scope = compileSolutionScope([...new Set(rows.flatMap(o => o.solutionIds))]), requiredModules = [...new Set(scope.flatMap(s => s.modules))]; const expanded = new Set<string>(); function add(id: string) { if (expanded.has(id))
+    return; const m = backboneModules.find(m => m.id === id); if (!m)
+    return; expanded.add(id); m.dependencies.forEach(add); } requiredModules.forEach(add); return { business, source: 'customer-declared details; professional audit pending', solutionIds: scope.map(s => s.id), requiredBackendModules: [...expanded].sort(), stages: welcomeStages.map(stage => ({ id: stage.id, title: stage.title, selected: scope.filter(s => (stage.groups as readonly string[]).includes(s.group)).map(s => ({ id: s.id, title: s.title, acceptance: s.acceptance, dependency: s.dependency })), gate: stage.id === 'discover' ? 'Confirm the correct business and permitted sources.' : stage.id === 'build' ? 'Approve design, content, runtime and exact scope.' : stage.id === 'connect' ? 'Verify each account, permission and workflow before activation.' : 'Record handover, restore checks and the agreed support scope.' })), boundary: 'A proposed roadmap, not observed research, installed software or a launch approval.' }; }
+export function welcomeExample(key: string) { const offer = welcomeProposalOffers.find(o => o.key === key); if (!offer)
+    throw Error('Unknown example.'); const defs = offer.solutionIds.map(id => solutions.find(s => s.id === id)!); return { title: offer.name, label: 'Illustrative walkthrough · real setup is reviewed for your business', before: offer.stage === 'discover' ? 'Information and opportunities are scattered across different sources.' : offer.stage === 'build' ? 'Customers struggle to find clear information or take the next step.' : offer.stage === 'connect' ? 'Staff copy information between tools and manually follow up.' : 'Problems are noticed late and ownership is unclear.', after: offer.description, steps: [{ title: 'Your information', detail: defs.flatMap(s => s.needs).filter((s, i, a) => a.indexOf(s) === i).slice(0, 5).join(' · ') }, { title: 'The reviewed setup', detail: defs.map(s => s.outcome).join(' ') }, { title: 'A verifiable result', detail: defs.map(s => s.acceptance).join(' ') }], providers: [...new Set(defs.flatMap(s => s.providers))], modules: [...new Set(defs.flatMap(s => s.modules))], reference: defs.some(s => s.modules.length) ? '/client-reference/rc15/index.html' : '', automation: offer.availability === 'review-first' ? 'Existing foundations can support the work. Configuration, professional review and acceptance are still required.' : 'This is a custom integration or consultation. It is not an immediately running automation.' }; }
+export const welcomeServiceTerms = { callback: 'We aim to contact you within 1–2 working hours after your request is recorded, during staffed hours.', corrections: '30-day correction window after agreed handover: fixes to the delivered, agreed scope receive a real-person review. New features, redesigns, third-party outages and additional customization are quoted separately.', archive: 'ZIP and RAR are private review submissions. Remove passwords, API keys, customer records and databases first. Archives are not executed or installed automatically; RAR needs manual review.', version: 'welcome-review-2026-10-26' };

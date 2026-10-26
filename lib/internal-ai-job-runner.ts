@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/db";
 import { ensureRuntimeSchema } from "@/db/bootstrap";
 import { internalAIJobRuns } from "@/db/schema";
@@ -315,14 +315,18 @@ export async function runInternalAIJobDraft(input: {
 export async function listInternalAIJobDraftReceipts(input: {
   workspaceId: string;
   businessId?: string;
+  allowedBusinessIds?: string[];
   limit?: number;
 }): Promise<InternalAIJobDraftReceipt[]> {
   await ensureRuntimeSchema();
   const db = getDb();
   const limit = Math.max(1, Math.min(100, input.limit || 30));
-  const rows = input.businessId
-    ? await db.select().from(internalAIJobRuns).where(and(eq(internalAIJobRuns.workspaceId, input.workspaceId), eq(internalAIJobRuns.businessId, input.businessId))).orderBy(desc(internalAIJobRuns.createdAt)).limit(limit)
-    : await db.select().from(internalAIJobRuns).where(eq(internalAIJobRuns.workspaceId, input.workspaceId)).orderBy(desc(internalAIJobRuns.createdAt)).limit(limit);
+  if (input.allowedBusinessIds && (!input.allowedBusinessIds.length || input.businessId && !input.allowedBusinessIds.includes(input.businessId))) return [];
+  const rows = await db.select().from(internalAIJobRuns).where(and(
+    eq(internalAIJobRuns.workspaceId, input.workspaceId),
+    ...(input.businessId ? [eq(internalAIJobRuns.businessId, input.businessId)] : []),
+    ...(input.allowedBusinessIds ? [inArray(internalAIJobRuns.businessId, input.allowedBusinessIds)] : []),
+  )).orderBy(desc(internalAIJobRuns.createdAt)).limit(limit);
 
   return rows.map((row) => {
     const output = row.status === "succeeded" ? JSON.parse(row.outputJson || "{}") as Record<string, unknown> : null;

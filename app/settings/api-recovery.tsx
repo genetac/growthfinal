@@ -15,7 +15,7 @@ export function ApiRecovery() {
     if (!response.ok) throw Error(result.error || 'Recovery status could not load.');
     setState(result);
   }, []);
-  useEffect(() => {void load().catch(cause => setError(cause.message));}, [load]);
+  useEffect(() => {const timer=setTimeout(()=>{void load().catch(cause => setError(cause.message));},0);return()=>clearTimeout(timer);}, [load]);
   const retryReceipts = async () => {
     setBusy(true); setError('');
     try {

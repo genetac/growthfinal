@@ -4,6 +4,10 @@ import { WorkspaceFrame } from "./ui/workspace-frame";
 import { UnifiedDossier } from "./unified-dossier";
 import { WorkspaceIcon as Icon } from "./ui/workspace-icon";
 import { ResearchWorkspace } from "./research/research-workspace";
+import {SystemConsole} from './admin/system-console';
+import {WorkspaceSettings} from './settings/workspace-settings';
+import {AIRouterWorkspace} from './ai-router-workspace';
+import {WelcomeAdmin} from './admin/welcome-admin';
 import {ServiceIntentNotice} from "./dossier/service-intent";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
@@ -12,7 +16,7 @@ import {
   type CommercialLeadCard,
 } from "@/lib/commercial-ui-model";
 
-type WorkspaceView = "leads" | "scan" | "analysis";
+type WorkspaceView = "leads" | "scan" | "analysis" | "system" | "offers" | "requests" | "settings" | "ai";
 type ApiPayload = { error?: string; businessId?: string };
 
 async function responseJson(response: Response): Promise<ApiPayload> {
@@ -84,7 +88,7 @@ export function CommercialWorkspace() {
   useEffect(() => {
     const sync = () => {
       const params = new URL(location.href).searchParams, businessId = params.get('businessId');
-      setView(businessId || params.get('view') === 'analysis' ? 'analysis' : params.get('view') === 'scan' || params.has('requestId') ? 'scan' : 'leads');
+      const requested=params.get('view');setView(requested==='system'||requested==='offers'||requested==='requests'||requested==='settings'||requested==='ai'?requested:businessId||requested==='analysis'?'analysis':requested==='scan'||params.has('requestId')?'scan':'leads');
       if (businessId) setSelectedBusinessId(businessId);
     };
     const timer = window.setTimeout(()=>{sync();setInitialized(true);void loadLeads();},0);
@@ -103,6 +107,10 @@ export function CommercialWorkspace() {
       {busy==='leads'&&!leads.length?<div className="cui-empty" role="status">Loading saved businesses…</div>:leads.length ? <div className="cui-lead-list">{visibleLeads.map(lead=><article className="cui-lead-card" key={lead.businessId}><div className="cui-rank">{lead.name.slice(0,1)}</div><div className="cui-lead-main"><div className="cui-lead-title"><div><span>{lead.category} · {lead.market||'Market not set'}</span><h3>{lead.name}</h3></div><div className={`cui-score ${scoreTone(lead.priorityScore)}`}><strong>{lead.priorityScore??'—'}</strong><small>priority</small></div></div><div className="cui-chip-row">{lead.topServices.slice(0,3).map(service=><span key={service.key}>{service.label}</span>)}{!lead.topServices.length&&<span>Research needed</span>}</div><div className="cui-coverage-line"><div><i style={{width:lead.coveragePercent+'%'}}/></div><span>{lead.coveragePercent}% evidence coverage</span></div>{lead.reasons[0]&&<p className="cui-lead-reason">{lead.reasons[0]}</p>}</div><div className="cui-lead-actions"><span className={`cui-tier ${lead.tier}`}>{stateLabel(lead.tier)}</span><button className="cui-primary small" onClick={()=>loadDossier(lead.businessId)}>Open dossier<Icon name="arrow" size={14}/></button></div></article>)}{!visibleLeads.length&&<div className="cui-empty"><strong>No matching businesses.</strong><p>Try another name or clear the search.</p></div>}</div> : <div className="cui-empty"><Icon name="search" size={32}/><strong>Your first business starts here.</strong><p>Find a business, confirm it, and Growth OS builds its research dossier.</p><button className="cui-primary" onClick={()=>navigate('scan')}>Find a business<Icon name="arrow" size={16}/></button></div>}
       </section></>}
       <div hidden={view!=='scan'}><ResearchWorkspace embedded onSummaryChange={setResearchSummary} onOpenDossier={loadDossier}/></div>
+      {view==='settings'&&<WorkspaceSettings embedded/>}
+      {view==='ai'&&<AIRouterWorkspace embedded/>}
+      {view==='system'&&<SystemConsole embedded/>}
+      {(view==='offers'||view==='requests')&&<WelcomeAdmin mode={view}/>}
       {view==='analysis'&&(selectedBusinessId?<UnifiedDossier key={selectedBusinessId} businessId={selectedBusinessId}/>:<section className="cui-view"><div className="cui-empty"><Icon name="folder" size={32}/><strong>Choose a business dossier</strong><p>Each business has one place for its research, sources and plans.</p>{leads.length?<div className="gw-dossier-picker">{leads.map(lead=><button key={lead.businessId} className="cui-secondary" onClick={()=>loadDossier(lead.businessId)}>{lead.name}<Icon name="arrow" size={14}/></button>)}</div>:<button className="cui-primary" onClick={()=>navigate('scan')}>Start your first research</button>}</div></section>)}
   </WorkspaceFrame>;
 }

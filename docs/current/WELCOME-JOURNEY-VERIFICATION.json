@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-26",
+  "productVersion": "1.0.0-rc.40.7-solutions",
+  "operation": "welcome-intake-and-audit-repairs",
+  "baseline": {
+    "githubCommit": "4a140ab2b8d074e85492bb1802dca3c804dfbbfd",
+    "siteCommit": "1319b4b1286bced3ca0ebf25ecc1a5ea3ba61e9f",
+    "tree": "55fa58b5bb3f2ef66ea215a9a4e00aff01829f0b",
+    "verifiedBlobs": 1425,
+    "apiRoutes": 139,
+    "pages": 22,
+    "migrations": 74,
+    "canonicalRootTestFiles": 212
+  },
+  "implementation": {
+    "customerRoute": "/welcome",
+    "internalRoute": "/admin",
+    "offers": 65,
+    "bundles": 4,
+    "solutionAreas": 61,
+    "canonicalPricing": "agency_service_catalog_items",
+    "intakeAuthority": "agency_order_requests immutable intake_snapshot_json and activity_events inbox",
+    "identityAuthority": "research_requests exact confirmed business before versioned dossier scope import",
+    "newMigrations": 0,
+    "providerExecutions": 0,
+    "productionOfferActivated": false,
+    "siteAudience": "owner-private preserved"
+  },
+  "checks": {
+    "nodeBattery": {
+      "command": "node tests/run-all-tests.cjs",
+      "total": 756,
+      "passed": 754,
+      "failed": 0,
+      "skipped": 2,
+      "skipReason": "Missing pre-existing historical bootstrap fixtures"
+    },
+    "newWelcomeChecks": {
+      "passed": 14,
+      "command": "node --test tests/welcome-journey.test.mjs"
+    },
+    "newScopeChecks": {
+      "passed": 5,
+      "command": "node --test tests/workspace-scope-repairs.test.mjs"
+    },
+    "workerAuthRerun": {
+      "passed": 12
+    },
+    "typecheck": "PASS",
+    "fullLint": {
+      "errors": 0,
+      "warnings": 508,
+      "baselineErrors": 20,
+      "existingWarnings": 506,
+      "newWarnings": "Two explicit full-page internal navigation advisories; navigation preserves server-backed research request context."
+    },
+    "build": {
+      "status": "PASS",
+      "rscAssets": 28,
+      "workerEntrypoint": "default.fetch",
+      "hostingManifest": "verified"
+    },
+    "schema": {
+      "status": "PASS",
+      "checkedColumns": 2171
+    },
+    "clientKitIntegrity": "PASS; archive/source, seed and owner/key preservation; no new native-host acceptance",
+    "scoutRuntimeChecksums": "PASS",
+    "pythonSecurityBaseline": {
+      "passed": 63,
+      "collectorRepaired": false
+    },
+    "planningArtifactValidator": "PASS; ten source policies, original workflows/scenarios preserved, 24 invalid mutations rejected",
+    "plannedApplicationStressScenarios": {
+      "total": 112,
+      "executed": 0
+    },
+    "docs": {
+      "status": "PASS",
+      "markdownFiles": 38,
+      "verifiedLocalLinks": 105,
+      "canonicalTestFiles": 214
+    },
+    "sourceManifests": "PASS: explicitly re-frozen for this operation; both source manifests verified after final documentation",
+    "protectedBaselineFiles": {
+      "files": 312,
+      "hashMismatches": 0,
+      "scope": [
+        "drizzle",
+        "scout",
+        "client-runtime-adapters",
+        "public/client-kits",
+        "public/client-reference"
+      ]
+    },
+    "documentationContracts": {
+      "passed": 60
+    }
+  },
+  "browser": {
+    "environment": "managed desktop preview with synthetic business details",
+    "observed": [
+      "four priced recommended plans",
+      "all eight selected restaurant service names in cart",
+      "separate one-time and monthly totals",
+      "cart minimize/expand and catalog-bound restoration",
+      "pagination, search and empty result guidance",
+      "service dialog focus and Escape",
+      "script-disabled read-only Alma iframe",
+      "four-stage proposed roadmap",
+      "business detail validation before contact step",
+      "registration disabled until operator activates reviewed profile"
+    ],
+    "notCertified": [
+      "mobile widths",
+      "authenticated admin browser journey",
+      "live discovery and providers",
+      "real customer registration and callback"
+    ]
+  },
+  "uploads": {
+    "maxBytes": 8388608,
+    "ticketHours": 24,
+    "retentionDays": 30,
+    "zip": "private review; never extracted or executed",
+    "rar": "manual review; never extracted or executed",
+    "idempotency": "write-once SHA-256 with receipt recovery",
+    "cleanup": "one page of 100 with persisted continuation; actual scheduler acceptance open"
+  },
+  "fixedAuditFindings": [
+    "cross-business internal AI receipt listing for scoped viewers",
+    "conditional scoped-admin workspace credential creation",
+    "business-scoped admin changes to workspace provider secrets",
+    "history filters applied after global row limits",
+    "registry lookalike hostname provenance and automatic gateway redirects",
+    "solution requirements omitted from saved backend proposal",
+    "20 full-lint errors"
+  ],
+  "openAuditFindings": [
+    "Python robots errors allow collection; generic-error rendering fallback and selectable stealth",
+    "complete isolated per-hop public egress including registry gateways/Scrapling",
+    "generic public order/booking frontend and branding for generated Node and PHP clients",
+    "first-party JAR corpus ingestion and qualified durable source publication",
+    "AI monetary budgets, shared abuse admission and public tenant lifecycle",
+    "actual staff notification/callback and intended-host retention scheduling",
+    "live providers, Windows/native PHP/Getspace/Render/Docker, restore and soak acceptance",
+    "GitHub Actions startup failure before jobs; cause unavailable"
+  ],
+  "evidence": [
+    {
+      "filename": "audit-regression.log",
+      "bytes": 78314,
+      "sha256": "2ea7fc65f1014c3d621d02c06b59c6c602474ed3762cdac8ae8d238258f26e9b"
+    },
+    {
+      "filename": "audit-python-security.log",
+      "bytes": 2935,
+      "sha256": "b578ae6dedc8e86cbd62e66b9ce47e13f345f63a81050dc284601f1cf4bff32f"
+    },
+    {
+      "filename": "welcome-typecheck-final.log",
+      "bytes": 196,
+      "sha256": "257eabdf5cc5af9110518d11247a45ee9531dce3f9a99a3fa9740beda80c5136"
+    },
+    {
+      "filename": "welcome-lint-final.log",
+      "bytes": 74255,
+      "sha256": "baf827c01f59bfa239ffee8f75ce621f1aa5fd14d3f0f9857dd37a4de4108110"
+    },
+    {
+      "filename": "welcome-broad-rechecked.log",
+      "bytes": 80261,
+      "sha256": "533fabbcdf3c1595f5046118c257f7b66c22367c375ebab43d2af5943ddf6267"
+    },
+    {
+      "filename": "welcome-worker-recheck.log",
+      "bytes": 1305,
+      "sha256": "359dabc0737658071d5e03c6e3b54eb3ac71bde745575399d1ee92946fc62e03"
+    },
+    {
+      "filename": "welcome-build-final.log",
+      "bytes": 12637,
+      "sha256": "8343faf5e074c448d02a63ab7ee664ba309fa17f0cb6cc0eb7ecc3b057ad25ba"
+    },
+    {
+      "filename": "welcome-schema-final.log",
+      "bytes": 467,
+      "sha256": "86b5efae9cf7e7418e58bf4a921d225f90ff43522d047cd44aa2873cc01c0aca"
+    },
+    {
+      "filename": "welcome-client-kits-final.log",
+      "bytes": 1322,
+      "sha256": "9a10d43d1804638a1dd48798642e0e9f7f2ebf8fbac3730740451bdd35e6bb04"
+    },
+    {
+      "filename": "welcome-runtime-checksums.log",
+      "bytes": 274,
+      "sha256": "3bde75f3755e63ef4e306a8ecbbdfdf2e6cfe380b62eaac848644e801d82a5e2"
+    },
+    {
+      "filename": "welcome-plan-consistency.log",
+      "bytes": 1368,
+      "sha256": "b586fcc4db116edbf28133ce8e1ac8d51ef25f3f016231b8746d3dbb29c3630d"
+    },
+    {
+      "filename": "audit-integration-probes.json",
+      "level": "controlled baseline probe; no external provider calls",
+      "observations": {
+        "evidenceLevel": "controlled D1 and fetch stub; no network",
+        "adminHistory": {
+          "initialProviderRecordFound": true,
+          "initialReviewFound": true,
+          "unrelatedProviderRecords": 101,
+          "unrelatedActivityRecords": 21,
+          "providerRecordStillInDb": true,
+          "providerRecordReturned": null,
+          "setupHistoryReturned": 0
+        },
+        "licensedGateway": {
+          "connectionStatus": "connected",
+          "nonRegistryHostnameAcceptedAsObserved": "notrekvizitai.vz.lt",
+          "requests": [
+            {
+              "url": "https://controlled-gateway.example.invalid/?health=true",
+              "redirect": "default-follow",
+              "credentialSent": true
+            },
+            {
+              "url": "https://controlled-gateway.example.invalid/?name=Audit+business+A&city=Kaunas",
+              "redirect": "default-follow",
+              "credentialSent": true
+            }
+          ]
+        },
+        "businessScopeIsolation": {
+          "role": "viewer assigned only to business A",
+          "omittedBusinessIdStatus": 200,
+          "returnedBusinessBPrivateOutput": true,
+          "explicitBusinessBDeniedStatus": 400
+        },
+        "scopedAdminDelegation": {
+          "fixture": "DB membership row with admin role and business A scope; normal team creation currently promotes admin to all-business scope",
+          "responseStatus": 200,
+          "createdAllBusinessTestCredential": true,
+          "fixtureCredentialRevoked": true,
+          "noRealCredentialOrNetworkUsed": true
+        },
+        "classification": "Reproduced admin history truncation, registry provenance/egress gaps, business-scope disclosure and conditional scoped-admin delegation; controlled fixtures only, not a live exploitation or provider certification."
+      }
+    },
+    {
+      "filename": "audit-collector-probes.json",
+      "level": "controlled baseline probe; no external provider calls",
+      "observations": {
+        "evidenceLevel": "controlled functions; no network",
+        "robotsRetrievalErrorAllowed": true,
+        "robotsExceptionAllowed": true,
+        "genericErrorSelectedDynamicRenderer": true,
+        "stealthRequestAccepted": true,
+        "observedFetcherCalls": [
+          "plain",
+          "dynamic",
+          "stealth"
+        ],
+        "classification": "Confirms outstanding W0 collector repairs; these are reproduced gaps, not passing product acceptance."
+      }
+    },
+    {
+      "filename": "audit-selection-probes.json",
+      "level": "controlled baseline probe; no external provider calls",
+      "observations": {
+        "evidenceLevel": "controlled dossier and generated source; no provider, host or browser execution",
+        "scopeToBackend": {
+          "solutionId": "pickup-delivery",
+          "declaredRequiredModules": [
+            "pickup",
+            "email"
+          ],
+          "selectedBackendModules": [
+            "business",
+            "admin",
+            "content",
+            "media",
+            "seo"
+          ],
+          "missingBackendModules": [
+            "pickup",
+            "email"
+          ],
+          "planBlockers": [],
+          "pricedServiceSelections": 0
+        },
+        "generated": [
+          {
+            "runtime": "node",
+            "selectedPickup": true,
+            "selectedReservations": true,
+            "publicHomeHasOrderOrBookingForm": false,
+            "orderBackendIncluded": true,
+            "launchApproved": false,
+            "providersVerified": false
+          },
+          {
+            "runtime": "php",
+            "selectedPickup": true,
+            "selectedReservations": true,
+            "publicHomeHasOrderOrBookingForm": false,
+            "orderBackendIncluded": true,
+            "launchApproved": false,
+            "providersVerified": false
+          }
+        ],
+        "catalog": {
+          "solutionCount": 61,
+          "byDelivery": {
+            "engine": 4,
+            "client-kit": 10,
+            "integration-project": 37,
+            "managed-service": 10
+          }
+        },
+        "classification": "Confirms separate roadmap/module/price selections and staging frontend limitations. No source is deployed and no provider feature is certified."
+      }
+    },
+    {
+      "filename": "welcome-scope-final.log",
+      "bytes": 668,
+      "sha256": "0245fc8eaddbd2e5f0e8076cdd87adb6094f3c064d698f61f3c05d7d5cfd62e5"
+    },
+    {
+      "filename": "welcome-broad-complete.log",
+      "bytes": 80372,
+      "sha256": "854fb9769ccd54096c1c54499f25944a670f66cf1182794d34140a27db024085"
+    },
+    {
+      "filename": "welcome-document-contracts.log",
+      "bytes": 5792,
+      "sha256": "b3e848f2917860f22763c111259d4bf8c9a046c609cdf31a204dbcb8decaffcd"
+    },
+    {
+      "filename": "welcome-docs-final.log",
+      "bytes": 333,
+      "sha256": "86ab3891df7b2ee082d86a2b32b0c4bf191d4239c0518fa45735d0128dd66693"
+    }
+  ],
+  "prohibitedClaims": [
+    "all integrations operational",
+    "112 stress cases executed",
+    "live Maps or provider certification",
+    "customer site launch-approved",
+    "archive safe to execute",
+    "every possible bug found"
+  ]
+}

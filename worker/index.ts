@@ -10,6 +10,7 @@ import { requestWithVerifiedCloudflareIdentity, verifiedCloudflareAccessIdentity
 import { requestAuthPolicy, requestWithoutWorkspaceIdentity } from "../lib/request-auth-policy";
 import { assertWorkspaceMutation, localRequestAllowed, readBoundedBytes, RequestBoundaryError } from '../lib/request-boundary';
 import { hasLocalSession, localSessionCookie } from '../lib/local-session';
+import {purgeExpiredWelcomeArchives} from '../lib/welcome-intake';
 import {processApiReceiptOutbox} from '../lib/public-api-receipts';
 
 export { BusinessCoordinator, GrowthActionWorkflow } from "./orchestration";
@@ -163,6 +164,7 @@ const worker = {
         ["confirmed-research-jobs", () => processDueResearchJobs(5)],
         ["webhook-delivery", () => deliverDueWebhooks(50)],
         ['api-receipts', () => processApiReceiptOutbox(25)],
+        ['welcome-archive-retention', () => purgeExpiredWelcomeArchives()],
         ["agency-batches", () => processAgencyBatchQueue({ limit: 10 })],
         ["continuous-monitoring", () => processDueContinuousMonitoring({ limit: 5 })],
       ] as const;

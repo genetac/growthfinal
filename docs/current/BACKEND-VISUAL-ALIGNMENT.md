@@ -1,9 +1,42 @@
-# Growth OS rc40.5 — client delivery and product alignment
+# Growth OS — backend and visual alignment
 
-Retained current technical review: its unresolved acceptance gates still apply to rc40.7. Dated test counts are historical; consult [VALIDATION.md](VALIDATION.md) for the cleanup verification and current commands.
+Retained technical review, with the 26 October rc40.7 audit/update below. Its unresolved acceptance gates still apply. Dated test counts are historical; consult [VALIDATION.md](VALIDATION.md) for the cleanup verification and current commands.
 Date: 24 October 2026. Baseline: dec570928e32c6c5f7bbb457e86993b1825e9027 (rc40.4).
 
 This release repairs the actual Node/PHP delivery path and its admin controls, and makes Node client installation reproducible. It retains rc40.4 security and core API recovery. It preserves rc40.3's confirmed-business research flow, horizontal dossier sections, evidence/connection/launch distinctions and saved-projection repairs. Growth OS remains an owner-private engineering release. The companion JSON retains all 20 audit tasks and their unfinished acceptance gates.
+
+## Latest audit and customer journey — 26 October 2026
+
+Audit baseline: GitHub main **4a140ab2b8d074e85492bb1802dca3c804dfbbfd**, matching Site source **1319b4b1286bced3ca0ebf25ecc1a5ea3ba61e9f**, tree **55fa58b5bb3f2ef66ea215a9a4e00aff01829f0b**. All 1,425 baseline blobs were reconciled. The source inventory includes 139 API routes, 22 pages, 74 migrations and 212 canonical root test files; counts describe that baseline, not a claim that all combinations were browser-tested.
+
+The implementation now connects customer /welcome → canonical priced intake/inbox → explicit research → exact identity confirmation → versioned dossier selections and existing agency quote/order linking. Customer details are declared, not observed; scope is proposed, not installed; local tests are controlled, not provider acceptance. Four stage cards, priced plans, per-service examples and an all-name collapsible cart reflect these distinctions. /admin is the internal research/configuration/requests/settings/AI workspace. Source-upload review is private and never executes customer code. No migration/client kit or Scout runtime changed.
+
+| Audit finding and reproduction | Current disposition |
+| --- | --- |
+| Scoped viewer omitted businessId and read another business's AI output | FIXED: allowed-business filtering occurs before listing/limit; actual route regression |
+| Conditional business-scoped admin could issue a workspace API credential using an allowed query ID | FIXED: workspace-wide management required; controlled issued fixture was revoked |
+| Restricted admin could change other workspace provider secrets | FIXED: unrestricted scope required for every provider-secret mutation |
+| 101 unrelated provider rows / 21 unrelated setup events hid a business's latest history | FIXED: business/provider/action filters precede bounded limits |
+| notrekvizitai.vz.lt was accepted as an official registry source; gateway redirects followed | FIXED: exact/subdomain boundary and manual redirects. Arbitrary gateway egress/DNS isolation remains OPEN |
+| Pickup selection left required modules out of the saved backend choice | FIXED: scope requirements expand the proposed module selection; no installation/launch claim |
+| Core lint had 20 errors including frontend effects and client-fixture any types | FIXED: no errors in the full lint run; warnings remain |
+| Python robots retrieval failure/exception allowed collection; generic fetch errors invoked dynamic fallback; stealth selectable | OPEN: W0-02 collector repair and policy-qualified fallback acceptance; current probe is not permission to deploy it |
+| Scrapling's main fetch path bypasses the DNS-pinned guarded opener | OPEN: isolated public egress and per-hop DNS/redirect tests before hosted untrusted targets |
+| Generated Node/PHP staging homepage has no complete generic ordering/reservation journey despite selected backend modules | OPEN: separate per-runtime generated frontend/branding acceptance; launchApproved and providersVerified remain false |
+| Admin readiness looks like a full test control plane but mostly projects saved settings/history | CLARIFIED in UI; actual bounded operator test runner remains future work |
+| First-party JAR corpus ingestion, durable publication/freshness rights and complete measured SEO/GEO coverage | OPEN: not established by a menu entry or current adapter inventory |
+| AI costTier/maxTokens without a hard monetary execution ledger; public abuse/tenant lifecycle limits | OPEN: separate budget/admission/reconciliation and multi-user acceptance gates |
+| External staff notification, callback staffing, real providers, scheduler, Windows/native PHP/Getspace/Render/Docker and restore/soak | OPEN: isolated source/fixture checks cannot certify intended-host operation |
+
+Current verification is in [VALIDATION.md](VALIDATION.md) and [WELCOME-JOURNEY-VERIFICATION.json](WELCOME-JOURNEY-VERIFICATION.json). Baseline audit: 735 passed, two historical fixture skips; Python security checks: 63 passed; build/type/schema/client-source integrity passed. Those baseline observations are separate from the final repaired run. All 112 proposed application stress scenarios remain NOT-RUN.
+
+### Next execution order
+
+1. Finish W0 collector reconciliation/repairs: robots errors hold, no stealth/error-based bypass, isolated per-hop public egress, explicit consent/manual source states, source-rights/storage limits and reproducible policy tests.
+2. Prove one real standalone business journey on the intended host: bounded discovery, persisted confirmation, localized measured/unknown evidence, dossier and selected quote; include interruption/retry and a second scoped user.
+3. Complete the selected generic Node and PHP public forms/branding, then staged provider outboxes, host schedules, restore and acceptance for one pilot. Do not equate generated source with a launch.
+4. Add shared admission, business-specific provider accounts, hard AI/provider cost reservations and uncertainty reconciliation before opening public intake or paid execution broadly.
+5. Prove notification delivery and staffed callback handling, publish only reviewed service capacity/prices, and then gate voice/ads/campaign/industry expansion separately.
 
 ## Client delivery in this release
 

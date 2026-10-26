@@ -13,7 +13,7 @@ function workerWorld() {
   const imports={
     'vinext/server/image-optimization':{},
     'vinext/server/app-router-entry':{fetch:async request=>{requests.push(request);return Response.json({email:request.headers.get('oai-authenticated-user-email'),subject:request.headers.get('oai-authenticated-user-id'),body:['GET','HEAD'].includes(request.method)?'':await request.text()});}},
-    './orchestration':{},'../lib/webhook-delivery':{},'../lib/agency-command-center':{},'../lib/product-data':{},'../lib/research-requests':{},
+    './orchestration':{},'../lib/webhook-delivery':{},'../lib/agency-command-center':{},'../lib/product-data':{},'../lib/research-requests':{},'../lib/welcome-intake':{},
     '../lib/cloudflare-access':cloudflare,'../lib/request-auth-policy':policy,'../lib/request-boundary':boundary,'../lib/local-session':session,'../lib/public-api-receipts':{},
   };
   const code=ts.transpileModule(readFileSync(new URL('../worker/index.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;

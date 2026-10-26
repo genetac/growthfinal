@@ -20,7 +20,7 @@ export async function issueClientPlan(request:Request,workspaceId:string,data:Un
  const model=buildClientPlan(data);
  if(!model.services.length)throw Error('Add an active, publicly orderable service to your agency catalog before creating an order link.');
  if(model.unavailableServices.length)throw Error('Remove unavailable services and save the updated choices.');
- if(model.services.length>30)throw Error('Choose a smaller public service catalog (at most 30 services).');
+ if(model.services.length>75)throw Error('Choose a smaller public service catalog (at most 75 services).');
  const portal=await saveAgencyOrderPortal(request,{name:`${model.business.name} · client plan`,headline:model.headline,introduction:model.summary,catalogItemIds:model.services.map(row=>row.id),defaultCountry:model.business.country,validDays:7});
  // Save the exact client-safe plan BEFORE making its revocable capability live.
  await storeGrowthArtifactVersion({workspaceId,businessId:data.businessId,artifactKey:`client-plan-portal:${portal.id}`,category:'plans',name:'client-plan.json',content:{model,businessId:data.businessId,selectionRevision:revision},expectedVersion:0});

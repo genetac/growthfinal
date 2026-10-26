@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readDeliveryCommand as read} from './src/lib/delivery-command';
-const request=(body:any,headers:any={'content-type':'application/json'})=>new Request('https://client.example.test/api/admin/outbox',{method:'POST',headers,body,duplex:'half'} as any);
+const request=(body:BodyInit|null,headers:HeadersInit={'content-type':'application/json'})=>new Request('https://client.example.test/api/admin/outbox',{method:'POST',headers,body,duplex:'half'} as RequestInit & {duplex:'half'});
 assert.deepEqual(await read(request('{}')),{});
 for(const body of ['[]','null','{broken','{"unexpected":true}'])await assert.rejects(read(request(body)));
 await assert.rejects(read(request('{}',{'content-type':'text/plain'})));

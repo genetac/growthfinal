@@ -133,7 +133,7 @@ export function normalizeAgencyOrderPortalInput(value: {
   validDays?: unknown;
 }) {
   const name = cleanText(value.name, 160) || "Grow my business";
-  const catalogItemIds = uniqueText(value.catalogItemIds, 30, 160).sort();
+  const catalogItemIds = uniqueText(value.catalogItemIds, 75, 160).sort();
   if (!catalogItemIds.length) {
     throw new Error("Select at least one active, publicly orderable service.");
   }

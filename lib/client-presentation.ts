@@ -1,4 +1,4 @@
-import {normalizeSolutionSelection} from './solution-catalog.ts';
+import {normalizeSolutionSelection,compileSolutionScope} from './solution-catalog.ts';
 import {backboneCoreModules,backboneModules,compileClientBackbone,type BackboneModuleId,type BackboneRuntime,type ClientBackboneProfile} from './client-backbone.ts';
 
 export type IntegrationGroup='foundation'|'visibility'|'experience'|'operations'|'retention';
@@ -58,5 +58,6 @@ export function validatePresentationSelection(input:unknown):ClientPresentationS
   const checked=compileClientBackbone({schemaVersion:1,clientId:'selection',displayName:'Selection',runtime:row.runtime,vertical:'restaurant',origin:'',designId:'pending-design',market:{city:'',country:'',locale:'',timeZone:'',currency:''},modules:row.modules,...(row.deliveryTarget!==undefined?{deliveryTarget:row.deliveryTarget}:{}),...(row.previewOrigin!==undefined?{previewOrigin:row.previewOrigin}:{})});
   if(row.serviceIds!==undefined&&(!Array.isArray(row.serviceIds)||row.serviceIds.length>12||row.serviceIds.some(id=>typeof id!=='string'||!id||id.length>160)))throw Error('Choose up to twelve catalog services.');
   const scope=normalizeSolutionSelection(row.solutionIds,row.providerChoices);
-  return {...(row.solutionIds!==undefined||row.providerChoices!==undefined?scope:{}),runtime:checked.profile.runtime,modules:checked.profile.modules,...(checked.profile.deliveryTarget!==undefined?{deliveryTarget:checked.profile.deliveryTarget}:{}),...(checked.profile.previewOrigin!==undefined?{previewOrigin:checked.profile.previewOrigin}:{}),...(row.serviceIds!==undefined?{serviceIds:[...new Set(row.serviceIds)].sort()}: {})};
+  const resolved=compileClientBackbone({...checked.profile,modules:[...new Set([...checked.profile.modules,...compileSolutionScope(scope.solutionIds,checked.profile.runtime,scope.providerChoices).flatMap(item=>item.modules)])]});
+  return {...(row.solutionIds!==undefined||row.providerChoices!==undefined?scope:{}),runtime:checked.profile.runtime,modules:resolved.profile.modules,...(checked.profile.deliveryTarget!==undefined?{deliveryTarget:checked.profile.deliveryTarget}:{}),...(checked.profile.previewOrigin!==undefined?{previewOrigin:checked.profile.previewOrigin}:{}),...(row.serviceIds!==undefined?{serviceIds:[...new Set(row.serviceIds)].sort()}: {})};
 }

@@ -3,6 +3,7 @@ import { aiRouteErrorResponse } from "@/lib/ai-route-response";
 import { getWorkspaceSnapshot } from "@/lib/product-data";
 import { listInternalAIJobDraftReceipts, runInternalAIJobDraft } from "@/lib/internal-ai-job-runner";
 import { ownerFromRequest } from "@/lib/runtime";
+import {workspaceAccessFromRequest} from '@/lib/access';
 import type { InternalAIJobDraftRequest } from "@/lib/types";
 
 function assertBusinessAccess(snapshot: Awaited<ReturnType<typeof getWorkspaceSnapshot>>, businessId: string) {
@@ -14,6 +15,7 @@ function assertBusinessAccess(snapshot: Awaited<ReturnType<typeof getWorkspaceSn
 export async function GET(request: Request) {
   try {
     const owner = await ownerFromRequest(request);
+    const access = await workspaceAccessFromRequest(request);
     const snapshot = await getWorkspaceSnapshot(owner, request);
     const url = new URL(request.url);
     const businessId = url.searchParams.get("businessId") || undefined;
@@ -22,6 +24,7 @@ export async function GET(request: Request) {
       receipts: await listInternalAIJobDraftReceipts({
         workspaceId: snapshot.workspace.id,
         businessId,
+        allowedBusinessIds: access.businessIds === null ? undefined : snapshot.businesses.map(row => row.id),
         limit: Number(url.searchParams.get("limit") || 30),
       }),
     });
