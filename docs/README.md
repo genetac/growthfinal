@@ -18,7 +18,7 @@ Read [project context](current/PROJECT-CONTEXT.md) first, then select the releva
 - [Current Node/PHP client baseline and delivery choices](current/CLIENT-RUNTIME-RC15-2026-10-23.md)
 - [Latest backend/visual alignment review and open launch gates](current/BACKEND-VISUAL-ALIGNMENT.md)
 - [Engine operations, security and migration reference](current/ENGINE-INTEGRITY-RELEASE.md)
-- [Current commands, cleanup verification and limitations](current/VALIDATION.md), [welcome/audit verification](current/WELCOME-JOURNEY-VERIFICATION.json)
+- [Current commands, cleanup verification and limitations](current/VALIDATION.md), [welcome/audit verification](current/WELCOME-JOURNEY-VERIFICATION.json), [module/demo/template verification](current/MODULE-EXPLORER-VERIFICATION.json)
 
 ## Normative contracts and safeguards
 

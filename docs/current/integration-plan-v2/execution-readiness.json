@@ -214,7 +214,7 @@
         },
         {
           "path": "lib/request-auth-policy.ts",
-          "sha256": "dca51e20736aa70aaa86038f4303c05fc70b17cd189a0649aa736019db002036"
+          "sha256": "a2d4ddf881fecc08b829111e37170c25383f7585bfd71840025d3a60dd1dab6e"
         }
       ],
       "testPaths": [
@@ -230,15 +230,15 @@
       "sourceFiles": [
         {
           "path": "lib/selected-delivery-plan.ts",
-          "sha256": "c3a59794caa488c8c66d2894f9a0f2e8d58c830f78a6f6245ab0338c3b31ffdb"
+          "sha256": "607ed913bb4d03b78444ba5f65b99f536d2497c3c7a12c4ac31d983b541be261"
         },
         {
           "path": "lib/client-plan.ts",
-          "sha256": "95ebaa93240516775809971e605fa2a4ead6ec3f9d276184a1b9a8f5c2e3ed2c"
+          "sha256": "dbc27f1cd89b0aac9cd15ffdfe6289ad52d15f9efc2dd90edf7349f7eb72f23f"
         },
         {
           "path": "lib/client-plan-html.ts",
-          "sha256": "26b2c16ae7f7b75119ec6e92d0f91506c6aea56ef0ad3b9d477732263f317393"
+          "sha256": "c2b09d09898fe42f4e7e3336aa2b9a1843891576806ce48259e68623e8c3e697"
         }
       ],
       "testPaths": [
@@ -472,7 +472,7 @@
       "path": "app/dossier/client-plan-panel.tsx",
       "matchedCallSites": 1,
       "classification": "unclassified-candidate",
-      "sha256": "8a451a8b018fdf9928202e7dad4c19d57d7f2eb30acdab42b5492c4693acb2f3"
+      "sha256": "b8cee7488904d778f7a84d0137febdd6cbf842ae6d93a82b93a97372044eb40e"
     },
     {
       "path": "app/dossier/client-project-panel.tsx",

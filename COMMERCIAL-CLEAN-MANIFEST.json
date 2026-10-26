@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-26T10:35:06.542Z",
-  "fileCount": 1435,
+  "generatedAt": "2026-10-26T15:50:12.923Z",
+  "fileCount": 1448,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "welcome-intake-and-audit-repairs",
-    "reason": "Customer welcome, priced intake, scope handoff and scoped-access repairs; preserve migrations, client archives and Scout runtime"
+    "operation": "module-explorer-and-client-template",
+    "reason": "Compact module presentations, isolated actual client UI, immutable preferences and 30-day terms; 760 passing Node checks, scoped browser QA and client archive preservation."
   },
   "files": [
     {
@@ -157,8 +157,8 @@
     },
     {
       "path": "README.md",
-      "size": 2763,
-      "sha256": "6b5fa22656014ef70961ad41c680565ebfaa075841bf4141c60cbd8ffdbc4ee8"
+      "size": 3067,
+      "sha256": "dfeb9b34ab59ca308dd72a7c94a7df83f9bbf0d7431837b7b288d9091d8185d9"
     },
     {
       "path": "REAL-CLIENT-CLOSED-LOOP-CERTIFICATION-CONTRACT-v1.json",
@@ -252,8 +252,8 @@
     },
     {
       "path": "app/admin/welcome-admin.tsx",
-      "size": 10769,
-      "sha256": "035dc6885d0da3b180519e9a1b87db42c0f2a6f36c391ac5c4618ff086855022"
+      "size": 11058,
+      "sha256": "33bdc921fd44bc7990a514016251fb3c8ebfc9ca7eee932d49d7c6726a3da756"
     },
     {
       "path": "app/agency-god-mode.tsx",
@@ -1087,13 +1087,13 @@
     },
     {
       "path": "app/dossier/client-plan-experience.tsx",
-      "size": 8453,
-      "sha256": "7e12c6e644d35187cb803a463a0cab4b40dc95b214fee4578294d2afc969db88"
+      "size": 9220,
+      "sha256": "aa80c15210dd580766c5e8d69c772843ae024487958974ed5161743764ab3c60"
     },
     {
       "path": "app/dossier/client-plan-panel.tsx",
-      "size": 5462,
-      "sha256": "8a451a8b018fdf9928202e7dad4c19d57d7f2eb30acdab42b5492c4693acb2f3"
+      "size": 5623,
+      "sha256": "b8cee7488904d778f7a84d0137febdd6cbf842ae6d93a82b93a97372044eb40e"
     },
     {
       "path": "app/dossier/client-project-panel.tsx",
@@ -1187,8 +1187,8 @@
     },
     {
       "path": "app/layout.tsx",
-      "size": 1182,
-      "sha256": "6e3403fd043e1465d266ed93ea1de8fb926d28510858185edb4e4059b49b267c"
+      "size": 1222,
+      "sha256": "c227f28149aaae9a3715ff96cd29885919b0ffd76041c884dab0357ea5b25046"
     },
     {
       "path": "app/managed-client-onboarding.tsx",
@@ -1336,14 +1336,29 @@
       "sha256": "89c39f51d430ea391a11e4e9e42d24e91e12af7a8edd481ceec16be5fa1bf11a"
     },
     {
+      "path": "app/welcome/delivery-terms.tsx",
+      "size": 4243,
+      "sha256": "e6961f155db30d750d27fdc2126df17985612ff88a80a8600f30c83d6be8bb68"
+    },
+    {
+      "path": "app/welcome/module-explorer.css",
+      "size": 18156,
+      "sha256": "6557a82a0422e99e2ad01b46e6f9ec56cc23e3667602a133b2870927f8eef60e"
+    },
+    {
+      "path": "app/welcome/module-explorer.tsx",
+      "size": 14120,
+      "sha256": "79430439bc4585c25f89583db707452dd66403aea471b30506c27d7083b9767e"
+    },
+    {
       "path": "app/welcome/page.tsx",
       "size": 1269,
       "sha256": "a098a1c1ccde795696b7816aa7cf64e7d45b2319ac90b69682d854363ec97fcc"
     },
     {
       "path": "app/welcome/welcome-experience.tsx",
-      "size": 28119,
-      "sha256": "d254801b831a5865233cf04fe6cadad9ada22b4a23e275296721e0d5846ef648"
+      "size": 20984,
+      "sha256": "36c86d03cc1e665056d41df155e6d0f9f20f593fd4ae7d3838c537153b4e72d8"
     },
     {
       "path": "app/welcome/welcome.css",
@@ -1782,8 +1797,8 @@
     },
     {
       "path": "docs/README.md",
-      "size": 4087,
-      "sha256": "8fbbf6636690000943bc7d67623c28d5a21a518d7be21f4db1d81bca93945c1a"
+      "size": 4167,
+      "sha256": "2524dd57756d0b8f5cc07aada6395bd0c011258a75905df8fbc9248a0383bc6f"
     },
     {
       "path": "docs/RESEARCH_DATASET_CATALOG.md",
@@ -1802,8 +1817,8 @@
     },
     {
       "path": "docs/current/ALL-IN-ONE-IMPLEMENTATION.md",
-      "size": 13088,
-      "sha256": "c13f4bb87a16fb76d00498a016e2e513f52c34f577bed4eec081aaa6bb0d8d2e"
+      "size": 14434,
+      "sha256": "83d6813bf0c59ba532021502821baf1250e617342965de9fb443170e83f12167"
     },
     {
       "path": "docs/current/ALMA-BACKEND-INVENTORY-2026-10-22.json",
@@ -1817,8 +1832,8 @@
     },
     {
       "path": "docs/current/BACKEND-VISUAL-ALIGNMENT.md",
-      "size": 17908,
-      "sha256": "a1d975694bc0c62d8a9335837e6ce8df61a4f456af6342e5c280e6f3ba92ad58"
+      "size": 18076,
+      "sha256": "9037ced9dafc8e91fa1337b79324bd88a8ceaf8ce92eb1162d9a0c41d10eb344"
     },
     {
       "path": "docs/current/BLUEPRINT-IMPLEMENTATION-STATUS-RC40.json",
@@ -1842,8 +1857,8 @@
     },
     {
       "path": "docs/current/CLIENT-PLAN-RELEASE.md",
-      "size": 8026,
-      "sha256": "a9732b200c44eae7993cc44316f4207b86aa757d155f3a6b07c569774c44ce50"
+      "size": 8692,
+      "sha256": "704c277cfb3f5cb27d14001790bd1605641608cd44cb8e7fa97fc603f08f4aac"
     },
     {
       "path": "docs/current/CLIENT-PLAN-VERIFICATION.json",
@@ -1921,14 +1936,19 @@
       "sha256": "91f9d2b44a7468c1d3720ac5290738afa23e5d5a71a43f8d9a5bb08c1d5ba3aa"
     },
     {
+      "path": "docs/current/MODULE-EXPLORER-VERIFICATION.json",
+      "size": 7054,
+      "sha256": "29bacd7431c8248a55b377754ba86b95d39d301ee8a774f9ba8e7dfcb2ec9a98"
+    },
+    {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 8961,
-      "sha256": "2c07056421cadb1ec23e7f39b6fe335faeda7b9ffda3b379cd6dea7b7b4aff9e"
+      "size": 11255,
+      "sha256": "0869ab1cbed71a26389030f2d00396c97ecddd6fe394c30d7cb692c33e86fe4a"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
-      "size": 3498,
-      "sha256": "6b110757a927418bfc52df7dc23baa0098d25a9f255e8d20e551e36a5f57cd78"
+      "size": 5331,
+      "sha256": "e2be58fe437e0fb5827a2ec29c0804da279a3298f7bb3c4af980980c85cfc81b"
     },
     {
       "path": "docs/current/SERVICE-EXPERIENCE-VERIFICATION.json",
@@ -1942,8 +1962,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 12029,
-      "sha256": "41e158a3fd8e6738f726f02260d65ac011f9f5da0ecea8ffd0ba4d690bc6e021"
+      "size": 14710,
+      "sha256": "d3d78880703aaf0be872d7bddca6e3af1f2c1597ef888581cca6864872872351"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -2013,7 +2033,7 @@
     {
       "path": "docs/current/integration-plan-v2/execution-readiness.json",
       "size": 44061,
-      "sha256": "433ff9c9b411cd5452136320d904d08e0b54a3116e59355e5b6b13f1182009d0"
+      "sha256": "9087d0862ee7321f25b14ae317ccb89990bf454599c56178d55698fd3e9e025b"
     },
     {
       "path": "docs/current/integration-plan-v2/validate_unified_spec.py",
@@ -3107,8 +3127,8 @@
     },
     {
       "path": "lib/client-plan-html.ts",
-      "size": 8503,
-      "sha256": "26b2c16ae7f7b75119ec6e92d0f91506c6aea56ef0ad3b9d477732263f317393"
+      "size": 8872,
+      "sha256": "c2b09d09898fe42f4e7e3336aa2b9a1843891576806ce48259e68623e8c3e697"
     },
     {
       "path": "lib/client-plan-storage.ts",
@@ -3122,8 +3142,8 @@
     },
     {
       "path": "lib/client-plan.ts",
-      "size": 3635,
-      "sha256": "95ebaa93240516775809971e605fa2a4ead6ec3f9d276184a1b9a8f5c2e3ed2c"
+      "size": 4215,
+      "sha256": "dbc27f1cd89b0aac9cd15ffdfe6289ad52d15f9efc2dd90edf7349f7eb72f23f"
     },
     {
       "path": "lib/client-presentation-storage.ts",
@@ -3132,8 +3152,8 @@
     },
     {
       "path": "lib/client-presentation.ts",
-      "size": 16435,
-      "sha256": "eb615ab33457bac7c731ec14c9dc041a6ab74eb4844d08ef0ad9f99915bf27d0"
+      "size": 16700,
+      "sha256": "7e80b4d8ab8176a90a949f062edb447268c83fb796ef1f96937479cb66733259"
     },
     {
       "path": "lib/client-project-builder.ts",
@@ -3646,6 +3666,11 @@
       "sha256": "38722b802aadff9a3c40739b9042bb03ca07a6fb55359c4e64a0cb28e8bd136d"
     },
     {
+      "path": "lib/module-presentation.ts",
+      "size": 4592,
+      "sha256": "a4444364126a10989fd510b4195f4b460b99f2fdd5f173d899aab0d28fe9340f"
+    },
+    {
       "path": "lib/monitoring-engine.ts",
       "size": 28964,
       "sha256": "3ec7edda2e149521d1245abca1b0ab9400c0e476efbf7e56c039720249b360aa"
@@ -3812,8 +3837,8 @@
     },
     {
       "path": "lib/request-auth-policy.ts",
-      "size": 3201,
-      "sha256": "dca51e20736aa70aaa86038f4303c05fc70b17cd189a0649aa736019db002036"
+      "size": 3293,
+      "sha256": "a2d4ddf881fecc08b829111e37170c25383f7585bfd71840025d3a60dd1dab6e"
     },
     {
       "path": "lib/request-boundary.ts",
@@ -3892,8 +3917,8 @@
     },
     {
       "path": "lib/selected-delivery-plan.ts",
-      "size": 2446,
-      "sha256": "c3a59794caa488c8c66d2894f9a0f2e8d58c830f78a6f6245ab0338c3b31ffdb"
+      "size": 3074,
+      "sha256": "607ed913bb4d03b78444ba5f65b99f536d2497c3c7a12c4ac31d983b541be261"
     },
     {
       "path": "lib/sender-connection.ts",
@@ -4022,13 +4047,13 @@
     },
     {
       "path": "lib/welcome-catalog.ts",
-      "size": 11273,
-      "sha256": "e02a53949dc049b68f6f3c9253defc118bccbcf9e31e905f3c21367bc3b3e394"
+      "size": 13892,
+      "sha256": "02dd11d1803185dda5394154ef63e158834340751a12bf30778b6e208d636422"
     },
     {
       "path": "lib/welcome-intake.ts",
-      "size": 24406,
-      "sha256": "16466968dde82b829548b5967cd4f241b8bd91b91d00819ebd9e4fc80978a6d1"
+      "size": 25385,
+      "sha256": "285a91884b102d2cce14816fb0ef4125cd8c9e2eab1b4015d1dbef5fb501e63f"
     },
     {
       "path": "lib/wordpress-action-preparation.ts",
@@ -4141,6 +4166,26 @@
       "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
     },
     {
+      "path": "presentation-demos/build.mjs",
+      "size": 4713,
+      "sha256": "8e53304a194b12ef22e4e992bcf468eef7f404890eab317ea5823a7db81b4c8d"
+    },
+    {
+      "path": "presentation-demos/entry.jsx",
+      "size": 2961,
+      "sha256": "3b7c38f1d675a2ef17b6ecb5b1ee3b4e865cee916dc6522ad80c11d65c1a5f77"
+    },
+    {
+      "path": "presentation-demos/frame.css",
+      "size": 1694,
+      "sha256": "dfc7ab075ba89928856fb07fa7fed52d0683eca16c259c89bbf930775fb45f9c"
+    },
+    {
+      "path": "presentation-demos/runtime.mjs",
+      "size": 5497,
+      "sha256": "4a6d7a6e97926f945aadceb976b1380c4007cab0ee4948f53e0e39899be82b28"
+    },
+    {
       "path": "product.config.json",
       "size": 303,
       "sha256": "a43c60b33afb9d8dbe9e0123d42e8a4dbdf010a1fa399d874928ca13b2d8d1d4"
@@ -4189,6 +4234,16 @@
       "path": "public/_headers",
       "size": 174,
       "sha256": "d4d7522b9f75c52f0a4cd68dfa894f18ff437726629066f345c3724732f7ea0c"
+    },
+    {
+      "path": "public/client-demo/v1/frame.html",
+      "size": 361617,
+      "sha256": "5feefc8bd66cdab9fce17126e3112d548bf2e6864c67f0c3d9f2ff06051f1b3d"
+    },
+    {
+      "path": "public/client-demo/v1/provenance.json",
+      "size": 2318,
+      "sha256": "a5ac889d349e2c429992fb2be68a88f45e57b4f4464b00dbf5b5a0e9dd2d4c59"
     },
     {
       "path": "public/client-kits/Alma-Chaab-Getspace-v1.12.0-rc.15-growth1.zip",
@@ -5821,6 +5876,11 @@
       "sha256": "8e9102f86065cef8c723496b296845b24582750f87242bd0b451d8ced07cbbed"
     },
     {
+      "path": "templates/client-service/build_template.py",
+      "size": 25256,
+      "sha256": "d1dcd970a7f35fb47205d6271d4c347f5e016023b40544fc56a96c6015290bd4"
+    },
+    {
       "path": "tests/active-scan-card-v11.test.js",
       "size": 2327,
       "sha256": "7cb5725447d9286a294c82e7ace41c610b3015f62f1356631d8b1f87cb8f69a4"
@@ -6172,8 +6232,8 @@
     },
     {
       "path": "tests/client-plan-experience.test.mjs",
-      "size": 17332,
-      "sha256": "c444b3857d220fb53a05aba9c50bbd79cb29e2549f0cfe7ff24164650fd8d546"
+      "size": 17585,
+      "sha256": "6e9125bff9880aeaf5d90980a226dcba523fea567f805ca9e0ce97d66ba453e8"
     },
     {
       "path": "tests/client-presentation.test.mjs",
@@ -6722,8 +6782,8 @@
     },
     {
       "path": "tests/growth-os-guided-delivery.test.mjs",
-      "size": 13083,
-      "sha256": "4956fa72fc95b8851b20df554c6ef61fa1a5b04f9b2065fd6c5f75f1c9a0d485"
+      "size": 13081,
+      "sha256": "168a910378e62e6e09714a03d3ff1fec096643ac758b45a67111fed5fb7a0f4e"
     },
     {
       "path": "tests/growth-program-canonical-action-bridge-v160.test.mjs",
@@ -6991,6 +7051,11 @@
       "sha256": "f7f01020fc0b3ae3f1787caa2a32e0305ba59ffbf187c07fb3c5df347fb9ab77"
     },
     {
+      "path": "tests/module-presentation.test.mjs",
+      "size": 5692,
+      "sha256": "d2cd4fba41f919c26243704ac2f9520cb8b351a31f39aff6cf9dd125fa024794"
+    },
+    {
       "path": "tests/package.json",
       "size": 20,
       "sha256": "dbf8353f77358bc12169b7bb7301e1978d5b503e002ee927229a8993672818fc"
@@ -7092,8 +7157,8 @@
     },
     {
       "path": "tests/welcome-journey.test.mjs",
-      "size": 16885,
-      "sha256": "1b457ccd1d78b9c6ff1ab834c382cfcd7a090329532ed7e9587a46ee0846de35"
+      "size": 17703,
+      "sha256": "4fb7d4d6bb5d2f37b9abe16e533e2037de6ea0cfe87e62ec5366feaf8685dac8"
     },
     {
       "path": "tests/worker-request-boundary.test.mjs",

@@ -47,7 +47,7 @@ test('money keeps cadence/currency separate, uses integer cents and never treats
  assert.throws(()=>clientServiceEstimate(catalog,['foreign']),/no longer/);assert.equal(clientServiceEstimate([...catalog,{...catalog[0],id:'usd',currency:'USD',amount:.1}],['fixture-site','usd']).totals.length,2);
 });
 test('timeline only includes chosen integrations plus dependencies',()=>{
- const model=buildClientPlan(data);assert.ok(!JSON.stringify(model.phases).includes('pickup order'));assert.ok(!model.modules.some(row=>row.id==='pickup'));assert.ok(JSON.stringify(model.phases).includes('sitemap'));
+ const model=buildClientPlan(data);assert.equal(model.deliveryProposal.days,30);assert.deepEqual(model.phases.map(p=>p.days),['1–5','6–15','16–23','24–30']);assert.match(model.deliveryProposal.support,/final payment/);assert.match(clientPlanHtml(model),/proposed 30-day roadmap/);assert.ok(!JSON.stringify(model.phases).includes('pickup order'));assert.ok(!model.modules.some(row=>row.id==='pickup'));assert.ok(JSON.stringify(model.phases).includes('sitemap'));
  assert.equal(model.business.name,'Harbor Table');assert.ok(!JSON.stringify(model).includes('secret_encrypted'));assert.equal(model.demo.name,'Alma Chaab reference design');
 });
 test('exports are escaped and do not contain raw private evidence or credentials',async()=>{

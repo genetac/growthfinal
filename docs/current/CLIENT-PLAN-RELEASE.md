@@ -2,6 +2,10 @@
 
 25 October 2026. Based on rc40.5 client delivery. Growth OS remains the main platform; Scout and the imported Node/PHP/Docker client kits retain their existing versions.
 
+## Current module update — 26 October 2026
+
+Newly generated delivery presentations use a proposed 30-day sequence (days 1–5, 6–15, 16–23 and 24–30), consistent with /welcome. They explain 50/50 payments, support for 30 days after final payment and a separate two-month technical warranty from acceptance. Existing immutable shared presentations keep their captured phases/terms; accepted client contracts are unchanged. Saved managed/custom voice, LT/EN and measurement preferences remain visible scope requests, not active integrations. The current measurements are in [validation](VALIDATION.md). The release results below retain their historical date.
+
 ## What changed
 
 - The dossier opens as a client presentation: observed online presence, service choices, a price estimate, four collapsed delivery phases, optional free reading, and the Alma Chaab demonstration. The detailed research workspace remains available through an explicit button.

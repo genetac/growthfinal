@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-26",
+  "productVersion": "1.0.0-rc.40.7-solutions",
+  "operation": "module-first explorer, isolated client UI demonstrations, immutable options/terms and reusable 30-day agreement",
+  "baseline": {
+    "siteSource": "c3bb3563695f656d818957d47bd1436bb4dafa5e",
+    "githubMain": "718537acdd1fb7edae6c93cc55dfe6d918d98bd0",
+    "sourceTree": "3746b8caf9aeca6bf557f8b51d8c27984f4f7a8a"
+  },
+  "implemented": {
+    "categories": 9,
+    "capabilityModules": 61,
+    "modulesPerPage": 4,
+    "catalogOffers": 66,
+    "partnerPriceProposal": {
+      "currency": "USD",
+      "oneTime": 1000,
+      "deposit": 500,
+      "balance": 500,
+      "adminActivationRequired": true
+    },
+    "prefs": [
+      "voicePath managed/custom",
+      "articleLanguages lt/en",
+      "measurement ga4/gsc"
+    ],
+    "immutableIntake": [
+      "scope",
+      "prices",
+      "moduleChoices",
+      "terms",
+      "paymentSchedule"
+    ],
+    "adoption": "Confirmed business identity and current prices precede saved dossier scope; no scan/provider activation from public intake.",
+    "deliveryWindows": [
+      "1–5",
+      "6–15",
+      "16–23",
+      "24–30"
+    ],
+    "delivery": "30 calendar days after deposit, scope and required inputs; written review for custom projects/dependencies.",
+    "support": "30 days after final payment",
+    "technicalWarranty": "2 calendar months after final acceptance; separate from support",
+    "legacy": "Existing accepted agreements and captured share/intake terms remain unchanged."
+  },
+  "demo": {
+    "source": "public/client-kits/Alma-Chaab-Node-v1.12.0-rc.15-growth3.zip",
+    "sourceFiles": 15,
+    "provenance": "public/client-demo/v1/provenance.json",
+    "generatedHtml": "public/client-demo/v1/frame.html",
+    "screens": [
+      "loyalty",
+      "customers",
+      "crm",
+      "orders",
+      "kitchen",
+      "account"
+    ],
+    "data": "Synthetic and in-memory only",
+    "network": "CSP connect-src none; exact script hash; sandbox allow-scripts without same-origin",
+    "noRealEffects": [
+      "credentials",
+      "campaigns",
+      "messages",
+      "payments",
+      "client orders"
+    ],
+    "adaptation": "CRM presentation copy now requires consent/suppression review. The original client archive is unchanged."
+  },
+  "checks": {
+    "node": {
+      "command": "node tests/run-all-tests.cjs",
+      "total": 762,
+      "passed": 760,
+      "failed": 0,
+      "skipped": 2,
+      "skipReason": "Existing absent historical bootstrap fixtures"
+    },
+    "focused": {
+      "command": "node --test --test-concurrency=1 tests/module-presentation.test.mjs tests/welcome-journey.test.mjs tests/client-plan-experience.test.mjs tests/client-presentation.test.mjs tests/growth-os-guided-delivery.test.mjs",
+      "passed": 50,
+      "failed": 0
+    },
+    "typecheck": "PASS",
+    "lint": {
+      "errors": 0,
+      "warnings": 508,
+      "warningCountChange": 0
+    },
+    "productionBuild": {
+      "status": "PASS",
+      "rscAssets": 28,
+      "workerEntrypoint": "default.fetch"
+    },
+    "schema": {
+      "status": "PASS",
+      "checkedColumns": 2171,
+      "migrationsChanged": 0
+    },
+    "clientKitIntegrity": "PASS; Node/Getspace/Render archives, source fidelity, seed and owner/key preservation",
+    "protectedBaseline": {
+      "files": 312,
+      "mismatches": []
+    },
+    "planningSourceFingerprintsUpdated": [
+      "app/dossier/client-plan-panel.tsx",
+      "lib/client-plan-html.ts",
+      "lib/client-plan.ts",
+      "lib/request-auth-policy.ts",
+      "lib/selected-delivery-plan.ts"
+    ],
+    "docs": {
+      "status": "PASS",
+      "markdownFiles": 38,
+      "verifiedLocalLinks": 109,
+      "canonicalTestFiles": 215
+    },
+    "documentationContracts": {
+      "testFiles": 2,
+      "passed": 2,
+      "eventRegistryAssertions": 67
+    },
+    "planningArtifactValidator": {
+      "status": "ARTIFACT_CONSISTENCY_PASS",
+      "negativeIntegrityProbesRejected": 24,
+      "plannedApplicationStressCasesExecuted": 0
+    }
+  },
+  "browser": {
+    "environment": "Managed Chromium desktop /welcome preview",
+    "observed": [
+      "nine-category four-module layout",
+      "styled read-only website iframe",
+      "actual loyalty and customer profile components",
+      "CRM design",
+      "login design and loaded synthetic account",
+      "sample order creation and kitchen acceptance transition",
+      "voice custom-path selection",
+      "LT/EN article switching and English preference",
+      "measurement step navigation and unknown metric states",
+      "optional partner selection and $500/$500 terms"
+    ],
+    "notCertified": [
+      "mobile viewport",
+      "authenticated admin/provider journey",
+      "real customer registration/callback",
+      "production providers or discovery"
+    ],
+    "console": "One RSC HMR connection-closed error during source edits and browser-extension metadata errors observed; no claim of a zero-error browser session.",
+    "proof": "growth-os-module-explorer-final.jpg"
+  },
+  "template": {
+    "language": "lt",
+    "pages": 10,
+    "source": "templates/client-service/build_template.py",
+    "docxSha256": "73e210dcaf72c19295bfba4a63e2c694a7947d30ce67d939a589515cdae03c26",
+    "pdfSha256": "d8b7d709f8bb94521d7c1ea84b1c184a80d3f539a3e9bce6d5ca3caed6837b85",
+    "review": "Every rendered page visually inspected; narrow day header corrected, no clipping or inherited Title border. Text checks verify generic identity and required payment/support terms.",
+    "scope": "Generic editable proposal/agreement; not an amendment of the accepted pilot contracts."
+  },
+  "logSha256": {
+    "fullNode": "06fe80ca6a6608e2cafcf0480c16c546aefbbc31c8c4cdee5387f306e4d5dc40",
+    "focused": "3a45d95549103c1ef46d5a20e6c6e1be1fff2137b1a26bea89d4e5bc53d5a0df",
+    "typecheck": "257eabdf5cc5af9110518d11247a45ee9531dce3f9a99a3fa9740beda80c5136",
+    "lint": "baf827c01f59bfa239ffee8f75ce621f1aa5fd14d3f0f9857dd37a4de4108110",
+    "build": "ee950f1d5bfd528622cd2a95b66673b70c4814521e8ebba2ce0b7c42dbcac3d1",
+    "schema": "86b5efae9cf7e7418e58bf4a921d225f90ff43522d047cd44aa2873cc01c0aca",
+    "clientKits": "9a10d43d1804638a1dd48798642e0e9f7f2ebf8fbac3730740451bdd35e6bb04"
+  },
+  "openGates": [
+    "Production offer profile not activated",
+    "Externally delivered staff notification and staffed callback not accepted live",
+    "Voice, campaigns and other providers not connected by the module preview",
+    "Existing collector robots/error/render and DNS concerns remain open",
+    "Generic frontend fulfillment, AI monetary budgets, native Windows/PHP/Docker, restore, public multi-tenant and production load acceptance remain open",
+    "Hosted GitHub Actions startup failure before jobs remains unresolved",
+    "All 112 planned application stress scenarios remain NOT-RUN"
+  ],
+  "notExecuted": [
+    "real client deployment",
+    "production business scan",
+    "production customer intake",
+    "campaign",
+    "message",
+    "call",
+    "payment",
+    "public audience expansion"
+  ]
+}

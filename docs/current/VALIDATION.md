@@ -18,6 +18,28 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Module explorer and client terms — 26 October 2026
+
+Based on private Site source `c3bb3563695f656d818957d47bd1436bb4dafa5e` / GitHub main `718537acdd1fb7edae6c93cc55dfe6d918d98bd0`, tree `3746b8caf9aeca6bf557f8b51d8c27984f4f7a8a`. This is a new executed run, separate from the earlier welcome/audit result below. The existing lock-matching dependency cache was reused, not a new network install.
+
+| Check | Measured result |
+| --- | --- |
+| Full recursive Node battery | **762 total; 760 passed, zero failed, two existing missing historical-fixture skips** |
+| Focused module/welcome/dossier/selection/handoff checks | **50 passed, zero failed** |
+| TypeScript | PASS |
+| Full lint | **0 errors, 508 warnings**, unchanged warning count |
+| Production build | PASS; Worker default.fetch, hosting and 28 RSC assets verified |
+| Schema | PASS; **2,171 columns**, no migration changed |
+| Node/Getspace/Render kit integrity | PASS; archives, source, seed and owner/key behavior |
+| Preserved migration/Scout/client kit/reference baseline | **312 files, zero hash mismatches** |
+| Reusable Lithuanian DOCX/PDF | 10 pages; all final pages visually checked, generic identity/terms and absence of inherited title borders checked |
+
+Managed desktop browser checks observed the four-module category layout, styled website reference, actual loyalty/customer/CRM/account UI, sample kitchen order creation and acceptance, bilingual content switching, voice path selection, measurement walkthrough and the $500/$500 partner terms. All sample data stays in the isolated frame. Mobile widths, authenticated admin/provider use and a real registration/callback are not newly browser-certified. A source-edit HMR interruption and browser-extension metadata messages were observed; the receipt does not claim zero browser console errors.
+
+New generated delivery plans/HTML share the welcome view’s four 30-day windows. The intake captures preferences, terms and split-payment figures; D1 checks verify retry immutability and their confirmed-business dossier import. Existing accepted agreements and saved share snapshots retain their original scope. Selecting a module does not activate a provider or make its custom work part of the website price.
+
+The [module receipt](MODULE-EXPLORER-VERIFICATION.json) records commands, hashes and boundaries. Existing collector/security/operations findings remain OPEN. No production offers, client launch, paid provider action, call, message or payment was executed. All 112 proposed application stress cases remain NOT-RUN; refreshed planning pointers and validator probes are artifact checks only. Hosted CI startup remains a separate unresolved gate.
+
 ## Welcome journey and audit repair verification — 26 October 2026
 
 Baseline: GitHub main 4a140ab2b8d074e85492bb1802dca3c804dfbbfd, source tree 55fa58b5bb3f2ef66ea215a9a4e00aff01829f0b. All 1,425 baseline blobs were checked. Reused Linux dependencies match the package lock apart from cached root version metadata; this is not a fresh dependency installation. The source package version remains rc40.7.

@@ -21,6 +21,8 @@ On Linux/macOS use `npm` and `npx` instead of `npm.cmd` and `npx.cmd`. Keep the 
 
 Preserve an existing installation's database, uploads, configuration, browser profile and encryption key before upgrading. Source downloads do not contain that private runtime state.
 
+The customer entry at `/welcome` opens a compact module explorer with actual isolated client UI examples. `/admin` holds the internal research/settings/agency workspace. New delivery proposals use a 30-day plan and 50/50 payments; services require administrator-reviewed prices and scope before intake.
+
 ## Work on the product
 
 1. Discover candidates and confirm the exact business/location before deeper research.
