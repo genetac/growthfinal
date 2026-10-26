@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-26T15:50:12.923Z",
-  "fileCount": 1448,
+  "generatedAt": "2026-10-26T20:40:18.758Z",
+  "fileCount": 1451,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "module-explorer-and-client-template",
-    "reason": "Compact module presentations, isolated actual client UI, immutable preferences and 30-day terms; 760 passing Node checks, scoped browser QA and client archive preservation."
+    "operation": "restaurant-showcase-and-itemized-currency-pricing",
+    "reason": "Show original reservation/menu and full visual editor source in isolated demos; expose all module prices, dated display-only conversion and compact suggested plans; preserve runtime adapters, client archives, migrations and Scout"
   },
   "files": [
     {
@@ -1337,18 +1337,18 @@
     },
     {
       "path": "app/welcome/delivery-terms.tsx",
-      "size": 4243,
-      "sha256": "e6961f155db30d750d27fdc2126df17985612ff88a80a8600f30c83d6be8bb68"
+      "size": 4282,
+      "sha256": "4f4af5e0b599e2c5d1c2297f91f3b06626946e3ed91aafb0fa6e26c1ac4d1a34"
     },
     {
       "path": "app/welcome/module-explorer.css",
-      "size": 18156,
-      "sha256": "6557a82a0422e99e2ad01b46e6f9ec56cc23e3667602a133b2870927f8eef60e"
+      "size": 23457,
+      "sha256": "10afb6afb8284169ee48e23d7acf70aeeaeaf0aade6f6101f1a17ece6984000b"
     },
     {
       "path": "app/welcome/module-explorer.tsx",
-      "size": 14120,
-      "sha256": "79430439bc4585c25f89583db707452dd66403aea471b30506c27d7083b9767e"
+      "size": 19380,
+      "sha256": "1ce1023f93a46957883e059f43709028091522d4c3085e9683c51e7a5165f9c0"
     },
     {
       "path": "app/welcome/page.tsx",
@@ -1357,8 +1357,8 @@
     },
     {
       "path": "app/welcome/welcome-experience.tsx",
-      "size": 20984,
-      "sha256": "36c86d03cc1e665056d41df155e6d0f9f20f593fd4ae7d3838c537153b4e72d8"
+      "size": 21121,
+      "sha256": "a9b07e6dc1fa0d0d6aa43c2ffe980e7650cf7601f4b5cf7a7ec512eb36f7a5bb"
     },
     {
       "path": "app/welcome/welcome.css",
@@ -1807,18 +1807,18 @@
     },
     {
       "path": "docs/current/ALL-IN-ONE-CATALOG.json",
-      "size": 46426,
-      "sha256": "090373a1fcba49bf0c240a051c30297c93997e3bee532f1ba2387c7617f670b0"
+      "size": 101314,
+      "sha256": "7078c003ee8dd79af12299ce0e9212d7ab7e83783aabd698d714336a72208ba5"
     },
     {
       "path": "docs/current/ALL-IN-ONE-CATALOG.md",
-      "size": 22062,
-      "sha256": "06e39c557da442da591dde5e89841f990eccdb9ef734c90f0e286cd90171a426"
+      "size": 40698,
+      "sha256": "ea9eda472ada6716ff13980eb78b7d429c40209a368c5a03db7b3dc92da30ea6"
     },
     {
       "path": "docs/current/ALL-IN-ONE-IMPLEMENTATION.md",
-      "size": 14434,
-      "sha256": "83d6813bf0c59ba532021502821baf1250e617342965de9fb443170e83f12167"
+      "size": 16923,
+      "sha256": "e9cdb03531c783a382834ba0ecdddaca43efd962c32f2b49b5ab60d8682bd869"
     },
     {
       "path": "docs/current/ALMA-BACKEND-INVENTORY-2026-10-22.json",
@@ -1937,13 +1937,13 @@
     },
     {
       "path": "docs/current/MODULE-EXPLORER-VERIFICATION.json",
-      "size": 7054,
-      "sha256": "29bacd7431c8248a55b377754ba86b95d39d301ee8a774f9ba8e7dfcb2ec9a98"
+      "size": 8249,
+      "sha256": "d18acb0cba28d68113611f1b5f2defdb37a6632684a572788974373d215076a2"
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 11255,
-      "sha256": "0869ab1cbed71a26389030f2d00396c97ecddd6fe394c30d7cb692c33e86fe4a"
+      "size": 11762,
+      "sha256": "399a58e7f25d37b45b2d1178103137fba6398e44b2e63a6b6d48bb59a4c691b0"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -1962,8 +1962,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 14710,
-      "sha256": "d3d78880703aaf0be872d7bddca6e3af1f2c1597ef888581cca6864872872351"
+      "size": 16717,
+      "sha256": "ab67661cc083214fac2cbf61264b6b83b3364ccdf1f8a41a5f9fb78fbe45bb1b"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -3667,8 +3667,13 @@
     },
     {
       "path": "lib/module-presentation.ts",
-      "size": 4592,
-      "sha256": "a4444364126a10989fd510b4195f4b460b99f2fdd5f173d899aab0d28fe9340f"
+      "size": 4952,
+      "sha256": "4d455a36481d376cc52350584b70632c3aa34d1e44b81a5118820128431f4f83"
+    },
+    {
+      "path": "lib/module-pricing.ts",
+      "size": 1331,
+      "sha256": "d1bc6990dfcda411deb31cb5e43574a731b39a5cd84b96b0fc03607e535c90fc"
     },
     {
       "path": "lib/monitoring-engine.ts",
@@ -3709,6 +3714,11 @@
       "path": "lib/policy-engine.ts",
       "size": 26501,
       "sha256": "dd2236e83f647bc27c8352a66a2e7c3a74ffb269ae20bb25ee011cc12480cd1b"
+    },
+    {
+      "path": "lib/price-display.ts",
+      "size": 1498,
+      "sha256": "bc6c45295259361e6ec3d3ab17d4579ffbfab12236dfe230f6b3f0b95cb606c5"
     },
     {
       "path": "lib/product-data.ts",
@@ -4047,8 +4057,8 @@
     },
     {
       "path": "lib/welcome-catalog.ts",
-      "size": 13892,
-      "sha256": "02dd11d1803185dda5394154ef63e158834340751a12bf30778b6e208d636422"
+      "size": 13319,
+      "sha256": "84172cb3767bc4396b03d8ec51b527d437fd4af2381172b288a00b09e3cef005"
     },
     {
       "path": "lib/welcome-intake.ts",
@@ -4132,13 +4142,13 @@
     },
     {
       "path": "package-lock.json",
-      "size": 401408,
-      "sha256": "562242785f741d1e059cd5d2001ef860aabaed9c6b2fa315047810cfb7b9847d"
+      "size": 514754,
+      "sha256": "d7665fd547c729c4f4264a28a42f124f1d5b69e48bb3f9b6d25e46ba78689193"
     },
     {
       "path": "package.json",
-      "size": 7464,
-      "sha256": "7fbb30f3856eb02e660ca8b1f81c58b68a223b633d09d72f098066ca11d3f813"
+      "size": 7892,
+      "sha256": "ac41286dc0069f752d9f5ccc406451fa92137a461c821b5ee7885b8b78e7907a"
     },
     {
       "path": "phase-a1-runtime.js",
@@ -4167,23 +4177,28 @@
     },
     {
       "path": "presentation-demos/build.mjs",
-      "size": 4713,
-      "sha256": "8e53304a194b12ef22e4e992bcf468eef7f404890eab317ea5823a7db81b4c8d"
+      "size": 6310,
+      "sha256": "bdd866cb4e488403319f862194887e97ec71b7fdae3dc9e6a4a74eaca051c622"
     },
     {
       "path": "presentation-demos/entry.jsx",
-      "size": 2961,
-      "sha256": "3b7c38f1d675a2ef17b6ecb5b1ee3b4e865cee916dc6522ad80c11d65c1a5f77"
+      "size": 5044,
+      "sha256": "bb6e431ac761737153abe8677c668611fea76d83ce7262734d86f0acc70c483d"
     },
     {
       "path": "presentation-demos/frame.css",
-      "size": 1694,
-      "sha256": "dfc7ab075ba89928856fb07fa7fed52d0683eca16c259c89bbf930775fb45f9c"
+      "size": 2905,
+      "sha256": "d82b240864d63c48c4fdf0ebc19f603597ffc485d29ef3b547c4170ab63131e7"
     },
     {
       "path": "presentation-demos/runtime.mjs",
-      "size": 5497,
-      "sha256": "4a6d7a6e97926f945aadceb976b1380c4007cab0ee4948f53e0e39899be82b28"
+      "size": 8356,
+      "sha256": "98aaf0008a9912afb1b35f39118e042f9e87c953e35d8bed13a3b5d2c7dc59bb"
+    },
+    {
+      "path": "presentation-demos/sample-data.mjs",
+      "size": 2452,
+      "sha256": "8b9ae3a26986fc6fba56ada23d2d61e31f182129fd186cd49c69188b64c0fe7b"
     },
     {
       "path": "product.config.json",
@@ -4237,13 +4252,13 @@
     },
     {
       "path": "public/client-demo/v1/frame.html",
-      "size": 361617,
-      "sha256": "5feefc8bd66cdab9fce17126e3112d548bf2e6864c67f0c3d9f2ff06051f1b3d"
+      "size": 3007269,
+      "sha256": "b192876b4bfda3c423316a70d0330a0af095b1a72a4475ee0c0d39913b924b94"
     },
     {
       "path": "public/client-demo/v1/provenance.json",
-      "size": 2318,
-      "sha256": "a5ac889d349e2c429992fb2be68a88f45e57b4f4464b00dbf5b5a0e9dd2d4c59"
+      "size": 8275,
+      "sha256": "76b944454c9a8df9e14068efd19c1e151a6742fc4fa854ca02ba6ceca6ab14a7"
     },
     {
       "path": "public/client-kits/Alma-Chaab-Getspace-v1.12.0-rc.15-growth1.zip",
@@ -5582,8 +5597,8 @@
     },
     {
       "path": "scripts/export-solution-catalog.mjs",
-      "size": 2560,
-      "sha256": "428bb949466691254e07185de4bd3a22de3eded7abef950ccaacf5eb0f6b6790"
+      "size": 9425,
+      "sha256": "6dff79b2e8b0e7c61084662e7b55180aca1857cd911c0b73d7d1c61d5803b9f7"
     },
     {
       "path": "scripts/finalize-v1-certification.mjs",
@@ -7052,8 +7067,8 @@
     },
     {
       "path": "tests/module-presentation.test.mjs",
-      "size": 5692,
-      "sha256": "d2cd4fba41f919c26243704ac2f9520cb8b351a31f39aff6cf9dd125fa024794"
+      "size": 8777,
+      "sha256": "24d1d4b30ef5fbca807c561654bc6d1cbea4dbff08877b06093cd9353b649556"
     },
     {
       "path": "tests/package.json",

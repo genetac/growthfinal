@@ -18,6 +18,19 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Restaurant showcase and EUR/USD price update — 26 October 2026
+
+Baseline: GitHub main `091548d4bfb89d0b8a51f075dd189f5251bc6489`; matching Site source `be3f08229e6838958908ffdb6f57a3dfc7282ac5`. This is a separate executed update; the historical results below retain their original scope.
+
+- Full recursive Node battery: **764 total, 762 passed, zero failed, two pre-existing missing historical-fixture skips**.
+- Focused module/welcome/solution/client-plan checks: **42 passed, zero failed**. The rebuilt frame's seven dedicated checks also pass.
+- TypeScript: PASS. Production Worker build and artifact checks: PASS, including 28 emitted RSC browser assets. The source workflow repeats the build for the final packaged source state.
+- Documentation: PASS, 38 Markdown files and 110 local links verified.
+- All **68** pinned demo source files match the uploaded Alma Chaab rc.15 website archive exactly. Client kit archives, Node/PHP adapters, migration files, Scout source and styled client reference have no source changes.
+- New controlled checks verify dated EUR/USD arithmetic without mutating saved quotes, complete 61-module price coverage, separate monthly cadence, synthetic table requests with selected dishes and authoritative sample item prices, CMS draft revision conflicts and denial of real network/payment actions.
+
+The visual editor and booking/menu components are built into an isolated frame with synthetic data. Source/hash checks and controlled API tests establish that isolation; they do not certify the appearance or every interactive control. Managed preview startup timed out, and the hosted owner-private Site showed its sign-in gate in the browser. Desktop/mobile browser journeys are **not newly verified** for this update. No real order, account, notification, provider call, payment or production offer activation was performed. Existing collector, CI startup, host/restore and live-client acceptance gates remain open; all 112 planning stress scenarios remain not-run.
+
 ## Module explorer and client terms — 26 October 2026
 
 Based on private Site source `c3bb3563695f656d818957d47bd1436bb4dafa5e` / GitHub main `718537acdd1fb7edae6c93cc55dfe6d918d98bd0`, tree `3746b8caf9aeca6bf557f8b51d8c27984f4f7a8a`. This is a new executed run, separate from the earlier welcome/audit result below. The existing lock-matching dependency cache was reused, not a new network install.

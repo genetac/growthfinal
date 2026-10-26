@@ -1409,6 +1409,1859 @@
       "settings": ""
     }
   ],
+  "pricingVersion": "2026-10-26.3",
+  "pricing": [
+    {
+      "id": "plan-partner",
+      "title": "Early partner website project",
+      "group": "plans",
+      "amount": 2490,
+      "currency": "EUR",
+      "usdEstimate": 2785.81,
+      "cadence": "one-time",
+      "priceType": "fixed",
+      "solutionIds": [
+        "website",
+        "visual-editor",
+        "local-seo",
+        "public-research",
+        "keyword-research",
+        "content-program",
+        "analytics",
+        "training"
+      ],
+      "availability": "review-first",
+      "leadTime": "30 calendar days from the deposit, agreed scope and required inputs",
+      "proposalOnly": true
+    },
+    {
+      "id": "plan-discover",
+      "title": "Clarity first",
+      "group": "plans",
+      "amount": 490,
+      "currency": "EUR",
+      "usdEstimate": 548.21,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "public-research",
+        "keyword-research",
+        "quotes"
+      ],
+      "availability": "review-first",
+      "leadTime": "Usually 2–3 working days after scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "plan-build",
+      "title": "A stronger website",
+      "group": "plans",
+      "amount": 1990,
+      "currency": "EUR",
+      "usdEstimate": 2226.41,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "website",
+        "visual-editor",
+        "local-seo"
+      ],
+      "availability": "review-first",
+      "leadTime": "Usually 1–2 weeks after content and scope approval",
+      "proposalOnly": true
+    },
+    {
+      "id": "plan-connect",
+      "title": "Connected operations",
+      "group": "plans",
+      "amount": 1290,
+      "currency": "EUR",
+      "usdEstimate": 1443.25,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "workflow-automation",
+        "transactional-email",
+        "human-handoff"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks; custom systems may take longer",
+      "proposalOnly": true
+    },
+    {
+      "id": "plan-care",
+      "title": "Keep it working",
+      "group": "plans",
+      "amount": 199,
+      "currency": "EUR",
+      "usdEstimate": 222.64,
+      "cadence": "monthly",
+      "priceType": "from",
+      "solutionIds": [
+        "monitoring",
+        "backups",
+        "access-security"
+      ],
+      "availability": "review-first",
+      "leadTime": "Starts after onboarding and scope approval",
+      "proposalOnly": true
+    },
+    {
+      "id": "public-research",
+      "title": "Business discovery & competitor research",
+      "group": "visibility",
+      "amount": 190,
+      "currency": "EUR",
+      "usdEstimate": 212.57,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "public-research"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "local-seo",
+      "title": "Local SEO & business profiles",
+      "group": "visibility",
+      "amount": 390,
+      "currency": "EUR",
+      "usdEstimate": 436.33,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "local-seo"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "keyword-research",
+      "title": "Keyword & search-intent research",
+      "group": "visibility",
+      "amount": 190,
+      "currency": "EUR",
+      "usdEstimate": 212.57,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "keyword-research"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "content-program",
+      "title": "Content & article program",
+      "group": "visibility",
+      "amount": 390,
+      "currency": "EUR",
+      "usdEstimate": 436.33,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "content-program"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "reputation",
+      "title": "Reviews & reputation workflow",
+      "group": "visibility",
+      "amount": 390,
+      "currency": "EUR",
+      "usdEstimate": 436.33,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "reputation"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising & campaign operations",
+      "group": "visibility",
+      "amount": 690,
+      "currency": "EUR",
+      "usdEstimate": 771.97,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "advertising"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "citations",
+      "title": "Directories & authority building",
+      "group": "visibility",
+      "amount": 290,
+      "currency": "EUR",
+      "usdEstimate": 324.45,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "citations"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "website",
+      "title": "Website design & rebuild",
+      "group": "website",
+      "amount": 1490,
+      "currency": "EUR",
+      "usdEstimate": 1667.01,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "website"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "visual-editor",
+      "title": "Visual editor & owner admin",
+      "group": "website",
+      "amount": 490,
+      "currency": "EUR",
+      "usdEstimate": 548.21,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "visual-editor"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "multilingual",
+      "title": "Multilingual website",
+      "group": "website",
+      "amount": 690,
+      "currency": "EUR",
+      "usdEstimate": 771.97,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "multilingual"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility & usability improvements",
+      "group": "website",
+      "amount": 390,
+      "currency": "EUR",
+      "usdEstimate": 436.33,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "accessibility"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "online-intake",
+      "title": "Online forms, joining & intake",
+      "group": "website",
+      "amount": 290,
+      "currency": "EUR",
+      "usdEstimate": 324.45,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "online-intake"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "customer-portal",
+      "title": "Customer accounts & portal",
+      "group": "website",
+      "amount": 790,
+      "currency": "EUR",
+      "usdEstimate": 883.85,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "customer-portal"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "crm",
+      "title": "Unified CRM & sales pipeline",
+      "group": "sales",
+      "amount": 1490,
+      "currency": "EUR",
+      "usdEstimate": 1667.01,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "crm"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "quotes",
+      "title": "Quotes, proposals & approval",
+      "group": "sales",
+      "amount": 290,
+      "currency": "EUR",
+      "usdEstimate": 324.45,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "quotes"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "esign",
+      "title": "Document & signature workflow",
+      "group": "sales",
+      "amount": 590,
+      "currency": "EUR",
+      "usdEstimate": 660.09,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "esign"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "payments",
+      "title": "Checkout & payment integration",
+      "group": "sales",
+      "amount": 690,
+      "currency": "EUR",
+      "usdEstimate": 771.97,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "payments"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "invoicing",
+      "title": "Invoicing & payment reminders",
+      "group": "sales",
+      "amount": 790,
+      "currency": "EUR",
+      "usdEstimate": 883.85,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "invoicing"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "transactional-email",
+      "title": "Transactional email",
+      "group": "messaging",
+      "amount": 190,
+      "currency": "EUR",
+      "usdEstimate": 212.57,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "transactional-email"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "email-marketing",
+      "title": "Email campaigns & automation",
+      "group": "messaging",
+      "amount": 590,
+      "currency": "EUR",
+      "usdEstimate": 660.09,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "email-marketing"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "sms-marketing",
+      "title": "SMS campaigns & reminders",
+      "group": "messaging",
+      "amount": 590,
+      "currency": "EUR",
+      "usdEstimate": 660.09,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "sms-marketing"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "whatsapp",
+      "title": "WhatsApp customer messaging",
+      "group": "messaging",
+      "amount": 990,
+      "currency": "EUR",
+      "usdEstimate": 1107.61,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "whatsapp"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "web-chat",
+      "title": "AI text & website chat assistant",
+      "group": "messaging",
+      "amount": 1490,
+      "currency": "EUR",
+      "usdEstimate": 1667.01,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "web-chat"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "voice-receptionist",
+      "title": "AI voice receptionist",
+      "group": "messaging",
+      "amount": 2990,
+      "currency": "EUR",
+      "usdEstimate": 3345.21,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "voice-receptionist"
+      ],
+      "availability": "consultation",
+      "leadTime": "Individual scope and availability review required",
+      "proposalOnly": true
+    },
+    {
+      "id": "back-office-ai",
+      "title": "Back-office AI assistant",
+      "group": "messaging",
+      "amount": 2490,
+      "currency": "EUR",
+      "usdEstimate": 2785.81,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "back-office-ai"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "campaign-ai",
+      "title": "AI campaign builder",
+      "group": "messaging",
+      "amount": 1490,
+      "currency": "EUR",
+      "usdEstimate": 1667.01,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "campaign-ai"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "human-handoff",
+      "title": "Support inbox & human handoff",
+      "group": "messaging",
+      "amount": 490,
+      "currency": "EUR",
+      "usdEstimate": 548.21,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "human-handoff"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "ai-budgets",
+      "title": "AI, messaging & usage controls",
+      "group": "messaging",
+      "amount": 290,
+      "currency": "EUR",
+      "usdEstimate": 324.45,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "ai-budgets"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "product-catalog",
+      "title": "Product & service catalog",
+      "group": "commerce",
+      "amount": 590,
+      "currency": "EUR",
+      "usdEstimate": 660.09,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "product-catalog"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "ecommerce",
+      "title": "Online store & ecommerce",
+      "group": "commerce",
+      "amount": 2490,
+      "currency": "EUR",
+      "usdEstimate": 2785.81,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "ecommerce"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "point-of-sale",
+      "title": "Point of sale",
+      "group": "commerce",
+      "amount": 3490,
+      "currency": "EUR",
+      "usdEstimate": 3904.61,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "point-of-sale"
+      ],
+      "availability": "consultation",
+      "leadTime": "Individual scope and availability review required",
+      "proposalOnly": true
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory & purchasing",
+      "group": "commerce",
+      "amount": 1990,
+      "currency": "EUR",
+      "usdEstimate": 2226.41,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "inventory"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "restaurant-menu",
+      "title": "Restaurant menu & dietary information",
+      "group": "commerce",
+      "amount": 290,
+      "currency": "EUR",
+      "usdEstimate": 324.45,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "restaurant-menu"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "pickup-delivery",
+      "title": "Pickup & fulfilment workflow",
+      "group": "commerce",
+      "amount": 590,
+      "currency": "EUR",
+      "usdEstimate": 660.09,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "pickup-delivery"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "table-reservations",
+      "title": "Restaurant reservation requests",
+      "group": "commerce",
+      "amount": 390,
+      "currency": "EUR",
+      "usdEstimate": 436.33,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "table-reservations"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "appointments",
+      "title": "Appointments & calendar booking",
+      "group": "commerce",
+      "amount": 690,
+      "currency": "EUR",
+      "usdEstimate": 771.97,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "appointments"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "classes",
+      "title": "Classes, calendar & personal training",
+      "group": "commerce",
+      "amount": 1490,
+      "currency": "EUR",
+      "usdEstimate": 1667.01,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "classes"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "field-service",
+      "title": "Field jobs, dispatch & estimates",
+      "group": "commerce",
+      "amount": 1990,
+      "currency": "EUR",
+      "usdEstimate": 2226.41,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "field-service"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "memberships",
+      "title": "Member management & recurring billing",
+      "group": "members",
+      "amount": 1990,
+      "currency": "EUR",
+      "usdEstimate": 2226.41,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "memberships"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "check-in",
+      "title": "Front-desk check-in",
+      "group": "members",
+      "amount": 790,
+      "currency": "EUR",
+      "usdEstimate": 883.85,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "check-in"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "door-access",
+      "title": "Door & physical access control",
+      "group": "members",
+      "amount": 3490,
+      "currency": "EUR",
+      "usdEstimate": 3904.61,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "door-access"
+      ],
+      "availability": "consultation",
+      "leadTime": "Individual scope and availability review required",
+      "proposalOnly": true
+    },
+    {
+      "id": "member-mobile",
+      "title": "Member mobile app: iOS & Android",
+      "group": "members",
+      "amount": 9900,
+      "currency": "EUR",
+      "usdEstimate": 11076.12,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "member-mobile"
+      ],
+      "availability": "consultation",
+      "leadTime": "Individual scope and availability review required",
+      "proposalOnly": true
+    },
+    {
+      "id": "loyalty",
+      "title": "Loyalty, rewards & referrals",
+      "group": "members",
+      "amount": 590,
+      "currency": "EUR",
+      "usdEstimate": 660.09,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "loyalty"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "staff-planning",
+      "title": "Staff scheduling & time tracking",
+      "group": "team",
+      "amount": 990,
+      "currency": "EUR",
+      "usdEstimate": 1107.61,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "staff-planning"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "staff-onboarding",
+      "title": "Staff onboarding & HR records",
+      "group": "team",
+      "amount": 790,
+      "currency": "EUR",
+      "usdEstimate": 883.85,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "staff-onboarding"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "payroll",
+      "title": "Payroll integration & staff finance",
+      "group": "team",
+      "amount": 2990,
+      "currency": "EUR",
+      "usdEstimate": 3345.21,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "payroll"
+      ],
+      "availability": "consultation",
+      "leadTime": "Individual scope and availability review required",
+      "proposalOnly": true
+    },
+    {
+      "id": "accounting",
+      "title": "Accounting system integration",
+      "group": "team",
+      "amount": 1490,
+      "currency": "EUR",
+      "usdEstimate": 1667.01,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "accounting"
+      ],
+      "availability": "consultation",
+      "leadTime": "Individual scope and availability review required",
+      "proposalOnly": true
+    },
+    {
+      "id": "expenses",
+      "title": "Expenses & purchasing approvals",
+      "group": "team",
+      "amount": 790,
+      "currency": "EUR",
+      "usdEstimate": 883.85,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "expenses"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "migration",
+      "title": "Data migration & system handover",
+      "group": "automation",
+      "amount": 990,
+      "currency": "EUR",
+      "usdEstimate": 1107.61,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "migration"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "workflow-automation",
+      "title": "Cross-system workflow automation",
+      "group": "automation",
+      "amount": 790,
+      "currency": "EUR",
+      "usdEstimate": 883.85,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "workflow-automation"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "analytics",
+      "title": "Attribution & reporting dashboard",
+      "group": "automation",
+      "amount": 290,
+      "currency": "EUR",
+      "usdEstimate": 324.45,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "analytics"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "customer-retention",
+      "title": "Segmentation & retention workflows",
+      "group": "automation",
+      "amount": 790,
+      "currency": "EUR",
+      "usdEstimate": 883.85,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "customer-retention"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "data-sync",
+      "title": "Data sync & business intelligence",
+      "group": "automation",
+      "amount": 1490,
+      "currency": "EUR",
+      "usdEstimate": 1667.01,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "data-sync"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Usually 1–2 weeks after technical review",
+      "proposalOnly": true
+    },
+    {
+      "id": "hosting",
+      "title": "Hosting, domains & deployment",
+      "group": "care",
+      "amount": 49,
+      "currency": "EUR",
+      "usdEstimate": 54.82,
+      "cadence": "monthly",
+      "priceType": "from",
+      "solutionIds": [
+        "hosting"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "backups",
+      "title": "Backups, restore & recovery",
+      "group": "care",
+      "amount": 39,
+      "currency": "EUR",
+      "usdEstimate": 43.63,
+      "cadence": "monthly",
+      "priceType": "from",
+      "solutionIds": [
+        "backups"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "access-security",
+      "title": "Permissions & security hardening",
+      "group": "care",
+      "amount": 590,
+      "currency": "EUR",
+      "usdEstimate": 660.09,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "access-security"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "payment-security",
+      "title": "Payment security & reconciliation",
+      "group": "care",
+      "amount": 790,
+      "currency": "EUR",
+      "usdEstimate": 883.85,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "payment-security"
+      ],
+      "availability": "consultation",
+      "leadTime": "Individual scope and availability review required",
+      "proposalOnly": true
+    },
+    {
+      "id": "consent",
+      "title": "Consent, preferences & retention",
+      "group": "care",
+      "amount": 390,
+      "currency": "EUR",
+      "usdEstimate": 436.33,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "consent"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring, maintenance & performance",
+      "group": "care",
+      "amount": 149,
+      "currency": "EUR",
+      "usdEstimate": 166.7,
+      "cadence": "monthly",
+      "priceType": "from",
+      "solutionIds": [
+        "monitoring"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "training",
+      "title": "Staff training & rollout",
+      "group": "care",
+      "amount": 190,
+      "currency": "EUR",
+      "usdEstimate": 212.57,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "training"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    },
+    {
+      "id": "engineering-support",
+      "title": "Dedicated engineering & support",
+      "group": "care",
+      "amount": 490,
+      "currency": "EUR",
+      "usdEstimate": 548.21,
+      "cadence": "monthly",
+      "priceType": "from",
+      "solutionIds": [
+        "engineering-support"
+      ],
+      "availability": "review-first",
+      "leadTime": "Available for a professional scope review",
+      "proposalOnly": true
+    }
+  ],
+  "displayExchangeRate": {
+    "base": "EUR",
+    "quote": "USD",
+    "rate": 1.1188,
+    "date": "2026-10-26",
+    "source": "European Central Bank",
+    "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+  },
+  "backboneModules": [
+    {
+      "id": "business",
+      "title": "Business configuration",
+      "dependencies": [],
+      "node": {
+        "status": "source-present",
+        "note": "Site identity, opening hours, currency, tax and external ordering links."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Site identity, opening hours, currency, tax and external ordering links."
+      },
+      "connections": [
+        "application.encryption",
+        "storage.database",
+        "storage.uploads"
+      ],
+      "admin": {
+        "title": "Business settings",
+        "permission": "owner",
+        "endpoint": "/api/admin/settings"
+      },
+      "bindings": [
+        {
+          "slot": "business",
+          "read": "/api/site",
+          "rule": "Use the public projection. Keep owned website, Maps and external ordering links separate."
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "title": "Admin and staff access",
+      "dependencies": [
+        "business"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Owner/editor/kitchen roles, scoped permissions and revocable sessions."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Owner/editor/kitchen roles, scoped permissions and revocable sessions."
+      },
+      "connections": [
+        "access.ownerBootstrap"
+      ],
+      "admin": {
+        "title": "Team access",
+        "permission": "owner",
+        "endpoint": "/api/admin/staff"
+      },
+      "bindings": []
+    },
+    {
+      "id": "content",
+      "title": "Content and publishing",
+      "dependencies": [
+        "admin"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Versioned draft/published documents, history, redirects and revision conflicts."
+      },
+      "php": {
+        "status": "limited",
+        "note": "Same draft/publish API; indexable static pages need a successful rebuild, not only a saved document."
+      },
+      "connections": [],
+      "admin": {
+        "title": "Pages and articles",
+        "permission": "content",
+        "endpoint": "/api/admin/cms"
+      },
+      "bindings": [
+        {
+          "slot": "page",
+          "read": "adapter:published-document",
+          "write": "/api/admin/cms",
+          "rule": "Public rendering is runtime-specific. Writes include key, value, revision and mode; publish needs its own permission. A 409 requires reloading the current revision."
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Media library",
+      "dependencies": [
+        "admin"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Image uploads and protected file serving; persistent storage is required."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Image uploads and protected file serving; persistent storage is required."
+      },
+      "connections": [],
+      "admin": {
+        "title": "Media",
+        "permission": "media",
+        "endpoint": "/api/admin/media"
+      },
+      "bindings": [
+        {
+          "slot": "image",
+          "read": "/api/files/{name}",
+          "write": "/api/admin/upload",
+          "rule": "Use returned media references and alt text; do not put uploads inside a disposable build."
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "title": "SEO and page metadata",
+      "dependencies": [
+        "content"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Metadata, JSON-LD, robots and sitemap generation."
+      },
+      "php": {
+        "status": "limited",
+        "note": "SEO output is generated into the static build; API content and indexed HTML must be verified together."
+      },
+      "connections": [],
+      "bindings": [
+        {
+          "slot": "metadata",
+          "read": "adapter:page-metadata",
+          "rule": "Generate titles, primary H1, canonical, sitemap and schema from approved pages and the configured origin; review client-specific defaults."
+        }
+      ]
+    },
+    {
+      "id": "locations",
+      "title": "Branches and pricing",
+      "dependencies": [
+        "admin"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Branch CRUD, default branch and tax/delivery overrides."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Branch CRUD, default branch and tax/delivery overrides."
+      },
+      "connections": [],
+      "admin": {
+        "title": "Branches",
+        "permission": "owner",
+        "endpoint": "/api/admin/locations"
+      },
+      "bindings": [
+        {
+          "slot": "location",
+          "read": "/api/site",
+          "rule": "Resolve branch context server-side; do not infer that a fee override means delivery fulfilment exists."
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "title": "Menu and availability",
+      "dependencies": [
+        "content",
+        "media"
+      ],
+      "restaurantOnly": true,
+      "node": {
+        "status": "source-present",
+        "note": "Categories, prices, stock flags, dietary review and CMS menu layout."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Categories, prices, stock flags, dietary review and CMS menu layout."
+      },
+      "connections": [],
+      "admin": {
+        "title": "Menu",
+        "permission": "menu",
+        "endpoint": "/api/admin/menu"
+      },
+      "bindings": [
+        {
+          "slot": "catalog",
+          "read": "/api/site",
+          "rule": "Respect active, sold-out and reviewed dietary fields. The server owns prices."
+        }
+      ]
+    },
+    {
+      "id": "pickup",
+      "title": "Pickup orders and kitchen",
+      "dependencies": [
+        "menu",
+        "locations"
+      ],
+      "restaurantOnly": true,
+      "node": {
+        "status": "source-present",
+        "note": "Server-priced orders, status history, customer tracking and kitchen view."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Server-priced orders, status history, customer tracking and kitchen view."
+      },
+      "connections": [],
+      "admin": {
+        "title": "Orders and kitchen",
+        "permission": "orders",
+        "endpoint": "/api/admin/orders"
+      },
+      "bindings": [
+        {
+          "slot": "checkout",
+          "read": "/api/payments/config",
+          "write": "/api/orders",
+          "rule": "Submit item IDs/quantities and customer details; never treat browser totals as authoritative."
+        },
+        {
+          "slot": "tracking",
+          "read": "/api/track/{number}",
+          "rule": "Use the issued tracking credential; an order number alone must not expose customer details."
+        }
+      ]
+    },
+    {
+      "id": "reservations",
+      "title": "Restaurant reservations",
+      "dependencies": [
+        "locations"
+      ],
+      "restaurantOnly": true,
+      "node": {
+        "status": "source-present",
+        "note": "Reservation requests share the order lifecycle. This is not a general appointment or capacity engine."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Reservation requests share the order lifecycle. This is not a general appointment or capacity engine."
+      },
+      "connections": [],
+      "admin": {
+        "title": "Reservations",
+        "permission": "orders",
+        "endpoint": "/api/admin/orders"
+      },
+      "bindings": [
+        {
+          "slot": "reservation",
+          "read": "/api/site",
+          "write": "/api/orders",
+          "rule": "Use the reservation request type. Confirm capacity, date/time rules and staff workflow before reuse."
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "Customer accounts",
+      "dependencies": [
+        "business"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Password accounts, customer sessions and own-order history."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Password accounts, customer sessions and own-order history."
+      },
+      "connections": [],
+      "admin": {
+        "title": "Customers",
+        "permission": "customers",
+        "endpoint": "/api/admin/customers"
+      },
+      "bindings": [
+        {
+          "slot": "account",
+          "read": "/api/auth/me",
+          "write": "/api/auth/register",
+          "rule": "Use HttpOnly same-origin sessions; login/logout routes belong to the adapter. Never copy another client’s users."
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "title": "Transactional email",
+      "dependencies": [
+        "business"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Configurable SMTP and editable event templates."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Configurable SMTP and editable event templates."
+      },
+      "connections": [
+        "email.smtp"
+      ],
+      "bindings": [
+        {
+          "slot": "receipt",
+          "read": "adapter:delivery-status",
+          "rule": "Receipt delivery is separate from order creation; expose failures without duplicating orders."
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "title": "Browser push",
+      "dependencies": [
+        "accounts",
+        "admin"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Owner/customer subscriptions and VAPID delivery."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Owner/customer subscriptions and VAPID delivery."
+      },
+      "connections": [
+        "push.vapid"
+      ],
+      "admin": {
+        "title": "Devices",
+        "permission": "orders",
+        "endpoint": "/api/admin/push"
+      },
+      "bindings": [
+        {
+          "slot": "push-opt-in",
+          "read": "/api/me/push",
+          "write": "/api/me/push",
+          "rule": "Ask for browser permission and retain subscription ownership; a subscription is not email consent."
+        }
+      ]
+    },
+    {
+      "id": "loyalty",
+      "title": "Loyalty and rewards",
+      "dependencies": [
+        "accounts",
+        "pickup"
+      ],
+      "restaurantOnly": true,
+      "node": {
+        "status": "source-present",
+        "note": "Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required."
+      },
+      "connections": [],
+      "admin": {
+        "title": "Loyalty",
+        "permission": "owner",
+        "endpoint": "/api/admin/loyalty"
+      },
+      "bindings": [
+        {
+          "slot": "rewards",
+          "read": "/api/me/loyalty",
+          "write": "/api/me/redeem",
+          "rule": "Display only server-issued points and redemption state."
+        }
+      ]
+    },
+    {
+      "id": "crm",
+      "title": "Dormant-customer follow-up",
+      "dependencies": [
+        "loyalty",
+        "push"
+      ],
+      "restaurantOnly": true,
+      "node": {
+        "status": "limited",
+        "note": "Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation."
+      },
+      "php": {
+        "status": "limited",
+        "note": "Same loyalty/push restriction; marketing email is blocked."
+      },
+      "connections": [
+        "automation.scheduler"
+      ],
+      "admin": {
+        "title": "Customer follow-up",
+        "permission": "owner",
+        "endpoint": "/api/admin/crm/winback"
+      },
+      "bindings": []
+    },
+    {
+      "id": "recommendations",
+      "title": "Menu recommendations",
+      "dependencies": [
+        "menu",
+        "pickup"
+      ],
+      "restaurantOnly": true,
+      "node": {
+        "status": "source-present",
+        "note": "Order co-occurrence and category fallback, without a required AI API."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Order co-occurrence and category fallback, without a required AI API."
+      },
+      "connections": [],
+      "bindings": [
+        {
+          "slot": "recommendations",
+          "read": "/api/recommendations",
+          "rule": "Recommendations depend on eligible order history; do not invent popularity for a new client."
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Online payments",
+      "dependencies": [
+        "pickup"
+      ],
+      "restaurantOnly": true,
+      "node": {
+        "status": "source-present",
+        "note": "Stripe checkout/webhook verification and PayPal create/capture helpers; provider setup and concurrency checks still required."
+      },
+      "php": {
+        "status": "adapter-required",
+        "note": "Public payment config disables Stripe and PayPal; no checkout/webhook implementation in this PHP package."
+      },
+      "connections": [
+        "payments.selectedProvider",
+        "payments.webhookVerification"
+      ],
+      "bindings": [
+        {
+          "slot": "payment",
+          "read": "/api/payments/config",
+          "write": "adapter:provider-checkout",
+          "rule": "Show configured providers only. A provider return URL is not proof of payment."
+        }
+      ]
+    },
+    {
+      "id": "social-login",
+      "title": "Social sign-in",
+      "dependencies": [
+        "accounts"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Google/Facebook OAuth and Telegram flows with account linking."
+      },
+      "php": {
+        "status": "adapter-required",
+        "note": "Public social config disables all three providers; new auth adapters are required."
+      },
+      "connections": [
+        "social.selectedProvider",
+        "social.sessionSigning"
+      ],
+      "bindings": [
+        {
+          "slot": "social-login",
+          "read": "/api/auth/social-config",
+          "rule": "Show enabled providers only; register callbacks for this client’s origin and link accounts safely."
+        }
+      ]
+    },
+    {
+      "id": "live-updates",
+      "title": "Live order updates",
+      "dependencies": [
+        "pickup"
+      ],
+      "restaurantOnly": true,
+      "node": {
+        "status": "limited",
+        "note": "SSE uses an in-process EventEmitter; multiple instances need a shared transport."
+      },
+      "php": {
+        "status": "adapter-required",
+        "note": "Stream endpoints deliberately return a fallback; polling already exists, SSE does not."
+      },
+      "connections": [],
+      "bindings": [
+        {
+          "slot": "live-tracking",
+          "read": "/api/track/{number}/stream",
+          "rule": "Poll the tracking API if streaming is unavailable. Never claim a fallback is an SSE implementation."
+        }
+      ]
+    },
+    {
+      "id": "ratings",
+      "title": "Automatic Google rating refresh",
+      "dependencies": [
+        "business"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Automatic Places rating mode exists alongside manual/hidden modes; optional provider setup required."
+      },
+      "php": {
+        "status": "adapter-required",
+        "note": "The supplied PHP port does not implement automatic Places refresh; manual/hidden display remains available."
+      },
+      "connections": [
+        "ratings.optionalPlaces"
+      ],
+      "bindings": [
+        {
+          "slot": "rating",
+          "read": "/api/site",
+          "rule": "Keep manual and dated provider values distinguishable. This optional display feature is not required for Growth OS public discovery."
+        }
+      ]
+    },
+    {
+      "id": "visual-editor",
+      "title": "Visual website editor",
+      "dependencies": [
+        "content",
+        "media",
+        "admin"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "v1.12.0-rc.15 Puck layouts, rich text, element selection, remembered block toolbar alignment, drag/resize and responsive style overrides. Review the target runtime preview and publish flow before launch."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "v1.12.0-rc.15 Puck layouts, rich text, element selection, remembered block toolbar alignment, drag/resize and responsive style overrides. Review the target runtime preview and publish flow before launch."
+      },
+      "connections": [],
+      "admin": {
+        "title": "Visual editor",
+        "permission": "content",
+        "endpoint": "/api/admin/cms"
+      },
+      "bindings": [
+        {
+          "slot": "visual-editor",
+          "read": "/api/admin/cms",
+          "write": "/api/admin/cms",
+          "rule": "Preserve bounded builder documents, draft/revision checks and separate publish permission. Device widths include 360/390/412/430 pixels."
+        }
+      ]
+    },
+    {
+      "id": "site-ai",
+      "title": "AI editing assistant",
+      "dependencies": [
+        "content",
+        "admin"
+      ],
+      "node": {
+        "status": "source-present",
+        "note": "Owner-configured site AI prepares structured content proposals. Content editors can request drafts; configuration is owner-only. Human application and publish checks remain required."
+      },
+      "php": {
+        "status": "source-present",
+        "note": "Owner-configured site AI prepares structured content proposals. Content editors can request drafts; configuration is owner-only. Human application and publish checks remain required."
+      },
+      "connections": [
+        "client.ai"
+      ],
+      "admin": {
+        "title": "Site AI assistant",
+        "permission": "content",
+        "endpoint": "/api/admin/ai"
+      },
+      "bindings": [
+        {
+          "slot": "ai-proposal",
+          "read": "/api/admin/ai",
+          "write": "/api/admin/ai",
+          "rule": "Keep the provider key encrypted in this client’s runtime. A proposal does not save or publish the page and does not reuse the Growth OS AI vault."
+        }
+      ]
+    }
+  ],
+  "applicationConnections": [
+    {
+      "name": "Growth OS browser / Maps collector",
+      "status": "Collector source; a reachable separately configured collector is required. Scout and Places are optional.",
+      "source": "collector/README.md",
+      "liveVerified": false
+    },
+    {
+      "name": "Public website research / crawler",
+      "status": "Source exists; current source-policy and collector repair findings remain open.",
+      "source": "lib/providers.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Google Search Console",
+      "status": "Owner-authorized property selection and bounded search evidence source. No client account verified here.",
+      "source": "lib/google-search-console-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Google Analytics 4",
+      "status": "Owner-authorized property and measurement source. No account or conversion verified here.",
+      "source": "lib/google-analytics-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Google Business Profile",
+      "status": "Owner-authorized location/review/post source; permitted actions need exact business scope and approval.",
+      "source": "lib/google-business-profile-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Gmail outreach",
+      "status": "Per-business authorization and reviewed outreach source; no message is sent by this catalog.",
+      "source": "app/api/connections/gmail-outreach/route.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "WordPress REST",
+      "status": "Connection and governed content execution source; the generic connector framework does not enable arbitrary execution.",
+      "source": "app/api/connections/wordpress/route.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "DataForSEO",
+      "status": "Measured keyword, SERP, local, backlink and AI Mode executor source; paid account and dated requests required.",
+      "source": "lib/provider-orchestration.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "SerpApi / VALUE SERP",
+      "status": "Server-owned localized SERP fallback source; credentials and live verification required.",
+      "source": "lib/research-provider-credentials.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "PageSpeed Insights / Lighthouse / CrUX",
+      "status": "Lab and eligible field-performance collection source. Missing field data stays unknown.",
+      "source": "lib/performance-evidence.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Rekvizitai licensed gateway",
+      "status": "Licensed company-evidence gateway setting; a permitted real gateway is required.",
+      "source": "lib/integration-settings.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Google Places",
+      "status": "Explicit optional billable discovery/rating path; not required for standalone browser research.",
+      "source": "lib/integration-settings.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Sender",
+      "status": "Encrypted workspace credential and bounded account-read check. Campaign sending, SMS and contact sync need implementation.",
+      "source": "lib/sender-connection.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Ahrefs / Semrush / Moz",
+      "status": "Catalog and protected credential declarations; no live Growth OS dataset executor.",
+      "source": "research-provider-catalog.js",
+      "liveVerified": false
+    },
+    {
+      "name": "BrightLocal",
+      "status": "Catalog/planning option; no live Growth OS dataset executor.",
+      "source": "scout-provider-catalog.js",
+      "liveVerified": false
+    },
+    {
+      "name": "Stripe / PayPal client checkout",
+      "status": "Node source for checkout and callbacks/capture; PHP kit needs adapters. No provider account or settlement verified.",
+      "source": "lib/client-backbone.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Google / Facebook / Telegram sign-in",
+      "status": "Node client social-login source; PHP providers are disabled pending adapters.",
+      "source": "lib/client-backbone.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "SMTP / Web Push",
+      "status": "Configurable transactional mail and push source; isolated client credentials and delivered-notification testing required.",
+      "source": "lib/client-backbone.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Wolt / Bolt Food / Facebook / Maps links",
+      "status": "Configurable external destination links; not ordering or social API adapters.",
+      "source": "lib/client-backbone.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Google Gemini",
+      "status": "Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "OpenAI",
+      "status": "Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Anthropic",
+      "status": "Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "DeepSeek",
+      "status": "Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Groq",
+      "status": "Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "OpenRouter",
+      "status": "Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Mistral",
+      "status": "Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Ollama Cloud",
+      "status": "Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Local Ollama",
+      "status": "Local model endpoint source; a hosted Worker cannot use a customer PC loopback address. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    },
+    {
+      "name": "Custom AI gateway",
+      "status": "Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here.",
+      "source": "lib/ai-provider-connections.ts",
+      "liveVerified": false
+    }
+  ],
   "industries": [
     {
       "id": "restaurant",

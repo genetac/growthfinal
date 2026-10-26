@@ -4,6 +4,154 @@ Catalog 2026-10-25.1. 61 solution areas; 9 categories; 12 industry starters.
 
 Selection proposes scope. A source record, provider API or managed service is not a verified client deployment. Implementation, subscriptions, usage, hardware and support require a reviewed quote.
 
+## Proposed implementation prices
+
+All figures below are **our proposed starting prices for one agreed business scope**, not market benchmarks, provider charges or activated offers. Monthly care is marked separately. Dependent modules, migration, extra locations, unusual data or devices can change the final scope. Existing signed quotes keep their saved price and currency.
+
+USD/EUR estimates use the ECB reference rate from 2026-10-26: €1 = US$1.1188. The original quote currency applies; conversion is indicative. Provider fees, usage, hardware and tax treatment are confirmed separately. Reference: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html
+
+| Category | Module | EUR | Approx. USD | Billing |
+| --- | --- | ---: | ---: | --- |
+| Discovery & growth | Business discovery & competitor research | €190.00 | $212.57 | One time |
+| Discovery & growth | Local SEO & business profiles | €390.00 | $436.33 | One time |
+| Discovery & growth | Keyword & search-intent research | €190.00 | $212.57 | One time |
+| Discovery & growth | Content & article program | €390.00 | $436.33 | One time |
+| Discovery & growth | Reviews & reputation workflow | €390.00 | $436.33 | One time |
+| Discovery & growth | Advertising & campaign operations | €690.00 | $771.97 | One time |
+| Discovery & growth | Directories & authority building | €290.00 | $324.45 | One time |
+| Websites & customer experience | Website design & rebuild | €1,490.00 | $1,667.01 | One time |
+| Websites & customer experience | Visual editor & owner admin | €490.00 | $548.21 | One time |
+| Websites & customer experience | Multilingual website | €690.00 | $771.97 | One time |
+| Websites & customer experience | Accessibility & usability improvements | €390.00 | $436.33 | One time |
+| Websites & customer experience | Online forms, joining & intake | €290.00 | $324.45 | One time |
+| Websites & customer experience | Customer accounts & portal | €790.00 | $883.85 | One time |
+| Sales & customer relationships | Unified CRM & sales pipeline | €1,490.00 | $1,667.01 | One time |
+| Sales & customer relationships | Quotes, proposals & approval | €290.00 | $324.45 | One time |
+| Sales & customer relationships | Document & signature workflow | €590.00 | $660.09 | One time |
+| Sales & customer relationships | Checkout & payment integration | €690.00 | $771.97 | One time |
+| Sales & customer relationships | Invoicing & payment reminders | €790.00 | $883.85 | One time |
+| Messaging & AI assistance | Transactional email | €190.00 | $212.57 | One time |
+| Messaging & AI assistance | Email campaigns & automation | €590.00 | $660.09 | One time |
+| Messaging & AI assistance | SMS campaigns & reminders | €590.00 | $660.09 | One time |
+| Messaging & AI assistance | WhatsApp customer messaging | €990.00 | $1,107.61 | One time |
+| Messaging & AI assistance | AI text & website chat assistant | €1,490.00 | $1,667.01 | One time |
+| Messaging & AI assistance | AI voice receptionist | €2,990.00 | $3,345.21 | One time |
+| Messaging & AI assistance | Back-office AI assistant | €2,490.00 | $2,785.81 | One time |
+| Messaging & AI assistance | AI campaign builder | €1,490.00 | $1,667.01 | One time |
+| Messaging & AI assistance | Support inbox & human handoff | €490.00 | $548.21 | One time |
+| Messaging & AI assistance | AI, messaging & usage controls | €290.00 | $324.45 | One time |
+| Orders, stock & bookings | Product & service catalog | €590.00 | $660.09 | One time |
+| Orders, stock & bookings | Online store & ecommerce | €2,490.00 | $2,785.81 | One time |
+| Orders, stock & bookings | Point of sale | €3,490.00 | $3,904.61 | One time |
+| Orders, stock & bookings | Inventory & purchasing | €1,990.00 | $2,226.41 | One time |
+| Orders, stock & bookings | Restaurant menu & dietary information | €290.00 | $324.45 | One time |
+| Orders, stock & bookings | Pickup & fulfilment workflow | €590.00 | $660.09 | One time |
+| Orders, stock & bookings | Restaurant reservation requests | €390.00 | $436.33 | One time |
+| Orders, stock & bookings | Appointments & calendar booking | €690.00 | $771.97 | One time |
+| Orders, stock & bookings | Classes, calendar & personal training | €1,490.00 | $1,667.01 | One time |
+| Orders, stock & bookings | Field jobs, dispatch & estimates | €1,990.00 | $2,226.41 | One time |
+| Memberships & access | Member management & recurring billing | €1,990.00 | $2,226.41 | One time |
+| Memberships & access | Front-desk check-in | €790.00 | $883.85 | One time |
+| Memberships & access | Door & physical access control | €3,490.00 | $3,904.61 | One time |
+| Memberships & access | Member mobile app: iOS & Android | €9,900.00 | $11,076.12 | One time |
+| Memberships & access | Loyalty, rewards & referrals | €590.00 | $660.09 | One time |
+| People & finance | Staff scheduling & time tracking | €990.00 | $1,107.61 | One time |
+| People & finance | Staff onboarding & HR records | €790.00 | $883.85 | One time |
+| People & finance | Payroll integration & staff finance | €2,990.00 | $3,345.21 | One time |
+| People & finance | Accounting system integration | €1,490.00 | $1,667.01 | One time |
+| People & finance | Expenses & purchasing approvals | €790.00 | $883.85 | One time |
+| Data & automation | Data migration & system handover | €990.00 | $1,107.61 | One time |
+| Data & automation | Cross-system workflow automation | €790.00 | $883.85 | One time |
+| Data & automation | Attribution & reporting dashboard | €290.00 | $324.45 | One time |
+| Data & automation | Segmentation & retention workflows | €790.00 | $883.85 | One time |
+| Data & automation | Data sync & business intelligence | €1,490.00 | $1,667.01 | One time |
+| Security & ongoing care | Hosting, domains & deployment | €49.00 | $54.82 | Per month |
+| Security & ongoing care | Backups, restore & recovery | €39.00 | $43.63 | Per month |
+| Security & ongoing care | Permissions & security hardening | €590.00 | $660.09 | One time |
+| Security & ongoing care | Payment security & reconciliation | €790.00 | $883.85 | One time |
+| Security & ongoing care | Consent, preferences & retention | €390.00 | $436.33 | One time |
+| Security & ongoing care | Monitoring, maintenance & performance | €149.00 | $166.70 | Per month |
+| Security & ongoing care | Staff training & rollout | €190.00 | $212.57 | One time |
+| Security & ongoing care | Dedicated engineering & support | €490.00 | $548.21 | Per month |
+
+### Compact plan suggestions
+
+These plans are optional reviewed starting scopes; the complete capability catalog is not included in any website price.
+
+| Plan | EUR | Approx. USD | Billing | Included module IDs |
+| --- | ---: | ---: | --- | --- |
+| Early partner website project | €2,490.00 | $2,785.81 | One time | website, visual-editor, local-seo, public-research, keyword-research, content-program, analytics, training |
+| Clarity first | €490.00 | $548.21 | One time | public-research, keyword-research, quotes |
+| A stronger website | €1,990.00 | $2,226.41 | One time | website, visual-editor, local-seo |
+| Connected operations | €1,290.00 | $1,443.25 | One time | workflow-automation, transactional-email, human-handoff |
+| Keep it working | €199.00 | $222.64 | Per month | monitoring, backups, access-security |
+
+## Reusable client backend modules
+
+Source inspection only. Each new client needs their own identity, accounts, data, configuration and acceptance checks. The restaurant kit is not a generic gym, payroll or POS backend.
+
+| Module | Node.js source | PHP source | Connections |
+| --- | --- | --- | --- |
+| Business configuration | source-present: Site identity, opening hours, currency, tax and external ordering links. | source-present: Site identity, opening hours, currency, tax and external ordering links. | application.encryption, storage.database, storage.uploads |
+| Admin and staff access | source-present: Owner/editor/kitchen roles, scoped permissions and revocable sessions. | source-present: Owner/editor/kitchen roles, scoped permissions and revocable sessions. | access.ownerBootstrap |
+| Content and publishing | source-present: Versioned draft/published documents, history, redirects and revision conflicts. | limited: Same draft/publish API; indexable static pages need a successful rebuild, not only a saved document. | Local application data |
+| Media library | source-present: Image uploads and protected file serving; persistent storage is required. | source-present: Image uploads and protected file serving; persistent storage is required. | Local application data |
+| SEO and page metadata | source-present: Metadata, JSON-LD, robots and sitemap generation. | limited: SEO output is generated into the static build; API content and indexed HTML must be verified together. | Local application data |
+| Branches and pricing | source-present: Branch CRUD, default branch and tax/delivery overrides. | source-present: Branch CRUD, default branch and tax/delivery overrides. | Local application data |
+| Menu and availability | source-present: Categories, prices, stock flags, dietary review and CMS menu layout. | source-present: Categories, prices, stock flags, dietary review and CMS menu layout. | Local application data |
+| Pickup orders and kitchen | source-present: Server-priced orders, status history, customer tracking and kitchen view. | source-present: Server-priced orders, status history, customer tracking and kitchen view. | Local application data |
+| Restaurant reservations | source-present: Reservation requests share the order lifecycle. This is not a general appointment or capacity engine. | source-present: Reservation requests share the order lifecycle. This is not a general appointment or capacity engine. | Local application data |
+| Customer accounts | source-present: Password accounts, customer sessions and own-order history. | source-present: Password accounts, customer sessions and own-order history. | Local application data |
+| Transactional email | source-present: Configurable SMTP and editable event templates. | source-present: Configurable SMTP and editable event templates. | email.smtp |
+| Browser push | source-present: Owner/customer subscriptions and VAPID delivery. | source-present: Owner/customer subscriptions and VAPID delivery. | push.vapid |
+| Loyalty and rewards | source-present: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required. | source-present: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required. | Local application data |
+| Dormant-customer follow-up | limited: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation. | limited: Same loyalty/push restriction; marketing email is blocked. | automation.scheduler |
+| Menu recommendations | source-present: Order co-occurrence and category fallback, without a required AI API. | source-present: Order co-occurrence and category fallback, without a required AI API. | Local application data |
+| Online payments | source-present: Stripe checkout/webhook verification and PayPal create/capture helpers; provider setup and concurrency checks still required. | adapter-required: Public payment config disables Stripe and PayPal; no checkout/webhook implementation in this PHP package. | payments.selectedProvider, payments.webhookVerification |
+| Social sign-in | source-present: Google/Facebook OAuth and Telegram flows with account linking. | adapter-required: Public social config disables all three providers; new auth adapters are required. | social.selectedProvider, social.sessionSigning |
+| Live order updates | limited: SSE uses an in-process EventEmitter; multiple instances need a shared transport. | adapter-required: Stream endpoints deliberately return a fallback; polling already exists, SSE does not. | Local application data |
+| Automatic Google rating refresh | source-present: Automatic Places rating mode exists alongside manual/hidden modes; optional provider setup required. | adapter-required: The supplied PHP port does not implement automatic Places refresh; manual/hidden display remains available. | ratings.optionalPlaces |
+| Visual website editor | source-present: v1.12.0-rc.15 Puck layouts, rich text, element selection, remembered block toolbar alignment, drag/resize and responsive style overrides. Review the target runtime preview and publish flow before launch. | source-present: v1.12.0-rc.15 Puck layouts, rich text, element selection, remembered block toolbar alignment, drag/resize and responsive style overrides. Review the target runtime preview and publish flow before launch. | Local application data |
+| AI editing assistant | source-present: Owner-configured site AI prepares structured content proposals. Content editors can request drafts; configuration is owner-only. Human application and publish checks remain required. | source-present: Owner-configured site AI prepares structured content proposals. Content editors can request drafts; configuration is owner-only. Human application and publish checks remain required. | client.ai |
+
+## Named application connections
+
+These are source/configuration options. They were inventoried, not connected or live-certified in this change. The eight specialist business-provider options are described separately below.
+
+| Connection | Current source boundary | Source |
+| --- | --- | --- |
+| Growth OS browser / Maps collector | Collector source; a reachable separately configured collector is required. Scout and Places are optional. | collector/README.md |
+| Public website research / crawler | Source exists; current source-policy and collector repair findings remain open. | lib/providers.ts |
+| Google Search Console | Owner-authorized property selection and bounded search evidence source. No client account verified here. | lib/google-search-console-connections.ts |
+| Google Analytics 4 | Owner-authorized property and measurement source. No account or conversion verified here. | lib/google-analytics-connections.ts |
+| Google Business Profile | Owner-authorized location/review/post source; permitted actions need exact business scope and approval. | lib/google-business-profile-connections.ts |
+| Gmail outreach | Per-business authorization and reviewed outreach source; no message is sent by this catalog. | app/api/connections/gmail-outreach/route.ts |
+| WordPress REST | Connection and governed content execution source; the generic connector framework does not enable arbitrary execution. | app/api/connections/wordpress/route.ts |
+| DataForSEO | Measured keyword, SERP, local, backlink and AI Mode executor source; paid account and dated requests required. | lib/provider-orchestration.ts |
+| SerpApi / VALUE SERP | Server-owned localized SERP fallback source; credentials and live verification required. | lib/research-provider-credentials.ts |
+| PageSpeed Insights / Lighthouse / CrUX | Lab and eligible field-performance collection source. Missing field data stays unknown. | lib/performance-evidence.ts |
+| Rekvizitai licensed gateway | Licensed company-evidence gateway setting; a permitted real gateway is required. | lib/integration-settings.ts |
+| Google Places | Explicit optional billable discovery/rating path; not required for standalone browser research. | lib/integration-settings.ts |
+| Sender | Encrypted workspace credential and bounded account-read check. Campaign sending, SMS and contact sync need implementation. | lib/sender-connection.ts |
+| Ahrefs / Semrush / Moz | Catalog and protected credential declarations; no live Growth OS dataset executor. | research-provider-catalog.js |
+| BrightLocal | Catalog/planning option; no live Growth OS dataset executor. | scout-provider-catalog.js |
+| Stripe / PayPal client checkout | Node source for checkout and callbacks/capture; PHP kit needs adapters. No provider account or settlement verified. | lib/client-backbone.ts |
+| Google / Facebook / Telegram sign-in | Node client social-login source; PHP providers are disabled pending adapters. | lib/client-backbone.ts |
+| SMTP / Web Push | Configurable transactional mail and push source; isolated client credentials and delivered-notification testing required. | lib/client-backbone.ts |
+| Wolt / Bolt Food / Facebook / Maps links | Configurable external destination links; not ordering or social API adapters. | lib/client-backbone.ts |
+| Google Gemini | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
+| OpenAI | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
+| Anthropic | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
+| DeepSeek | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
+| Groq | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
+| OpenRouter | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
+| Mistral | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
+| Ollama Cloud | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
+| Local Ollama | Local model endpoint source; a hosted Worker cannot use a customer PC loopback address. No model connection verified here. | lib/ai-provider-connections.ts |
+| Custom AI gateway | Configured AI endpoint adapter source; credentials, task permissions, model availability and usage budget must be reviewed. No model connection verified here. | lib/ai-provider-connections.ts |
+
+## Capability details and acceptance
+
 ## Discovery & growth
 
 | Solution | Intended value | Current delivery path | Acceptance gate |

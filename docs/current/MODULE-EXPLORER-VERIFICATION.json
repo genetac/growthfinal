@@ -34,10 +34,10 @@
     ],
     "adoption": "Confirmed business identity and current prices precede saved dossier scope; no scan/provider activation from public intake.",
     "deliveryWindows": [
-      "1–5",
-      "6–15",
-      "16–23",
-      "24–30"
+      "1\u20135",
+      "6\u201315",
+      "16\u201323",
+      "24\u201330"
     ],
     "delivery": "30 calendar days after deposit, scope and required inputs; written review for custom projects/dependencies.",
     "support": "30 days after final payment",
@@ -186,5 +186,52 @@
     "call",
     "payment",
     "public audience expansion"
-  ]
+  ],
+  "followupShowcase": {
+    "date": "2026-10-26",
+    "baselineGithubMain": "091548d4bfb89d0b8a51f075dd189f5251bc6489",
+    "modulePrices": 61,
+    "planSuggestions": 5,
+    "currency": "EUR",
+    "displayConversion": {
+      "quote": "USD",
+      "rate": 1.1188,
+      "source": "ECB",
+      "date": "2026-10-26",
+      "displayOnly": true
+    },
+    "reusableBackendModules": 21,
+    "groupedNamedConnections": 29,
+    "pinnedClientSources": 68,
+    "uploadedSourceMatches": 68,
+    "checks": {
+      "fullNode": {
+        "total": 764,
+        "passed": 762,
+        "failed": 0,
+        "skipped": 2
+      },
+      "focused": {
+        "passed": 42,
+        "failed": 0
+      },
+      "demo": {
+        "passed": 7,
+        "failed": 0
+      },
+      "typecheck": "PASS",
+      "productionBuild": "PASS",
+      "docs": "PASS"
+    },
+    "browser": "NOT-VERIFIED: managed preview startup timed out; hosted owner-private sign-in gate observed",
+    "unchanged": [
+      "client-kit archives",
+      "Node/PHP adapters",
+      "migrations",
+      "Scout source",
+      "client-reference assets"
+    ],
+    "liveProvidersExecuted": false,
+    "productionOffersActivated": false
+  }
 }

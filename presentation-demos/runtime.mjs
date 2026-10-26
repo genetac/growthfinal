@@ -1,9 +1,36 @@
-const memory=new Map();export const localStorage={getItem:key=>memory.get(key)||null,setItem:(key,value)=>memory.set(key,String(value)),removeItem:key=>memory.delete(key)};export const sessionStorage=localStorage;export class EventSource{addEventListener(){}close(){}set onmessage(value){}set onerror(value){}}export const confirm=()=>false;
+import {sampleSiteData} from './sample-data.mjs';
+export {sampleSiteData};
+const memory=new Map();const cms=new Map([['content',{draft:structuredClone(sampleSiteData.settings.content),revision:1}]]);export const localStorage={getItem:key=>memory.get(key)||null,setItem:(key,value)=>memory.set(key,String(value)),removeItem:key=>memory.delete(key)};export const sessionStorage=localStorage;export class EventSource{addEventListener(){}close(){}set onmessage(value){}set onerror(value){}}export const confirm=()=>false;
 const now=()=>new Date().toISOString();export const demoUser={id:'demo-customer',name:'Demonstracinis klientas',email:'demo@example.invalid',phone:'',hasPassword:true,accounts:[]};let signedIn=false;const cfg={enabled:true,pointsPerEuro:1,stampGoal:8,welcomeBonus:10};let rewards=[{id:'reward-demo',name:'Kavos dovana',description:'Pavyzdinis atlygis',pointsCost:80,active:true}];
 export const orders=[{id:'sample-1',number:'DEMO-1042',type:'pickup',status:'new',statusLabel:'Naujas',customerName:demoUser.name,phone:'',email:demoUser.email,items:[{id:'item-1',name:'Humusas ir lavašas',qty:2,price:8}],total:16,payable:true,pickupTime:'18:30',resDate:new Date().toISOString().slice(0,10),resTime:'18:30',guests:2,experiences:'',note:'Demonstracinis užsakymas. Nesiunčiamas restoranui.',prepMinutes:null,prepSetAt:null,readyAt:null,createdAt:now(),updatedAt:now(),isRead:false,paymentStatus:'unpaid',paymentMethod:'venue',taxAmount:0,locationName:'Pavyzdinė vieta',history:[]}];
 const customer={key:'demo',userId:'demo-customer',name:demoUser.name,phone:'',email:demoUser.email,segment:'regular',orders:3,reservations:1,pickups:2,spent:64,avgCheck:21.33,daysSince:4,lastAt:now(),firstAt:now(),consent:false,points:84,cancelled:0},labels={new:'Naujas',confirmed:'Patvirtintas',preparing:'Ruošiamas',ready:'Paruoštas',completed:'Baigtas',cancelled:'Atšauktas'};
 const response=(value,status=200)=>Promise.resolve(new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json'}}));export function loadSampleAccount(value=true){signedIn=value;}export function addSampleOrder(){const n=orders.length+1;orders.unshift({...orders[0],id:'sample-'+n,number:'DEMO-'+(1041+n),status:'new',statusLabel:'Naujas',isRead:false,createdAt:now(),updatedAt:now(),history:[]});}
 export async function fetch(input,init={}){const url=new URL(typeof input==='string'?input:input.url,'https://demo.invalid'),path=url.pathname,method=(init.method||'GET').toUpperCase();let body={};try{body=JSON.parse(init.body||'{}');}catch{}if(url.origin!=='https://demo.invalid')return response({error:'External connections are disabled in this demo.'},403);
+ if(path==='/api/admin/bootstrap'&&method==='GET')return response(structuredClone(sampleSiteData));
+ if(path==='/api/payments/config'&&method==='GET')return response({...sampleSiteData.settings.store,paypalClientId:null});
+ if(path==='/api/recommendations'&&method==='GET')return response({suggestions:[]});
+ if(path==='/api/admin/ai')return response({enabled:false});
+ if(path==='/api/admin/media'&&method==='GET')return response({media:[],items:[]});
+ if(path==='/api/admin/cms'){
+  if(method==='GET'){
+   if(url.searchParams.has('kind'))return response({documents:[...cms.entries()].filter(([key])=>key.startsWith(url.searchParams.get('kind')+':')).map(([key,v])=>({key,...structuredClone(v)}))});
+   const doc=cms.get(url.searchParams.get('key')||'content');return doc?response({...structuredClone(doc),pending:true,history:[]}):response({error:'Unknown sample document'},404);
+  }
+  if(method==='PUT'){
+   const doc=cms.get(body.key);if(!doc)return response({error:'Unknown sample document'},404);
+   if(body.revision!==doc.revision)return response({error:'Reload the current sample revision.'},409);
+   doc.draft=structuredClone(body.value);doc.revision++;return response({...structuredClone(doc),pending:true,sampleOnly:true});
+  }
+  if(method==='POST'&&['page','article'].includes(body.kind)){
+   const key=body.kind+':demo-'+cms.size,doc={draft:{title:String(body.title||'Demonstracija').slice(0,160),slug:'demo-'+cms.size,blocks:[],published:false},revision:1};cms.set(key,doc);return response({key,...structuredClone(doc),sampleOnly:true});
+  }
+  return response({error:'Unsupported sample action.'},403);
+ }
+ if(path==='/api/orders'&&method==='POST'){
+  if(!['reservation','pickup'].includes(body.type))return response({error:'Choose a sample reservation or pickup.'},400);
+  const dishes=sampleSiteData.categories.flatMap(c=>c.items),items=(Array.isArray(body.items)?body.items:[]).map(i=>{const d=dishes.find(d=>d.id===i.id);return d?{id:d.id,name:d.name,price:d.price,qty:Math.min(20,Math.max(1,Number(i.qty)||1))}:null;}).filter(Boolean);
+  const n=orders.length+1,o={...orders[0],id:'sample-'+n,number:'DEMO-'+(1041+n),type:body.type,items,total:items.reduce((t,i)=>t+i.price*i.qty,0),guests:Math.max(1,Math.min(30,Number(body.guests)||2)),resDate:body.resDate||'',resTime:body.resTime||'',experiences:body.experiences||'Staliuko rezervacija',customerName:'Demonstracinis svečias',email:demoUser.email,phone:'',status:'new',statusLabel:'Naujas',isRead:false,note:'Pavyzdinė rezervacija su meniu. Nesiunčiama restoranui.',createdAt:now(),updatedAt:now(),history:[]};orders.unshift(o);return response({number:o.number,trackToken:'sample-only',sampleOnly:true});
+ }
  if(path==='/api/admin/loyalty'){if(method==='PUT')Object.assign(cfg,body.value||{});if(method==='POST'&&body.action==='deleteReward')rewards=rewards.filter(r=>r.id!==body.id);if(method==='POST'&&body.action==='saveReward')rewards=[...rewards.filter(r=>r.id!==body.id),{...body,id:body.id||'demo-new',active:true}];return response({config:{...cfg},rewards:[...rewards],stats:{profileCount:1,openVouchers:1},recent:[{id:'sample-tx',type:'earn',points:16,note:'Demonstracinis apsilankymas',createdAt:now(),profile:{user:{name:demoUser.name,email:demoUser.email}}}]});}
  if(path==='/api/admin/customers'){if(url.searchParams.has('order')||url.searchParams.has('key'))return response({customer,orders});return response({customers:[customer],totals:{all:1,withEmail:1,consent:0,dormant:0}});}
  if(path==='/api/admin/crm/winback'){if(method!=='GET')return response({error:'Demo only: no campaign, email or push is sent.'},403);return response({count:1,pushCount:0,customers:[{...customer,daysSilent:14,lastOrderAt:now(),hasPush:false}],lastRun:null});}
