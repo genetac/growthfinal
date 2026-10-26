@@ -11,6 +11,7 @@ export function requestAuthPolicy(request: Request): RequestAuthPolicy {
   if (path.includes("//") || /\\|%(?!3a)/i.test(path)) return "workspace";
   const segment = "[A-Za-z0-9_:-]+";
   const apiPath = path.replace(/%3a/gi, ":");
+  if(read&&/^\/client-demo\/v1\/(frame\.html|provenance\.json)$/.test(path))return 'asset';
   if (read && /^\/client-reference\/rc15\/[A-Za-z0-9_./-]+$/.test(path) && !path.split('/').includes('..')) return 'asset';
   if (read && /^\/assets\/[A-Za-z0-9_./-]+$/.test(path)) return "asset";
   if (read && ["/favicon.svg", "/file.svg", "/globe.svg", "/window.svg"].includes(path)) return "asset";

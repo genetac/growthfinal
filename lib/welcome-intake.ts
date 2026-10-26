@@ -1,3 +1,4 @@
+import {normalizeModuleChoices} from './module-presentation';
 import { env } from 'cloudflare:workers';
 import { and, desc, eq, like } from 'drizzle-orm';
 import { getDb } from '@/db';
@@ -12,7 +13,7 @@ import { stableAgencyOrderJson } from './agency-order-contract';
 import { encryptCredential, decryptCredential } from './credential-vault';
 import { createResearchRequest, researchSnapshot } from './research-requests';
 import { loadClientPresentationSelection, saveClientPresentationSelection } from './client-presentation-storage';
-import { welcomeProposalOffers, welcomeServiceCode, welcomeCatalogVersion, welcomeEstimate, welcomeRoadmap, validateWelcomeCart, welcomeServiceTerms, type WelcomeOffer, type WelcomeBusiness } from './welcome-catalog';
+import { welcomeProposalOffers, welcomeServiceCode, welcomeCatalogVersion, welcomeEstimate, welcomeRoadmap, validateWelcomeCart, welcomeServiceTerms, type WelcomeOffer, type WelcomeBusiness,welcomePaymentSchedule,previousWelcomeTerms } from './welcome-catalog';
 export const maxWelcomeUploadBytes = 8388608;
 type CatalogRow = typeof agencyServiceCatalogItems.$inferSelect;
 const parse = (raw: string) => { try {
@@ -45,7 +46,7 @@ export async function publishWelcomeOffers(request: Request, input: Record<strin
     const normalized = input.offers.map(value => { if (!value || typeof value !== 'object')
         throw Error('Invalid service offer.'); const row = value as Record<string, unknown>, def = welcomeProposalOffers.find(o => o.key === row.key); if (!def || seen.has(def.key))
         throw Error('Use unique known offer keys.'); seen.add(def.key); if (typeof row.enabled !== 'boolean' || row.amount !== null && (typeof row.amount !== 'number' || !Number.isFinite(row.amount) || row.amount < 0 || row.amount > 1000000))
-        throw Error('Enter a valid starting price.'); const spec = normalizeAgencyServiceCatalogInput({ code: 'welcome-' + def.key, name: def.name, description: def.description, status: row.enabled ? 'active' : 'inactive', currency: 'EUR', priceType: row.amount === null ? 'custom' : 'from', amount: row.amount, billingCadence: def.cadence, deliverables: [...def.solutionIds.map(id => 'Solution: ' + id), def.leadTime, welcomeServiceTerms.corrections], eligibility: { orderable: row.enabled, goals: [], websiteState: 'any' } }); const old = existing.find(r => r.code === spec.code); return { id: old?.id || 'welcome_service_' + crypto.randomUUID(), ...spec }; });
+        throw Error('Enter a valid starting price.'); const spec = normalizeAgencyServiceCatalogInput({ code: 'welcome-' + def.key, name: def.name, description: def.description, status: row.enabled ? 'active' : 'inactive', currency:['USD','EUR'].includes(String(row.currency||def.currency))?String(row.currency||def.currency):(()=>{throw Error('Choose USD or EUR.');})(), priceType:row.amount===null?'custom':def.priceType, amount: row.amount, billingCadence: def.cadence, deliverables: [...def.solutionIds.map(id => 'Solution: ' + id), def.leadTime,...(def.key==='plan-partner'?[welcomeServiceTerms.scope,welcomeServiceTerms.payments,welcomeServiceTerms.delivery,welcomeServiceTerms.technicalWarranty,welcomeServiceTerms.feedback]:[]), welcomeServiceTerms.corrections], eligibility: { orderable: row.enabled, goals: [], websiteState: 'any' } }); const old = existing.find(r => r.code === spec.code); return { id: old?.id || 'welcome_service_' + crypto.randomUUID(), ...spec }; });
     if (!normalized.some(r => r.status === 'active'))
         throw Error('Enable at least one service for intake.');
     await applyCatalogChanges(normalized.map(row => getDb().insert(agencyServiceCatalogItems).values({ id: row.id, workspaceId: workspace.id, code: row.code, name: row.name, description: row.description, status: row.status, currency: row.currency, priceType: row.priceType, amount: row.amount, billingCadence: row.billingCadence, deliverablesJson: JSON.stringify(row.deliverables), eligibilityJson: JSON.stringify(row.eligibility), createdBy: actorFromRequest(request), updatedAt: timestamp }).onConflictDoUpdate({ target: [agencyServiceCatalogItems.workspaceId, agencyServiceCatalogItems.code], set: { status: row.status, amount: row.amount, priceType: row.priceType, currency: row.currency, description: row.description, deliverablesJson: JSON.stringify(row.deliverables), eligibilityJson: JSON.stringify(row.eligibility), updatedAt: timestamp } })));
@@ -67,7 +68,7 @@ async function welcomeReceipt(row: typeof agencyOrderRequests.$inferSelect, resu
     const expiresAt = Date.parse(row.submittedAt) + 86400000;
     if (plan?.archiveRequested && expiresAt > Date.now() && env.BUCKET && runtimeValue('GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY'))
         uploadTicket = await encryptCredential(JSON.stringify({ kind: 'welcome-upload-v1', workspaceId: row.workspaceId, portalId: row.portalId, requestId: row.id, expiresAt }));
-    return { ...result, roadmap: plan.roadmap, estimate: plan.estimate, uploadTicket, uploadAvailable: Boolean(uploadTicket), terms: welcomeServiceTerms, notification: 'agency-inbox', externalNotificationSent: false };
+    return { ...result, roadmap: plan.roadmap, estimate: plan.estimate, uploadTicket, uploadAvailable: Boolean(uploadTicket), terms:plan.terms||previousWelcomeTerms,paymentSchedule:plan.paymentSchedule||[], notification:'agency-inbox', externalNotificationSent: false };
 }
 export async function registerWelcomeProject(input: Record<string, unknown>) {
     if (input.archiveRequested === true && input.archiveConsent !== true)
@@ -75,18 +76,21 @@ export async function registerWelcomeProject(input: Record<string, unknown>) {
     const catalog = await publicWelcomeCatalog(clean(input.token, 200));
     if (!catalog.live)
         throw Error('The operator must activate the welcome profile before receiving requests.');
-    const fingerprint = await sha256Hex(stableAgencyOrderJson({ catalogHash: input.catalogHash, cart: input.cart, businessName: clean(input.businessName, 200), website: clean(input.website, 500), category: clean(input.category, 160), city: clean(input.city, 120), country: clean(input.country, 80), contactName: clean(input.contactName, 160), contactEmail: clean(input.contactEmail, 254).toLowerCase(), contactPhone: clean(input.contactPhone, 80), note: clean(input.note, 1800), company: clean(input.company, 100), consent: input.consent === true, archiveRequested: input.archiveRequested === true, archiveConsent: input.archiveConsent === true }));
+    const moduleChoices=normalizeModuleChoices(input.moduleChoices);
+    const fingerprintFields={ catalogHash: input.catalogHash, cart: input.cart, businessName: clean(input.businessName, 200), website: clean(input.website, 500), category: clean(input.category, 160), city: clean(input.city, 120), country: clean(input.country, 80), contactName: clean(input.contactName, 160), contactEmail: clean(input.contactEmail, 254).toLowerCase(), contactPhone: clean(input.contactPhone, 80), note: clean(input.note, 1800), company: clean(input.company, 100), consent: input.consent === true, archiveRequested: input.archiveRequested === true, archiveConsent: input.archiveConsent === true };
+    const fingerprint=await sha256Hex(stableAgencyOrderJson({...fingerprintFields,moduleChoices}));
     const existing = await getDb().query.agencyOrderRequests.findFirst({ where: and(eq(agencyOrderRequests.workspaceId, catalog.workspaceId), eq(agencyOrderRequests.portalId, catalog.portalId), eq(agencyOrderRequests.idempotencyKey, clean(input.idempotencyKey, 200))) });
     if (existing) {
-        if (parse(existing.intakeSnapshotJson)?.welcomePlan?.fingerprint !== fingerprint)
+        const savedPlan=parse(existing.intakeSnapshotJson)?.welcomePlan;const expected=savedPlan?.schemaVersion===1&&input.moduleChoices===undefined?await sha256Hex(stableAgencyOrderJson(fingerprintFields)):fingerprint;
+        if(savedPlan?.fingerprint!==expected)
             throw Error('This submission key belongs to a different saved request. Review the original before starting another.');
         return welcomeReceipt(existing, { duplicate: true, reference: existing.publicReference, status: 'received' });
     }
     if (input.catalogHash !== catalog.catalogHash)
         throw Error('Prices or scope changed. Reload and review the current estimate.');
     const cart = validateWelcomeCart(input.cart, catalog.offers), business: WelcomeBusiness = { name: clean(input.businessName, 200), website: clean(input.website, 500), category: clean(input.category, 160), city: clean(input.city, 120), country: clean(input.country, 80) }, roadmap = welcomeRoadmap(business, cart), estimate = welcomeEstimate(cart);
-    const welcomePlan = { schemaVersion: 1, catalogVersion: welcomeCatalogVersion, catalogHash: catalog.catalogHash, fingerprint, cart: cart.map(({ key, serviceId, name, amount, currency, cadence, availability, leadTime, solutionIds }) => ({ key, serviceId, name, amount, currency, cadence, availability, leadTime, solutionIds })), estimate, roadmap, termsVersion: welcomeServiceTerms.version, note: clean(input.note, 1800), archiveRequested: input.archiveRequested === true };
-    const result = await submitPublicAgencyOrder(catalog.token, { ...input, businessName: business.name, website: business.website, category: business.category, city: business.city, country: business.country, selectedServiceIds: cart.map(r => r.serviceId), goal: business.website ? 'fix-existing-website' : 'launch-new-website', goalDetail: clean(input.note, 1800), budgetCurrency: 'EUR', autonomyPreference: 'approve-before-changes', desiredStart: 'this-month' }, undefined, welcomePlan);
+    const welcomePlan = { schemaVersion:2,moduleChoices,terms:{...welcomeServiceTerms},paymentSchedule:welcomePaymentSchedule(cart), catalogVersion: welcomeCatalogVersion, catalogHash: catalog.catalogHash, fingerprint, cart: cart.map(({ key, serviceId, name, amount, currency, cadence, availability, leadTime, solutionIds }) => ({ key, serviceId, name, amount, currency, cadence, availability, leadTime, solutionIds })), estimate, roadmap, termsVersion: welcomeServiceTerms.version, note: clean(input.note, 1800), archiveRequested: input.archiveRequested === true };
+    const result = await submitPublicAgencyOrder(catalog.token, { ...input, businessName: business.name, website: business.website, category: business.category, city: business.city, country: business.country, selectedServiceIds: cart.map(r => r.serviceId), goal: business.website ? 'fix-existing-website' : 'launch-new-website', goalDetail: clean(input.note, 1800), budgetCurrency: cart[0].currency, autonomyPreference: 'approve-before-changes', desiredStart: 'this-month' }, undefined, welcomePlan);
     const row = await getDb().query.agencyOrderRequests.findFirst({ where: and(eq(agencyOrderRequests.workspaceId, catalog.workspaceId), eq(agencyOrderRequests.portalId, catalog.portalId), eq(agencyOrderRequests.publicReference, result.reference)) });
     if (!row)
         throw Error('The saved request needs review. Retry the same submission.');
@@ -164,7 +168,7 @@ export async function adoptWelcomeIntake(request: Request, requestId: string, ru
     const previous = await loadClientPresentationSelection(workspace.id, businessId);
     if (previous && previous.selection.runtime !== runtime)
         throw Error('The dossier uses another runtime. Review its saved choices before importing this scope.');
-    const selection = { ...previous?.selection, runtime, modules: [...new Set([...(previous?.selection.modules || []), ...plan.roadmap.requiredBackendModules])], solutionIds: [...new Set([...(previous?.selection.solutionIds || []), ...plan.cart.flatMap((o: {
+    const selection = { ...previous?.selection,...(plan.moduleChoices?{implementationChoices:normalizeModuleChoices(plan.moduleChoices)}:{}), runtime, modules: [...new Set([...(previous?.selection.modules || []), ...plan.roadmap.requiredBackendModules])], solutionIds: [...new Set([...(previous?.selection.solutionIds || []), ...plan.cart.flatMap((o: {
                     solutionIds: string[];
                 }) => o.solutionIds)])], serviceIds: [...new Set([...(previous?.selection.serviceIds || []), ...plan.cart.map((o: {
                     serviceId: string;
