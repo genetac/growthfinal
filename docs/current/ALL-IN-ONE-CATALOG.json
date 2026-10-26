@@ -1,14 +1,14 @@
 {
   "version": "2026-10-25.1",
-  "almaKit": {
-    "scope": "Alma Chaab restaurant kit only. Source presence is separate from setup and live acceptance. AI OS deployment, research and orchestration are excluded.",
+  "broaderKit": {
+    "scope": "Broader kit reference. Source presence is separate from setup and live acceptance. AI OS deployment, research and orchestration are excluded.",
     "coverage": [
       {
         "id": "public-research",
         "title": "Business discovery & competitor research",
         "group": "visibility",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
         "note": "Business research belongs to the separate Growth OS engine.",
         "remaining": [],
@@ -21,7 +21,7 @@
         "title": "Local SEO & business profiles",
         "group": "visibility",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "seo",
           "business"
@@ -39,7 +39,7 @@
         "title": "Keyword & search-intent research",
         "group": "visibility",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
         "note": "Research and keyword measurements are outside this restaurant kit review.",
         "remaining": [],
@@ -68,7 +68,7 @@
         "title": "Reviews & reputation workflow",
         "group": "visibility",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "ratings"
         ],
@@ -85,9 +85,9 @@
         "title": "Advertising & campaign operations",
         "group": "visibility",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
-        "note": "Advertising operations are outside this Alma kit review.",
+        "note": "Advertising operations are outside this kit review.",
         "remaining": [],
         "node": "not-applicable",
         "php": "not-applicable",
@@ -111,7 +111,7 @@
         "title": "Website design & rebuild",
         "group": "website",
         "presence": "in-kit",
-        "label": "In Alma kit",
+        "label": "In Broader kit",
         "moduleIds": [
           "content",
           "media",
@@ -129,7 +129,7 @@
         "title": "Visual editor & owner admin",
         "group": "website",
         "presence": "in-kit",
-        "label": "In Alma kit",
+        "label": "In Broader kit",
         "moduleIds": [
           "visual-editor"
         ],
@@ -144,7 +144,7 @@
         "title": "Multilingual website",
         "group": "website",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "The supplied restaurant is not a complete multilingual implementation.",
         "remaining": [
@@ -172,7 +172,7 @@
         "title": "Online forms, joining & intake",
         "group": "website",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "reservations",
           "pickup"
@@ -190,7 +190,7 @@
         "title": "Customer accounts & portal",
         "group": "website",
         "presence": "in-kit",
-        "label": "In Alma kit",
+        "label": "In Broader kit",
         "moduleIds": [
           "accounts"
         ],
@@ -205,7 +205,7 @@
         "title": "Unified CRM & sales pipeline",
         "group": "sales",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "accounts",
           "crm"
@@ -224,9 +224,9 @@
         "title": "Quotes, proposals & approval",
         "group": "sales",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
-        "note": "Agency proposal tools are separate from the Alma restaurant kit.",
+        "note": "Agency proposal tools are separate from the Broader kit restaurant foundation.",
         "remaining": [],
         "node": "not-applicable",
         "php": "not-applicable",
@@ -237,7 +237,7 @@
         "title": "Document & signature workflow",
         "group": "sales",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "No signature-provider workflow is part of the restaurant kit.",
         "remaining": [
@@ -252,7 +252,7 @@
         "title": "Checkout & payment integration",
         "group": "sales",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "payments"
         ],
@@ -270,7 +270,7 @@
         "title": "Invoicing & payment reminders",
         "group": "sales",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Order receipts are not a complete invoice and reminder integration.",
         "remaining": [
@@ -285,7 +285,7 @@
         "title": "Transactional email",
         "group": "messaging",
         "presence": "in-kit",
-        "label": "In Alma kit",
+        "label": "In Broader kit",
         "moduleIds": [
           "email"
         ],
@@ -300,7 +300,7 @@
         "title": "Email campaigns & automation",
         "group": "messaging",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "crm"
         ],
@@ -317,7 +317,7 @@
         "title": "SMS campaigns & reminders",
         "group": "messaging",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "The kit has no working SMS campaign adapter.",
         "remaining": [
@@ -332,7 +332,7 @@
         "title": "WhatsApp customer messaging",
         "group": "messaging",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "WhatsApp Business messaging is not installed in the kit.",
         "remaining": [
@@ -347,7 +347,7 @@
         "title": "AI text & website chat assistant",
         "group": "messaging",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "The restaurant editing assistant is not a customer chat agent.",
         "remaining": [
@@ -362,7 +362,7 @@
         "title": "AI voice receptionist",
         "group": "messaging",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
         "note": "Voice and the AI OS automation layer are excluded from this review.",
         "remaining": [],
@@ -375,7 +375,7 @@
         "title": "Back-office AI assistant",
         "group": "messaging",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
         "note": "General AI operations are excluded; the optional restaurant document editor is inventoried separately.",
         "remaining": [],
@@ -388,9 +388,9 @@
         "title": "AI campaign builder",
         "group": "messaging",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
-        "note": "AI campaign orchestration is outside this Alma review.",
+        "note": "AI campaign orchestration is outside this kit review.",
         "remaining": [],
         "node": "not-applicable",
         "php": "not-applicable",
@@ -401,7 +401,7 @@
         "title": "Support inbox & human handoff",
         "group": "messaging",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "admin"
         ],
@@ -418,7 +418,7 @@
         "title": "AI, messaging & usage controls",
         "group": "messaging",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
         "note": "OS-wide AI usage routing and budgets are outside this review.",
         "remaining": [],
@@ -431,7 +431,7 @@
         "title": "Product & service catalog",
         "group": "commerce",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "menu"
         ],
@@ -448,7 +448,7 @@
         "title": "Online store & ecommerce",
         "group": "commerce",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "menu",
           "pickup",
@@ -467,7 +467,7 @@
         "title": "Point of sale",
         "group": "commerce",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Kitchen orders are not a fiscal point-of-sale integration.",
         "remaining": [
@@ -482,7 +482,7 @@
         "title": "Inventory & purchasing",
         "group": "commerce",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "A sold-out flag is not an inventory ledger.",
         "remaining": [
@@ -497,7 +497,7 @@
         "title": "Restaurant menu & dietary information",
         "group": "commerce",
         "presence": "in-kit",
-        "label": "In Alma kit",
+        "label": "In Broader kit",
         "moduleIds": [
           "menu"
         ],
@@ -512,7 +512,7 @@
         "title": "Pickup & fulfilment workflow",
         "group": "commerce",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "pickup",
           "email"
@@ -530,7 +530,7 @@
         "title": "Restaurant reservation requests",
         "group": "commerce",
         "presence": "in-kit",
-        "label": "In Alma kit",
+        "label": "In Broader kit",
         "moduleIds": [
           "reservations"
         ],
@@ -547,7 +547,7 @@
         "title": "Appointments & calendar booking",
         "group": "commerce",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Restaurant requests do not implement a general appointment calendar.",
         "remaining": [
@@ -562,7 +562,7 @@
         "title": "Classes, calendar & personal training",
         "group": "commerce",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Classes and personal training are not restaurant kit features.",
         "remaining": [
@@ -577,7 +577,7 @@
         "title": "Field jobs, dispatch & estimates",
         "group": "commerce",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Field dispatch is not in the restaurant kit.",
         "remaining": [
@@ -592,7 +592,7 @@
         "title": "Member management & recurring billing",
         "group": "members",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Loyalty points are not recurring membership billing.",
         "remaining": [
@@ -607,7 +607,7 @@
         "title": "Front-desk check-in",
         "group": "members",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Front-desk membership check-in is not in the kit.",
         "remaining": [
@@ -622,7 +622,7 @@
         "title": "Door & physical access control",
         "group": "members",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Physical access-control hardware is not integrated.",
         "remaining": [
@@ -637,7 +637,7 @@
         "title": "Member mobile app: iOS & Android",
         "group": "members",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "A responsive website and browser push are not native iOS/Android apps.",
         "remaining": [
@@ -652,7 +652,7 @@
         "title": "Loyalty, rewards & referrals",
         "group": "members",
         "presence": "in-kit",
-        "label": "In Alma kit",
+        "label": "In Broader kit",
         "moduleIds": [
           "loyalty"
         ],
@@ -669,7 +669,7 @@
         "title": "Staff scheduling & time tracking",
         "group": "team",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Staff roles do not implement shift scheduling or time tracking.",
         "remaining": [
@@ -684,7 +684,7 @@
         "title": "Staff onboarding & HR records",
         "group": "team",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "admin"
         ],
@@ -701,7 +701,7 @@
         "title": "Payroll integration & staff finance",
         "group": "team",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "There is no payroll integration in the restaurant kit.",
         "remaining": [
@@ -716,7 +716,7 @@
         "title": "Accounting system integration",
         "group": "team",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "There is no accounting-system sync in the restaurant kit.",
         "remaining": [
@@ -731,7 +731,7 @@
         "title": "Expenses & purchasing approvals",
         "group": "team",
         "presence": "not-in-kit",
-        "label": "Not in Alma kit",
+        "label": "Not in Broader kit",
         "moduleIds": [],
         "note": "Expense and purchase approvals are not in the kit.",
         "remaining": [
@@ -759,9 +759,9 @@
         "title": "Cross-system workflow automation",
         "group": "automation",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
-        "note": "General cross-system automation is outside this Alma review.",
+        "note": "General cross-system automation is outside this kit review.",
         "remaining": [],
         "node": "not-applicable",
         "php": "not-applicable",
@@ -772,7 +772,7 @@
         "title": "Attribution & reporting dashboard",
         "group": "automation",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "business"
         ],
@@ -789,7 +789,7 @@
         "title": "Segmentation & retention workflows",
         "group": "automation",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "crm",
           "loyalty",
@@ -808,7 +808,7 @@
         "title": "Data sync & business intelligence",
         "group": "automation",
         "presence": "outside-scope",
-        "label": "Outside Alma review",
+        "label": "Outside kit scope",
         "moduleIds": [],
         "note": "General system synchronization is outside this restaurant kit review.",
         "remaining": [],
@@ -847,7 +847,7 @@
         "title": "Permissions & security hardening",
         "group": "care",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "admin",
           "accounts"
@@ -865,7 +865,7 @@
         "title": "Payment security & reconciliation",
         "group": "care",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "payments"
         ],
@@ -882,7 +882,7 @@
         "title": "Consent, preferences & retention",
         "group": "care",
         "presence": "partial",
-        "label": "Partly in Alma kit",
+        "label": "Partly in Broader kit",
         "moduleIds": [
           "accounts",
           "crm"
@@ -2514,15 +2514,15 @@
       "settings": ""
     }
   ],
-  "pricingVersion": "2026-10-26.3",
+  "pricingVersion": "2026-10-26.4",
   "pricing": [
     {
       "id": "plan-partner",
-      "title": "Early partner website project",
+      "title": "Broader kit website project",
       "group": "plans",
-      "amount": 2490,
+      "amount": 2499,
       "currency": "EUR",
-      "usdEstimate": 2785.81,
+      "usdEstimate": 2795.88,
       "cadence": "one-time",
       "priceType": "fixed",
       "solutionIds": [

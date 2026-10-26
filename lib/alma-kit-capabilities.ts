@@ -3,7 +3,7 @@ import {backboneModules,type BackboneModuleId} from './client-backbone.ts';
 
 export type AlmaPresence='in-kit'|'partial'|'not-in-kit'|'service'|'outside-scope';
 export const almaPresenceLabels:Record<AlmaPresence,string>={
- 'in-kit':'In Alma kit',partial:'Partly in Alma kit','not-in-kit':'Not in Alma kit',service:'Delivery service','outside-scope':'Outside Alma review',
+ 'in-kit':'In Broader kit',partial:'Partly in Broader kit','not-in-kit':'Not in Broader kit',service:'Delivery service','outside-scope':'Outside kit scope',
 };
 type Spec=[AlmaPresence,BackboneModuleId[],string,string[]?];
 const specs:Record<string,Spec>={
@@ -12,7 +12,7 @@ const specs:Record<string,Spec>={
  'local-seo':['partial',['seo','business'],'Website metadata and business facts are included.',['Business-profile updates, citation delivery and search outcomes need separate work.']],
  'content-program':['service',['content','seo'],'The kit supplies article and page tools; writing and editorial delivery are a scoped service.'],
  reputation:['partial',['ratings'],'Rating display is included; a complete reputation workflow is not.',['Review-request eligibility, delivery and a staff response process.']],
- advertising:['outside-scope',[],'Advertising operations are outside this Alma kit review.'],
+ advertising:['outside-scope',[],'Advertising operations are outside this kit review.'],
  citations:['service',[],'Directory and partnership work is a delivery service, not an installed kit module.'],
  website:['in-kit',['content','media','seo','admin'],'The existing restaurant website, sections and owner tools are source foundations.'],
  'visual-editor':['in-kit',['visual-editor'],'The Puck builder, document editor, device previews and draft controls exist.'],
@@ -21,7 +21,7 @@ const specs:Record<string,Spec>={
  'online-intake':['partial',['reservations','pickup'],'Restaurant request forms exist.',['Generic joining/intake fields, validation and the receiving staff workflow.']],
  'customer-portal':['in-kit',['accounts'],'Customer accounts and own-order history exist; configuration and acceptance remain required.'],
  crm:['partial',['accounts','crm'],'Customer profiles and bounded dormant-customer follow-up exist.',['A generic sales pipeline and external CRM sync.','Marketing email remains blocked pending consent/unsubscribe implementation.']],
- quotes:['outside-scope',[],'Agency proposal tools are separate from the Alma restaurant kit.'],
+ quotes:['outside-scope',[],'Agency proposal tools are separate from the Broader kit restaurant foundation.'],
  esign:['not-in-kit',[],'No signature-provider workflow is part of the restaurant kit.',['Signer access, document versioning and a reviewed signature adapter.']],
  payments:['partial',['payments'],'Node has Stripe/PayPal checkout source; the PHP kit disables online gateways.',['PHP checkout/webhook adapters.','Merchant setup, failed/duplicate payment checks and settlement reconciliation.']],
  invoicing:['not-in-kit',[],'Order receipts are not a complete invoice and reminder integration.',['Approved invoice numbering, tax mapping, accounting and reminder suppression.']],
@@ -32,7 +32,7 @@ const specs:Record<string,Spec>={
  'web-chat':['not-in-kit',[],'The restaurant editing assistant is not a customer chat agent.',['A grounded customer assistant, permitted tools and a support handoff.']],
  'voice-receptionist':['outside-scope',[],'Voice and the AI OS automation layer are excluded from this review.'],
  'back-office-ai':['outside-scope',[],'General AI operations are excluded; the optional restaurant document editor is inventoried separately.'],
- 'campaign-ai':['outside-scope',[],'AI campaign orchestration is outside this Alma review.'],
+ 'campaign-ai':['outside-scope',[],'AI campaign orchestration is outside this kit review.'],
  'human-handoff':['partial',['admin'],'Internal staff help tickets exist.',['A customer support inbox, channel assignment and external escalation.']],
  'ai-budgets':['outside-scope',[],'OS-wide AI usage routing and budgets are outside this review.'],
  'product-catalog':['partial',['menu'],'Restaurant menu items and availability exist.',['Generic variants, stock authority and cross-system product sync.']],
@@ -56,7 +56,7 @@ const specs:Record<string,Spec>={
  accounting:['not-in-kit',[],'There is no accounting-system sync in the restaurant kit.',['Accountant-approved mappings, corrections and reconciliation.']],
  expenses:['not-in-kit',[],'Expense and purchase approvals are not in the kit.',['Approval thresholds, receipts and accounting handoff.']],
  migration:['service',[],'Data mapping, migration and handover need a scoped delivery process.'],
- 'workflow-automation':['outside-scope',[],'General cross-system automation is outside this Alma review.'],
+ 'workflow-automation':['outside-scope',[],'General cross-system automation is outside this kit review.'],
  analytics:['partial',['business'],'Website measurement configuration is a foundation.',['A verified attribution/event dashboard; Growth OS owner-data connectors are separate.']],
  'customer-retention':['partial',['crm','loyalty','push'],'Gated loyalty and opt-in push follow-up exist.',['Marketing email eligibility/unsubscribe and accepted delivery/retry handling.']],
  'data-sync':['outside-scope',[],'General system synchronization is outside this restaurant kit review.'],
@@ -71,13 +71,13 @@ const specs:Record<string,Spec>={
 };
 export function almaCapability(id:string){
  const solution=solutions.find(s=>s.id===id),spec=specs[id];
- if(!solution||!spec)throw Error('Unknown Alma capability.');
+ if(!solution||!spec)throw Error('Unknown kit capability.');
  const [presence,moduleIds,note,remaining=[]]=spec,modules=moduleIds.map(id=>backboneModules.find(m=>m.id===id)!);
  const runtime=(key:'node'|'php')=>modules.length?(modules.some(m=>m[key].status==='adapter-required')?'adapter-required':modules.some(m=>m[key].status==='limited')?'limited':'source-present'):'not-applicable';
  return {id,title:solution.title,group:solution.group,presence,label:almaPresenceLabels[presence],moduleIds,note,remaining,node:runtime('node'),php:runtime('php'),liveVerified:false as const};
 }
 export const almaCatalogCoverage=solutions.map(s=>almaCapability(s.id));
-export const almaScopeBoundary='Alma Chaab restaurant kit only. Source presence is separate from setup and live acceptance. AI OS deployment, research and orchestration are excluded.';
+export const almaScopeBoundary='Broader kit reference. Source presence is separate from setup and live acceptance. AI OS deployment, research and orchestration are excluded.';
 export const almaReferenceModules=[
  {id:'public-site',title:'Public marketing site',group:'website',moduleIds:['business','content','media','seo'],solutionIds:['website','local-seo'],catalog:'explicit'},
  {id:'content-cms',title:'Content CMS',group:'website',moduleIds:['content'],solutionIds:['website','visual-editor'],catalog:'bundled'},
@@ -93,3 +93,6 @@ export const almaReferenceModules=[
  {id:'admin-suite',title:'Admin, staff roles & internal help',group:'care',moduleIds:['admin'],solutionIds:['access-security','human-handoff'],catalog:'bundled'},
  {id:'delivery',title:'Node / PHP delivery & release checks',group:'care',moduleIds:[],solutionIds:['hosting'],catalog:'bundled'},
 ] as const;
+
+/** Presentation copy is neutral; original archive and review provenance remain intact. */
+export function broaderKitCopy(value:string){return value.replace(/alma[\s-]*chaab/gi,'Broader kit').replace(/almachaab\d*/gi,'broader-kit').replace(/\bAlma\b/gi,'Broader kit');}

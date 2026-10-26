@@ -59,3 +59,13 @@ test('expired upload tickets and revoked portals cannot authorize new archive bo
 });
 
 test('intake terms and implementation preferences remain immutable through replay',async()=>{const {welcomeServiceTerms}=await import('../lib/welcome-catalog.ts'),old=welcomeServiceTerms.corrections;welcomeServiceTerms.corrections='Controlled future terms';try{const replay=await post(input);assert.equal(replay.status,200);const body=await replay.json();assert.equal(body.terms.corrections,old);const changed=await post({...input,moduleChoices:{...input.moduleChoices,voicePath:'managed'}});assert.equal(changed.status,400);}finally{welcomeServiceTerms.corrections=old;}});
+
+test('Broader kit intake captures included foundations as a price and scope snapshot',async()=>{
+ const current=await api.publicWelcomeCatalog(input.token),fresh={...input,catalogHash:current.catalogHash,cart:['plan-partner'],idempotencyKey:'welcome:broader-kit-foundations-0005',archiveRequested:false,archiveConsent:false};
+ const result=await post(fresh);assert.equal(result.status,200,await result.clone().text());
+ const row=shim.sqlite.prepare('SELECT intake_snapshot_json FROM agency_order_requests WHERE idempotency_key=?').get(fresh.idempotencyKey),plan=JSON.parse(row.intake_snapshot_json).welcomePlan;
+ assert.equal(plan.cart[0].amount,2499);assert.equal(plan.cart[0].includedFoundationIds.length,23);assert.ok(plan.cart[0].includedFoundationIds.includes('crm'));assert.ok(!plan.cart[0].includedFoundationIds.includes('inventory'));
+ assert.equal(plan.paymentSchedule[0].deposit,1249.5);assert.equal(plan.paymentSchedule[0].balance,1249.5);assert.match(plan.terms.scope,/unfinished extensions require written agreement/);
+ const retry=await post(fresh);assert.equal(retry.status,200);assert.equal((await retry.json()).reference,(await result.json()).reference);
+ assert.equal(shim.sqlite.prepare('SELECT intake_snapshot_json FROM agency_order_requests WHERE idempotency_key=?').get(fresh.idempotencyKey).intake_snapshot_json,row.intake_snapshot_json);
+});

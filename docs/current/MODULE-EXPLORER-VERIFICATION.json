@@ -34,10 +34,10 @@
     ],
     "adoption": "Confirmed business identity and current prices precede saved dossier scope; no scan/provider activation from public intake.",
     "deliveryWindows": [
-      "1\u20135",
-      "6\u201315",
-      "16\u201323",
-      "24\u201330"
+      "1–5",
+      "6–15",
+      "16–23",
+      "24–30"
     ],
     "delivery": "30 calendar days after deposit, scope and required inputs; written review for custom projects/dependencies.",
     "support": "30 days after final payment",
@@ -279,5 +279,64 @@
     },
     "browser": "NOT-VERIFIED; existing preview/sign-in limitations remain",
     "liveProvidersExecuted": false
+  },
+  "guidedDeliveryFollowup": {
+    "date": "2026-10-26",
+    "baselineSiteSource": "39a1806dcc32bdf27ac59d073ae8894715d9a1ce",
+    "baselineGithubPRHead": "e788ee14321b30637e7c278988eb90b56f8f9f86",
+    "entry": "Delivery & support",
+    "secondView": "30-day agreement showcase",
+    "contractLanguages": [
+      "lt",
+      "en"
+    ],
+    "explorationInitiallyCollapsed": true,
+    "moduleInitialView": "Selection guide; iframe mounts only after explicit preview action",
+    "categoriesPreserved": 9,
+    "solutionIdsPreserved": 61,
+    "presentationBrand": "Broader kit",
+    "kitProposal": {
+      "currency": "EUR",
+      "amount": 2499,
+      "deposit": 1249.5,
+      "balance": 1249.5,
+      "includedFoundationCount": 23,
+      "partialFoundationsIncluded": true,
+      "extensionsSeparatelyScoped": true,
+      "savedQuotesChanged": false
+    },
+    "preview": {
+      "suiteNavigation": false,
+      "siblingModulePickers": false,
+      "bookingCompletion": "In-place sample receipt",
+      "directPageNavigationCalls": 0,
+      "originalBrandPhraseMatches": 0,
+      "pinnedOriginalSources": 68,
+      "realNetwork": "Disabled by CSP and in-memory adapters"
+    },
+    "checks": {
+      "node": {
+        "total": 774,
+        "passed": 772,
+        "failed": 0,
+        "skipped": 2
+      },
+      "focused": {
+        "passed": 32,
+        "failed": 0
+      },
+      "typecheck": "PASS; repeated by source packager",
+      "productionBuild": "PASS; repeated by source packager for final guide-first source",
+      "docs": {
+        "status": "PASS",
+        "markdownFiles": 38,
+        "localLinks": 113,
+        "canonicalTests": 217
+      }
+    },
+    "browser": "NOT-VERIFIED; managed preview health timeout and stopped daemon",
+    "aiOsAutomationIncluded": false,
+    "liveProvidersExecuted": false,
+    "productionOffersActivated": false
   }
 }

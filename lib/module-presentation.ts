@@ -13,17 +13,19 @@ export function normalizeModuleChoices(value:unknown):ModuleChoices{
 }
 export function presentationFor(key:string){
  const s=solutions.find(s=>s.id===key);if(!s)throw Error('Unknown module.');
- let preview:'site'|'account'|'loyalty'|'customers'|'crm'|'orders'|'kitchen'|'articles'|'measurement'|'voice'|'booking'|'editor'|'path'='path';
+ let preview:'site'|'account'|'loyalty'|'customers'|'crm'|'orders'|'kitchen'|'articles'|'measurement'|'voice'|'booking'|'menu'|'pickup'|'editor'|'path'='path';
  if(key==='website')preview='site';
  if(key==='visual-editor')preview='editor';
- if(['restaurant-menu','accessibility','table-reservations','pickup-delivery'].includes(key))preview='booking';
- if(['customer-portal','payments'].includes(key))preview='account';
+ if(key==='table-reservations')preview='booking';
+ if(key==='restaurant-menu')preview='menu';
+ if(key==='pickup-delivery')preview='pickup';
+ if(key==='customer-portal')preview='account';
  if(key==='loyalty')preview='loyalty';if(['crm','customer-retention'].includes(key))preview='customers';if(['email-marketing','sms-marketing'].includes(key))preview='crm';
  if(['content-program','multilingual'].includes(key))preview='articles';
  if(['analytics','monitoring','local-seo','keyword-research','public-research'].includes(key))preview='measurement';
  if(['voice-receptionist','web-chat','back-office-ai','campaign-ai','workflow-automation','human-handoff'].includes(key))preview='voice';
- const actual=['account','loyalty','customers','crm','orders','kitchen','booking','editor'].includes(preview);
- return {...s,preview,label:actual?'Actual client UI · isolated sample data':preview==='site'?'Actual website design · read-only':preview==='articles'?'Content examples · Lithuanian & English':preview==='measurement'?'Measurement walkthrough · no account connected':preview==='voice'?'Integration approaches · not connected':'Implementation path · individual scope review',route:preview==='editor'?'/admin?tab=visual':preview==='booking'?'/#meniu → /#rezervacija':preview==='account'?'/mano':actual?'/admin':preview==='articles'?'/straipsniai':'',boundary:actual?'Components from the existing client project. Sample edits stay in this isolated frame; real accounts, payments and messages are disabled.':'An explanatory reference, not an active integration, published article or measured business result.'};
+ const actual=['account','loyalty','customers','crm','orders','kitchen','booking','menu','pickup','editor'].includes(preview);
+ return {...s,preview,label:actual?'Actual client UI · isolated sample data':preview==='site'?'Actual website design · read-only':preview==='articles'?'Content examples · Lithuanian & English':preview==='measurement'?'Measurement walkthrough · no account connected':preview==='voice'?'Integration approaches · not connected':'Implementation path · individual scope review',route:preview==='editor'?'Visual editor':preview==='booking'?'Table request + selected dishes':preview==='menu'?'Phone menu categories':preview==='pickup'?'Pickup checkout':preview==='account'?'/mano':actual?'Selected module only':preview==='articles'?'/straipsniai':'',boundary:actual?'Components from the existing client project. Sample edits stay in this isolated frame; real accounts, payments and messages are disabled.':'An explanatory reference, not an active integration, published article or measured business result.'};
 }
 export const categoryFirst:Record<string,string>={website:'website',visibility:'public-research',sales:'crm',messaging:'voice-receptionist',commerce:'pickup-delivery',members:'loyalty',team:'staff-planning',automation:'analytics',care:'monitoring'};
 export function visibleModuleOffers(offers:WelcomeOffer[],category:string,query:string,page:number){const list=offers.filter(o=>!o.bundle&&solutions.find(s=>s.id===o.key)?.group===category&&(!query||[o.name,o.description].join(' ').toLowerCase().includes(query.toLowerCase()))).sort((a,b)=>Number(b.key===categoryFirst[category])-Number(a.key===categoryFirst[category]));const safe=Math.min(Math.max(0,page),Math.max(0,Math.ceil(list.length/4)-1));return {total:list.length,page:safe,pages:Math.max(1,Math.ceil(list.length/4)),rows:list.slice(safe*4,safe*4+4)};}

@@ -18,6 +18,19 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Guided delivery, Broader kit and isolated previews — 26 October 2026
+
+Baseline: Site source `39a1806dcc32bdf27ac59d073ae8894715d9a1ce`, matching GitHub PR head `e788ee14321b30637e7c278988eb90b56f8f9f86`, tree `e97d02c92495bcead2f0633f3292f95a11c8b345`.
+
+- Full recursive Node battery: **774 total, 772 passed, zero failed, two existing historical-fixture skips**.
+- Focused presentation, kit, module and real controlled D1 intake checks: **32 passed, zero failed**. Server rendering verifies a delivery/support opening page with collapsed exploration and no iframe, both complete contract languages, identical four delivery windows/payment figures, and guidance before any selected-module preview mounts.
+- The kit proposal is **€2,499**, with **€1,249.50 + €1,249.50** payments. All 23 existing complete/partial foundation IDs are captured in the immutable intake snapshot. Complete foundations cannot be charged twice beside the kit; partial areas retain an explicit extension review. Saved offer prices and accepted historical agreements are preserved.
+- TypeScript and Worker production build: **PASS**, repeated by the source packager for the final guide-first source. The final build verifies default.fetch, hosting and 28 RSC assets.
+- Documentation graph: **PASS**, 38 Markdown files, 113 local links, 217 canonical test files. Source inventories are explicitly re-frozen for this operation.
+- Generated preview: **zero original brand-phrase matches and zero direct window.location.assign calls**; 68 original pinned source hashes remain recorded. No admin sidebar, sibling-module selector or automatic kitchen navigation. Native link navigation is suppressed and programmatic navigation produces a local notice. Booking completion stays in an in-memory receipt. Original client archives, migrations, adapters, Scout and read-only client assets remain unchanged.
+
+Managed preview again failed its health timeout while starting Vite/Workerd; `sites-preview status` reported stopped. Browser/mobile appearance and authenticated interaction are **not newly verified**. Controlled rendering and source/network checks are not browser certification. No provider, real client order, payment, offer activation, customer notification or audience expansion was performed. Existing CI startup, collector, runtime parity, restore and live-client acceptance gates remain open; all 112 planned application stress cases remain not-run.
+
 ## Alma-only review map and design polish — 26 October 2026
 
 Baseline: GitHub PR source `d3346239e5b9ecaf5c1c8c412449fcb1536ea15d`, matching Site source `0d864601878a92a9168541c7ed21ffcf689d47c3`, tree `acaa5ad7c38794262b7ef3a808219692475e8138`. Existing nine categories, 61 solution IDs, offer prices and terms are preserved.

@@ -5,8 +5,9 @@
   "scope": "Actual client React components; synthetic in-memory data; no backend, real login, payment, notification or campaign calls.",
   "networkPolicy": "connect-src none; sandbox allow-scripts without same-origin",
   "presentationAdaptations": [
+    "Presentation branding and sample content use Broader kit; original source hashes and archives are preserved.",
     "CRM explanation requires consent and suppression-list review; no marketing adapter is active.",
-    "Reservation completion switches to the synthetic staff dashboard instead of navigating to a real account.",
+    "All programmatic page navigation is blocked. Each preview stays on its selected module. Reservation completion shows an in-place synthetic receipt, with no suite navigation.",
     "Visual editor, CMS drafts, media and AI configuration use synthetic responses only. Nested preview frames are limited to about: srcdoc."
   ],
   "uiSources": {
@@ -79,6 +80,6 @@
     "src/lib/theme-css.ts": "bf0d81ee2677ba3a54c0b25f9b464f3f0297eec8964576db85aa298e07d4af03",
     "src/lib/visitor.ts": "4a12fd6245a3d82ae4a093582881fb6c751f87964e774d8a8e464a66e124cac7"
   },
-  "scriptSha256": "GwXjt7GNOiIRsExFirCMn+YzE9pcsDhUG3hOXgiFvG0=",
-  "htmlSha256": "b192876b4bfda3c423316a70d0330a0af095b1a72a4475ee0c0d39913b924b94"
+  "scriptSha256": "qVdtwKPw3yo9WWYFCjbBd2I8JaxWjuZwtO7076JpYR4=",
+  "htmlSha256": "71b2fe014be04a732928d949c24dd9c0082a66499a503bbb74008fa41ca0184c"
 }
