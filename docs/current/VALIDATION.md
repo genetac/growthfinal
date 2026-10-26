@@ -48,6 +48,19 @@ The lower test count removes the same 17 duplicated entry executions; no canonic
 
 These checks used the local Linux runtime. They do not claim a Windows installation, a fresh network dependency installation, a real browser journey, live external providers or production acceptance.
 
+## Service presentation and admin checks — 26 October 2026
+
+Current scope: public catalog entry, service-draft handoff, workspace navigation, administrator-only configuration projection and saved setup-review receipts. Two new behavior test files and explicit public-entry authorization assertions were added. The prior landing-redirect assertion was updated to the requested service entry while retaining protected workspace/auth/billing checks.
+
+- Final focused checks: 16 passed, zero failed. Actual route tests use controlled D1 and verify scoped persistence, no external requests, secret omission, foreign-business rejection and viewer/business-restricted-admin denial. A confirmed business fixture is supplied; these tests do not certify live identity discovery.
+- Broad Node battery: 737 tests, 735 passed, zero failed, two existing historical-fixture skips.
+- The standalone dossier/client-plan rendering and export checks passed: 21 tests, zero failed. The shared handoff stays independent of Next routing so standalone dossier exports remain portable.
+- TypeScript and changed-code ESLint: PASS. Worker build and RSC/hosting artifact checks: PASS.
+- Browser preview: desktop public entry, service tabs, module-to-detail navigation, voice future status, selection tray and empty-search recovery observed. The preview denies private workspace routes without verified identity. No full authenticated research-to-saved-client-plan journey or mobile browser certification is claimed.
+- No new migrations, client-runtime changes, Scout capability changes or external-provider executions. The current 112 planned acceptance scenarios remain not-run. Existing CI startup failure and live provider/client/restore gates remain open.
+
+The machine-readable [interface receipt](SERVICE-EXPERIENCE-VERIFICATION.json) records the scope. Source manifests are explicitly refreshed for the intentional interface/admin update. Historical cleanup counts above are not claims that every later UI source remains byte-identical.
+
 ## Unified plan v3 artifact checks
 
 The current planning update is based on source commit0e4bce8d883fb639619c3e6815e795897032940f and the supplied review/addendum. It changes planning documents, proposed JSON and the artifact validator, with no application/runtime/test implementation change.

@@ -4,6 +4,7 @@ import { WorkspaceFrame } from "./ui/workspace-frame";
 import { UnifiedDossier } from "./unified-dossier";
 import { WorkspaceIcon as Icon } from "./ui/workspace-icon";
 import { ResearchWorkspace } from "./research/research-workspace";
+import {ServiceIntentNotice} from "./dossier/service-intent";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   commercialLeadSummary,
@@ -94,6 +95,7 @@ export function CommercialWorkspace() {
   const visibleLeads = leads.filter(lead=>[lead.name,lead.category,lead.market].join(' ').toLowerCase().includes(businessFilter.toLowerCase()));
   if(!initialized)return <WorkspaceFrame active="leads"><section className="dw-loading"><h2>Opening your workspace</h2><p>Loading saved businesses and research…</p></section></WorkspaceFrame>;
   return <WorkspaceFrame active={view} businesses={leads.map(lead=>({id:lead.businessId,name:lead.name}))} selectedBusinessId={selectedBusinessId} pending={researchSummary.pending} running={researchSummary.running} onNavigate={navigate} onOpenBusiness={loadDossier}>
+      <ServiceIntentNotice/>
       {error&&<div className="cui-messages"><div className="cui-message error" role="alert"><strong>Needs attention</strong><span>{error}</span></div></div>}
       {view==='leads'&&<><section className="gw-page-heading"><div><p className="cui-eyebrow">YOUR BUSINESS WORKSPACE</p><h1>Clarity starts with the right business.</h1><p>Saved research, opportunities and the next step — together.</p></div><button className="cui-primary" onClick={()=>navigate('scan')}><Icon name="plus" size={16}/>New research</button></section>
       <section className="cui-view"><div className="cui-summary-grid"><article><span>Businesses</span><strong>{summary.total}</strong></article><article><span>Research ready</span><strong>{summary.researchReady}</strong></article><article><span>High priority</span><strong>{summary.hot}</strong></article><article><span>Warm opportunities</span><strong>{summary.warm}</strong></article><article><span>Need research</span><strong>{summary.incomplete}</strong></article></div>

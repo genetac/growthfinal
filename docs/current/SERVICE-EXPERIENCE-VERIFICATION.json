@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-26",
+  "sourceBaseline": "080b8b9f3d8fbc2040dc1ebed9646461459eab1f",
+  "scope": "service presentation, explicit draft handoff and administrator configuration reviews",
+  "sourceHashes": {
+    "app/page.tsx": "9da1aadd5d08fc00355e850f105eddbb58aaa1229b730edec35dabec5e124a91",
+    "app/layout.tsx": "3dee289c8867437eddbd2dbfc6a938261b90e767131997a7338cf8338618e4e8",
+    "app/commercial-workspace.tsx": "ea766e21311cca28806dcecef00d7a9fa8a8062ea3b773eceda7416b6d855674",
+    "app/ui/workspace-frame.tsx": "33e7eb88ac97e89ed61b25bb3a439f0e96317a80db51ed9d12dce63833f37e6b",
+    "app/dossier/client-plan-panel.tsx": "8a451a8b018fdf9928202e7dad4c19d57d7f2eb30acdab42b5492c4693acb2f3",
+    "app/dossier/service-intent.tsx": "4388af44fe6463ba8c645765dc3600345e5f79cdd53f091dcf1be80d066c91a1",
+    "app/services/service-experience.tsx": "cf26c689249ea3522e7e8128b5bd7ede33149f2dbac45a694b92588e1978a576",
+    "app/services/module-map.tsx": "beb40ff2560a9d0c8fc1cf6773fa05086047db85cc151680342c243b6cee97a5",
+    "app/services/services.css": "ffedccc081a01320ab0194b7d1da082497eb590fcce52782ae3eca0bd26dfa97",
+    "app/admin/page.tsx": "730786890d8f7bd31fa3299c9679685e4f2d095188e125072563954f71bc6492",
+    "app/admin/system-console.tsx": "f1f4771493f71692c20d804fca193d1e63e10513d875386e55c3e9c841dd23c0",
+    "app/api/system-readiness/route.ts": "c8ee0899ff0250584ccbb5ca677985caf20686cdce09bc4e2430f951db390317",
+    "lib/service-experience.ts": "660d9ef69df4051af5921495566942ab6d0cbf8cbdfd756cb5fd293722847080",
+    "lib/system-readiness.ts": "f94e60e6bd1999cdcf86acfed21d63af47120d22ae9285afb0daae9eaf5b0aed",
+    "lib/request-auth-policy.ts": "7c523af67aedfa6e004c955a82f91b84068e8556660bc55fac33eb50dd32b908"
+  },
+  "focusedTests": {
+    "passed": 16,
+    "failed": 0,
+    "evidenceLevel": "controlled D1 and pure service tests"
+  },
+  "broadRegression": {
+    "status": "PASS",
+    "total": 737,
+    "passed": 735,
+    "failed": 0,
+    "skipped": 2,
+    "skips": "Existing unavailable historical bootstrap fixtures; no invented replacements."
+  },
+  "typecheck": "PASS",
+  "changedCodeLint": "PASS",
+  "build": "PASS: Worker default.fetch, hosting manifest and 32 emitted RSC browser assets verified",
+  "browser": {
+    "desktopEntryAndServiceInteractions": "observed",
+    "authenticatedAdminJourney": "not-certified-in-preview",
+    "mobile": "not-certified"
+  },
+  "executedExternalProviderActions": 0,
+  "voiceIntegrated": false,
+  "clientSitesDeployed": false,
+  "planned112ApplicationAcceptanceScenariosExecuted": 0,
+  "limits": [
+    "configuration is not live automation certification",
+    "existing hosted CI startup_failure",
+    "collector repairs remain open",
+    "Node/PHP sources need actual host/client acceptance",
+    "no new live research, payments, campaigns, calls or customer deployment"
+  ],
+  "standaloneDossierChecks": {
+    "passed": 21,
+    "failed": 0,
+    "evidenceLevel": "controlled standalone rendering, client-plan/export and source-access checks"
+  },
+  "sourceInventory": {
+    "baselineFileCount": 1413,
+    "protectedSourceFilesCompared": 113,
+    "protectedHashMismatches": 0,
+    "domains": [
+      "database and migrations",
+      "Scout",
+      "client download packages",
+      "collector",
+      "public-web service"
+    ]
+  },
+  "documentationCheck": {
+    "status": "PASS",
+    "markdownFiles": 38,
+    "verifiedLocalLinks": 103,
+    "canonicalTestFiles": 212
+  },
+  "proposedPlanArtifactCheck": {
+    "status": "ARTIFACT_CONSISTENCY_PASS",
+    "sourcePointerCheckExecuted": false,
+    "negativeArtifactProbesRejected": 24,
+    "productStressTestsExecuted": 0
+  }
+}

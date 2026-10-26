@@ -4,14 +4,17 @@ import test from "node:test";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("routes the product entry into the protected unified workspace", async () => {
+test("presents services first and preserves the protected unified workspace", async () => {
   const [landing, appPage, auth, billing] = await Promise.all([
     read("app/page.tsx"),
     read("app/app/page.tsx"),
     read("app/chatgpt-auth.ts"),
     read("lib/billing.ts"),
   ]);
-  assert.match(landing, /redirect\("\/app\?view=scan"\)/);
+  assert.match(landing, /ServiceExperience/);
+  const services = await read('app/services/service-experience.tsx');
+  assert.match(services, /href="\/app\?view=scan"/);
+  assert.match(services, /href="\/admin"/);
   assert.doesNotMatch(landing, /dangerouslySetInnerHTML/);
   assert.match(appPage, /GROWTH_OS_REQUIRE_AUTH/);
   assert.match(appPage, /chatGPTSignInPath\("\/app"\)/);

@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-25T21:28:32.572Z",
-  "fileCount": 1411,
+  "generatedAt": "2026-10-26T00:28:41.383Z",
+  "fileCount": 1423,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "planning-update",
-    "reason": "Merge supplied addendum into unified plan v3; add current-source reconciliation and commercial-readiness gates; runtime and regression implementations unchanged"
+    "operation": "service-admin-interface",
+    "reason": "Add shared-catalog service presentation and scoped administrator setup reviews; preserve client runtimes and source/approval boundaries"
   },
   "files": [
     {
@@ -239,6 +239,16 @@
       "path": "WINDOWS_START_HERE.md",
       "size": 2491,
       "sha256": "3a1a757bbb226e84617600c57dbff328014c95fc3a39b082fef00cd83dd6f9ba"
+    },
+    {
+      "path": "app/admin/page.tsx",
+      "size": 519,
+      "sha256": "730786890d8f7bd31fa3299c9679685e4f2d095188e125072563954f71bc6492"
+    },
+    {
+      "path": "app/admin/system-console.tsx",
+      "size": 12338,
+      "sha256": "f1f4771493f71692c20d804fca193d1e63e10513d875386e55c3e9c841dd23c0"
     },
     {
       "path": "app/agency-god-mode.tsx",
@@ -846,6 +856,11 @@
       "sha256": "001095eb0d75a32d51ba37b9bd9539f52073d6443aa35eecf766f8e326a60b03"
     },
     {
+      "path": "app/api/system-readiness/route.ts",
+      "size": 3583,
+      "sha256": "c8ee0899ff0250584ccbb5ca677985caf20686cdce09bc4e2430f951db390317"
+    },
+    {
       "path": "app/api/team/accept/route.ts",
       "size": 498,
       "sha256": "f4db7221d94e66f283a82f183dcb8d8f84b2c4ee4daf7ae71ee1088d586eb5c2"
@@ -1022,8 +1037,8 @@
     },
     {
       "path": "app/commercial-workspace.tsx",
-      "size": 8833,
-      "sha256": "3b7fac160212955758a4d6ad468de1df5c02c4f96a426ea5a4658498f722b13c"
+      "size": 8924,
+      "sha256": "ea766e21311cca28806dcecef00d7a9fa8a8062ea3b773eceda7416b6d855674"
     },
     {
       "path": "app/dossier/[token]/client-dossier-review.tsx",
@@ -1057,8 +1072,8 @@
     },
     {
       "path": "app/dossier/client-plan-panel.tsx",
-      "size": 5159,
-      "sha256": "491a54290d0bc372871f4c385bd914a204a89c3110904d601f0d898d65accd25"
+      "size": 5462,
+      "sha256": "8a451a8b018fdf9928202e7dad4c19d57d7f2eb30acdab42b5492c4693acb2f3"
     },
     {
       "path": "app/dossier/client-project-panel.tsx",
@@ -1079,6 +1094,11 @@
       "path": "app/dossier/measurement-collection.tsx",
       "size": 2721,
       "sha256": "918ddfb44d03ec0bc93bcdf6146384f20026282c926c17391bd8c5190106d8a6"
+    },
+    {
+      "path": "app/dossier/service-intent.tsx",
+      "size": 2255,
+      "sha256": "4388af44fe6463ba8c645765dc3600345e5f79cdd53f091dcf1be80d066c91a1"
     },
     {
       "path": "app/dossier/solution-library.tsx",
@@ -1147,8 +1167,8 @@
     },
     {
       "path": "app/layout.tsx",
-      "size": 1116,
-      "sha256": "3013df4c606ffbe682aca3c389c89801de80562f44fe7546a045a52d063094eb"
+      "size": 1150,
+      "sha256": "3dee289c8867437eddbd2dbfc6a938261b90e767131997a7338cf8338618e4e8"
     },
     {
       "path": "app/managed-client-onboarding.tsx",
@@ -1187,8 +1207,8 @@
     },
     {
       "path": "app/page.tsx",
-      "size": 110,
-      "sha256": "443e357c5dfd82cf22693c95407068bd6c4835aff91155eac8b052a3e0fceda1"
+      "size": 317,
+      "sha256": "9da1aadd5d08fc00355e850f105eddbb58aaa1229b730edec35dabec5e124a91"
     },
     {
       "path": "app/privacy/page.tsx",
@@ -1236,6 +1256,21 @@
       "sha256": "dd26076591a63d8ea3134ada818b2bd65db0f6165684fcc1be2fa640bf4b22c4"
     },
     {
+      "path": "app/services/module-map.tsx",
+      "size": 1946,
+      "sha256": "beb40ff2560a9d0c8fc1cf6773fa05086047db85cc151680342c243b6cee97a5"
+    },
+    {
+      "path": "app/services/service-experience.tsx",
+      "size": 9896,
+      "sha256": "cf26c689249ea3522e7e8128b5bd7ede33149f2dbac45a694b92588e1978a576"
+    },
+    {
+      "path": "app/services/services.css",
+      "size": 25899,
+      "sha256": "ffedccc081a01320ab0194b7d1da082497eb590fcce52782ae3eca0bd26dfa97"
+    },
+    {
       "path": "app/settings/api-recovery.tsx",
       "size": 3760,
       "sha256": "ddff81f104ab336290783af51a09542e951174efab428258c9d2a14a266d1c4f"
@@ -1262,8 +1297,8 @@
     },
     {
       "path": "app/ui/workspace-frame.tsx",
-      "size": 3529,
-      "sha256": "8b0392a332589033389ced12b4b336552a7558737fa5d2896095f9fffaa9a1e1"
+      "size": 3812,
+      "sha256": "33e7eb88ac97e89ed61b25bb3a439f0e96317a80db51ed9d12dce63833f37e6b"
     },
     {
       "path": "app/ui/workspace-icon.tsx",
@@ -1732,8 +1767,8 @@
     },
     {
       "path": "docs/current/ALL-IN-ONE-IMPLEMENTATION.md",
-      "size": 9740,
-      "sha256": "965d538139a8e5bed2d589fe184d6da37cb59bc70c349e429daf616217dbe2d3"
+      "size": 12083,
+      "sha256": "56bdb91f5520c2a06858b7137b1b641ac7823df0703f066890be231ebd105ab3"
     },
     {
       "path": "docs/current/ALMA-BACKEND-INVENTORY-2026-10-22.json",
@@ -1852,13 +1887,18 @@
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 5501,
-      "sha256": "e36ca2169960632809a570eddcfc578f4585c19c111ec49a27daa1fb84ddb61a"
+      "size": 6919,
+      "sha256": "ca3de1ec59ddf4a6e64ded84cdc700acc4cea53b9a22f8d8aba622aee3860fa2"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
-      "size": 1712,
-      "sha256": "bfaa1958d9cb789d82ea3368f8fa72ead786c77252b7cc4aaa2b0d63c3b19d10"
+      "size": 2499,
+      "sha256": "6104513d4320c05908a9118d9c7a0d0d12be94671c616020283a28c4315c8871"
+    },
+    {
+      "path": "docs/current/SERVICE-EXPERIENCE-VERIFICATION.json",
+      "size": 3658,
+      "sha256": "7f1204d1fe32c6644ebdcf88f86fc06ed0ca10990f6303ddb32cc6ab90860e32"
     },
     {
       "path": "docs/current/SOLUTIONS-VERIFICATION.json",
@@ -1867,8 +1907,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 6435,
-      "sha256": "18ac323beadca09c854c1777de83d30c3750b2460c8f99e68fb7e3a226e35d9e"
+      "size": 8454,
+      "sha256": "0422f1c88d4449edcdd223389b8af30319f9e41b4226ab47019d54b73497bd0e"
     },
     {
       "path": "docs/current/images/growth-os-ai-final-2026-10-22.jpg",
@@ -1922,8 +1962,8 @@
     },
     {
       "path": "docs/current/integration-plan-v2/artifact-validation-result.json",
-      "size": 1368,
-      "sha256": "b586fcc4db116edbf28133ce8e1ac8d51ef25f3f016231b8746d3dbb29c3630d"
+      "size": 1369,
+      "sha256": "839ec6859d13187333c60fd3a78e82a39f421a8c1879e6ad35907b5df33fe36c"
     },
     {
       "path": "docs/current/integration-plan-v2/baseline-Growth-OS-Integration-Blueprint.proposed.json",
@@ -3732,8 +3772,8 @@
     },
     {
       "path": "lib/request-auth-policy.ts",
-      "size": 2797,
-      "sha256": "443ac1119124ae475a1f9cdafb5b0af0ed690b5f6595e2affb226e1d3c759182"
+      "size": 2946,
+      "sha256": "7c523af67aedfa6e004c955a82f91b84068e8556660bc55fac33eb50dd32b908"
     },
     {
       "path": "lib/request-boundary.ts",
@@ -3831,6 +3871,11 @@
       "sha256": "73a0eb59ef1d38ebcfd2bd926c44fdb0d1098f9e3d41062709c2f493885a30fe"
     },
     {
+      "path": "lib/service-experience.ts",
+      "size": 3148,
+      "sha256": "660d9ef69df4051af5921495566942ab6d0cbf8cbdfd756cb5fd293722847080"
+    },
+    {
       "path": "lib/settings-presentation.ts",
       "size": 904,
       "sha256": "e99c5094f7ed0bf0aa4b341b18f01da125f6172870e12b4761f894ede2a79152"
@@ -3874,6 +3919,11 @@
       "path": "lib/standalone-discovery.ts",
       "size": 10586,
       "sha256": "8024e56c75e52acadc7182c95674f3de520c4a82ff8601bbbebc3d3c88c96696"
+    },
+    {
+      "path": "lib/system-readiness.ts",
+      "size": 4810,
+      "sha256": "f94e60e6bd1999cdcf86acfed21d63af47120d22ae9285afb0daae9eaf5b0aed"
     },
     {
       "path": "lib/team.ts",
@@ -6182,8 +6232,8 @@
     },
     {
       "path": "tests/commercial-unification.test.mjs",
-      "size": 3405,
-      "sha256": "a075ceb872e7b347ea9cb048e438fdd9315353e1b53ee51a137fff12784f34b2"
+      "size": 3567,
+      "sha256": "d97b94972ea44ae61f9c85ee88eb064cbbfb98f8cd8879d471486fdbdb4dd690"
     },
     {
       "path": "tests/company-workflow-continue-resume-v9554.test.js",
@@ -6907,8 +6957,8 @@
     },
     {
       "path": "tests/request-auth-policy.test.mjs",
-      "size": 1835,
-      "sha256": "c89ccb2b84a609e7ebf86ee8f89c4a6b6f2b2e6d0bc095e6af29a524dac44a4b"
+      "size": 2216,
+      "sha256": "41c1498de9c9ac381f3b3c9b7a512cf5edc8df9f2198a6372da59ad0bf985451"
     },
     {
       "path": "tests/research-cockpit.test.mjs",
@@ -6951,6 +7001,11 @@
       "sha256": "3e3e78142fc71bfd2056747206fd29495845818c11b70ada7c804871dabc05d4"
     },
     {
+      "path": "tests/service-experience.test.mjs",
+      "size": 3812,
+      "sha256": "6d6cf576e9e05273a260873673be66e55993fd52bde69e7ce66e7eb5d05e9975"
+    },
+    {
       "path": "tests/solution-catalog.test.mjs",
       "size": 7860,
       "sha256": "64f03697208beceea86138b24b17a5057d3467d31696d1235d17d7a9bb3e3c04"
@@ -6974,6 +7029,11 @@
       "path": "tests/support/cloudflare-worker-loader.mjs",
       "size": 315,
       "sha256": "f391186808853cdbd176b986ce1bc8daa6684f255a4e70265bc7a012baf2c863"
+    },
+    {
+      "path": "tests/system-readiness-api.test.mjs",
+      "size": 4238,
+      "sha256": "b7a4f10d4a2920c3e61ff0cd149e6b4b10cb3294a08e84104ce49d3bf18f7565"
     },
     {
       "path": "tests/unified-dossier-api.test.mjs",

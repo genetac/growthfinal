@@ -85,3 +85,16 @@ Official provider references checked on 25 October 2026:
 - n8n webhooks: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook
 
 These are scoped provider options and implementation paths. No external account was connected and no campaign, email, SMS, call, payment or deployment to a client's business was executed during this release work.
+
+## Service presentation and administration — 26 October 2026
+
+The current entry is a visual service presentation at /. It uses the same 61-area solution catalog as dossier/client plans. Four chapters, a selectable module map, outcome/acceptance details and a selection tray lead to research rather than creating a second CRM or quote authority.
+
+- Service selections are known IDs only, up to 24, normalized/deduplicated and bounded to 24 hours in browser session storage. They are suggestions until an operator explicitly applies them to the named business and saves its existing revision. Import preserves existing selections and refuses overflow; shared draft-change events keep the workspace notice current.
+- /admin reads actual saved configuration and exact business-scoped connection-check history. Configuration and old connection checks never certify a complete automation. Changed configuration, stale/future dates and unrelated-business checks cannot produce a current-check indication. Provider error messages and secrets are not forwarded.
+- GET /api/system-readiness returns a scoped projection, not the full private workspace snapshot. POST accepts review-setup only, enforces origin/body/identity/permission boundaries, and saves a structured configuration-only activity event. It makes zero external requests and never executes workflow IDs supplied by a caller.
+- The admin links to existing provider test/configuration screens. Those tests are explicit, separately scoped and may incur provider usage; loading this page does not start them. Node/PHP source support and source-package downloads retain their actual limitations.
+- Voice has a checklist for agent/transport, approved knowledge, authenticated tools, first-interaction disclosure/privacy and real-world acceptance. No voice adapter is enabled. Industry/API projects remain implementation work.
+- Only GET/HEAD / gains the public catalog policy. Admin, app, settings and operational APIs retain workspace authorization; the existing Sites audience is preserved. The landing reads no private workspace data.
+
+No Alma Chaab deployment, new live integration, provider action or guaranteed client outcome is represented by these interface changes. Collector/source policy repairs and full business-to-client delivery acceptance remain in the current unified plan.

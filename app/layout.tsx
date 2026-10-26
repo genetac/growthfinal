@@ -6,6 +6,7 @@ import "./research/research.css";
 import "./workspace-design.css";
 import "./client-presentation.css";
 import "./client-packages.css";
+import "./services/services.css";
 import { WorkspaceNavigation } from './workspace-navigation';
 
 const geistSans = Geist({

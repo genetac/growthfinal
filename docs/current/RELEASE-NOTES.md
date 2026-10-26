@@ -15,3 +15,9 @@ This preserves the existing Growth OS agency layer and the existing Growth OS Ag
 The [unified plan v2](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md) supersedes the earlier roadmaps. Its eight workflows remain disabled proposals, with 84 unexecuted application acceptance scenarios.
 
 [VALIDATION.md](VALIDATION.md) records current commands, cleanup results and the distinction between local controlled tests, browser/runtime acceptance, live providers and production. Unresolved technical/launch findings remain in the [backend review](BACKEND-VISUAL-ALIGNMENT.md), rather than being discarded with superseded build reports.
+
+## Service presentation and administrator console — 26 October 2026
+
+Root entry now explains connected services with a shared-catalog module map and selected plan draft. Confirmed business dossiers retain authority through explicit apply/save. /admin exposes actual setup, scoped check history, dependencies, runtime support and voice preparation. Setup review is administrator-only and records configuration evidence without running providers or automations. Only the static catalog root is public at the application policy layer; workspace access and the existing private Site audience are preserved.
+
+Voice/industry projects remain planned, and current Node/PHP sources still require client-specific launch acceptance. See current VALIDATION.md for executed checks and open gates.

@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 25 October 2026. Repository: **genetac/growthfinal**, private, `main`.
+Updated: 26 October 2026. Repository: **genetac/growthfinal**, private, `main`.
 
 ## Baseline and priorities
 
@@ -23,6 +23,14 @@ Do not load every verification report or every versioned contract into context. 
 rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
 The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. Current Python stealth/error rendering fallback and robots-error allow were observed, not fixed by the planning update. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+
+## Current interface and administration foundation
+
+The root route now presents the shared service catalog visually before research. Four service chapters and a module map explain the offer; selections become a bounded 24-hour browser draft, then require explicit application and the existing versioned save in a confirmed business dossier. Existing quote/service prices remain authoritative; the reference image's prices are not copied.
+
+The /admin console exposes workspace configuration, scoped provider-check history, service dependencies, acceptance criteria and Node/PHP source-support differences. GET/POST /api/system-readiness require workspace-wide approve permission; viewers and business-restricted administrators are denied. Review setup writes a configuration-only activity receipt. It does not run scans, providers, automations, messages or calls. Public GET/HEAD / serves catalog data without workspace identity; other workspace/admin routes retain authentication.
+
+Voice remains planned with an integration checklist, not an active agent. Runtime kits remain rc15 sources, not newly launched client websites. Current results and limitations are in [validation](VALIDATION.md) and [the service-interface receipt](SERVICE-EXPERIENCE-VERIFICATION.json). All 112 proposed acceptance scenarios and W0 collector repairs remain separate open work. The existing hosted Site keeps its owner-private audience.
 
 ## Next implementation
 
