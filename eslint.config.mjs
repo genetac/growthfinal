@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "scout/dist/**",
     // Client overlays are typechecked inside their generated runtime kits.
     "client-runtime-adapters/overlays/**",
+    // The engagement preview compiles against an installed Node kit.
+    "presentation-demos/engagement-preview/**",
   ]),
   {
     files: [

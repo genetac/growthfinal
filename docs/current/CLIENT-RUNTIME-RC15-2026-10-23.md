@@ -137,3 +137,19 @@ The growth3 Node and Getspace kits are the working copy. The original Alma Chaab
 - **Decoupling backlog:** wrong-way dependencies, dependencies the backbone catalogue does not declare, and static host imports, each with a proposed fix.
 
 The 27 October measurement: ordering site + menu + pickup ships 21 of 25 connectors. Core reaches into business, content and email through `settings.ts`/`schema.ts`; reservations and rating refresh have no files of their own (the checkout and core settings hold them). The backlog lists 62 items: 22 wrong-way, 18 undeclared and 22 host static imports. These are static source observations. They do not certify that a connector builds, installs or runs on its own.
+
+## Node adapter 4: loyalty and CRM for any business type — 27 October 2026
+
+Work now targets the **Node 24** client first. `scripts/upgrade-client-kits.py` builds `Alma-Chaab-Node-v1.12.0-rc.15-growth4.zip` (adapter 4). The Getspace and Render kits stay on adapter 3 and are kept byte-for-byte; the script rebuilds only kits at the newest adapter version. The download catalogue points Node at growth4.
+
+What changed, all as overlays in `client-runtime-adapters/overlays/node`:
+
+- `src/lib/engagement.ts` — pure model: 12 business types (restaurant, beauty, fitness, retail, services, trades, health, accommodation, education, events, non-profit, general) and six activity types (purchase, booking, visit, completed job, membership renewal, referral). Each business type has editable earning rules (points per €, fixed points, stamps), segment thresholds (regular / at risk / lapsed) and LT/EN wording. Healthcare starts with incentives off and explains why. Saved settings in the original format are read as the restaurant preset with the same purchase rate.
+- `src/lib/loyalty.ts` — `awardForActivity` for any activity; `awardForOrder` is now a purchase and keeps the order id as its ledger key, so existing balances and duplicate protection are unchanged. Voucher prefix, welcome note and messages come from settings, not "Alma".
+- `src/lib/customer-activity.ts` — the `CustomerActivity` table (created on first use; no migration, seed unchanged) for staff- or integration-recorded activity. A reference makes a record idempotent, and the loyalty award for it is idempotent too.
+- `src/lib/customers.ts` and `src/lib/crm.ts` — profiles merge orders and activities. Segments follow the business type. Win-back counts every activity type and defaults to the type's "at risk" days. The marketing-email block is unchanged.
+- Admin: the loyalty tab adds business type, language, names, a per-activity rule table and segment thresholds. The customers tab adds "Registruoti kliento veiklą" (`POST /api/admin/customers`, customers permission) with per-type counts and a full history. The win-back tab adds a title and the preset defaults. `/mano` shows the owner's program, points and stamp names.
+
+PHP parity is open: Getspace still earns only from restaurant orders. `client-backbone.ts` therefore marks loyalty and CRM restaurant-only on PHP only (`restaurantOnly:'php'`), and loyalty no longer declares a dependency on pickup.
+
+`presentation-demos/build-engagement-preview.mjs --kit <installed kit> --out <file>` bundles the real admin components into one static page. The server is replaced by an in-memory stand-in built from the same pure modules, for previews.

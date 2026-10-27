@@ -43,9 +43,9 @@ export async function awardLoyaltyFor(orderId: string) {
     const award = await awardForOrder(order);
     if (award && award.points > 0) {
       sendPushToUser(order.userId, {
-        title: `＋ ${award.points} lojalumo taškų ✓`,
-        body: `Užsakymas #${order.number} — jau turite taškų prizams /mano puslapyje.`,
-        tag: "alma-loyalty",
+        title: `＋ ${award.points} ${cfg.pointsLabel} ✓`,
+        body: cfg.language === "en" ? `Order #${order.number} — your ${cfg.programName} balance is on /mano.` : `Užsakymas #${order.number} — „${cfg.programName}“ likutį matote /mano puslapyje.`,
+        tag: "loyalty",
         url: "/mano",
       }).catch(() => {});
     }

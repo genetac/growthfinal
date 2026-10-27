@@ -3,8 +3,8 @@
  "generatedFrom": {
   "release": "1.12.0-rc.15",
   "node": {
-   "kit": "Alma-Chaab-Node-v1.12.0-rc.15-growth3.zip",
-   "sha256": "2964d686a2e8d7f59585628358cff00b47bef76c75f8683cfcdecfcdaab78c5d",
+   "kit": "Alma-Chaab-Node-v1.12.0-rc.15-growth4.zip",
+   "sha256": "e915ffedd9ae03e0523cb9e71842de7a8be32e136f44b06fdb4692aee23da27f",
    "upstream": "almachaab-website-v1.12.0-rc.15.zip"
   },
   "php": {
@@ -2712,9 +2712,9 @@
      },
      {
       "path": "src/components/site/AccountClient.tsx",
-      "sha256": "4d63f841a27fe529cf9175f09563106c5c65eda55c55349857858abd7dd50670",
+      "sha256": "c310d54fa35733259724a4c20505004ac542375cd27669e0cde08422cbdf389f",
       "upstreamSha256": "4d63f841a27fe529cf9175f09563106c5c65eda55c55349857858abd7dd50670",
-      "override": false,
+      "override": true,
       "clientSpecific": true
      },
      {
@@ -3261,7 +3261,7 @@
      },
      {
       "path": "src/lib/fulfill.ts",
-      "sha256": "5248432e42230b139648af97e7c3facecac8dc5f396065dac5c3292d22ff3802",
+      "sha256": "465502ddcc5965496150790fad0b5e535ee51048a293b9cc4582bd43a1f9670a",
       "upstreamSha256": "dcffc6f687c4dce0de5bfa580977f14282ae2b288c9a5952fa256931bdbd8f77",
       "override": true,
       "clientSpecific": false
@@ -3940,25 +3940,25 @@
    "catalog": [
     "loyalty"
    ],
-   "note": "",
+   "note": "Node adapter 4: earns from purchases, bookings, visits, jobs, memberships and referrals, with business-type presets.",
    "declared": [
     "accounts",
-    "pickup"
+    "push"
    ],
    "node": {
     "files": [
      {
       "path": "src/app/api/admin/loyalty/route.ts",
-      "sha256": "2fc601e07bf27d55b5fc5d2c3ba493c283e40160c7298533cb7126322dde36e6",
+      "sha256": "f4489e105c6457eee2a1ee163d7dc6b180bb084f272ff7434dbf4ce7e2dd2b4a",
       "upstreamSha256": "2fc601e07bf27d55b5fc5d2c3ba493c283e40160c7298533cb7126322dde36e6",
-      "override": false,
+      "override": true,
       "clientSpecific": false
      },
      {
       "path": "src/app/api/me/loyalty/route.ts",
-      "sha256": "a9867d660fab999a72bb166b44563cca60c2c7536c9dc69a09fc431ddc3faf88",
+      "sha256": "32c30c72888e7259e2f3ae51670f789494f900f5c2a4b3bd7fa0141b72ee1c33",
       "upstreamSha256": "a9867d660fab999a72bb166b44563cca60c2c7536c9dc69a09fc431ddc3faf88",
-      "override": false,
+      "override": true,
       "clientSpecific": false
      },
      {
@@ -3969,11 +3969,18 @@
       "clientSpecific": false
      },
      {
+      "path": "src/lib/engagement.ts",
+      "sha256": "c39cc05158b09a75d10615cf7e718ef8225b9414ad3c608b8d4d7bf9f260f73e",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
       "path": "src/lib/loyalty.ts",
-      "sha256": "1081b196c7a8e9dc19b9e17af0f24a9da5ac8b414c10eba537909a56d3d06133",
+      "sha256": "f7f4e17849d85a2864e8c4dfb4721865a7b2f08a0c776508169ed017b7173045",
       "upstreamSha256": "6cad6957a81c2a3ef2fb4ffd484c0972f6ae3617714ed1757033022621bb6182",
       "override": true,
-      "clientSpecific": true
+      "clientSpecific": false
      }
     ],
     "routes": [
@@ -4094,7 +4101,7 @@
   },
   {
    "id": "crm",
-   "title": "Dormant-customer follow-up",
+   "title": "Customers, segments & win-back",
    "layer": 4,
    "host": false,
    "structural": false,
@@ -4102,7 +4109,7 @@
     "crm",
     "customer-retention"
    ],
-   "note": "",
+   "note": "Node adapter 4: profiles from orders and recorded activities for any business type; segments and win-back follow the business type.",
    "declared": [
     "loyalty",
     "push"
@@ -4111,44 +4118,58 @@
     "files": [
      {
       "path": "src/app/api/admin/crm/winback/route.ts",
-      "sha256": "05d2b9937bef52cb6c0176d22f0f8eaee2d5f18db891b357d8675f283df97fd7",
+      "sha256": "c809ca77ee865a157db01fdc719c041e69985a96360992666dd67d235601fe87",
       "upstreamSha256": "05d2b9937bef52cb6c0176d22f0f8eaee2d5f18db891b357d8675f283df97fd7",
-      "override": false,
+      "override": true,
       "clientSpecific": false
      },
      {
       "path": "src/app/api/admin/customers/route.ts",
-      "sha256": "878aa7685a3168ab8c5dec4c1274a8aac4cf1422a54c15bb6f0e723cc56723f2",
+      "sha256": "0e0718235cea693cf4e71f63cf350b66cd45c7e03fd81660f3515c2134eff19f",
       "upstreamSha256": "878aa7685a3168ab8c5dec4c1274a8aac4cf1422a54c15bb6f0e723cc56723f2",
-      "override": false,
+      "override": true,
       "clientSpecific": false
      },
      {
       "path": "src/app/api/cron/winback/route.ts",
-      "sha256": "c818004295ff4971d6dcba3bc81e31038cb01d1220c99f188d90b3b84b68a0fe",
+      "sha256": "227b3db1c7bfe1ff11494ae21d043ed56845360c66fa87534a77ea9472ee92ee",
       "upstreamSha256": "c818004295ff4971d6dcba3bc81e31038cb01d1220c99f188d90b3b84b68a0fe",
-      "override": false,
-      "clientSpecific": true
+      "override": true,
+      "clientSpecific": false
      },
      {
       "path": "src/components/admin/CustomersTab.tsx",
-      "sha256": "29446941c2ef2704e0ccc453513e0a1f7ae50a23233433a8dd7057b0a261a8bc",
+      "sha256": "f56bf1d6a698154b113489f1b9b560e5dc9215345f169cb2c769ee2a8851fe28",
       "upstreamSha256": "29446941c2ef2704e0ccc453513e0a1f7ae50a23233433a8dd7057b0a261a8bc",
-      "override": false,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/engagement.css",
+      "sha256": "6fc77dba2e9346db157d0ef779cbb23f34beb8bb729c09c3651096444ba2a21e",
+      "upstreamSha256": null,
+      "override": true,
       "clientSpecific": false
      },
      {
       "path": "src/lib/crm.ts",
-      "sha256": "647a49645b793a382f2fadc4cce0fc18ac9542822821eee77aadd5320b20fdb6",
+      "sha256": "dee44bfb4d4946a241e9b44d84c2dc3424dd19df91baea2276a2dc8338439471",
       "upstreamSha256": "647a49645b793a382f2fadc4cce0fc18ac9542822821eee77aadd5320b20fdb6",
-      "override": false,
-      "clientSpecific": true
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/customer-activity.ts",
+      "sha256": "b45c3561339cbced9fbce6621b2a688c88ead109233deb9a749a4d0b9340b64a",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
      },
      {
       "path": "src/lib/customers.ts",
-      "sha256": "31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb",
+      "sha256": "a3ba587232db7e46584e1270bb214ef942edffefc3cd239a6b70ac3aaa09b416",
       "upstreamSha256": "31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb",
-      "override": false,
+      "override": true,
       "clientSpecific": false
      }
     ],
@@ -4245,12 +4266,20 @@
      "id": "loyalty",
      "kind": "code",
      "runtimes": [
+      "node",
       "php"
      ],
      "evidence": [
       "LoyaltyApi::cron → Loyalty",
       "LoyaltyApi::winbackGet → Loyalty",
-      "LoyaltyApi::winbackPost → Loyalty"
+      "LoyaltyApi::winbackPost → Loyalty",
+      "src/app/api/admin/customers/route.ts → src/lib/engagement.ts",
+      "src/app/api/admin/customers/route.ts → src/lib/loyalty.ts",
+      "src/components/admin/CustomersTab.tsx → src/lib/engagement.ts",
+      "src/lib/crm.ts → src/lib/loyalty.ts",
+      "src/lib/customer-activity.ts → src/lib/engagement.ts",
+      "src/lib/customer-activity.ts → src/lib/loyalty.ts",
+      "src/lib/customers.ts → src/lib/engagement.ts"
      ]
     },
     {
@@ -4808,9 +4837,9 @@
      },
      {
       "path": "src/components/admin/EnterpriseTabs.tsx",
-      "sha256": "9388b297be855e8e1d86cd519665dea544ca0c108edb142da2cd500d99435644",
+      "sha256": "4e4ea430f707ca1b7e3a2186979dd745c551c26022ffd28bc628f7efd69386ec",
       "upstreamSha256": "9388b297be855e8e1d86cd519665dea544ca0c108edb142da2cd500d99435644",
-      "override": false,
+      "override": true,
       "clientSpecific": true
      },
      {
@@ -4931,7 +4960,8 @@
       "node"
      ],
      "evidence": [
-      "src/components/admin/AdminApp.tsx → src/components/admin/CustomersTab.tsx"
+      "src/components/admin/AdminApp.tsx → src/components/admin/CustomersTab.tsx",
+      "src/components/admin/EnterpriseTabs.tsx → src/components/admin/engagement.css"
      ]
     },
     {

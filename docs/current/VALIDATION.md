@@ -251,3 +251,24 @@ The generator was run against the growth3 kits plus the original rc.15 Node and 
 The full recursive run under Node 22.23.4 gave **855 results: 851 passed, 2 failed, 2 existing skips**. Both failures are outside this change. `client-runtime-packages` stops because the kit setup wizard requires Node 24. `arch001-save-state-behavior` is a timing-sensitive extension scheduler assertion: it failed under full-suite load and passed 4 of 4 isolated runs. Treat neither as resolved.
 
 The local dev server was run in loopback local mode with the Google Fonts import stubbed (the sandbox blocks that host; the stub was not committed). Playwright screenshots of `/admin?view=connectors` covered all four views at 1600px and the map at 390px. A real directory selection of a modified Getspace copy produced the expected per-connector list. The page's D1 "no such table" banner came from the unmigrated local database. This is not an authenticated hosted-admin, Windows or assistive-technology acceptance. No kit archive, client site, provider or deployment was changed.
+
+## Test retirement, Node 24 and Node adapter 4 — 27 October 2026
+
+Run on Node 24.22.1. Before retirement, `client-runtime-packages` passed 4/4 on Node 24. The `arch001-save-state` race was reproduced in 12 of 36 loaded runs; with the deterministic gate fix it failed 0 of 48. Both were then retired with the rest of the baseline. TypeScript passes; ESLint shows 0 errors (warnings pre-existing); the CI read-only audit passes; `verify-client-kits.py` and schema conformance pass; `verify:docs` passes.
+
+New pair `generic-engagement`: 8/8. A deliberate break of the at-risk rule failed 1 test and was reverted. The `kit-connectors` pair and the retained security suites pass: 30/30 active results.
+
+The growth4 kit was installed in the sandbox and checked with its own `tsc` (clean), ESLint on the changed files (0 errors) and a production `next build`. Because the sandbox cannot download Prisma engines, the running copy used Prisma's libSQL driver adapter; that change is sandbox-only and not in the kit.
+
+Live API checks against its SQLite database:
+- legacy restaurant config read unchanged;
+- beauty preset;
+- appointment: +10 points, +1 stamp; the same reference retried credits nothing;
+- €22.50 purchase: +22;
+- phone-only walk-in 70 days ago: "at risk";
+- invalid kind or contact rejected in Lithuanian; anonymous requests 401;
+- `/mano` shows the configured names; voucher `STUDIO-…`;
+- win-back defaults to 45 days and the email block holds;
+- `awardForOrder` €31.40: 31 points, credited once under the order-id key.
+
+Screenshots covered the loyalty, customers, win-back and /mano views. Getspace/Render kits are byte-identical to the committed adapter 3 files. Not covered: the PHP runtime, a hosted deployment, real push delivery, Windows.

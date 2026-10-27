@@ -175,6 +175,21 @@
           "path": "tests/pairs/kit-connectors/boundaries.test.mjs"
         }
       ]
+    },
+    {
+      "id": "generic-engagement",
+      "purpose": "Loyalty and customer profiles work for any business type: activity-based earning, presets, segments, idempotent references, legacy restaurant settings unchanged.",
+      "status": "active",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/generic-engagement/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/generic-engagement/boundaries.test.mjs"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Measure the Broader kit connectors from the current growth3 Node and Getspace kits.
+// Measure the Broader kit connectors from the latest Node and Getspace kits in the registry.
 // Usage: node --experimental-strip-types scripts/generate-kit-connectors.mjs
 //          [--node-source almachaab-website-v1.12.0-rc.15.zip] [--php-source almachaab-getspace-upload-v1.12.0-rc.15.zip] [--check]
 // The optional upstream archives (verified against the registry hashes) let the
