@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-27T07:19:03.020Z",
-  "fileCount": 1489,
+  "generatedAt": "2026-10-27T08:08:31.922Z",
+  "fileCount": 1497,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "module-journey-audit-and-navigation",
-    "reason": "Per-module five-stage audits, completion roadmap, precise scope navigation and proposed workflow views; preserve prices, accepted scope, runtimes and migrations"
+    "operation": "module-refactor-plan-levels-and-transfer-ledger",
+    "reason": "Focused module browsing, five proposed plan levels, bounded new-plan contracts and business-bound evidence; preserve accepted snapshots, client runtimes and migrations"
   },
   "files": [
     {
@@ -256,9 +256,19 @@
       "sha256": "750459e69edf70788a707296b2f44dc17704992a622381904ce1db5533048bf6"
     },
     {
+      "path": "app/admin/module-evidence-panel.tsx",
+      "size": 7203,
+      "sha256": "2025e6ea3fb0577aa131665d73eeae97b7318419f56668f6ad016a5242e596bd"
+    },
+    {
       "path": "app/admin/module-implementation-library.tsx",
-      "size": 2369,
-      "sha256": "e607beb61490c9ebecffd1074dc8097734f894df45d5d9df4ad37a827fdcb593"
+      "size": 2664,
+      "sha256": "88db32c0e1b05d336b630a232a44123170559cede306626fbf05282be94aa541"
+    },
+    {
+      "path": "app/admin/module-transfer-overview.tsx",
+      "size": 1803,
+      "sha256": "a400e37f73b3131ea1082b40590af42662561d8c8cdc1d177720a441a15f609f"
     },
     {
       "path": "app/admin/page.tsx",
@@ -272,8 +282,8 @@
     },
     {
       "path": "app/admin/project-workspace.tsx",
-      "size": 37033,
-      "sha256": "be0561238da18e865c31d53ac5180c10fe2903a1cdb6c7eae52624d6d8b4d6c3"
+      "size": 38553,
+      "sha256": "d94d0c1059fd359afa4710b54a365d59efd4747187828c65dee173afdd7b3142"
     },
     {
       "path": "app/admin/system-console.tsx",
@@ -1057,8 +1067,8 @@
     },
     {
       "path": "app/client-plan/[token]/client-plan-order.tsx",
-      "size": 6801,
-      "sha256": "cd6cfe2104cab5496a01c85e8df429270e32e22c1182bd96f5bdfa6376fd7ce2"
+      "size": 6840,
+      "sha256": "465a18c424c2b2f3380eec80ed0cc61ae9dfec581636b0350c2a8cd06122f563"
     },
     {
       "path": "app/client-plan/[token]/page.tsx",
@@ -1127,8 +1137,8 @@
     },
     {
       "path": "app/dossier/client-plan-experience.tsx",
-      "size": 9220,
-      "sha256": "aa80c15210dd580766c5e8d69c772843ae024487958974ed5161743764ab3c60"
+      "size": 9219,
+      "sha256": "afbe6957e0a9f31ca1bd2493be6cb9180f2a1ab6cb8cb88b8b354e8ddfc50fa2"
     },
     {
       "path": "app/dossier/client-plan-panel.tsx",
@@ -1162,8 +1172,8 @@
     },
     {
       "path": "app/dossier/solution-library.tsx",
-      "size": 6006,
-      "sha256": "6d7b806e7ec7a86dd302b17439249e45f8994fd84431ab256be25f85ef3ac0df"
+      "size": 6051,
+      "sha256": "920a8109b9ec9aad56d0506d590b2ca158e971957d45c9161d1fe3f85d233ea4"
     },
     {
       "path": "app/dossier/use-client-selection.ts",
@@ -1227,8 +1237,8 @@
     },
     {
       "path": "app/layout.tsx",
-      "size": 1374,
-      "sha256": "0916b122d1e4174504952568b6b126628bb0ed9e4f0a38b44c045fee14590b6a"
+      "size": 1413,
+      "sha256": "3f4ff897de22226cb4b5e4afb9b14d1a3efa692f34c5c592e8e528a190f08ef8"
     },
     {
       "path": "app/managed-client-onboarding.tsx",
@@ -1417,13 +1427,13 @@
     },
     {
       "path": "app/welcome/module-explorer.tsx",
-      "size": 20425,
-      "sha256": "5a57b857875192878e7a0ae8b3f35ba3469657b8f81376fe30f3a76c2e974cd8"
+      "size": 21360,
+      "sha256": "628aee204a2cf0b98ca4d49aa0747159297874109b90715cc64852b3be0a81a8"
     },
     {
       "path": "app/welcome/module-scope-explanation.tsx",
-      "size": 7658,
-      "sha256": "cca982f0e75f13a55972cfbbac8771df1250384ee521a307c328d0f9da6db7bb"
+      "size": 8724,
+      "sha256": "8a039e87ee2992d87b5c87da9b84969d98bb508b15f51ee1af835edcdd6ffa9e"
     },
     {
       "path": "app/welcome/module-scope.css",
@@ -1436,9 +1446,19 @@
       "sha256": "a098a1c1ccde795696b7816aa7cf64e7d45b2319ac90b69682d854363ec97fcc"
     },
     {
+      "path": "app/welcome/plan-catalogue.css",
+      "size": 4973,
+      "sha256": "9b9b4a41500f5018dc49721c539976db6f9294d7598d819797b51589f93bfa0c"
+    },
+    {
+      "path": "app/welcome/plan-catalogue.tsx",
+      "size": 6283,
+      "sha256": "12b6bd535b80db76c0d10783d00a18e7a9014ffd3681b3b8243ad824491d8ebb"
+    },
+    {
       "path": "app/welcome/welcome-experience.tsx",
-      "size": 22994,
-      "sha256": "d0c5ba3d66d3fbf4c058c09338703f5b3eba691675fb1e8be6530b0460a80697"
+      "size": 23485,
+      "sha256": "9c04e071f7fe34460230f9178446d07a2e03b319ec6c4e04f8b96aeb0ca501a6"
     },
     {
       "path": "app/welcome/welcome.css",
@@ -2017,23 +2037,23 @@
     },
     {
       "path": "docs/current/MODULE-AUDIT.json",
-      "size": 1091760,
-      "sha256": "a09604bfb443d96c9f015ec46232bea92a49907f5efc8642ea92359abb0d0001"
+      "size": 1589614,
+      "sha256": "6a9d71c8f3625d058ab39c7afa60b46c6c9505348293f8f2a2ef63bf112e6917"
     },
     {
       "path": "docs/current/MODULE-AUDIT.md",
-      "size": 585350,
-      "sha256": "5d20bda08592d72dd790f387252563e186e8d23e3235121710c0d408dacc4e06"
+      "size": 648016,
+      "sha256": "e0384cb41c5d0da09a3f639a0395ee6a8d12474590da45a95257a9c90958a685"
     },
     {
       "path": "docs/current/MODULE-EXPLORER-VERIFICATION.json",
-      "size": 16628,
-      "sha256": "5617d4b6183375d27c1383ad535587a536422a3c233666a096dcc355a172b0ff"
+      "size": 18221,
+      "sha256": "4ab7f03bd210d3326c61dd2d8afd4fe863eb7414f643e2ff074748e2b2684e6f"
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 21566,
-      "sha256": "cf221840066bc59c18f4cfa6020992178e8611f649cffcef96261a661f8cf81c"
+      "size": 25302,
+      "sha256": "51be798499fa866299324ad02270a67919c5157a06934f0cd6db23d52d2352be"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -2052,8 +2072,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 28235,
-      "sha256": "0fc37b419a742577f540f97fddd2379e16492d51ffb8a3a69c72d28a327dc928"
+      "size": 31290,
+      "sha256": "b482025789f5e82fe4b63e0dfea254771cb301fe8e664f2791b63468515cb3d8"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -3247,13 +3267,13 @@
     },
     {
       "path": "lib/client-plan-html.ts",
-      "size": 8872,
-      "sha256": "c2b09d09898fe42f4e7e3336aa2b9a1843891576806ce48259e68623e8c3e697"
+      "size": 9156,
+      "sha256": "aa1e0340cd705ba4945d2c9e46d854b01788ee21599e8df9a8513b0643863c91"
     },
     {
       "path": "lib/client-plan-storage.ts",
-      "size": 5773,
-      "sha256": "66227177d2a5b6100c1d40e57bd7c0d6f6d5c1775448e2e5af600ec5fe84f1c2"
+      "size": 5811,
+      "sha256": "abbeed9230061938650a0f20ef9a3c4378cafb5f2608e1e4fa2f0e831c522fd6"
     },
     {
       "path": "lib/client-plan-style.ts",
@@ -3262,8 +3282,8 @@
     },
     {
       "path": "lib/client-plan.ts",
-      "size": 4215,
-      "sha256": "dbc27f1cd89b0aac9cd15ffdfe6289ad52d15f9efc2dd90edf7349f7eb72f23f"
+      "size": 4270,
+      "sha256": "f361c5a91e18c2a5a3b2ccbd381aed15c871e5ac6ac9265f5c81d56da1900ce6"
     },
     {
       "path": "lib/client-presentation-storage.ts",
@@ -3786,9 +3806,24 @@
       "sha256": "38722b802aadff9a3c40739b9042bb03ca07a6fb55359c4e64a0cb28e8bd136d"
     },
     {
+      "path": "lib/module-adapter-contract.ts",
+      "size": 2258,
+      "sha256": "7275a8f987caca5a290cf2701878090bf5a95eb3b3493ce2ff2c795fb1f5ad2a"
+    },
+    {
+      "path": "lib/module-contract.ts",
+      "size": 3412,
+      "sha256": "4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b"
+    },
+    {
+      "path": "lib/module-delivery-evidence.ts",
+      "size": 5805,
+      "sha256": "285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846"
+    },
+    {
       "path": "lib/module-delivery-scopes.ts",
-      "size": 66140,
-      "sha256": "b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602"
+      "size": 66167,
+      "sha256": "96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0"
     },
     {
       "path": "lib/module-navigation.ts",
@@ -3812,8 +3847,8 @@
     },
     {
       "path": "lib/module-review.ts",
-      "size": 14385,
-      "sha256": "e390d75a4a8b370df085df0ca228825392b29ebc7b164b1a32cd04192cd715e0"
+      "size": 14875,
+      "sha256": "20147a2b461a847c7da6595034fd87e504f532d459fa27b68ef36016f2417bf8"
     },
     {
       "path": "lib/module-scope-units.json",
@@ -3927,8 +3962,8 @@
     },
     {
       "path": "lib/project-operations.ts",
-      "size": 34450,
-      "sha256": "e3eb1d482d7c1caf9fbde9b4544972b6359cebf7299286d8f024f40f980a616a"
+      "size": 37007,
+      "sha256": "9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed"
     },
     {
       "path": "lib/project-zip-audit.ts",
@@ -4217,13 +4252,13 @@
     },
     {
       "path": "lib/welcome-catalog.ts",
-      "size": 14538,
-      "sha256": "85b94a006942d1eb0075134f7c018429b6525e6f364fa9b3723b0ddc359208a0"
+      "size": 16307,
+      "sha256": "d3b4ba6eef9814ebf2bb3b208d4607e3c10cebec4986c51f8a364395882ff126"
     },
     {
       "path": "lib/welcome-intake.ts",
-      "size": 25692,
-      "sha256": "9585b57324f4e4de464652d2384372ccc7fbd8f561144648266e95f445c10a88"
+      "size": 25867,
+      "sha256": "771b9cafb49864c73481f4d5c155c45d5757a42b3d25072d01c11c3e05429c60"
     },
     {
       "path": "lib/wordpress-action-preparation.ts",
@@ -5637,8 +5672,8 @@
     },
     {
       "path": "scripts/audit-module-journey.mjs",
-      "size": 12682,
-      "sha256": "308752bcb8d4d8fe82773b9b043f2a310d2a32552f6adc5b6b2feef733887e0e"
+      "size": 17432,
+      "sha256": "2db9d68671e31860e0bd9e8b482e3149247bd0d16a40c8b51d9060ff949de5f5"
     },
     {
       "path": "scripts/audit-readonly.mjs",
@@ -6422,8 +6457,8 @@
     },
     {
       "path": "tests/client-plan-experience.test.mjs",
-      "size": 17585,
-      "sha256": "6e9125bff9880aeaf5d90980a226dcba523fea567f805ca9e0ce97d66ba453e8"
+      "size": 17586,
+      "sha256": "c6133d527f0f5f088a830c2840fc7c6fc075c562e9cf98ab195c80013e66b0ee"
     },
     {
       "path": "tests/client-presentation.test.mjs",
@@ -7242,13 +7277,18 @@
     },
     {
       "path": "tests/module-audit.test.mjs",
-      "size": 3790,
-      "sha256": "0dd240a5726470b06689a3608b03aedd143c3954c84a98f7ae483df0c4ad1be6"
+      "size": 3789,
+      "sha256": "731f1cbc7ee8beb99e121af3b80c4c8d73c6b8b0b07112fb55a89a0f0a0f6ff3"
     },
     {
       "path": "tests/module-presentation.test.mjs",
       "size": 8871,
       "sha256": "9103b52ce3ccdb1ede31aa53a5ed0624125bf57d2a52328d278d3f676763b81f"
+    },
+    {
+      "path": "tests/module-refactor.test.mjs",
+      "size": 7043,
+      "sha256": "59cec7b8e752a480cc2c957181de9d86c12f2bacd03841b4a5b0059aa5bfa4b0"
     },
     {
       "path": "tests/package.json",
@@ -7257,8 +7297,8 @@
     },
     {
       "path": "tests/project-operations.test.mjs",
-      "size": 20209,
-      "sha256": "ea91887bf8489768375a01766f5c5cab7a91e092791cb56049b9fdfafb45cf31"
+      "size": 23021,
+      "sha256": "8e4cd3111f0b7b256d5a17f20bc73b85d70d001a395c53c2b97b245e32c788e6"
     },
     {
       "path": "tests/provider-budget-reservation.test.mjs",
@@ -7358,7 +7398,7 @@
     {
       "path": "tests/welcome-journey.test.mjs",
       "size": 19224,
-      "sha256": "62314e8f68bb30d830ce9e25a71d05c4c3bc5a20643b8e1b2e5a1f50faf69a06"
+      "sha256": "7d22b1d4c5108ad31e593a2316cc6d3dad30fc5e301843154b8be0f481100d6f"
     },
     {
       "path": "tests/welcome-presentation.test.mjs",

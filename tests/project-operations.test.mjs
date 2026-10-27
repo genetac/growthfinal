@@ -83,3 +83,16 @@ test('calendar and truth rules distinguish promises, inbox unknowns and actual r
 });
 
 after(async()=>{if(process.env.GROWTH_OS_UI_FIXTURE)writeFileSync(process.env.GROWTH_OS_UI_FIXTURE,JSON.stringify(await ops.getProjectOperationsState(req(key)),null,2));});
+
+test('typed module evidence persists idempotently and gates client approval on the exact build',async()=>{
+ const {moduleContract}=await import('../lib/module-contract.ts');const c=moduleContract('website'),q={moduleId:'website',runtime:'node',build:'controlled-build-1',configuration:'controlled-config-1',system:'controlled-client-staging',capacityReference:'Scope/capacity receipt',isolationReference:'Confirmed identity and permission receipt',recoveryReference:'Recovery receipt'};
+ await assert.rejects(()=>command('module-qualification',{...q,moduleId:'member-mobile'}),/preset evidence/);
+ const qualification=await command('module-qualification',q);assert.ok(qualification.project.moduleEvidence.find(r=>r.moduleId==='website').qualificationCurrent);
+ const check=async(row,patch={},id='operations:'+crypto.randomUUID())=>command('module-check',{...q,checkId:row.id,contractVersion:c.version,scopeVersion:c.scopeVersion,result:'passed',kind:'intended-runtime',actual:'Controlled test of persisted intended-runtime report',observedAt:new Date(Date.now()-60000).toISOString(),sourceReference:'Controlled fixture receipt',failureOwner:ownerEmail,...patch},id);
+ await assert.rejects(()=>command('module-client-acceptance',{moduleId:'website',acceptedAt:new Date(Date.now()-30000).toISOString(),clientReference:'Fixture approval',note:'Fixture boundaries'}),/every intended-runtime check/);
+ for(const row of c.checks)await check(row,{kind:'controlled'});assert.equal((await detail()).moduleEvidence.find(r=>r.moduleId==='website').readyForClientReview,false);
+ for(const row of c.checks)await check(row);assert.equal((await detail()).moduleEvidence.find(r=>r.moduleId==='website').readyForClientReview,true);
+ const accepted={moduleId:'website',acceptedAt:new Date(Date.now()-30000).toISOString(),clientReference:'Controlled approval fixture',note:'Controlled persistence test; not live client acceptance'},id='operations:typed-approval-idempotent';const first=await command('module-client-acceptance',accepted,id);const retry=await command('module-client-acceptance',accepted,id);assert.equal(first.eventId,retry.eventId);assert.equal(retry.duplicate,true);assert.equal(retry.project.moduleEvidence.find(r=>r.moduleId==='website').clientAccepted,true);
+ await check(c.checks[0],{result:'failed',exceptions:'Controlled regression'});assert.equal((await detail()).moduleEvidence.find(r=>r.moduleId==='website').clientAccepted,false);assert.equal((await command('module-client-acceptance',accepted,id)).duplicate,true);
+ await command('module-qualification',{...q,build:'controlled-build-2'});const state=(await detail()).moduleEvidence.find(r=>r.moduleId==='website');assert.equal(state.readyForClientReview,false);assert.ok(state.staleRecords>0);assert.ok(state.checks.every(r=>r.state==='not-run'));
+});

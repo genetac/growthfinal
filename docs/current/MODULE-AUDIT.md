@@ -1,6 +1,6 @@
 # Module journey audit and completion roadmap
 
-27 October 2026 · review 2026-10-27.2. Baseline source: `9bc53ea9c4156cfb2e4812a1b1aa96a7489f8c7d`.
+27 October 2026 · review 2026-10-27.3. Baseline source: `2c55741c7f721d1767c72ec3ebcfa194677c8864`.
 
 Catalogue-wide source and journey audit: 61 modules and five explanation stages each. Proposed workflows and acceptance cases describe the target. Entry-point indexing and shared tests do not certify full code coverage, a live client/provider, physical devices or whole-platform security.
 
@@ -17,7 +17,7 @@ Catalogue-wide source and journey audit: 61 modules and five explanation stages 
 | Related foundation sample | 3 |
 | Configuration walkthrough | 2 |
 
-43 finite guides still use generic build-step wording. Their inputs and units exist, but the module-specific workflows/build gaps below must become exact screen/field and service procedures.
+0 guides retain the old generic fallback wording. Every module now has an individual workflow, authority, next build and critical failure case. Exact screen/field implementation and delivered service procedures still require evidence.
 
 ## Findings and immediate corrections
 
@@ -26,22 +26,22 @@ Catalogue-wide source and journey audit: 61 modules and five explanation stages 
 | NAV-01 · P0 | fixed | **Service links left the reader at the old scroll position.** Cross-service selection clears the old search, focuses and scrolls the new heading and stores a validated module/view URL. Back/forward and reduced-motion behavior are checked separately. | `app/welcome/module-explorer.tsx`, `lib/module-navigation.ts` |
 | A11Y-01 · P0 | fixed | **Explanation tabs lacked a full keyboard and relationship contract.** Tabs gain roving focus, arrow/Home/End keys, controls/labelled-by references and 44px targets. Representative assistive-technology acceptance remains open. | `app/welcome/module-explorer.tsx`, `app/welcome/module-explorer.css` |
 | PREVIEW-01 · P1 | clarified | **Three previews show a foundation rather than the whole selected module.** CRM/retention show customer profiles; marketing shows the dormant-customer foundation with real sending blocked. Full pipeline, rule builder and campaigns still need exact task previews. | `lib/module-presentation.ts`, `presentation-demos/entry.jsx` |
-| GUIDE-01 · P1 | open | **43 guides still inherit generic implementation steps.** The 16 partial areas and two research services have individual plans. The other 43 have finite units and specific inputs but share generic implementation wording. Use each module’s target workflow, missing build and critical case in this audit to replace it. | `lib/module-delivery-scopes.ts`, `lib/module-review-blueprints.ts` |
-| CONTRACT-01 · P1 | open | **Different surfaces still derive their scope from different fields.** Welcome/admin delivery specifications are richer than legacy catalogue needs and acceptance. Unify dossier, quote, welcome and exports through one bounded contract while preserving historical snapshots. | `lib/solution-catalog.ts`, `lib/module-delivery-scopes.ts`, `lib/solution-plan.ts`, `lib/client-presentation.ts` |
+| GUIDE-01 · P1 | improved | **All guides now use module-specific workflow and build work.** The 43 generic fallbacks were replaced with individual target workflow, data authority, next build and critical case. Exact task fields/screens and actual delivery still require client-specific implementation. | `lib/module-delivery-scopes.ts`, `lib/module-review-blueprints.ts` |
+| CONTRACT-01 · P1 | foundation implemented | **Shared bounded contract for new presentations and snapshots.** Welcome/admin, new dossier/client-plan/export scope and new intake/module briefs share the finite delivery contract. Historical saved shares and accepted quotes remain immutable. Provider execution contracts are separate. | `lib/solution-catalog.ts`, `lib/module-delivery-scopes.ts`, `lib/solution-plan.ts`, `lib/client-presentation.ts` |
 | CONNECTION-01 · P1 | open | **A proposed flow is not an executable adapter contract.** Each selected operational flow needs typed fields, provider/version/scopes, source authority, event keys, retries, uncertain outcomes, cost limits and a failure owner tied to a real adapter. | `lib/project-operations.ts`, `lib/client-backbone.ts`, `app/welcome/module-scope-explanation.tsx` |
 | PRESET-01 · P1 | open | **Three configuration units assume an unevidenced preset.** Field service, check-in and member mobile describe an existing board/flow/app shell without a full implementation in their declared source. Confirm a compatible working preset or quote new development before activation. | `lib/module-scope-units.json`, `lib/solution-catalog.ts` |
-| VERIFY-01 · P1 | open | **A checklist or free-text acceptance reference is not an executed module result.** Add per-check expected/actual result, build/runtime, actor/date, provider/source receipt, unresolved exceptions and recheck conditions. Client acceptance remains separate. | `lib/project-operations.ts`, `app/admin/project-workspace.tsx` |
+| VERIFY-01 · P1 | ledger implemented; execution open | **Typed module evidence and separate client approval.** Project events retain expected/actual results, build/configuration/runtime, actor/date, receipts, exceptions and recheck dates. Qualified current context gates client review; controlled/old/failed evidence cannot establish current client acceptance. Real module/provider execution remains open. | `lib/project-operations.ts`, `app/admin/project-workspace.tsx` |
 | RETENTION-01 · P1 | open | **Gated win-back push still needs durable campaign delivery/replay handling.** The Node CRM source directly sends push and catches recipient failures; this does not establish transactional-outbox campaign semantics. Marketing email is blocked in Node/PHP. Keep the pilot gated and implement recipient receipts, suppression and reconciliation before expansion. | `public/client-kits/registry.json`, `lib/alma-kit-capabilities.ts` |
 | RUNTIME-01 · P1 | open | **Restaurant source is not a completed generic client delivery.** Generic branding/public journeys, PHP gateway/social/SSE/rating gaps, intended-host scheduling, dependency review, real providers and restore acceptance remain open. Existing client archives stay unchanged. | `lib/client-backbone.ts`, `lib/client-project-builder.ts`, `docs/current/BACKEND-VISUAL-ALIGNMENT.md` |
-| HOME-01 · P2 | planned | **The broader first-page layout needs a focused service workspace.** Preserve delivery/support and the LT/EN agreement first. Use compact outcome/deliverable/inclusion/preview-type cards and a focused module workspace with a visible category/return path. | `app/welcome/delivery-overview.tsx`, `app/welcome/module-explorer.tsx` |
+| HOME-01 · P2 | implemented; browser checks recorded separately | **Focused capability workspace and five plan levels.** Delivery/support and LT/EN agreement remain first. Compact module choices precede the focused service workspace; category/list browsing stays in place while dependency links focus the target. Five proposed plan levels include a five-stage Broader kit representation. | `app/welcome/delivery-overview.tsx`, `app/welcome/module-explorer.tsx` |
 
-## First-page refactoring proposal
+## Implemented first-page structure and remaining task previews
 
 Keep Delivery & support first, followed by the Lithuanian/English 30-day agreement. Exploration stays collapsed until requested. Use compact cards: one outcome, one finite deliverable, its price/inclusion relationship and an honest preview-type chip. Open a service at its own named heading in a focused workspace with a visible category/return action. Keep all five explanations consistent and keyboard-accessible.
 
 Selection guide explains fit, deliverable, inputs, limits and responsibility. Preview module demonstrates the exact task or labels the foundation/prototype. What connects identifies people, event/data flow, authority, states and failure ownership. Kit coverage names included code/service work, missing build and conditional prerequisites. How we verify records expected/actual evidence and unresolved cases, with client acceptance separate.
 
-The heading/filter/navigation fix, keyboard tabs, truthful foundation labels and proposed workflow cards are implemented here. The broader first-page layout, contract unification, missing adapters and evidence-backed test ledger remain planned.
+Capability family and module-list choices preserve the browsing position; dependency links scroll and focus the target heading. The focused workspace, five plan levels, Broader kit plan presentation, shared new-plan contract and typed project evidence ledger are implemented. Exact task previews, real adapters, intended-host/provider execution, automatic care and client acceptance remain open.
 
 ```mermaid
 flowchart TD
@@ -60,14 +60,14 @@ flowchart TD
 
 State: **implemented in this audit**.
 
-- Move a service link to its own heading; clear stale filters and preserve module/view back navigation.
+- Keep category/list browsing in place; move dependency links to their target heading, clear stale filters and preserve module/view back navigation.
 - Add keyboard tabs and label related-foundation samples.
 
 **Exit gate:** Direct links, related links, filtered lists, cross-category jumps, back/forward and keyboard behavior pass browser checks.
 
 ### R1 · One bounded module contract
 
-State: **planned**.
+State: **shared projection implemented; qualification evidence open**.
 
 - Use one finite inputs/deliverables/exclusions/dependencies/checks projection across welcome, dossier, quotes, exports and admin.
 - Gate configuration pricing on supported-preset and delivery-capacity evidence; preserve immutable accepted snapshots.
@@ -76,7 +76,7 @@ State: **planned**.
 
 ### R2 · Visual first-page index and focused module view
 
-State: **proposed design**.
+State: **implemented layout; exact-task preview backlog open**.
 
 - Keep Delivery & support → Lithuanian/English agreement → collapsed guided categories.
 - Use compact cards, visible module heading, return-to-category action and the same five explanation tabs.
@@ -106,13 +106,105 @@ State: **planned**.
 
 ### R5 · Evidence-backed acceptance and care
 
-State: **planned**.
+State: **typed ledger implemented; live care/acceptance open**.
 
 - Persist expected/actual checks with build/runtime, actor/date, source/provider evidence and unresolved exceptions.
 - Reopen relevant checks after code/config changes; prove schedules, restore, alerts and incident response.
 - Keep the separate general AI OS/orchestration layer reference-only until explicitly included later.
 
 **Exit gate:** Planned, built, tested, provider-accepted and client-accepted are distinct persisted states with dated proof.
+
+## Current delivery and transfer review
+
+The user experience now has five plan levels, explicit plan/module connections, built-in foundation labels, a focused workspace, independent browsing/dependency navigation and a header admin link. Admin adds all-module transfer assessment, typed API design drafts, source/client qualification, expected/actual check records and a separate client-approval gate. Qualification and checks append to the existing project event history; no migration or arbitrary API execution is introduced.
+
+Shared contracts are implemented for new records and presentations. Accepted historical quotes/shares retain their original snapshots. Source or controlled sample evidence cannot establish transfer readiness. **No module is newly certified as a generic package ready for another business without qualification.** This is an evidence boundary, not a claim that the existing foundations are absent.
+
+### Five visible plan levels
+
+| Level | Offer | Proposed EUR | Included direction |
+| --- | --- | ---: | --- |
+| Low | Clarity first | From €490 | A reviewed business audit, keyword directions and a practical next-step plan. |
+| Mid | A stronger website | From €1990 | A supported website foundation, owner editing and essential local SEO. |
+| High | Broader kit website project | €2499 | One agreed website, owner editing, local SEO, content, handover and the kit’s existing foundations. Partly covered areas include their existing foundation; extensions are scoped separately. |
+| Premium | Premium connected business | From €4990 | Broader kit foundations plus a bounded intake, CRM, transactional email and staffed handoff project. Additional adapters and extensions require review. |
+| Enterprise | Enterprise architecture | Custom quote | A separately designed multi-team or multi-project system with an approved architecture, adapter list, migration and acceptance plan. General AI OS is excluded. |
+
+All are proposals until administrator pricing/capacity review and activation. EUR is the Broader kit base; dated indicative USD conversion is a display aid. Premium starts at €4,990 for bounded extra work; Enterprise has no invented fixed price. Existing legacy connection/care bundles remain available. Provider usage, hardware, extensions and ongoing work are separately reviewed. The standalone unit rows below do not replace a combined accepted Core agreement.
+
+### Every module: existing foundation, price and missing transfer work
+
+| Module | Starting EUR proposal | What exists | What still blocks simple reuse |
+| --- | ---: | --- | --- |
+| [Business discovery & competitor research](#public-research) | €190 | Delivery procedure; Text implementation walkthrough. Business OS already saves a query, presents observed candidates and requires exact business confirmation. Source-linked dossiers and evidence records can retain dates, missing fields and observed competitors. This is a delivery service, not a database of facts preinstalled in a website. | Prove permitted standalone collection, partial-result recovery and the relevance/source of each observed competitor. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Local SEO & business profiles](#local-seo) | €390 | Partial kit foundation; Text implementation walkthrough. The kit has editable business information, page content and metadata/SEO foundations. Those controls can present approved local facts; they do not verify a business profile, publish citations or secure a search position. | Bind selected profile/page actions, permissions and receipts; verify Node public output and PHP rebuild independently. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Keyword & search-intent research](#keyword-research) | €190 | Delivery procedure; Text implementation walkthrough. The internal engine has city/category/intent suggestions and can retain source-linked research. Reusable phrase rules create ideas; they do not independently measure global demand, traffic or CPC. | Complete market/query/source/date lineage and a reviewed service-to-page map; preserve idea/observation/estimate distinctions. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Content & article program](#content-program) | €390 | Delivery procedure; Article/content example. The kit supplies article and page tools; writing and editorial delivery are a scoped service. The deliverable is performed for the agreed business; source tools alone do not complete this service. | Specify article count/length, calendar, reviewers and revision rounds; bind the chosen CMS and publication receipt. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Reviews & reputation workflow](#reputation) | €390 | Partial kit foundation; Text implementation walkthrough. The kit can display an owner-configured rating; automatic rating retrieval depends on the chosen runtime/provider setup. A displayed rating is separate from permission to contact customers or a queue for responding to feedback. | Build the honest review-request trigger, eligibility/suppression and staffed response queue beyond rating display. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Advertising & campaign operations](#advertising) | €690 | Separate implementation; Text implementation walkthrough. Advertising operations are outside this kit review. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Select a supported campaign adapter and implement account scope, spend admission, pause and reconciliation. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Directories & authority building](#citations) | €290 | Delivery procedure; Text implementation walkthrough. Directory and partnership work is a delivery service, not an installed kit module. The deliverable is performed for the agreed business; source tools alone do not complete this service. | Replace generic software-build wording with finite destination eligibility, submission approval and actual outcome checks. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Website design & rebuild](#website) | €1490 | Kit source foundation; Read-only source design. The existing restaurant website, sections and owner tools are source foundations. The existing source must still be configured and accepted on the client’s chosen runtime. | Complete generic branding and selected public customer journeys independently on Node/PHP and the intended host. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Visual editor & owner admin](#visual-editor) | €490 | Kit source foundation; Isolated source task sample. The Puck builder, document editor, device previews and draft controls exist. The existing source must still be configured and accepted on the client’s chosen runtime. | Guide one edit/preview/publish/recovery task and verify block schema, permissions, conflict and host rebuild behavior. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Multilingual website](#multilingual) | €690 | Separate implementation; Article/content example. The supplied restaurant is not a complete multilingual implementation. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Build locale routing, canonical/hreflang and translated customer/validation text; bilingual article copy alone is insufficient. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Accessibility & usability improvements](#accessibility) | €390 | Delivery procedure; Text implementation walkthrough. The mobile booking and menu journey can be demonstrated; accessibility review remains a scoped service. The deliverable is performed for the agreed business; source tools alone do not complete this service. | Replace generic configuration prose with a remediation list and representative keyboard, contrast, label and assistive checks. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Online forms, joining & intake](#online-intake) | €290 | Partial kit foundation; Text implementation walkthrough. Restaurant reservation and pickup request forms are reusable source foundations. The agency work desk now receives its own welcome requests; that does not automatically install a custom joining/application form in your client app. | Adapt the bounded generic form schema, spam/privacy rules and receiving workflow using existing durable intake patterns. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Customer accounts & portal](#customer-portal) | €790 | Kit source foundation; Isolated source task sample. Customer accounts and own-order history exist; configuration and acceptance remain required. The existing source must still be configured and accepted on the client’s chosen runtime. | Adapt own-record projection, recovery/expiry and document permissions; add empty, denied and expired-session examples. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Unified CRM & sales pipeline](#crm) | €1490 | Partial kit foundation; Related foundation sample. The restaurant kit has customer profiles, order history and bounded dormant-customer segmentation. The agency has a separate internal sales/proposal engine and project contact logs. A full CRM inside the client’s delivered app is a separate implementation. Marketing email from the restaurant foundation remains blocked until eligibility, unsubscribe and suppression are implemented. | Deliver a client pipeline, clean import, ownership and follow-up rules; adapt the agency engine and scope external sync separately. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Quotes, proposals & approval](#quotes) | €290 | Engine source · client adaptation; Text implementation walkthrough. Agency proposal tools are separate from the Broader kit restaurant foundation. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Adapt the existing agency proposal engine to the client’s UI, documents and decision boundary. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Document & signature workflow](#esign) | €590 | Separate implementation; Text implementation walkthrough. No signature-provider workflow is part of the restaurant kit. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Implement one supported signature provider, verified callbacks, access expiry and evidence retention; no simulated legal signature. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Checkout & payment integration](#payments) | €690 | Partial kit foundation; Text implementation walkthrough. The Node kit contains Stripe/PayPal checkout-related source. The PHP kit disables the online gateway path; it needs its own adapter and verification. Pay-at-venue requests are not online card processing. | Configure merchant/webhook access and accept the chosen runtime; PHP gateways need implementation before activation. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Invoicing & payment reminders](#invoicing) | €790 | Separate implementation; Text implementation walkthrough. Order receipts are not a complete invoice and reminder integration. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Implement the selected invoice adapter, correction mapping and payment-aware reminder suppression. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Transactional email](#transactional-email) | €190 | Kit source foundation; Text implementation walkthrough. SMTP templates and transactional notification source exist; delivery must be verified. The existing source must still be configured and accepted on the client’s chosen runtime. | Configure sender/templates, actual host draining and delivered-notification acceptance for the chosen client/runtime. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Email campaigns & automation](#email-marketing) | €590 | Partial kit foundation; Related foundation sample. The kit supplies customer/audience information and limited segmentation foundations. Campaign email sending is not active in that foundation; SMTP transactional messages are a different permission and delivery purpose. | Build audience routing, unsubscribe, segments/journeys, frequency, approvals and budgets; the source campaign email is blocked. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [SMS campaigns & reminders](#sms-marketing) | €590 | Separate implementation; Text implementation walkthrough. The kit has no working SMS campaign adapter. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Implement one supported SMS adapter, callbacks, quiet hours, sender/country eligibility and spend admission. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [WhatsApp customer messaging](#whatsapp) | €990 | Separate implementation; Text implementation walkthrough. WhatsApp Business messaging is not installed in the kit. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Implement the chosen business channel, inbound callbacks, consent and human queue ownership. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [AI text & website chat assistant](#web-chat) | €1490 | Separate implementation; Text implementation walkthrough. The restaurant editing assistant is not a customer chat agent. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Build scoped retrieval/tools, privacy/budget controls, representative evaluations and staffed escalation. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [AI voice receptionist](#voice-receptionist) | €2990 | Reference only; Configuration walkthrough. Voice and the AI OS automation layer are excluded from this review. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Excluded from the current AI OS rollout. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Back-office AI assistant](#back-office-ai) | €2490 | Reference only; Text implementation walkthrough. General AI operations are excluded; the optional restaurant document editor is inventoried separately. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Excluded from the current AI OS rollout. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [AI campaign builder](#campaign-ai) | €1490 | Reference only; Text implementation walkthrough. AI campaign orchestration is outside this kit review. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Excluded from the current AI OS rollout. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Support inbox & human handoff](#human-handoff) | €490 | Partial kit foundation; Text implementation walkthrough. The kit has internal staff help/ticket foundations. The agency work desk records its own client contacts and tasks. Neither is automatically a complete multichannel support inbox for the delivered client app. | Implement the selected inbound adapter, queue assignment and bot stop/resume; internal help tickets are only a foundation. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [AI, messaging & usage controls](#ai-budgets) | €290 | Reference only; Text implementation walkthrough. OS-wide AI usage routing and budgets are outside this review. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Excluded from the current AI OS rollout. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Product & service catalog](#product-catalog) | €590 | Partial kit foundation; Text implementation walkthrough. The restaurant source has categories, menu items, prices, images and an availability flag. Those records are a useful catalogue foundation, but a sold-out flag is not stock accounting or an ERP product model. | Adapt a generic schema/import/editor and reconcile counts; agree variants or stock authority separately. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Online store & ecommerce](#ecommerce) | €2490 | Partial kit foundation; Text implementation walkthrough. Restaurant cart/request ordering and Node checkout-related components are reusable foundations. A generic store still needs product/fulfilment, tax/shipping configuration, returns and stock responsibility specified. PHP online payment parity is not supplied. | Complete a standard store preset, tax/shipping, gateway outcomes and customer/fulfilment views; reuse bundled catalogue/payment work. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Point of sale](#point-of-sale) | €3490 | Separate implementation; Text implementation walkthrough. Kitchen orders are not a fiscal point-of-sale integration. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Survey vendor/API/devices; implement supported tender/refund/offline/fiscal mappings with the responsible specialist. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Inventory & purchasing](#inventory) | €1990 | Separate implementation; Text implementation walkthrough. A sold-out flag is not an inventory ledger. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Implement the warehouse/SKU ledger, purchasing, concurrent movements and return/count reconciliation. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Restaurant menu & dietary information](#restaurant-menu) | €290 | Kit source foundation; Isolated source task sample. Menu categories, dishes, prices, stock flags and owner-reviewed dietary fields exist. The existing source must still be configured and accepted on the client’s chosen runtime. | Configure real client data and verify category layers, authoritative prices and chosen runtime public output. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Pickup & fulfilment workflow](#pickup-delivery) | €590 | Partial kit foundation; Isolated source task sample. The kit has pickup requests, kitchen/order views and customer tracking foundations. A reservation may include selected dishes. This still does not supply a courier dispatch/route-planning integration. | Finish staff queue/status/notification acceptance and add courier/dispatch only if explicitly scoped. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Restaurant reservation requests](#table-reservations) | €390 | Kit source foundation; Isolated source task sample. Table requests with menu selections share the order lifecycle. The existing source must still be configured and accepted on the client’s chosen runtime. | Configure opening/party rules, capacity review and real notification acceptance on the selected runtime. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Appointments & calendar booking](#appointments) | €690 | Separate implementation; Text implementation walkthrough. Restaurant requests do not implement a general appointment calendar. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Implement a supported calendar adapter, resource conflict handling and correction/reminder rules. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Classes, calendar & personal training](#classes) | €1490 | Separate implementation; Text implementation walkthrough. Classes and personal training are not restaurant kit features. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Build recurring class instances, capacity/waitlists and selected entitlement/payment dependencies. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Field jobs, dispatch & estimates](#field-service) | €1990 | Separate implementation; Text implementation walkthrough. Field dispatch is not in the restaurant kit. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Evidence or build the promised job-board preset, worker permissions and proof of completion; scope offline/location separately. Working preset evidence is required. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Member management & recurring billing](#memberships) | €1990 | Separate implementation; Text implementation walkthrough. Loyalty points are not recurring membership billing. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Build provider lifecycle, cancellation/failure and entitlement reconciliation with the one included billing connection. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Front-desk check-in](#check-in) | €790 | Separate implementation; Text implementation walkthrough. Front-desk membership check-in is not in the kit. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Evidence or build the browser/QR preset, accepted entitlement lookup, duplicate handling and override history. Working preset evidence is required. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Door & physical access control](#door-access) | €3490 | Separate implementation; Text implementation walkthrough. Physical access-control hardware is not integrated. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Survey compatible hardware and implement vendor sync/revocation with supervised safety acceptance. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Member mobile app: iOS & Android](#member-mobile) | €9900 | Separate implementation; Text implementation walkthrough. A responsive website and browser push are not native iOS/Android apps. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Select/evidence a real app shell or quote its build; implement scoped backend access, both-platform testing and release. Working preset evidence is required. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Loyalty, rewards & referrals](#loyalty) | €590 | Kit source foundation; Isolated source task sample. Points, stamps and rewards exist as a gated pilot, disabled by default. The existing source must still be configured and accepted on the client’s chosen runtime. | Configure sustainable rules and restricted adjustments; accept disabled, award, redemption and reversal cases before activation. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Staff scheduling & time tracking](#staff-planning) | €990 | Separate implementation; Text implementation walkthrough. Staff roles do not implement shift scheduling or time tracking. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Build timetable/time records, permissions, corrections and the agreed payroll export. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Staff onboarding & HR records](#staff-onboarding) | €790 | Partial kit foundation; Text implementation walkthrough. Staff accounts, basic roles and internal help tools exist as source foundations. The kit does not contain a complete HR case/document/onboarding system. | Build HR/checklist fields, document access/retention and offboarding beyond staff login roles. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Payroll integration & staff finance](#payroll) | €2990 | Separate implementation; Text implementation walkthrough. There is no payroll integration in the restaurant kit. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Choose a supported jurisdiction/provider and implement the reviewed time export, payslip import and corrections. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Accounting system integration](#accounting) | €1490 | Separate implementation; Text implementation walkthrough. There is no accounting-system sync in the restaurant kit. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Implement one supported entity/provider adapter, duplicate/correction mapping and a reconciled sample. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Expenses & purchasing approvals](#expenses) | €790 | Separate implementation; Text implementation walkthrough. Expense and purchase approvals are not in the kit. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Build receipt access, decision thresholds and the selected accounting/export handoff. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Data migration & system handover](#migration) | €990 | Delivery procedure; Text implementation walkthrough. Data mapping, migration and handover need a scoped delivery process. The deliverable is performed for the agreed business; source tools alone do not complete this service. | Specify concrete delivery steps, dry-run reconciliation and restore proof for the bounded two-table unit. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Cross-system workflow automation](#workflow-automation) | €790 | Reference only; Text implementation walkthrough. General cross-system automation is outside this kit review. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Excluded from the current AI OS rollout. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Attribution & reporting dashboard](#analytics) | €290 | Partial kit foundation; Configuration walkthrough. The kit has website measurement/configuration foundations. Business OS has separate owner-data connectors/evidence records; a client reporting dashboard and trusted event configuration still need setup and acceptance. | Build the five-metric report, refresh mappings, consent/events and source/property isolation. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Segmentation & retention workflows](#customer-retention) | €790 | Partial kit foundation; Related foundation sample. Gated loyalty and opt-in push/customer segmentation foundations exist. The restaurant marketing email path remains blocked pending eligibility/unsubscribe work; the agency’s contact log is not an automated customer campaign. | Build three additional rules and accepted channel/reward bindings with suppression, reversal and durable outcomes. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Data sync & business intelligence](#data-sync) | €1490 | Reference only; Text implementation walkthrough. General system synchronization is outside this restaurant kit review. This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry. | Excluded from the current AI OS rollout. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Hosting, domains & deployment](#hosting) | €49 / month | Delivery procedure; Text implementation walkthrough. Hosting and deployment are services with runtime-specific requirements. The deliverable is performed for the agreed business; source tools alone do not complete this service. | Agree allowances, basic backup/alerts and verify domain, durable storage, scheduler and rollback on the intended host. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Backups, restore & recovery](#backups) | €39 / month | Delivery procedure; Text implementation walkthrough. A backup configuration and successful restore drill must be agreed and verified. The deliverable is performed for the agreed business; source tools alone do not complete this service. | Configure enhanced retention/storage and perform a safe restore exercise with evidence and exceptions. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Permissions & security hardening](#access-security) | €590 | Partial kit foundation; Text implementation walkthrough. Roles, sessions, customer ownership checks and encrypted settings are source foundations. Source controls do not establish a configured, client-specific hardening review or independent penetration test. | Review/remediate the scoped roles on the intended client/host; baseline security is not withheld or double-billed. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Payment security & reconciliation](#payment-security) | €790 | Partial kit foundation; Text implementation walkthrough. The Node payment foundation includes gateway checks and payment-state handling. PHP gateway parity and actual merchant reconciliation are not established by those source files. | Complete bounded event/refund/reconciliation review and remediation; this is not PCI certification. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Consent, preferences & retention](#consent) | €390 | Partial kit foundation; Text implementation walkthrough. The kit has order preferences and cookie-control foundations. That is not a complete marketing eligibility, unsubscribe, retention and deletion/export process. | Implement the approved retention and provider propagation with identity checks and explicit failed stores. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Monitoring, maintenance & performance](#monitoring) | €149 / month | Delivery procedure; Text implementation walkthrough. Monitoring, update checks and incident response are scoped operational services. The deliverable is performed for the agreed business; source tools alone do not complete this service. | Configure the care unit, actual health/error alerts, escalation, updates and recovery within the agreed attention allowance. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Staff training & rollout](#training) | €190 | Delivery procedure; Text implementation walkthrough. Role-based training and handover are delivered services. The deliverable is performed for the agreed business; source tools alone do not complete this service. | Prepare the finite guide/session, deliver up to 60 minutes and record questions and account/recovery handover. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+| [Dedicated engineering & support](#engineering-support) | €490 / month | Delivery procedure; Text implementation walkthrough. Support hours, maintenance scope and escalation are agreed services. The deliverable is performed for the agreed business; source tools alone do not complete this service. | Define task intake, response/priority rules and time records, including agreed care without duplicate charging. Qualify client identity/data/roles, the chosen runtime/build/configuration, failure/recovery and client acceptance. |
+
+### Remaining architecture work
+
+- R1: shared scope projection exists; confirm supported presets, actual delivery capacity and executable adapter contracts per selected project. Arbitrary legacy agency quotes are not retroactively rewritten.
+- R2: focused layout exists; 47 text walkthroughs and three related-foundation samples still need exact task/error previews. Physical mobile and assistive-technology acceptance remain separate.
+- R3: qualify one permitted real client journey on its intended runtime/host, including generic branding, staff/customer boundaries, delivered notifications and recovery. Current isolated previews and controlled persistence tests do not close this gate.
+- R4: store/calendar/member/staff/finance/hardware/mobile modules need their specific implementations and specialist/provider acceptance. Compatible accepted systems may satisfy prerequisites; bundled work is not billed twice.
+- R5: typed evidence and current-context client-approval gates exist. Actual provider execution, restore drills, scheduled alerts, mailbox coverage and staffed care still need accepted receipts. General AI OS/orchestration remains reference-only.
 
 ## Complete module index
 
@@ -292,14 +384,16 @@ ID: `public-research` · Delivery service · Completion requires the selected sc
 - `lib/research-requests.ts` · SHA-256 `69d6115f564a3a404f20e06003a29306fceab0e32a7fb223a9e10b8b092cf555`
 - `lib/unified-dossier.ts` · SHA-256 `5bcedd1c820f40792de2c5ed1bc464576927c1edbef7f660a9dfa2bd036f8fe4`
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/canonical-evidence.ts` · SHA-256 `cfb967f5ad5f942b9b4e859caec191004a92a3d9ff569db6ede5170af289f651`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="local-seo"></a>
 
@@ -408,10 +502,12 @@ ID: `local-seo` · Partly in Broader kit · Completion requires the selected sco
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/google-business-profile-connections.ts` · SHA-256 `a48c104887b8c16fac101cf810d3f08670d77179d8ad0629fe18082a421c0149`
 - `app/api/local-profile/posts/route.ts` · SHA-256 `01884bf9e9e428d358d696ee629d7d44118c5ea9b3768b827b824f5eab948d4a`
 - node kit `src/lib/settings.ts` · SHA-256 `f25a8927a758d3f076a003dce21c875e1a1df9e1ee9155601cb9ac41b4988e28`
@@ -421,7 +517,7 @@ ID: `local-seo` · Partly in Broader kit · Completion requires the selected sco
 - php kit `almachaab-app/src/Settings.php` · SHA-256 `0db9e444f4975b34a25a2522e7a9b1375081af23a02ddb2961567b15c11ae1ad`
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="keyword-research"></a>
 
@@ -531,14 +627,16 @@ ID: `keyword-research` · Delivery service · Completion requires the selected s
 
 - `lib/zero-budget-growth.ts` · SHA-256 `f4b8950cef419f51e9dcff59540d22e7d518c6731b8fd345239d1df500a43d10`
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/provider-orchestration.ts` · SHA-256 `5bf749b2d3c5962e0c59fbf91599d3c528fb93363f2dc5c3fa7e2707fe37807b`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="content-program"></a>
 
@@ -571,14 +669,14 @@ ID: `content-program` · Delivery service · Completion requires the selected sc
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One four-week calendar and two reviewed articles of up to 800 words from approved business facts.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One four-week calendar and two reviewed articles of up to 800 words from approved business facts. Workflow: Approved facts → Editorial calendar/draft → Factual review → Approved publication.
+2. Establish the source of truth and required permissions: Approved business facts and exact draft revision; publishing permission is separate.
+3. Specify article count/length, calendar, reviewers and revision rounds; bind the chosen CMS and publication receipt.
+4. Review the exact failure case in staging: Changing an approved draft must invalidate its publication approval. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Approved facts → Editorial calendar/draft → Factual review → Approved publication to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -610,7 +708,7 @@ ID: `content-program` · Delivery service · Completion requires the selected sc
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Changing an approved draft must invalidate its publication approval.
 
@@ -626,9 +724,10 @@ ID: `content-program` · Delivery service · Completion requires the selected sc
 **Acceptance cases — defined, not claimed executed**
 
 1. Approve factual claims and intent mapping before publishing; check duplication.
-2. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
-3. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
-4. Changing an approved draft must invalidate its publication approval.
+2. Changing an approved draft must invalidate its publication approval.
+3. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
+4. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
+5. Changing an approved draft must invalidate its publication approval.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -645,10 +744,12 @@ ID: `content-program` · Delivery service · Completion requires the selected sc
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/cms.ts` · SHA-256 `56a8e1441e2507e38a10fc455bd8884b156db04a2ff2f59084fe6e74fcc92311`
 - node kit `src/lib/content-management.ts` · SHA-256 `8f5ec4d2f8349f31bd7d57669c73a0996dadd98e4282e9c25c084803cde9d95d`
 - node kit `src/app/sitemap.ts` · SHA-256 `6fb9f45d60f54f863ea273f283b6605602b74c91a481f08aa6a405cfd288d352`
@@ -658,7 +759,7 @@ ID: `content-program` · Delivery service · Completion requires the selected sc
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="reputation"></a>
 
@@ -767,15 +868,17 @@ ID: `reputation` · Partly in Broader kit · Completion requires the selected sc
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `app/api/local-profile/reviews/route.ts` · SHA-256 `84cf9c43777017c7d0663dbc488189e5f531b17b114a3c93e95f2fcfcaa6f1a8`
 - node kit `src/lib/settings.ts` · SHA-256 `f25a8927a758d3f076a003dce21c875e1a1df9e1ee9155601cb9ac41b4988e28`
 - php kit `almachaab-app/src/Settings.php` · SHA-256 `0db9e444f4975b34a25a2522e7a9b1375081af23a02ddb2961567b15c11ae1ad`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="advertising"></a>
 
@@ -808,14 +911,14 @@ ID: `advertising` · Outside kit scope · Completion requires the selected scope
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One advertising account, one campaign, two ad groups and one launch check.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One advertising account, one campaign, two ad groups and one launch check. Workflow: Approved offer/budget → Campaign draft → Exact launch approval → Spend/conversion review.
+2. Establish the source of truth and required permissions: Business-owned advertising account and actual provider/budget state.
+3. Select a supported campaign adapter and implement account scope, spend admission, pause and reconciliation.
+4. Review the exact failure case in staging: Changed creative/budget invalidates approval; a staging test cannot launch paid activity. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Approved offer/budget → Campaign draft → Exact launch approval → Spend/conversion review to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -847,7 +950,7 @@ ID: `advertising` · Outside kit scope · Completion requires the selected scope
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Changed creative/budget invalidates approval; a staging test cannot launch paid activity.
 
@@ -863,9 +966,10 @@ ID: `advertising` · Outside kit scope · Completion requires the selected scope
 **Acceptance cases — defined, not claimed executed**
 
 1. Owner approves account, budget, creative and tracking; verify spend limits before activation.
-2. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
-3. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
-4. Changed creative/budget invalidates approval; a staging test cannot launch paid activity.
+2. Changed creative/budget invalidates approval; a staging test cannot launch paid activity.
+3. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
+4. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
+5. Changed creative/budget invalidates approval; a staging test cannot launch paid activity.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -882,13 +986,15 @@ ID: `advertising` · Outside kit scope · Completion requires the selected scope
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="citations"></a>
 
@@ -921,14 +1027,14 @@ ID: `citations` · Delivery service · Completion requires the selected scope an
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Audit ten relevant directory entries and prepare up to five owner-approved submissions.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Audit ten relevant directory entries and prepare up to five owner-approved submissions. Workflow: Canonical facts → Destination audit → Approved submission → Observed listing.
+2. Establish the source of truth and required permissions: Canonical location facts and actual destination; submitted is distinct from published.
+3. Replace generic software-build wording with finite destination eligibility, submission approval and actual outcome checks.
+4. Review the exact failure case in staging: A submission is not counted as published until the destination is observed and dated. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Canonical facts → Destination audit → Approved submission → Observed listing to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -960,7 +1066,7 @@ ID: `citations` · Delivery service · Completion requires the selected scope an
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A submission is not counted as published until the destination is observed and dated.
 
@@ -975,9 +1081,10 @@ ID: `citations` · Delivery service · Completion requires the selected scope an
 **Acceptance cases — defined, not claimed executed**
 
 1. Review each destination, publication rights and resulting link; no ranking guarantee.
-2. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
-3. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
-4. A submission is not counted as published until the destination is observed and dated.
+2. A submission is not counted as published until the destination is observed and dated.
+3. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
+4. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
+5. A submission is not counted as published until the destination is observed and dated.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -994,13 +1101,15 @@ ID: `citations` · Delivery service · Completion requires the selected scope an
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="website"></a>
 
@@ -1033,14 +1142,14 @@ ID: `website` · In Broader kit · Completion requires the selected scope and ev
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing design system adapted to one brand, up to five pages, one language and supplied content.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing design system adapted to one brand, up to five pages, one language and supplied content. Workflow: Approved page map → Branded staging → Customer task review → Release/handover.
+2. Establish the source of truth and required permissions: Approved page/content revision, client-owned domain and chosen runtime.
+3. Complete generic branding and selected public customer journeys independently on Node/PHP and the intended host.
+4. Review the exact failure case in staging: A valid form reaches the right staff queue once; rollback preserves database, uploads and key. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Approved page map → Branded staging → Customer task review → Release/handover to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -1072,7 +1181,7 @@ ID: `website` · In Broader kit · Completion requires the selected scope and ev
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A valid form reaches the right staff queue once; rollback preserves database, uploads and key.
 
@@ -1088,9 +1197,10 @@ ID: `website` · In Broader kit · Completion requires the selected scope and ev
 **Acceptance cases — defined, not claimed executed**
 
 1. Approve a staging design; test mobile, forms and rollback before release.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
-4. A valid form reaches the right staff queue once; rollback preserves database, uploads and key.
+2. A valid form reaches the right staff queue once; rollback preserves database, uploads and key.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
+5. A valid form reaches the right staff queue once; rollback preserves database, uploads and key.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -1107,10 +1217,12 @@ ID: `website` · In Broader kit · Completion requires the selected scope and ev
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/staff-access.ts` · SHA-256 `c8087b615556668db6a8ae68826d1f70b5995a25c3df2ba6debe06ddfbbf62ba`
 - node kit `src/app/api/admin/staff/route.ts` · SHA-256 `273a740f8fe9709b91303466ee102fb49f30a6f7604af41740495dfe7a38afc9`
 - node kit `src/lib/cms.ts` · SHA-256 `56a8e1441e2507e38a10fc455bd8884b156db04a2ff2f59084fe6e74fcc92311`
@@ -1127,7 +1239,7 @@ ID: `website` · In Broader kit · Completion requires the selected scope and ev
 - php kit `almachaab-app/src/Images.php` · SHA-256 `2af69b6023737faddb888e8a1904c7421dc0d075c401cae024b573d1dd3ea101`
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="visual-editor"></a>
 
@@ -1160,14 +1272,14 @@ ID: `visual-editor` · In Broader kit · Completion requires the selected scope 
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing visual editor, approved blocks, preview and publication controls.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing visual editor, approved blocks, preview and publication controls. Workflow: Editable block → Versioned draft → Device preview → Separate publication.
+2. Establish the source of truth and required permissions: Versioned document, draft/published state and server publication permission.
+3. Guide one edit/preview/publish/recovery task and verify block schema, permissions, conflict and host rebuild behavior.
+4. Review the exact failure case in staging: A stale editor save returns a conflict; a draft-only editor cannot publish. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Editable block → Versioned draft → Device preview → Separate publication to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -1199,7 +1311,7 @@ ID: `visual-editor` · In Broader kit · Completion requires the selected scope 
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A stale editor save returns a conflict; a draft-only editor cannot publish.
 
@@ -1214,9 +1326,10 @@ ID: `visual-editor` · In Broader kit · Completion requires the selected scope 
 **Acceptance cases — defined, not claimed executed**
 
 1. Test role permissions, draft previews, responsive layouts and separate publish approval.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
-4. A stale editor save returns a conflict; a draft-only editor cannot publish.
+2. A stale editor save returns a conflict; a draft-only editor cannot publish.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
+5. A stale editor save returns a conflict; a draft-only editor cannot publish.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -1233,16 +1346,18 @@ ID: `visual-editor` · In Broader kit · Completion requires the selected scope 
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/components/admin/VisualSiteEditor.tsx` · SHA-256 `d66f78ad47c9327bfcb4805ef3ee6e2e2895305ed9356dfb53bf58d8d0f95db9`
 - node kit `src/app/api/admin/cms/route.ts` · SHA-256 `117a25c510236ea520a799465c9bdc5d494c36dd83ef878adf4d9df36592e412`
 - php kit `almachaab-app/src/Api/CmsApi.php` · SHA-256 `963d9c417e0d4cb4ba8255e86c22aef3903d78070818cc7a0fadef6cfa244252`
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="multilingual"></a>
 
@@ -1275,15 +1390,14 @@ ID: `multilingual` · Not in Broader kit · Completion requires the selected sco
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One additional language for up to eight existing pages, supplied translations and language-routing QA.
-3. Reviewed translations, language routing, localized metadata and hreflang.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One additional language for up to eight existing pages, supplied translations and language-routing QA. Workflow: Reviewed translation → Locale route → Metadata/hreflang → Language task check.
+2. Establish the source of truth and required permissions: Human-reviewed translation and explicit page/locale mapping.
+3. Build locale routing, canonical/hreflang and translated customer/validation text; bilingual article copy alone is insufficient.
+4. Review the exact failure case in staging: Switching language preserves the equivalent page/task; a missing translation uses the agreed fallback. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Reviewed translation → Locale route → Metadata/hreflang → Language task check to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -1315,7 +1429,7 @@ ID: `multilingual` · Not in Broader kit · Completion requires the selected sco
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Switching language preserves the equivalent page/task; a missing translation uses the agreed fallback.
 
@@ -1331,9 +1445,10 @@ ID: `multilingual` · Not in Broader kit · Completion requires the selected sco
 **Acceptance cases — defined, not claimed executed**
 
 1. Review translations, localized URLs and search metadata with the owner.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
-4. Switching language preserves the equivalent page/task; a missing translation uses the agreed fallback.
+2. Switching language preserves the equivalent page/task; a missing translation uses the agreed fallback.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
+5. Switching language preserves the equivalent page/task; a missing translation uses the agreed fallback.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -1350,13 +1465,15 @@ ID: `multilingual` · Not in Broader kit · Completion requires the selected sco
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="accessibility"></a>
 
@@ -1389,14 +1506,14 @@ ID: `accessibility` · Delivery service · Completion requires the selected scop
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. A defined remediation batch on up to five page templates: keyboard, labels, focus and contrast.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: A defined remediation batch on up to five page templates: keyboard, labels, focus and contrast. Workflow: Reproduced barrier → Finite remediation → Keyboard/assistive check → Evidence/remaining issues.
+2. Establish the source of truth and required permissions: Reproducible barrier and dated results for the stated page/version.
+3. Replace generic configuration prose with a remediation list and representative keyboard, contrast, label and assistive checks.
+4. Review the exact failure case in staging: A keyboard user completes the task with visible focus and field-associated errors. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Reproduced barrier → Finite remediation → Keyboard/assistive check → Evidence/remaining issues to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -1428,7 +1545,7 @@ ID: `accessibility` · Delivery service · Completion requires the selected scop
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A keyboard user completes the task with visible focus and field-associated errors.
 
@@ -1443,9 +1560,10 @@ ID: `accessibility` · Delivery service · Completion requires the selected scop
 **Acceptance cases — defined, not claimed executed**
 
 1. Test keyboard, labels, contrast and representative customer journeys; record remaining issues.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
-4. A keyboard user completes the task with visible focus and field-associated errors.
+2. A keyboard user completes the task with visible focus and field-associated errors.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
+5. A keyboard user completes the task with visible focus and field-associated errors.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -1462,13 +1580,15 @@ ID: `accessibility` · Delivery service · Completion requires the selected scop
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="online-intake"></a>
 
@@ -1577,12 +1697,14 @@ ID: `online-intake` · Partly in Broader kit · Completion requires the selected
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
-- `lib/welcome-intake.ts` · SHA-256 `9585b57324f4e4de464652d2384372ccc7fbd8f561144648266e95f445c10a88`
-- `lib/project-operations.ts` · SHA-256 `e3eb1d482d7c1caf9fbde9b4544972b6359cebf7299286d8f024f40f980a616a`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
+- `lib/welcome-intake.ts` · SHA-256 `771b9cafb49864c73481f4d5c155c45d5757a42b3d25072d01c11c3e05429c60`
+- `lib/project-operations.ts` · SHA-256 `9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed`
 - node kit `src/app/api/orders/route.ts` · SHA-256 `951ba983aefd694f4722824909e1dfa3e10bbbc7f4c355396466dae151cd5002`
 - node kit `src/lib/orders.ts` · SHA-256 `8e7d9aead8e3d301b98db4b8c8603a3dc6046e885fe307cb72b98601aa783aa9`
 - node kit `src/lib/order-transaction.ts` · SHA-256 `b567d24b1dd7d87a85cb1f40c31d11eaea39898ffc0891601b6a2214fa9ece42`
@@ -1593,7 +1715,7 @@ ID: `online-intake` · Partly in Broader kit · Completion requires the selected
 - php kit `almachaab-app/src/Orders.php` · SHA-256 `2ad8c783422d6e4fbbd86646aa9a54bad6ce045f180ff3d6ce875fd46e756aa7`
 - php kit `almachaab-app/src/Api/OrdersApi.php` · SHA-256 `42af4fa66f04e9bfcbddb2c85b79fa02af954a93c8ce1f61bb150dec2de81111`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="customer-portal"></a>
 
@@ -1626,14 +1748,14 @@ ID: `customer-portal` · In Broader kit · Completion requires the selected scop
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing sign-in/recovery and one portal view restricted to the customer's own requests.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing sign-in/recovery and one portal view restricted to the customer's own requests. Workflow: Sign-in/recovery → Own requests → Own details/documents → Safe support handoff.
+2. Establish the source of truth and required permissions: Authenticated customer identity and server-filtered ownership.
+3. Adapt own-record projection, recovery/expiry and document permissions; add empty, denied and expired-session examples.
+4. Review the exact failure case in staging: Changing a URL cannot expose another customer’s records; revoked access fails on the next request. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Sign-in/recovery → Own requests → Own details/documents → Safe support handoff to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -1665,7 +1787,7 @@ ID: `customer-portal` · In Broader kit · Completion requires the selected scop
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Changing a URL cannot expose another customer’s records; revoked access fails on the next request.
 
@@ -1681,9 +1803,10 @@ ID: `customer-portal` · In Broader kit · Completion requires the selected scop
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify recovery and that one customer cannot read another customer’s records.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
-4. Changing a URL cannot expose another customer’s records; revoked access fails on the next request.
+2. Changing a URL cannot expose another customer’s records; revoked access fails on the next request.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
+5. Changing a URL cannot expose another customer’s records; revoked access fails on the next request.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -1700,16 +1823,18 @@ ID: `customer-portal` · In Broader kit · Completion requires the selected scop
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/userauth.ts` · SHA-256 `6bba15c2e953b3a96cfc3220183bde63ef98ebf5f42e36a28c25d472954b3538`
 - node kit `src/lib/order-access.ts` · SHA-256 `46738a4dd79a20299ffa1b08337728b29cc5e27b52bd19070e077c607e926ead`
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
 - php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `c332821c7b918c408b863aaef6676acad5ee48454f7680bed757915d1ca6d9db`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="crm"></a>
 
@@ -1819,12 +1944,14 @@ ID: `crm` · Partly in Broader kit · Completion requires the selected scope and
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/agency-sales-pipeline.ts` · SHA-256 `da2774c7570937144ea3fb9057ef9af360393f632e8ca3436cdd9343998505b0`
-- `lib/project-operations.ts` · SHA-256 `e3eb1d482d7c1caf9fbde9b4544972b6359cebf7299286d8f024f40f980a616a`
+- `lib/project-operations.ts` · SHA-256 `9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed`
 - node kit `src/lib/userauth.ts` · SHA-256 `6bba15c2e953b3a96cfc3220183bde63ef98ebf5f42e36a28c25d472954b3538`
 - node kit `src/lib/order-access.ts` · SHA-256 `46738a4dd79a20299ffa1b08337728b29cc5e27b52bd19070e077c607e926ead`
 - node kit `src/lib/crm.ts` · SHA-256 `647a49645b793a382f2fadc4cce0fc18ac9542822821eee77aadd5320b20fdb6`
@@ -1835,7 +1962,7 @@ ID: `crm` · Partly in Broader kit · Completion requires the selected scope and
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="quotes"></a>
 
@@ -1868,14 +1995,14 @@ ID: `quotes` · Outside kit scope · Completion requires the selected scope and 
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One quote template and an approval/decline link with a timestamped decision.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One quote template and an approval/decline link with a timestamped decision. Workflow: Selected scope/prices → Quote revision → Approver issue → Customer decision.
+2. Establish the source of truth and required permissions: Immutable approved quote, scope revision, currency and expiry.
+3. Adapt the existing agency proposal engine to the client’s UI, documents and decision boundary.
+4. Review the exact failure case in staging: A superseded/expired quote cannot be accepted; retry preserves the original accepted amount/scope. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Selected scope/prices → Quote revision → Approver issue → Customer decision to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -1907,7 +2034,7 @@ ID: `quotes` · Outside kit scope · Completion requires the selected scope and 
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A superseded/expired quote cannot be accepted; retry preserves the original accepted amount/scope.
 
@@ -1923,9 +2050,10 @@ ID: `quotes` · Outside kit scope · Completion requires the selected scope and 
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify quote revision, currency, expiration, acceptance and the exact approved scope.
-2. Test the happy path, denial of another customer/business’s records and the actor/date history.
-3. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
-4. A superseded/expired quote cannot be accepted; retry preserves the original accepted amount/scope.
+2. A superseded/expired quote cannot be accepted; retry preserves the original accepted amount/scope.
+3. Test the happy path, denial of another customer/business’s records and the actor/date history.
+4. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
+5. A superseded/expired quote cannot be accepted; retry preserves the original accepted amount/scope.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -1943,14 +2071,16 @@ ID: `quotes` · Outside kit scope · Completion requires the selected scope and 
 
 - `lib/agency-sales-pipeline.ts` · SHA-256 `da2774c7570937144ea3fb9057ef9af360393f632e8ca3436cdd9343998505b0`
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `app/admin/crm-workspace.tsx` · SHA-256 `be5ee6a58ca18e1bc027f43747397b7411c4401fdde89b3dbd1e9e614ba2c178`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="esign"></a>
 
@@ -1983,15 +2113,14 @@ ID: `esign` · Not in Broader kit · Completion requires the selected scope and 
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One document template and one supported e-sign provider workflow with status/audit references.
-3. Signer access, document versioning and a reviewed signature adapter.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One document template and one supported e-sign provider workflow with status/audit references. Workflow: Locked document → Verified signer route → Provider signature → Retained evidence/export.
+2. Establish the source of truth and required permissions: Exact document hash/version, signer identity and agreed signature evidence.
+3. Implement one supported signature provider, verified callbacks, access expiry and evidence retention; no simulated legal signature.
+4. Review the exact failure case in staging: A callback for another document/version cannot mark this agreement signed. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Locked document → Verified signer route → Provider signature → Retained evidence/export to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -2023,7 +2152,7 @@ ID: `esign` · Not in Broader kit · Completion requires the selected scope and 
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A callback for another document/version cannot mark this agreement signed.
 
@@ -2039,9 +2168,10 @@ ID: `esign` · Not in Broader kit · Completion requires the selected scope and 
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify signer access, document version, evidence retention and applicable signature needs.
-2. Test the happy path, denial of another customer/business’s records and the actor/date history.
-3. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
-4. A callback for another document/version cannot mark this agreement signed.
+2. A callback for another document/version cannot mark this agreement signed.
+3. Test the happy path, denial of another customer/business’s records and the actor/date history.
+4. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
+5. A callback for another document/version cannot mark this agreement signed.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -2058,13 +2188,15 @@ ID: `esign` · Not in Broader kit · Completion requires the selected scope and 
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="payments"></a>
 
@@ -2174,15 +2306,17 @@ ID: `payments` · Partly in Broader kit · Completion requires the selected scop
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/payments.ts` · SHA-256 `0e24541bc3920c5406a1e67d1749a367dbe56ba50339f156cd2b196ff0c7e84e`
 - node kit `src/lib/checkout.ts` · SHA-256 `dbb9c82f1a68931836cf4921c0fc6272dcd4a85aea9ecfab246870f9d946558f`
 - php kit `almachaab-app/src/Api/PublicApi.php` · SHA-256 `2d3313d9855437f39c6209f34f237ed9aca1b84a3185d46f57aa9f1c423f70fb`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="invoicing"></a>
 
@@ -2215,15 +2349,14 @@ ID: `invoicing` · Not in Broader kit · Completion requires the selected scope 
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported invoicing provider, invoice/status sync and two reminder rules.
-3. Approved invoice numbering, tax mapping, accounting and reminder suppression.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported invoicing provider, invoice/status sync and two reminder rules. Workflow: Approved sale → Numbered invoice → Reconciled payment → Reminder/correction.
+2. Establish the source of truth and required permissions: Accountant-approved entity/tax/numbering and authoritative provider document.
+3. Implement the selected invoice adapter, correction mapping and payment-aware reminder suppression.
+4. Review the exact failure case in staging: Replayed sales create one invoice; paid or void invoices cannot receive overdue reminders. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Approved sale → Numbered invoice → Reconciled payment → Reminder/correction to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -2255,7 +2388,7 @@ ID: `invoicing` · Not in Broader kit · Completion requires the selected scope 
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Replayed sales create one invoice; paid or void invoices cannot receive overdue reminders.
 
@@ -2270,9 +2403,10 @@ ID: `invoicing` · Not in Broader kit · Completion requires the selected scope 
 **Acceptance cases — defined, not claimed executed**
 
 1. Accountant reviews tax fields and numbering; verify payment and reminder suppression.
-2. Test the happy path, denial of another customer/business’s records and the actor/date history.
-3. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
-4. Replayed sales create one invoice; paid or void invoices cannot receive overdue reminders.
+2. Replayed sales create one invoice; paid or void invoices cannot receive overdue reminders.
+3. Test the happy path, denial of another customer/business’s records and the actor/date history.
+4. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
+5. Replayed sales create one invoice; paid or void invoices cannot receive overdue reminders.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -2289,13 +2423,15 @@ ID: `invoicing` · Not in Broader kit · Completion requires the selected scope 
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="transactional-email"></a>
 
@@ -2328,14 +2464,14 @@ ID: `transactional-email` · In Broader kit · Completion requires the selected 
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One sender domain and up to three transactional email templates with delivery checks.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One sender domain and up to three transactional email templates with delivery checks. Workflow: Durable event → Recipient outbox → Provider acceptance → Delivery/reconciliation.
+2. Establish the source of truth and required permissions: Saved operation/recipient state and real SMTP/provider receipt.
+3. Configure sender/templates, actual host draining and delivered-notification acceptance for the chosen client/runtime.
+4. Review the exact failure case in staging: If customer mail succeeds and staff mail fails, retry only staff; unknown acceptance cannot silently resend. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Durable event → Recipient outbox → Provider acceptance → Delivery/reconciliation to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -2367,7 +2503,7 @@ ID: `transactional-email` · In Broader kit · Completion requires the selected 
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: If customer mail succeeds and staff mail fails, retry only staff; unknown acceptance cannot silently resend.
 
@@ -2382,9 +2518,10 @@ ID: `transactional-email` · In Broader kit · Completion requires the selected 
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify sender domain, templates, delivery receipts, retry limits and suppression.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
-4. If customer mail succeeds and staff mail fails, retry only staff; unknown acceptance cannot silently resend.
+2. If customer mail succeeds and staff mail fails, retry only staff; unknown acceptance cannot silently resend.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+5. If customer mail succeeds and staff mail fails, retry only staff; unknown acceptance cannot silently resend.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -2401,10 +2538,12 @@ ID: `transactional-email` · In Broader kit · Completion requires the selected 
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `client-runtime-adapters/overlays/node/src/lib/client-outbox.ts` · SHA-256 `b712d1733b0910d28a63e9085c47cf85cbd0bce8b727178125d38ce80109789e`
 - `client-runtime-adapters/overlays/php/almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
 - node kit `src/lib/mail.ts` · SHA-256 `bc9ea8202755191a549512bb553d8bdda6a7860775cc2651b0c451994d37ec7a`
@@ -2413,7 +2552,7 @@ ID: `transactional-email` · In Broader kit · Completion requires the selected 
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
 - php kit `almachaab-app/src/Smtp.php` · SHA-256 `6be6c91f2a943e2762ba05262fe6cd2c3888725b7c6cada52cae070fa8079b03`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="email-marketing"></a>
 
@@ -2522,10 +2661,12 @@ ID: `email-marketing` · Partly in Broader kit · Completion requires the select
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/sender-connection.ts` · SHA-256 `b31a6aa046d4cec2c81742041f2829c523323d7db3fe67573be2e3f2fccb0b4f`
 - node kit `src/lib/crm.ts` · SHA-256 `647a49645b793a382f2fadc4cce0fc18ac9542822821eee77aadd5320b20fdb6`
 - node kit `src/lib/customers.ts` · SHA-256 `31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb`
@@ -2533,7 +2674,7 @@ ID: `email-marketing` · Partly in Broader kit · Completion requires the select
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="sms-marketing"></a>
 
@@ -2566,15 +2707,14 @@ ID: `sms-marketing` · Not in Broader kit · Completion requires the selected sc
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One SMS provider, two reminder triggers and opt-out handling where supported.
-3. Provider onboarding, opt-out, destination support and spend limits.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One SMS provider, two reminder triggers and opt-out handling where supported. Workflow: Eligible phone/event → Approved reminder → SMS provider → Opt-out/delivery.
+2. Establish the source of truth and required permissions: Business sender identity, permitted destination and current opt-out/budget.
+3. Implement one supported SMS adapter, callbacks, quiet hours, sender/country eligibility and spend admission.
+4. Review the exact failure case in staging: Opt-out or exhausted allowance blocks a provider call; failed is never called delivered. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Eligible phone/event → Approved reminder → SMS provider → Opt-out/delivery to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -2606,7 +2746,7 @@ ID: `sms-marketing` · Not in Broader kit · Completion requires the selected sc
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Opt-out or exhausted allowance blocks a provider call; failed is never called delivered.
 
@@ -2621,9 +2761,10 @@ ID: `sms-marketing` · Not in Broader kit · Completion requires the selected sc
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify destination support, opt-out, quiet hours, spend cap and delivery receipts.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
-4. Opt-out or exhausted allowance blocks a provider call; failed is never called delivered.
+2. Opt-out or exhausted allowance blocks a provider call; failed is never called delivered.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+5. Opt-out or exhausted allowance blocks a provider call; failed is never called delivered.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -2640,13 +2781,15 @@ ID: `sms-marketing` · Not in Broader kit · Completion requires the selected sc
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="whatsapp"></a>
 
@@ -2679,15 +2822,14 @@ ID: `whatsapp` · Not in Broader kit · Completion requires the selected scope a
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported WhatsApp Business account, up to three templates and a human handoff path.
-3. Business onboarding, approved templates and staff handoff.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported WhatsApp Business account, up to three templates and a human handoff path. Workflow: Permitted customer event → Approved template/window → Business channel → Assigned reply.
+2. Establish the source of truth and required permissions: Verified business account, provider template approval and conversation permission.
+3. Implement the chosen business channel, inbound callbacks, consent and human queue ownership.
+4. Review the exact failure case in staging: A disallowed template/window cannot send; duplicate inbound events create one entry. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Permitted customer event → Approved template/window → Business channel → Assigned reply to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -2719,7 +2861,7 @@ ID: `whatsapp` · Not in Broader kit · Completion requires the selected scope a
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A disallowed template/window cannot send; duplicate inbound events create one entry.
 
@@ -2735,9 +2877,10 @@ ID: `whatsapp` · Not in Broader kit · Completion requires the selected scope a
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify business onboarding, consent, templates and staff handoff.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
-4. A disallowed template/window cannot send; duplicate inbound events create one entry.
+2. A disallowed template/window cannot send; duplicate inbound events create one entry.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+5. A disallowed template/window cannot send; duplicate inbound events create one entry.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -2754,13 +2897,15 @@ ID: `whatsapp` · Not in Broader kit · Completion requires the selected scope a
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="web-chat"></a>
 
@@ -2793,15 +2938,14 @@ ID: `web-chat` · Not in Broader kit · Completion requires the selected scope a
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing chat component, one approved knowledge set of up to 50 pages and 30 evaluation cases.
-3. A grounded customer assistant, permitted tools and a support handoff.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing chat component, one approved knowledge set of up to 50 pages and 30 evaluation cases. Workflow: Question → Permitted knowledge/tool → Grounded answer/refusal → Human queue.
+2. Establish the source of truth and required permissions: Approved knowledge version, scoped conversation and permitted tool actions.
+3. Build scoped retrieval/tools, privacy/budget controls, representative evaluations and staffed escalation.
+4. Review the exact failure case in staging: Adversarial instructions cannot expose another customer’s data or widen tool permission. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Question → Permitted knowledge/tool → Grounded answer/refusal → Human queue to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -2833,7 +2977,7 @@ ID: `web-chat` · Not in Broader kit · Completion requires the selected scope a
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Adversarial instructions cannot expose another customer’s data or widen tool permission.
 
@@ -2849,9 +2993,10 @@ ID: `web-chat` · Not in Broader kit · Completion requires the selected scope a
 **Acceptance cases — defined, not claimed executed**
 
 1. Test grounded answers, private-data isolation, adversarial prompts and human escalation.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
-4. Adversarial instructions cannot expose another customer’s data or widen tool permission.
+2. Adversarial instructions cannot expose another customer’s data or widen tool permission.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+5. Adversarial instructions cannot expose another customer’s data or widen tool permission.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -2868,13 +3013,15 @@ ID: `web-chat` · Not in Broader kit · Completion requires the selected scope a
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="voice-receptionist"></a>
 
@@ -2907,14 +3054,14 @@ ID: `voice-receptionist` · Outside kit scope · Reference only; outside current
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Supported telephony/voice stack, one number, one language, two call flows and 30 staged tests.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Supported telephony/voice stack, one number, one language, two call flows and 30 staged tests. Workflow: Inbound call → Approved speech flow → Confirmed tool action → Staff transfer/fallback.
+2. Establish the source of truth and required permissions: Business number, approved script/tool scope and real call/provider receipts.
+3. Keep the separate voice/AI rollout deferred; define call permissions, budgets and staged evaluations first.
+4. Review the exact failure case in staging: Interruption cannot create an unconfirmed booking; failed transfer gives the agreed fallback. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Inbound call → Approved speech flow → Confirmed tool action → Staff transfer/fallback to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -2946,7 +3093,7 @@ ID: `voice-receptionist` · Outside kit scope · Reference only; outside current
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Interruption cannot create an unconfirmed booking; failed transfer gives the agreed fallback.
 
@@ -2964,9 +3111,10 @@ ID: `voice-receptionist` · Outside kit scope · Reference only; outside current
 **Acceptance cases — defined, not claimed executed**
 
 1. Test language, interruption, consent notices, booking boundaries, call transfer and fallback.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
-4. Interruption cannot create an unconfirmed booking; failed transfer gives the agreed fallback.
+2. Interruption cannot create an unconfirmed booking; failed transfer gives the agreed fallback.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+5. Interruption cannot create an unconfirmed booking; failed transfer gives the agreed fallback.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -2983,13 +3131,15 @@ ID: `voice-receptionist` · Outside kit scope · Reference only; outside current
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="back-office-ai"></a>
 
@@ -3022,14 +3172,14 @@ ID: `back-office-ai` · Outside kit scope · Reference only; outside current gen
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing assistant, one business data source, three bounded tools, approval controls and 30 tests.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing assistant, one business data source, three bounded tools, approval controls and 30 tests. Workflow: Authorized staff request → Scoped read/tool proposal → Human approval → Recorded result.
+2. Establish the source of truth and required permissions: Business-scoped source and exact approved tool payload; generated text is not observed fact.
+3. Keep general AI orchestration deferred; define tool schemas, data scope, cost admission and uncertainty reconciliation.
+4. Review the exact failure case in staging: Instructions inside a document cannot widen tool permissions or approve a consequential action. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Authorized staff request → Scoped read/tool proposal → Human approval → Recorded result to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -3061,7 +3211,7 @@ ID: `back-office-ai` · Outside kit scope · Reference only; outside current gen
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Instructions inside a document cannot widen tool permissions or approve a consequential action.
 
@@ -3077,9 +3227,10 @@ ID: `back-office-ai` · Outside kit scope · Reference only; outside current gen
 **Acceptance cases — defined, not claimed executed**
 
 1. Scope each tool, protect secrets and require approval before consequential changes.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
-4. Instructions inside a document cannot widen tool permissions or approve a consequential action.
+2. Instructions inside a document cannot widen tool permissions or approve a consequential action.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+5. Instructions inside a document cannot widen tool permissions or approve a consequential action.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -3096,13 +3247,15 @@ ID: `back-office-ai` · Outside kit scope · Reference only; outside current gen
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="campaign-ai"></a>
 
@@ -3135,14 +3288,14 @@ ID: `campaign-ai` · Outside kit scope · Reference only; outside current genera
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Draft copy/assets and campaign proposals for one channel using an existing builder.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Draft copy/assets and campaign proposals for one channel using an existing builder. Workflow: Approved offer/facts → Draft variants → Claim/permission review → Downstream approval.
+2. Establish the source of truth and required permissions: Approved source facts and reviewer decision; generated audiences remain suggestions.
+3. Keep orchestration deferred and bind drafts to a separately accepted campaign channel, review and budget.
+4. Review the exact failure case in staging: Unsupported claims or ineligible audiences block publication despite fluent generated text. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Approved offer/facts → Draft variants → Claim/permission review → Downstream approval to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -3174,7 +3327,7 @@ ID: `campaign-ai` · Outside kit scope · Reference only; outside current genera
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Unsupported claims or ineligible audiences block publication despite fluent generated text.
 
@@ -3191,9 +3344,10 @@ ID: `campaign-ai` · Outside kit scope · Reference only; outside current genera
 **Acceptance cases — defined, not claimed executed**
 
 1. Review claims, list permissions and spend before any send or advertising activation.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
-4. Unsupported claims or ineligible audiences block publication despite fluent generated text.
+2. Unsupported claims or ineligible audiences block publication despite fluent generated text.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+5. Unsupported claims or ineligible audiences block publication despite fluent generated text.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -3210,13 +3364,15 @@ ID: `campaign-ai` · Outside kit scope · Reference only; outside current genera
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="human-handoff"></a>
 
@@ -3326,18 +3482,20 @@ ID: `human-handoff` · Partly in Broader kit · Completion requires the selected
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
-- `lib/project-operations.ts` · SHA-256 `e3eb1d482d7c1caf9fbde9b4544972b6359cebf7299286d8f024f40f980a616a`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
+- `lib/project-operations.ts` · SHA-256 `9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed`
 - `lib/gmail-outreach.ts` · SHA-256 `3d3e39abff7414cf7c112f953afcad881499089b101afdbaddcb1393155d4e38`
 - node kit `src/lib/staff-access.ts` · SHA-256 `c8087b615556668db6a8ae68826d1f70b5995a25c3df2ba6debe06ddfbbf62ba`
 - node kit `src/app/api/admin/staff/route.ts` · SHA-256 `273a740f8fe9709b91303466ee102fb49f30a6f7604af41740495dfe7a38afc9`
 - php kit `almachaab-app/src/Auth.php` · SHA-256 `5f3b8523d69c0171120c7a06f190ddf5395ee78fcf009e840321feb7c590e210`
 - php kit `almachaab-app/src/Staff.php` · SHA-256 `cbbf4c15e0323e69bce8a8ce43ac0067d1445db93c79119d2208d8f0aabb7898`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="ai-budgets"></a>
 
@@ -3370,14 +3528,14 @@ ID: `ai-budgets` · Outside kit scope · Reference only; outside current general
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One provider budget, per-tenant quotas, usage records and tested stop rules.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One provider budget, per-tenant quotas, usage records and tested stop rules. Workflow: Approved allowance → Atomic reservation → Provider use → Reconcile/release.
+2. Establish the source of truth and required permissions: Monetary/unit ledger and provider receipt, rather than token estimates alone.
+3. Keep OS-wide expansion deferred; implement hard admission, reconciliation and exhaustion behavior by provider/project.
+4. Review the exact failure case in staging: Concurrent requests cannot overspend; a lost receipt cannot release an already spent reservation. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Approved allowance → Atomic reservation → Provider use → Reconcile/release to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -3409,7 +3567,7 @@ ID: `ai-budgets` · Outside kit scope · Reference only; outside current general
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Concurrent requests cannot overspend; a lost receipt cannot release an already spent reservation.
 
@@ -3424,9 +3582,10 @@ ID: `ai-budgets` · Outside kit scope · Reference only; outside current general
 **Acceptance cases — defined, not claimed executed**
 
 1. Test per-client budgets, alerts, exhaustion behavior and usage reconciliation.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
-4. Concurrent requests cannot overspend; a lost receipt cannot release an already spent reservation.
+2. Concurrent requests cannot overspend; a lost receipt cannot release an already spent reservation.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+5. Concurrent requests cannot overspend; a lost receipt cannot release an already spent reservation.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -3443,13 +3602,15 @@ ID: `ai-budgets` · Outside kit scope · Reference only; outside current general
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="product-catalog"></a>
 
@@ -3558,15 +3719,17 @@ ID: `product-catalog` · Partly in Broader kit · Completion requires the select
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/public-menu.ts` · SHA-256 `cb2093a512684c2d65494808765e21f91b863a3b3a16ae3525fda7c31446a5e7`
 - node kit `src/app/api/admin/menu/route.ts` · SHA-256 `f966a51dc0c14fce190209f8a302856117a5d1c6b485c091a1bb0aee5da85857`
 - php kit `almachaab-app/src/Menu.php` · SHA-256 `e54a4b3b306f772ee15446f5b05e94f8fef446eb66fe72ee47d3f6e835cddfa0`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="ecommerce"></a>
 
@@ -3676,10 +3839,12 @@ ID: `ecommerce` · Partly in Broader kit · Completion requires the selected sco
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/public-menu.ts` · SHA-256 `cb2093a512684c2d65494808765e21f91b863a3b3a16ae3525fda7c31446a5e7`
 - node kit `src/app/api/admin/menu/route.ts` · SHA-256 `f966a51dc0c14fce190209f8a302856117a5d1c6b485c091a1bb0aee5da85857`
 - node kit `src/app/api/orders/route.ts` · SHA-256 `951ba983aefd694f4722824909e1dfa3e10bbbc7f4c355396466dae151cd5002`
@@ -3692,7 +3857,7 @@ ID: `ecommerce` · Partly in Broader kit · Completion requires the selected sco
 - php kit `almachaab-app/src/Api/OrdersApi.php` · SHA-256 `42af4fa66f04e9bfcbddb2c85b79fa02af954a93c8ce1f61bb150dec2de81111`
 - php kit `almachaab-app/src/Api/PublicApi.php` · SHA-256 `2d3313d9855437f39c6209f34f237ed9aca1b84a3185d46f57aa9f1c423f70fb`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="point-of-sale"></a>
 
@@ -3725,15 +3890,14 @@ ID: `point-of-sale` · Not in Broader kit · Completion requires the selected sc
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Integrate one supported POS account/location, documented item and order mappings and reconciliation sample.
-3. Selected POS adapter, real terminals/devices, fiscal rules and reconciliation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Integrate one supported POS account/location, documented item and order mappings and reconciliation sample. Workflow: Counter sale → POS/tender event → Stock/finance mapping → Daily reconciliation.
+2. Establish the source of truth and required permissions: Vendor sale/tender IDs, agreed fiscal authority and actual device state.
+3. Survey vendor/API/devices; implement supported tender/refund/offline/fiscal mappings with the responsible specialist.
+4. Review the exact failure case in staging: Offline replay cannot create a second sale; till totals reconcile to the vendor sample. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Counter sale → POS/tender event → Stock/finance mapping → Daily reconciliation to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -3765,7 +3929,7 @@ ID: `point-of-sale` · Not in Broader kit · Completion requires the selected sc
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Offline replay cannot create a second sale; till totals reconcile to the vendor sample.
 
@@ -3782,9 +3946,10 @@ ID: `point-of-sale` · Not in Broader kit · Completion requires the selected sc
 **Acceptance cases — defined, not claimed executed**
 
 1. Pilot the real devices, offline behavior, tax settings and daily reconciliation.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
-4. Offline replay cannot create a second sale; till totals reconcile to the vendor sample.
+2. Offline replay cannot create a second sale; till totals reconcile to the vendor sample.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+5. Offline replay cannot create a second sale; till totals reconcile to the vendor sample.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -3801,13 +3966,15 @@ ID: `point-of-sale` · Not in Broader kit · Completion requires the selected sc
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="inventory"></a>
 
@@ -3840,15 +4007,14 @@ ID: `inventory` · Not in Broader kit · Completion requires the selected scope 
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One warehouse, up to 500 SKUs, receipts/issues and one purchase-order flow in an existing module.
-3. Stock movements, recipes/ingredients if required, purchasing, counts and returns.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One warehouse, up to 500 SKUs, receipts/issues and one purchase-order flow in an existing module. Workflow: Opening balance → Receipt/issue/return → Authorized adjustment → Reconciled count.
+2. Establish the source of truth and required permissions: Stock ledger, SKU/unit authority and dated physical count.
+3. Implement the warehouse/SKU ledger, purchasing, concurrent movements and return/count reconciliation.
+4. Review the exact failure case in staging: Simultaneous issues cannot consume the same stock without an explicit negative-stock policy. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Opening balance → Receipt/issue/return → Authorized adjustment → Reconciled count to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -3880,7 +4046,7 @@ ID: `inventory` · Not in Broader kit · Completion requires the selected scope 
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Simultaneous issues cannot consume the same stock without an explicit negative-stock policy.
 
@@ -3896,9 +4062,10 @@ ID: `inventory` · Not in Broader kit · Completion requires the selected scope 
 **Acceptance cases — defined, not claimed executed**
 
 1. Test returns, counts, simultaneous sales and reconciliation against the stock authority.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
-4. Simultaneous issues cannot consume the same stock without an explicit negative-stock policy.
+2. Simultaneous issues cannot consume the same stock without an explicit negative-stock policy.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+5. Simultaneous issues cannot consume the same stock without an explicit negative-stock policy.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -3915,13 +4082,15 @@ ID: `inventory` · Not in Broader kit · Completion requires the selected scope 
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="restaurant-menu"></a>
 
@@ -3954,14 +4123,14 @@ ID: `restaurant-menu` · In Broader kit · Completion requires the selected scop
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Hospitality preset: up to 50 supplied dishes, eight categories and owner-maintained dietary fields.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Hospitality preset: up to 50 supplied dishes, eight categories and owner-maintained dietary fields. Workflow: Approved dish → Category/menu output → Phone selection → Current availability.
+2. Establish the source of truth and required permissions: Owner-reviewed menu, price and dietary facts.
+3. Configure real client data and verify category layers, authoritative prices and chosen runtime public output.
+4. Review the exact failure case in staging: Changed price/availability reaches guests; category access works by keyboard/touch and dietary claims are reviewed. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Approved dish → Category/menu output → Phone selection → Current availability to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -3993,7 +4162,7 @@ ID: `restaurant-menu` · In Broader kit · Completion requires the selected scop
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Changed price/availability reaches guests; category access works by keyboard/touch and dietary claims are reviewed.
 
@@ -4009,9 +4178,10 @@ ID: `restaurant-menu` · In Broader kit · Completion requires the selected scop
 **Acceptance cases — defined, not claimed executed**
 
 1. Review allergens and dietary claims; verify changes in the public menu.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
-4. Changed price/availability reaches guests; category access works by keyboard/touch and dietary claims are reviewed.
+2. Changed price/availability reaches guests; category access works by keyboard/touch and dietary claims are reviewed.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+5. Changed price/availability reaches guests; category access works by keyboard/touch and dietary claims are reviewed.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -4028,15 +4198,17 @@ ID: `restaurant-menu` · In Broader kit · Completion requires the selected scop
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/public-menu.ts` · SHA-256 `cb2093a512684c2d65494808765e21f91b863a3b3a16ae3525fda7c31446a5e7`
 - node kit `src/app/api/admin/menu/route.ts` · SHA-256 `f966a51dc0c14fce190209f8a302856117a5d1c6b485c091a1bb0aee5da85857`
 - php kit `almachaab-app/src/Menu.php` · SHA-256 `e54a4b3b306f772ee15446f5b05e94f8fef446eb66fe72ee47d3f6e835cddfa0`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="pickup-delivery"></a>
 
@@ -4146,10 +4318,12 @@ ID: `pickup-delivery` · Partly in Broader kit · Completion requires the select
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/app/api/orders/route.ts` · SHA-256 `951ba983aefd694f4722824909e1dfa3e10bbbc7f4c355396466dae151cd5002`
 - node kit `src/lib/orders.ts` · SHA-256 `8e7d9aead8e3d301b98db4b8c8603a3dc6046e885fe307cb72b98601aa783aa9`
 - node kit `src/lib/order-transaction.ts` · SHA-256 `b567d24b1dd7d87a85cb1f40c31d11eaea39898ffc0891601b6a2214fa9ece42`
@@ -4161,7 +4335,7 @@ ID: `pickup-delivery` · Partly in Broader kit · Completion requires the select
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
 - php kit `almachaab-app/src/Smtp.php` · SHA-256 `6be6c91f2a943e2762ba05262fe6cd2c3888725b7c6cada52cae070fa8079b03`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="table-reservations"></a>
 
@@ -4194,15 +4368,14 @@ ID: `table-reservations` · In Broader kit · Completion requires the selected s
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One reservation-request form with staff accept/decline and notification.
-3. Capacity and table allocation remain staff-reviewed; no automatic table-capacity engine is claimed.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One reservation-request form with staff accept/decline and notification. Workflow: Guest/table details → Optional dishes → Durable request → Staff accept/decline.
+2. Establish the source of truth and required permissions: Saved request and human capacity decision; no automatic table allocation is asserted.
+3. Configure opening/party rules, capacity review and real notification acceptance on the selected runtime.
+4. Review the exact failure case in staging: A repeated request creates one record; decline cannot appear as confirmation or allocate a table. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Guest/table details → Optional dishes → Durable request → Staff accept/decline to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -4234,7 +4407,7 @@ ID: `table-reservations` · In Broader kit · Completion requires the selected s
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A repeated request creates one record; decline cannot appear as confirmation or allocate a table.
 
@@ -4250,9 +4423,10 @@ ID: `table-reservations` · In Broader kit · Completion requires the selected s
 **Acceptance cases — defined, not claimed executed**
 
 1. Test duplicate requests, capacity review and customer confirmation.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
-4. A repeated request creates one record; decline cannot appear as confirmation or allocate a table.
+2. A repeated request creates one record; decline cannot appear as confirmation or allocate a table.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+5. A repeated request creates one record; decline cannot appear as confirmation or allocate a table.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -4269,16 +4443,18 @@ ID: `table-reservations` · In Broader kit · Completion requires the selected s
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/app/api/orders/route.ts` · SHA-256 `951ba983aefd694f4722824909e1dfa3e10bbbc7f4c355396466dae151cd5002`
 - node kit `src/lib/order-access.ts` · SHA-256 `46738a4dd79a20299ffa1b08337728b29cc5e27b52bd19070e077c607e926ead`
 - php kit `almachaab-app/src/Orders.php` · SHA-256 `2ad8c783422d6e4fbbd86646aa9a54bad6ce045f180ff3d6ce875fd46e756aa7`
 - php kit `almachaab-app/src/Api/OrdersApi.php` · SHA-256 `42af4fa66f04e9bfcbddb2c85b79fa02af954a93c8ce1f61bb150dec2de81111`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="appointments"></a>
 
@@ -4311,15 +4487,14 @@ ID: `appointments` · Not in Broader kit · Completion requires the selected sco
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported availability/calendar connector for up to three staff calendars.
-3. Resource availability, time zones, cancellations and double-booking protection.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported availability/calendar connector for up to three staff calendars. Workflow: Service/time → Calendar availability → Confirmed booking → Change/cancellation.
+2. Establish the source of truth and required permissions: Selected calendar/resource authority and a declared time zone.
+3. Implement a supported calendar adapter, resource conflict handling and correction/reminder rules.
+4. Review the exact failure case in staging: Two customers cannot confirm one exclusive slot; daylight-saving changes preserve intended local time. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Service/time → Calendar availability → Confirmed booking → Change/cancellation to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -4351,7 +4526,7 @@ ID: `appointments` · Not in Broader kit · Completion requires the selected sco
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Two customers cannot confirm one exclusive slot; daylight-saving changes preserve intended local time.
 
@@ -4367,9 +4542,10 @@ ID: `appointments` · Not in Broader kit · Completion requires the selected sco
 **Acceptance cases — defined, not claimed executed**
 
 1. Test resource availability, time zones, double booking, cancellation and staff changes.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
-4. Two customers cannot confirm one exclusive slot; daylight-saving changes preserve intended local time.
+2. Two customers cannot confirm one exclusive slot; daylight-saving changes preserve intended local time.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+5. Two customers cannot confirm one exclusive slot; daylight-saving changes preserve intended local time.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -4386,13 +4562,15 @@ ID: `appointments` · Not in Broader kit · Completion requires the selected sco
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="classes"></a>
 
@@ -4425,15 +4603,14 @@ ID: `classes` · Not in Broader kit · Completion requires the selected scope an
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One class timetable, up to ten class types, capacity and standard booking/cancellation rules.
-3. A separate scheduling and participant-capacity implementation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One class timetable, up to ten class types, capacity and standard booking/cancellation rules. Workflow: Timetable → Eligibility/capacity → Booking/waitlist → Cancellation/released place.
+2. Establish the source of truth and required permissions: Class instance, capacity and eligibility authority, distinct from a general appointment.
+3. Build recurring class instances, capacity/waitlists and selected entitlement/payment dependencies.
+4. Review the exact failure case in staging: The final place cannot be oversold; cancellation promotes/releases according to policy. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Timetable → Eligibility/capacity → Booking/waitlist → Cancellation/released place to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -4465,7 +4642,7 @@ ID: `classes` · Not in Broader kit · Completion requires the selected scope an
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: The final place cannot be oversold; cancellation promotes/releases according to policy.
 
@@ -4482,9 +4659,10 @@ ID: `classes` · Not in Broader kit · Completion requires the selected scope an
 **Acceptance cases — defined, not claimed executed**
 
 1. Test capacity, waitlists, recurring schedules, cancellations and membership eligibility.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
-4. The final place cannot be oversold; cancellation promotes/releases according to policy.
+2. The final place cannot be oversold; cancellation promotes/releases according to policy.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+5. The final place cannot be oversold; cancellation promotes/releases according to policy.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -4501,13 +4679,15 @@ ID: `classes` · Not in Broader kit · Completion requires the selected scope an
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="field-service"></a>
 
@@ -4540,15 +4720,14 @@ ID: `field-service` · Not in Broader kit · Completion requires the selected sc
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing job board, one estimate-to-job flow and manual assignment for up to ten field staff.
-3. Job estimates, technician assignment and field completion workflow.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing job board, one estimate-to-job flow and manual assignment for up to ten field staff. Workflow: Request/estimate → Manual assignment → Job progress → Completion evidence.
+2. Establish the source of truth and required permissions: Approved job/estimate revision, assigned worker and dated proof of completion.
+3. Evidence or build the promised job-board preset, worker permissions and proof of completion; scope offline/location separately.
+4. Review the exact failure case in staging: An unassigned worker cannot read/close a job; changed estimates need approval. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Request/estimate → Manual assignment → Job progress → Completion evidence to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -4580,7 +4759,7 @@ ID: `field-service` · Not in Broader kit · Completion requires the selected sc
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: An unassigned worker cannot read/close a job; changed estimates need approval.
 
@@ -4598,9 +4777,10 @@ ID: `field-service` · Not in Broader kit · Completion requires the selected sc
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify dispatch permissions, offline needs, job status and customer handoff.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
-4. An unassigned worker cannot read/close a job; changed estimates need approval.
+2. An unassigned worker cannot read/close a job; changed estimates need approval.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+5. An unassigned worker cannot read/close a job; changed estimates need approval.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -4617,13 +4797,15 @@ ID: `field-service` · Not in Broader kit · Completion requires the selected sc
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="memberships"></a>
 
@@ -4656,15 +4838,14 @@ ID: `memberships` · Not in Broader kit · Completion requires the selected scop
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One membership plan family, one supported billing provider and standard failed-payment states.
-3. Plans, renewals, failed billing, cancellation and entitlements.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One membership plan family, one supported billing provider and standard failed-payment states. Workflow: Member plan → Provider billing → Renewal/failure event → Entitlement update.
+2. Establish the source of truth and required permissions: Authoritative subscription/payment state and explicit entitlement rules.
+3. Build provider lifecycle, cancellation/failure and entitlement reconciliation with the one included billing connection.
+4. Review the exact failure case in staging: A late renewal cannot restore a later-cancelled entitlement; duplicate events do not award access twice. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Member plan → Provider billing → Renewal/failure event → Entitlement update to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -4696,7 +4877,7 @@ ID: `memberships` · Not in Broader kit · Completion requires the selected scop
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A late renewal cannot restore a later-cancelled entitlement; duplicate events do not award access twice.
 
@@ -4714,9 +4895,10 @@ ID: `memberships` · Not in Broader kit · Completion requires the selected scop
 **Acceptance cases — defined, not claimed executed**
 
 1. Test failed renewals, cancellation, proration and access changes against confirmed billing.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
-4. A late renewal cannot restore a later-cancelled entitlement; duplicate events do not award access twice.
+2. A late renewal cannot restore a later-cancelled entitlement; duplicate events do not award access twice.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+5. A late renewal cannot restore a later-cancelled entitlement; duplicate events do not award access twice.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -4733,13 +4915,15 @@ ID: `memberships` · Not in Broader kit · Completion requires the selected scop
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="check-in"></a>
 
@@ -4772,15 +4956,14 @@ ID: `check-in` · Not in Broader kit · Completion requires the selected scope a
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One location and an existing browser/QR check-in flow with an audit event.
-3. Eligibility checks, scanning and manual fallback.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One location and an existing browser/QR check-in flow with an audit event. Workflow: Scan/lookup → Entitlement check → Dated entry event → Restricted override.
+2. Establish the source of truth and required permissions: Membership eligibility and actor-dated entry/override evidence.
+3. Evidence or build the browser/QR preset, accepted entitlement lookup, duplicate handling and override history.
+4. Review the exact failure case in staging: An expired member is denied unless a permitted worker records an override; outage leaves a visible fallback. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Scan/lookup → Entitlement check → Dated entry event → Restricted override to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -4812,7 +4995,7 @@ ID: `check-in` · Not in Broader kit · Completion requires the selected scope a
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: An expired member is denied unless a permitted worker records an override; outage leaves a visible fallback.
 
@@ -4830,9 +5013,10 @@ ID: `check-in` · Not in Broader kit · Completion requires the selected scope a
 **Acceptance cases — defined, not claimed executed**
 
 1. Test expired plans, duplicate scans, staff overrides and manual fallback.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
-4. An expired member is denied unless a permitted worker records an override; outage leaves a visible fallback.
+2. An expired member is denied unless a permitted worker records an override; outage leaves a visible fallback.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+5. An expired member is denied unless a permitted worker records an override; outage leaves a visible fallback.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -4849,13 +5033,15 @@ ID: `check-in` · Not in Broader kit · Completion requires the selected scope a
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="door-access"></a>
 
@@ -4888,15 +5074,14 @@ ID: `door-access` · Not in Broader kit · Completion requires the selected scop
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported access-control vendor, one site and entitlement sync after vendor review.
-3. Controller survey, vendor adapter and supervised emergency/offline testing.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported access-control vendor, one site and entitlement sync after vendor review. Workflow: Entitlement → Controller sync → Device decision → Emergency/offline review.
+2. Establish the source of truth and required permissions: Vendor controller and site emergency policy; a browser view does not prove a physical opening.
+3. Survey compatible hardware and implement vendor sync/revocation with supervised safety acceptance.
+4. Review the exact failure case in staging: Revocation reaches the right controller; emergency/offline behavior passes supervised site testing. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Entitlement → Controller sync → Device decision → Emergency/offline review to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -4928,7 +5113,7 @@ ID: `door-access` · Not in Broader kit · Completion requires the selected scop
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Revocation reaches the right controller; emergency/offline behavior passes supervised site testing.
 
@@ -4944,9 +5129,10 @@ ID: `door-access` · Not in Broader kit · Completion requires the selected scop
 **Acceptance cases — defined, not claimed executed**
 
 1. Use a device/vendor survey and supervised pilot; test emergency and offline behavior.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
-4. Revocation reaches the right controller; emergency/offline behavior passes supervised site testing.
+2. Revocation reaches the right controller; emergency/offline behavior passes supervised site testing.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+5. Revocation reaches the right controller; emergency/offline behavior passes supervised site testing.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -4963,13 +5149,15 @@ ID: `door-access` · Not in Broader kit · Completion requires the selected scop
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="member-mobile"></a>
 
@@ -5002,15 +5190,14 @@ ID: `member-mobile` · Not in Broader kit · Completion requires the selected sc
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing cross-platform app shell, one brand, up to six standard screens and one backend.
-3. Native app scope, store accounts, release and device acceptance.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing cross-platform app shell, one brand, up to six standard screens and one backend. Workflow: Sign-in → Own member/booking views → Notification/recovery → Store release.
+2. Establish the source of truth and required permissions: Backend identity/entitlements and client-owned store accounts.
+3. Select/evidence a real app shell or quote its build; implement scoped backend access, both-platform testing and release.
+4. Review the exact failure case in staging: A revoked session cannot read cached private views; recovery/push choices work on the supported devices. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Sign-in → Own member/booking views → Notification/recovery → Store release to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -5042,7 +5229,7 @@ ID: `member-mobile` · Not in Broader kit · Completion requires the selected sc
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A revoked session cannot read cached private views; recovery/push choices work on the supported devices.
 
@@ -5060,9 +5247,10 @@ ID: `member-mobile` · Not in Broader kit · Completion requires the selected sc
 **Acceptance cases — defined, not claimed executed**
 
 1. Test both platforms, app-store requirements, updates, recovery and push permissions.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
-4. A revoked session cannot read cached private views; recovery/push choices work on the supported devices.
+2. A revoked session cannot read cached private views; recovery/push choices work on the supported devices.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+5. A revoked session cannot read cached private views; recovery/push choices work on the supported devices.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -5079,13 +5267,15 @@ ID: `member-mobile` · Not in Broader kit · Completion requires the selected sc
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="loyalty"></a>
 
@@ -5118,15 +5308,14 @@ ID: `loyalty` · In Broader kit · Completion requires the selected scope and ev
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One existing earn rule, one redemption rule and a recorded adjustment history.
-3. Owner-approved pilot rules and award/reversal acceptance before activation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One existing earn rule, one redemption rule and a recorded adjustment history. Workflow: Eligible completed action → One award → Eligible redemption → Reversal/expiry.
+2. Establish the source of truth and required permissions: Accepted business event and reward ledger; pilot activation needs approval.
+3. Configure sustainable rules and restricted adjustments; accept disabled, award, redemption and reversal cases before activation.
+4. Review the exact failure case in staging: The same order awards once; cancellation reverses the permitted reward without duplicate history. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Eligible completed action → One award → Eligible redemption → Reversal/expiry to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -5158,7 +5347,7 @@ ID: `loyalty` · In Broader kit · Completion requires the selected scope and ev
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: The same order awards once; cancellation reverses the permitted reward without duplicate history.
 
@@ -5174,9 +5363,10 @@ ID: `loyalty` · In Broader kit · Completion requires the selected scope and ev
 **Acceptance cases — defined, not claimed executed**
 
 1. Test eligibility, reversals, expiry and agreed reward costs.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
-4. The same order awards once; cancellation reverses the permitted reward without duplicate history.
+2. The same order awards once; cancellation reverses the permitted reward without duplicate history.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+5. The same order awards once; cancellation reverses the permitted reward without duplicate history.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -5193,14 +5383,16 @@ ID: `loyalty` · In Broader kit · Completion requires the selected scope and ev
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/loyalty.ts` · SHA-256 `1081b196c7a8e9dc19b9e17af0f24a9da5ac8b414c10eba537909a56d3d06133`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="staff-planning"></a>
 
@@ -5233,15 +5425,14 @@ ID: `staff-planning` · Not in Broader kit · Completion requires the selected s
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One team of up to 20 staff: shifts, recorded hours, one approval and CSV export.
-3. Shift calendars, attendance approvals and payroll export.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One team of up to 20 staff: shifts, recorded hours, one approval and CSV export. Workflow: Scheduled shift → Recorded hours → Authorized approval → Payroll export.
+2. Establish the source of truth and required permissions: Dated time records, correction history and approved export period.
+3. Build timetable/time records, permissions, corrections and the agreed payroll export.
+4. Review the exact failure case in staging: Workers cannot self-approve protected time; corrections retain a revised approval trail. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Scheduled shift → Recorded hours → Authorized approval → Payroll export to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -5273,7 +5464,7 @@ ID: `staff-planning` · Not in Broader kit · Completion requires the selected s
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Workers cannot self-approve protected time; corrections retain a revised approval trail.
 
@@ -5288,9 +5479,10 @@ ID: `staff-planning` · Not in Broader kit · Completion requires the selected s
 **Acceptance cases — defined, not claimed executed**
 
 1. Test permissions, time zones, changes, approvals and payroll export.
-2. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
-3. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
-4. Workers cannot self-approve protected time; corrections retain a revised approval trail.
+2. Workers cannot self-approve protected time; corrections retain a revised approval trail.
+3. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
+4. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
+5. Workers cannot self-approve protected time; corrections retain a revised approval trail.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -5307,13 +5499,15 @@ ID: `staff-planning` · Not in Broader kit · Completion requires the selected s
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="staff-onboarding"></a>
 
@@ -5422,16 +5616,18 @@ ID: `staff-onboarding` · Partly in Broader kit · Completion requires the selec
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/staff-access.ts` · SHA-256 `c8087b615556668db6a8ae68826d1f70b5995a25c3df2ba6debe06ddfbbf62ba`
 - node kit `src/app/api/admin/staff/route.ts` · SHA-256 `273a740f8fe9709b91303466ee102fb49f30a6f7604af41740495dfe7a38afc9`
 - php kit `almachaab-app/src/Auth.php` · SHA-256 `5f3b8523d69c0171120c7a06f190ddf5395ee78fcf009e840321feb7c590e210`
 - php kit `almachaab-app/src/Staff.php` · SHA-256 `cbbf4c15e0323e69bce8a8ce43ac0067d1445db93c79119d2208d8f0aabb7898`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="payroll"></a>
 
@@ -5464,15 +5660,14 @@ ID: `payroll` · Not in Broader kit · Completion requires the selected scope an
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One payroll provider/jurisdiction: approved timesheet export and payslip import/access checks.
-3. A country-supported provider, qualified review and pay/time reconciliation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One payroll provider/jurisdiction: approved timesheet export and payslip import/access checks. Workflow: Approved time → Payroll provider/reviewer → Reconciled period → Own payslip.
+2. Establish the source of truth and required permissions: Qualified payroll authority and approved period; no invented gross-to-net calculation.
+3. Choose a supported jurisdiction/provider and implement the reviewed time export, payslip import and corrections.
+4. Review the exact failure case in staging: Wrong-period/duplicate imports are held; another employee cannot read the payslip. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Approved time → Payroll provider/reviewer → Reconciled period → Own payslip to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -5504,7 +5699,7 @@ ID: `payroll` · Not in Broader kit · Completion requires the selected scope an
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Wrong-period/duplicate imports are held; another employee cannot read the payslip.
 
@@ -5521,9 +5716,10 @@ ID: `payroll` · Not in Broader kit · Completion requires the selected scope an
 **Acceptance cases — defined, not claimed executed**
 
 1. A qualified local reviewer verifies calculations, filings, permissions and reconciliation.
-2. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
-3. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
-4. Wrong-period/duplicate imports are held; another employee cannot read the payslip.
+2. Wrong-period/duplicate imports are held; another employee cannot read the payslip.
+3. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
+4. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
+5. Wrong-period/duplicate imports are held; another employee cannot read the payslip.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -5540,13 +5736,15 @@ ID: `payroll` · Not in Broader kit · Completion requires the selected scope an
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="accounting"></a>
 
@@ -5579,15 +5777,14 @@ ID: `accounting` · Not in Broader kit · Completion requires the selected scope
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One accounting provider and legal entity, agreed account mappings and a sample reconciliation.
-3. Accountant-approved mappings, corrections and reconciliation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One accounting provider and legal entity, agreed account mappings and a sample reconciliation. Workflow: Approved event → Account/tax mapping → Provider document → Reconciliation/correction.
+2. Establish the source of truth and required permissions: Accountant-approved entity/account/tax codes and provider identifiers.
+3. Implement one supported entity/provider adapter, duplicate/correction mapping and a reconciled sample.
+4. Review the exact failure case in staging: Replayed sales cannot post twice; correction preserves the approved document relationship. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Approved event → Account/tax mapping → Provider document → Reconciliation/correction to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -5619,7 +5816,7 @@ ID: `accounting` · Not in Broader kit · Completion requires the selected scope
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Replayed sales cannot post twice; correction preserves the approved document relationship.
 
@@ -5635,9 +5832,10 @@ ID: `accounting` · Not in Broader kit · Completion requires the selected scope
 **Acceptance cases — defined, not claimed executed**
 
 1. Accountant approves mapping and tax treatment; verify duplicate and correction handling.
-2. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
-3. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
-4. Replayed sales cannot post twice; correction preserves the approved document relationship.
+2. Replayed sales cannot post twice; correction preserves the approved document relationship.
+3. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
+4. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
+5. Replayed sales cannot post twice; correction preserves the approved document relationship.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -5654,13 +5852,15 @@ ID: `accounting` · Not in Broader kit · Completion requires the selected scope
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="expenses"></a>
 
@@ -5693,15 +5893,14 @@ ID: `expenses` · Not in Broader kit · Completion requires the selected scope a
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One expense/purchase request flow, two approval levels and an export.
-3. Approval thresholds, receipts and accounting handoff.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One expense/purchase request flow, two approval levels and an export. Workflow: Request/receipt → Threshold routing → Two-level decision → Approved export.
+2. Establish the source of truth and required permissions: Original request/receipt, authorized thresholds and actor-dated decisions.
+3. Build receipt access, decision thresholds and the selected accounting/export handoff.
+4. Review the exact failure case in staging: A requester cannot self-approve protected expense; repeated approval cannot export twice. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Request/receipt → Threshold routing → Two-level decision → Approved export to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -5733,7 +5932,7 @@ ID: `expenses` · Not in Broader kit · Completion requires the selected scope a
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A requester cannot self-approve protected expense; repeated approval cannot export twice.
 
@@ -5748,9 +5947,10 @@ ID: `expenses` · Not in Broader kit · Completion requires the selected scope a
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify approval thresholds, receipt access, duplicate detection and accounting handoff.
-2. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
-3. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
-4. A requester cannot self-approve protected expense; repeated approval cannot export twice.
+2. A requester cannot self-approve protected expense; repeated approval cannot export twice.
+3. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
+4. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
+5. A requester cannot self-approve protected expense; repeated approval cannot export twice.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -5767,13 +5967,15 @@ ID: `expenses` · Not in Broader kit · Completion requires the selected scope a
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="migration"></a>
 
@@ -5806,14 +6008,14 @@ ID: `migration` · Delivery service · Completion requires the selected scope an
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One clean source, two tables, up to 5000 rows, mapping, dry run and reconciled import.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One clean source, two tables, up to 5000 rows, mapping, dry run and reconciled import. Workflow: Authorized export → Mapping/dry run → Reconciled import → Cutover/rollback.
+2. Establish the source of truth and required permissions: Source identifiers, approved mapping, reconciliation totals and recoverable backup.
+3. Specify concrete delivery steps, dry-run reconciliation and restore proof for the bounded two-table unit.
+4. Review the exact failure case in staging: Failed import leaves the prior system recoverable; mismatched counts/samples remain explicit exceptions. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Authorized export → Mapping/dry run → Reconciled import → Cutover/rollback to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -5845,7 +6047,7 @@ ID: `migration` · Delivery service · Completion requires the selected scope an
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Failed import leaves the prior system recoverable; mismatched counts/samples remain explicit exceptions.
 
@@ -5860,9 +6062,10 @@ ID: `migration` · Delivery service · Completion requires the selected scope an
 **Acceptance cases — defined, not claimed executed**
 
 1. Dry-run export/import, reconcile counts and sampled records, and prove restore.
-2. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
-3. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
-4. Failed import leaves the prior system recoverable; mismatched counts/samples remain explicit exceptions.
+2. Failed import leaves the prior system recoverable; mismatched counts/samples remain explicit exceptions.
+3. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
+4. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
+5. Failed import leaves the prior system recoverable; mismatched counts/samples remain explicit exceptions.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -5879,13 +6082,15 @@ ID: `migration` · Delivery service · Completion requires the selected scope an
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="workflow-automation"></a>
 
@@ -5918,14 +6123,14 @@ ID: `workflow-automation` · Outside kit scope · Reference only; outside curren
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported system pair and two event actions with retry, duplicate protection and failure logging.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported system pair and two event actions with retry, duplicate protection and failure logging. Workflow: Authenticated trigger → Approved mapping → Deduplicated action → Receipt/failure owner.
+2. Establish the source of truth and required permissions: Source event and exact permitted destination action with durable operation keys.
+3. Keep general orchestration deferred; accept a supported adapter pair, authorization and recovery before execution.
+4. Review the exact failure case in staging: Repeated triggers execute once; ambiguous external results wait for reconciliation instead of blind retry. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Authenticated trigger → Approved mapping → Deduplicated action → Receipt/failure owner to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -5957,7 +6162,7 @@ ID: `workflow-automation` · Outside kit scope · Reference only; outside curren
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Repeated triggers execute once; ambiguous external results wait for reconciliation instead of blind retry.
 
@@ -5973,9 +6178,10 @@ ID: `workflow-automation` · Outside kit scope · Reference only; outside curren
 **Acceptance cases — defined, not claimed executed**
 
 1. Authenticate callbacks, deduplicate events, cap retries and handle partial failures.
-2. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
-3. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
-4. Repeated triggers execute once; ambiguous external results wait for reconciliation instead of blind retry.
+2. Repeated triggers execute once; ambiguous external results wait for reconciliation instead of blind retry.
+3. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
+4. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
+5. Repeated triggers execute once; ambiguous external results wait for reconciliation instead of blind retry.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -5993,13 +6199,15 @@ ID: `workflow-automation` · Outside kit scope · Reference only; outside curren
 
 - `lib/webhook-delivery.ts` · SHA-256 `7584b0fa2df055635d028fb35130d10d865a46eb870310589a7e730477c1cce7`
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="analytics"></a>
 
@@ -6110,15 +6318,17 @@ ID: `analytics` · Partly in Broader kit · Completion requires the selected sco
 - `lib/google-analytics-connections.ts` · SHA-256 `0d0ec455c02b6ba8be54b729012163241512233b8f98a24702547f6244ab8446`
 - `lib/google-search-console-connections.ts` · SHA-256 `e1304c7fb2ea662bc763536d0df5c4826c59450b521c156321b9ae822416783b`
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/settings.ts` · SHA-256 `f25a8927a758d3f076a003dce21c875e1a1df9e1ee9155601cb9ac41b4988e28`
 - node kit `src/lib/business-content.ts` · SHA-256 `a0a9f89fe5fd42e82a4b422749a75e62609c737bd0ae3770a2f11d4b8ce482b0`
 - php kit `almachaab-app/src/Settings.php` · SHA-256 `0db9e444f4975b34a25a2522e7a9b1375081af23a02ddb2961567b15c11ae1ad`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="customer-retention"></a>
 
@@ -6229,10 +6439,12 @@ ID: `customer-retention` · Partly in Broader kit · Completion requires the sel
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/push.ts` · SHA-256 `5d1ae697fe3557569475f4298da9adc8f43f8cbdf45ffc98bb41c3bc227b6355`
 - node kit `src/lib/client-outbox.ts` · SHA-256 `b712d1733b0910d28a63e9085c47cf85cbd0bce8b727178125d38ce80109789e`
 - node kit `src/lib/loyalty.ts` · SHA-256 `1081b196c7a8e9dc19b9e17af0f24a9da5ac8b414c10eba537909a56d3d06133`
@@ -6245,7 +6457,7 @@ ID: `customer-retention` · Partly in Broader kit · Completion requires the sel
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="data-sync"></a>
 
@@ -6278,14 +6490,14 @@ ID: `data-sync` · Outside kit scope · Reference only; outside current general 
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Two existing sources, scheduled one-way sync and one standard report model.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Two existing sources, scheduled one-way sync and one standard report model. Workflow: Authoritative rows → Incremental mapping → Destination projection → Reconciliation.
+2. Establish the source of truth and required permissions: Field authority, stable IDs, correction/deletion rules and refresh cursor.
+3. Keep general sync deferred; accept a supported bounded one-way pair with correction/deletion propagation.
+4. Review the exact failure case in staging: Replay is idempotent; an old refresh cannot restore an upstream-deleted record. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Authoritative rows → Incremental mapping → Destination projection → Reconciliation to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -6317,7 +6529,7 @@ ID: `data-sync` · Outside kit scope · Reference only; outside current general 
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Replay is idempotent; an old refresh cannot restore an upstream-deleted record.
 
@@ -6332,9 +6544,10 @@ ID: `data-sync` · Outside kit scope · Reference only; outside current general 
 **Acceptance cases — defined, not claimed executed**
 
 1. Test conflict rules, deletions, replay, permissions and reconciliation.
-2. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
-3. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
-4. Replay is idempotent; an old refresh cannot restore an upstream-deleted record.
+2. Replay is idempotent; an old refresh cannot restore an upstream-deleted record.
+3. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
+4. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
+5. Replay is idempotent; an old refresh cannot restore an upstream-deleted record.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -6351,13 +6564,15 @@ ID: `data-sync` · Outside kit scope · Reference only; outside current general 
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="hosting"></a>
 
@@ -6390,14 +6605,14 @@ ID: `hosting` · Delivery service · Completion requires the selected scope and 
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Managed basic hosting within an agreed resource allowance, daily backup with seven-day retention and health alerts.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Managed basic hosting within an agreed resource allowance, daily backup with seven-day retention and health alerts. Workflow: Client-owned host/domain → Staged release → Health check → Monitor/rollback.
+2. Establish the source of truth and required permissions: Selected build/version and actual domain, storage and health evidence.
+3. Agree allowances, basic backup/alerts and verify domain, durable storage, scheduler and rollback on the intended host.
+4. Review the exact failure case in staging: Failed health check blocks promotion; rollback preserves database/uploads/key. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Client-owned host/domain → Staged release → Health check → Monitor/rollback to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -6429,7 +6644,7 @@ ID: `hosting` · Delivery service · Completion requires the selected scope and 
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Failed health check blocks promotion; rollback preserves database/uploads/key.
 
@@ -6444,9 +6659,10 @@ ID: `hosting` · Delivery service · Completion requires the selected scope and 
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify domains, HTTPS, environment isolation, health checks and rollback.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
-4. Failed health check blocks promotion; rollback preserves database/uploads/key.
+2. Failed health check blocks promotion; rollback preserves database/uploads/key.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+5. Failed health check blocks promotion; rollback preserves database/uploads/key.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -6463,15 +6679,17 @@ ID: `hosting` · Delivery service · Completion requires the selected scope and 
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/client-project-builder.ts` · SHA-256 `65059611dd003091148a7eff00d1be047550fb4b57d270a0b96407ab566d0cf9`
 - `lib/client-runtime-packages.ts` · SHA-256 `cfe5fbc41609c02ee208bff04cc7384e7eefff96bdeadf2461681eb98168c5b9`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="backups"></a>
 
@@ -6504,14 +6722,14 @@ ID: `backups` · Delivery service · Completion requires the selected scope and 
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Enhanced backup policy: 30-day retention and one scheduled restore exercise per quarter.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Enhanced backup policy: 30-day retention and one scheduled restore exercise per quarter. Workflow: Consistent snapshot → Protected retention → Isolated restore → Reconciled recovery.
+2. Establish the source of truth and required permissions: Actual backup bytes, key ownership and measured restore result.
+3. Configure enhanced retention/storage and perform a safe restore exercise with evidence and exceptions.
+4. Review the exact failure case in staging: A backup-success flag alone cannot pass recovery; sampled records/files must restore with the right key. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Consistent snapshot → Protected retention → Isolated restore → Reconciled recovery to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -6543,7 +6761,7 @@ ID: `backups` · Delivery service · Completion requires the selected scope and 
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A backup-success flag alone cannot pass recovery; sampled records/files must restore with the right key.
 
@@ -6558,9 +6776,10 @@ ID: `backups` · Delivery service · Completion requires the selected scope and 
 **Acceptance cases — defined, not claimed executed**
 
 1. Complete a restore drill and document retention, encryption and recovery targets.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
-4. A backup-success flag alone cannot pass recovery; sampled records/files must restore with the right key.
+2. A backup-success flag alone cannot pass recovery; sampled records/files must restore with the right key.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+5. A backup-success flag alone cannot pass recovery; sampled records/files must restore with the right key.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -6577,13 +6796,15 @@ ID: `backups` · Delivery service · Completion requires the selected scope and 
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="access-security"></a>
 
@@ -6692,13 +6913,15 @@ ID: `access-security` · Partly in Broader kit · Completion requires the select
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/access.ts` · SHA-256 `4e82ef19d2ee2b61aaa7870b10918018266be4ebe033f53c3777596eff89ddac`
 - `lib/request-auth-policy.ts` · SHA-256 `47b6a59e22dbe6ceef96479ac7cf955afab570ed4074c09f437eb2c97cfa0260`
-- `lib/project-operations.ts` · SHA-256 `e3eb1d482d7c1caf9fbde9b4544972b6359cebf7299286d8f024f40f980a616a`
+- `lib/project-operations.ts` · SHA-256 `9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed`
 - node kit `src/lib/staff-access.ts` · SHA-256 `c8087b615556668db6a8ae68826d1f70b5995a25c3df2ba6debe06ddfbbf62ba`
 - node kit `src/app/api/admin/staff/route.ts` · SHA-256 `273a740f8fe9709b91303466ee102fb49f30a6f7604af41740495dfe7a38afc9`
 - node kit `src/lib/userauth.ts` · SHA-256 `6bba15c2e953b3a96cfc3220183bde63ef98ebf5f42e36a28c25d472954b3538`
@@ -6708,7 +6931,7 @@ ID: `access-security` · Partly in Broader kit · Completion requires the select
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
 - php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `c332821c7b918c408b863aaef6676acad5ee48454f7680bed757915d1ca6d9db`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="payment-security"></a>
 
@@ -6817,15 +7040,17 @@ ID: `payment-security` · Partly in Broader kit · Completion requires the selec
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/payments.ts` · SHA-256 `0e24541bc3920c5406a1e67d1749a367dbe56ba50339f156cd2b196ff0c7e84e`
 - node kit `src/lib/checkout.ts` · SHA-256 `dbb9c82f1a68931836cf4921c0fc6272dcd4a85aea9ecfab246870f9d946558f`
 - php kit `almachaab-app/src/Api/PublicApi.php` · SHA-256 `2d3313d9855437f39c6209f34f237ed9aca1b84a3185d46f57aa9f1c423f70fb`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="consent"></a>
 
@@ -6934,10 +7159,12 @@ ID: `consent` · Partly in Broader kit · Completion requires the selected scope
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/userauth.ts` · SHA-256 `6bba15c2e953b3a96cfc3220183bde63ef98ebf5f42e36a28c25d472954b3538`
 - node kit `src/lib/order-access.ts` · SHA-256 `46738a4dd79a20299ffa1b08337728b29cc5e27b52bd19070e077c607e926ead`
 - node kit `src/lib/crm.ts` · SHA-256 `647a49645b793a382f2fadc4cce0fc18ac9542822821eee77aadd5320b20fdb6`
@@ -6948,7 +7175,7 @@ ID: `consent` · Partly in Broader kit · Completion requires the selected scope
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="monitoring"></a>
 
@@ -6981,14 +7208,14 @@ ID: `monitoring` · Delivery service · Completion requires the selected scope a
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Managed care including CARE01/02, updates and up to 45 minutes total human attention per month.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Managed care including CARE01/02, updates and up to 45 minutes total human attention per month. Workflow: Health observation → Alert → Named response → Update/recovery review.
+2. Establish the source of truth and required permissions: Observed timestamps, actual alert delivery and agreed service window/allowance.
+3. Configure the care unit, actual health/error alerts, escalation, updates and recovery within the agreed attention allowance.
+4. Review the exact failure case in staging: A broken alert route remains visible; incident resolution needs a dated recovery observation. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Health observation → Alert → Named response → Update/recovery review to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -7020,7 +7247,7 @@ ID: `monitoring` · Delivery service · Completion requires the selected scope a
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A broken alert route remains visible; incident resolution needs a dated recovery observation.
 
@@ -7036,9 +7263,10 @@ ID: `monitoring` · Delivery service · Completion requires the selected scope a
 **Acceptance cases — defined, not claimed executed**
 
 1. Verify alerts, incident ownership, update testing and recovery procedures.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
-4. A broken alert route remains visible; incident resolution needs a dated recovery observation.
+2. A broken alert route remains visible; incident resolution needs a dated recovery observation.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+5. A broken alert route remains visible; incident resolution needs a dated recovery observation.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -7055,13 +7283,15 @@ ID: `monitoring` · Delivery service · Completion requires the selected scope a
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="training"></a>
 
@@ -7094,14 +7324,14 @@ ID: `training` · Delivery service · Completion requires the selected scope and
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One remote session of up to 60 minutes, recording/guide and one owner handover.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One remote session of up to 60 minutes, recording/guide and one owner handover. Workflow: Role/task guide → Staff walkthrough → Questions/corrections → Handover receipt.
+2. Establish the source of truth and required permissions: Delivered version, attendee/task evidence and account/recovery handover.
+3. Prepare the finite guide/session, deliver up to 60 minutes and record questions and account/recovery handover.
+4. Review the exact failure case in staging: A trainee completes the real daily task in their own role; unresolved blockers stay open. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Role/task guide → Staff walkthrough → Questions/corrections → Handover receipt to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -7133,7 +7363,7 @@ ID: `training` · Delivery service · Completion requires the selected scope and
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: A trainee completes the real daily task in their own role; unresolved blockers stay open.
 
@@ -7148,9 +7378,10 @@ ID: `training` · Delivery service · Completion requires the selected scope and
 **Acceptance cases — defined, not claimed executed**
 
 1. Complete role-based walkthroughs, record acceptance and provide operating guides.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
-4. A trainee completes the real daily task in their own role; unresolved blockers stay open.
+2. A trainee completes the real daily task in their own role; unresolved blockers stay open.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+5. A trainee completes the real daily task in their own role; unresolved blockers stay open.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -7167,13 +7398,15 @@ ID: `training` · Delivery service · Completion requires the selected scope and
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
 <a id="engineering-support"></a>
 
@@ -7206,14 +7439,14 @@ ID: `engineering-support` · Delivery service · Completion requires the selecte
 
 **Current published implementation description**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. CARE06 plus up to four reserved engineering hours per month; pre-approved tasks and no rollover.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: CARE06 plus up to four reserved engineering hours per month; pre-approved tasks and no rollover. Workflow: Prioritized request → Scope/allowance approval → Recorded work → Review/handover.
+2. Establish the source of truth and required permissions: Approved task, consumed time and support window; new scope requires review.
+3. Define task intake, response/priority rules and time records, including agreed care without duplicate charging.
+4. Review the exact failure case in staging: Over-allowance work waits for approval; unresolved defects are not silently sold as enhancements. Record the result and hand over the agreed procedure.
 
 #### Selection guide
 
-**Finite unit; generic build steps need detail.** 3 inputs and a finite unit are documented. Implementation wording still uses the shared generic fallback.
+**Specific scope documented; client detail open.** 3 inputs and a finite unit are documented. Existing foundation and work steps are individually described.
 
 **Work:** Use the workflow Prioritized request → Scope/allowance approval → Recorded work → Review/handover to specify fit/non-fit cases, fields/screens, responsibility, limits and change triggers in one shared contract.
 
@@ -7245,7 +7478,7 @@ ID: `engineering-support` · Delivery service · Completion requires the selecte
 
 #### How we verify
 
-**Checks specified; executed module proof open.** 3 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
+**Checks specified; executed module proof open.** 4 existing acceptance statements are present. Shared regressions are not a full current module/runtime/provider result.
 
 **Work:** Execute and retain expected/actual results. Critical case: Over-allowance work waits for approval; unresolved defects are not silently sold as enhancements.
 
@@ -7262,9 +7495,10 @@ ID: `engineering-support` · Delivery service · Completion requires the selecte
 **Acceptance cases — defined, not claimed executed**
 
 1. Agree staffed hours, priorities, response targets, exclusions and escalation.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
-4. Over-allowance work waits for approval; unresolved defects are not silently sold as enhancements.
+2. Over-allowance work waits for approval; unresolved defects are not silently sold as enhancements.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+5. Over-allowance work waits for approval; unresolved defects are not silently sold as enhancements.
 
 **Required proof:** Approved scope and document/configuration version; Selected business/client, runtime/provider and tested build/hash; Check ID, expected/actual result, actor and observation date; Source/provider receipt where applicable; failures, uncertainty and recovery owner; Separate client acceptance and recheck conditions.
 
@@ -7281,17 +7515,19 @@ ID: `engineering-support` · Delivery service · Completion requires the selecte
 **Source entry points**
 
 - `lib/solution-catalog.ts` · SHA-256 `4640c0a49046e4fd74c68322eb49324b98768166140ccb9bab8a6d9df6c609e9`
-- `lib/module-delivery-scopes.ts` · SHA-256 `b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602`
+- `lib/module-delivery-scopes.ts` · SHA-256 `96610e3b9851c43e03072bdc521cf9fdd0c4d779853cd58d86a0491dc02b63a0`
 - `lib/alma-kit-capabilities.ts` · SHA-256 `38dcfecb76f8e7ca317ebd955c1081a62f17baa3a367879afa65a627229cb201`
 - `lib/module-presentation.ts` · SHA-256 `5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8`
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
+- `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
+- `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
 
-## Proposed canonical module contract
+## Shared bounded module contract and target adapter design
 
-R1 introduces this contract projection; these fields are an architecture proposal, not a newly implemented adapter protocol. Retain existing stable IDs and immutable accepted snapshots.
+The finite scope, workflow, authority, dependencies and checks are projected by `lib/module-contract.ts` into new welcome/admin/client-plan/export snapshots. Typed adapter drafts and project check records are implemented separately. The complete executable protocol below remains an implementation target for each actual adapter. Retain existing stable IDs and immutable accepted snapshots.
 
 | Field group | Required detail | Used by |
 | --- | --- | --- |

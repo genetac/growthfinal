@@ -1,5 +1,6 @@
 'use client';
-import {normalizeSolutionSelection,compileSolutionScope} from '@/lib/solution-catalog';
+import {projectSolutionScope} from '@/lib/module-contract';
+import {normalizeSolutionSelection} from '@/lib/solution-catalog';
 import {solutionDeliveryPhases} from '@/lib/solution-plan';
 import {clientServiceEstimate} from '@/lib/client-service-estimate';
 import {clientPlanHtml} from '@/lib/client-plan-html';
@@ -10,7 +11,7 @@ import {browserRequestId} from '@/lib/browser-request-id';
 export function ClientPlanOrder({model,token,catalogHash,snapshotId}:{model:ClientPlan;token:string;catalogHash:string;snapshotId:string}){
  const [ids,setIds]=useState(model.selection.serviceIds||[]),[form,setForm]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[receipt,setReceipt]=useState(''),[uncertain,setUncertain]=useState(false);
  const [solutionIds,setSolutionIds]=useState(model.selection.solutionIds||[]),[providerChoices,setProviderChoices]=useState(model.selection.providerChoices||{});
- const scope=compileSolutionScope(solutionIds,model.selection.runtime,providerChoices),liveModel={...model,selection:{...model.selection,serviceIds:ids,solutionIds,providerChoices},solutionScope:scope,phases:solutionDeliveryPhases(model.basePhases||model.phases,scope),estimate:clientServiceEstimate(model.services,ids)};
+ const scope=projectSolutionScope(solutionIds,model.selection.runtime,providerChoices),liveModel={...model,selection:{...model.selection,serviceIds:ids,solutionIds,providerChoices},solutionScope:scope,phases:solutionDeliveryPhases(model.basePhases||model.phases,scope),estimate:clientServiceEstimate(model.services,ids)};
  function download(format:'html'|'json'){const url=new URL(window.location.href);url.hash='';const content=format==='html'?clientPlanHtml(liveModel,url.href):JSON.stringify(liveModel,null,2),blob=URL.createObjectURL(new Blob([content],{type:format==='html'?'text/html':'application/json'})),anchor=document.createElement('a');anchor.href=blob;anchor.download='growth-os-client-plan.'+format;anchor.target='_blank';anchor.rel='noopener';anchor.click();setTimeout(()=>URL.revokeObjectURL(blob),30000);}
  const key=useRef(''),pendingBody=useRef(''),formRef=useRef<HTMLFormElement>(null);
  useEffect(()=>{let cancelled=false;queueMicrotask(()=>{if(cancelled)return;try{const value=new URLSearchParams(window.location.hash.slice(1)).get('services');if(value){const parsed=JSON.parse(value);if(Array.isArray(parsed)&&parsed.length<=12)setIds([...new Set(parsed.filter((id):id is string=>typeof id==='string'&&model.services.some(row=>row.id===id)))]);}const scopeValue=new URLSearchParams(window.location.hash.slice(1)).get('solutions'),providersValue=new URLSearchParams(window.location.hash.slice(1)).get('providers');if(scopeValue){const chosen=normalizeSolutionSelection(JSON.parse(scopeValue),providersValue?JSON.parse(providersValue):{});setSolutionIds(chosen.solutionIds);setProviderChoices(chosen.providerChoices);}}catch{}});return()=>{cancelled=true;};},[model.services]);

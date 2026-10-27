@@ -1,9 +1,10 @@
 /** Public delivery specifications: finite work, actual foundation and completion gates. */
+import {moduleReviewBlueprints} from './module-review-blueprints.ts';
 import units from './module-scope-units.json' with {type:'json'};
 import {solutions} from './solution-catalog.ts';
 import {almaCapability} from './alma-kit-capabilities.ts';
 import {backboneModules} from './client-backbone.ts';
-export const moduleDeliveryScopeVersion='2026-10-27.1';
+export const moduleDeliveryScopeVersion='2026-10-27.2';
 export type RelatedService={id:string;kind:'required'|'conditional'|'bundled';when:string;reason:string};
 type Detail={existing:string[];work:string[];checks:string[];related:RelatedService[];preview:string};
 const dep=(id:string,when:string,reason:string,kind:RelatedService['kind']='conditional'):RelatedService=>({id,kind,when,reason});
@@ -149,7 +150,13 @@ const otherRelated:Record<string,RelatedService[]>={
 export const bundledModuleSolutions:Record<string,string[]>={ecommerce:['product-catalog','payments'],memberships:['payments'],monitoring:['hosting','backups'],'engineering-support':['monitoring','hosting','backups']};
 export const coreServiceScopeIds=['website','visual-editor','local-seo','public-research','keyword-research','content-program','analytics','training'];
 export function moduleDeliveryScope(id:string){const solution=solutions.find(s=>s.id===id),unit=units.find(s=>s.id===id);if(!solution||!unit||!inputs[id])throw Error('Unknown delivery specification.');const coverage=almaCapability(id),audit=details[id],related=audit?.related||otherRelated[id]||[];const requiredFromCatalog=solution.requires.filter(dependency=>!related.some(r=>r.id===dependency)).map(dependency=>dep(dependency,'If the selected workflow has no compatible existing foundation for this dependency.','Already included work or an approved existing system can satisfy this prerequisite.','required'));const existing=audit?.existing||[coverage.note,...(coverage.presence==='in-kit'?['The existing source must still be configured and accepted on the client’s chosen runtime.']:coverage.presence==='service'?['The deliverable is performed for the agreed business; source tools alone do not complete this service.']:['This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry.'])];
- const work=audit?.work||['Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.',unit.unit,...coverage.remaining,'Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.','Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.'];const checks=audit?.checks||[solution.acceptance,...groupChecks[solution.group]];const sourceModules=coverage.moduleIds.map(moduleId=>backboneModules.find(m=>m.id===moduleId)!);
+ const profile=moduleReviewBlueprints[id];
+ const work=audit?.work||[
+  `Agree the bounded output: ${unit.unit} Workflow: ${profile.flow.join(' → ')}.`,
+  `Establish the source of truth and required permissions: ${profile.authority}`,
+  profile.nextBuild,
+  `Review the exact failure case in staging: ${profile.criticalCase} Record the result and hand over the agreed procedure.`,
+ ];const checks=audit?.checks||[solution.acceptance,profile.criticalCase,...groupChecks[solution.group]];const sourceModules=coverage.moduleIds.map(moduleId=>backboneModules.find(m=>m.id===moduleId)!);
  return {id,title:solution.title,group:solution.group,version:moduleDeliveryScopeVersion,sourceReview:'Source and scope audit; live client/provider acceptance remains open',outcome:solution.outcome,scopeUnit:unit.unit,scopeUnitStatus:'Proposed standard configuration/delivery unit; final scope is confirmed before work',beyondUnit:unit.beyondUnit,coverage,existing,willImplement:work,inputs:inputs[id],checks,relatedServices:[...related,...requiredFromCatalog],foundation:'Use the agreed Broader kit foundation or a reviewed compatible existing system. Baseline authentication, staff administration and secure delivery are not charged repeatedly for the same output.',preview:audit?.preview||`This module’s example explains ${solution.title.toLowerCase()}. It illustrates the agreed configuration path; completion requires the listed work and acceptance evidence.`,runtime:{node:sourceModules.map(m=>m.title+': '+m.node.note),php:sourceModules.map(m=>m.title+': '+m.php.note)},sourcePaths:solution.sourcePaths,completeWhen:'The scoped output works on the selected runtime, applicable dependencies are satisfied, failure/permission checks pass and the owner receives the agreed handover. A preview or source file alone does not complete it.'};
 }
 export type ModuleDeliveryScope=ReturnType<typeof moduleDeliveryScope>;

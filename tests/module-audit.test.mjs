@@ -5,7 +5,7 @@ import {moduleReviews,moduleReviewSummary,referenceOnlyModules}from'../lib/modul
 import {moduleViews,readModuleLocation,moduleLocationHref}from'../lib/module-navigation.ts';
 
 test('all 61 modules have five distinct audited stages and explicit evidence boundaries',()=>{
- assert.equal(moduleReviews.length,61);assert.deepEqual(moduleReviews.map(r=>r.id),solutions.map(s=>s.id));assert.equal(moduleReviewSummary.stages,305);assert.equal(moduleReviewSummary.genericGuides,43);
+ assert.equal(moduleReviews.length,61);assert.deepEqual(moduleReviews.map(r=>r.id),solutions.map(s=>s.id));assert.equal(moduleReviewSummary.stages,305);assert.equal(moduleReviewSummary.genericGuides,0);
  for(const r of moduleReviews){assert.deepEqual(r.stages.map(s=>s.id),moduleViews.map(v=>v[0]));assert.ok(r.blueprint.flow.length>=3,r.id);assert.ok(r.blueprint.authority.length>30,r.id);assert.ok(r.blueprint.criticalCase.length>50,r.id);assert.ok(r.blueprint.nextBuild.length>50,r.id);for(const s of r.stages)assert.ok(s.observed&&s.next&&s.doneWhen&&s.owner,r.id);assert.match(r.boundary,/do not certify/);assert.match(r.stages[4].status,/proof open/);}
  assert.equal(moduleReviews.filter(r=>r.presetEvidenceMissing).length,3);assert.equal(moduleReviews.filter(r=>r.previewKind==='Related foundation sample').length,3);assert.equal(moduleReviews.filter(r=>r.previewKind==='Text implementation walkthrough').length,47);
 });

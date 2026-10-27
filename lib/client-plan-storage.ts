@@ -1,4 +1,5 @@
-import {normalizeSolutionSelection,compileSolutionScope} from './solution-catalog';
+import {projectSolutionScope} from './module-contract.ts';
+import {normalizeSolutionSelection} from './solution-catalog';
 import {and,eq} from 'drizzle-orm';
 import {getDb} from '@/db';
 import {agencyOrderPortals,growthArtifactVersions} from '@/db/schema';
@@ -47,6 +48,6 @@ export async function submitClientPlan(token:string,input:Record<string,unknown>
  if(!estimate.selected.length)throw Error('Choose a service before confirming your request.');
  const scope=normalizeSolutionSelection(input.selectedSolutionIds===undefined?shared.model.selection.solutionIds:input.selectedSolutionIds,input.providerChoices===undefined?shared.model.selection.providerChoices:input.providerChoices);
  const b=shared.model.business;
- const result=await submitPublicAgencyOrder(token,{idempotencyKey:input.idempotencyKey,company:input.company,contactName:input.contactName,contactEmail:input.contactEmail,contactPhone:input.contactPhone,consent:input.consent,businessName:b.name,category:b.category,city:b.city,country:b.country,website:b.website,goal:b.website?'fix-existing-website':'launch-new-website',goalDetail:String(input.note||'').slice(0,1800),selectedServiceIds:estimate.selected.map(row=>row.id),budgetCurrency:estimate.totals[0]?.currency||'EUR',autonomyPreference:'approve-before-changes',desiredStart:'this-month'}, {businessId:shared.businessId,snapshotId:shared.snapshotId,selection:{...shared.model.selection,...scope,serviceIds:estimate.selected.map(row=>row.id)},solutionScope:compileSolutionScope(scope.solutionIds,shared.model.selection.runtime,scope.providerChoices),estimate});
+ const result=await submitPublicAgencyOrder(token,{idempotencyKey:input.idempotencyKey,company:input.company,contactName:input.contactName,contactEmail:input.contactEmail,contactPhone:input.contactPhone,consent:input.consent,businessName:b.name,category:b.category,city:b.city,country:b.country,website:b.website,goal:b.website?'fix-existing-website':'launch-new-website',goalDetail:String(input.note||'').slice(0,1800),selectedServiceIds:estimate.selected.map(row=>row.id),budgetCurrency:estimate.totals[0]?.currency||'EUR',autonomyPreference:'approve-before-changes',desiredStart:'this-month'}, {businessId:shared.businessId,snapshotId:shared.snapshotId,selection:{...shared.model.selection,...scope,serviceIds:estimate.selected.map(row=>row.id)},solutionScope:projectSolutionScope(scope.solutionIds,shared.model.selection.runtime,scope.providerChoices),estimate});
  return {...result,notification:'agency-inbox',responseTarget:shared.model.responseTarget};
 }
