@@ -14,3 +14,9 @@ Read `docs/current/PROJECT-CONTEXT.md` and `docs/README.md` before making change
 When code changes, update the project context and relevant implementation/verification records so later sessions can distinguish completed work from the backlog.
 
 Keep documentation current: update existing guides instead of adding build-by-build Markdown reports. Preserve unresolved review findings and live acceptance gates. Run `npm run verify:docs` after changing documentation or test entrypoints. Older version numbers do not make an active regression test obsolete.
+
+## Test organization for new work
+
+The 27 October baseline is recorded in `tests/completed/baseline-2026-10-27.json`; its original files and two historical skips stay intact and runnable. For each meaningful new behavior/fix, register one pair under `tests/pairs/<id>/`: a behavior test and a boundary/failure test. Use `npm run test:active` for active pairs or `npm run test:pair -- <id>` for one pair. After a pair actually passes, `npm run test:complete -- <id>` runs it and preserves a dated receipt before marking it completed. A completed record is historical evidence, not proof about the current build or a live provider.
+
+`node tests/run-all-tests.cjs` and `npm run test:regression` still run every registered historical and new regression, including nested files, for release/CI and when appropriate to a change. Do not weaken or silently delete them. If a historical assertion must change, review its invariant and explicitly revise the recorded baseline rather than silently overwriting it. `tests/README.md` explains the commands and registry.

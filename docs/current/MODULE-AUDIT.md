@@ -1,6 +1,6 @@
 # Module journey audit and completion roadmap
 
-27 October 2026 · review 2026-10-27.3. Baseline source: `2c55741c7f721d1767c72ec3ebcfa194677c8864`.
+27 October 2026 · review 2026-10-27.4. Baseline source: `3e1111d2955adcee083928166d5c5782f40608ca`.
 
 Catalogue-wide source and journey audit: 61 modules and five explanation stages each. Proposed workflows and acceptance cases describe the target. Entry-point indexing and shared tests do not certify full code coverage, a live client/provider, physical devices or whole-platform security.
 
@@ -23,13 +23,13 @@ Catalogue-wide source and journey audit: 61 modules and five explanation stages 
 
 | ID / priority | State | Finding / next action | Source entry points |
 | --- | --- | --- | --- |
-| NAV-01 · P0 | fixed | **Service links left the reader at the old scroll position.** Cross-service selection clears the old search, focuses and scrolls the new heading and stores a validated module/view URL. Back/forward and reduced-motion behavior are checked separately. | `app/welcome/module-explorer.tsx`, `lib/module-navigation.ts` |
+| NAV-01 · P0 | fixed | **Service links left the reader at the old scroll position.** Cross-service selection clears the old search, focuses and scrolls the new heading and stores a validated module/view URL. Back/forward and reduced-motion behavior are checked separately. | `app/welcome/module-explorer.tsx`, `app/welcome/module-at-a-glance.tsx`, `lib/module-navigation.ts` |
 | A11Y-01 · P0 | fixed | **Explanation tabs lacked a full keyboard and relationship contract.** Tabs gain roving focus, arrow/Home/End keys, controls/labelled-by references and 44px targets. Representative assistive-technology acceptance remains open. | `app/welcome/module-explorer.tsx`, `app/welcome/module-explorer.css` |
 | PREVIEW-01 · P1 | clarified | **Three previews show a foundation rather than the whole selected module.** CRM/retention show customer profiles; marketing shows the dormant-customer foundation with real sending blocked. Full pipeline, rule builder and campaigns still need exact task previews. | `lib/module-presentation.ts`, `presentation-demos/entry.jsx` |
 | GUIDE-01 · P1 | improved | **All guides now use module-specific workflow and build work.** The 43 generic fallbacks were replaced with individual target workflow, data authority, next build and critical case. Exact task fields/screens and actual delivery still require client-specific implementation. | `lib/module-delivery-scopes.ts`, `lib/module-review-blueprints.ts` |
 | CONTRACT-01 · P1 | foundation implemented | **Shared bounded contract for new presentations and snapshots.** Welcome/admin, new dossier/client-plan/export scope and new intake/module briefs share the finite delivery contract. Historical saved shares and accepted quotes remain immutable. Provider execution contracts are separate. | `lib/solution-catalog.ts`, `lib/module-delivery-scopes.ts`, `lib/solution-plan.ts`, `lib/client-presentation.ts` |
 | CONNECTION-01 · P1 | open | **A proposed flow is not an executable adapter contract.** Each selected operational flow needs typed fields, provider/version/scopes, source authority, event keys, retries, uncertain outcomes, cost limits and a failure owner tied to a real adapter. | `lib/project-operations.ts`, `lib/client-backbone.ts`, `app/welcome/module-scope-explanation.tsx` |
-| PRESET-01 · P1 | open | **Three configuration units assume an unevidenced preset.** Field service, check-in and member mobile describe an existing board/flow/app shell without a full implementation in their declared source. Confirm a compatible working preset or quote new development before activation. | `lib/module-scope-units.json`, `lib/solution-catalog.ts` |
+| PRESET-01 · P1 | open | **Three configuration units assume an unevidenced preset.** Field service, check-in and member mobile describe an existing board/flow/app shell without a full implementation in their declared source. Confirm a compatible working preset or quote new development before activation. | `lib/module-scope-units.json`, `lib/solution-catalog.ts`, `lib/preset-qualification.ts`, `lib/welcome-intake.ts` |
 | VERIFY-01 · P1 | ledger implemented; execution open | **Typed module evidence and separate client approval.** Project events retain expected/actual results, build/configuration/runtime, actor/date, receipts, exceptions and recheck dates. Qualified current context gates client review; controlled/old/failed evidence cannot establish current client acceptance. Real module/provider execution remains open. | `lib/project-operations.ts`, `app/admin/project-workspace.tsx` |
 | RETENTION-01 · P1 | open | **Gated win-back push still needs durable campaign delivery/replay handling.** The Node CRM source directly sends push and catches recipient failures; this does not establish transactional-outbox campaign semantics. Marketing email is blocked in Node/PHP. Keep the pilot gated and implement recipient receipts, suppression and reconciliation before expansion. | `public/client-kits/registry.json`, `lib/alma-kit-capabilities.ts` |
 | RUNTIME-01 · P1 | open | **Restaurant source is not a completed generic client delivery.** Generic branding/public journeys, PHP gateway/social/SSE/rating gaps, intended-host scheduling, dependency review, real providers and restore acceptance remain open. Existing client archives stay unchanged. | `lib/client-backbone.ts`, `lib/client-project-builder.ts`, `docs/current/BACKEND-VISUAL-ALIGNMENT.md` |
@@ -67,7 +67,7 @@ State: **implemented in this audit**.
 
 ### R1 · One bounded module contract
 
-State: **shared projection implemented; qualification evidence open**.
+State: **shared projection and preset quote gate implemented; actual qualification open**.
 
 - Use one finite inputs/deliverables/exclusions/dependencies/checks projection across welcome, dossier, quotes, exports and admin.
 - Gate configuration pricing on supported-preset and delivery-capacity evidence; preserve immutable accepted snapshots.
@@ -116,7 +116,7 @@ State: **typed ledger implemented; live care/acceptance open**.
 
 ## Current delivery and transfer review
 
-The user experience now has five plan levels, explicit plan/module connections, built-in foundation labels, a focused workspace, independent browsing/dependency navigation and a header admin link. Admin adds all-module transfer assessment, typed API design drafts, source/client qualification, expected/actual check records and a separate client-approval gate. Qualification and checks append to the existing project event history; no migration or arbitrary API execution is introduced.
+The [detailed module build plan](MODULE-BUILD-PLAN.md) specifies 55 current-rollout modules across three dependency-ordered waves, with six general AI OS references deferred. The user experience now has five plan levels, explicit plan/module connections, built-in foundation labels, a focused workspace, independent browsing/dependency navigation and a header admin link. Admin adds all-module transfer assessment, typed API design drafts, source/client qualification, expected/actual check records and a separate client-approval gate. Qualification and checks append to the existing project event history; no migration or arbitrary API execution is introduced.
 
 Shared contracts are implemented for new records and presentations. Accepted historical quotes/shares retain their original snapshots. Source or controlled sample evidence cannot establish transfer readiness. **No module is newly certified as a generic package ready for another business without qualification.** This is an evidence boundary, not a claim that the existing foundations are absent.
 
@@ -200,7 +200,7 @@ All are proposals until administrator pricing/capacity review and activation. EU
 
 ### Remaining architecture work
 
-- R1: shared scope projection exists; confirm supported presets, actual delivery capacity and executable adapter contracts per selected project. Arbitrary legacy agency quotes are not retroactively rewritten.
+- R1: shared scope projection and the preset-dependent custom-quote gate exist; independently confirm actual supported presets, delivery capacity and executable adapter contracts per selected project. Arbitrary legacy agency quotes are not retroactively rewritten.
 - R2: focused layout exists; 47 text walkthroughs and three related-foundation samples still need exact task/error previews. Physical mobile and assistive-technology acceptance remain separate.
 - R3: qualify one permitted real client journey on its intended runtime/host, including generic branding, staff/customer boundaries, delivered notifications and recovery. Current isolated previews and controlled persistence tests do not close this gate.
 - R4: store/calendar/member/staff/finance/hardware/mobile modules need their specific implementations and specialist/provider acceptance. Compatible accepted systems may satisfy prerequisites; bundled work is not billed twice.
@@ -393,7 +393,7 @@ ID: `public-research` · Delivery service · Completion requires the selected sc
 - `lib/canonical-evidence.ts` · SHA-256 `cfb967f5ad5f942b9b4e859caec191004a92a3d9ff569db6ede5170af289f651`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="local-seo"></a>
 
@@ -517,7 +517,7 @@ ID: `local-seo` · Partly in Broader kit · Completion requires the selected sco
 - php kit `almachaab-app/src/Settings.php` · SHA-256 `0db9e444f4975b34a25a2522e7a9b1375081af23a02ddb2961567b15c11ae1ad`
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="keyword-research"></a>
 
@@ -636,7 +636,7 @@ ID: `keyword-research` · Delivery service · Completion requires the selected s
 - `lib/provider-orchestration.ts` · SHA-256 `5bf749b2d3c5962e0c59fbf91599d3c528fb93363f2dc5c3fa7e2707fe37807b`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="content-program"></a>
 
@@ -759,7 +759,7 @@ ID: `content-program` · Delivery service · Completion requires the selected sc
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="reputation"></a>
 
@@ -878,7 +878,7 @@ ID: `reputation` · Partly in Broader kit · Completion requires the selected sc
 - node kit `src/lib/settings.ts` · SHA-256 `f25a8927a758d3f076a003dce21c875e1a1df9e1ee9155601cb9ac41b4988e28`
 - php kit `almachaab-app/src/Settings.php` · SHA-256 `0db9e444f4975b34a25a2522e7a9b1375081af23a02ddb2961567b15c11ae1ad`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="advertising"></a>
 
@@ -994,7 +994,7 @@ ID: `advertising` · Outside kit scope · Completion requires the selected scope
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="citations"></a>
 
@@ -1109,7 +1109,7 @@ ID: `citations` · Delivery service · Completion requires the selected scope an
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="website"></a>
 
@@ -1239,7 +1239,7 @@ ID: `website` · In Broader kit · Completion requires the selected scope and ev
 - php kit `almachaab-app/src/Images.php` · SHA-256 `2af69b6023737faddb888e8a1904c7421dc0d075c401cae024b573d1dd3ea101`
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="visual-editor"></a>
 
@@ -1357,7 +1357,7 @@ ID: `visual-editor` · In Broader kit · Completion requires the selected scope 
 - php kit `almachaab-app/src/Api/CmsApi.php` · SHA-256 `963d9c417e0d4cb4ba8255e86c22aef3903d78070818cc7a0fadef6cfa244252`
 - php kit `almachaab-app/src/Publish.php` · SHA-256 `0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="multilingual"></a>
 
@@ -1473,7 +1473,7 @@ ID: `multilingual` · Not in Broader kit · Completion requires the selected sco
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="accessibility"></a>
 
@@ -1588,7 +1588,7 @@ ID: `accessibility` · Delivery service · Completion requires the selected scop
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="online-intake"></a>
 
@@ -1703,7 +1703,7 @@ ID: `online-intake` · Partly in Broader kit · Completion requires the selected
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
 - `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
-- `lib/welcome-intake.ts` · SHA-256 `771b9cafb49864c73481f4d5c155c45d5757a42b3d25072d01c11c3e05429c60`
+- `lib/welcome-intake.ts` · SHA-256 `9b0aa7f59f2a6578309652f2156e64c4f05eca2f3d9e83ef96964b556bf4e3c5`
 - `lib/project-operations.ts` · SHA-256 `9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed`
 - node kit `src/app/api/orders/route.ts` · SHA-256 `951ba983aefd694f4722824909e1dfa3e10bbbc7f4c355396466dae151cd5002`
 - node kit `src/lib/orders.ts` · SHA-256 `8e7d9aead8e3d301b98db4b8c8603a3dc6046e885fe307cb72b98601aa783aa9`
@@ -1715,7 +1715,7 @@ ID: `online-intake` · Partly in Broader kit · Completion requires the selected
 - php kit `almachaab-app/src/Orders.php` · SHA-256 `2ad8c783422d6e4fbbd86646aa9a54bad6ce045f180ff3d6ce875fd46e756aa7`
 - php kit `almachaab-app/src/Api/OrdersApi.php` · SHA-256 `42af4fa66f04e9bfcbddb2c85b79fa02af954a93c8ce1f61bb150dec2de81111`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="customer-portal"></a>
 
@@ -1834,7 +1834,7 @@ ID: `customer-portal` · In Broader kit · Completion requires the selected scop
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
 - php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `c332821c7b918c408b863aaef6676acad5ee48454f7680bed757915d1ca6d9db`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="crm"></a>
 
@@ -1962,7 +1962,7 @@ ID: `crm` · Partly in Broader kit · Completion requires the selected scope and
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="quotes"></a>
 
@@ -2080,7 +2080,7 @@ ID: `quotes` · Outside kit scope · Completion requires the selected scope and 
 - `app/admin/crm-workspace.tsx` · SHA-256 `be5ee6a58ca18e1bc027f43747397b7411c4401fdde89b3dbd1e9e614ba2c178`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="esign"></a>
 
@@ -2196,7 +2196,7 @@ ID: `esign` · Not in Broader kit · Completion requires the selected scope and 
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="payments"></a>
 
@@ -2316,7 +2316,7 @@ ID: `payments` · Partly in Broader kit · Completion requires the selected scop
 - node kit `src/lib/checkout.ts` · SHA-256 `dbb9c82f1a68931836cf4921c0fc6272dcd4a85aea9ecfab246870f9d946558f`
 - php kit `almachaab-app/src/Api/PublicApi.php` · SHA-256 `2d3313d9855437f39c6209f34f237ed9aca1b84a3185d46f57aa9f1c423f70fb`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="invoicing"></a>
 
@@ -2431,7 +2431,7 @@ ID: `invoicing` · Not in Broader kit · Completion requires the selected scope 
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="transactional-email"></a>
 
@@ -2552,7 +2552,7 @@ ID: `transactional-email` · In Broader kit · Completion requires the selected 
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
 - php kit `almachaab-app/src/Smtp.php` · SHA-256 `6be6c91f2a943e2762ba05262fe6cd2c3888725b7c6cada52cae070fa8079b03`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="email-marketing"></a>
 
@@ -2674,7 +2674,7 @@ ID: `email-marketing` · Partly in Broader kit · Completion requires the select
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="sms-marketing"></a>
 
@@ -2789,7 +2789,7 @@ ID: `sms-marketing` · Not in Broader kit · Completion requires the selected sc
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="whatsapp"></a>
 
@@ -2905,7 +2905,7 @@ ID: `whatsapp` · Not in Broader kit · Completion requires the selected scope a
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="web-chat"></a>
 
@@ -3021,7 +3021,7 @@ ID: `web-chat` · Not in Broader kit · Completion requires the selected scope a
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="voice-receptionist"></a>
 
@@ -3139,7 +3139,7 @@ ID: `voice-receptionist` · Outside kit scope · Reference only; outside current
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="back-office-ai"></a>
 
@@ -3255,7 +3255,7 @@ ID: `back-office-ai` · Outside kit scope · Reference only; outside current gen
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="campaign-ai"></a>
 
@@ -3372,7 +3372,7 @@ ID: `campaign-ai` · Outside kit scope · Reference only; outside current genera
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="human-handoff"></a>
 
@@ -3495,7 +3495,7 @@ ID: `human-handoff` · Partly in Broader kit · Completion requires the selected
 - php kit `almachaab-app/src/Auth.php` · SHA-256 `5f3b8523d69c0171120c7a06f190ddf5395ee78fcf009e840321feb7c590e210`
 - php kit `almachaab-app/src/Staff.php` · SHA-256 `cbbf4c15e0323e69bce8a8ce43ac0067d1445db93c79119d2208d8f0aabb7898`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="ai-budgets"></a>
 
@@ -3610,7 +3610,7 @@ ID: `ai-budgets` · Outside kit scope · Reference only; outside current general
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="product-catalog"></a>
 
@@ -3729,7 +3729,7 @@ ID: `product-catalog` · Partly in Broader kit · Completion requires the select
 - node kit `src/app/api/admin/menu/route.ts` · SHA-256 `f966a51dc0c14fce190209f8a302856117a5d1c6b485c091a1bb0aee5da85857`
 - php kit `almachaab-app/src/Menu.php` · SHA-256 `e54a4b3b306f772ee15446f5b05e94f8fef446eb66fe72ee47d3f6e835cddfa0`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="ecommerce"></a>
 
@@ -3857,7 +3857,7 @@ ID: `ecommerce` · Partly in Broader kit · Completion requires the selected sco
 - php kit `almachaab-app/src/Api/OrdersApi.php` · SHA-256 `42af4fa66f04e9bfcbddb2c85b79fa02af954a93c8ce1f61bb150dec2de81111`
 - php kit `almachaab-app/src/Api/PublicApi.php` · SHA-256 `2d3313d9855437f39c6209f34f237ed9aca1b84a3185d46f57aa9f1c423f70fb`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="point-of-sale"></a>
 
@@ -3974,7 +3974,7 @@ ID: `point-of-sale` · Not in Broader kit · Completion requires the selected sc
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="inventory"></a>
 
@@ -4090,7 +4090,7 @@ ID: `inventory` · Not in Broader kit · Completion requires the selected scope 
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="restaurant-menu"></a>
 
@@ -4208,7 +4208,7 @@ ID: `restaurant-menu` · In Broader kit · Completion requires the selected scop
 - node kit `src/app/api/admin/menu/route.ts` · SHA-256 `f966a51dc0c14fce190209f8a302856117a5d1c6b485c091a1bb0aee5da85857`
 - php kit `almachaab-app/src/Menu.php` · SHA-256 `e54a4b3b306f772ee15446f5b05e94f8fef446eb66fe72ee47d3f6e835cddfa0`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="pickup-delivery"></a>
 
@@ -4335,7 +4335,7 @@ ID: `pickup-delivery` · Partly in Broader kit · Completion requires the select
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
 - php kit `almachaab-app/src/Smtp.php` · SHA-256 `6be6c91f2a943e2762ba05262fe6cd2c3888725b7c6cada52cae070fa8079b03`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="table-reservations"></a>
 
@@ -4454,7 +4454,7 @@ ID: `table-reservations` · In Broader kit · Completion requires the selected s
 - php kit `almachaab-app/src/Orders.php` · SHA-256 `2ad8c783422d6e4fbbd86646aa9a54bad6ce045f180ff3d6ce875fd46e756aa7`
 - php kit `almachaab-app/src/Api/OrdersApi.php` · SHA-256 `42af4fa66f04e9bfcbddb2c85b79fa02af954a93c8ce1f61bb150dec2de81111`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="appointments"></a>
 
@@ -4570,7 +4570,7 @@ ID: `appointments` · Not in Broader kit · Completion requires the selected sco
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="classes"></a>
 
@@ -4687,7 +4687,7 @@ ID: `classes` · Not in Broader kit · Completion requires the selected scope an
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="field-service"></a>
 
@@ -4805,7 +4805,7 @@ ID: `field-service` · Not in Broader kit · Completion requires the selected sc
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`, `tests/pairs/preset-qualification/behavior.test.mjs`, `tests/pairs/preset-qualification/boundaries.test.mjs`.
 
 <a id="memberships"></a>
 
@@ -4923,7 +4923,7 @@ ID: `memberships` · Not in Broader kit · Completion requires the selected scop
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="check-in"></a>
 
@@ -5041,7 +5041,7 @@ ID: `check-in` · Not in Broader kit · Completion requires the selected scope a
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`, `tests/pairs/preset-qualification/behavior.test.mjs`, `tests/pairs/preset-qualification/boundaries.test.mjs`.
 
 <a id="door-access"></a>
 
@@ -5157,7 +5157,7 @@ ID: `door-access` · Not in Broader kit · Completion requires the selected scop
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="member-mobile"></a>
 
@@ -5275,7 +5275,7 @@ ID: `member-mobile` · Not in Broader kit · Completion requires the selected sc
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`, `tests/pairs/preset-qualification/behavior.test.mjs`, `tests/pairs/preset-qualification/boundaries.test.mjs`.
 
 <a id="loyalty"></a>
 
@@ -5392,7 +5392,7 @@ ID: `loyalty` · In Broader kit · Completion requires the selected scope and ev
 - node kit `src/lib/loyalty.ts` · SHA-256 `1081b196c7a8e9dc19b9e17af0f24a9da5ac8b414c10eba537909a56d3d06133`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="staff-planning"></a>
 
@@ -5507,7 +5507,7 @@ ID: `staff-planning` · Not in Broader kit · Completion requires the selected s
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="staff-onboarding"></a>
 
@@ -5627,7 +5627,7 @@ ID: `staff-onboarding` · Partly in Broader kit · Completion requires the selec
 - php kit `almachaab-app/src/Auth.php` · SHA-256 `5f3b8523d69c0171120c7a06f190ddf5395ee78fcf009e840321feb7c590e210`
 - php kit `almachaab-app/src/Staff.php` · SHA-256 `cbbf4c15e0323e69bce8a8ce43ac0067d1445db93c79119d2208d8f0aabb7898`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="payroll"></a>
 
@@ -5744,7 +5744,7 @@ ID: `payroll` · Not in Broader kit · Completion requires the selected scope an
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="accounting"></a>
 
@@ -5860,7 +5860,7 @@ ID: `accounting` · Not in Broader kit · Completion requires the selected scope
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="expenses"></a>
 
@@ -5975,7 +5975,7 @@ ID: `expenses` · Not in Broader kit · Completion requires the selected scope a
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="migration"></a>
 
@@ -6090,7 +6090,7 @@ ID: `migration` · Delivery service · Completion requires the selected scope an
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="workflow-automation"></a>
 
@@ -6207,7 +6207,7 @@ ID: `workflow-automation` · Outside kit scope · Reference only; outside curren
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="analytics"></a>
 
@@ -6328,7 +6328,7 @@ ID: `analytics` · Partly in Broader kit · Completion requires the selected sco
 - node kit `src/lib/business-content.ts` · SHA-256 `a0a9f89fe5fd42e82a4b422749a75e62609c737bd0ae3770a2f11d4b8ce482b0`
 - php kit `almachaab-app/src/Settings.php` · SHA-256 `0db9e444f4975b34a25a2522e7a9b1375081af23a02ddb2961567b15c11ae1ad`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="customer-retention"></a>
 
@@ -6457,7 +6457,7 @@ ID: `customer-retention` · Partly in Broader kit · Completion requires the sel
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="data-sync"></a>
 
@@ -6572,7 +6572,7 @@ ID: `data-sync` · Outside kit scope · Reference only; outside current general 
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="hosting"></a>
 
@@ -6689,7 +6689,7 @@ ID: `hosting` · Delivery service · Completion requires the selected scope and 
 - `lib/client-runtime-packages.ts` · SHA-256 `cfe5fbc41609c02ee208bff04cc7384e7eefff96bdeadf2461681eb98168c5b9`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="backups"></a>
 
@@ -6804,7 +6804,7 @@ ID: `backups` · Delivery service · Completion requires the selected scope and 
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="access-security"></a>
 
@@ -6931,7 +6931,7 @@ ID: `access-security` · Partly in Broader kit · Completion requires the select
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
 - php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `c332821c7b918c408b863aaef6676acad5ee48454f7680bed757915d1ca6d9db`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="payment-security"></a>
 
@@ -7050,7 +7050,7 @@ ID: `payment-security` · Partly in Broader kit · Completion requires the selec
 - node kit `src/lib/checkout.ts` · SHA-256 `dbb9c82f1a68931836cf4921c0fc6272dcd4a85aea9ecfab246870f9d946558f`
 - php kit `almachaab-app/src/Api/PublicApi.php` · SHA-256 `2d3313d9855437f39c6209f34f237ed9aca1b84a3185d46f57aa9f1c423f70fb`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="consent"></a>
 
@@ -7175,7 +7175,7 @@ ID: `consent` · Partly in Broader kit · Completion requires the selected scope
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa`
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="monitoring"></a>
 
@@ -7291,7 +7291,7 @@ ID: `monitoring` · Delivery service · Completion requires the selected scope a
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="training"></a>
 
@@ -7406,7 +7406,7 @@ ID: `training` · Delivery service · Completion requires the selected scope and
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 <a id="engineering-support"></a>
 
@@ -7523,7 +7523,7 @@ ID: `engineering-support` · Delivery service · Completion requires the selecte
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 
 
-Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`.
+Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
 ## Shared bounded module contract and target adapter design
 

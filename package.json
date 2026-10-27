@@ -77,7 +77,12 @@
     "verify:client-kits": "python3 scripts/verify-client-kits.py",
     "test:client-plan": "node --test tests/client-plan-experience.test.mjs",
     "test:solutions": "node --test tests/solution-catalog.test.mjs tests/client-plan-experience.test.mjs",
-    "verify:docs": "node scripts/check-docs.mjs"
+    "verify:docs": "node scripts/check-docs.mjs",
+    "test:active": "node tests/run-all-tests.cjs --active",
+    "test:pair": "node tests/run-all-tests.cjs --pair",
+    "test:complete": "node scripts/complete-test-pair.mjs",
+    "test:completed": "node tests/run-all-tests.cjs --completed",
+    "test:regression": "node tests/run-all-tests.cjs --all"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
@@ -119,7 +124,7 @@
     "zod": "4.4.3"
   },
   "type": "module",
-  "description": "Growth OS Unified — full Scout extension + Growth OS app + Source Reach, Research, Evidence, OIL, experiments and learning platform",
+  "description": "Growth OS Unified \u2014 full Scout extension + Growth OS app + Source Reach, Research, Evidence, OIL, experiments and learning platform",
   "overrides": {
     "workerd": "1.20261016.1"
   }

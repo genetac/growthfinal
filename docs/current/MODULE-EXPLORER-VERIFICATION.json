@@ -540,5 +540,52 @@
       "provider receipt required for provider-dependent modules",
       "client approval cannot predate check observations"
     ]
+  },
+  "testCleanupAndBuildPlanFollowup": {
+    "date": "2026-10-27",
+    "baselineSource": "3e1111d2955adcee083928166d5c5782f40608ca",
+    "historicalBaseline": {
+      "files": 220,
+      "passed": 797,
+      "skipped": 2
+    },
+    "newPairs": [
+      "test-workflow",
+      "preset-qualification",
+      "module-overview",
+      "build-plan"
+    ],
+    "newPairResults": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fullRegression": {
+      "total": 815,
+      "passed": 813,
+      "failed": 0,
+      "skipped": 2
+    },
+    "buildPlan": {
+      "inScopeModules": 55,
+      "referenceOnlyModules": 6,
+      "waves": 3
+    },
+    "checks": [
+      "full recursive Node suite",
+      "typed preset and capacity qualification in controlled D1",
+      "legacy unverified price blocked and old request retry",
+      "desktop and controlled 390px customer overview",
+      "controlled admin fields and build sequence, no writes",
+      "documentation graph",
+      "TypeScript"
+    ],
+    "limitations": [
+      "operator references are not live preset/provider proof",
+      "47 text-only previews remain",
+      "actual generic runtime, provider, device, restore and client acceptance remain open",
+      "physical-device and assistive-technology acceptance not performed"
+    ],
+    "realExternalEffects": false
   }
 }

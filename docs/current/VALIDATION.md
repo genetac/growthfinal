@@ -12,7 +12,7 @@ npm run verify:schema
 npm run verify:client-kits
 ```
 
-The recursive runner is the sole current test entry list. It includes nested content-intelligence tests directly. `node tests/run-all-tests.cjs --list` enumerates files without running them. Old version numbers remain on active regressions where their invariants still protect current code.
+The full recursive runner includes the completed baseline, registered pairs and nested tests. `node tests/run-all-tests.cjs --list` enumerates every regression without running it. For current work use `npm run test:active` or `npm run test:pair -- <pair-id>`; `npm run test:complete -- <pair-id>` runs and records a passing pair. The [test workflow](../../tests/README.md) explains preserved results and the full CI/release run. Historical passes and skips remain historical evidence.
 
 For controlled browser/extension checks use [the browser guide](../../tests/browser/README.md). For extracted Node/PHP runtime acceptance use [client-runtime contracts](../../tests/client-runtime/README.md); run them only against isolated client data and instrumented providers. Public-source/provider, Windows, actual host, restore and production-load acceptance remain separate.
 
@@ -215,3 +215,11 @@ Baseline: private Site source `2c55741c7f721d1767c72ec3ebcfa194677c8864`, matchi
 - Controlled admin static fixture uses the actual module library with no workspace records or write callback: the Transfer readiness view listed all 61 modules, source/procedure/reference kinds and remaining work, with filtering. Authenticated production admin mutations were not browser-driven; actual permission/persistence behavior is covered by controlled D1 tests.
 
 Temporary QA pages/assets are removed before packaging. No new migration, modified client archive, provider call, actual client approval, message/call/payment, price-profile activation or audience expansion was performed. Typed adapter contracts are specifications only. Real generic Node/PHP delivery, intended-host/provider/restore/care acceptance, collector and prior CI gates remain open. The separate 112 OS stress scenarios remain not-run.
+
+## Test baseline and module build-plan follow-up — 27 October 2026
+
+Baseline: Site source `3e1111d2955adcee083928166d5c5782f40608ca`, matching draft PR head `d1ef80e627a08a5760a062458865d67c3ca6810a`. The completed baseline preserves **220 test-file hashes** and the earlier **797 passed, two skipped** result. No historic test file is deleted or relabelled as a pass.
+
+Four new pairs cover the test workflow, preset qualification, module overview and detailed build plan. Controlled D1 checks exercise custom-quote fallback, private administrator qualification references, numeric pricing after review, legacy-offer blocking and retry of the original saved quote. The selection overview and admin build sequence are rendered for representative modules; deferred AI OS tasks remain unavailable. The plan covers 55 modules in required-dependency order, with six references excluded from rollout. Actual provider, intended-host, physical device and client acceptance remain open.
+
+Desktop managed-browser inspection observed the reservation task overview and the field-service preset explanation. A controlled admin fixture displayed the actual preset fields and W3 build sequence without workspace data or writes; a 390px iframe showed the real module view and wrapped workflow cards. These are not physical-device or assistive-technology acceptance. Browser checks use sample content, not authenticated production admin writes. The new full recursive suite ran **815 results: 813 passed, zero failed, two existing skips**. The four new pairs separately recorded **16 passes, zero failures**. TypeScript passed. Documentation passed with **41 Markdown files, 135 local links and 228 registered regression files**. The production Worker build and source checksum validation are run by the final source packager. Previous test totals remain historical. No production offer profile, customer request, external provider, message, call or payment was activated by this follow-up.

@@ -1,10 +1,11 @@
+import type {PresetQualificationDraft} from './preset-qualification.ts';
 import {bundledModuleSolutions} from './module-delivery-scopes.ts';
 import {almaCatalogCoverage} from './alma-kit-capabilities.ts';
 import { solutions, compileSolutionScope, industryStarters } from './solution-catalog.ts';
 import { backboneModules } from './client-backbone.ts';
 import {modulePriceProposals} from './module-pricing.ts';
 import {quoteMoney} from './price-display.ts';
-export const welcomeCatalogVersion = '2026-10-27.6';
+export const welcomeCatalogVersion = '2026-10-27.7';
 export const welcomeStages = [{ id: 'discover', number: '01', title: 'Understand', subtitle: 'Research & a clear direction', groups: ['visibility'] }, { id: 'build', number: '02', title: 'Build', subtitle: 'Your website & customer experience', groups: ['website'] }, { id: 'connect', number: '03', title: 'Connect', subtitle: 'Less manual work, better service', groups: ['sales', 'messaging', 'commerce', 'members', 'team', 'automation'] }, { id: 'care', number: '04', title: 'Improve', subtitle: 'Security, support & measurement', groups: ['care'] }] as const;
 export type WelcomeOffer = {
     key: string;
@@ -22,6 +23,7 @@ export type WelcomeOffer = {
     enabled: boolean;
     bundle: boolean;
     includedFoundationIds?: string[];
+    qualification?: PresetQualificationDraft | null;
 };
 export const welcomeProposalOffers: WelcomeOffer[] = [
     {key:'plan-partner',name:'Broader kit website project',description:'One agreed website, owner editing, local SEO, content, handover and the kit’s existing foundations. Partly covered areas include their existing foundation; extensions are scoped separately.',stage:'build',solutionIds:['website','visual-editor','local-seo','public-research','keyword-research','content-program','analytics','training'],amount:2499,currency:'EUR',cadence:'one-time',priceType:'fixed',availability:'review-first',leadTime:'30 calendar days from the deposit, agreed scope and required inputs',enabled:true,bundle:true,includedFoundationIds:almaCatalogCoverage.filter(c=>['in-kit','partial'].includes(c.presence)).map(c=>c.id)},

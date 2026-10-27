@@ -42,6 +42,6 @@ npm run verify:schema
 npm run verify:client-kits
 ```
 
-The recursive runner discovers the current test implementations, including nested content-intelligence tests. Do not maintain a duplicate list or add aliases that execute the same tests twice. [Validation](docs/current/VALIDATION.md) explains browser/client acceptance, release checksums and the difference between controlled tests and live certification.
+The recursive runner still covers the full regression suite, including completed tests and nested content-intelligence tests. For everyday new work, use registered behavior/boundary pairs and `npm run test:active`; record passing pairs with `npm run test:complete -- <pair-id>`. The [test workflow](tests/README.md) preserves the completed baseline and explains how to run one pair or the full suite. [Validation](docs/current/VALIDATION.md) explains browser/client acceptance, release checksums and the difference between controlled tests and live certification.
 
 The source tree was cleaned after the verified GitHub import. Superseded reports are recoverable from Git history at `89b4e320f6074c55f8762f4aa99d2897df34c29b`; they are not part of the current reading list. [Third-party notices](THIRD_PARTY_NOTICES.md) and [commercial release policy](COMMERCIAL-RELEASE-POLICY.md) remain applicable.

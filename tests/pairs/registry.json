@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "pairs": [
+    {
+      "id": "test-workflow",
+      "purpose": "Separate completed regression evidence from new paired work and preserve full-suite release coverage.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/test-workflow/behavior.test.cjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/test-workflow/boundaries.test.cjs"
+        }
+      ],
+      "receipt": "tests/completed/test-workflow-20261027121415847.json"
+    },
+    {
+      "id": "preset-qualification",
+      "purpose": "Keep configuration prices quote-only until the supported preset and delivery capacity are documented.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/preset-qualification/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/preset-qualification/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/preset-qualification-20261027121417483.json"
+    },
+    {
+      "id": "module-overview",
+      "purpose": "Show each selected module’s workflow, kit relationship and truthful sample type.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-overview/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-overview/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-overview-20261027121418305.json"
+    },
+    {
+      "id": "build-plan",
+      "purpose": "Ensure every feasible module has an ordered, evidence-aware implementation plan.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/build-plan/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/build-plan/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/build-plan-20261027121418661.json"
+    }
+  ]
+}

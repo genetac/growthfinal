@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "preset-qualification",
+  "status": "completed",
+  "completedAt": "2026-10-27T12:14:17.483Z",
+  "sourceBaseCommit": "3e1111d2955adcee083928166d5c5782f40608ca",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/preset-qualification/behavior.test.mjs tests/pairs/preset-qualification/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "574df87aa7b28f6e52dfecac3b2f6572d0d7e1893503fea28a2056c4941f82ea",
+  "testFiles": [
+    {
+      "path": "tests/pairs/preset-qualification/behavior.test.mjs",
+      "sha256": "4293adec4cc50d9b5408a666162cf857998234a93fb4bbca4c69876354ef507d"
+    },
+    {
+      "path": "tests/pairs/preset-qualification/boundaries.test.mjs",
+      "sha256": "459124f4ac6e76c365fdb20fac03ca234d344c1bdb8c667825e624308b8793cc"
+    }
+  ]
+}

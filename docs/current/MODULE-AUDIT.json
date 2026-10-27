@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-27.3",
+  "version": "2026-10-27.4",
   "date": "2026-10-27",
-  "baselineSource": "2c55741c7f721d1767c72ec3ebcfa194677c8864",
+  "baselineSource": "3e1111d2955adcee083928166d5c5782f40608ca",
   "method": "Catalogue-wide source and journey audit: 61 modules and five explanation stages each. Proposed workflows and acceptance cases describe the target. Entry-point indexing and shared tests do not certify full code coverage, a live client/provider, physical devices or whole-platform security.",
   "summary": {
     "modules": 61,
@@ -227,6 +227,7 @@
       "detail": "Cross-service selection clears the old search, focuses and scrolls the new heading and stores a validated module/view URL. Back/forward and reduced-motion behavior are checked separately.",
       "paths": [
         "app/welcome/module-explorer.tsx",
+        "app/welcome/module-at-a-glance.tsx",
         "lib/module-navigation.ts"
       ]
     },
@@ -296,7 +297,9 @@
       "detail": "Field service, check-in and member mobile describe an existing board/flow/app shell without a full implementation in their declared source. Confirm a compatible working preset or quote new development before activation.",
       "paths": [
         "lib/module-scope-units.json",
-        "lib/solution-catalog.ts"
+        "lib/solution-catalog.ts",
+        "lib/preset-qualification.ts",
+        "lib/welcome-intake.ts"
       ]
     },
     {
@@ -359,7 +362,7 @@
     {
       "id": "R1",
       "title": "One bounded module contract",
-      "state": "shared projection implemented; qualification evidence open",
+      "state": "shared projection and preset quote gate implemented; actual qualification open",
       "work": [
         "Use one finite inputs/deliverables/exclusions/dependencies/checks projection across welcome, dossier, quotes, exports and admin.",
         "Gate configuration pricing on supported-preset and delivery-capacity evidence; preserve immutable accepted snapshots."
@@ -420,8 +423,8 @@
     },
     {
       "path": "app/admin/module-audit-panel.tsx",
-      "sha256": "750459e69edf70788a707296b2f44dc17704992a622381904ce1db5533048bf6",
-      "lines": 4,
+      "sha256": "e3008cd33a6c4a4b9413732fbbaf711598a5c46abe037097c2c8e0140f9868fc",
+      "lines": 5,
       "kind": "Static entry point"
     },
     {
@@ -467,20 +470,26 @@
       "kind": "Static entry point"
     },
     {
+      "path": "app/welcome/module-at-a-glance.tsx",
+      "sha256": "55ec18e12fecbf4fa93b4753b734ad3a7bca8de404be4db1b61e835a1dbd8473",
+      "lines": 8,
+      "kind": "Static entry point"
+    },
+    {
       "path": "app/welcome/module-explorer.css",
-      "sha256": "14914ef084c8a93a98a19dbeb738b46136373470b4871d31c78db7bdddcb318c",
-      "lines": 15,
+      "sha256": "da290009899b95a06acab6ff57b01e3a000b0131309acd514b1dc97d1b3996d3",
+      "lines": 17,
       "kind": "Static entry point"
     },
     {
       "path": "app/welcome/module-explorer.tsx",
-      "sha256": "628aee204a2cf0b98ca4d49aa0747159297874109b90715cc64852b3be0a81a8",
-      "lines": 57,
+      "sha256": "60e1d3674421e492abfb1ef5debe9380ae57dcf77592c39fcaf1ecab320381a8",
+      "lines": 58,
       "kind": "Static entry point"
     },
     {
       "path": "app/welcome/module-scope-explanation.tsx",
-      "sha256": "8a039e87ee2992d87b5c87da9b84969d98bb508b15f51ee1af835edcdd6ffa9e",
+      "sha256": "03f446bcc5a13da84df1f00ff11c8eb7f399b63731407dd4b6e058b30a9d2690",
       "lines": 21,
       "kind": "Static entry point"
     },
@@ -630,7 +639,7 @@
     },
     {
       "path": "lib/module-review.ts",
-      "sha256": "20147a2b461a847c7da6595034fd87e504f532d459fa27b68ef36016f2417bf8",
+      "sha256": "1e07c51a7f4835d7eeef5f05f5b93ebfcf61fb7b24e855171180367242cbc1b0",
       "lines": 48,
       "kind": "Static entry point"
     },
@@ -644,6 +653,12 @@
       "path": "lib/module-source-index.ts",
       "sha256": "a2db41d6d3aa63aa4e949ca20adadd416facffa5a74b15822013f610ff7f4225",
       "lines": 41,
+      "kind": "Static entry point"
+    },
+    {
+      "path": "lib/preset-qualification.ts",
+      "sha256": "ead766bbc8ea2389388561aae4a359bb7c7d3b3c783a0f23126790a412ab81b5",
+      "lines": 19,
       "kind": "Static entry point"
     },
     {
@@ -702,8 +717,8 @@
     },
     {
       "path": "lib/welcome-intake.ts",
-      "sha256": "771b9cafb49864c73481f4d5c155c45d5757a42b3d25072d01c11c3e05429c60",
-      "lines": 218,
+      "sha256": "9b0aa7f59f2a6578309652f2156e64c4f05eca2f3d9e83ef96964b556bf4e3c5",
+      "lines": 219,
       "kind": "Static entry point"
     },
     {
@@ -752,6 +767,30 @@
       "path": "tests/module-refactor.test.mjs",
       "sha256": "59cec7b8e752a480cc2c957181de9d86c12f2bacd03841b4a5b0059aa5bfa4b0",
       "lines": 36,
+      "kind": "Shared test source; execution recorded separately"
+    },
+    {
+      "path": "tests/pairs/module-overview/behavior.test.mjs",
+      "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+      "lines": 13,
+      "kind": "Shared test source; execution recorded separately"
+    },
+    {
+      "path": "tests/pairs/module-overview/boundaries.test.mjs",
+      "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+      "lines": 9,
+      "kind": "Shared test source; execution recorded separately"
+    },
+    {
+      "path": "tests/pairs/preset-qualification/behavior.test.mjs",
+      "sha256": "4293adec4cc50d9b5408a666162cf857998234a93fb4bbca4c69876354ef507d",
+      "lines": 10,
+      "kind": "Shared test source; execution recorded separately"
+    },
+    {
+      "path": "tests/pairs/preset-qualification/boundaries.test.mjs",
+      "sha256": "459124f4ac6e76c365fdb20fac03ca234d344c1bdb8c667825e624308b8793cc",
+      "lines": 19,
       "kind": "Shared test source; execution recorded separately"
     },
     {
@@ -1478,7 +1517,7 @@
       "id": "public-research",
       "title": "Business discovery & competitor research",
       "group": "visibility",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "public-research",
         "title": "Business discovery & competitor research",
@@ -1704,7 +1743,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -1956,6 +1997,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -1965,7 +2018,7 @@
       "id": "local-seo",
       "title": "Local SEO & business profiles",
       "group": "visibility",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "local-seo",
         "title": "Local SEO & business profiles",
@@ -2193,7 +2246,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -2513,6 +2568,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -2522,7 +2589,7 @@
       "id": "keyword-research",
       "title": "Keyword & search-intent research",
       "group": "visibility",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "keyword-research",
         "title": "Keyword & search-intent research",
@@ -2745,7 +2812,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -2990,6 +3059,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -2999,7 +3080,7 @@
       "id": "content-program",
       "title": "Content & article program",
       "group": "visibility",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "content-program",
         "title": "Content & article program",
@@ -3219,7 +3300,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -3535,6 +3618,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -3544,7 +3639,7 @@
       "id": "reputation",
       "title": "Reviews & reputation workflow",
       "group": "visibility",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "reputation",
         "title": "Reviews & reputation workflow",
@@ -3769,7 +3864,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -4038,6 +4135,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -4047,7 +4156,7 @@
       "id": "advertising",
       "title": "Advertising & campaign operations",
       "group": "visibility",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "advertising",
         "title": "Advertising & campaign operations",
@@ -4258,7 +4367,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -4478,6 +4589,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -4487,7 +4610,7 @@
       "id": "citations",
       "title": "Directories & authority building",
       "group": "visibility",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "citations",
         "title": "Directories & authority building",
@@ -4692,7 +4815,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -4906,6 +5031,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -4915,7 +5052,7 @@
       "id": "website",
       "title": "Website design & rebuild",
       "group": "website",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "website",
         "title": "Website design & rebuild",
@@ -5141,7 +5278,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -5537,6 +5676,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -5546,7 +5697,7 @@
       "id": "visual-editor",
       "title": "Visual editor & owner admin",
       "group": "website",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "visual-editor",
         "title": "Visual editor & owner admin",
@@ -5757,7 +5908,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -6022,6 +6175,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -6031,7 +6196,7 @@
       "id": "multilingual",
       "title": "Multilingual website",
       "group": "website",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "multilingual",
         "title": "Multilingual website",
@@ -6244,7 +6409,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -6466,6 +6633,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -6475,7 +6654,7 @@
       "id": "accessibility",
       "title": "Accessibility & usability improvements",
       "group": "website",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "accessibility",
         "title": "Accessibility & usability improvements",
@@ -6680,7 +6859,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -6894,6 +7075,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -6903,7 +7096,7 @@
       "id": "online-intake",
       "title": "Online forms, joining & intake",
       "group": "website",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "online-intake",
         "title": "Online forms, joining & intake",
@@ -7131,7 +7324,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -7348,8 +7543,8 @@
           },
           {
             "path": "lib/welcome-intake.ts",
-            "sha256": "771b9cafb49864c73481f4d5c155c45d5757a42b3d25072d01c11c3e05429c60",
-            "lines": 218,
+            "sha256": "9b0aa7f59f2a6578309652f2156e64c4f05eca2f3d9e83ef96964b556bf4e3c5",
+            "lines": 219,
             "kind": "Static entry point"
           },
           {
@@ -7481,6 +7676,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -7490,7 +7697,7 @@
       "id": "customer-portal",
       "title": "Customer accounts & portal",
       "group": "website",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "customer-portal",
         "title": "Customer accounts & portal",
@@ -7707,7 +7914,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -7978,6 +8187,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -7987,7 +8208,7 @@
       "id": "crm",
       "title": "Unified CRM & sales pipeline",
       "group": "sales",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "crm",
         "title": "Unified CRM & sales pipeline",
@@ -8217,7 +8438,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -8570,6 +8793,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -8579,7 +8814,7 @@
       "id": "quotes",
       "title": "Quotes, proposals & approval",
       "group": "sales",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "quotes",
         "title": "Quotes, proposals & approval",
@@ -8793,7 +9028,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -9025,6 +9262,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -9034,7 +9283,7 @@
       "id": "esign",
       "title": "Document & signature workflow",
       "group": "sales",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "esign",
         "title": "Document & signature workflow",
@@ -9247,7 +9496,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -9469,6 +9720,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -9478,7 +9741,7 @@
       "id": "payments",
       "title": "Checkout & payment integration",
       "group": "sales",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "payments",
         "title": "Checkout & payment integration",
@@ -9710,7 +9973,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -9990,6 +10255,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -9999,7 +10276,7 @@
       "id": "invoicing",
       "title": "Invoicing & payment reminders",
       "group": "sales",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "invoicing",
         "title": "Invoicing & payment reminders",
@@ -10206,7 +10483,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -10422,6 +10701,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -10431,7 +10722,7 @@
       "id": "transactional-email",
       "title": "Transactional email",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "transactional-email",
         "title": "Transactional email",
@@ -10642,7 +10933,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -10929,6 +11222,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -10938,7 +11243,7 @@
       "id": "email-marketing",
       "title": "Email campaigns & automation",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "email-marketing",
         "title": "Email campaigns & automation",
@@ -11163,7 +11468,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -11462,6 +11769,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -11471,7 +11790,7 @@
       "id": "sms-marketing",
       "title": "SMS campaigns & reminders",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "sms-marketing",
         "title": "SMS campaigns & reminders",
@@ -11678,7 +11997,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -11894,6 +12215,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -11903,7 +12236,7 @@
       "id": "whatsapp",
       "title": "WhatsApp customer messaging",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "whatsapp",
         "title": "WhatsApp customer messaging",
@@ -12116,7 +12449,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -12338,6 +12673,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -12347,7 +12694,7 @@
       "id": "web-chat",
       "title": "AI text & website chat assistant",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "web-chat",
         "title": "AI text & website chat assistant",
@@ -12560,7 +12907,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -12782,6 +13131,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -12791,7 +13152,7 @@
       "id": "voice-receptionist",
       "title": "AI voice receptionist",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "voice-receptionist",
         "title": "AI voice receptionist",
@@ -13014,7 +13375,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -13246,6 +13609,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -13255,7 +13630,7 @@
       "id": "back-office-ai",
       "title": "Back-office AI assistant",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "back-office-ai",
         "title": "Back-office AI assistant",
@@ -13466,7 +13841,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -13686,6 +14063,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -13695,7 +14084,7 @@
       "id": "campaign-ai",
       "title": "AI campaign builder",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "campaign-ai",
         "title": "AI campaign builder",
@@ -13912,7 +14301,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -14138,6 +14529,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -14147,7 +14550,7 @@
       "id": "human-handoff",
       "title": "Support inbox & human handoff",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "human-handoff",
         "title": "Support inbox & human handoff",
@@ -14378,7 +14781,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -14679,6 +15084,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -14688,7 +15105,7 @@
       "id": "ai-budgets",
       "title": "AI, messaging & usage controls",
       "group": "messaging",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "ai-budgets",
         "title": "AI, messaging & usage controls",
@@ -14893,7 +15310,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -15107,6 +15526,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -15116,7 +15547,7 @@
       "id": "product-catalog",
       "title": "Product & service catalog",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "product-catalog",
         "title": "Product & service catalog",
@@ -15341,7 +15772,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -15614,6 +16047,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -15623,7 +16068,7 @@
       "id": "ecommerce",
       "title": "Online store & ecommerce",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "ecommerce",
         "title": "Online store & ecommerce",
@@ -15860,7 +16305,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -16229,6 +16676,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -16238,7 +16697,7 @@
       "id": "point-of-sale",
       "title": "Point of sale",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "point-of-sale",
         "title": "Point of sale",
@@ -16457,7 +16916,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -16685,6 +17146,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -16694,7 +17167,7 @@
       "id": "inventory",
       "title": "Inventory & purchasing",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "inventory",
         "title": "Inventory & purchasing",
@@ -16907,7 +17380,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -17129,6 +17604,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -17138,7 +17625,7 @@
       "id": "restaurant-menu",
       "title": "Restaurant menu & dietary information",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "restaurant-menu",
         "title": "Restaurant menu & dietary information",
@@ -17355,7 +17842,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -17616,6 +18105,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -17625,7 +18126,7 @@
       "id": "pickup-delivery",
       "title": "Pickup & fulfilment workflow",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "pickup-delivery",
         "title": "Pickup & fulfilment workflow",
@@ -17859,7 +18360,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -18213,6 +18716,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -18222,7 +18737,7 @@
       "id": "table-reservations",
       "title": "Restaurant reservation requests",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "table-reservations",
         "title": "Restaurant reservation requests",
@@ -18441,7 +18956,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -18714,6 +19231,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -18723,7 +19252,7 @@
       "id": "appointments",
       "title": "Appointments & calendar booking",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "appointments",
         "title": "Appointments & calendar booking",
@@ -18936,7 +19465,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -19158,6 +19689,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -19167,7 +19710,7 @@
       "id": "classes",
       "title": "Classes, calendar & personal training",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "classes",
         "title": "Classes, calendar & personal training",
@@ -19386,7 +19929,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -19614,6 +20159,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -19623,7 +20180,7 @@
       "id": "field-service",
       "title": "Field jobs, dispatch & estimates",
       "group": "commerce",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "field-service",
         "title": "Field jobs, dispatch & estimates",
@@ -19836,7 +20393,11 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs",
+        "tests/pairs/preset-qualification/behavior.test.mjs",
+        "tests/pairs/preset-qualification/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -20058,6 +20619,30 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/preset-qualification/behavior.test.mjs",
+            "sha256": "4293adec4cc50d9b5408a666162cf857998234a93fb4bbca4c69876354ef507d",
+            "lines": 10,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/preset-qualification/boundaries.test.mjs",
+            "sha256": "459124f4ac6e76c365fdb20fac03ca234d344c1bdb8c667825e624308b8793cc",
+            "lines": 19,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -20067,7 +20652,7 @@
       "id": "memberships",
       "title": "Member management & recurring billing",
       "group": "members",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "memberships",
         "title": "Member management & recurring billing",
@@ -20292,7 +20877,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -20526,6 +21113,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -20535,7 +21134,7 @@
       "id": "check-in",
       "title": "Front-desk check-in",
       "group": "members",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "check-in",
         "title": "Front-desk check-in",
@@ -20748,7 +21347,11 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs",
+        "tests/pairs/preset-qualification/behavior.test.mjs",
+        "tests/pairs/preset-qualification/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -20970,6 +21573,30 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/preset-qualification/behavior.test.mjs",
+            "sha256": "4293adec4cc50d9b5408a666162cf857998234a93fb4bbca4c69876354ef507d",
+            "lines": 10,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/preset-qualification/boundaries.test.mjs",
+            "sha256": "459124f4ac6e76c365fdb20fac03ca234d344c1bdb8c667825e624308b8793cc",
+            "lines": 19,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -20979,7 +21606,7 @@
       "id": "door-access",
       "title": "Door & physical access control",
       "group": "members",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "door-access",
         "title": "Door & physical access control",
@@ -21192,7 +21819,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -21414,6 +22043,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -21423,7 +22064,7 @@
       "id": "member-mobile",
       "title": "Member mobile app: iOS & Android",
       "group": "members",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "member-mobile",
         "title": "Member mobile app: iOS & Android",
@@ -21636,7 +22277,11 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs",
+        "tests/pairs/preset-qualification/behavior.test.mjs",
+        "tests/pairs/preset-qualification/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -21858,6 +22503,30 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/preset-qualification/behavior.test.mjs",
+            "sha256": "4293adec4cc50d9b5408a666162cf857998234a93fb4bbca4c69876354ef507d",
+            "lines": 10,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/preset-qualification/boundaries.test.mjs",
+            "sha256": "459124f4ac6e76c365fdb20fac03ca234d344c1bdb8c667825e624308b8793cc",
+            "lines": 19,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -21867,7 +22536,7 @@
       "id": "loyalty",
       "title": "Loyalty, rewards & referrals",
       "group": "members",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "loyalty",
         "title": "Loyalty, rewards & referrals",
@@ -22086,7 +22755,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -22339,6 +23010,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -22348,7 +23031,7 @@
       "id": "staff-planning",
       "title": "Staff scheduling & time tracking",
       "group": "team",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "staff-planning",
         "title": "Staff scheduling & time tracking",
@@ -22555,7 +23238,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -22771,6 +23456,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -22780,7 +23477,7 @@
       "id": "staff-onboarding",
       "title": "Staff onboarding & HR records",
       "group": "team",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "staff-onboarding",
         "title": "Staff onboarding & HR records",
@@ -23005,7 +23702,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -23288,6 +23987,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -23297,7 +24008,7 @@
       "id": "payroll",
       "title": "Payroll integration & staff finance",
       "group": "team",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "payroll",
         "title": "Payroll integration & staff finance",
@@ -23516,7 +24227,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -23744,6 +24457,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -23753,7 +24478,7 @@
       "id": "accounting",
       "title": "Accounting system integration",
       "group": "team",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "accounting",
         "title": "Accounting system integration",
@@ -23966,7 +24691,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -24188,6 +24915,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -24197,7 +24936,7 @@
       "id": "expenses",
       "title": "Expenses & purchasing approvals",
       "group": "team",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "expenses",
         "title": "Expenses & purchasing approvals",
@@ -24404,7 +25143,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -24620,6 +25361,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -24629,7 +25382,7 @@
       "id": "migration",
       "title": "Data migration & system handover",
       "group": "automation",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "migration",
         "title": "Data migration & system handover",
@@ -24834,7 +25587,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -25048,6 +25803,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -25057,7 +25824,7 @@
       "id": "workflow-automation",
       "title": "Cross-system workflow automation",
       "group": "automation",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "workflow-automation",
         "title": "Cross-system workflow automation",
@@ -25271,7 +26038,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -25497,6 +26266,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -25506,7 +26287,7 @@
       "id": "analytics",
       "title": "Attribution & reporting dashboard",
       "group": "automation",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "analytics",
         "title": "Attribution & reporting dashboard",
@@ -25736,7 +26517,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -26021,6 +26804,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -26030,7 +26825,7 @@
       "id": "customer-retention",
       "title": "Segmentation & retention workflows",
       "group": "automation",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "customer-retention",
         "title": "Segmentation & retention workflows",
@@ -26273,7 +27068,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -26648,6 +27445,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -26657,7 +27466,7 @@
       "id": "data-sync",
       "title": "Data sync & business intelligence",
       "group": "automation",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "data-sync",
         "title": "Data sync & business intelligence",
@@ -26862,7 +27671,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -27076,6 +27887,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -27085,7 +27908,7 @@
       "id": "hosting",
       "title": "Hosting, domains & deployment",
       "group": "care",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "hosting",
         "title": "Hosting, domains & deployment",
@@ -27290,7 +28113,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -27516,6 +28341,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -27525,7 +28362,7 @@
       "id": "backups",
       "title": "Backups, restore & recovery",
       "group": "care",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "backups",
         "title": "Backups, restore & recovery",
@@ -27730,7 +28567,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -27944,6 +28783,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -27953,7 +28804,7 @@
       "id": "access-security",
       "title": "Permissions & security hardening",
       "group": "care",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "access-security",
         "title": "Permissions & security hardening",
@@ -28181,7 +29032,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -28527,6 +29380,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -28536,7 +29401,7 @@
       "id": "payment-security",
       "title": "Payment security & reconciliation",
       "group": "care",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "payment-security",
         "title": "Payment security & reconciliation",
@@ -28761,7 +29626,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -29034,6 +29901,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -29043,7 +29922,7 @@
       "id": "consent",
       "title": "Consent, preferences & retention",
       "group": "care",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "consent",
         "title": "Consent, preferences & retention",
@@ -29271,7 +30150,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -29609,6 +30490,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -29618,7 +30511,7 @@
       "id": "monitoring",
       "title": "Monitoring, maintenance & performance",
       "group": "care",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "monitoring",
         "title": "Monitoring, maintenance & performance",
@@ -29829,7 +30722,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -30049,6 +30944,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -30058,7 +30965,7 @@
       "id": "training",
       "title": "Staff training & rollout",
       "group": "care",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "training",
         "title": "Staff training & rollout",
@@ -30263,7 +31170,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -30477,6 +31386,18 @@
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
             "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
+            "kind": "Shared test source; execution recorded separately"
           }
         ],
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
@@ -30486,7 +31407,7 @@
       "id": "engineering-support",
       "title": "Dedicated engineering & support",
       "group": "care",
-      "version": "2026-10-27.3",
+      "version": "2026-10-27.4",
       "scope": {
         "id": "engineering-support",
         "title": "Dedicated engineering & support",
@@ -30703,7 +31624,9 @@
         "tests/module-refactor.test.mjs",
         "tests/welcome-presentation.test.mjs",
         "tests/module-presentation.test.mjs",
-        "tests/client-backbone.test.mjs"
+        "tests/client-backbone.test.mjs",
+        "tests/pairs/module-overview/behavior.test.mjs",
+        "tests/pairs/module-overview/boundaries.test.mjs"
       ],
       "evidenceRequired": [
         "Approved scope and document/configuration version",
@@ -30928,6 +31851,18 @@
             "path": "tests/client-backbone.test.mjs",
             "sha256": "548b01480841630e2b87f56daca4124fde0887768a544f74220dda1a4f46546b",
             "lines": 69,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/behavior.test.mjs",
+            "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
+            "lines": 13,
+            "kind": "Shared test source; execution recorded separately"
+          },
+          {
+            "path": "tests/pairs/module-overview/boundaries.test.mjs",
+            "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
+            "lines": 9,
             "kind": "Shared test source; execution recorded separately"
           }
         ],
