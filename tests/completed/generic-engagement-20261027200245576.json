@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "generic-engagement",
+  "status": "completed",
+  "completedAt": "2026-10-27T20:02:45.576Z",
+  "sourceBaseCommit": "ba8a1ddd28bf1d96ff26ef3c11bc7864afa2479c",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/generic-engagement/behavior.test.mjs tests/pairs/generic-engagement/boundaries.test.mjs",
+  "result": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "072f652b594509bd908f96f9a3cfb83bc73729b510a3e24c38761c5461d3c036",
+  "testFiles": [
+    {
+      "path": "tests/pairs/generic-engagement/behavior.test.mjs",
+      "sha256": "8e1186e8912ee5f35290e983c04285d303134e5f76559c9240f3a7056c957e09"
+    },
+    {
+      "path": "tests/pairs/generic-engagement/boundaries.test.mjs",
+      "sha256": "fd8c10f26acdedf64d9774558809bae967ac614acf4d883ac478cb782c28d578"
+    }
+  ]
+}

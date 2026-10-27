@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "kit-connectors",
+  "status": "completed",
+  "completedAt": "2026-10-27T20:02:46.168Z",
+  "sourceBaseCommit": "ba8a1ddd28bf1d96ff26ef3c11bc7864afa2479c",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/kit-connectors/behavior.test.mjs tests/pairs/kit-connectors/boundaries.test.mjs",
+  "result": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "5a77eb34de888906c3e10674f09b5b85ce4906ecb57761ef80520b7a296134fe",
+  "testFiles": [
+    {
+      "path": "tests/pairs/kit-connectors/behavior.test.mjs",
+      "sha256": "6bd525a6d366c73af8226b755c8920e43ae851888114b9982acda18023011a76"
+    },
+    {
+      "path": "tests/pairs/kit-connectors/boundaries.test.mjs",
+      "sha256": "7ef40e04b13ecc3a5395985de270b378bca1748b1aa4a5575dd122c3b1c8af81"
+    }
+  ]
+}

@@ -164,7 +164,7 @@
     {
       "id": "kit-connectors",
       "purpose": "Split the Broader kit into measured connectors and map a changed original folder to the connectors it touches.",
-      "status": "active",
+      "status": "completed",
       "tests": [
         {
           "role": "behavior",
@@ -174,12 +174,13 @@
           "role": "boundaries",
           "path": "tests/pairs/kit-connectors/boundaries.test.mjs"
         }
-      ]
+      ],
+      "receipt": "tests/completed/kit-connectors-20261027200246168.json"
     },
     {
       "id": "generic-engagement",
       "purpose": "Loyalty and customer profiles work for any business type: activity-based earning, presets, segments, idempotent references, legacy restaurant settings unchanged.",
-      "status": "active",
+      "status": "completed",
       "tests": [
         {
           "role": "behavior",
@@ -189,7 +190,8 @@
           "role": "boundaries",
           "path": "tests/pairs/generic-engagement/boundaries.test.mjs"
         }
-      ]
+      ],
+      "receipt": "tests/completed/generic-engagement-20261027200245576.json"
     }
   ]
 }
