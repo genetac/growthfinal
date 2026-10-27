@@ -1,0 +1,7 @@
+import type {PresetQualificationDraft} from '@/lib/preset-qualification';
+import type {WelcomeOffer} from '@/lib/welcome-catalog';
+export function PresetQualificationEditor({offer,onChange,disabled=false}:{offer:WelcomeOffer;onChange:(value:PresetQualificationDraft)=>void;disabled?:boolean}){
+ const draft=offer.qualification||{runtime:'',system:'',presetReference:'',capacityReference:''};
+ const fields=[['system','Working preset / version'],['presetReference','Working preset evidence reference'],['capacityReference','Delivery capacity reference']] as const;
+ return <><small className="we-preset-flag">{offer.qualification?'Preset reference recorded · check its current scope':'Unverified preset · saved as custom quote until evidenced'}</small><details className="we-preset-review"><summary>Preset & delivery capacity evidence</summary><p>Without complete evidence this offer is saved as a custom quote. References stay in admin and are not proof of live acceptance.</p><label>Runtime<select disabled={disabled} value={draft.runtime} onChange={e=>onChange({...draft,runtime:e.target.value})}><option value="">Choose runtime…</option><option value="node">Node.js</option><option value="php">PHP</option><option value="external-service">External service</option></select></label>{fields.map(([key,label])=><label key={key}>{label}<input disabled={disabled} value={draft[key]} maxLength={key==='system'?200:600} onChange={e=>onChange({...draft,[key]:e.target.value})}/></label>)}</details></>;
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "delivery-language",
+  "status": "completed",
+  "completedAt": "2026-10-27T13:12:06.289Z",
+  "sourceBaseCommit": "f372aa8d20608e3fc2120cdfb75521416dc20e8c",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/delivery-language/behavior.test.mjs tests/pairs/delivery-language/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "75e894f7c0cd77a1e05f8db86b1a17182424d738ce8a1d8db35a90720beb1762",
+  "testFiles": [
+    {
+      "path": "tests/pairs/delivery-language/behavior.test.mjs",
+      "sha256": "43b4c17e83abf7aa58387b27d08cf50938d82d17b7151aaa10a2aace8958656a"
+    },
+    {
+      "path": "tests/pairs/delivery-language/boundaries.test.mjs",
+      "sha256": "ae24ae54e84f7ce114d1f19ff26a241d8e0976c3c8f73c1cd47a25874e310af7"
+    }
+  ]
+}

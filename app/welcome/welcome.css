@@ -8,3 +8,5 @@
 .we-service-pages{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:20px}.we-service-pages>span{font-size:10px;color:#6b7b59;margin-right:auto}.we-service-pages .small{font-size:10px}.gw-embedded-panel{padding:0}.we-admin-offers select{padding:9px;border:1px solid #ccd8be;background:white;border-radius:5px}
 
 .we-site .so-logo{background:#2f4a38;color:#fff}.we-admin-offers{--we-ink:#26352c;--we-green:#2f4a38;--we-line:#dce0d4}
+
+.we-preset-flag{display:block;margin:8px 0;color:#8b642c;line-height:1.6}.we-preset-review{margin:8px 0;min-width:220px;max-width:420px}.we-preset-review summary{cursor:pointer;color:#35583b}.we-preset-review label{display:flex;flex-direction:column;gap:4px;margin:8px 0;color:#52644d;font-size:11px}.we-preset-review input,.we-preset-review select{width:100%;min-width:0;min-height:40px}.we-preset-review p{font-size:11px;line-height:1.7}

@@ -7,6 +7,10 @@ import { ResearchWorkspace } from "./research/research-workspace";
 import {SystemConsole} from './admin/system-console';
 import {WorkspaceSettings} from './settings/workspace-settings';
 import {AIRouterWorkspace} from './ai-router-workspace';
+import {ProjectWorkspace} from './admin/project-workspace';
+import {CRMWorkspace} from './admin/crm-workspace';
+import {proposalBusinessFromLocation} from '@/lib/proposal-opportunities';
+import {ModuleLab} from './admin/module-lab';
 import {WelcomeAdmin} from './admin/welcome-admin';
 import {ServiceIntentNotice} from "./dossier/service-intent";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -16,7 +20,7 @@ import {
   type CommercialLeadCard,
 } from "@/lib/commercial-ui-model";
 
-type WorkspaceView = "leads" | "scan" | "analysis" | "system" | "offers" | "requests" | "settings" | "ai";
+type WorkspaceView = "projects" | "modules" | "crm" | "leads" | "scan" | "analysis" | "system" | "offers" | "requests" | "settings" | "ai";
 type ApiPayload = { error?: string; businessId?: string };
 
 async function responseJson(response: Response): Promise<ApiPayload> {
@@ -47,9 +51,10 @@ function stateLabel(value: string) {
 
 export function CommercialWorkspace() {
   const [initialized,setInitialized]=useState(false);
-  const [view, setView] = useState<WorkspaceView>("leads");
+  const [view, setView] = useState<WorkspaceView>("projects");
   const [leads, setLeads] = useState<CommercialLeadCard[]>([]);
   const [selectedBusinessId, setSelectedBusinessId] = useState("");
+  const [crmBusinessId,setCrmBusinessId]=useState("");
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [researchSummary, setResearchSummary] = useState({ pending: 0, running: 0, attention: 0 });
@@ -72,8 +77,10 @@ export function CommercialWorkspace() {
 
   const navigate = useCallback((next: WorkspaceView) => {
     setView(next);
+    if (next === 'crm') setCrmBusinessId('');
     if (next === 'leads') void loadLeads();
     const url = new URL(location.href); url.searchParams.set('view', next);
+    if(next!=='projects'&&next!=='requests')url.searchParams.delete('projectKey');
     if (next !== 'scan') url.searchParams.delete('requestId');
     if (next !== 'analysis') url.searchParams.delete('businessId');
     else if (selectedBusinessId) url.searchParams.set('businessId', selectedBusinessId);
@@ -88,7 +95,7 @@ export function CommercialWorkspace() {
   useEffect(() => {
     const sync = () => {
       const params = new URL(location.href).searchParams, businessId = params.get('businessId');
-      const requested=params.get('view');setView(requested==='system'||requested==='offers'||requested==='requests'||requested==='settings'||requested==='ai'?requested:businessId||requested==='analysis'?'analysis':requested==='scan'||params.has('requestId')?'scan':'leads');
+      const requested=params.get('view');setCrmBusinessId(proposalBusinessFromLocation(location.search));setView(requested==='projects'||requested==='modules'||requested==='crm'||requested==='system'||requested==='offers'||requested==='requests'||requested==='settings'||requested==='ai'?requested:businessId||requested==='analysis'?'analysis':requested==='scan'||params.has('requestId')?'scan':requested==='leads'?'leads':'projects');
       if (businessId) setSelectedBusinessId(businessId);
     };
     const timer = window.setTimeout(()=>{sync();setInitialized(true);void loadLeads();},0);
@@ -110,7 +117,10 @@ export function CommercialWorkspace() {
       {view==='settings'&&<WorkspaceSettings embedded/>}
       {view==='ai'&&<AIRouterWorkspace embedded/>}
       {view==='system'&&<SystemConsole embedded/>}
-      {(view==='offers'||view==='requests')&&<WelcomeAdmin mode={view}/>}
+      {view==='offers'&&<WelcomeAdmin mode="offers"/>}
+      {(view==='projects'||view==='requests')&&<ProjectWorkspace/>}
+      {view==='modules'&&<ModuleLab/>}
+      {view==='crm'&&<CRMWorkspace businessId={crmBusinessId}/>}
       {view==='analysis'&&(selectedBusinessId?<UnifiedDossier key={selectedBusinessId} businessId={selectedBusinessId}/>:<section className="cui-view"><div className="cui-empty"><Icon name="folder" size={32}/><strong>Choose a business dossier</strong><p>Each business has one place for its research, sources and plans.</p>{leads.length?<div className="gw-dossier-picker">{leads.map(lead=><button key={lead.businessId} className="cui-secondary" onClick={()=>loadDossier(lead.businessId)}>{lead.name}<Icon name="arrow" size={14}/></button>)}</div>:<button className="cui-primary" onClick={()=>navigate('scan')}>Start your first research</button>}</div></section>)}
   </WorkspaceFrame>;
 }

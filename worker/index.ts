@@ -118,8 +118,9 @@ const worker = {
             throw new RequestBoundaryError(403, 'local_session_required', 'Refresh the Growth OS window, then retry this action.');
           }
           const multipart = (request.headers.get('content-type') || '').startsWith('multipart/form-data');
+          const projectArchive = initialUrl.pathname === '/api/project-archive' && (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() === 'application/octet-stream';
           if (request.body) {
-            const body = await readBoundedBytes(request, multipart ? 8_388_608 : 524_288);
+            const body = await readBoundedBytes(request, multipart || projectArchive ? 8_388_608 : 524_288, projectArchive ? 30_000 : 10_000);
             request = new Request(request, {body: new Uint8Array(body).buffer});
           }
         }

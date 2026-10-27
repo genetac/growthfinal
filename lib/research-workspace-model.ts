@@ -29,3 +29,5 @@ export function researchInbox(requests: ResearchRequest[]) {
   const attention = visible.filter(request => ['failed', 'action-required', 'planning-blocked'].includes(researchState(request)));
   return { visible, pending, running, attention, pendingCount: pending.reduce((sum, request) => sum + request.candidates.filter(candidate => candidate.decision === 'pending').length, 0) };
 }
+/** A link fills a form only; it does not start collection or confirm identity. */
+export function websiteResearchPrefill(search:string){const params=new URLSearchParams(search);if(params.get('requestId'))return '';const value=params.get('website')||'';return value.length<=1500?value:'';}

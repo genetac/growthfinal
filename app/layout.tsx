@@ -1,3 +1,4 @@
+import './welcome/module-scope.css';
 import './welcome/module-explorer.css';
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -9,6 +10,12 @@ import "./client-presentation.css";
 import "./client-packages.css";
 import "./services/services.css";
 import "./welcome/welcome.css";
+import "./welcome/alma-kit.css";
+import "./welcome/delivery-guidance.css";
+import "./admin/project-workspace.css";
+import "./admin/module-lab.css";
+import "./ui/architecture-map.css";
+import "./welcome/plan-catalogue.css";
 import { WorkspaceNavigation } from './workspace-navigation';
 
 const geistSans = Geist({

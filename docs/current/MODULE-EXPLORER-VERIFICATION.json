@@ -186,5 +186,406 @@
     "call",
     "payment",
     "public audience expansion"
-  ]
+  ],
+  "followupShowcase": {
+    "date": "2026-10-26",
+    "baselineGithubMain": "091548d4bfb89d0b8a51f075dd189f5251bc6489",
+    "modulePrices": 61,
+    "planSuggestions": 5,
+    "currency": "EUR",
+    "displayConversion": {
+      "quote": "USD",
+      "rate": 1.1188,
+      "source": "ECB",
+      "date": "2026-10-26",
+      "displayOnly": true
+    },
+    "reusableBackendModules": 21,
+    "groupedNamedConnections": 29,
+    "pinnedClientSources": 68,
+    "uploadedSourceMatches": 68,
+    "checks": {
+      "fullNode": {
+        "total": 764,
+        "passed": 762,
+        "failed": 0,
+        "skipped": 2
+      },
+      "focused": {
+        "passed": 42,
+        "failed": 0
+      },
+      "demo": {
+        "passed": 7,
+        "failed": 0
+      },
+      "typecheck": "PASS",
+      "productionBuild": "PASS",
+      "docs": "PASS"
+    },
+    "browser": "NOT-VERIFIED: managed preview startup timed out; hosted owner-private sign-in gate observed",
+    "unchanged": [
+      "client-kit archives",
+      "Node/PHP adapters",
+      "migrations",
+      "Scout source",
+      "client-reference assets"
+    ],
+    "liveProvidersExecuted": false,
+    "productionOffersActivated": false
+  },
+  "almaReviewFollowup": {
+    "date": "2026-10-26",
+    "baselineGithubPRHead": "d3346239e5b9ecaf5c1c8c412449fcb1536ea15d",
+    "categoriesPreserved": 9,
+    "solutionIdsPreserved": 61,
+    "pricesChanged": false,
+    "aiOsAutomationIncluded": false,
+    "reviewSources": [
+      "Grok",
+      "Google Gemini",
+      "Lovable",
+      "Base44"
+    ],
+    "referenceRows": 13,
+    "catalogPackagingGaps": 7,
+    "presenceCounts": {
+      "inKit": 7,
+      "partial": 16,
+      "notInKit": 19,
+      "services": 9,
+      "outsideReview": 10
+    },
+    "claimsReviewed": 11,
+    "acceptancePhases": 4,
+    "checks": {
+      "node": {
+        "total": 768,
+        "passed": 766,
+        "failed": 0,
+        "skipped": 2
+      },
+      "focused": {
+        "passed": 26,
+        "failed": 0
+      },
+      "typecheck": "PASS",
+      "build": "PASS",
+      "docs": "PASS",
+      "clientPrivacy": {
+        "javascriptFilesChecked": 39,
+        "internalMarkersFound": 0
+      }
+    },
+    "browser": "NOT-VERIFIED; existing preview/sign-in limitations remain",
+    "liveProvidersExecuted": false
+  },
+  "guidedDeliveryFollowup": {
+    "date": "2026-10-26",
+    "baselineSiteSource": "39a1806dcc32bdf27ac59d073ae8894715d9a1ce",
+    "baselineGithubPRHead": "e788ee14321b30637e7c278988eb90b56f8f9f86",
+    "entry": "Delivery & support",
+    "secondView": "30-day agreement showcase",
+    "contractLanguages": [
+      "lt",
+      "en"
+    ],
+    "explorationInitiallyCollapsed": true,
+    "moduleInitialView": "Selection guide; iframe mounts only after explicit preview action",
+    "categoriesPreserved": 9,
+    "solutionIdsPreserved": 61,
+    "presentationBrand": "Broader kit",
+    "kitProposal": {
+      "currency": "EUR",
+      "amount": 2499,
+      "deposit": 1249.5,
+      "balance": 1249.5,
+      "includedFoundationCount": 23,
+      "partialFoundationsIncluded": true,
+      "extensionsSeparatelyScoped": true,
+      "savedQuotesChanged": false
+    },
+    "preview": {
+      "suiteNavigation": false,
+      "siblingModulePickers": false,
+      "bookingCompletion": "In-place sample receipt",
+      "directPageNavigationCalls": 0,
+      "originalBrandPhraseMatches": 0,
+      "pinnedOriginalSources": 68,
+      "realNetwork": "Disabled by CSP and in-memory adapters"
+    },
+    "checks": {
+      "node": {
+        "total": 774,
+        "passed": 772,
+        "failed": 0,
+        "skipped": 2
+      },
+      "focused": {
+        "passed": 32,
+        "failed": 0
+      },
+      "typecheck": "PASS; repeated by source packager",
+      "productionBuild": "PASS; repeated by source packager for final guide-first source",
+      "docs": {
+        "status": "PASS",
+        "markdownFiles": 38,
+        "localLinks": 113,
+        "canonicalTests": 217
+      }
+    },
+    "browser": "NOT-VERIFIED; managed preview health timeout and stopped daemon",
+    "aiOsAutomationIncluded": false,
+    "liveProvidersExecuted": false,
+    "productionOffersActivated": false
+  },
+  "deliveryOperationsAndScopeFollowup": {
+    "date": "2026-10-27",
+    "baseline": {
+      "siteSource": "f758df9e9c16df134ac62ca50dd96636f372b1e1",
+      "githubPrHead": "61ed10d6aa38f403acfedc3aa08c9260461a4351",
+      "tree": "60d4a539ba7fb28c69486f38b61dad0591fbdf06"
+    },
+    "implemented": [
+      "existing-intake multi-project desk",
+      "contacts, explicit reply warnings and tasks",
+      "confirmed-business evidence summaries and deterministic reviews",
+      "narrow active-member project grants",
+      "request-specific expiring revocable customer status",
+      "versioned module briefs and nonexecuting API specifications",
+      "61 shared finite module explanations, with 16 curated partial completion plans",
+      "full admin module plan library and explicit work-item tasks",
+      "Core research delivered-service classification and bundled-output charge protection"
+    ],
+    "preserved": {
+      "kitEUR": 2499,
+      "paymentPercent": [
+        50,
+        50
+      ],
+      "foundationIds": 23,
+      "categories": 9,
+      "modules": 61,
+      "priorSqlMigrationsChanged": false,
+      "aiOsEnabled": false,
+      "audience": "owner-private"
+    },
+    "checks": {
+      "fullNode": {
+        "tests": 788,
+        "pass": 786,
+        "fail": 0,
+        "skip": 2
+      },
+      "finalFocusedProjectOperations": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0
+      },
+      "schema": {
+        "status": "PASS",
+        "columns": 2199
+      },
+      "typecheck": "PASS",
+      "workerBuild": {
+        "status": "PASS",
+        "rscAssets": 31,
+        "entrypoint": "ESM Worker default.fetch"
+      },
+      "documentation": {
+        "status": "PASS",
+        "markdownFiles": 38,
+        "localLinks": 116,
+        "canonicalTestFiles": 218
+      },
+      "clientPrivateReviewMarkers": "absent"
+    },
+    "browser": {
+      "realWelcome": "delivery, category selection, expanded discovery and partial local SEO, kit coverage observed",
+      "mobile": "actual welcome route in controlled 390px iframe; readable wrapped tabs and scope",
+      "admin": "read-only synthetic fixture with real components; actual route authentication preserved",
+      "physicalDeviceTouch": "not verified",
+      "authenticatedAdminWrites": "not verified",
+      "temporaryFixtures": "removed before publication"
+    },
+    "notExecuted": [
+      "production price activation",
+      "real customer intake",
+      "external message/call/payment",
+      "provider acceptance",
+      "arbitrary API execution",
+      "complete inbox synchronization",
+      "broader AI OS orchestration",
+      "112 proposed stress scenarios"
+    ],
+    "logSha256": {
+      "work/validation/operations-full-suite.log": "e1c5384fb857eaecf43d4b52ea4894817afe10b7c87a214350aefe9b328b6f65",
+      "work/validation/operations-core-final.log": "ec41b03903026d4a780241d7bdef68a390ebc148f546e78e50094694c9c9c814",
+      "work/validation/operations-scope.log": "9d1ba24c8ed43ddadb2bd5418c5da354aaf41143204e7cb6623ad9eb58ff64fd",
+      "work/validation/operations-schema.log": "57fd5e3028deb60bf739bb31b558bb7f31390854ea059dfadd44553157738a58",
+      "work/validation/operations-typecheck.log": "257eabdf5cc5af9110518d11247a45ee9531dce3f9a99a3fa9740beda80c5136",
+      "work/validation/operations-build.log": "061d76b084236bd105e298bd01bd9d85ba9be1ef4d232b8f98368bfc25cd8f8a"
+    }
+  },
+  "moduleJourneyAuditFollowup": {
+    "date": "2026-10-27",
+    "baselineSource": "9bc53ea9c4156cfb2e4812a1b1aa96a7489f8c7d",
+    "moduleCount": 61,
+    "stageAssessments": 305,
+    "plannedOrReferenceTickets": 305,
+    "sourceEntryPoints": 51,
+    "kitEntryPoints": 71,
+    "genericGuidesOpen": 43,
+    "presetEvidenceOpen": [
+      "field-service",
+      "check-in",
+      "member-mobile"
+    ],
+    "checks": {
+      "fullNode": {
+        "tests": 794,
+        "pass": 792,
+        "fail": 0,
+        "skip": 2
+      },
+      "focused": {
+        "tests": 25,
+        "pass": 25,
+        "fail": 0
+      },
+      "docs": {
+        "status": "PASS",
+        "markdown": 39,
+        "links": 123,
+        "testFiles": 219
+      },
+      "typecheck": "PASS",
+      "workerBuild": {
+        "status": "PASS",
+        "rscAssets": 31
+      },
+      "finalAuditHashes": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    "browser": {
+      "realRoute": "direct module, filtered cross-category and same-category scope links, heading focus/105px position, back/forward and keyboard tabs",
+      "phone": "actual route in controlled 390px iframe, readable workflow cards",
+      "admin": "actual components in static read-only definitions fixture; no workspace data or writes",
+      "authenticatedAdminWrites": "not certified",
+      "touchAndAssistiveTechnology": "not certified"
+    },
+    "notExecuted": [
+      "provider activation",
+      "real client intake",
+      "external message/call/payment",
+      "broader first-page replacement",
+      "general AI OS/orchestration",
+      "112 separate planned stress scenarios"
+    ],
+    "logs": {
+      "work/validation/module-audit-full-suite.log": "b570eed420e42c98d8c50766830270b48e72c7081391e2970b2e55aef1d15e45",
+      "work/validation/module-audit-new-tests.log": "abcbe7d5da795107e9829817ba3e5f0e50a39d86b27e9181189c1562776161e0",
+      "work/validation/module-audit-build.log": "5703eb42d27edf2019ecda660f18f6427f7859956bd825a484f09f8427e46c93"
+    }
+  },
+  "refactorImplementationFollowup": {
+    "date": "2026-10-27",
+    "baselineSource": "2c55741c7f721d1767c72ec3ebcfa194677c8864",
+    "modules": 61,
+    "stages": 305,
+    "genericBuildFallbacks": 0,
+    "fullSuite": {
+      "total": 799,
+      "passed": 797,
+      "failed": 0,
+      "existingSkips": 2
+    },
+    "focusedPassed": 59,
+    "implemented": [
+      "in-place category/list browsing",
+      "dependency heading navigation",
+      "five proposed plan levels and Broader kit scope",
+      "visible admin link",
+      "shared new-plan scope projection",
+      "typed adapter draft validation",
+      "transfer inventory",
+      "project qualification/check/client-approval ledger"
+    ],
+    "browserScope": [
+      "desktop public navigation and plan levels",
+      "controlled 390px actual welcome route",
+      "controlled static admin inventory; no authenticated writes"
+    ],
+    "open": [
+      "47 text task previews",
+      "three foundation-only samples",
+      "actual generic client runtime delivery",
+      "missing executable adapters",
+      "working preset/capacity proof",
+      "provider/host/restore/care acceptance"
+    ],
+    "aiOsReferenceOnly": true,
+    "liveAcceptanceEstablished": false,
+    "finalFocusedPassed": 30,
+    "typecheck": "PASS",
+    "productionBuild": {
+      "status": "PASS",
+      "rscAssets": 31
+    },
+    "evidenceBoundaries": [
+      "confirmed business and exact module/build/configuration/runtime",
+      "provider receipt required for provider-dependent modules",
+      "client approval cannot predate check observations"
+    ]
+  },
+  "testCleanupAndBuildPlanFollowup": {
+    "date": "2026-10-27",
+    "baselineSource": "3e1111d2955adcee083928166d5c5782f40608ca",
+    "historicalBaseline": {
+      "files": 220,
+      "passed": 797,
+      "skipped": 2
+    },
+    "newPairs": [
+      "test-workflow",
+      "preset-qualification",
+      "module-overview",
+      "build-plan"
+    ],
+    "newPairResults": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fullRegression": {
+      "total": 815,
+      "passed": 813,
+      "failed": 0,
+      "skipped": 2
+    },
+    "buildPlan": {
+      "inScopeModules": 55,
+      "referenceOnlyModules": 6,
+      "waves": 3
+    },
+    "checks": [
+      "full recursive Node suite",
+      "typed preset and capacity qualification in controlled D1",
+      "legacy unverified price blocked and old request retry",
+      "desktop and controlled 390px customer overview",
+      "controlled admin fields and build sequence, no writes",
+      "documentation graph",
+      "TypeScript"
+    ],
+    "limitations": [
+      "operator references are not live preset/provider proof",
+      "47 text-only previews remain",
+      "actual generic runtime, provider, device, restore and client acceptance remain open",
+      "physical-device and assistive-technology acceptance not performed"
+    ],
+    "realExternalEffects": false
+  }
 }

@@ -1,6 +1,6 @@
 'use client';
+import {projectSolutionScope} from '@/lib/module-contract';
 import {SolutionLibrary} from './solution-library';
-import {compileSolutionScope} from '@/lib/solution-catalog';
 import {solutionDeliveryPhases} from '@/lib/solution-plan';
 import {useState} from 'react';
 import type {ReactNode} from 'react';
@@ -11,7 +11,7 @@ import {clientPlanStyles} from '@/lib/client-plan-style';
 
 export function ClientPlanExperience({model,serviceIds,onServices,actions,onConfirm,children,disabled=false,solutionIds,providerChoices,onSolutions}:{model:ClientPlan;serviceIds:string[];onServices:(ids:string[])=>void;actions?:ReactNode;onConfirm?:()=>void;children?:ReactNode;disabled?:boolean;solutionIds?:string[];providerChoices?:Record<string,string>;onSolutions?:(ids:string[],providers:Record<string,string>)=>void}){
  const [demo,setDemo]=useState(false),estimate=clientServiceEstimate(model.services,serviceIds.filter(id=>model.services.some(row=>row.id===id)));
- const ids=solutionIds||model.selection.solutionIds||[],providers=providerChoices||model.selection.providerChoices||{},scope=compileSolutionScope(ids,model.selection.runtime,providers),phases=solutionDeliveryPhases(model.basePhases||model.phases,scope);
+ const ids=solutionIds||model.selection.solutionIds||[],providers=providerChoices||model.selection.providerChoices||{},scope=projectSolutionScope(ids,model.selection.runtime,providers),phases=solutionDeliveryPhases(model.basePhases||model.phases,scope);
  return <div className="cp"><style>{clientPlanStyles}</style><div className="cp-topline"><span className="cp-logo">GROWTH OS / YOUR NEXT CHAPTER</span><small>Prepared for {model.business.name} · {[model.business.city,model.business.country].filter(Boolean).join(', ')}</small></div>
  <section className="cp-hero"><div><p className="cp-eyebrow">A clearer path from research to results</p><h1>{model.headline}</h1><p>{model.summary}</p></div><div className="cp-stamp"><strong>{model.deliveryProposal?.days||90}</strong><span>days of proposed work<br/>your choices, your scope</span></div></section>
  {model.selection.implementationChoices&&<p className="cp-status">Requested approach: {model.selection.implementationChoices.voicePath==='custom'?'custom application':'managed voice platform'} · Content: {model.selection.implementationChoices.articleLanguages.join(', ')} · Measurement: {model.selection.implementationChoices.measurement.join(', ')||'not selected'}. Applies only to matching selected modules; not connected or activated.</p>}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "test-workflow",
+  "status": "completed",
+  "completedAt": "2026-10-27T12:14:15.847Z",
+  "sourceBaseCommit": "3e1111d2955adcee083928166d5c5782f40608ca",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/test-workflow/behavior.test.cjs tests/pairs/test-workflow/boundaries.test.cjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "0966fd0ceb643e8058f8bbafa3dda6b3fac942a3f577993439f96b58050eca75",
+  "testFiles": [
+    {
+      "path": "tests/pairs/test-workflow/behavior.test.cjs",
+      "sha256": "5df00a9e473e693fe22f43154cc866f5e108fb726fffe05ea5e8e14ca081fe9f"
+    },
+    {
+      "path": "tests/pairs/test-workflow/boundaries.test.cjs",
+      "sha256": "e84a1e13fa5912ad1adcd7c2d1d8e59e9b5ce425fad85bc08780dbfb36cb7111"
+    }
+  ]
+}

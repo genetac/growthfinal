@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { businessLinkLabels, classifyBusinessLink } from '@/lib/business-link-classification';
-import { currentResearchJob, researchInbox, researchState, researchStateLabels, researchTitle, type ResearchRequest } from '@/lib/research-workspace-model';
+import { currentResearchJob, researchInbox, researchState, researchStateLabels, researchTitle, websiteResearchPrefill, type ResearchRequest } from '@/lib/research-workspace-model';
 import { UnifiedDossier } from '../unified-dossier';
 import { MapsWorkspace } from './maps-workspace';
 import { browserRequestId } from '@/lib/browser-request-id';
@@ -34,7 +34,7 @@ export function ResearchWorkspace({ embedded = false, onSummaryChange, onOpenDos
     activeId.current = request.id; epoch.current++; setCurrent(request);
     setQuery({ ...freshQuery, ...request.query }); setError(''); setShowSourceTools(false);
     localStorage.setItem('growthResearchLastRequest', request.id);
-    const url = new URL(location.href); url.searchParams.set('requestId', request.id); url.searchParams.set('view', 'scan'); url.searchParams.delete('businessId');
+    const url = new URL(location.href); url.searchParams.set('requestId', request.id); url.searchParams.set('view', 'scan'); url.searchParams.delete('businessId'); url.searchParams.delete('website');
     history.replaceState({}, '', url.pathname + url.search);
   }, []);
   const refresh = useCallback(async () => {
@@ -58,7 +58,9 @@ export function ResearchWorkspace({ embedded = false, onSummaryChange, onOpenDos
   }, []);
   useEffect(() => {
     mounted.current = true;
-    activeId.current = new URL(location.href).searchParams.get('requestId') || localStorage.getItem('growthResearchLastRequest') || '';
+    const params=new URL(location.href).searchParams,website=websiteResearchPrefill(location.search);
+    activeId.current = params.get('requestId') || (website?'':localStorage.getItem('growthResearchLastRequest') || '');
+    if(website&&website.length<=1500)setQuery({...freshQuery,mode:'website',website});
     queueMicrotask(()=>{if(mounted.current)setHydrated(true);});
     const initial=setTimeout(()=>{void refresh().catch(cause=>setError(cause.message));void refreshSource();},0);
     const timer = setInterval(() => void refresh().catch(cause => { if (mounted.current) setError(cause.message); }), 5000);
