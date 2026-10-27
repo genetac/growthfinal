@@ -3,7 +3,7 @@
   "unifiedVersion": "1.0.0-rc.40.7-solutions",
   "scoutVersion": "1.50.2",
   "extensionRuntimeVersion": "9.67.1.1",
-  "minimumNodeVersion": "22.13.0",
+  "minimumNodeVersion": "24.0.0",
   "localPortStart": 4173,
   "localPortEnd": 4199,
   "hostedOrigin": "",

@@ -44,7 +44,7 @@ npx.cmd playwright install chromium
 npm.cmd run local:start
 ```
 
-Use your actual extracted path if it differs. The project requires Node 22.13 or newer. The launcher prepares the local database, starts the standalone collector and app, and prints the actual URL; it can choose another port if 4173 is occupied. Keep that terminal open. Use the launcher rather than starting Vite alone when testing standalone Maps collection.
+Use your actual extracted path if it differs. The project requires Node 24 or newer. The launcher prepares the local database, starts the standalone collector and app, and prints the actual URL; it can choose another port if 4173 is occupied. Keep that terminal open. Use the launcher rather than starting Vite alone when testing standalone Maps collection.
 
 No Scout installation or Google Places key is required for the local collector. Google may still require a consent choice in the embedded collector panel. Do not repeatedly retry a human-verification block. Hosted discovery needs a separately configured reachable collector or supported provider; the browser on your PC is not automatically available to the hosted server.
 
