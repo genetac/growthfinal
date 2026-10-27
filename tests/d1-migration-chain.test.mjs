@@ -56,9 +56,9 @@ test("DB-001: wrangler.example.jsonc wires migrations_dir at the drizzle chain",
   const d1 = (config.d1_databases || []).find((entry) => entry.binding === "DB");
   assert.ok(d1, "d1_databases binding DB must exist");
   assert.equal(d1.migrations_dir, "drizzle", "migrations_dir must point at the authoritative drizzle chain");
-  assert.equal(FILES.length, 74, "Immutable repaired history plus additive recovery receipts");
+  assert.equal(FILES.length, 75, "Immutable repaired history plus recovery and delivery operations");
   assert.equal(FILES[0], "0000_nasty_proteus.sql");
-  assert.equal(FILES.at(-1), "0075_api_recovery.sql");
+  assert.equal(FILES.at(-1), "0076_delivery_operations.sql");
   const applyScript = readFileSync(join(ROOT, "scripts/apply-d1-migrations-production.mjs"), "utf8");
   assert.ok(applyScript.includes('"d1", "migrations", "apply", "DB", "--remote"'), "production apply must go through wrangler d1 migrations apply (backup-first gate stays)");
 });

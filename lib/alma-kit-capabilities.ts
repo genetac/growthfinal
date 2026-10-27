@@ -7,8 +7,8 @@ export const almaPresenceLabels:Record<AlmaPresence,string>={
 };
 type Spec=[AlmaPresence,BackboneModuleId[],string,string[]?];
 const specs:Record<string,Spec>={
- 'public-research':['outside-scope',[],'Business research belongs to the separate Growth OS engine.'],
- 'keyword-research':['outside-scope',[],'Research and keyword measurements are outside this restaurant kit review.'],
+ 'public-research':['service',[],'Business OS supports confirmation-led discovery and source-linked dossiers. Research is a delivered service in the agreed Core scope; it is separate from reusable client website code.',['Confirm the business, permitted sources, area and competitor evidence.','Collect current observations, preserve unknown metrics and prepare the reviewed action brief.']],
+ 'keyword-research':['service',[],'Keyword and intent research is a delivered Core service. Reusable tools do not contain current market demand measurements.',['Confirm seeds, language, geography and page intent.','Label keyword ideas separately from any licensed dated volume or CPC measurements.']],
  'local-seo':['partial',['seo','business'],'Website metadata and business facts are included.',['Business-profile updates, citation delivery and search outcomes need separate work.']],
  'content-program':['service',['content','seo'],'The kit supplies article and page tools; writing and editorial delivery are a scoped service.'],
  reputation:['partial',['ratings'],'Rating display is included; a complete reputation workflow is not.',['Review-request eligibility, delivery and a staff response process.']],
@@ -77,7 +77,7 @@ export function almaCapability(id:string){
  return {id,title:solution.title,group:solution.group,presence,label:almaPresenceLabels[presence],moduleIds,note,remaining,node:runtime('node'),php:runtime('php'),liveVerified:false as const};
 }
 export const almaCatalogCoverage=solutions.map(s=>almaCapability(s.id));
-export const almaScopeBoundary='Broader kit reference. Source presence is separate from setup and live acceptance. AI OS deployment, research and orchestration are excluded.';
+export const almaScopeBoundary='Broader kit reference. Source presence is separate from setup and live acceptance. Delivered research and editorial services are distinct from reusable client code; general AI OS deployment and orchestration remain excluded.';
 export const almaReferenceModules=[
  {id:'public-site',title:'Public marketing site',group:'website',moduleIds:['business','content','media','seo'],solutionIds:['website','local-seo'],catalog:'explicit'},
  {id:'content-cms',title:'Content CMS',group:'website',moduleIds:['content'],solutionIds:['website','visual-editor'],catalog:'bundled'},

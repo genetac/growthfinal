@@ -15,6 +15,14 @@ The proposed areas, dependencies and provider preferences appear in the proposed
 
 The 30-day presentation is a proposed sequence for the agreed website scope. A large ERP, multi-location rollout, mobile app or hardware project requires its own schedule and statement of work; selection in this interface is not a universal 30-day delivery guarantee.
 
+## Current module scope and work desk extension
+
+The welcome module guide now uses one shared 61-entry specification across Selection guide, Preview module, What connects, Kit coverage and How we verify. It explains finite proposed units, concrete inputs, existing source, implementation work, required/conditional/bundled dependencies, extra-scope triggers and completion evidence. Every one of the 16 partial areas has an individual build/verification plan. Research is a delivered Core service, not an outside-kit installation. Catalogue classification is now seven in-kit, 16 partial, 19 not-in-kit, 11 services and eight outside this review; it is not a deployment completion count.
+
+The default admin work desk connects incoming orders, original contacts/selections, confirmed-business evidence, internal tasks/contact history, deterministic reviews and narrow worker grants. Its implementation library can turn explicit work items into tasks and save versioned module briefs. API entries remain specifications only. The customer status capability exposes safe progress and approved updates, with expiry and rotation/revocation; owner-private Site access still applies. See [agency operations](../AGENCY_GOD_MODE.md).
+
+The uploaded 27 October price review remains an internal draft reference. Current €2,499 and 50/50 Core terms, individual prices and existing accepted agreements are preserved. Standard ecommerce includes its catalogue/payment unit, memberships include their one billing connection, managed care includes basic hosting/enhanced recovery, and reserved engineering includes managed care; the cart prevents duplicate billing of the same output. Additional gateways, hardware, bespoke migration and larger units require a reviewed scope. No missing client integration is made live merely by explaining it here.
+
 ## Sender implementation
 
 Settings now includes encrypted, workspace-specific Sender credentials and a read-only account test. It calls only `GET https://api.sender.net/v2/groups?page=1&limit=1`. The endpoint is fixed, redirects are not followed, the response is bounded, and no returned group/contact information is exposed or imported. Errors do not reflect upstream account details or tokens. Restricted business-scoped team members cannot manage or test this workspace-wide account. Sender credentials cannot fall back to a shared deployment token.

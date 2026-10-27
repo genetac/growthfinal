@@ -3734,3 +3734,21 @@ export const billingObjectVersions=sqliteTable('billing_object_versions',{
 export const clientDeliveryReceipts=sqliteTable('client_delivery_receipts',{
   id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id').notNull(),manifestHash:text('manifest_hash').notNull(),stage:text('stage').notNull(),state:text('state').notNull(),artifactKey:text('artifact_key').notNull().default(''),detailsJson:text('details_json').notNull(),actor:text('actor').notNull(),createdAt:createdAt(),
 },table=>[index('client_delivery_business_idx').on(table.workspaceId,table.businessId,table.createdAt)]);
+
+/** Delivery state augments immutable intake/research records; it never replaces them. */
+export const deliveryProjects = sqliteTable('delivery_projects', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),projectKey:text('project_key').notNull(),
+  revision:integer('revision').notNull().default(0),settingsJson:text('settings_json').notNull().default('{}'),
+  portalVersion:integer('portal_version').notNull().default(1),portalRevoked:integer('portal_revoked',{mode:'boolean'}).notNull().default(false),
+  lastCommandId:text('last_command_id').notNull().default(''),createdAt:createdAt(),updatedAt:text('updated_at').notNull(),
+},t=>[uniqueIndex('delivery_project_workspace_key_idx').on(t.workspaceId,t.projectKey)]);
+export const deliveryProjectEvents = sqliteTable('delivery_project_events', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),projectKey:text('project_key').notNull(),
+  commandId:text('command_id').notNull(),commandHash:text('command_hash').notNull(),revision:integer('revision').notNull(),
+  eventType:text('event_type').notNull(),payloadJson:text('payload_json').notNull(),actor:text('actor').notNull(),createdAt:createdAt(),
+},t=>[uniqueIndex('delivery_event_command_idx').on(t.workspaceId,t.projectKey,t.commandId),index('delivery_event_project_idx').on(t.workspaceId,t.projectKey,t.revision)]);
+export const deliveryProjectGrants = sqliteTable('delivery_project_grants', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),projectKey:text('project_key').notNull(),
+  memberEmail:text('member_email').notNull(),capabilitiesJson:text('capabilities_json').notNull().default('[]'),expiresAt:text('expires_at'),
+  updatedBy:text('updated_by').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[uniqueIndex('delivery_grant_member_idx').on(t.workspaceId,t.projectKey,t.memberEmail),index('delivery_grant_workspace_member_idx').on(t.workspaceId,t.memberEmail)]);

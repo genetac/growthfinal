@@ -18,6 +18,20 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Delivery work desk and detailed module scopes — 27 October 2026
+
+Baseline: Site source `f758df9e9c16df134ac62ca50dd96636f372b1e1`, matching draft GitHub PR head `61ed10d6aa38f403acfedc3aa08c9260461a4351`, tree `60d4a539ba7fb28c69486f38b61dad0591fbdf06`.
+
+- Full recursive Node battery: **788 total, 786 passed, zero failed, two existing missing historical-fixture skips**. A final focused recheck of all ten project-operation tests passes after making module command hashes independent of later specification changes; replay retains its original immutable plan.
+- Controlled D1 operations cover automatic intake projection, exact-business evidence, request-scoped status privacy/expiry/rotation/revocation, explicit contact outcomes/reply resolution, no external effects, CAS concurrency, transactional rollback, idempotency, active-member/business-bound grants, expiry/revocation, date milestones and unknown metrics.
+- Scope checks render every one of the 61 modules in all five public explanations and the admin plan. All 16 partial areas have specific four-step completion/four-case acceptance plans. Tests verify included Core research and standard-store/membership/care overlap protection. The generated catalogue includes the full scope record and individual prices.
+- Schema conformance: **PASS, 2,199 columns** against the fresh immutable chain. Migration **0076** adds three project tables/indexes. Fresh-chain and controlled upgrade checks pass; existing SQL migrations and prior 0074 snapshot are unchanged. These tests are not a receipt of actual hosted migration history.
+- TypeScript: **PASS**. Client-kit integrity: **PASS**. Production Worker build: **PASS**, ESM default.fetch and 31 emitted RSC assets verified. Documentation: **PASS**, 38 Markdown files, 116 local links and 218 canonical test files. Internal review content markers are absent from browser JS. Source inventories are explicitly re-frozen for this operation.
+- Managed browser: actual `/welcome` delivery page, guided selection, detailed discovery, a partial local-SEO explanation and kit-coverage tab observed. A controlled **390px iframe** showed the actual welcome route and readable wrapped tabs/scope. This checks responsive CSS, not physical-device touch, swipe or assistive-technology certification.
+- The real `/admin` route retained its authentication gate. A temporary read-only bundle used the real admin components and synthetic D1-test fixture to inspect project cards, contacts/evidence, follow-up forms, the 61-module plan library and partial CRM work plan. Its writes were blocked. Authenticated admin interaction and live provider/customer delivery are **not newly browser-certified**. All temporary fixture assets are removed before packaging.
+
+The uploaded price review is stored only in administrator-authorized server state; compiled client assets are checked for its marker. €2,499 and 50/50 terms remain unchanged; no production price profile, customer request, provider, message, call or payment is activated by this implementation. API forms are specifications only, and external inbox coverage remains unknown. Missing client modules remain completion plans. The separate AI OS automation layer, 112 unexecuted planning scenarios, collector repairs, intended-host recovery, CI startup and live acceptance gates remain open. Site audience remains owner-private.
+
 ## Guided delivery, Broader kit and isolated previews — 26 October 2026
 
 Baseline: Site source `39a1806dcc32bdf27ac59d073ae8894715d9a1ce`, matching GitHub PR head `e788ee14321b30637e7c278988eb90b56f8f9f86`, tree `e97d02c92495bcead2f0633f3292f95a11c8b345`.

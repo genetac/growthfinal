@@ -1,7 +1,8 @@
 import {almaCapability,almaPresenceLabels,type AlmaPresence} from '@/lib/alma-kit-capabilities';
+import {coreServiceScopeIds} from '@/lib/module-delivery-scopes';
 import type {WelcomeOffer} from '@/lib/welcome-catalog';
 const kitPrice=(kit?:WelcomeOffer)=>new Intl.NumberFormat('en-IE',{style:'currency',currency:kit?.currency||'EUR',minimumFractionDigits:(kit?.amount??2499)%1?2:0,maximumFractionDigits:2}).format(kit?.amount??2499);
-export function KitInclusion({id,kit}:{id:string;kit?:WelcomeOffer}){const c=almaCapability(id);return ['in-kit','partial'].includes(c.presence)?<small className="ak-included">{c.presence==='partial'?'Existing foundation':'Existing module'} included in the {kitPrice(kit)} Broader kit{c.presence==='partial'?' · extensions scoped separately':''}.</small>:null;}
+export function KitInclusion({id,kit}:{id:string;kit?:WelcomeOffer}){const c=almaCapability(id);return ['in-kit','partial'].includes(c.presence)?<small className="ak-included">{c.presence==='partial'?'Existing foundation':'Existing module'} included in the {kitPrice(kit)} Broader kit{c.presence==='partial'?' · extensions scoped separately':''}.</small>:(kit?.solutionIds||coreServiceScopeIds).includes(id)?<small className="ak-included">The agreed {c.title.toLowerCase()} service is included in the {kitPrice(kit)} Broader kit project. Its exact deliverable and limits are confirmed in scope.</small>:null;}
 export function AlmaStatusBadge({id}:{id:string}){
  const c=almaCapability(id);
  return <span className={'ak-badge ak-'+c.presence}>{almaPresenceLabels[c.presence]}</span>;

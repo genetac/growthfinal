@@ -1781,6 +1781,49 @@ CREATE TABLE IF NOT EXISTS content_experiment_links (
 CREATE UNIQUE INDEX IF NOT EXISTS content_experiment_id_idx ON content_experiment_links (workspace_id, experiment_id);
 CREATE INDEX IF NOT EXISTS content_experiment_business_idx ON content_experiment_links (workspace_id, business_id, artifact_type, created_at);
 
+CREATE TABLE IF NOT EXISTS delivery_project_events (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	project_key text NOT NULL,
+	command_id text NOT NULL,
+	command_hash text NOT NULL,
+	revision integer NOT NULL,
+	event_type text NOT NULL,
+	payload_json text NOT NULL,
+	actor text NOT NULL,
+	created_at text NOT NULL
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS delivery_event_command_idx ON delivery_project_events (workspace_id,project_key,command_id);
+CREATE INDEX IF NOT EXISTS delivery_event_project_idx ON delivery_project_events (workspace_id,project_key,revision);
+CREATE TABLE IF NOT EXISTS delivery_project_grants (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	project_key text NOT NULL,
+	member_email text NOT NULL,
+	capabilities_json text DEFAULT '[]' NOT NULL,
+	expires_at text,
+	updated_by text NOT NULL,
+	updated_at text NOT NULL
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS delivery_grant_member_idx ON delivery_project_grants (workspace_id,project_key,member_email);
+CREATE INDEX IF NOT EXISTS delivery_grant_workspace_member_idx ON delivery_project_grants (workspace_id,member_email);
+CREATE TABLE IF NOT EXISTS delivery_projects (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	project_key text NOT NULL,
+	revision integer DEFAULT 0 NOT NULL,
+	settings_json text DEFAULT '{}' NOT NULL,
+	portal_version integer DEFAULT 1 NOT NULL,
+	portal_revoked integer DEFAULT false NOT NULL,
+	last_command_id text DEFAULT '' NOT NULL,
+	created_at text NOT NULL,
+	updated_at text NOT NULL
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS delivery_project_workspace_key_idx ON delivery_projects (workspace_id,project_key);
+
 `
   .replace(/\s+/g, " ")
   .trim();

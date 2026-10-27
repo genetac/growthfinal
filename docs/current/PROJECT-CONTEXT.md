@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 26 October 2026. Repository: **genetac/growthfinal**, private, `main`.
+Updated: 27 October 2026. Repository: **genetac/growthfinal**, private, `main`.
 
 ## Baseline and priorities
 
@@ -44,9 +44,25 @@ The chosen managed/custom voice approach, LT/EN content languages and GA4/GSC me
 
 A generic Lithuanian 10-page proposal/agreement and 30-day plan was created from the supplied accepted documents, with client names and private payment/contact data removed. Reproducible authoring source: `templates/client-service/build_template.py`; rendered DOCX/PDF deliverables are separate. The original client agreements remain authoritative for that client. Current module and contract checks are in `MODULE-EXPLORER-VERIFICATION.json` and the validation guide.
 
+## Delivery operations core and detailed scope audit — 27 October 2026
+
+**/admin?view=projects** is the default work desk. It projects existing order requests and confirmed research workspaces, with original contacts, immutable selections, status, tasks, manual contact outcomes and evidence. Records are not copied into a second intake pipeline. CRM/proposals remain available at **/admin?view=crm**. The overview refreshes while visible; an open project retains its unsaved fields until explicitly reloaded. Revision checks and stable command IDs protect concurrent writes and uncertain retries.
+
+The new `delivery_projects`, `delivery_project_events` and `delivery_project_grants` tables are introduced only by migration **0076_delivery_operations**. Existing SQL migrations and the prior 0074 snapshot remain unchanged. Events record actor/date and immutable payloads; writes use an atomic metadata revision/event batch. Narrow active-member project grants support viewing, contact logging and work management; they cannot bypass a subsequently confirmed business scope. Approval and workspace-wide commercial/reference access remain separately protected.
+
+Customer receipts may issue a request-specific, encrypted **/project** status capability when the existing encryption key is configured. It expires after 120 days and can be rotated/revoked. It exposes that request’s selections, stage, delivery dates, generic confirmed-business collection counts and explicitly approved updates. It excludes requester contacts, raw/private observations, internal plans, reminders and other clients. Matching names/domains alone never attach evidence. The Site remains owner-private, so its outer access policy still applies to any link.
+
+Evidence automatically appears from the confirmed business’s retained claims, with source/date/quality and unknown values. Deterministic reviews compute on load; an operator can preserve a dated review receipt and day-5/15/23/30 milestone. Start is the latest confirmed deposit/scope/inputs date; support follows final payment and warranty follows acceptance. Dates use the selected project time zone. These are operator-recorded agreement/receipt references, not payment or client-signature verification. A missed reply warning requires recorded inbound contact; the existing Gmail outreach adapter is send-only and complete inbox coverage stays unknown.
+
+The uploaded 27 October Business OS review is an administrator-only reference. Its €2,490/50-30-20 proposal, finite unit limits and assumed hours are explicitly separate from the current **€2,499/50-50** kit and accepted agreements. No price profile was activated. Public `module-delivery-scopes.ts` contains 61 finite proposed units with specific inputs, existing foundations, completion work, related services and acceptance checks. All 16 partial areas have individual four-step build and four-case verification plans. Discovery/keyword research now show their included delivered-service relationship rather than an outside-kit code classification. Standard units do not rewrite the signed 11-page/at-least-seven-content-unit Core agreement.
+
+All five welcome module explanations share the same scope record. The admin work desk and offers/backlog view expose full implementation plans; work items can be explicitly added as project tasks and module briefs snapshot the chosen specification version. Required prerequisites may be satisfied by compatible existing systems; conditional services are added only when needed. Standard store/membership/care bundles suppress duplicate catalogue/payment/hosting/recovery charges. Nine categories, all offer IDs, individual prices and 23 kit foundation IDs are retained. Previews remain opt-in and limited to the chosen module.
+
+API connection forms record a specification, field mapping, failure owner and secure credential reference only. Arbitrary API adapters/execution, scheduled external notifications, complete mailbox synchronization, client-specific missing modules and the broader AI OS orchestration layer remain unimplemented. All earlier collector/runtime/CI/live-provider/restore gates and the 112 not-run planning scenarios remain open. Current checks belong in [validation](VALIDATION.md).
+
 ## Current Broader kit review scope
 
-The latest user direction preserves all existing categories and navigation, adds restrained visual polish, and excludes the AI OS automation layer from this review. `lib/alma-kit-capabilities.ts` is the shared Alma-only coverage registry: all 61 existing areas are classified as seven in-kit source foundations, 16 partial areas, 19 not-in-kit areas, nine delivery services and ten outside this review. These are source classifications, never live deployment counts or completion percentages.
+The latest user direction preserves all existing categories and navigation, adds restrained visual polish, and excludes the AI OS automation layer from this review. `lib/alma-kit-capabilities.ts` is the shared Alma-only coverage registry: all 61 existing areas are classified as seven in-kit source foundations, 16 partial areas, 19 not-in-kit areas, 11 delivery services and eight outside this review. Discovery and keyword research are delivered Core services; they are separate from reusable client code. These are source classifications, never live deployment counts or completion percentages.
 
 Public module cards, the price list and the new **Kit coverage** detail show the same status, Node/PHP source limitations and remaining work. All existing categories and offer IDs remain. The latest user-requested Broader kit proposal changes only that default bundle price to €2,499; saved quotes, individual module prices, credentials and activation remain unchanged. A website cannot acquire inventory, fiscal POS, recurring memberships or a native app by selecting a catalog row.
 

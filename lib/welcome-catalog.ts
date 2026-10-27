@@ -1,9 +1,10 @@
+import {bundledModuleSolutions} from './module-delivery-scopes.ts';
 import {almaCatalogCoverage} from './alma-kit-capabilities.ts';
 import { solutions, compileSolutionScope, industryStarters } from './solution-catalog.ts';
 import { backboneModules } from './client-backbone.ts';
 import {modulePriceProposals} from './module-pricing.ts';
 import {quoteMoney} from './price-display.ts';
-export const welcomeCatalogVersion = '2026-10-26.4';
+export const welcomeCatalogVersion = '2026-10-27.5';
 export const welcomeStages = [{ id: 'discover', number: '01', title: 'Understand', subtitle: 'Research & a clear direction', groups: ['visibility'] }, { id: 'build', number: '02', title: 'Build', subtitle: 'Your website & customer experience', groups: ['website'] }, { id: 'connect', number: '03', title: 'Connect', subtitle: 'Less manual work, better service', groups: ['sales', 'messaging', 'commerce', 'members', 'team', 'automation'] }, { id: 'care', number: '04', title: 'Improve', subtitle: 'Security, support & measurement', groups: ['care'] }] as const;
 export type WelcomeOffer = {
     key: string;
@@ -34,7 +35,7 @@ export function welcomeServiceCode(key: string) { if (!welcomeProposalOffers.som
     throw Error('Unknown service offer.'); return 'service.welcome-' + key; }
 export function welcomePrice(offer: WelcomeOffer) { return offer.amount === null ? 'Personal quote' : `${offer.priceType === 'from' ? 'From ' : ''}${quoteMoney(offer.amount, offer.currency)}${offer.cadence === 'monthly' ? ' / month' : ''}`; }
 /** Existing complete foundations are not charged again; partial areas retain separately scoped extensions. */
-export function welcomeCoveredSolutions(offer:WelcomeOffer){return [...new Set([...offer.solutionIds,...(offer.includedFoundationIds||[]).filter(id=>almaCatalogCoverage.find(c=>c.id===id)?.presence==='in-kit')])];}
+export function welcomeCoveredSolutions(offer:WelcomeOffer){const covered=new Set<string>();function add(id:string){if(covered.has(id))return;covered.add(id);for(const child of bundledModuleSolutions[id]||[])add(child);}for(const id of [...offer.solutionIds,...(offer.includedFoundationIds||[]).filter(id=>almaCatalogCoverage.find(c=>c.id===id)?.presence==='in-kit')])add(id);return [...covered];}
 export function validateWelcomeCart(value: unknown, offers: WelcomeOffer[]) { if (!Array.isArray(value) || !value.length || value.length > 12 || value.some(id => typeof id !== 'string'))
     throw Error('Choose between one and twelve services or plans.'); const keys = [...new Set(value as string[])]; if (keys.length !== value.length)
     throw Error('Remove duplicate selections.'); const selected = keys.map(key => offers.find(o => o.key === key && o.enabled)); if (selected.some(o => !o))
@@ -46,14 +47,14 @@ export function validateWelcomeCart(value: unknown, offers: WelcomeOffer[]) { if
     } compileSolutionScope([...new Set(rows.flatMap(o=>o.solutionIds))]); return rows; }
 export function toggleWelcomeCart(current: string[], key: string, offers: WelcomeOffer[]) { if (current.includes(key))
     return current.filter(k => k !== key); const offer = offers.find(o => o.key === key && o.enabled); if (!offer)
-    throw Error('This service needs an availability review.'); const overlap = current.filter(k => offers.find(o => o.key === k) && welcomeCoveredSolutions(offers.find(o => o.key === k)!).some(id => welcomeCoveredSolutions(offer).includes(id))); if (overlap.length && !offer.bundle)
+    throw Error('This service needs an availability review.'); const overlap = current.filter(k => offers.find(o => o.key === k) && welcomeCoveredSolutions(offers.find(o => o.key === k)!).some(id => welcomeCoveredSolutions(offer).includes(id))); if (overlap.length && !offer.bundle && !overlap.every(k=>welcomeCoveredSolutions(offers.find(o=>o.key===k)!).every(id=>welcomeCoveredSolutions(offer).includes(id))))
     throw Error('This service is already included in your selected plan.'); const next = [...current.filter(k => !overlap.includes(k)), key]; validateWelcomeCart(next, offers); return next; }
 export function recommendedWelcomeCart(category: string, offers: WelcomeOffer[]) { const starter = industryStarters.find(s => s.match.test(category)), keys: string[] = [], covered = new Set<string>(); for (const key of ['plan-discover', 'plan-build', 'transactional-email', 'plan-care', ...(starter?.ids || [])]) {
     const offer = offers.find(o => o.key === key && o.enabled && o.availability === 'review-first');
-    if (!offer || offer.solutionIds.some(id => covered.has(id)) || keys.length >= 12)
+    if (!offer || welcomeCoveredSolutions(offer).some(id => covered.has(id)) || keys.length >= 12)
         continue;
     keys.push(key);
-    offer.solutionIds.forEach(id => covered.add(id));
+    welcomeCoveredSolutions(offer).forEach(id => covered.add(id));
 } if (keys.length)
     validateWelcomeCart(keys, offers); return keys; }
 export function welcomeEstimate(rows: WelcomeOffer[]) { return [...new Set(rows.map(o => o.currency))].flatMap(currency => (['one-time', 'monthly'] as const).map(cadence => { const part = rows.filter(o => o.currency === currency && o.cadence === cadence); return { currency, cadence, amount: Math.round(part.reduce((n, o) => n + (o.amount || 0), 0) * 100) / 100, quoted: part.filter(o => o.amount === null).length, count: part.length }; }).filter(r => r.count)); }

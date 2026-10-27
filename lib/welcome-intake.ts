@@ -1,3 +1,4 @@
+import {issueProjectStatusToken} from './project-operations';
 import {almaReviewReference} from './alma-review-reference';
 import {normalizeModuleChoices} from './module-presentation';
 import { env } from 'cloudflare:workers';
@@ -69,7 +70,7 @@ async function welcomeReceipt(row: typeof agencyOrderRequests.$inferSelect, resu
     const expiresAt = Date.parse(row.submittedAt) + 86400000;
     if (plan?.archiveRequested && expiresAt > Date.now() && env.BUCKET && runtimeValue('GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY'))
         uploadTicket = await encryptCredential(JSON.stringify({ kind: 'welcome-upload-v1', workspaceId: row.workspaceId, portalId: row.portalId, requestId: row.id, expiresAt }));
-    return { ...result, roadmap: plan.roadmap, estimate: plan.estimate, uploadTicket, uploadAvailable: Boolean(uploadTicket), terms:plan.terms||previousWelcomeTerms,paymentSchedule:plan.paymentSchedule||[], notification:'agency-inbox', externalNotificationSent: false };
+    return { ...result, projectStatusToken:await issueProjectStatusToken(row.workspaceId,row.id), roadmap: plan.roadmap, estimate: plan.estimate, uploadTicket, uploadAvailable: Boolean(uploadTicket), terms:plan.terms||previousWelcomeTerms,paymentSchedule:plan.paymentSchedule||[], notification:'agency-inbox', externalNotificationSent: false };
 }
 export async function registerWelcomeProject(input: Record<string, unknown>) {
     if (input.archiveRequested === true && input.archiveConsent !== true)

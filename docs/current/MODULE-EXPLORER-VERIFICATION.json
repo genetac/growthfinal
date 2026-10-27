@@ -338,5 +338,93 @@
     "aiOsAutomationIncluded": false,
     "liveProvidersExecuted": false,
     "productionOffersActivated": false
+  },
+  "deliveryOperationsAndScopeFollowup": {
+    "date": "2026-10-27",
+    "baseline": {
+      "siteSource": "f758df9e9c16df134ac62ca50dd96636f372b1e1",
+      "githubPrHead": "61ed10d6aa38f403acfedc3aa08c9260461a4351",
+      "tree": "60d4a539ba7fb28c69486f38b61dad0591fbdf06"
+    },
+    "implemented": [
+      "existing-intake multi-project desk",
+      "contacts, explicit reply warnings and tasks",
+      "confirmed-business evidence summaries and deterministic reviews",
+      "narrow active-member project grants",
+      "request-specific expiring revocable customer status",
+      "versioned module briefs and nonexecuting API specifications",
+      "61 shared finite module explanations, with 16 curated partial completion plans",
+      "full admin module plan library and explicit work-item tasks",
+      "Core research delivered-service classification and bundled-output charge protection"
+    ],
+    "preserved": {
+      "kitEUR": 2499,
+      "paymentPercent": [
+        50,
+        50
+      ],
+      "foundationIds": 23,
+      "categories": 9,
+      "modules": 61,
+      "priorSqlMigrationsChanged": false,
+      "aiOsEnabled": false,
+      "audience": "owner-private"
+    },
+    "checks": {
+      "fullNode": {
+        "tests": 788,
+        "pass": 786,
+        "fail": 0,
+        "skip": 2
+      },
+      "finalFocusedProjectOperations": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0
+      },
+      "schema": {
+        "status": "PASS",
+        "columns": 2199
+      },
+      "typecheck": "PASS",
+      "workerBuild": {
+        "status": "PASS",
+        "rscAssets": 31,
+        "entrypoint": "ESM Worker default.fetch"
+      },
+      "documentation": {
+        "status": "PASS",
+        "markdownFiles": 38,
+        "localLinks": 116,
+        "canonicalTestFiles": 218
+      },
+      "clientPrivateReviewMarkers": "absent"
+    },
+    "browser": {
+      "realWelcome": "delivery, category selection, expanded discovery and partial local SEO, kit coverage observed",
+      "mobile": "actual welcome route in controlled 390px iframe; readable wrapped tabs and scope",
+      "admin": "read-only synthetic fixture with real components; actual route authentication preserved",
+      "physicalDeviceTouch": "not verified",
+      "authenticatedAdminWrites": "not verified",
+      "temporaryFixtures": "removed before publication"
+    },
+    "notExecuted": [
+      "production price activation",
+      "real customer intake",
+      "external message/call/payment",
+      "provider acceptance",
+      "arbitrary API execution",
+      "complete inbox synchronization",
+      "broader AI OS orchestration",
+      "112 proposed stress scenarios"
+    ],
+    "logSha256": {
+      "work/validation/operations-full-suite.log": "e1c5384fb857eaecf43d4b52ea4894817afe10b7c87a214350aefe9b328b6f65",
+      "work/validation/operations-core-final.log": "ec41b03903026d4a780241d7bdef68a390ebc148f546e78e50094694c9c9c814",
+      "work/validation/operations-scope.log": "9d1ba24c8ed43ddadb2bd5418c5da354aaf41143204e7cb6623ad9eb58ff64fd",
+      "work/validation/operations-schema.log": "57fd5e3028deb60bf739bb31b558bb7f31390854ea059dfadd44553157738a58",
+      "work/validation/operations-typecheck.log": "257eabdf5cc5af9110518d11247a45ee9531dce3f9a99a3fa9740beda80c5136",
+      "work/validation/operations-build.log": "061d76b084236bd105e298bd01bd9d85ba9be1ef4d232b8f98368bfc25cd8f8a"
+    }
   }
 }

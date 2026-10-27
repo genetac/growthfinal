@@ -20,10 +20,10 @@ export function presentationFor(key:string){
  if(key==='restaurant-menu')preview='menu';
  if(key==='pickup-delivery')preview='pickup';
  if(key==='customer-portal')preview='account';
- if(key==='loyalty')preview='loyalty';if(['crm','customer-retention'].includes(key))preview='customers';if(['email-marketing','sms-marketing'].includes(key))preview='crm';
+ if(key==='loyalty')preview='loyalty';if(['crm','customer-retention'].includes(key))preview='customers';if(key==='email-marketing')preview='crm';
  if(['content-program','multilingual'].includes(key))preview='articles';
- if(['analytics','monitoring','local-seo','keyword-research','public-research'].includes(key))preview='measurement';
- if(['voice-receptionist','web-chat','back-office-ai','campaign-ai','workflow-automation','human-handoff'].includes(key))preview='voice';
+ if(key==='analytics')preview='measurement';
+ if(key==='voice-receptionist')preview='voice';
  const actual=['account','loyalty','customers','crm','orders','kitchen','booking','menu','pickup','editor'].includes(preview);
  return {...s,preview,label:actual?'Actual client UI · isolated sample data':preview==='site'?'Actual website design · read-only':preview==='articles'?'Content examples · Lithuanian & English':preview==='measurement'?'Measurement walkthrough · no account connected':preview==='voice'?'Integration approaches · not connected':'Implementation path · individual scope review',route:preview==='editor'?'Visual editor':preview==='booking'?'Table request + selected dishes':preview==='menu'?'Phone menu categories':preview==='pickup'?'Pickup checkout':preview==='account'?'/mano':actual?'Selected module only':preview==='articles'?'/straipsniai':'',boundary:actual?'Components from the existing client project. Sample edits stay in this isolated frame; real accounts, payments and messages are disabled.':'An explanatory reference, not an active integration, published article or measured business result.'};
 }

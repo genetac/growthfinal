@@ -1,3 +1,5 @@
+import {moduleDeliveryScopes,moduleDeliveryScope,bundledModuleSolutions} from '../lib/module-delivery-scopes.ts';
+import {solutions} from '../lib/solution-catalog.ts';
 import './helpers/alias-loader.mjs';
 import {registerHooks,createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
@@ -7,7 +9,7 @@ import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {welcomeProposalOffers,validateWelcomeCart,toggleWelcomeCart} from '../lib/welcome-catalog.ts';
+import {welcomeProposalOffers,validateWelcomeCart,toggleWelcomeCart,welcomeCoveredSolutions,recommendedWelcomeCart} from '../lib/welcome-catalog.ts';
 import {selectedDemoScreen,demoMode} from '../presentation-demos/screens.mjs';
 const reactUrl=pathToFileURL(createRequire(import.meta.url).resolve('react')).href;
 registerHooks({
@@ -17,6 +19,7 @@ registerHooks({
 const {WelcomeExperience}=await import('../app/welcome/welcome-experience.tsx');
 const {DeliveryTerms}=await import('../app/welcome/delivery-terms.tsx');
 const {ModuleExplorer}=await import('../app/welcome/module-explorer.tsx');
+const {ModuleScopeExplanation}=await import('../app/welcome/module-scope-explanation.tsx');
 const {KitInclusion}=await import('../app/welcome/alma-kit-status.tsx');
 const partner=welcomeProposalOffers.find(o=>o.key==='plan-partner');
 const render=(Component,props)=>renderToStaticMarkup(React.createElement(Component,props));
@@ -54,4 +57,22 @@ test('module preview screens cannot switch booking into pickup or expose the adm
 test('a selected module starts with guidance and mounts no preview until requested',()=>{
  const html=render(ModuleExplorer,{offers:welcomeProposalOffers,chosen:[],selectedKey:'loyalty',onSelect:()=>{},onToggle:()=>{},disabled:false,choices:{voicePath:'managed',articleLanguages:['lt'],measurement:['ga4']},onChoices:()=>{}});
  assert.match(html,/DECIDE WHAT FITS BEFORE ADDING IT/);assert.match(html,/Preview this module/);assert.doesNotMatch(html,/<iframe/);
+});
+
+test('every module has finite inputs, completion work and traceable related services',()=>{
+ assert.equal(moduleDeliveryScopes.length,61);assert.equal(new Set(moduleDeliveryScopes.map(s=>s.id)).size,61);
+ for(const s of moduleDeliveryScopes){assert.ok(s.inputs.length>=3,s.id);assert.ok(s.willImplement.length>=4,s.id);assert.ok(s.checks.length>=3,s.id);assert.ok(s.existing.length>=2,s.id);assert.ok(s.scopeUnit.length>30,s.id);assert.ok(s.beyondUnit.length>20,s.id);assert.equal(new Set(s.relatedServices.map(r=>r.id)).size,s.relatedServices.length,s.id);for(const r of s.relatedServices){assert.ok(solutions.some(x=>x.id===r.id),r.id);assert.notEqual(r.id,s.id);assert.ok(r.when&&r.reason);}}
+ const partial=moduleDeliveryScopes.filter(s=>s.coverage.presence==='partial');assert.equal(partial.length,16);
+ for(const s of partial){assert.equal(s.willImplement.length,4,s.id);assert.equal(s.checks.length,4,s.id);assert.ok(s.relatedServices.length>=2,s.id);assert.match(s.completeWhen,/dependencies are satisfied/);}
+});
+test('all five module explanations and admin plans expose scope without mounting a preview',()=>{
+ for(const s of moduleDeliveryScopes){for(const view of ['guide','preview','connections','coverage','acceptance','admin']){const html=render(ModuleScopeExplanation,{id:s.id,view,kit:partner,offers:welcomeProposalOffers,chosen:[partner]});assert.doesNotMatch(html,/<iframe|Alma\s*Chaab|1\$k|sourceSha256/);if(['guide','connections','coverage','admin'].includes(view))assert.ok(html.includes(render('p',{children:s.scopeUnit}).slice(3,-4)),s.id+':'+view);if(s.coverage.presence==='partial'&&view==='coverage'){assert.match(html,/Existing foundation included in the €2,499 Broader kit/);assert.match(html,/What we will add or finish/);assert.match(html,/Limits, extra work/);}}}
+});
+test('discovery is an included Core delivery service with dated research limits',()=>{
+ const s=moduleDeliveryScope('public-research');assert.equal(s.coverage.presence,'service');const html=render(ModuleScopeExplanation,{id:s.id,view:'guide',kit:partner});assert.match(html,/five observed competitor profiles/);assert.match(html,/source links, observation dates and explicit unknowns/);assert.doesNotMatch(html,/Outside kit scope|Owner-approved scope<|Access to the selected existing systems/);assert.match(render(KitInclusion,{id:s.id,kit:partner}),/service is included in the €2,499 Broader kit/);
+});
+test('standard store, membership and care units cannot charge their bundled outputs twice',()=>{
+ for(const [parent,children] of Object.entries(bundledModuleSolutions)){const offer=welcomeProposalOffers.find(o=>o.key===parent);for(const child of children){assert.ok(welcomeCoveredSolutions(offer).includes(child));assert.throws(()=>validateWelcomeCart([parent,child],welcomeProposalOffers),/more than one/);assert.deepEqual(toggleWelcomeCart([child],parent,welcomeProposalOffers),[parent]);assert.throws(()=>toggleWelcomeCart([parent],child,welcomeProposalOffers),/already included/);}}
+ assert.throws(()=>toggleWelcomeCart(['plan-partner'],'restaurant-menu',welcomeProposalOffers),/already included/);
+ for(const category of ['restaurant','gym','service business'])assert.ok(recommendedWelcomeCart(category,welcomeProposalOffers).length>0);
 });

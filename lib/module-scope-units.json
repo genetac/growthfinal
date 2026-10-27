@@ -1,0 +1,368 @@
+[
+  {
+    "id": "public-research",
+    "unit": "One business, one area, up to five competitor profiles, dated evidence and a two-page action brief.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Additional areas, manual investigations, repeated research or licensed metrics."
+  },
+  {
+    "id": "local-seo",
+    "unit": "One authorised business profile: review, agreed field updates and local-page checklist.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Multiple locations, reinstatement disputes or ongoing profile operation."
+  },
+  {
+    "id": "keyword-research",
+    "unit": "Up to 100 phrases in one language and market, intent groups and a page map; missing metrics remain unknown.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Fresh volume/CPC data, extra markets or ongoing rank monitoring."
+  },
+  {
+    "id": "content-program",
+    "unit": "One four-week calendar and two reviewed articles of up to 800 words from approved business facts.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Further articles, interviews, regulated-topic expertise or monthly production."
+  },
+  {
+    "id": "reputation",
+    "unit": "One review-request workflow with three approved templates and suppression rules.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Ongoing response writing, multiple channels or reputation dispute handling."
+  },
+  {
+    "id": "advertising",
+    "unit": "One advertising account, one campaign, two ad groups and one launch check.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Ad spend, ongoing optimisation, creative production or additional platforms."
+  },
+  {
+    "id": "citations",
+    "unit": "Audit ten relevant directory entries and prepare up to five owner-approved submissions.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Paid listings, editorial placements, guaranteed links or continuing outreach."
+  },
+  {
+    "id": "website",
+    "unit": "Existing design system adapted to one brand, up to five pages, one language and supplied content.",
+    "reviewRelation": "Included",
+    "beyondUnit": "Unique design system, substantial migration or additional page types; Core allows eight pages."
+  },
+  {
+    "id": "visual-editor",
+    "unit": "Existing visual editor, approved blocks, preview and publication controls.",
+    "reviewRelation": "Included",
+    "beyondUnit": "New editor features, arbitrary third-party site editing or new component development."
+  },
+  {
+    "id": "multilingual",
+    "unit": "One additional language for up to eight existing pages, supplied translations and language-routing QA.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Translation writing, specialist translation, additional locales or larger catalogues."
+  },
+  {
+    "id": "accessibility",
+    "unit": "A defined remediation batch on up to five page templates: keyboard, labels, focus and contrast.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Full conformance audit, certification, legal assurance or extensive custom components."
+  },
+  {
+    "id": "online-intake",
+    "unit": "Two standard forms, up to ten fields each, validation and email/database routing.",
+    "reviewRelation": "Included",
+    "beyondUnit": "Extra forms, conditional branching, sensitive-document intake or custom routing."
+  },
+  {
+    "id": "customer-portal",
+    "unit": "Existing sign-in/recovery and one portal view restricted to the customer's own requests.",
+    "reviewRelation": "Included",
+    "beyondUnit": "SSO, bespoke account lifecycles, new role models or additional portal features."
+  },
+  {
+    "id": "crm",
+    "unit": "One sales pipeline, five stages, standard contact history and one clean CSV of up to 500 contacts.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Complex lead scoring, multiple pipelines, custom permissions or major data cleanup."
+  },
+  {
+    "id": "quotes",
+    "unit": "One quote template and an approval/decline link with a timestamped decision.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Complex pricing, line-item negotiation, legal signature or multiple approval chains."
+  },
+  {
+    "id": "esign",
+    "unit": "One document template and one supported e-sign provider workflow with status/audit references.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Qualified-signature requirements, legal drafting or additional providers."
+  },
+  {
+    "id": "payments",
+    "unit": "One supported hosted payment provider, one currency, success/failure/refund and webhook checks.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Custom payment processing, subscriptions beyond an agreed preset or extra providers."
+  },
+  {
+    "id": "invoicing",
+    "unit": "One supported invoicing provider, invoice/status sync and two reminder rules.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "A new statutory invoicing engine, country-specific tax logic or multi-entity accounting."
+  },
+  {
+    "id": "transactional-email",
+    "unit": "One sender domain and up to three transactional email templates with delivery checks.",
+    "reviewRelation": "Included",
+    "beyondUnit": "Additional domains, reputation repair, campaign operation or provider usage."
+  },
+  {
+    "id": "email-marketing",
+    "unit": "One email provider, two segments and two event-triggered journeys using approved templates.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Continuous campaign management, additional journeys, list acquisition or provider fees."
+  },
+  {
+    "id": "sms-marketing",
+    "unit": "One SMS provider, two reminder triggers and opt-out handling where supported.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Messaging fees, sender approval delays, marketing strategy or extra countries."
+  },
+  {
+    "id": "whatsapp",
+    "unit": "One supported WhatsApp Business account, up to three templates and a human handoff path.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Provider approval, messaging charges, additional accounts or unsupported flows."
+  },
+  {
+    "id": "web-chat",
+    "unit": "Existing chat component, one approved knowledge set of up to 50 pages and 30 evaluation cases.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "New agent platform, autonomous spending, additional tools, model fees or more languages."
+  },
+  {
+    "id": "voice-receptionist",
+    "unit": "Supported telephony/voice stack, one number, one language, two call flows and 30 staged tests.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Custom speech engine, emergency handling, regulated advice, international rollout or call charges."
+  },
+  {
+    "id": "back-office-ai",
+    "unit": "Existing assistant, one business data source, three bounded tools, approval controls and 30 tests.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Open-ended employee replacement, new AI infrastructure or autonomous high-impact actions."
+  },
+  {
+    "id": "campaign-ai",
+    "unit": "Draft copy/assets and campaign proposals for one channel using an existing builder.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Autonomous publishing or spend control; advertising operation and usage are separate."
+  },
+  {
+    "id": "human-handoff",
+    "unit": "One support inbox, two queues and a documented human handoff state.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Contact-centre features, extra channels, guaranteed response coverage or ongoing staffing."
+  },
+  {
+    "id": "ai-budgets",
+    "unit": "One provider budget, per-tenant quotas, usage records and tested stop rules.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "A universal billing platform, new provider adapters or predictive optimisation."
+  },
+  {
+    "id": "product-catalog",
+    "unit": "One catalogue, up to 50 supplied items, eight categories and one clean CSV import.",
+    "reviewRelation": "Included",
+    "beyondUnit": "Variants, large imports, customer-specific prices or multiple catalogues."
+  },
+  {
+    "id": "ecommerce",
+    "unit": "Supported store preset: up to 50 items, one payment provider and basic fulfilment status.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Complex shipping/tax, marketplaces, subscriptions or multi-warehouse commerce."
+  },
+  {
+    "id": "point-of-sale",
+    "unit": "Integrate one supported POS account/location, documented item and order mappings and reconciliation sample.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "New fiscal POS, hardware, offline synchronisation, certification or custom payment terminals."
+  },
+  {
+    "id": "inventory",
+    "unit": "One warehouse, up to 500 SKUs, receipts/issues and one purchase-order flow in an existing module.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Lots/serials, landed cost, multiple warehouses or advanced stock forecasting."
+  },
+  {
+    "id": "restaurant-menu",
+    "unit": "Hospitality preset: up to 50 supplied dishes, eight categories and owner-maintained dietary fields.",
+    "reviewRelation": "Preset",
+    "beyondUnit": "Dietary verification, legal certification, new allergen logic or another catalogue."
+  },
+  {
+    "id": "pickup-delivery",
+    "unit": "One staff queue, one workflow of up to five states and one customer status view.",
+    "reviewRelation": "Included",
+    "beyondUnit": "Dispatch optimisation, couriers, multiple branches or new workflow states outside the preset."
+  },
+  {
+    "id": "table-reservations",
+    "unit": "One reservation-request form with staff accept/decline and notification.",
+    "reviewRelation": "Preset",
+    "beyondUnit": "Guaranteed live availability, table allocation, deposits or double-booking prevention."
+  },
+  {
+    "id": "appointments",
+    "unit": "One supported availability/calendar connector for up to three staff calendars.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "New scheduling engine, complex resources, two-way conflict repair or multi-location rules."
+  },
+  {
+    "id": "classes",
+    "unit": "One class timetable, up to ten class types, capacity and standard booking/cancellation rules.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Complex memberships, coach compensation, multiple venues or custom mobile features."
+  },
+  {
+    "id": "field-service",
+    "unit": "Existing job board, one estimate-to-job flow and manual assignment for up to ten field staff.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Fleet telematics, automated route planning, offline driver app or transport compliance."
+  },
+  {
+    "id": "memberships",
+    "unit": "One membership plan family, one supported billing provider and standard failed-payment states.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Custom proration, multi-country tax, complex entitlements or additional billing providers."
+  },
+  {
+    "id": "check-in",
+    "unit": "One location and an existing browser/QR check-in flow with an audit event.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Physical gates, facial biometrics, offline hardware or additional locations."
+  },
+  {
+    "id": "door-access",
+    "unit": "One supported access-control vendor, one site and entitlement sync after vendor review.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Hardware, safety certification, building works or a new physical security controller."
+  },
+  {
+    "id": "member-mobile",
+    "unit": "Existing cross-platform app shell, one brand, up to six standard screens and one backend.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Custom native product, new backend, offline-first behaviour or app-store acceptance guarantees."
+  },
+  {
+    "id": "loyalty",
+    "unit": "One existing earn rule, one redemption rule and a recorded adjustment history.",
+    "reviewRelation": "Preset",
+    "beyondUnit": "Multiple reward tiers, cash-equivalent balances, complex referrals or fraud operations."
+  },
+  {
+    "id": "staff-planning",
+    "unit": "One team of up to 20 staff: shifts, recorded hours, one approval and CSV export.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Legal wage calculations, biometric attendance, complex union rules or multiple payroll jurisdictions."
+  },
+  {
+    "id": "staff-onboarding",
+    "unit": "One onboarding checklist, up to five document types and role-restricted staff records.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Full HRIS, sensitive case management, large migration or automatic employment-law decisions."
+  },
+  {
+    "id": "payroll",
+    "unit": "One payroll provider/jurisdiction: approved timesheet export and payslip import/access checks.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Gross-to-net calculation, tax filing, legal payroll responsibility or multiple countries."
+  },
+  {
+    "id": "accounting",
+    "unit": "One accounting provider and legal entity, agreed account mappings and a sample reconciliation.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "A new general ledger, statutory reporting, historical repair or multi-entity consolidation."
+  },
+  {
+    "id": "expenses",
+    "unit": "One expense/purchase request flow, two approval levels and an export.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Bank execution, complex procurement, audit opinion or multiple entities."
+  },
+  {
+    "id": "migration",
+    "unit": "One clean source, two tables, up to 5000 rows, mapping, dry run and reconciled import.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Deduplication research, damaged data, scanned-document extraction or downtime-critical cutover."
+  },
+  {
+    "id": "workflow-automation",
+    "unit": "One supported system pair and two event actions with retry, duplicate protection and failure logging.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Unsupported connectors, complex bidirectional sync or unlimited workflow operation."
+  },
+  {
+    "id": "analytics",
+    "unit": "One standard dashboard, up to five metrics and three agreed conversion events.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Causal attribution, cross-device identity, data warehouse design or bespoke analytics."
+  },
+  {
+    "id": "customer-retention",
+    "unit": "Three additional deterministic segments/retention rules on already available data.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "New messaging channels, source cleanup or workflows already charged under another module."
+  },
+  {
+    "id": "data-sync",
+    "unit": "Two existing sources, scheduled one-way sync and one standard report model.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Streaming platform, arbitrary two-way replication or a custom enterprise data warehouse."
+  },
+  {
+    "id": "hosting",
+    "unit": "Managed basic hosting within an agreed resource allowance, daily backup with seven-day retention and health alerts.",
+    "reviewRelation": "Monthly",
+    "beyondUnit": "Domain purchase/renewal, heavy resources, content changes or high-availability infrastructure."
+  },
+  {
+    "id": "backups",
+    "unit": "Enhanced backup policy: 30-day retention and one scheduled restore exercise per quarter.",
+    "reviewRelation": "Monthly",
+    "beyondUnit": "Large storage, long-term archive, stronger recovery objectives or repeated client-caused restores."
+  },
+  {
+    "id": "access-security",
+    "unit": "Review/remediate up to three roles, secrets configuration and one security checklist.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Penetration testing, certification, SSO or new authorisation architecture; baseline security is already included."
+  },
+  {
+    "id": "payment-security",
+    "unit": "One existing payment flow: duplicate/refund checks, provider-event audit and one settlement sample.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "PCI certification, legal compliance guarantee, chargeback staffing or a new ledger."
+  },
+  {
+    "id": "consent",
+    "unit": "Configure one approved retention schedule and preference flow plus a deletion/export exercise.",
+    "reviewRelation": "Partial",
+    "beyondUnit": "Legal drafting, legal-basis decisions or a complete multi-country compliance programme."
+  },
+  {
+    "id": "monitoring",
+    "unit": "Managed care including CARE01/02, updates and up to 45 minutes total human attention per month.",
+    "reviewRelation": "Monthly",
+    "beyondUnit": "24/7 cover, guaranteed resolution times, major feature work or uncapped change requests."
+  },
+  {
+    "id": "training",
+    "unit": "One remote session of up to 60 minutes, recording/guide and one owner handover.",
+    "reviewRelation": "Included",
+    "beyondUnit": "Repeat sessions, on-site visits, multiple departments or continuing staff training."
+  },
+  {
+    "id": "engineering-support",
+    "unit": "CARE06 plus up to four reserved engineering hours per month; pre-approved tasks and no rollover.",
+    "reviewRelation": "Monthly",
+    "beyondUnit": "A dedicated employee, unlimited support, 24/7 cover or uncapped development."
+  }
+]
