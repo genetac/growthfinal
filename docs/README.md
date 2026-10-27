@@ -13,6 +13,7 @@ Read [project context](current/PROJECT-CONTEXT.md) first, then select the releva
 
 ## Implemented product and retained reviews
 
+- [Module journey audit and per-module completion roadmap](current/MODULE-AUDIT.md), [structured audit ledger](current/MODULE-AUDIT.json)
 - [rc40.7 solutions and connection boundaries](current/ALL-IN-ONE-IMPLEMENTATION.md), [generated solutions catalog](current/ALL-IN-ONE-CATALOG.md)
 - [Client plans, service requests and export behavior](current/CLIENT-PLAN-RELEASE.md)
 - [Current Node/PHP client baseline and delivery choices](current/CLIENT-RUNTIME-RC15-2026-10-23.md)

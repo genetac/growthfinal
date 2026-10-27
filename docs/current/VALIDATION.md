@@ -18,6 +18,19 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Module journey audit and navigation — 27 October 2026
+
+Baseline: Site source `9bc53ea9c4156cfb2e4812a1b1aa96a7489f8c7d`, matching GitHub draft PR source `87e42a49321da3068aec30ce3566b53d2baff6f0`, tree `d79961b76604c0e64a2dff45c5aee33892c80536`. An isolated checkout recovered the published source after the local workspace resumed at an older checkpoint; the prior checkout was preserved.
+
+- Full recursive Node battery: **794 total, 792 passed, zero failed, two existing historical-fixture skips**. Focused module audit/presentation/project-operation checks: **25 passed**. The final audit hash recheck also passes (four tests).
+- All **61 modules and 305 stage assessments/tickets** are represented. Tests check unique module workflows, truthful preview classification, 43 generic-guide findings, three unevidenced presets, acyclic ticket prerequisites and reference-only AI OS work. All 61 admin audit views and five public explanation views render in controlled server tests. These are not 305 executed client/provider tests.
+- Audit generator verifies **51 repository entry hashes and 71 Node/PHP kit entry hashes** against the pinned archives without executing client code. Entry indexing is bounded and does not certify exhaustive code coverage or security. The source/kits, existing tables/migrations, prices and accepted terms are unchanged.
+- Actual managed-browser `/welcome` checks: direct research-module link opens/focuses its heading; a filtered research → analytics scope link clears search, changes category, focuses the new heading and positions it at **105px**. Same-category keyword navigation, back/forward module/tab restoration and End-key tab selection pass. Proposed workflow cards are readable in a **controlled 390px iframe** on the actual route. This is not physical touch/swipe or assistive-technology certification.
+- A temporary static fixture uses the actual admin module-library components without workspace records, API requests or writes. The five-stage audit, source/roadmap details and mobile-app preset warning are visible; selecting a new module focuses its heading. It does not certify authenticated admin writes. Temporary assets are removed before packaging.
+- Documentation graph: **PASS**, 39 Markdown files, 123 local links and 219 canonical test files. Final TypeScript check: **PASS**. Production Worker build: **PASS**, ESM default.fetch and 31 emitted RSC assets verified. Source inventories are re-frozen for this intentional change.
+
+The [generated audit](MODULE-AUDIT.md) and [JSON ledger](MODULE-AUDIT.json) distinguish existing source, samples, planned work, defined checks and live acceptance. The broader first-page redesign, shared contract projection, missing adapters and evidence-backed check ledger remain planned. Gated campaign push durability, marketing suppression, intended-host schedules, client runtime gaps, restore and provider acceptance remain open. General AI OS/orchestration remains reference-only; all 112 separate OS planning scenarios remain not-run. No price profile, provider, real customer intake, message, call, payment or audience expansion was activated.
+
 ## Delivery work desk and detailed module scopes — 27 October 2026
 
 Baseline: Site source `f758df9e9c16df134ac62ca50dd96636f372b1e1`, matching draft GitHub PR head `61ed10d6aa38f403acfedc3aa08c9260461a4351`, tree `60d4a539ba7fb28c69486f38b61dad0591fbdf06`.

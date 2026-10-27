@@ -426,5 +426,69 @@
       "work/validation/operations-typecheck.log": "257eabdf5cc5af9110518d11247a45ee9531dce3f9a99a3fa9740beda80c5136",
       "work/validation/operations-build.log": "061d76b084236bd105e298bd01bd9d85ba9be1ef4d232b8f98368bfc25cd8f8a"
     }
+  },
+  "moduleJourneyAuditFollowup": {
+    "date": "2026-10-27",
+    "baselineSource": "9bc53ea9c4156cfb2e4812a1b1aa96a7489f8c7d",
+    "moduleCount": 61,
+    "stageAssessments": 305,
+    "plannedOrReferenceTickets": 305,
+    "sourceEntryPoints": 51,
+    "kitEntryPoints": 71,
+    "genericGuidesOpen": 43,
+    "presetEvidenceOpen": [
+      "field-service",
+      "check-in",
+      "member-mobile"
+    ],
+    "checks": {
+      "fullNode": {
+        "tests": 794,
+        "pass": 792,
+        "fail": 0,
+        "skip": 2
+      },
+      "focused": {
+        "tests": 25,
+        "pass": 25,
+        "fail": 0
+      },
+      "docs": {
+        "status": "PASS",
+        "markdown": 39,
+        "links": 123,
+        "testFiles": 219
+      },
+      "typecheck": "PASS",
+      "workerBuild": {
+        "status": "PASS",
+        "rscAssets": 31
+      },
+      "finalAuditHashes": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    "browser": {
+      "realRoute": "direct module, filtered cross-category and same-category scope links, heading focus/105px position, back/forward and keyboard tabs",
+      "phone": "actual route in controlled 390px iframe, readable workflow cards",
+      "admin": "actual components in static read-only definitions fixture; no workspace data or writes",
+      "authenticatedAdminWrites": "not certified",
+      "touchAndAssistiveTechnology": "not certified"
+    },
+    "notExecuted": [
+      "provider activation",
+      "real client intake",
+      "external message/call/payment",
+      "broader first-page replacement",
+      "general AI OS/orchestration",
+      "112 separate planned stress scenarios"
+    ],
+    "logs": {
+      "work/validation/module-audit-full-suite.log": "b570eed420e42c98d8c50766830270b48e72c7081391e2970b2e55aef1d15e45",
+      "work/validation/module-audit-new-tests.log": "abcbe7d5da795107e9829817ba3e5f0e50a39d86b27e9181189c1562776161e0",
+      "work/validation/module-audit-build.log": "5703eb42d27edf2019ecda660f18f6427f7859956bd825a484f09f8427e46c93"
+    }
   }
 }

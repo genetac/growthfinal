@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-27T02:05:54.118Z",
-  "fileCount": 1480,
+  "generatedAt": "2026-10-27T07:19:03.020Z",
+  "fileCount": 1489,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "delivery-operations-and-module-scope-audit",
-    "reason": "Multi-project delivery desk, confirmed evidence, scoped staff, customer status and detailed 61-module completion plans; preserve accepted terms and client runtime archives"
+    "operation": "module-journey-audit-and-navigation",
+    "reason": "Per-module five-stage audits, completion roadmap, precise scope navigation and proposed workflow views; preserve prices, accepted scope, runtimes and migrations"
   },
   "files": [
     {
@@ -251,9 +251,14 @@
       "sha256": "be5ee6a58ca18e1bc027f43747397b7411c4401fdde89b3dbd1e9e614ba2c178"
     },
     {
+      "path": "app/admin/module-audit-panel.tsx",
+      "size": 3843,
+      "sha256": "750459e69edf70788a707296b2f44dc17704992a622381904ce1db5533048bf6"
+    },
+    {
       "path": "app/admin/module-implementation-library.tsx",
-      "size": 1542,
-      "sha256": "e2927efc1050029bf5eb65284fb97cfada8d13e05e1910b42a34dd9f7b7884f3"
+      "size": 2369,
+      "sha256": "e607beb61490c9ebecffd1074dc8097734f894df45d5d9df4ad37a827fdcb593"
     },
     {
       "path": "app/admin/page.tsx",
@@ -1407,23 +1412,23 @@
     },
     {
       "path": "app/welcome/module-explorer.css",
-      "size": 23457,
-      "sha256": "10afb6afb8284169ee48e23d7acf70aeeaeaf0aade6f6101f1a17ece6984000b"
+      "size": 23697,
+      "sha256": "14914ef084c8a93a98a19dbeb738b46136373470b4871d31c78db7bdddcb318c"
     },
     {
       "path": "app/welcome/module-explorer.tsx",
-      "size": 18965,
-      "sha256": "aa76660cb93577c3d4339198c37822765fdcdc2fbfd4541844f0acb543e5952b"
+      "size": 20425,
+      "sha256": "5a57b857875192878e7a0ae8b3f35ba3469657b8f81376fe30f3a76c2e974cd8"
     },
     {
       "path": "app/welcome/module-scope-explanation.tsx",
-      "size": 7135,
-      "sha256": "beb3daba1f7a36df1fa74c4195d605ee36a4bcf3b7415346fc6ee411066af361"
+      "size": 7658,
+      "sha256": "cca982f0e75f13a55972cfbbac8771df1250384ee521a307c328d0f9da6db7bb"
     },
     {
       "path": "app/welcome/module-scope.css",
-      "size": 4276,
-      "sha256": "94a083563572d65c08e11d00f68567e8428accfaaef84647450e8c12c995a073"
+      "size": 7653,
+      "sha256": "b5a4d6ac8857bfcb1b4c6ff4b48e51b3ab102a3f8818ed1afd54d65b0972358a"
     },
     {
       "path": "app/welcome/page.tsx",
@@ -1432,8 +1437,8 @@
     },
     {
       "path": "app/welcome/welcome-experience.tsx",
-      "size": 21961,
-      "sha256": "0037f3d12f5d2b06602d271cdc9520e3f1b5907ac5bf5b2a15d35b429ed8f2cb"
+      "size": 22994,
+      "sha256": "d0c5ba3d66d3fbf4c058c09338703f5b3eba691675fb1e8be6530b0460a80697"
     },
     {
       "path": "app/welcome/welcome.css",
@@ -1872,8 +1877,8 @@
     },
     {
       "path": "docs/README.md",
-      "size": 4167,
-      "sha256": "2524dd57756d0b8f5cc07aada6395bd0c011258a75905df8fbc9248a0383bc6f"
+      "size": 4305,
+      "sha256": "563b9283a1219d6e7d0d73a3b4dc8a87adfdb6db35d550b24948ebb72df4c38a"
     },
     {
       "path": "docs/RESEARCH_DATASET_CATALOG.md",
@@ -1887,8 +1892,8 @@
     },
     {
       "path": "docs/current/ALL-IN-ONE-CATALOG.md",
-      "size": 205261,
-      "sha256": "bf9dbc14b453a6dda9f16b191e572503b91784162c733eae09ff73d6a6266068"
+      "size": 205392,
+      "sha256": "b610cbfc48d36c3fdbb117bc1e60769c78b76a1e79dfc5314f334089f81c0da9"
     },
     {
       "path": "docs/current/ALL-IN-ONE-IMPLEMENTATION.md",
@@ -2011,14 +2016,24 @@
       "sha256": "91f9d2b44a7468c1d3720ac5290738afa23e5d5a71a43f8d9a5bb08c1d5ba3aa"
     },
     {
+      "path": "docs/current/MODULE-AUDIT.json",
+      "size": 1091760,
+      "sha256": "a09604bfb443d96c9f015ec46232bea92a49907f5efc8642ea92359abb0d0001"
+    },
+    {
+      "path": "docs/current/MODULE-AUDIT.md",
+      "size": 585350,
+      "sha256": "5d20bda08592d72dd790f387252563e186e8d23e3235121710c0d408dacc4e06"
+    },
+    {
       "path": "docs/current/MODULE-EXPLORER-VERIFICATION.json",
-      "size": 14590,
-      "sha256": "0b8a87b219a3955409f743f265fe89cee00276b641718bdeffc858f7b4c42046"
+      "size": 16628,
+      "sha256": "5617d4b6183375d27c1383ad535587a536422a3c233666a096dcc355a172b0ff"
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 19298,
-      "sha256": "0d5b17b40efdadedeb7cc6b319b3167e87141671cfed7235104a0fa80888fdd4"
+      "size": 21566,
+      "sha256": "cf221840066bc59c18f4cfa6020992178e8611f649cffcef96261a661f8cf81c"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -2037,8 +2052,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 25087,
-      "sha256": "2668504c0c6feb63e3b19adaa280bff05a58f20dae4b3a5a78506b2dad7fa09b"
+      "size": 28235,
+      "sha256": "0fc37b419a742577f540f97fddd2379e16492d51ffb8a3a69c72d28a327dc928"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -3776,9 +3791,14 @@
       "sha256": "b5370e95ddaaa8945950ef95feade73a142efc8042214b7038c093df6c0ff602"
     },
     {
+      "path": "lib/module-navigation.ts",
+      "size": 1178,
+      "sha256": "6d89c870032733797beb8fd70d7430345a181b367c90c4eaa13793ce40270e77"
+    },
+    {
       "path": "lib/module-presentation.ts",
-      "size": 4897,
-      "sha256": "b201204ec471e6e7ac57702135913e8da33afb88e7cb43c130e1ac2c00ef7212"
+      "size": 5230,
+      "sha256": "5843f508a4d1b7f41a827bc406fb0bc4e95275c007ec1b00b288dd36d0e53bd8"
     },
     {
       "path": "lib/module-pricing.ts",
@@ -3786,9 +3806,24 @@
       "sha256": "d1bc6990dfcda411deb31cb5e43574a731b39a5cd84b96b0fc03607e535c90fc"
     },
     {
+      "path": "lib/module-review-blueprints.ts",
+      "size": 24584,
+      "sha256": "2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900"
+    },
+    {
+      "path": "lib/module-review.ts",
+      "size": 14385,
+      "sha256": "e390d75a4a8b370df085df0ca228825392b29ebc7b164b1a32cd04192cd715e0"
+    },
+    {
       "path": "lib/module-scope-units.json",
       "size": 16893,
       "sha256": "13f3bfcbf4fa05f9bb67dc57b1524df0c9ab96784a130d25ca240cec871509cb"
+    },
+    {
+      "path": "lib/module-source-index.ts",
+      "size": 3998,
+      "sha256": "a2db41d6d3aa63aa4e949ca20adadd416facffa5a74b15822013f610ff7f4225"
     },
     {
       "path": "lib/monitoring-engine.ts",
@@ -5601,6 +5636,11 @@
       "sha256": "2965d6781c7dec1cd4a7d87fc16e290a6def333a69d19ecf25d76bb625c5541f"
     },
     {
+      "path": "scripts/audit-module-journey.mjs",
+      "size": 12682,
+      "sha256": "308752bcb8d4d8fe82773b9b043f2a310d2a32552f6adc5b6b2feef733887e0e"
+    },
+    {
       "path": "scripts/audit-readonly.mjs",
       "size": 17137,
       "sha256": "21c910a80bf8d1e3e7882bead524a5959508482c074882dcbeda8d47f8036707"
@@ -5727,8 +5767,8 @@
     },
     {
       "path": "scripts/export-solution-catalog.mjs",
-      "size": 11794,
-      "sha256": "ef37b1c636612be776061afaa8781784e6ed9963532fa7926b15cd4837578682"
+      "size": 11927,
+      "sha256": "3b94cb35be64489642809e8e993db94ab39d97cb54fdb02c3586c05afa147423"
     },
     {
       "path": "scripts/finalize-v1-certification.mjs",
@@ -7201,6 +7241,11 @@
       "sha256": "f7f01020fc0b3ae3f1787caa2a32e0305ba59ffbf187c07fb3c5df347fb9ab77"
     },
     {
+      "path": "tests/module-audit.test.mjs",
+      "size": 3790,
+      "sha256": "0dd240a5726470b06689a3608b03aedd143c3954c84a98f7ae483df0c4ad1be6"
+    },
+    {
       "path": "tests/module-presentation.test.mjs",
       "size": 8871,
       "sha256": "9103b52ce3ccdb1ede31aa53a5ed0624125bf57d2a52328d278d3f676763b81f"
@@ -7317,8 +7362,8 @@
     },
     {
       "path": "tests/welcome-presentation.test.mjs",
-      "size": 9119,
-      "sha256": "ad3ab11a5bf6d9cc6285d7af85d302d5133e56b4bef003297a7af94bd083d528"
+      "size": 10066,
+      "sha256": "b3ba2a9ab086c4756b84568c084c0a4704d2b1a1a1fb64a713da848f0854030d"
     },
     {
       "path": "tests/worker-request-boundary.test.mjs",

@@ -19,6 +19,7 @@ registerHooks({
 const {WelcomeExperience}=await import('../app/welcome/welcome-experience.tsx');
 const {DeliveryTerms}=await import('../app/welcome/delivery-terms.tsx');
 const {ModuleExplorer}=await import('../app/welcome/module-explorer.tsx');
+const {ModuleAuditPanel}=await import('../app/admin/module-audit-panel.tsx');
 const {ModuleScopeExplanation}=await import('../app/welcome/module-scope-explanation.tsx');
 const {KitInclusion}=await import('../app/welcome/alma-kit-status.tsx');
 const partner=welcomeProposalOffers.find(o=>o.key==='plan-partner');
@@ -75,4 +76,11 @@ test('standard store, membership and care units cannot charge their bundled outp
  for(const [parent,children] of Object.entries(bundledModuleSolutions)){const offer=welcomeProposalOffers.find(o=>o.key===parent);for(const child of children){assert.ok(welcomeCoveredSolutions(offer).includes(child));assert.throws(()=>validateWelcomeCart([parent,child],welcomeProposalOffers),/more than one/);assert.deepEqual(toggleWelcomeCart([child],parent,welcomeProposalOffers),[parent]);assert.throws(()=>toggleWelcomeCart([parent],child,welcomeProposalOffers),/already included/);}}
  assert.throws(()=>toggleWelcomeCart(['plan-partner'],'restaurant-menu',welcomeProposalOffers),/already included/);
  for(const category of ['restaurant','gym','service business'])assert.ok(recommendedWelcomeCart(category,welcomeProposalOffers).length>0);
+});
+
+test('the full admin audit shows five stage assessments for every module without claiming executed acceptance',()=>{
+ for(const s of moduleDeliveryScopes){const html=render(ModuleAuditPanel,{id:s.id});assert.equal((html.match(/class="ma-stage-status"/g)||[]).length,5,s.id);assert.match(html,/Target workflow/);assert.match(html,/executed module proof open/);assert.match(html,/Export all 61 module audits/);assert.doesNotMatch(html,/<iframe|Alma\s*Chaab/);}
+});
+test('connections show the selected module’s proposed workflow and authority',()=>{
+ const html=render(ModuleScopeExplanation,{id:'appointments',view:'connections',kit:partner,offers:welcomeProposalOffers});assert.match(html,/Calendar availability/);assert.match(html,/Data authority/);assert.match(html,/daylight-saving/);assert.match(html,/Proposed workflow/);assert.doesNotMatch(html,/<iframe/);
 });

@@ -1,5 +1,7 @@
 # Growth OS — all-in-one solutions catalog
 
+See [the module journey audit and completion roadmap](MODULE-AUDIT.md) for all five stage assessments and implementation tickets.
+
 Catalog 2026-10-25.1. 61 solution areas; 9 categories; 12 industry starters.
 
 Selection proposes scope. A source record, provider API or managed service is not a verified client deployment. Implementation, subscriptions, usage, hardware and support require a reviewed quote.
