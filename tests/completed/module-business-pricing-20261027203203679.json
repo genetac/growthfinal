@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "module-business-pricing",
+  "status": "completed",
+  "completedAt": "2026-10-27T20:32:03.679Z",
+  "sourceBaseCommit": "ef4d38386a8daa2e3864b2a1e3ee2ef4a8e41629",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/module-business-pricing/behavior.test.mjs tests/pairs/module-business-pricing/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "d05776fc78da2257bc40da037aa62b7ecda31430c6deba3dbf16694a426cceff",
+  "testFiles": [
+    {
+      "path": "tests/pairs/module-business-pricing/behavior.test.mjs",
+      "sha256": "9f5a1960328dfb9b0a0da911adb321496014a220f110fbbf36fb63cd76190956"
+    },
+    {
+      "path": "tests/pairs/module-business-pricing/boundaries.test.mjs",
+      "sha256": "0ee10384c76f0166e2b79570d01a14eea981552c2d9dc5c105e45d1cad479843"
+    }
+  ]
+}

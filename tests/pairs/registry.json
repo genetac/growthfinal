@@ -196,7 +196,7 @@
     {
       "id": "module-business-pricing",
       "purpose": "Each catalogue module is priced per business type (fit, custom quote, owner override) and the business type is detected from the first page and confirmed by an operator.",
-      "status": "active",
+      "status": "completed",
       "tests": [
         {
           "role": "behavior",
@@ -206,7 +206,8 @@
           "role": "boundaries",
           "path": "tests/pairs/module-business-pricing/boundaries.test.mjs"
         }
-      ]
+      ],
+      "receipt": "tests/completed/module-business-pricing-20261027203203679.json"
     }
   ]
 }
