@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,renameSync} from 'node:fs';
+import {readFileSync,writeFileSync,renameSync,rmSync,readdirSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync,execFileSync} from 'node:child_process';
@@ -19,5 +19,7 @@ try{
  const receipt={schemaVersion:1,pairId:id,status:'completed',completedAt,sourceBaseCommit,scope:'Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.',node:process.version,command:['node',...args].join(' '),result:counts,runLogSha256:digest((run.stdout||'')+(run.stderr||'')),testFiles:sourceHashes};
  const registry=JSON.parse(before),pair=registry.pairs.find(p=>p.id===id);pair.status='completed';pair.receipt=receiptPath;
  writeFileSync(resolve(root,receiptPath),JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});const temporary=resolve(root,REGISTRY+'.pending-'+crypto.randomUUID());writeFileSync(temporary,JSON.stringify(registry,null,2)+'\n',{flag:'wx'});renameSync(temporary,resolve(root,REGISTRY));
- console.log('Completed '+id+'; preserved receipt: '+receiptPath);
+ // Retire: completed tests are not kept or re-run. The receipt pins their hashes; Git keeps the files.
+ for(const file of files)rmSync(resolve(root,file));const folder=resolve(root,'tests/pairs',id);try{if(!readdirSync(folder).length)rmSync(folder,{recursive:true});}catch{}
+ console.log('Completed and retired '+id+'; receipt: '+receiptPath+' (test files recoverable from Git at '+(sourceBaseCommit||'the current commit')+').');
 }catch(error){console.error(error.message);process.exitCode=1;}
