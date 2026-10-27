@@ -60,8 +60,7 @@ export function ResearchWorkspace({ embedded = false, onSummaryChange, onOpenDos
     mounted.current = true;
     const params=new URL(location.href).searchParams,website=websiteResearchPrefill(location.search);
     activeId.current = params.get('requestId') || (website?'':localStorage.getItem('growthResearchLastRequest') || '');
-    if(website&&website.length<=1500)setQuery({...freshQuery,mode:'website',website});
-    queueMicrotask(()=>{if(mounted.current)setHydrated(true);});
+    queueMicrotask(()=>{if(!mounted.current)return;if(website&&website.length<=1500)setQuery({...freshQuery,mode:'website',website});setHydrated(true);});
     const initial=setTimeout(()=>{void refresh().catch(cause=>setError(cause.message));void refreshSource();},0);
     const timer = setInterval(() => void refresh().catch(cause => { if (mounted.current) setError(cause.message); }), 5000);
     const focus = () => { void refresh().catch(() => {}); void refreshSource(); };
