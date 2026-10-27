@@ -160,6 +160,21 @@
         }
       ],
       "receipt": "tests/completed/proposal-handoff-20261027140627365.json"
+    },
+    {
+      "id": "kit-connectors",
+      "purpose": "Split the Broader kit into measured connectors and map a changed original folder to the connectors it touches.",
+      "status": "active",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/kit-connectors/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/kit-connectors/boundaries.test.mjs"
+        }
+      ]
     }
   ]
 }

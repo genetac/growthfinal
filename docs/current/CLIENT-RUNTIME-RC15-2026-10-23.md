@@ -122,3 +122,18 @@ and customer/admin paths, and verify rollback before launch approval. Follow
 the included kit instructions rather than applying the Growth OS launcher to a
 client package. Current delivery and research sequencing is in the
 [unified plan](integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md).
+
+## Broader kit connectors and bringing in original-project changes
+
+The growth3 Node and Getspace kits are the working copy. The original Alma Chaab project stays as it is; Alma fixes and new modules are made in the copy, and improvements made in the original are brought across connector by connector.
+
+`lib/kit-connectors.ts` partitions both kits into 25 connectors: the 21 backbone module IDs plus four structural ones (`core`, `site`, `admin-shell`, `outbox`). `npm run kit:connectors -- --node-source <original Node zip> --php-source <original Getspace zip>` regenerates `lib/kit-connectors.generated.json` from the kits' real imports, Prisma model use and PHP class references. It checks every archive against the hashes in `public/client-kits/registry.json`. The optional original archives record upstream hashes for adapter overrides; without them, override files cannot be told apart from upstream edits. PHP API classes are hashed per static method because one class serves several connectors. Databases, `data/`, uploads and seed media are never read into the manifest.
+
+**/admin?view=connectors** has four views:
+
+- **Map:** each connector's files, Node/PHP routes, models, runtime support (from `client-backbone.ts`), measured versus declared dependencies with file-level evidence, Alma-specific files and adapter overrides.
+- **Package for a client:** what a selection ships because of today's coupling. It installs, removes and deploys nothing.
+- **Bring in changes:** choose an original Node project root or Getspace folder. The browser hashes its source files locally (nothing is uploaded) and lists changed, added and removed files per connector. Line-ending-only differences are shown separately. A change to a file the kit overrides is flagged for a manual merge, and new PHP methods or files are marked as not yet in a connector.
+- **Decoupling backlog:** wrong-way dependencies, dependencies the backbone catalogue does not declare, and static host imports, each with a proposed fix.
+
+The 27 October measurement: ordering site + menu + pickup ships 21 of 25 connectors. Core reaches into business, content and email through `settings.ts`/`schema.ts`; reservations and rating refresh have no files of their own (the checkout and core settings hold them). The backlog lists 62 items: 22 wrong-way, 18 undeclared and 22 host static imports. These are static source observations. They do not certify that a connector builds, installs or runs on its own.
