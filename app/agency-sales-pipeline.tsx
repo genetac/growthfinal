@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import {opportunitiesForProposal,type MarketplaceOpportunity} from "@/lib/proposal-opportunities";
 
 type LifecycleMode = "unclassified" | "prospect" | "managed-client";
 
@@ -82,15 +83,6 @@ type SalesState = {
   boundary: string;
 };
 
-type MarketplaceOpportunity = {
-  id: string;
-  businessId: string;
-  businessName: string;
-  title: string;
-  priorityScore: number;
-  evidenceCoveragePercent: number;
-  action: { id: string; actionType: string; status: string } | null;
-};
 
 function money(amount: number | null, currency: string) {
   if (amount === null) return "Custom";
@@ -113,11 +105,13 @@ export function AgencySalesPipeline({
   canApprove,
   opportunities,
   onChanged,
+  initialBusinessId = "",
 }: {
   canOperate: boolean;
   canApprove: boolean;
   opportunities: MarketplaceOpportunity[];
   onChanged: () => Promise<void>;
+  initialBusinessId?: string;
 }) {
   const [state, setState] = useState<SalesState | null>(null);
   const [busy, setBusy] = useState("");
@@ -145,7 +139,7 @@ export function AgencySalesPipeline({
   const [serviceCategories, setServiceCategories] = useState("");
   const [serviceGoals, setServiceGoals] = useState("");
 
-  const [proposalBusinessId, setProposalBusinessId] = useState("");
+  const [proposalBusinessId, setProposalBusinessId] = useState(initialBusinessId);
   const [proposalServiceIds, setProposalServiceIds] = useState<string[]>([]);
   const [proposalOpportunityIds, setProposalOpportunityIds] = useState<string[]>(
     [],
@@ -215,11 +209,7 @@ export function AgencySalesPipeline({
     (item) => item.business.id === proposalBusinessId,
   );
   const availableOpportunities = useMemo(
-    () =>
-      opportunities.filter(
-        (opportunity) =>
-          opportunity.businessId === proposalBusinessId && opportunity.action,
-      ),
+    () => opportunitiesForProposal(opportunities, proposalBusinessId),
     [opportunities, proposalBusinessId],
   );
 
@@ -450,6 +440,7 @@ export function AgencySalesPipeline({
                   }}
                 >
                   <option value="">Choose classified business</option>
+                  {proposalBusinessId && selectedLifecycle?.mode === "unclassified" && <option value={proposalBusinessId}>Classify {selectedLifecycle.business.name} first</option>}
                   {state.lifecycles.filter((item) => item.mode !== "unclassified").map((item) => (
                     <option key={item.business.id} value={item.business.id}>{item.business.name} · {item.mode}</option>
                   ))}
@@ -509,7 +500,7 @@ export function AgencySalesPipeline({
             <button
               type="button"
               className="button primary"
-              disabled={Boolean(busy) || !proposalBusinessId || !proposalServiceIds.length || !proposalOpportunityIds.length}
+              disabled={Boolean(busy) || !selectedLifecycle || selectedLifecycle.mode === "unclassified" || !proposalServiceIds.length || !proposalOpportunityIds.length}
               onClick={async () => {
                 const result = await command("create-proposal", {
                   businessId: proposalBusinessId,

@@ -417,8 +417,8 @@
   "sourceIndex": [
     {
       "path": "app/admin/crm-workspace.tsx",
-      "sha256": "be5ee6a58ca18e1bc027f43747397b7411c4401fdde89b3dbd1e9e614ba2c178",
-      "lines": 5,
+      "sha256": "8daedbd7b3e75c1012e5e1fb688d537bd19a32619e59ecf149da6d7eb8262bd0",
+      "lines": 11,
       "kind": "Static entry point"
     },
     {
@@ -435,7 +435,7 @@
     },
     {
       "path": "app/admin/module-implementation-library.tsx",
-      "sha256": "88db32c0e1b05d336b630a232a44123170559cede306626fbf05282be94aa541",
+      "sha256": "b875bae3d73080bf7eada920ac7d439f3b2d3c45068e3d208a78abedd34e41dc",
       "lines": 16,
       "kind": "Static entry point"
     },
@@ -447,8 +447,8 @@
     },
     {
       "path": "app/admin/project-workspace.tsx",
-      "sha256": "d94d0c1059fd359afa4710b54a365d59efd4747187828c65dee173afdd7b3142",
-      "lines": 50,
+      "sha256": "11b98e35b6987caa15b03a64113bd442bee0c7511ee5575d57b9046369f04195",
+      "lines": 53,
       "kind": "Static entry point"
     },
     {
@@ -501,8 +501,8 @@
     },
     {
       "path": "app/welcome/welcome-experience.tsx",
-      "sha256": "5ae0ad6c99c1323a9a7bcb23a25e050daa883f5837057bce83e91b5aa0076d1a",
-      "lines": 142,
+      "sha256": "ec57dd160da43e67fe7487de682634dc91074bd2c182a6dce777147897eba16d",
+      "lines": 144,
       "kind": "Static entry point"
     },
     {
@@ -663,8 +663,8 @@
     },
     {
       "path": "lib/project-operations.ts",
-      "sha256": "9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed",
-      "lines": 104,
+      "sha256": "59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db",
+      "lines": 110,
       "kind": "Static entry point"
     },
     {
@@ -7549,8 +7549,8 @@
           },
           {
             "path": "lib/project-operations.ts",
-            "sha256": "9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed",
-            "lines": 104,
+            "sha256": "59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db",
+            "lines": 110,
             "kind": "Static entry point"
           }
         ],
@@ -8666,8 +8666,8 @@
           },
           {
             "path": "lib/project-operations.ts",
-            "sha256": "9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed",
-            "lines": 104,
+            "sha256": "59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db",
+            "lines": 110,
             "kind": "Static entry point"
           }
         ],
@@ -9226,8 +9226,8 @@
           },
           {
             "path": "app/admin/crm-workspace.tsx",
-            "sha256": "be5ee6a58ca18e1bc027f43747397b7411c4401fdde89b3dbd1e9e614ba2c178",
-            "lines": 5,
+            "sha256": "8daedbd7b3e75c1012e5e1fb688d537bd19a32619e59ecf149da6d7eb8262bd0",
+            "lines": 11,
             "kind": "Static entry point"
           }
         ],
@@ -15001,8 +15001,8 @@
           },
           {
             "path": "lib/project-operations.ts",
-            "sha256": "9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed",
-            "lines": 104,
+            "sha256": "59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db",
+            "lines": 110,
             "kind": "Static entry point"
           },
           {
@@ -29263,8 +29263,8 @@
           },
           {
             "path": "lib/project-operations.ts",
-            "sha256": "9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed",
-            "lines": 104,
+            "sha256": "59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db",
+            "lines": 110,
             "kind": "Static entry point"
           }
         ],

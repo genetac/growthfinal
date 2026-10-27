@@ -41,7 +41,7 @@ export function assertWorkspaceMutation(request: Request): void {
   const multipart = ['/api/site-studio/assets', '/api/mobile-operator/research-evidence'].includes(url.pathname);
   const type = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   if (request.method === 'DELETE' && !request.body) return;
-  const archive = request.method === 'POST' && url.pathname === '/api/welcome-upload' && type === 'application/octet-stream';
+  const archive = request.method === 'POST' && ['/api/welcome-upload','/api/project-archive'].includes(url.pathname) && type === 'application/octet-stream';
   if (type !== 'application/json' && !(multipart && type === 'multipart/form-data') && !archive) {
     throw new RequestBoundaryError(415, 'unsupported_media_type', 'Send this action as application/json.');
   }

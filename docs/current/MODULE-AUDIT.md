@@ -1704,7 +1704,7 @@ ID: `online-intake` · Partly in Broader kit · Completion requires the selected
 - `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/welcome-intake.ts` · SHA-256 `9b0aa7f59f2a6578309652f2156e64c4f05eca2f3d9e83ef96964b556bf4e3c5`
-- `lib/project-operations.ts` · SHA-256 `9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed`
+- `lib/project-operations.ts` · SHA-256 `59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db`
 - node kit `src/app/api/orders/route.ts` · SHA-256 `951ba983aefd694f4722824909e1dfa3e10bbbc7f4c355396466dae151cd5002`
 - node kit `src/lib/orders.ts` · SHA-256 `8e7d9aead8e3d301b98db4b8c8603a3dc6046e885fe307cb72b98601aa783aa9`
 - node kit `src/lib/order-transaction.ts` · SHA-256 `b567d24b1dd7d87a85cb1f40c31d11eaea39898ffc0891601b6a2214fa9ece42`
@@ -1951,7 +1951,7 @@ ID: `crm` · Partly in Broader kit · Completion requires the selected scope and
 - `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/agency-sales-pipeline.ts` · SHA-256 `da2774c7570937144ea3fb9057ef9af360393f632e8ca3436cdd9343998505b0`
-- `lib/project-operations.ts` · SHA-256 `9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed`
+- `lib/project-operations.ts` · SHA-256 `59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db`
 - node kit `src/lib/userauth.ts` · SHA-256 `6bba15c2e953b3a96cfc3220183bde63ef98ebf5f42e36a28c25d472954b3538`
 - node kit `src/lib/order-access.ts` · SHA-256 `46738a4dd79a20299ffa1b08337728b29cc5e27b52bd19070e077c607e926ead`
 - node kit `src/lib/crm.ts` · SHA-256 `647a49645b793a382f2fadc4cce0fc18ac9542822821eee77aadd5320b20fdb6`
@@ -2077,7 +2077,7 @@ ID: `quotes` · Outside kit scope · Completion requires the selected scope and 
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
 - `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
-- `app/admin/crm-workspace.tsx` · SHA-256 `be5ee6a58ca18e1bc027f43747397b7411c4401fdde89b3dbd1e9e614ba2c178`
+- `app/admin/crm-workspace.tsx` · SHA-256 `8daedbd7b3e75c1012e5e1fb688d537bd19a32619e59ecf149da6d7eb8262bd0`
 
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
@@ -3488,7 +3488,7 @@ ID: `human-handoff` · Partly in Broader kit · Completion requires the selected
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
 - `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
-- `lib/project-operations.ts` · SHA-256 `9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed`
+- `lib/project-operations.ts` · SHA-256 `59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db`
 - `lib/gmail-outreach.ts` · SHA-256 `3d3e39abff7414cf7c112f953afcad881499089b101afdbaddcb1393155d4e38`
 - node kit `src/lib/staff-access.ts` · SHA-256 `c8087b615556668db6a8ae68826d1f70b5995a25c3df2ba6debe06ddfbbf62ba`
 - node kit `src/app/api/admin/staff/route.ts` · SHA-256 `273a740f8fe9709b91303466ee102fb49f30a6f7604af41740495dfe7a38afc9`
@@ -6921,7 +6921,7 @@ ID: `access-security` · Partly in Broader kit · Completion requires the select
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - `lib/access.ts` · SHA-256 `4e82ef19d2ee2b61aaa7870b10918018266be4ebe033f53c3777596eff89ddac`
 - `lib/request-auth-policy.ts` · SHA-256 `47b6a59e22dbe6ceef96479ac7cf955afab570ed4074c09f437eb2c97cfa0260`
-- `lib/project-operations.ts` · SHA-256 `9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed`
+- `lib/project-operations.ts` · SHA-256 `59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db`
 - node kit `src/lib/staff-access.ts` · SHA-256 `c8087b615556668db6a8ae68826d1f70b5995a25c3df2ba6debe06ddfbbf62ba`
 - node kit `src/app/api/admin/staff/route.ts` · SHA-256 `273a740f8fe9709b91303466ee102fb49f30a6f7604af41740495dfe7a38afc9`
 - node kit `src/lib/userauth.ts` · SHA-256 `6bba15c2e953b3a96cfc3220183bde63ef98ebf5f42e36a28c25d472954b3538`

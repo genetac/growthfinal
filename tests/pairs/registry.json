@@ -112,6 +112,54 @@
         }
       ],
       "receipt": "tests/completed/delivery-language-20261027131206289.json"
+    },
+    {
+      "id": "project-map",
+      "purpose": "Persist a project-scoped module planning map without changing accepted scope or provider state.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/project-map/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/project-map/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/project-map-20261027140625057.json"
+    },
+    {
+      "id": "project-archive",
+      "purpose": "Store authorized project archives privately, bounded and write-once for manual review.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/project-archive/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/project-archive/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/project-archive-20261027140626930.json"
+    },
+    {
+      "id": "proposal-handoff",
+      "purpose": "Load current business-scoped opportunities for the existing proposal workflow.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/proposal-handoff/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/proposal-handoff/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/proposal-handoff-20261027140627365.json"
     }
   ]
 }

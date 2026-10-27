@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "proposal-handoff",
+  "status": "completed",
+  "completedAt": "2026-10-27T14:06:27.365Z",
+  "sourceBaseCommit": "047504af5701f0e4bded90f496552e213dfd910d",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/proposal-handoff/behavior.test.mjs tests/pairs/proposal-handoff/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "2840e77a59a0503f79598c9339c7ff0eaa6de6a0083cd1c2a30d6a199bce3a91",
+  "testFiles": [
+    {
+      "path": "tests/pairs/proposal-handoff/behavior.test.mjs",
+      "sha256": "91f3a1dd9247be6b33f5e42a303b26ae86d25f426ccca67f80e1cb5cb58e016f"
+    },
+    {
+      "path": "tests/pairs/proposal-handoff/boundaries.test.mjs",
+      "sha256": "d9d87a620f59f194d1a90ea23b49603b3e0c40f439e4e2b9f1651eb14ff5084d"
+    }
+  ]
+}

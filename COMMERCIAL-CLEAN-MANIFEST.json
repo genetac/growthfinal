@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-27T13:13:33.630Z",
-  "fileCount": 1537,
+  "generatedAt": "2026-10-27T14:08:04.940Z",
+  "fileCount": 1558,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "module-workbench-and-bilingual-delivery",
-    "reason": "Add local diagnostics, confirmed business schema drafts and Lithuanian delivery overview; retain client runtimes and provider acceptance gates."
+    "operation": "business-centred-module-map",
+    "reason": "Add project-scoped architecture planning, private source review and evidence-aware proposal handoff; preserve client data and accepted scope."
   },
   "files": [
     {
@@ -246,9 +246,14 @@
       "sha256": "e2dece2405b9551fb364545419ec4fbf8675773d725600a6b88bf504b8414b01"
     },
     {
+      "path": "app/admin/architecture-starter.tsx",
+      "size": 1334,
+      "sha256": "8fa9342da2acd6d0bd52acbafa2ea8eed44d7bdcecfb2fcd9dfb782285e3ccda"
+    },
+    {
       "path": "app/admin/crm-workspace.tsx",
-      "size": 1267,
-      "sha256": "be5ee6a58ca18e1bc027f43747397b7411c4401fdde89b3dbd1e9e614ba2c178"
+      "size": 2117,
+      "sha256": "8daedbd7b3e75c1012e5e1fb688d537bd19a32619e59ecf149da6d7eb8262bd0"
     },
     {
       "path": "app/admin/module-audit-panel.tsx",
@@ -262,8 +267,8 @@
     },
     {
       "path": "app/admin/module-implementation-library.tsx",
-      "size": 2664,
-      "sha256": "88db32c0e1b05d336b630a232a44123170559cede306626fbf05282be94aa541"
+      "size": 2781,
+      "sha256": "b875bae3d73080bf7eada920ac7d439f3b2d3c45068e3d208a78abedd34e41dc"
     },
     {
       "path": "app/admin/module-lab.css",
@@ -291,14 +296,24 @@
       "sha256": "8b616d352e64dca65cd12683bb6561e9178a624c46f171b44473652aa5480695"
     },
     {
+      "path": "app/admin/project-architecture.tsx",
+      "size": 5588,
+      "sha256": "40de8285746c7fb4ceab1527940862499ab828a0b445e76223ea0d5abf1f56e5"
+    },
+    {
+      "path": "app/admin/project-archive.tsx",
+      "size": 2979,
+      "sha256": "6e3530de3b9347b0a3e57a37d6c647fbe22fd1c05016fe2384360ac9664ee836"
+    },
+    {
       "path": "app/admin/project-workspace.css",
       "size": 14550,
       "sha256": "3efcb2ca3eadc7a19fd83f8beefbf7f2cca7eedc19d7a99507453ee189eb1397"
     },
     {
       "path": "app/admin/project-workspace.tsx",
-      "size": 38553,
-      "sha256": "d94d0c1059fd359afa4710b54a365d59efd4747187828c65dee173afdd7b3142"
+      "size": 39025,
+      "sha256": "11b98e35b6987caa15b03a64113bd442bee0c7511ee5575d57b9046369f04195"
     },
     {
       "path": "app/admin/system-console.tsx",
@@ -322,8 +337,8 @@
     },
     {
       "path": "app/agency-sales-pipeline.tsx",
-      "size": 27184,
-      "sha256": "3ac4b61df1f31e0d496a1fbe0e4891bf3133618ba5b96f685f3cf279833818a3"
+      "size": 27258,
+      "sha256": "ddca3185dc8575f1a3b14821fa45d715b105ee879577f0a47c2c90410b68db87"
     },
     {
       "path": "app/ai-router-workspace.tsx",
@@ -811,6 +826,11 @@
       "sha256": "55cb4699848d0f93b83958f9a077f31b72c839a6385a3d8d7c1555f65c2fb234"
     },
     {
+      "path": "app/api/project-archive/route.ts",
+      "size": 2122,
+      "sha256": "f26f33eda90b3144a46d659f026a25f60aaae7a1fc6aef59419b0c7f1920cdc6"
+    },
+    {
       "path": "app/api/project-operations/route.ts",
       "size": 903,
       "sha256": "a73857f315c56252636314e99b107090582e775a52bd1fccc4c7e20a7bec2e7d"
@@ -1122,8 +1142,8 @@
     },
     {
       "path": "app/commercial-workspace.tsx",
-      "size": 10060,
-      "sha256": "6341abf273bb0d60ef5ee326b430685be439ab589e2a53d882b58890049b8937"
+      "size": 10327,
+      "sha256": "0f9b1a96b1040bd9991ae8f7aebe648db4c1298d3683e33f0c59534b767ffd05"
     },
     {
       "path": "app/dossier/[token]/client-dossier-review.tsx",
@@ -1252,8 +1272,8 @@
     },
     {
       "path": "app/layout.tsx",
-      "size": 1446,
-      "sha256": "863ea6db14be5f08a8c50e8806efa57b0f2ec23116c5f9c6aa10bea4446a68e0"
+      "size": 1482,
+      "sha256": "12df27d1dfcbf48b6df2ffbbaf78a6e0c15a44dd9b8845693950b158e6e6751f"
     },
     {
       "path": "app/managed-client-onboarding.tsx",
@@ -1337,8 +1357,8 @@
     },
     {
       "path": "app/research/research-workspace.tsx",
-      "size": 28107,
-      "sha256": "8a0cf2986ed95086588b5f840d6584633308056dcd93efef849f25d9b25de2ed"
+      "size": 28340,
+      "sha256": "ae9134e4dbb9c29b0a98362e8a57490ecc36fd4a9aa73d815dccb1b7e4d1d1e2"
     },
     {
       "path": "app/research/research.css",
@@ -1389,6 +1409,16 @@
       "path": "app/terms/page.tsx",
       "size": 1216,
       "sha256": "6196468c545071bca963c29aacf0d1469ae322b90bc79fd8ab4f6982c1c94c55"
+    },
+    {
+      "path": "app/ui/architecture-map.css",
+      "size": 7549,
+      "sha256": "9aa75038739e6b1123da27e46f1c0e4aec32f6b7d3e66fb7a450f098a0a35e8a"
+    },
+    {
+      "path": "app/ui/architecture-map.tsx",
+      "size": 4599,
+      "sha256": "0267c7a604c0c30ab0e47c1a489a20b16572cc11f3c9443b100c6edf4d9097cb"
     },
     {
       "path": "app/ui/workspace-frame.tsx",
@@ -1477,8 +1507,8 @@
     },
     {
       "path": "app/welcome/welcome-experience.tsx",
-      "size": 23635,
-      "sha256": "5ae0ad6c99c1323a9a7bcb23a25e050daa883f5837057bce83e91b5aa0076d1a"
+      "size": 24210,
+      "sha256": "ec57dd160da43e67fe7487de682634dc91074bd2c182a6dce777147897eba16d"
     },
     {
       "path": "app/welcome/welcome.css",
@@ -1892,8 +1922,8 @@
     },
     {
       "path": "docs/AGENCY_GOD_MODE.md",
-      "size": 2829,
-      "sha256": "fbb616b12aff801022f8f0e27b8d17fa689bcceba4cd82fca17d05c4d0a004c0"
+      "size": 5352,
+      "sha256": "c4d0a25f1ec2a92e79b852d476ba360c08c26edd301ff57e544aac962a086d4e"
     },
     {
       "path": "docs/AGENCY_ORDER_QUALIFICATION.md",
@@ -1937,8 +1967,8 @@
     },
     {
       "path": "docs/current/ALL-IN-ONE-IMPLEMENTATION.md",
-      "size": 31714,
-      "sha256": "9d29c653b844fe918e684f7055ada0ee60157db2ce2cd39da9fade01a8fc593a"
+      "size": 36384,
+      "sha256": "58c9ce742e1b79487b20edefb2375c4c6bb06c46ad737d827077c75580ad04b3"
     },
     {
       "path": "docs/current/ALMA-BACKEND-INVENTORY-2026-10-22.json",
@@ -2057,13 +2087,13 @@
     },
     {
       "path": "docs/current/MODULE-AUDIT.json",
-      "size": 1634662,
-      "sha256": "0934b4e3dc31cbafff7ffbda9700101c1601058c21bd265d1fe9f1f85d06a2f6"
+      "size": 1634664,
+      "sha256": "cbadec9ae0588628d5334901cb1ce058f29b596cd5350fd36f4ecd69130c54c5"
     },
     {
       "path": "docs/current/MODULE-AUDIT.md",
       "size": 654791,
-      "sha256": "e095820e665cf20f6b6683456ccf7b3bf5c1c2c75c1bfb9c4aea89ef5f2e1259"
+      "sha256": "4bc598c57213d4dba29764c882538dad7363e5159c7025041712488077054cf5"
     },
     {
       "path": "docs/current/MODULE-BUILD-PLAN.json",
@@ -2082,8 +2112,8 @@
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 28925,
-      "sha256": "112cffb3a346740d0e9bf05a5ac5c54dbc5e1eafc866e560791663e60f7beb6a"
+      "size": 30887,
+      "sha256": "5992cb996630f22a6e7f12b046f0b4873b08a124b09eee79fc66c8fe365ead62"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -2102,8 +2132,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 35247,
-      "sha256": "bd6caf72ec4f81b07afe02a616c153120ec1efd5ca527042ccc1963a1adde1d5"
+      "size": 37382,
+      "sha256": "72b80e7af84e0843dabfe2e15f03f7bb00951927ab0ec0c4018d1efb89bf0b30"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -4006,19 +4036,34 @@
       "sha256": "9729211450adc56b3c607a39856e6d239b1c33c00e3fa9f0572cc693dac5d3fb"
     },
     {
+      "path": "lib/project-architecture.ts",
+      "size": 2663,
+      "sha256": "9fdca4fc2352810fcedcdcbbc0febe2588d567b810b05ca684eae413fd265fe5"
+    },
+    {
+      "path": "lib/project-archive.ts",
+      "size": 3529,
+      "sha256": "7b4f8ea3e1ac4c3b1c2750c88c3ab96d5ef4a9ff0a4a512f95cd1f7bcd071a27"
+    },
+    {
       "path": "lib/project-operations-contract.ts",
       "size": 10881,
       "sha256": "6863a7a27c1e7d69e81d334bab171352392a3010c30bb1afa1a2af2c4ec78ad9"
     },
     {
       "path": "lib/project-operations.ts",
-      "size": 37007,
-      "sha256": "9b6ddb71ffb52000820958784dd9d1c43fdda74a6049aeba2992ab243e3654ed"
+      "size": 38297,
+      "sha256": "59a4590a81e7e2820508abc92f32ff5e4b564972e36231510f2698da0d6be1db"
     },
     {
       "path": "lib/project-zip-audit.ts",
       "size": 3727,
       "sha256": "600476409d7aa52a13367a480de15aef08d24cc2f23924858135efc01bd0a440"
+    },
+    {
+      "path": "lib/proposal-opportunities.ts",
+      "size": 1636,
+      "sha256": "9b096ae14d441df336a1437ad5e346fb5aa00c374af36f32856031f0b39613dd"
     },
     {
       "path": "lib/provider-canonical-evidence.ts",
@@ -4097,8 +4142,8 @@
     },
     {
       "path": "lib/request-boundary.ts",
-      "size": 4636,
-      "sha256": "460dab9bee8b47b8ec50e1d2966a25e5e4d72077a18db01464e2c012d48df063"
+      "size": 4667,
+      "sha256": "1eb9f9404f13022781dcbbf174301ba21cd342282f3167f22c7675f9096c6239"
     },
     {
       "path": "lib/research-market.ts",
@@ -4137,8 +4182,8 @@
     },
     {
       "path": "lib/research-workspace-model.ts",
-      "size": 3231,
-      "sha256": "9c6306674b62ece4824122837206a1db27961e9c236bc01319d8b0fadb197aad"
+      "size": 3521,
+      "sha256": "0af49573ea48336957428d9dfaf0b6a15a20570243b92d0be0ff06c3fad421fd"
     },
     {
       "path": "lib/resource-allocation-engine.ts",
@@ -6696,6 +6741,21 @@
       "sha256": "a402c68adc36e3b73aa5ccd1457beff9fc0ae351d324b799ce98c3260d1a10d3"
     },
     {
+      "path": "tests/completed/project-archive-20261027140626930.json",
+      "size": 1057,
+      "sha256": "32a7e635eafa210820793d6a1206ba376f26fb904d72ff0d21ba54da05df9d5d"
+    },
+    {
+      "path": "tests/completed/project-map-20261027140625057.json",
+      "size": 1037,
+      "sha256": "d6fba824bca8a92b17de19535cebe759373401d5fbe2f3a594f55df811f1e453"
+    },
+    {
+      "path": "tests/completed/proposal-handoff-20261027140627365.json",
+      "size": 1062,
+      "sha256": "9410919f90881c2839a1c9985a5905cec8d2a77eb311baea8e9433058be8acb2"
+    },
+    {
       "path": "tests/completed/test-workflow-20261027121415847.json",
       "size": 1047,
       "sha256": "836368d70dbfedfb1c8a929ecf11c2f9595b4cfda4e2471d9ab51467a7cc62ac"
@@ -7176,6 +7236,11 @@
       "sha256": "fe8ea5787ee728cfd9fcc8647cd2a06bfa4fc1e7331eee4ff7a4168bf1ffb53f"
     },
     {
+      "path": "tests/helpers/project-map-fixture.mjs",
+      "size": 2687,
+      "sha256": "86b89f3cc8d3066ac4acaedb9c375d20d89fb2e0c97a8295fd6cc18b3b622089"
+    },
+    {
       "path": "tests/helpers/stub-db.mjs",
       "size": 656,
       "sha256": "82e73c4ea718e1b6eea742bcbfcd63196f3f0c741992bf30a035525b6de27696"
@@ -7476,9 +7541,49 @@
       "sha256": "da4554b1a043b5ceccd17559534d8f925fae81967b6a616d2fc469b894762b5b"
     },
     {
+      "path": "tests/pairs/project-archive/behavior.test.mjs",
+      "size": 2827,
+      "sha256": "749121eeecb927944af119d92613e1079aa015064387239c988a56d5af6b3a7c"
+    },
+    {
+      "path": "tests/pairs/project-archive/boundaries.test.mjs",
+      "size": 3661,
+      "sha256": "6e734d5554d1e6611f573fe3321ee3303855bc177f05e977072f31b442cb7480"
+    },
+    {
+      "path": "tests/pairs/project-archive/worker-fixture.mjs",
+      "size": 1469,
+      "sha256": "d317ee83ff8465c793d3df1c05c5e35d7384b3833d10f07f36ac4f6662b6c600"
+    },
+    {
+      "path": "tests/pairs/project-map/behavior.test.mjs",
+      "size": 2637,
+      "sha256": "3229063271ce122e47cd4169a81c96025ef2673689438b629d88aaa968b67a86"
+    },
+    {
+      "path": "tests/pairs/project-map/boundaries.test.mjs",
+      "size": 2690,
+      "sha256": "cbbd6a9fdc2f97607b70955cb0559784551fe95e5dec3e57175c6954d43d42e7"
+    },
+    {
+      "path": "tests/pairs/project-map/render.mjs",
+      "size": 830,
+      "sha256": "2414dfcd9487569665af40d88f235db4425c2c10ab3e4f18ec4c727cc19e778d"
+    },
+    {
+      "path": "tests/pairs/proposal-handoff/behavior.test.mjs",
+      "size": 1168,
+      "sha256": "91f3a1dd9247be6b33f5e42a303b26ae86d25f426ccca67f80e1cb5cb58e016f"
+    },
+    {
+      "path": "tests/pairs/proposal-handoff/boundaries.test.mjs",
+      "size": 1182,
+      "sha256": "d9d87a620f59f194d1a90ea23b49603b3e0c40f439e4e2b9f1651eb14ff5084d"
+    },
+    {
       "path": "tests/pairs/registry.json",
-      "size": 3698,
-      "sha256": "95d3415d007da53dfad86297608449a04b9310c9b65834d981d5cd35d33ec294"
+      "size": 5238,
+      "sha256": "9f3557c062f3082533b2ec34be6f7c5a526c07543b469ccf1d094fbd9405c183"
     },
     {
       "path": "tests/pairs/test-workflow/behavior.test.cjs",
@@ -7647,8 +7752,8 @@
     },
     {
       "path": "worker/index.ts",
-      "size": 9878,
-      "sha256": "3ad409139a344fde59ac59ff7ae7078fde2f34f7196bb483fb12701f3e6bad1d"
+      "size": 10124,
+      "sha256": "a5e82d93625b786818ed71801332f84043b3454690f31c195378d6b0a6e6125f"
     },
     {
       "path": "worker/orchestration.ts",
