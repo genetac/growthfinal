@@ -465,8 +465,8 @@
     },
     {
       "path": "app/welcome/delivery-overview.tsx",
-      "sha256": "5f48d8cdb76e013c407a6251c32071a6cbd2b087ec50ac61d2e2281803fd02ab",
-      "lines": 28,
+      "sha256": "459a1cfd17c7a47ce6f56150c188fa67ee0c636a037ef1789831484eb73f581e",
+      "lines": 23,
       "kind": "Static entry point"
     },
     {
@@ -501,8 +501,8 @@
     },
     {
       "path": "app/welcome/welcome-experience.tsx",
-      "sha256": "9c04e071f7fe34460230f9178446d07a2e03b319ec6c4e04f8b96aeb0ca501a6",
-      "lines": 141,
+      "sha256": "5ae0ad6c99c1323a9a7bcb23a25e050daa883f5837057bce83e91b5aa0076d1a",
+      "lines": 142,
       "kind": "Static entry point"
     },
     {

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "business-schema",
+  "status": "completed",
+  "completedAt": "2026-10-27T13:12:05.358Z",
+  "sourceBaseCommit": "f372aa8d20608e3fc2120cdfb75521416dc20e8c",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/business-schema/behavior.test.mjs tests/pairs/business-schema/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "c2b8f8c39305c7ebf4a7d72279a32172be920095f58c62c801edda190cf688ac",
+  "testFiles": [
+    {
+      "path": "tests/pairs/business-schema/behavior.test.mjs",
+      "sha256": "7c4ee34160fd25048c446446b457b0acd3550da5984817764f2d4097ba3a732b"
+    },
+    {
+      "path": "tests/pairs/business-schema/boundaries.test.mjs",
+      "sha256": "add83b4ff6dc72211ca098ab201433fc4f84fb2230177e2557b223d4014000ff"
+    }
+  ]
+}

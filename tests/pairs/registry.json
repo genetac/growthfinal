@@ -64,6 +64,54 @@
         }
       ],
       "receipt": "tests/completed/build-plan-20261027121418661.json"
+    },
+    {
+      "id": "module-lab",
+      "purpose": "Locally preview bounded messaging decisions and sample migration mapping without external execution.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-lab/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-lab/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-lab-20261027131204866.json"
+    },
+    {
+      "id": "business-schema",
+      "purpose": "Generate escaped, confirmed-fact business schema drafts across business categories.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/business-schema/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/business-schema/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/business-schema-20261027131205358.json"
+    },
+    {
+      "id": "delivery-language",
+      "purpose": "Translate the delivery overview and nine starting directions into Lithuanian without changing contractual terms.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/delivery-language/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/delivery-language/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/delivery-language-20261027131206289.json"
     }
   ]
 }

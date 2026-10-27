@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "module-lab",
+  "status": "completed",
+  "completedAt": "2026-10-27T13:12:04.866Z",
+  "sourceBaseCommit": "f372aa8d20608e3fc2120cdfb75521416dc20e8c",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/module-lab/behavior.test.mjs tests/pairs/module-lab/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "eb8552942df3a5a45f1f8e58598f50b51ca6ddb405a2081f9f7298f63eb5415d",
+  "testFiles": [
+    {
+      "path": "tests/pairs/module-lab/behavior.test.mjs",
+      "sha256": "240954c119aa13a0245358290bd5e5cfd43e2fe53178949e5cd1472c304b7ea8"
+    },
+    {
+      "path": "tests/pairs/module-lab/boundaries.test.mjs",
+      "sha256": "c55719d20e0319243f0e621e1ab9385045fe19a2445d93351c077c0191c482f2"
+    }
+  ]
+}
