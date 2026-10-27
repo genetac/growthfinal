@@ -1,0 +1,22 @@
+/* Loyalty and CRM for any business type — layout for the new controls.
+   Colours reuse the existing admin palette and segment chips. */
+.loy-type{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:start;margin-top:8px}
+.loy-type>button{margin-top:26px;white-space:nowrap}
+.loy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 16px;align-items:start}
+.loy-rules{display:grid;gap:6px}
+.loy-rule{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(3,minmax(70px,1fr));gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--adm-line,#e8dcc8);border-radius:10px;background:#fff}
+.loy-rule.head{border:0;background:none;padding:0 10px;font-size:.78rem;color:#7a6e5d;font-weight:600}
+.loy-rule.off{opacity:.6}
+.loy-rule label{display:flex;gap:8px;align-items:center;font-weight:500}
+.loy-rule input[type=number]{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--adm-line,#e8dcc8);border-radius:8px;padding:6px 8px;background:#fffdf9}
+.loy-rule input[type=number]:disabled{background:transparent;border-color:transparent}
+.crm-record{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 16px;align-items:start}
+.crm-record input:not([type=checkbox]),.crm-record select,.loy-grid input,.loy-type select{width:100%;max-width:100%;box-sizing:border-box}
+.crm-record input[type=checkbox],.loy-rule input[type=checkbox]{width:auto;flex:none}
+.crm-record .crm-consent{display:flex;gap:8px;align-items:center;font-size:.9rem;margin:30px 0 0;grid-column:span 1}
+.crm-record>button{margin-top:26px;justify-self:start}
+.crm-record>.adm-note{grid-column:1/-1}
+.crm-seg.seg-at-risk{background:#fdf1dc;color:#8a5a00;border-color:#f0d49a}
+.crm-seg.seg-lapsed{background:#f8e3e1;color:#8f2f25;border-color:#ebbdb7}
+.crm-row small+small{display:block}
+@media(max-width:720px){.loy-type{grid-template-columns:1fr}.loy-rule{grid-template-columns:1fr 1fr 1fr}.loy-rule label{grid-column:1/-1}.loy-rule.head{display:none}}

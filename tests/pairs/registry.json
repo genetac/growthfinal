@@ -160,6 +160,54 @@
         }
       ],
       "receipt": "tests/completed/proposal-handoff-20261027140627365.json"
+    },
+    {
+      "id": "kit-connectors",
+      "purpose": "Split the Broader kit into measured connectors and map a changed original folder to the connectors it touches.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/kit-connectors/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/kit-connectors/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/kit-connectors-20261027200246168.json"
+    },
+    {
+      "id": "generic-engagement",
+      "purpose": "Loyalty and customer profiles work for any business type: activity-based earning, presets, segments, idempotent references, legacy restaurant settings unchanged.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/generic-engagement/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/generic-engagement/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/generic-engagement-20261027200245576.json"
+    },
+    {
+      "id": "module-business-pricing",
+      "purpose": "Each catalogue module is priced per business type (fit, custom quote, owner override) and the business type is detected from the first page and confirmed by an operator.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-business-pricing/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-business-pricing/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-business-pricing-20261027203203679.json"
     }
   ]
 }

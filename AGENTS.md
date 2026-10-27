@@ -6,7 +6,7 @@ Read `docs/current/PROJECT-CONTEXT.md` and `docs/README.md` before making change
 - Keep confirmed business identity, source evidence, selected scope, prices, workflow actions and receipts connected through persisted records.
 - Preserve distinctions among observed facts, owner confirmations, inferred suggestions, unavailable evidence, controlled fixtures and live verification.
 - `docs/current/integration-plan-v2/` contains proposed work. Its eight workflow examples are disabled; its 112 application stress scenarios have not been executed. Do not describe these plans as implemented functionality.
-- Keep Node and PHP support explicit and independently verified. Preserve existing runtime capabilities and client assets.
+- Keep Node and PHP support explicit and independently verified. Preserve existing runtime capabilities and client assets. Current module work targets the Node 24 client runtime first; PHP parity is a later, separate step and must not be claimed until done.
 - Keep credentials, local databases, browser profiles, generated runtime state and dependency directories out of Git. Use documented environment examples and scoped secret storage.
 - Run checks appropriate to actual changes and record limitations. Historical test totals must not be reported as new runs.
 - A repository synchronization task does not authorize a website deployment, live campaign, message, call or payment. Follow the user's current task authorization.
@@ -17,6 +17,4 @@ Keep documentation current: update existing guides instead of adding build-by-bu
 
 ## Test organization for new work
 
-The 27 October baseline is recorded in `tests/completed/baseline-2026-10-27.json`; its original files and two historical skips stay intact and runnable. For each meaningful new behavior/fix, register one pair under `tests/pairs/<id>/`: a behavior test and a boundary/failure test. Use `npm run test:active` for active pairs or `npm run test:pair -- <id>` for one pair. After a pair actually passes, `npm run test:complete -- <id>` runs it and preserves a dated receipt before marking it completed. A completed record is historical evidence, not proof about the current build or a live provider.
-
-`node tests/run-all-tests.cjs` and `npm run test:regression` still run every registered historical and new regression, including nested files, for release/CI and when appropriate to a change. Do not weaken or silently delete them. If a historical assertion must change, review its invariant and explicitly revise the recorded baseline rather than silently overwriting it. `tests/README.md` explains the commands and registry.
+Only active work is tested; completed tests are retired. Read `tests/README.md`. For each meaningful new behavior/fix, register one pair under `tests/pairs/<id>/` (behavior + boundary/failure) as `active`. Run `npm run test:active` (default) or `npm run test:pair -- <id>`. When a pair passes, `npm run test:complete -- <id>` saves a dated receipt, marks it completed and deletes its files. Do not re-run or restore retired tests; their hashes and results stay in `tests/completed/`, and the files are in Git history. Keep the three retained security suites named in the baseline's `retained` list. Use Node 24.

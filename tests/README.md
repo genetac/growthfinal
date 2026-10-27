@@ -1,19 +1,19 @@
 # Test workflow
 
-The completed baseline is recorded in [baseline-2026-10-27.json](completed/baseline-2026-10-27.json): 220 preserved test files, 797 passes and two skipped historical fixtures in its original run. Those files retain their paths, can still be run and protect current behavior. A previous pass is a historical observation, not proof the current code or a live provider passed.
+**Only active work is tested.** Completed tests are retired: they are not kept or re-run. On 27 October 2026 the 218-file baseline (797 passes and 2 skips in its original run) and ten completed pairs were retired at the owner's direction. Their paths, hashes and results remain in [the baseline record](completed/baseline-2026-10-27.json) and the pair receipts in `tests/completed/`. The files are recoverable from Git at the baseline's `retiredFromCommit`. A retired pass is a historical observation, not proof about the current code.
 
-For meaningful new behavior or fixes, create `tests/pairs/<pair-id>/behavior.test.mjs` and `boundaries.test.mjs` (Node `.js`/`.cjs` equivalents are supported). Register exactly those two paths and an `active` status in [registry.json](pairs/registry.json). Behavior tests exercise the actual useful outcome; boundary tests exercise permissions, invalid input, failure, isolation or recovery appropriate to that change. Avoid a test that merely repeats the implementation.
+Three security suites are deliberately **retained** and run with active work: the fail-closed authentication checks (`request-auth-policy`, `fail-closed-auth-f02`) and the web-collector SSRF wrapper (`scrapling-security-f06`). The CI security audit requires them.
+
+For each meaningful new behavior or fix, create `tests/pairs/<pair-id>/behavior.test.mjs` and `boundaries.test.mjs`. Register exactly those two paths with `active` status in [registry.json](pairs/registry.json). Behavior tests exercise the useful outcome; boundary tests exercise permissions, invalid input, failure, isolation or recovery.
 
 ```text
-npm run test:active                         # active new pairs
-npm run test:pair -- <pair-id>              # one active or completed pair
-npm run test:complete -- <pair-id>          # run, save receipt, mark completed
-npm run test:completed                      # recorded baseline and completed pairs
-npm run test:regression                     # all registered tests, release/CI
-node tests/run-all-tests.cjs --summary      # counts and historical boundary
-node tests/run-all-tests.cjs --list         # every regression; no execution
+npm run test:active                  # active pairs + retained security suites (the default)
+npm run test:pair -- <pair-id>       # one active pair
+npm run test:complete -- <pair-id>   # run it; on success save a receipt, mark completed and delete its files
+node tests/run-all-tests.cjs --summary
+node tests/run-all-tests.cjs --list  # every test file still present
 ```
 
-Completion requires an actual nonempty passing run. The receipt records original counts, skipped tests, Node version, test-file hashes and the run-log digest; it does not certify a provider or production. Failed, cancelled, all-skipped or concurrently changed runs cannot be marked complete. Previous receipts stay available when a pair is re-run. The registry validates exactly two distinct roles per pair, rejects unregistered tests and verifies preserved source hashes. If an old assertion genuinely needs revision, explicitly review its invariant and update/reopen the baseline with a new dated receipt rather than silently overwriting history.
+Completion requires a nonempty passing run. The receipt records counts, skips, Node version, test-file hashes and the run-log digest; it does not certify a provider or production. Failed, cancelled, all-skipped or concurrently changed runs cannot be completed. The registry still requires exactly two roles per pair and rejects unregistered test files. `npm test` and CI Gate 7 run active work only.
 
-`npm test`, `node tests/run-all-tests.cjs`, source certification and CI retain the full recursive regression suite, including completed tests. New changes can run a relevant pair first and broaden coverage for their actual risk.
+Support folders (`helpers/`, `fixtures/`, `support/`, `browser/`, `client-runtime/`) are tools, not tests, and stay. Node 24 is the baseline runtime.

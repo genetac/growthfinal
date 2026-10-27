@@ -8,7 +8,9 @@ export type BackboneModuleId = typeof backboneModuleIds[number];
 type Support = { status:'source-present'|'limited'|'adapter-required'; note:string };
 type Binding = { slot:string; read:string; write?:string; rule:string };
 type Module = {
-  id:BackboneModuleId; title:string; dependencies:BackboneModuleId[]; restaurantOnly?:boolean;
+  id:BackboneModuleId; title:string; dependencies:BackboneModuleId[];
+  /** true: restaurant backend on every runtime; 'php': restaurant-only on PHP while the Node runtime is generic. */
+  restaurantOnly?:boolean|BackboneRuntime;
   node:Support; php:Support; connections:string[];
   admin?:{title:string; permission:string; endpoint:string}; bindings:Binding[];
 };
@@ -53,9 +55,9 @@ export const backboneModules:Module[] = [
     bindings:[{slot:'receipt',read:'adapter:delivery-status',rule:'Receipt delivery is separate from order creation; expose failures without duplicating orders.'}]},
   {id:'push',title:'Browser push',dependencies:['accounts','admin'],...both('Owner/customer subscriptions and VAPID delivery.'),connections:['push.vapid'],
     admin:{title:'Devices',permission:'orders',endpoint:'/api/admin/push'},bindings:[{slot:'push-opt-in',read:'/api/me/push',write:'/api/me/push',rule:'Ask for browser permission and retain subscription ownership; a subscription is not email consent.'}]},
-  {id:'loyalty',title:'Loyalty and rewards',dependencies:['accounts','pickup'],restaurantOnly:true,...both('Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required.'),connections:[],
+  {id:'loyalty',title:'Loyalty and rewards',dependencies:['accounts','push'],restaurantOnly:'php',node:present('Any business type (adapter 4): points and stamps from purchases, bookings, visits, jobs, memberships and referrals, business-type presets, idempotent references and reward redemption; pilot configuration required.'),php:limited('Restaurant orders only on PHP (adapter 3); the generic activity model is Node-only until ported.'),connections:[],
     admin:{title:'Loyalty',permission:'owner',endpoint:'/api/admin/loyalty'},bindings:[{slot:'rewards',read:'/api/me/loyalty',write:'/api/me/redeem',rule:'Display only server-issued points and redemption state.'}]},
-  {id:'crm',title:'Dormant-customer follow-up',dependencies:['loyalty','push'],restaurantOnly:true,node:limited('Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation.'),php:limited('Same loyalty/push restriction; marketing email is blocked.'),connections:['automation.scheduler'],
+  {id:'crm',title:'Customers, segments & win-back',dependencies:['loyalty','push'],restaurantOnly:'php',node:limited('Any business type (adapter 4): profiles from orders and staff-recorded activities, business-type segments and push win-back. Marketing email is explicitly blocked pending consent/unsubscribe implementation.'),php:limited('Same loyalty/push restriction; marketing email is blocked.'),connections:['automation.scheduler'],
     admin:{title:'Customer follow-up',permission:'owner',endpoint:'/api/admin/crm/winback'},bindings:[]},
   {id:'recommendations',title:'Menu recommendations',dependencies:['menu','pickup'],restaurantOnly:true,...both('Order co-occurrence and category fallback, without a required AI API.'),connections:[],
     bindings:[{slot:'recommendations',read:'/api/recommendations',rule:'Recommendations depend on eligible order history; do not invent popularity for a new client.'}]},
@@ -112,6 +114,7 @@ export function parseBackboneProfile(value:unknown):ClientBackboneProfile {
   return {schemaVersion:1,clientId,displayName,runtime:row.runtime,vertical:row.vertical,origin:origin?new URL(origin).origin:'',designId,market:{city,country,locale,timeZone,currency},modules:row.modules as BackboneModuleId[],...(row.deliveryTarget!==undefined?{deliveryTarget:validateDeliveryTarget(row.deliveryTarget,row.runtime)}:{}),...(row.previewOrigin!==undefined?{previewOrigin:validatePreviewOrigin(row.previewOrigin)}:{})};
 }
 
+export function restaurantOnly(row:{restaurantOnly?:boolean|BackboneRuntime},runtime:BackboneRuntime){return row.restaurantOnly===true||row.restaurantOnly===runtime;}
 export function compileClientBackbone(input:unknown) {
   const profile=parseBackboneProfile(input),selected=new Set<BackboneModuleId>(),visiting=new Set<BackboneModuleId>();
   function add(id:BackboneModuleId){if(selected.has(id))return;if(visiting.has(id))throw Error('Backend module dependency cycle.');visiting.add(id);const entry=backboneModules.find(row=>row.id===id)!;entry.dependencies.forEach(add);visiting.delete(id);selected.add(id);}
@@ -121,11 +124,11 @@ export function compileClientBackbone(input:unknown) {
   const modules=[...selected].map(id=>{const row=backboneModules.find(entry=>entry.id===id)!;return {id,title:row.title,requested:requested.has(id),dependencies:row.dependencies,support:row[profile.runtime],connections:row.connections,admin:row.admin||null,bindings:row.bindings};});
   const blockers:{code:string;moduleId?:BackboneModuleId;message:string}[]=[];
   for(const row of modules){const definition=backboneModules.find(entry=>entry.id===row.id)!;
-    if(definition.restaurantOnly&&profile.vertical!=='restaurant')blockers.push({code:'vertical-adapter-required',moduleId:row.id,message:`${row.title} comes from the restaurant backend. Implement and verify this vertical before enabling it.`});
+    if(restaurantOnly(definition,profile.runtime)&&profile.vertical!=='restaurant')blockers.push({code:'vertical-adapter-required',moduleId:row.id,message:`${row.title} comes from the restaurant backend. Implement and verify this vertical before enabling it.`});
     if(row.support.status==='adapter-required')blockers.push({code:'runtime-adapter-required',moduleId:row.id,message:row.support.note});
   }
   const missingInputs=[...(!profile.origin?['Approved production origin']:[]),...(!profile.market.city?['Target city']:[]),...(!profile.market.country?['Target country']:[]),...(!profile.market.locale?['Content locale']:[]),...(!profile.market.timeZone?['Business time zone']:[]),...((selected.has('pickup')||selected.has('reservations'))&&!profile.market.currency?['Order currency']:[])];
-  const supported=modules.filter(row=>row.support.status!=='adapter-required'&&!(profile.vertical!=='restaurant'&&backboneModules.find(def=>def.id===row.id)!.restaurantOnly));
+  const supported=modules.filter(row=>row.support.status!=='adapter-required'&&!(profile.vertical!=='restaurant'&&restaurantOnly(backboneModules.find(def=>def.id===row.id)!,profile.runtime)));
   const connections=[...new Set(supported.flatMap(row=>row.connections))].sort().map(id=>({id,state:'not-verified',scope:profile.clientId,rule:'Resolve through this client’s private runtime configuration; profile and design exports contain no credentials.'}));
   const adminSections=supported.filter(row=>row.admin).map(row=>({moduleId:row.id,...row.admin!}));
   const designBindings=supported.flatMap(row=>row.bindings.map(binding=>({moduleId:row.id,...binding})));

@@ -87,6 +87,8 @@ These plans are optional reviewed starting scopes; the complete capability catal
 | A stronger website | €1,990.00 | $2,226.41 | One time | website, visual-editor, local-seo |
 | Connected operations | €1,290.00 | $1,443.25 | One time | workflow-automation, transactional-email, human-handoff |
 | Keep it working | €199.00 | $222.64 | Per month | monitoring, backups, access-security |
+| Premium connected business | €4,990.00 | $5,582.81 | One time | website, visual-editor, local-seo, public-research, keyword-research, content-program, analytics, training, online-intake, crm, transactional-email, human-handoff |
+| Enterprise architecture | €Quote | $Quote | One time | public-research, quotes |
 
 ## Reusable client backend modules
 
@@ -106,8 +108,8 @@ Source inspection only. Each new client needs their own identity, accounts, data
 | Customer accounts | source-present: Password accounts, customer sessions and own-order history. | source-present: Password accounts, customer sessions and own-order history. | Local application data |
 | Transactional email | source-present: Configurable SMTP and editable event templates. | source-present: Configurable SMTP and editable event templates. | email.smtp |
 | Browser push | source-present: Owner/customer subscriptions and VAPID delivery. | source-present: Owner/customer subscriptions and VAPID delivery. | push.vapid |
-| Loyalty and rewards | source-present: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required. | source-present: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required. | Local application data |
-| Dormant-customer follow-up | limited: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation. | limited: Same loyalty/push restriction; marketing email is blocked. | automation.scheduler |
+| Loyalty and rewards | source-present: Any business type (adapter 4): points and stamps from purchases, bookings, visits, jobs, memberships and referrals, business-type presets, idempotent references and reward redemption; pilot configuration required. | limited: Restaurant orders only on PHP (adapter 3); the generic activity model is Node-only until ported. | Local application data |
+| Customers, segments & win-back | limited: Any business type (adapter 4): profiles from orders and staff-recorded activities, business-type segments and push win-back. Marketing email is explicitly blocked pending consent/unsubscribe implementation. | limited: Same loyalty/push restriction; marketing email is blocked. | automation.scheduler |
 | Menu recommendations | source-present: Order co-occurrence and category fallback, without a required AI API. | source-present: Order co-occurrence and category fallback, without a required AI API. | Local application data |
 | Online payments | source-present: Stripe checkout/webhook verification and PayPal create/capture helpers; provider setup and concurrency checks still required. | adapter-required: Public payment config disables Stripe and PayPal; no checkout/webhook implementation in this PHP package. | payments.selectedProvider, payments.webhookVerification |
 | Social sign-in | source-present: Google/Facebook OAuth and Telegram flows with account linking. | adapter-required: Public social config disables all three providers; new auth adapters are required. | social.selectedProvider, social.sessionSigning |
@@ -171,7 +173,7 @@ Broader kit reference. Source presence is separate from setup and live acceptanc
 | Accessibility & usability improvements | Delivery service | not-applicable | not-applicable | The mobile booking and menu journey can be demonstrated; accessibility review remains a scoped service.  |
 | Online forms, joining & intake | Partly in Broader kit | source-present | source-present | Restaurant request forms exist. Generic joining/intake fields, validation and the receiving staff workflow. |
 | Customer accounts & portal | In Broader kit | source-present | source-present | Customer accounts and own-order history exist; configuration and acceptance remain required.  |
-| Unified CRM & sales pipeline | Partly in Broader kit | limited | limited | Customer profiles and bounded dormant-customer follow-up exist. A generic sales pipeline and external CRM sync. Marketing email remains blocked pending consent/unsubscribe implementation. |
+| Unified CRM & sales pipeline | Partly in Broader kit | limited | limited | Customer profiles for any business type (orders plus staff-recorded bookings, visits, jobs, memberships, referrals and purchases), business-type segments and bounded push win-back exist on the Node kit (adapter 4); PHP remains restaurant-order based. A generic sales pipeline and external CRM sync. Marketing email remains blocked pending consent/unsubscribe implementation. |
 | Quotes, proposals & approval | Outside kit scope | not-applicable | not-applicable | Agency proposal tools are separate from the Broader kit restaurant foundation.  |
 | Document & signature workflow | Not in Broader kit | not-applicable | not-applicable | No signature-provider workflow is part of the restaurant kit. Signer access, document versioning and a reviewed signature adapter. |
 | Checkout & payment integration | Partly in Broader kit | source-present | adapter-required | Node has Stripe/PayPal checkout source; the PHP kit disables online gateways. PHP checkout/webhook adapters. Merchant setup, failed/duplicate payment checks and settlement reconciliation. |
@@ -200,7 +202,7 @@ Broader kit reference. Source presence is separate from setup and live acceptanc
 | Front-desk check-in | Not in Broader kit | not-applicable | not-applicable | Front-desk membership check-in is not in the kit. Eligibility checks, scanning and manual fallback. |
 | Door & physical access control | Not in Broader kit | not-applicable | not-applicable | Physical access-control hardware is not integrated. Controller survey, vendor adapter and supervised emergency/offline testing. |
 | Member mobile app: iOS & Android | Not in Broader kit | not-applicable | not-applicable | A responsive website and browser push are not native iOS/Android apps. Native app scope, store accounts, release and device acceptance. |
-| Loyalty, rewards & referrals | In Broader kit | source-present | source-present | Points, stamps and rewards exist as a gated pilot, disabled by default. Owner-approved pilot rules and award/reversal acceptance before activation. |
+| Loyalty, rewards & referrals | In Broader kit | source-present | limited | Points, stamps and rewards exist as a gated pilot, disabled by default. On the Node kit (adapter 4) they earn from any activity type with business-type presets; PHP still earns from restaurant orders only. Owner-approved pilot rules and award/reversal acceptance before activation. PHP port of the activity model. |
 | Staff scheduling & time tracking | Not in Broader kit | not-applicable | not-applicable | Staff roles do not implement shift scheduling or time tracking. Shift calendars, attendance approvals and payroll export. |
 | Staff onboarding & HR records | Partly in Broader kit | source-present | source-present | Staff accounts, roles and internal help tools exist. HR records, onboarding tasks, retention and offboarding procedures. |
 | Payroll integration & staff finance | Not in Broader kit | not-applicable | not-applicable | There is no payroll integration in the restaurant kit. A country-supported provider, qualified review and pay/time reconciliation. |
@@ -209,7 +211,7 @@ Broader kit reference. Source presence is separate from setup and live acceptanc
 | Data migration & system handover | Delivery service | not-applicable | not-applicable | Data mapping, migration and handover need a scoped delivery process.  |
 | Cross-system workflow automation | Outside kit scope | not-applicable | not-applicable | General cross-system automation is outside this kit review.  |
 | Attribution & reporting dashboard | Partly in Broader kit | source-present | source-present | Website measurement configuration is a foundation. A verified attribution/event dashboard; Growth OS owner-data connectors are separate. |
-| Segmentation & retention workflows | Partly in Broader kit | limited | limited | Gated loyalty and opt-in push follow-up exist. Marketing email eligibility/unsubscribe and accepted delivery/retry handling. |
+| Segmentation & retention workflows | Partly in Broader kit | limited | limited | Gated loyalty and opt-in push follow-up exist; on Node the at-risk/lapsed thresholds follow the business type. Marketing email eligibility/unsubscribe and accepted delivery/retry handling. |
 | Data sync & business intelligence | Outside kit scope | not-applicable | not-applicable | General system synchronization is outside this restaurant kit review.  |
 | Hosting, domains & deployment | Delivery service | not-applicable | not-applicable | Hosting and deployment are services with runtime-specific requirements.  |
 | Backups, restore & recovery | Delivery service | not-applicable | not-applicable | A backup configuration and successful restore drill must be agreed and verified.  |
@@ -333,7 +335,7 @@ The private administrator offers view also maps the 13 reference modules and dis
 
 ## Detailed module delivery scopes
 
-Scope version 2026-10-27.1. These proposed finite units explain the work; accepted Core agreements remain authoritative. Required prerequisites may be met by a compatible existing system. Conditional services are selected only when needed; bundled outputs are not billed twice.
+Scope version 2026-10-27.2. These proposed finite units explain the work; accepted Core agreements remain authoritative. Required prerequisites may be met by a compatible existing system. Conditional services are selected only when needed; bundled outputs are not billed twice.
 
 ### Business discovery & competitor research
 
@@ -472,10 +474,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One four-week calendar and two reviewed articles of up to 800 words from approved business facts.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One four-week calendar and two reviewed articles of up to 800 words from approved business facts. Workflow: Approved facts → Editorial calendar/draft → Factual review → Approved publication.
+2. Establish the source of truth and required permissions: Approved business facts and exact draft revision; publishing permission is separate.
+3. Specify article count/length, calendar, reviewers and revision rounds; bind the chosen CMS and publication receipt.
+4. Review the exact failure case in staging: Changing an approved draft must invalidate its publication approval. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -491,8 +493,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Approve factual claims and intent mapping before publishing; check duplication.
-2. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
-3. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
+2. Changing an approved draft must invalidate its publication approval.
+3. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
+4. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
 
 **Beyond this unit:** Further articles, interviews, regulated-topic expertise or monthly production.
 
@@ -552,10 +555,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One advertising account, one campaign, two ad groups and one launch check.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One advertising account, one campaign, two ad groups and one launch check. Workflow: Approved offer/budget → Campaign draft → Exact launch approval → Spend/conversion review.
+2. Establish the source of truth and required permissions: Business-owned advertising account and actual provider/budget state.
+3. Select a supported campaign adapter and implement account scope, spend admission, pause and reconciliation.
+4. Review the exact failure case in staging: Changed creative/budget invalidates approval; a staging test cannot launch paid activity. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -571,8 +574,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Owner approves account, budget, creative and tracking; verify spend limits before activation.
-2. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
-3. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
+2. Changed creative/budget invalidates approval; a staging test cannot launch paid activity.
+3. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
+4. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
 
 **Beyond this unit:** Ad spend, ongoing optimisation, creative production or additional platforms.
 
@@ -591,10 +595,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Audit ten relevant directory entries and prepare up to five owner-approved submissions.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Audit ten relevant directory entries and prepare up to five owner-approved submissions. Workflow: Canonical facts → Destination audit → Approved submission → Observed listing.
+2. Establish the source of truth and required permissions: Canonical location facts and actual destination; submitted is distinct from published.
+3. Replace generic software-build wording with finite destination eligibility, submission approval and actual outcome checks.
+4. Review the exact failure case in staging: A submission is not counted as published until the destination is observed and dated. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -609,8 +613,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Review each destination, publication rights and resulting link; no ranking guarantee.
-2. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
-3. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
+2. A submission is not counted as published until the destination is observed and dated.
+3. Keep each observed fact linked to its source, market and date; missing measurements remain unknown.
+4. Review factual claims and any live edit/submission with the owner; record the actual destination and outcome.
 
 **Beyond this unit:** Paid listings, editorial placements, guaranteed links or continuing outreach.
 
@@ -629,10 +634,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing design system adapted to one brand, up to five pages, one language and supplied content.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing design system adapted to one brand, up to five pages, one language and supplied content. Workflow: Approved page map → Branded staging → Customer task review → Release/handover.
+2. Establish the source of truth and required permissions: Approved page/content revision, client-owned domain and chosen runtime.
+3. Complete generic branding and selected public customer journeys independently on Node/PHP and the intended host.
+4. Review the exact failure case in staging: A valid form reaches the right staff queue once; rollback preserves database, uploads and key. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -648,8 +653,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Approve a staging design; test mobile, forms and rollback before release.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
+2. A valid form reaches the right staff queue once; rollback preserves database, uploads and key.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
 
 **Beyond this unit:** Unique design system, substantial migration or additional page types; Core allows eight pages.
 
@@ -668,10 +674,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing visual editor, approved blocks, preview and publication controls.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing visual editor, approved blocks, preview and publication controls. Workflow: Editable block → Versioned draft → Device preview → Separate publication.
+2. Establish the source of truth and required permissions: Versioned document, draft/published state and server publication permission.
+3. Guide one edit/preview/publish/recovery task and verify block schema, permissions, conflict and host rebuild behavior.
+4. Review the exact failure case in staging: A stale editor save returns a conflict; a draft-only editor cannot publish. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -686,8 +692,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test role permissions, draft previews, responsive layouts and separate publish approval.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
+2. A stale editor save returns a conflict; a draft-only editor cannot publish.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
 
 **Beyond this unit:** New editor features, arbitrary third-party site editing or new component development.
 
@@ -706,11 +713,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One additional language for up to eight existing pages, supplied translations and language-routing QA.
-3. Reviewed translations, language routing, localized metadata and hreflang.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One additional language for up to eight existing pages, supplied translations and language-routing QA. Workflow: Reviewed translation → Locale route → Metadata/hreflang → Language task check.
+2. Establish the source of truth and required permissions: Human-reviewed translation and explicit page/locale mapping.
+3. Build locale routing, canonical/hreflang and translated customer/validation text; bilingual article copy alone is insufficient.
+4. Review the exact failure case in staging: Switching language preserves the equivalent page/task; a missing translation uses the agreed fallback. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -726,8 +732,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Review translations, localized URLs and search metadata with the owner.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
+2. Switching language preserves the equivalent page/task; a missing translation uses the agreed fallback.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
 
 **Beyond this unit:** Translation writing, specialist translation, additional locales or larger catalogues.
 
@@ -746,10 +753,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. A defined remediation batch on up to five page templates: keyboard, labels, focus and contrast.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: A defined remediation batch on up to five page templates: keyboard, labels, focus and contrast. Workflow: Reproduced barrier → Finite remediation → Keyboard/assistive check → Evidence/remaining issues.
+2. Establish the source of truth and required permissions: Reproducible barrier and dated results for the stated page/version.
+3. Replace generic configuration prose with a remediation list and representative keyboard, contrast, label and assistive checks.
+4. Review the exact failure case in staging: A keyboard user completes the task with visible focus and field-associated errors. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -764,8 +771,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test keyboard, labels, contrast and representative customer journeys; record remaining issues.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
+2. A keyboard user completes the task with visible focus and field-associated errors.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
 
 **Beyond this unit:** Full conformance audit, certification, legal assurance or extensive custom components.
 
@@ -825,10 +833,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing sign-in/recovery and one portal view restricted to the customer's own requests.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing sign-in/recovery and one portal view restricted to the customer's own requests. Workflow: Sign-in/recovery → Own requests → Own details/documents → Safe support handoff.
+2. Establish the source of truth and required permissions: Authenticated customer identity and server-filtered ownership.
+3. Adapt own-record projection, recovery/expiry and document permissions; add empty, denied and expired-session examples.
+4. Review the exact failure case in staging: Changing a URL cannot expose another customer’s records; revoked access fails on the next request. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -844,8 +852,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify recovery and that one customer cannot read another customer’s records.
-2. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
-3. Test the agreed customer journey and its failure state on the intended runtime before handover.
+2. Changing a URL cannot expose another customer’s records; revoked access fails on the next request.
+3. Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.
+4. Test the agreed customer journey and its failure state on the intended runtime before handover.
 
 **Beyond this unit:** SSO, bespoke account lifecycles, new role models or additional portal features.
 
@@ -855,7 +864,7 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **Standard unit:** One sales pipeline, five stages, standard contact history and one clean CSV of up to 500 contacts.
 
-**Kit coverage:** Partly in Broader kit. Customer profiles and bounded dormant-customer follow-up exist.
+**Kit coverage:** Partly in Broader kit. Customer profiles for any business type (orders plus staff-recorded bookings, visits, jobs, memberships, referrals and purchases), business-type segments and bounded push win-back exist on the Node kit (adapter 4); PHP remains restaurant-order based.
 
 **Existing starting point**
 
@@ -906,10 +915,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One quote template and an approval/decline link with a timestamped decision.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One quote template and an approval/decline link with a timestamped decision. Workflow: Selected scope/prices → Quote revision → Approver issue → Customer decision.
+2. Establish the source of truth and required permissions: Immutable approved quote, scope revision, currency and expiry.
+3. Adapt the existing agency proposal engine to the client’s UI, documents and decision boundary.
+4. Review the exact failure case in staging: A superseded/expired quote cannot be accepted; retry preserves the original accepted amount/scope. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -925,8 +934,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify quote revision, currency, expiration, acceptance and the exact approved scope.
-2. Test the happy path, denial of another customer/business’s records and the actor/date history.
-3. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
+2. A superseded/expired quote cannot be accepted; retry preserves the original accepted amount/scope.
+3. Test the happy path, denial of another customer/business’s records and the actor/date history.
+4. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
 
 **Beyond this unit:** Complex pricing, line-item negotiation, legal signature or multiple approval chains.
 
@@ -945,11 +955,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One document template and one supported e-sign provider workflow with status/audit references.
-3. Signer access, document versioning and a reviewed signature adapter.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One document template and one supported e-sign provider workflow with status/audit references. Workflow: Locked document → Verified signer route → Provider signature → Retained evidence/export.
+2. Establish the source of truth and required permissions: Exact document hash/version, signer identity and agreed signature evidence.
+3. Implement one supported signature provider, verified callbacks, access expiry and evidence retention; no simulated legal signature.
+4. Review the exact failure case in staging: A callback for another document/version cannot mark this agreement signed. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -965,8 +974,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify signer access, document version, evidence retention and applicable signature needs.
-2. Test the happy path, denial of another customer/business’s records and the actor/date history.
-3. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
+2. A callback for another document/version cannot mark this agreement signed.
+3. Test the happy path, denial of another customer/business’s records and the actor/date history.
+4. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
 
 **Beyond this unit:** Qualified-signature requirements, legal drafting or additional providers.
 
@@ -1027,11 +1037,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported invoicing provider, invoice/status sync and two reminder rules.
-3. Approved invoice numbering, tax mapping, accounting and reminder suppression.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported invoicing provider, invoice/status sync and two reminder rules. Workflow: Approved sale → Numbered invoice → Reconciled payment → Reminder/correction.
+2. Establish the source of truth and required permissions: Accountant-approved entity/tax/numbering and authoritative provider document.
+3. Implement the selected invoice adapter, correction mapping and payment-aware reminder suppression.
+4. Review the exact failure case in staging: Replayed sales create one invoice; paid or void invoices cannot receive overdue reminders. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1046,8 +1055,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Accountant reviews tax fields and numbering; verify payment and reminder suppression.
-2. Test the happy path, denial of another customer/business’s records and the actor/date history.
-3. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
+2. Replayed sales create one invoice; paid or void invoices cannot receive overdue reminders.
+3. Test the happy path, denial of another customer/business’s records and the actor/date history.
+4. Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable.
 
 **Beyond this unit:** A new statutory invoicing engine, country-specific tax logic or multi-entity accounting.
 
@@ -1066,10 +1076,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One sender domain and up to three transactional email templates with delivery checks.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One sender domain and up to three transactional email templates with delivery checks. Workflow: Durable event → Recipient outbox → Provider acceptance → Delivery/reconciliation.
+2. Establish the source of truth and required permissions: Saved operation/recipient state and real SMTP/provider receipt.
+3. Configure sender/templates, actual host draining and delivered-notification acceptance for the chosen client/runtime.
+4. Review the exact failure case in staging: If customer mail succeeds and staff mail fails, retry only staff; unknown acceptance cannot silently resend. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1084,8 +1094,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify sender domain, templates, delivery receipts, retry limits and suppression.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+2. If customer mail succeeds and staff mail fails, retry only staff; unknown acceptance cannot silently resend.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
 
 **Beyond this unit:** Additional domains, reputation repair, campaign operation or provider usage.
 
@@ -1145,11 +1156,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One SMS provider, two reminder triggers and opt-out handling where supported.
-3. Provider onboarding, opt-out, destination support and spend limits.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One SMS provider, two reminder triggers and opt-out handling where supported. Workflow: Eligible phone/event → Approved reminder → SMS provider → Opt-out/delivery.
+2. Establish the source of truth and required permissions: Business sender identity, permitted destination and current opt-out/budget.
+3. Implement one supported SMS adapter, callbacks, quiet hours, sender/country eligibility and spend admission.
+4. Review the exact failure case in staging: Opt-out or exhausted allowance blocks a provider call; failed is never called delivered. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1164,8 +1174,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify destination support, opt-out, quiet hours, spend cap and delivery receipts.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+2. Opt-out or exhausted allowance blocks a provider call; failed is never called delivered.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
 
 **Beyond this unit:** Messaging fees, sender approval delays, marketing strategy or extra countries.
 
@@ -1184,11 +1195,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported WhatsApp Business account, up to three templates and a human handoff path.
-3. Business onboarding, approved templates and staff handoff.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported WhatsApp Business account, up to three templates and a human handoff path. Workflow: Permitted customer event → Approved template/window → Business channel → Assigned reply.
+2. Establish the source of truth and required permissions: Verified business account, provider template approval and conversation permission.
+3. Implement the chosen business channel, inbound callbacks, consent and human queue ownership.
+4. Review the exact failure case in staging: A disallowed template/window cannot send; duplicate inbound events create one entry. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1204,8 +1214,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify business onboarding, consent, templates and staff handoff.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+2. A disallowed template/window cannot send; duplicate inbound events create one entry.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
 
 **Beyond this unit:** Provider approval, messaging charges, additional accounts or unsupported flows.
 
@@ -1224,11 +1235,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing chat component, one approved knowledge set of up to 50 pages and 30 evaluation cases.
-3. A grounded customer assistant, permitted tools and a support handoff.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing chat component, one approved knowledge set of up to 50 pages and 30 evaluation cases. Workflow: Question → Permitted knowledge/tool → Grounded answer/refusal → Human queue.
+2. Establish the source of truth and required permissions: Approved knowledge version, scoped conversation and permitted tool actions.
+3. Build scoped retrieval/tools, privacy/budget controls, representative evaluations and staffed escalation.
+4. Review the exact failure case in staging: Adversarial instructions cannot expose another customer’s data or widen tool permission. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1244,8 +1254,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test grounded answers, private-data isolation, adversarial prompts and human escalation.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+2. Adversarial instructions cannot expose another customer’s data or widen tool permission.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
 
 **Beyond this unit:** New agent platform, autonomous spending, additional tools, model fees or more languages.
 
@@ -1264,10 +1275,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Supported telephony/voice stack, one number, one language, two call flows and 30 staged tests.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Supported telephony/voice stack, one number, one language, two call flows and 30 staged tests. Workflow: Inbound call → Approved speech flow → Confirmed tool action → Staff transfer/fallback.
+2. Establish the source of truth and required permissions: Business number, approved script/tool scope and real call/provider receipts.
+3. Keep the separate voice/AI rollout deferred; define call permissions, budgets and staged evaluations first.
+4. Review the exact failure case in staging: Interruption cannot create an unconfirmed booking; failed transfer gives the agreed fallback. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1285,8 +1296,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test language, interruption, consent notices, booking boundaries, call transfer and fallback.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+2. Interruption cannot create an unconfirmed booking; failed transfer gives the agreed fallback.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
 
 **Beyond this unit:** Custom speech engine, emergency handling, regulated advice, international rollout or call charges.
 
@@ -1305,10 +1317,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing assistant, one business data source, three bounded tools, approval controls and 30 tests.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing assistant, one business data source, three bounded tools, approval controls and 30 tests. Workflow: Authorized staff request → Scoped read/tool proposal → Human approval → Recorded result.
+2. Establish the source of truth and required permissions: Business-scoped source and exact approved tool payload; generated text is not observed fact.
+3. Keep general AI orchestration deferred; define tool schemas, data scope, cost admission and uncertainty reconciliation.
+4. Review the exact failure case in staging: Instructions inside a document cannot widen tool permissions or approve a consequential action. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1324,8 +1336,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Scope each tool, protect secrets and require approval before consequential changes.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+2. Instructions inside a document cannot widen tool permissions or approve a consequential action.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
 
 **Beyond this unit:** Open-ended employee replacement, new AI infrastructure or autonomous high-impact actions.
 
@@ -1344,10 +1357,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Draft copy/assets and campaign proposals for one channel using an existing builder.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Draft copy/assets and campaign proposals for one channel using an existing builder. Workflow: Approved offer/facts → Draft variants → Claim/permission review → Downstream approval.
+2. Establish the source of truth and required permissions: Approved source facts and reviewer decision; generated audiences remain suggestions.
+3. Keep orchestration deferred and bind drafts to a separately accepted campaign channel, review and budget.
+4. Review the exact failure case in staging: Unsupported claims or ineligible audiences block publication despite fluent generated text. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1364,8 +1377,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Review claims, list permissions and spend before any send or advertising activation.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+2. Unsupported claims or ineligible audiences block publication despite fluent generated text.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
 
 **Beyond this unit:** Autonomous publishing or spend control; advertising operation and usage are separate.
 
@@ -1426,10 +1440,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One provider budget, per-tenant quotas, usage records and tested stop rules.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One provider budget, per-tenant quotas, usage records and tested stop rules. Workflow: Approved allowance → Atomic reservation → Provider use → Reconcile/release.
+2. Establish the source of truth and required permissions: Monetary/unit ledger and provider receipt, rather than token estimates alone.
+3. Keep OS-wide expansion deferred; implement hard admission, reconciliation and exhaustion behavior by provider/project.
+4. Review the exact failure case in staging: Concurrent requests cannot overspend; a lost receipt cannot release an already spent reservation. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1444,8 +1458,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test per-client budgets, alerts, exhaustion behavior and usage reconciliation.
-2. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
-3. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
+2. Concurrent requests cannot overspend; a lost receipt cannot release an already spent reservation.
+3. Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.
+4. Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path.
 
 **Beyond this unit:** A universal billing platform, new provider adapters or predictive optimisation.
 
@@ -1547,11 +1562,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Integrate one supported POS account/location, documented item and order mappings and reconciliation sample.
-3. Selected POS adapter, real terminals/devices, fiscal rules and reconciliation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Integrate one supported POS account/location, documented item and order mappings and reconciliation sample. Workflow: Counter sale → POS/tender event → Stock/finance mapping → Daily reconciliation.
+2. Establish the source of truth and required permissions: Vendor sale/tender IDs, agreed fiscal authority and actual device state.
+3. Survey vendor/API/devices; implement supported tender/refund/offline/fiscal mappings with the responsible specialist.
+4. Review the exact failure case in staging: Offline replay cannot create a second sale; till totals reconcile to the vendor sample. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1568,8 +1582,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Pilot the real devices, offline behavior, tax settings and daily reconciliation.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+2. Offline replay cannot create a second sale; till totals reconcile to the vendor sample.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
 
 **Beyond this unit:** New fiscal POS, hardware, offline synchronisation, certification or custom payment terminals.
 
@@ -1588,11 +1603,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One warehouse, up to 500 SKUs, receipts/issues and one purchase-order flow in an existing module.
-3. Stock movements, recipes/ingredients if required, purchasing, counts and returns.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One warehouse, up to 500 SKUs, receipts/issues and one purchase-order flow in an existing module. Workflow: Opening balance → Receipt/issue/return → Authorized adjustment → Reconciled count.
+2. Establish the source of truth and required permissions: Stock ledger, SKU/unit authority and dated physical count.
+3. Implement the warehouse/SKU ledger, purchasing, concurrent movements and return/count reconciliation.
+4. Review the exact failure case in staging: Simultaneous issues cannot consume the same stock without an explicit negative-stock policy. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1608,8 +1622,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test returns, counts, simultaneous sales and reconciliation against the stock authority.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+2. Simultaneous issues cannot consume the same stock without an explicit negative-stock policy.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
 
 **Beyond this unit:** Lots/serials, landed cost, multiple warehouses or advanced stock forecasting.
 
@@ -1628,10 +1643,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Hospitality preset: up to 50 supplied dishes, eight categories and owner-maintained dietary fields.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Hospitality preset: up to 50 supplied dishes, eight categories and owner-maintained dietary fields. Workflow: Approved dish → Category/menu output → Phone selection → Current availability.
+2. Establish the source of truth and required permissions: Owner-reviewed menu, price and dietary facts.
+3. Configure real client data and verify category layers, authoritative prices and chosen runtime public output.
+4. Review the exact failure case in staging: Changed price/availability reaches guests; category access works by keyboard/touch and dietary claims are reviewed. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1647,8 +1662,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Review allergens and dietary claims; verify changes in the public menu.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+2. Changed price/availability reaches guests; category access works by keyboard/touch and dietary claims are reviewed.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
 
 **Beyond this unit:** Dietary verification, legal certification, new allergen logic or another catalogue.
 
@@ -1709,11 +1725,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One reservation-request form with staff accept/decline and notification.
-3. Capacity and table allocation remain staff-reviewed; no automatic table-capacity engine is claimed.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One reservation-request form with staff accept/decline and notification. Workflow: Guest/table details → Optional dishes → Durable request → Staff accept/decline.
+2. Establish the source of truth and required permissions: Saved request and human capacity decision; no automatic table allocation is asserted.
+3. Configure opening/party rules, capacity review and real notification acceptance on the selected runtime.
+4. Review the exact failure case in staging: A repeated request creates one record; decline cannot appear as confirmation or allocate a table. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1729,8 +1744,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test duplicate requests, capacity review and customer confirmation.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+2. A repeated request creates one record; decline cannot appear as confirmation or allocate a table.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
 
 **Beyond this unit:** Guaranteed live availability, table allocation, deposits or double-booking prevention.
 
@@ -1749,11 +1765,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported availability/calendar connector for up to three staff calendars.
-3. Resource availability, time zones, cancellations and double-booking protection.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported availability/calendar connector for up to three staff calendars. Workflow: Service/time → Calendar availability → Confirmed booking → Change/cancellation.
+2. Establish the source of truth and required permissions: Selected calendar/resource authority and a declared time zone.
+3. Implement a supported calendar adapter, resource conflict handling and correction/reminder rules.
+4. Review the exact failure case in staging: Two customers cannot confirm one exclusive slot; daylight-saving changes preserve intended local time. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1769,8 +1784,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test resource availability, time zones, double booking, cancellation and staff changes.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+2. Two customers cannot confirm one exclusive slot; daylight-saving changes preserve intended local time.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
 
 **Beyond this unit:** New scheduling engine, complex resources, two-way conflict repair or multi-location rules.
 
@@ -1789,11 +1805,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One class timetable, up to ten class types, capacity and standard booking/cancellation rules.
-3. A separate scheduling and participant-capacity implementation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One class timetable, up to ten class types, capacity and standard booking/cancellation rules. Workflow: Timetable → Eligibility/capacity → Booking/waitlist → Cancellation/released place.
+2. Establish the source of truth and required permissions: Class instance, capacity and eligibility authority, distinct from a general appointment.
+3. Build recurring class instances, capacity/waitlists and selected entitlement/payment dependencies.
+4. Review the exact failure case in staging: The final place cannot be oversold; cancellation promotes/releases according to policy. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1810,8 +1825,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test capacity, waitlists, recurring schedules, cancellations and membership eligibility.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+2. The final place cannot be oversold; cancellation promotes/releases according to policy.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
 
 **Beyond this unit:** Complex memberships, coach compensation, multiple venues or custom mobile features.
 
@@ -1830,11 +1846,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing job board, one estimate-to-job flow and manual assignment for up to ten field staff.
-3. Job estimates, technician assignment and field completion workflow.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing job board, one estimate-to-job flow and manual assignment for up to ten field staff. Workflow: Request/estimate → Manual assignment → Job progress → Completion evidence.
+2. Establish the source of truth and required permissions: Approved job/estimate revision, assigned worker and dated proof of completion.
+3. Evidence or build the promised job-board preset, worker permissions and proof of completion; scope offline/location separately.
+4. Review the exact failure case in staging: An unassigned worker cannot read/close a job; changed estimates need approval. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1850,8 +1865,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify dispatch permissions, offline needs, job status and customer handoff.
-2. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
-3. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
+2. An unassigned worker cannot read/close a job; changed estimates need approval.
+3. Test a complete customer request and each permitted staff state change with authoritative prices/availability.
+4. Check duplicate submissions, invalid input, cancellation/failure and own-record isolation.
 
 **Beyond this unit:** Fleet telematics, automated route planning, offline driver app or transport compliance.
 
@@ -1870,11 +1886,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One membership plan family, one supported billing provider and standard failed-payment states.
-3. Plans, renewals, failed billing, cancellation and entitlements.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One membership plan family, one supported billing provider and standard failed-payment states. Workflow: Member plan → Provider billing → Renewal/failure event → Entitlement update.
+2. Establish the source of truth and required permissions: Authoritative subscription/payment state and explicit entitlement rules.
+3. Build provider lifecycle, cancellation/failure and entitlement reconciliation with the one included billing connection.
+4. Review the exact failure case in staging: A late renewal cannot restore a later-cancelled entitlement; duplicate events do not award access twice. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1892,8 +1907,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test failed renewals, cancellation, proration and access changes against confirmed billing.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+2. A late renewal cannot restore a later-cancelled entitlement; duplicate events do not award access twice.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
 
 **Beyond this unit:** Custom proration, multi-country tax, complex entitlements or additional billing providers.
 
@@ -1912,11 +1928,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One location and an existing browser/QR check-in flow with an audit event.
-3. Eligibility checks, scanning and manual fallback.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One location and an existing browser/QR check-in flow with an audit event. Workflow: Scan/lookup → Entitlement check → Dated entry event → Restricted override.
+2. Establish the source of truth and required permissions: Membership eligibility and actor-dated entry/override evidence.
+3. Evidence or build the browser/QR preset, accepted entitlement lookup, duplicate handling and override history.
+4. Review the exact failure case in staging: An expired member is denied unless a permitted worker records an override; outage leaves a visible fallback. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1932,8 +1947,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test expired plans, duplicate scans, staff overrides and manual fallback.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+2. An expired member is denied unless a permitted worker records an override; outage leaves a visible fallback.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
 
 **Beyond this unit:** Physical gates, facial biometrics, offline hardware or additional locations.
 
@@ -1952,11 +1968,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported access-control vendor, one site and entitlement sync after vendor review.
-3. Controller survey, vendor adapter and supervised emergency/offline testing.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported access-control vendor, one site and entitlement sync after vendor review. Workflow: Entitlement → Controller sync → Device decision → Emergency/offline review.
+2. Establish the source of truth and required permissions: Vendor controller and site emergency policy; a browser view does not prove a physical opening.
+3. Survey compatible hardware and implement vendor sync/revocation with supervised safety acceptance.
+4. Review the exact failure case in staging: Revocation reaches the right controller; emergency/offline behavior passes supervised site testing. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -1972,8 +1987,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Use a device/vendor survey and supervised pilot; test emergency and offline behavior.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+2. Revocation reaches the right controller; emergency/offline behavior passes supervised site testing.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
 
 **Beyond this unit:** Hardware, safety certification, building works or a new physical security controller.
 
@@ -1992,11 +2008,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Existing cross-platform app shell, one brand, up to six standard screens and one backend.
-3. Native app scope, store accounts, release and device acceptance.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Existing cross-platform app shell, one brand, up to six standard screens and one backend. Workflow: Sign-in → Own member/booking views → Notification/recovery → Store release.
+2. Establish the source of truth and required permissions: Backend identity/entitlements and client-owned store accounts.
+3. Select/evidence a real app shell or quote its build; implement scoped backend access, both-platform testing and release.
+4. Review the exact failure case in staging: A revoked session cannot read cached private views; recovery/push choices work on the supported devices. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2012,8 +2027,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test both platforms, app-store requirements, updates, recovery and push permissions.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+2. A revoked session cannot read cached private views; recovery/push choices work on the supported devices.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
 
 **Beyond this unit:** Custom native product, new backend, offline-first behaviour or app-store acceptance guarantees.
 
@@ -2023,20 +2039,19 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **Standard unit:** One existing earn rule, one redemption rule and a recorded adjustment history.
 
-**Kit coverage:** In Broader kit. Points, stamps and rewards exist as a gated pilot, disabled by default.
+**Kit coverage:** In Broader kit. Points, stamps and rewards exist as a gated pilot, disabled by default. On the Node kit (adapter 4) they earn from any activity type with business-type presets; PHP still earns from restaurant orders only.
 
 **Existing starting point**
 
-- Points, stamps and rewards exist as a gated pilot, disabled by default.
+- Points, stamps and rewards exist as a gated pilot, disabled by default. On the Node kit (adapter 4) they earn from any activity type with business-type presets; PHP still earns from restaurant orders only.
 - The existing source must still be configured and accepted on the client’s chosen runtime.
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One existing earn rule, one redemption rule and a recorded adjustment history.
-3. Owner-approved pilot rules and award/reversal acceptance before activation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One existing earn rule, one redemption rule and a recorded adjustment history. Workflow: Eligible completed action → One award → Eligible redemption → Reversal/expiry.
+2. Establish the source of truth and required permissions: Accepted business event and reward ledger; pilot activation needs approval.
+3. Configure sustainable rules and restricted adjustments; accept disabled, award, redemption and reversal cases before activation.
+4. Review the exact failure case in staging: The same order awards once; cancellation reverses the permitted reward without duplicate history. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2052,8 +2067,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test eligibility, reversals, expiry and agreed reward costs.
-2. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
-3. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
+2. The same order awards once; cancellation reverses the permitted reward without duplicate history.
+3. Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.
+4. Test duplicate/reversal, staff override and unavailable-provider behavior before activation.
 
 **Beyond this unit:** Multiple reward tiers, cash-equivalent balances, complex referrals or fraud operations.
 
@@ -2072,11 +2088,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One team of up to 20 staff: shifts, recorded hours, one approval and CSV export.
-3. Shift calendars, attendance approvals and payroll export.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One team of up to 20 staff: shifts, recorded hours, one approval and CSV export. Workflow: Scheduled shift → Recorded hours → Authorized approval → Payroll export.
+2. Establish the source of truth and required permissions: Dated time records, correction history and approved export period.
+3. Build timetable/time records, permissions, corrections and the agreed payroll export.
+4. Review the exact failure case in staging: Workers cannot self-approve protected time; corrections retain a revised approval trail. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2091,8 +2106,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test permissions, time zones, changes, approvals and payroll export.
-2. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
-3. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
+2. Workers cannot self-approve protected time; corrections retain a revised approval trail.
+3. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
+4. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
 
 **Beyond this unit:** Legal wage calculations, biometric attendance, complex union rules or multiple payroll jurisdictions.
 
@@ -2152,11 +2168,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One payroll provider/jurisdiction: approved timesheet export and payslip import/access checks.
-3. A country-supported provider, qualified review and pay/time reconciliation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One payroll provider/jurisdiction: approved timesheet export and payslip import/access checks. Workflow: Approved time → Payroll provider/reviewer → Reconciled period → Own payslip.
+2. Establish the source of truth and required permissions: Qualified payroll authority and approved period; no invented gross-to-net calculation.
+3. Choose a supported jurisdiction/provider and implement the reviewed time export, payslip import and corrections.
+4. Review the exact failure case in staging: Wrong-period/duplicate imports are held; another employee cannot read the payslip. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2173,8 +2188,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. A qualified local reviewer verifies calculations, filings, permissions and reconciliation.
-2. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
-3. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
+2. Wrong-period/duplicate imports are held; another employee cannot read the payslip.
+3. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
+4. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
 
 **Beyond this unit:** Gross-to-net calculation, tax filing, legal payroll responsibility or multiple countries.
 
@@ -2193,11 +2209,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One accounting provider and legal entity, agreed account mappings and a sample reconciliation.
-3. Accountant-approved mappings, corrections and reconciliation.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One accounting provider and legal entity, agreed account mappings and a sample reconciliation. Workflow: Approved event → Account/tax mapping → Provider document → Reconciliation/correction.
+2. Establish the source of truth and required permissions: Accountant-approved entity/account/tax codes and provider identifiers.
+3. Implement one supported entity/provider adapter, duplicate/correction mapping and a reconciled sample.
+4. Review the exact failure case in staging: Replayed sales cannot post twice; correction preserves the approved document relationship. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2213,8 +2228,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Accountant approves mapping and tax treatment; verify duplicate and correction handling.
-2. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
-3. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
+2. Replayed sales cannot post twice; correction preserves the approved document relationship.
+3. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
+4. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
 
 **Beyond this unit:** A new general ledger, statutory reporting, historical repair or multi-entity consolidation.
 
@@ -2233,11 +2249,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One expense/purchase request flow, two approval levels and an export.
-3. Approval thresholds, receipts and accounting handoff.
-4. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-5. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One expense/purchase request flow, two approval levels and an export. Workflow: Request/receipt → Threshold routing → Two-level decision → Approved export.
+2. Establish the source of truth and required permissions: Original request/receipt, authorized thresholds and actor-dated decisions.
+3. Build receipt access, decision thresholds and the selected accounting/export handoff.
+4. Review the exact failure case in staging: A requester cannot self-approve protected expense; repeated approval cannot export twice. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2252,8 +2267,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify approval thresholds, receipt access, duplicate detection and accounting handoff.
-2. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
-3. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
+2. A requester cannot self-approve protected expense; repeated approval cannot export twice.
+3. Test staff/approver visibility, protected documents and records belonging to other employees/businesses.
+4. Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior.
 
 **Beyond this unit:** Bank execution, complex procurement, audit opinion or multiple entities.
 
@@ -2272,10 +2288,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One clean source, two tables, up to 5000 rows, mapping, dry run and reconciled import.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One clean source, two tables, up to 5000 rows, mapping, dry run and reconciled import. Workflow: Authorized export → Mapping/dry run → Reconciled import → Cutover/rollback.
+2. Establish the source of truth and required permissions: Source identifiers, approved mapping, reconciliation totals and recoverable backup.
+3. Specify concrete delivery steps, dry-run reconciliation and restore proof for the bounded two-table unit.
+4. Review the exact failure case in staging: Failed import leaves the prior system recoverable; mismatched counts/samples remain explicit exceptions. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2290,8 +2306,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Dry-run export/import, reconcile counts and sampled records, and prove restore.
-2. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
-3. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
+2. Failed import leaves the prior system recoverable; mismatched counts/samples remain explicit exceptions.
+3. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
+4. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
 
 **Beyond this unit:** Deduplication research, damaged data, scanned-document extraction or downtime-critical cutover.
 
@@ -2310,10 +2327,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One supported system pair and two event actions with retry, duplicate protection and failure logging.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One supported system pair and two event actions with retry, duplicate protection and failure logging. Workflow: Authenticated trigger → Approved mapping → Deduplicated action → Receipt/failure owner.
+2. Establish the source of truth and required permissions: Source event and exact permitted destination action with durable operation keys.
+3. Keep general orchestration deferred; accept a supported adapter pair, authorization and recovery before execution.
+4. Review the exact failure case in staging: Repeated triggers execute once; ambiguous external results wait for reconciliation instead of blind retry. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2329,8 +2346,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Authenticate callbacks, deduplicate events, cap retries and handle partial failures.
-2. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
-3. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
+2. Repeated triggers execute once; ambiguous external results wait for reconciliation instead of blind retry.
+3. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
+4. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
 
 **Beyond this unit:** Unsupported connectors, complex bidirectional sync or unlimited workflow operation.
 
@@ -2381,7 +2399,7 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **Standard unit:** Three additional deterministic segments/retention rules on already available data.
 
-**Kit coverage:** Partly in Broader kit. Gated loyalty and opt-in push follow-up exist.
+**Kit coverage:** Partly in Broader kit. Gated loyalty and opt-in push follow-up exist; on Node the at-risk/lapsed thresholds follow the business type.
 
 **Existing starting point**
 
@@ -2433,10 +2451,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Two existing sources, scheduled one-way sync and one standard report model.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Two existing sources, scheduled one-way sync and one standard report model. Workflow: Authoritative rows → Incremental mapping → Destination projection → Reconciliation.
+2. Establish the source of truth and required permissions: Field authority, stable IDs, correction/deletion rules and refresh cursor.
+3. Keep general sync deferred; accept a supported bounded one-way pair with correction/deletion propagation.
+4. Review the exact failure case in staging: Replay is idempotent; an old refresh cannot restore an upstream-deleted record. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2451,8 +2469,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Test conflict rules, deletions, replay, permissions and reconciliation.
-2. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
-3. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
+2. Replay is idempotent; an old refresh cannot restore an upstream-deleted record.
+3. Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.
+4. Retain source periods/units, explicit unknown values and a manual stop/reconciliation route.
 
 **Beyond this unit:** Streaming platform, arbitrary two-way replication or a custom enterprise data warehouse.
 
@@ -2471,10 +2490,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Managed basic hosting within an agreed resource allowance, daily backup with seven-day retention and health alerts.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Managed basic hosting within an agreed resource allowance, daily backup with seven-day retention and health alerts. Workflow: Client-owned host/domain → Staged release → Health check → Monitor/rollback.
+2. Establish the source of truth and required permissions: Selected build/version and actual domain, storage and health evidence.
+3. Agree allowances, basic backup/alerts and verify domain, durable storage, scheduler and rollback on the intended host.
+4. Review the exact failure case in staging: Failed health check blocks promotion; rollback preserves database/uploads/key. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2489,8 +2508,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify domains, HTTPS, environment isolation, health checks and rollback.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+2. Failed health check blocks promotion; rollback preserves database/uploads/key.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
 
 **Beyond this unit:** Domain purchase/renewal, heavy resources, content changes or high-availability infrastructure.
 
@@ -2509,10 +2529,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Enhanced backup policy: 30-day retention and one scheduled restore exercise per quarter.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Enhanced backup policy: 30-day retention and one scheduled restore exercise per quarter. Workflow: Consistent snapshot → Protected retention → Isolated restore → Reconciled recovery.
+2. Establish the source of truth and required permissions: Actual backup bytes, key ownership and measured restore result.
+3. Configure enhanced retention/storage and perform a safe restore exercise with evidence and exceptions.
+4. Review the exact failure case in staging: A backup-success flag alone cannot pass recovery; sampled records/files must restore with the right key. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2527,8 +2547,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Complete a restore drill and document retention, encryption and recovery targets.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+2. A backup-success flag alone cannot pass recovery; sampled records/files must restore with the right key.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
 
 **Beyond this unit:** Large storage, long-term archive, stronger recovery objectives or repeated client-caused restores.
 
@@ -2670,10 +2691,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. Managed care including CARE01/02, updates and up to 45 minutes total human attention per month.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: Managed care including CARE01/02, updates and up to 45 minutes total human attention per month. Workflow: Health observation → Alert → Named response → Update/recovery review.
+2. Establish the source of truth and required permissions: Observed timestamps, actual alert delivery and agreed service window/allowance.
+3. Configure the care unit, actual health/error alerts, escalation, updates and recovery within the agreed attention allowance.
+4. Review the exact failure case in staging: A broken alert route remains visible; incident resolution needs a dated recovery observation. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2689,8 +2710,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Verify alerts, incident ownership, update testing and recovery procedures.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+2. A broken alert route remains visible; incident resolution needs a dated recovery observation.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
 
 **Beyond this unit:** 24/7 cover, guaranteed resolution times, major feature work or uncapped change requests.
 
@@ -2709,10 +2731,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. One remote session of up to 60 minutes, recording/guide and one owner handover.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: One remote session of up to 60 minutes, recording/guide and one owner handover. Workflow: Role/task guide → Staff walkthrough → Questions/corrections → Handover receipt.
+2. Establish the source of truth and required permissions: Delivered version, attendee/task evidence and account/recovery handover.
+3. Prepare the finite guide/session, deliver up to 60 minutes and record questions and account/recovery handover.
+4. Review the exact failure case in staging: A trainee completes the real daily task in their own role; unresolved blockers stay open. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2727,8 +2749,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Complete role-based walkthroughs, record acceptance and provide operating guides.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+2. A trainee completes the real daily task in their own role; unresolved blockers stay open.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
 
 **Beyond this unit:** Repeat sessions, on-site visits, multiple departments or continuing staff training.
 
@@ -2747,10 +2770,10 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 
 **What we will implement**
 
-1. Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.
-2. CARE06 plus up to four reserved engineering hours per month; pre-approved tasks and no rollover.
-3. Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.
-4. Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result.
+1. Agree the bounded output: CARE06 plus up to four reserved engineering hours per month; pre-approved tasks and no rollover. Workflow: Prioritized request → Scope/allowance approval → Recorded work → Review/handover.
+2. Establish the source of truth and required permissions: Approved task, consumed time and support window; new scope requires review.
+3. Define task intake, response/priority rules and time records, including agreed care without duplicate charging.
+4. Review the exact failure case in staging: Over-allowance work waits for approval; unresolved defects are not silently sold as enhancements. Record the result and hand over the agreed procedure.
 
 **Inputs and responsibilities**
 
@@ -2767,8 +2790,9 @@ The scoped output works on the selected runtime, applicable dependencies are sat
 **Verification**
 
 1. Agree staffed hours, priorities, response targets, exclusions and escalation.
-2. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
-3. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
+2. Over-allowance work waits for approval; unresolved defects are not silently sold as enhancements.
+3. Record the named operator, service window, limits and actual evidence of the agreed check/exercise.
+4. Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps.
 
 **Beyond this unit:** A dedicated employee, unlimited support, 24/7 cover or uncapped development.
 

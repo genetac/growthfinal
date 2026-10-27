@@ -1,12 +1,12 @@
 {
   "version": "2026-10-25.1",
-  "deliveryScopeVersion": "2026-10-27.1",
+  "deliveryScopeVersion": "2026-10-27.2",
   "deliveryScopes": [
     {
       "id": "public-research",
       "title": "Business discovery & competitor research",
       "group": "visibility",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Understand the business, its observed competitors and missing public information.",
       "scopeUnit": "One business, one area, up to five competitor profiles, dated evidence and a two-page action brief.",
@@ -86,7 +86,7 @@
       "id": "local-seo",
       "title": "Local SEO & business profiles",
       "group": "visibility",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Make location and service information easier to find and understand.",
       "scopeUnit": "One authorised business profile: review, agreed field updates and local-page checklist.",
@@ -170,7 +170,7 @@
       "id": "keyword-research",
       "title": "Keyword & search-intent research",
       "group": "visibility",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Plan useful pages around city, category and customer intent.",
       "scopeUnit": "Up to 100 phrases in one language and market, intent groups and a page map; missing metrics remain unknown.",
@@ -248,7 +248,7 @@
       "id": "content-program",
       "title": "Content & article program",
       "group": "visibility",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Keep service pages, guides and articles useful and consistent.",
       "scopeUnit": "One four-week calendar and two reviewed articles of up to 800 words from approved business facts.",
@@ -275,10 +275,10 @@
         "The deliverable is performed for the agreed business; source tools alone do not complete this service."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One four-week calendar and two reviewed articles of up to 800 words from approved business facts.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One four-week calendar and two reviewed articles of up to 800 words from approved business facts. Workflow: Approved facts → Editorial calendar/draft → Factual review → Approved publication.",
+        "Establish the source of truth and required permissions: Approved business facts and exact draft revision; publishing permission is separate.",
+        "Specify article count/length, calendar, reviewers and revision rounds; bind the chosen CMS and publication receipt.",
+        "Review the exact failure case in staging: Changing an approved draft must invalidate its publication approval. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "Approved business facts, services, audience and the intended language.",
@@ -287,6 +287,7 @@
       ],
       "checks": [
         "Approve factual claims and intent mapping before publishing; check duplication.",
+        "Changing an approved draft must invalidate its publication approval.",
         "Keep each observed fact linked to its source, market and date; missing measurements remain unknown.",
         "Review factual claims and any live edit/submission with the owner; record the actual destination and outcome."
       ],
@@ -323,7 +324,7 @@
       "id": "reputation",
       "title": "Reviews & reputation workflow",
       "group": "visibility",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Request honest feedback and track public reputation with dated sources.",
       "scopeUnit": "One review-request workflow with three approved templates and suppression rules.",
@@ -404,7 +405,7 @@
       "id": "advertising",
       "title": "Advertising & campaign operations",
       "group": "visibility",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Connect approved offers, audience plans, landing pages and conversion reporting.",
       "scopeUnit": "One advertising account, one campaign, two ad groups and one launch check.",
@@ -428,10 +429,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One advertising account, one campaign, two ad groups and one launch check.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One advertising account, one campaign, two ad groups and one launch check. Workflow: Approved offer/budget → Campaign draft → Exact launch approval → Spend/conversion review.",
+        "Establish the source of truth and required permissions: Business-owned advertising account and actual provider/budget state.",
+        "Select a supported campaign adapter and implement account scope, spend admission, pause and reconciliation.",
+        "Review the exact failure case in staging: Changed creative/budget invalidates approval; a staging test cannot launch paid activity. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The correct advertising account, billing owner and approved spending limit.",
@@ -440,6 +441,7 @@
       ],
       "checks": [
         "Owner approves account, budget, creative and tracking; verify spend limits before activation.",
+        "Changed creative/budget invalidates approval; a staging test cannot launch paid activity.",
         "Keep each observed fact linked to its source, market and date; missing measurements remain unknown.",
         "Review factual claims and any live edit/submission with the owner; record the actual destination and outcome."
       ],
@@ -470,7 +472,7 @@
       "id": "citations",
       "title": "Directories & authority building",
       "group": "visibility",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Keep useful business citations consistent and identify relevant partnerships.",
       "scopeUnit": "Audit ten relevant directory entries and prepare up to five owner-approved submissions.",
@@ -494,10 +496,10 @@
         "The deliverable is performed for the agreed business; source tools alone do not complete this service."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Audit ten relevant directory entries and prepare up to five owner-approved submissions.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Audit ten relevant directory entries and prepare up to five owner-approved submissions. Workflow: Canonical facts → Destination audit → Approved submission → Observed listing.",
+        "Establish the source of truth and required permissions: Canonical location facts and actual destination; submitted is distinct from published.",
+        "Replace generic software-build wording with finite destination eligibility, submission approval and actual outcome checks.",
+        "Review the exact failure case in staging: A submission is not counted as published until the destination is observed and dated. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "Canonical business contact/location facts and the target service area.",
@@ -506,6 +508,7 @@
       ],
       "checks": [
         "Review each destination, publication rights and resulting link; no ranking guarantee.",
+        "A submission is not counted as published until the destination is observed and dated.",
         "Keep each observed fact linked to its source, market and date; missing measurements remain unknown.",
         "Review factual claims and any live edit/submission with the owner; record the actual destination and outcome."
       ],
@@ -530,7 +533,7 @@
       "id": "website",
       "title": "Website design & rebuild",
       "group": "website",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Present the business with clear pages and a consistent customer journey.",
       "scopeUnit": "Existing design system adapted to one brand, up to five pages, one language and supplied content.",
@@ -559,10 +562,10 @@
         "The existing source must still be configured and accepted on the client’s chosen runtime."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Existing design system adapted to one brand, up to five pages, one language and supplied content.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Existing design system adapted to one brand, up to five pages, one language and supplied content. Workflow: Approved page map → Branded staging → Customer task review → Release/handover.",
+        "Establish the source of truth and required permissions: Approved page/content revision, client-owned domain and chosen runtime.",
+        "Complete generic branding and selected public customer journeys independently on Node/PHP and the intended host.",
+        "Review the exact failure case in staging: A valid form reaches the right staff queue once; rollback preserves database, uploads and key. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "Business goals, approved page outline, brand assets and content/media rights.",
@@ -571,6 +574,7 @@
       ],
       "checks": [
         "Approve a staging design; test mobile, forms and rollback before release.",
+        "A valid form reaches the right staff queue once; rollback preserves database, uploads and key.",
         "Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.",
         "Test the agreed customer journey and its failure state on the intended runtime before handover."
       ],
@@ -611,7 +615,7 @@
       "id": "visual-editor",
       "title": "Visual editor & owner admin",
       "group": "website",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Let staff update approved text, photos and page layouts.",
       "scopeUnit": "Existing visual editor, approved blocks, preview and publication controls.",
@@ -637,10 +641,10 @@
         "The existing source must still be configured and accepted on the client’s chosen runtime."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Existing visual editor, approved blocks, preview and publication controls.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Existing visual editor, approved blocks, preview and publication controls. Workflow: Editable block → Versioned draft → Device preview → Separate publication.",
+        "Establish the source of truth and required permissions: Versioned document, draft/published state and server publication permission.",
+        "Guide one edit/preview/publish/recovery task and verify block schema, permissions, conflict and host rebuild behavior.",
+        "Review the exact failure case in staging: A stale editor save returns a conflict; a draft-only editor cannot publish. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The supported site/source version, staff roles and the editable pages/blocks.",
@@ -649,6 +653,7 @@
       ],
       "checks": [
         "Test role permissions, draft previews, responsive layouts and separate publish approval.",
+        "A stale editor save returns a conflict; a draft-only editor cannot publish.",
         "Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.",
         "Test the agreed customer journey and its failure state on the intended runtime before handover."
       ],
@@ -677,7 +682,7 @@
       "id": "multilingual",
       "title": "Multilingual website",
       "group": "website",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Help customers read important pages in their preferred language.",
       "scopeUnit": "One additional language for up to eight existing pages, supplied translations and language-routing QA.",
@@ -703,11 +708,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One additional language for up to eight existing pages, supplied translations and language-routing QA.",
-        "Reviewed translations, language routing, localized metadata and hreflang.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One additional language for up to eight existing pages, supplied translations and language-routing QA. Workflow: Reviewed translation → Locale route → Metadata/hreflang → Language task check.",
+        "Establish the source of truth and required permissions: Human-reviewed translation and explicit page/locale mapping.",
+        "Build locale routing, canonical/hreflang and translated customer/validation text; bilingual article copy alone is insufficient.",
+        "Review the exact failure case in staging: Switching language preserves the equivalent page/task; a missing translation uses the agreed fallback. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The additional language and up to eight existing pages for the configuration unit.",
@@ -716,6 +720,7 @@
       ],
       "checks": [
         "Review translations, localized URLs and search metadata with the owner.",
+        "Switching language preserves the equivalent page/task; a missing translation uses the agreed fallback.",
         "Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.",
         "Test the agreed customer journey and its failure state on the intended runtime before handover."
       ],
@@ -746,7 +751,7 @@
       "id": "accessibility",
       "title": "Accessibility & usability improvements",
       "group": "website",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Make core tasks easier to complete on phones and assistive technology.",
       "scopeUnit": "A defined remediation batch on up to five page templates: keyboard, labels, focus and contrast.",
@@ -770,10 +775,10 @@
         "The deliverable is performed for the agreed business; source tools alone do not complete this service."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "A defined remediation batch on up to five page templates: keyboard, labels, focus and contrast.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: A defined remediation batch on up to five page templates: keyboard, labels, focus and contrast. Workflow: Reproduced barrier → Finite remediation → Keyboard/assistive check → Evidence/remaining issues.",
+        "Establish the source of truth and required permissions: Reproducible barrier and dated results for the stated page/version.",
+        "Replace generic configuration prose with a remediation list and representative keyboard, contrast, label and assistive checks.",
+        "Review the exact failure case in staging: A keyboard user completes the task with visible focus and field-associated errors. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The page templates and customer journeys in the remediation batch.",
@@ -782,6 +787,7 @@
       ],
       "checks": [
         "Test keyboard, labels, contrast and representative customer journeys; record remaining issues.",
+        "A keyboard user completes the task with visible focus and field-associated errors.",
         "Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.",
         "Test the agreed customer journey and its failure state on the intended runtime before handover."
       ],
@@ -806,7 +812,7 @@
       "id": "online-intake",
       "title": "Online forms, joining & intake",
       "group": "website",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Turn an enquiry or joining request into a trackable handoff.",
       "scopeUnit": "Two standard forms, up to ten fields each, validation and email/database routing.",
@@ -890,7 +896,7 @@
       "id": "customer-portal",
       "title": "Customer accounts & portal",
       "group": "website",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Give customers an authenticated place for their history and enabled services.",
       "scopeUnit": "Existing sign-in/recovery and one portal view restricted to the customer's own requests.",
@@ -916,10 +922,10 @@
         "The existing source must still be configured and accepted on the client’s chosen runtime."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Existing sign-in/recovery and one portal view restricted to the customer's own requests.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Existing sign-in/recovery and one portal view restricted to the customer's own requests. Workflow: Sign-in/recovery → Own requests → Own details/documents → Safe support handoff.",
+        "Establish the source of truth and required permissions: Authenticated customer identity and server-filtered ownership.",
+        "Adapt own-record projection, recovery/expiry and document permissions; add empty, denied and expired-session examples.",
+        "Review the exact failure case in staging: Changing a URL cannot expose another customer’s records; revoked access fails on the next request. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "Customer identity, recovery methods and which own requests/documents are visible.",
@@ -928,6 +934,7 @@
       ],
       "checks": [
         "Verify recovery and that one customer cannot read another customer’s records.",
+        "Changing a URL cannot expose another customer’s records; revoked access fails on the next request.",
         "Check mobile and desktop, keyboard/labels, staff permissions and the supported publish/restore path.",
         "Test the agreed customer journey and its failure state on the intended runtime before handover."
       ],
@@ -962,7 +969,7 @@
       "id": "crm",
       "title": "Unified CRM & sales pipeline",
       "group": "sales",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Keep leads, customers, follow-ups and ownership in one reviewed process.",
       "scopeUnit": "One sales pipeline, five stages, standard contact history and one clean CSV of up to 500 contacts.",
@@ -978,7 +985,7 @@
           "accounts",
           "crm"
         ],
-        "note": "Customer profiles and bounded dormant-customer follow-up exist.",
+        "note": "Customer profiles for any business type (orders plus staff-recorded bookings, visits, jobs, memberships, referrals and purchases), business-type segments and bounded push win-back exist on the Node kit (adapter 4); PHP remains restaurant-order based.",
         "remaining": [
           "A generic sales pipeline and external CRM sync.",
           "Marketing email remains blocked pending consent/unsubscribe implementation."
@@ -1034,11 +1041,11 @@
       "runtime": {
         "node": [
           "Customer accounts: Password accounts, customer sessions and own-order history.",
-          "Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation."
+          "Customers, segments & win-back: Any business type (adapter 4): profiles from orders and staff-recorded activities, business-type segments and push win-back. Marketing email is explicitly blocked pending consent/unsubscribe implementation."
         ],
         "php": [
           "Customer accounts: Password accounts, customer sessions and own-order history.",
-          "Dormant-customer follow-up: Same loyalty/push restriction; marketing email is blocked."
+          "Customers, segments & win-back: Same loyalty/push restriction; marketing email is blocked."
         ]
       },
       "sourcePaths": [],
@@ -1048,7 +1055,7 @@
       "id": "quotes",
       "title": "Quotes, proposals & approval",
       "group": "sales",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Present scope, exclusions, estimates and approvals clearly.",
       "scopeUnit": "One quote template and an approval/decline link with a timestamped decision.",
@@ -1072,10 +1079,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One quote template and an approval/decline link with a timestamped decision.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One quote template and an approval/decline link with a timestamped decision. Workflow: Selected scope/prices → Quote revision → Approver issue → Customer decision.",
+        "Establish the source of truth and required permissions: Immutable approved quote, scope revision, currency and expiry.",
+        "Adapt the existing agency proposal engine to the client’s UI, documents and decision boundary.",
+        "Review the exact failure case in staging: A superseded/expired quote cannot be accepted; retry preserves the original accepted amount/scope. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The approved quote template, deliverables, price/currency and expiry rules.",
@@ -1084,6 +1091,7 @@
       ],
       "checks": [
         "Verify quote revision, currency, expiration, acceptance and the exact approved scope.",
+        "A superseded/expired quote cannot be accepted; retry preserves the original accepted amount/scope.",
         "Test the happy path, denial of another customer/business’s records and the actor/date history.",
         "Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable."
       ],
@@ -1116,7 +1124,7 @@
       "id": "esign",
       "title": "Document & signature workflow",
       "group": "sales",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Route reviewed documents to the right people with a traceable receipt.",
       "scopeUnit": "One document template and one supported e-sign provider workflow with status/audit references.",
@@ -1142,11 +1150,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One document template and one supported e-sign provider workflow with status/audit references.",
-        "Signer access, document versioning and a reviewed signature adapter.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One document template and one supported e-sign provider workflow with status/audit references. Workflow: Locked document → Verified signer route → Provider signature → Retained evidence/export.",
+        "Establish the source of truth and required permissions: Exact document hash/version, signer identity and agreed signature evidence.",
+        "Implement one supported signature provider, verified callbacks, access expiry and evidence retention; no simulated legal signature.",
+        "Review the exact failure case in staging: A callback for another document/version cannot mark this agreement signed. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One document template and the chosen signature provider/account.",
@@ -1155,6 +1162,7 @@
       ],
       "checks": [
         "Verify signer access, document version, evidence retention and applicable signature needs.",
+        "A callback for another document/version cannot mark this agreement signed.",
         "Test the happy path, denial of another customer/business’s records and the actor/date history.",
         "Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable."
       ],
@@ -1185,7 +1193,7 @@
       "id": "payments",
       "title": "Checkout & payment integration",
       "group": "sales",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Collect payment through the chosen provider and reconcile the result.",
       "scopeUnit": "One supported hosted payment provider, one currency, success/failure/refund and webhook checks.",
@@ -1273,7 +1281,7 @@
       "id": "invoicing",
       "title": "Invoicing & payment reminders",
       "group": "sales",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Keep approved invoices, due dates and reconciliation organized.",
       "scopeUnit": "One supported invoicing provider, invoice/status sync and two reminder rules.",
@@ -1299,11 +1307,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One supported invoicing provider, invoice/status sync and two reminder rules.",
-        "Approved invoice numbering, tax mapping, accounting and reminder suppression.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One supported invoicing provider, invoice/status sync and two reminder rules. Workflow: Approved sale → Numbered invoice → Reconciled payment → Reminder/correction.",
+        "Establish the source of truth and required permissions: Accountant-approved entity/tax/numbering and authoritative provider document.",
+        "Implement the selected invoice adapter, correction mapping and payment-aware reminder suppression.",
+        "Review the exact failure case in staging: Replayed sales create one invoice; paid or void invoices cannot receive overdue reminders. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The invoice provider, legal entity and accountant-approved tax/numbering mapping.",
@@ -1312,6 +1319,7 @@
       ],
       "checks": [
         "Accountant reviews tax fields and numbering; verify payment and reminder suppression.",
+        "Replayed sales create one invoice; paid or void invoices cannot receive overdue reminders.",
         "Test the happy path, denial of another customer/business’s records and the actor/date history.",
         "Test duplicate/retry, failure and correction states; reconcile the agreed document/payment sample where applicable."
       ],
@@ -1336,7 +1344,7 @@
       "id": "transactional-email",
       "title": "Transactional email",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Send receipts and service updates after the right business event.",
       "scopeUnit": "One sender domain and up to three transactional email templates with delivery checks.",
@@ -1362,10 +1370,10 @@
         "The existing source must still be configured and accepted on the client’s chosen runtime."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One sender domain and up to three transactional email templates with delivery checks.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One sender domain and up to three transactional email templates with delivery checks. Workflow: Durable event → Recipient outbox → Provider acceptance → Delivery/reconciliation.",
+        "Establish the source of truth and required permissions: Saved operation/recipient state and real SMTP/provider receipt.",
+        "Configure sender/templates, actual host draining and delivered-notification acceptance for the chosen client/runtime.",
+        "Review the exact failure case in staging: If customer mail succeeds and staff mail fails, retry only staff; unknown acceptance cannot silently resend. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "Sender-owned domain, approved sending account and DNS access.",
@@ -1374,6 +1382,7 @@
       ],
       "checks": [
         "Verify sender domain, templates, delivery receipts, retry limits and suppression.",
+        "If customer mail succeeds and staff mail fails, retry only staff; unknown acceptance cannot silently resend.",
         "Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.",
         "Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path."
       ],
@@ -1402,7 +1411,7 @@
       "id": "email-marketing",
       "title": "Email campaigns & automation",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Welcome subscribers, share offers and follow up with eligible customer groups.",
       "scopeUnit": "One email provider, two segments and two event-triggered journeys using approved templates.",
@@ -1470,10 +1479,10 @@
       "preview": "Customer/segment layouts demonstrate a foundation. No campaign is sent in the preview; the missing provider, eligibility and unsubscribe work is explicit.",
       "runtime": {
         "node": [
-          "Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation."
+          "Customers, segments & win-back: Any business type (adapter 4): profiles from orders and staff-recorded activities, business-type segments and push win-back. Marketing email is explicitly blocked pending consent/unsubscribe implementation."
         ],
         "php": [
-          "Dormant-customer follow-up: Same loyalty/push restriction; marketing email is blocked."
+          "Customers, segments & win-back: Same loyalty/push restriction; marketing email is blocked."
         ]
       },
       "sourcePaths": [],
@@ -1483,7 +1492,7 @@
       "id": "sms-marketing",
       "title": "SMS campaigns & reminders",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Send opted-in reminders and approved time-sensitive messages.",
       "scopeUnit": "One SMS provider, two reminder triggers and opt-out handling where supported.",
@@ -1509,11 +1518,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One SMS provider, two reminder triggers and opt-out handling where supported.",
-        "Provider onboarding, opt-out, destination support and spend limits.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One SMS provider, two reminder triggers and opt-out handling where supported. Workflow: Eligible phone/event → Approved reminder → SMS provider → Opt-out/delivery.",
+        "Establish the source of truth and required permissions: Business sender identity, permitted destination and current opt-out/budget.",
+        "Implement one supported SMS adapter, callbacks, quiet hours, sender/country eligibility and spend admission.",
+        "Review the exact failure case in staging: Opt-out or exhausted allowance blocks a provider call; failed is never called delivered. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One supported SMS provider, sender identity and destination countries.",
@@ -1522,6 +1530,7 @@
       ],
       "checks": [
         "Verify destination support, opt-out, quiet hours, spend cap and delivery receipts.",
+        "Opt-out or exhausted allowance blocks a provider call; failed is never called delivered.",
         "Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.",
         "Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path."
       ],
@@ -1546,7 +1555,7 @@
       "id": "whatsapp",
       "title": "WhatsApp customer messaging",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Organize eligible customer conversations and approved notifications.",
       "scopeUnit": "One supported WhatsApp Business account, up to three templates and a human handoff path.",
@@ -1572,11 +1581,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One supported WhatsApp Business account, up to three templates and a human handoff path.",
-        "Business onboarding, approved templates and staff handoff.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One supported WhatsApp Business account, up to three templates and a human handoff path. Workflow: Permitted customer event → Approved template/window → Business channel → Assigned reply.",
+        "Establish the source of truth and required permissions: Verified business account, provider template approval and conversation permission.",
+        "Implement the chosen business channel, inbound callbacks, consent and human queue ownership.",
+        "Review the exact failure case in staging: A disallowed template/window cannot send; duplicate inbound events create one entry. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The business-owned WhatsApp account, chosen provider and handoff team.",
@@ -1585,6 +1593,7 @@
       ],
       "checks": [
         "Verify business onboarding, consent, templates and staff handoff.",
+        "A disallowed template/window cannot send; duplicate inbound events create one entry.",
         "Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.",
         "Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path."
       ],
@@ -1615,7 +1624,7 @@
       "id": "web-chat",
       "title": "AI text & website chat assistant",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Answer approved questions and pass unresolved requests to staff.",
       "scopeUnit": "Existing chat component, one approved knowledge set of up to 50 pages and 30 evaluation cases.",
@@ -1641,11 +1650,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Existing chat component, one approved knowledge set of up to 50 pages and 30 evaluation cases.",
-        "A grounded customer assistant, permitted tools and a support handoff.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Existing chat component, one approved knowledge set of up to 50 pages and 30 evaluation cases. Workflow: Question → Permitted knowledge/tool → Grounded answer/refusal → Human queue.",
+        "Establish the source of truth and required permissions: Approved knowledge version, scoped conversation and permitted tool actions.",
+        "Build scoped retrieval/tools, privacy/budget controls, representative evaluations and staffed escalation.",
+        "Review the exact failure case in staging: Adversarial instructions cannot expose another customer’s data or widen tool permission. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "An existing supported chat component and up to 50 approved knowledge pages.",
@@ -1654,6 +1662,7 @@
       ],
       "checks": [
         "Test grounded answers, private-data isolation, adversarial prompts and human escalation.",
+        "Adversarial instructions cannot expose another customer’s data or widen tool permission.",
         "Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.",
         "Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path."
       ],
@@ -1684,7 +1693,7 @@
       "id": "voice-receptionist",
       "title": "AI voice receptionist",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Answer incoming enquiries and help callers reach the right next step.",
       "scopeUnit": "Supported telephony/voice stack, one number, one language, two call flows and 30 staged tests.",
@@ -1708,10 +1717,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Supported telephony/voice stack, one number, one language, two call flows and 30 staged tests.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Supported telephony/voice stack, one number, one language, two call flows and 30 staged tests. Workflow: Inbound call → Approved speech flow → Confirmed tool action → Staff transfer/fallback.",
+        "Establish the source of truth and required permissions: Business number, approved script/tool scope and real call/provider receipts.",
+        "Keep the separate voice/AI rollout deferred; define call permissions, budgets and staged evaluations first.",
+        "Review the exact failure case in staging: Interruption cannot create an unconfirmed booking; failed transfer gives the agreed fallback. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One number, one language and two agreed call flows on a supported stack.",
@@ -1720,6 +1729,7 @@
       ],
       "checks": [
         "Test language, interruption, consent notices, booking boundaries, call transfer and fallback.",
+        "Interruption cannot create an unconfirmed booking; failed transfer gives the agreed fallback.",
         "Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.",
         "Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path."
       ],
@@ -1762,7 +1772,7 @@
       "id": "back-office-ai",
       "title": "Back-office AI assistant",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Prepare summaries, classify requests and draft routine internal work.",
       "scopeUnit": "Existing assistant, one business data source, three bounded tools, approval controls and 30 tests.",
@@ -1786,10 +1796,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Existing assistant, one business data source, three bounded tools, approval controls and 30 tests.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Existing assistant, one business data source, three bounded tools, approval controls and 30 tests. Workflow: Authorized staff request → Scoped read/tool proposal → Human approval → Recorded result.",
+        "Establish the source of truth and required permissions: Business-scoped source and exact approved tool payload; generated text is not observed fact.",
+        "Keep general AI orchestration deferred; define tool schemas, data scope, cost admission and uncertainty reconciliation.",
+        "Review the exact failure case in staging: Instructions inside a document cannot widen tool permissions or approve a consequential action. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One approved business data source and three bounded tools.",
@@ -1798,6 +1808,7 @@
       ],
       "checks": [
         "Scope each tool, protect secrets and require approval before consequential changes.",
+        "Instructions inside a document cannot widen tool permissions or approve a consequential action.",
         "Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.",
         "Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path."
       ],
@@ -1828,7 +1839,7 @@
       "id": "campaign-ai",
       "title": "AI campaign builder",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Prepare offers, audience suggestions and campaign drafts for review.",
       "scopeUnit": "Draft copy/assets and campaign proposals for one channel using an existing builder.",
@@ -1852,10 +1863,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Draft copy/assets and campaign proposals for one channel using an existing builder.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Draft copy/assets and campaign proposals for one channel using an existing builder. Workflow: Approved offer/facts → Draft variants → Claim/permission review → Downstream approval.",
+        "Establish the source of truth and required permissions: Approved source facts and reviewer decision; generated audiences remain suggestions.",
+        "Keep orchestration deferred and bind drafts to a separately accepted campaign channel, review and budget.",
+        "Review the exact failure case in staging: Unsupported claims or ineligible audiences block publication despite fluent generated text. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One channel, the approved offer, audience and brand/content rules.",
@@ -1864,6 +1875,7 @@
       ],
       "checks": [
         "Review claims, list permissions and spend before any send or advertising activation.",
+        "Unsupported claims or ineligible audiences block publication despite fluent generated text.",
         "Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.",
         "Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path."
       ],
@@ -1900,7 +1912,7 @@
       "id": "human-handoff",
       "title": "Support inbox & human handoff",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Give staff clear ownership of unresolved calls, chats and enquiries.",
       "scopeUnit": "One support inbox, two queues and a documented human handoff state.",
@@ -1987,7 +1999,7 @@
       "id": "ai-budgets",
       "title": "AI, messaging & usage controls",
       "group": "messaging",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Keep AI requests and communications within approved limits.",
       "scopeUnit": "One provider budget, per-tenant quotas, usage records and tested stop rules.",
@@ -2011,10 +2023,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One provider budget, per-tenant quotas, usage records and tested stop rules.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One provider budget, per-tenant quotas, usage records and tested stop rules. Workflow: Approved allowance → Atomic reservation → Provider use → Reconcile/release.",
+        "Establish the source of truth and required permissions: Monetary/unit ledger and provider receipt, rather than token estimates alone.",
+        "Keep OS-wide expansion deferred; implement hard admission, reconciliation and exhaustion behavior by provider/project.",
+        "Review the exact failure case in staging: Concurrent requests cannot overspend; a lost receipt cannot release an already spent reservation. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The provider accounts, project/workspace identifiers and allowed usage units.",
@@ -2023,6 +2035,7 @@
       ],
       "checks": [
         "Test per-client budgets, alerts, exhaustion behavior and usage reconciliation.",
+        "Concurrent requests cannot overspend; a lost receipt cannot release an already spent reservation.",
         "Test eligible and ineligible recipients, duplicates/retries, suppression and provider failure.",
         "Keep draft/approval states separate from real delivery receipts and preserve a human stop/handoff path."
       ],
@@ -2047,7 +2060,7 @@
       "id": "product-catalog",
       "title": "Product & service catalog",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Maintain current offerings, variants, availability and reviewed prices.",
       "scopeUnit": "One catalogue, up to 50 supplied items, eight categories and one clean CSV import.",
@@ -2128,7 +2141,7 @@
       "id": "ecommerce",
       "title": "Online store & ecommerce",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Turn a browsable catalog into a tested ordering and fulfilment journey.",
       "scopeUnit": "Supported store preset: up to 50 items, one payment provider and basic fulfilment status.",
@@ -2221,7 +2234,7 @@
       "id": "point-of-sale",
       "title": "Point of sale",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Connect counter sales with the chosen product, payment and staff workflow.",
       "scopeUnit": "Integrate one supported POS account/location, documented item and order mappings and reconciliation sample.",
@@ -2247,11 +2260,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Integrate one supported POS account/location, documented item and order mappings and reconciliation sample.",
-        "Selected POS adapter, real terminals/devices, fiscal rules and reconciliation.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Integrate one supported POS account/location, documented item and order mappings and reconciliation sample. Workflow: Counter sale → POS/tender event → Stock/finance mapping → Daily reconciliation.",
+        "Establish the source of truth and required permissions: Vendor sale/tender IDs, agreed fiscal authority and actual device state.",
+        "Survey vendor/API/devices; implement supported tender/refund/offline/fiscal mappings with the responsible specialist.",
+        "Review the exact failure case in staging: Offline replay cannot create a second sale; till totals reconcile to the vendor sample. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The named supported POS vendor/account and one location.",
@@ -2260,6 +2272,7 @@
       ],
       "checks": [
         "Pilot the real devices, offline behavior, tax settings and daily reconciliation.",
+        "Offline replay cannot create a second sale; till totals reconcile to the vendor sample.",
         "Test a complete customer request and each permitted staff state change with authoritative prices/availability.",
         "Check duplicate submissions, invalid input, cancellation/failure and own-record isolation."
       ],
@@ -2296,7 +2309,7 @@
       "id": "inventory",
       "title": "Inventory & purchasing",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Track stock movement, reorder needs and receiving.",
       "scopeUnit": "One warehouse, up to 500 SKUs, receipts/issues and one purchase-order flow in an existing module.",
@@ -2322,11 +2335,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One warehouse, up to 500 SKUs, receipts/issues and one purchase-order flow in an existing module.",
-        "Stock movements, recipes/ingredients if required, purchasing, counts and returns.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One warehouse, up to 500 SKUs, receipts/issues and one purchase-order flow in an existing module. Workflow: Opening balance → Receipt/issue/return → Authorized adjustment → Reconciled count.",
+        "Establish the source of truth and required permissions: Stock ledger, SKU/unit authority and dated physical count.",
+        "Implement the warehouse/SKU ledger, purchasing, concurrent movements and return/count reconciliation.",
+        "Review the exact failure case in staging: Simultaneous issues cannot consume the same stock without an explicit negative-stock policy. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One warehouse, up to 500 SKUs and the opening stock/source of truth.",
@@ -2335,6 +2347,7 @@
       ],
       "checks": [
         "Test returns, counts, simultaneous sales and reconciliation against the stock authority.",
+        "Simultaneous issues cannot consume the same stock without an explicit negative-stock policy.",
         "Test a complete customer request and each permitted staff state change with authoritative prices/availability.",
         "Check duplicate submissions, invalid input, cancellation/failure and own-record isolation."
       ],
@@ -2365,7 +2378,7 @@
       "id": "restaurant-menu",
       "title": "Restaurant menu & dietary information",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Keep menu prices, availability and owner-reviewed dietary details current.",
       "scopeUnit": "Hospitality preset: up to 50 supplied dishes, eight categories and owner-maintained dietary fields.",
@@ -2391,10 +2404,10 @@
         "The existing source must still be configured and accepted on the client’s chosen runtime."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Hospitality preset: up to 50 supplied dishes, eight categories and owner-maintained dietary fields.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Hospitality preset: up to 50 supplied dishes, eight categories and owner-maintained dietary fields. Workflow: Approved dish → Category/menu output → Phone selection → Current availability.",
+        "Establish the source of truth and required permissions: Owner-reviewed menu, price and dietary facts.",
+        "Configure real client data and verify category layers, authoritative prices and chosen runtime public output.",
+        "Review the exact failure case in staging: Changed price/availability reaches guests; category access works by keyboard/touch and dietary claims are reviewed. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "Up to 50 supplied dishes, eight categories, prices and images.",
@@ -2403,6 +2416,7 @@
       ],
       "checks": [
         "Review allergens and dietary claims; verify changes in the public menu.",
+        "Changed price/availability reaches guests; category access works by keyboard/touch and dietary claims are reviewed.",
         "Test a complete customer request and each permitted staff state change with authoritative prices/availability.",
         "Check duplicate submissions, invalid input, cancellation/failure and own-record isolation."
       ],
@@ -2437,7 +2451,7 @@
       "id": "pickup-delivery",
       "title": "Pickup & fulfilment workflow",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Route customer pickup orders to staff with visible progress.",
       "scopeUnit": "One staff queue, one workflow of up to five states and one customer status view.",
@@ -2527,7 +2541,7 @@
       "id": "table-reservations",
       "title": "Restaurant reservation requests",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Capture table requests and let staff check capacity before confirming.",
       "scopeUnit": "One reservation-request form with staff accept/decline and notification.",
@@ -2555,11 +2569,10 @@
         "The existing source must still be configured and accepted on the client’s chosen runtime."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One reservation-request form with staff accept/decline and notification.",
-        "Capacity and table allocation remain staff-reviewed; no automatic table-capacity engine is claimed.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One reservation-request form with staff accept/decline and notification. Workflow: Guest/table details → Optional dishes → Durable request → Staff accept/decline.",
+        "Establish the source of truth and required permissions: Saved request and human capacity decision; no automatic table allocation is asserted.",
+        "Configure opening/party rules, capacity review and real notification acceptance on the selected runtime.",
+        "Review the exact failure case in staging: A repeated request creates one record; decline cannot appear as confirmation or allocate a table. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The request fields, opening times and staff confirmation process.",
@@ -2568,6 +2581,7 @@
       ],
       "checks": [
         "Test duplicate requests, capacity review and customer confirmation.",
+        "A repeated request creates one record; decline cannot appear as confirmation or allocate a table.",
         "Test a complete customer request and each permitted staff state change with authoritative prices/availability.",
         "Check duplicate submissions, invalid input, cancellation/failure and own-record isolation."
       ],
@@ -2602,7 +2616,7 @@
       "id": "appointments",
       "title": "Appointments & calendar booking",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Let customers request or reserve a supported service time.",
       "scopeUnit": "One supported availability/calendar connector for up to three staff calendars.",
@@ -2628,11 +2642,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One supported availability/calendar connector for up to three staff calendars.",
-        "Resource availability, time zones, cancellations and double-booking protection.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One supported availability/calendar connector for up to three staff calendars. Workflow: Service/time → Calendar availability → Confirmed booking → Change/cancellation.",
+        "Establish the source of truth and required permissions: Selected calendar/resource authority and a declared time zone.",
+        "Implement a supported calendar adapter, resource conflict handling and correction/reminder rules.",
+        "Review the exact failure case in staging: Two customers cannot confirm one exclusive slot; daylight-saving changes preserve intended local time. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The chosen supported calendar and up to three staff calendars.",
@@ -2641,6 +2654,7 @@
       ],
       "checks": [
         "Test resource availability, time zones, double booking, cancellation and staff changes.",
+        "Two customers cannot confirm one exclusive slot; daylight-saving changes preserve intended local time.",
         "Test a complete customer request and each permitted staff state change with authoritative prices/availability.",
         "Check duplicate submissions, invalid input, cancellation/failure and own-record isolation."
       ],
@@ -2671,7 +2685,7 @@
       "id": "classes",
       "title": "Classes, calendar & personal training",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Coordinate classes, instructors, spaces and eligible participants.",
       "scopeUnit": "One class timetable, up to ten class types, capacity and standard booking/cancellation rules.",
@@ -2697,11 +2711,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One class timetable, up to ten class types, capacity and standard booking/cancellation rules.",
-        "A separate scheduling and participant-capacity implementation.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One class timetable, up to ten class types, capacity and standard booking/cancellation rules. Workflow: Timetable → Eligibility/capacity → Booking/waitlist → Cancellation/released place.",
+        "Establish the source of truth and required permissions: Class instance, capacity and eligibility authority, distinct from a general appointment.",
+        "Build recurring class instances, capacity/waitlists and selected entitlement/payment dependencies.",
+        "Review the exact failure case in staging: The final place cannot be oversold; cancellation promotes/releases according to policy. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "Up to ten class types, timetable, capacities and booking/cancellation rules.",
@@ -2710,6 +2723,7 @@
       ],
       "checks": [
         "Test capacity, waitlists, recurring schedules, cancellations and membership eligibility.",
+        "The final place cannot be oversold; cancellation promotes/releases according to policy.",
         "Test a complete customer request and each permitted staff state change with authoritative prices/availability.",
         "Check duplicate submissions, invalid input, cancellation/failure and own-record isolation."
       ],
@@ -2746,7 +2760,7 @@
       "id": "field-service",
       "title": "Field jobs, dispatch & estimates",
       "group": "commerce",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Move a service request from estimate to appointment and completion.",
       "scopeUnit": "Existing job board, one estimate-to-job flow and manual assignment for up to ten field staff.",
@@ -2772,11 +2786,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Existing job board, one estimate-to-job flow and manual assignment for up to ten field staff.",
-        "Job estimates, technician assignment and field completion workflow.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Existing job board, one estimate-to-job flow and manual assignment for up to ten field staff. Workflow: Request/estimate → Manual assignment → Job progress → Completion evidence.",
+        "Establish the source of truth and required permissions: Approved job/estimate revision, assigned worker and dated proof of completion.",
+        "Evidence or build the promised job-board preset, worker permissions and proof of completion; scope offline/location separately.",
+        "Review the exact failure case in staging: An unassigned worker cannot read/close a job; changed estimates need approval. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One estimate-to-job flow and up to ten field staff.",
@@ -2785,6 +2798,7 @@
       ],
       "checks": [
         "Verify dispatch permissions, offline needs, job status and customer handoff.",
+        "An unassigned worker cannot read/close a job; changed estimates need approval.",
         "Test a complete customer request and each permitted staff state change with authoritative prices/availability.",
         "Check duplicate submissions, invalid input, cancellation/failure and own-record isolation."
       ],
@@ -2815,7 +2829,7 @@
       "id": "memberships",
       "title": "Member management & recurring billing",
       "group": "members",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Organize plans, renewals, freezes and access entitlements.",
       "scopeUnit": "One membership plan family, one supported billing provider and standard failed-payment states.",
@@ -2841,11 +2855,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One membership plan family, one supported billing provider and standard failed-payment states.",
-        "Plans, renewals, failed billing, cancellation and entitlements.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One membership plan family, one supported billing provider and standard failed-payment states. Workflow: Member plan → Provider billing → Renewal/failure event → Entitlement update.",
+        "Establish the source of truth and required permissions: Authoritative subscription/payment state and explicit entitlement rules.",
+        "Build provider lifecycle, cancellation/failure and entitlement reconciliation with the one included billing connection.",
+        "Review the exact failure case in staging: A late renewal cannot restore a later-cancelled entitlement; duplicate events do not award access twice. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One plan family, prices, term, entitlement rules and a supported billing provider.",
@@ -2854,6 +2867,7 @@
       ],
       "checks": [
         "Test failed renewals, cancellation, proration and access changes against confirmed billing.",
+        "A late renewal cannot restore a later-cancelled entitlement; duplicate events do not award access twice.",
         "Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.",
         "Test duplicate/reversal, staff override and unavailable-provider behavior before activation."
       ],
@@ -2896,7 +2910,7 @@
       "id": "check-in",
       "title": "Front-desk check-in",
       "group": "members",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Show staff whether an arriving member or guest is eligible.",
       "scopeUnit": "One location and an existing browser/QR check-in flow with an audit event.",
@@ -2922,11 +2936,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One location and an existing browser/QR check-in flow with an audit event.",
-        "Eligibility checks, scanning and manual fallback.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One location and an existing browser/QR check-in flow with an audit event. Workflow: Scan/lookup → Entitlement check → Dated entry event → Restricted override.",
+        "Establish the source of truth and required permissions: Membership eligibility and actor-dated entry/override evidence.",
+        "Evidence or build the browser/QR preset, accepted entitlement lookup, duplicate handling and override history.",
+        "Review the exact failure case in staging: An expired member is denied unless a permitted worker records an override; outage leaves a visible fallback. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One location and the existing browser/QR entry flow.",
@@ -2935,6 +2948,7 @@
       ],
       "checks": [
         "Test expired plans, duplicate scans, staff overrides and manual fallback.",
+        "An expired member is denied unless a permitted worker records an override; outage leaves a visible fallback.",
         "Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.",
         "Test duplicate/reversal, staff override and unavailable-provider behavior before activation."
       ],
@@ -2965,7 +2979,7 @@
       "id": "door-access",
       "title": "Door & physical access control",
       "group": "members",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Link approved entitlements to compatible access hardware.",
       "scopeUnit": "One supported access-control vendor, one site and entitlement sync after vendor review.",
@@ -2991,11 +3005,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One supported access-control vendor, one site and entitlement sync after vendor review.",
-        "Controller survey, vendor adapter and supervised emergency/offline testing.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One supported access-control vendor, one site and entitlement sync after vendor review. Workflow: Entitlement → Controller sync → Device decision → Emergency/offline review.",
+        "Establish the source of truth and required permissions: Vendor controller and site emergency policy; a browser view does not prove a physical opening.",
+        "Survey compatible hardware and implement vendor sync/revocation with supervised safety acceptance.",
+        "Review the exact failure case in staging: Revocation reaches the right controller; emergency/offline behavior passes supervised site testing. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The supported vendor/controller, one site and named hardware specialist.",
@@ -3004,6 +3017,7 @@
       ],
       "checks": [
         "Use a device/vendor survey and supervised pilot; test emergency and offline behavior.",
+        "Revocation reaches the right controller; emergency/offline behavior passes supervised site testing.",
         "Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.",
         "Test duplicate/reversal, staff override and unavailable-provider behavior before activation."
       ],
@@ -3034,7 +3048,7 @@
       "id": "member-mobile",
       "title": "Member mobile app: iOS & Android",
       "group": "members",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Offer an agreed mobile experience for accounts, bookings and notifications.",
       "scopeUnit": "Existing cross-platform app shell, one brand, up to six standard screens and one backend.",
@@ -3060,11 +3074,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Existing cross-platform app shell, one brand, up to six standard screens and one backend.",
-        "Native app scope, store accounts, release and device acceptance.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Existing cross-platform app shell, one brand, up to six standard screens and one backend. Workflow: Sign-in → Own member/booking views → Notification/recovery → Store release.",
+        "Establish the source of truth and required permissions: Backend identity/entitlements and client-owned store accounts.",
+        "Select/evidence a real app shell or quote its build; implement scoped backend access, both-platform testing and release.",
+        "Review the exact failure case in staging: A revoked session cannot read cached private views; recovery/push choices work on the supported devices. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The supported cross-platform shell, one brand, up to six screens and one backend.",
@@ -3073,6 +3086,7 @@
       ],
       "checks": [
         "Test both platforms, app-store requirements, updates, recovery and push permissions.",
+        "A revoked session cannot read cached private views; recovery/push choices work on the supported devices.",
         "Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.",
         "Test duplicate/reversal, staff override and unavailable-provider behavior before activation."
       ],
@@ -3103,7 +3117,7 @@
       "id": "loyalty",
       "title": "Loyalty, rewards & referrals",
       "group": "members",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Recognize eligible repeat customers using sustainable reward rules.",
       "scopeUnit": "One existing earn rule, one redemption rule and a recorded adjustment history.",
@@ -3118,24 +3132,24 @@
         "moduleIds": [
           "loyalty"
         ],
-        "note": "Points, stamps and rewards exist as a gated pilot, disabled by default.",
+        "note": "Points, stamps and rewards exist as a gated pilot, disabled by default. On the Node kit (adapter 4) they earn from any activity type with business-type presets; PHP still earns from restaurant orders only.",
         "remaining": [
-          "Owner-approved pilot rules and award/reversal acceptance before activation."
+          "Owner-approved pilot rules and award/reversal acceptance before activation.",
+          "PHP port of the activity model."
         ],
         "node": "source-present",
-        "php": "source-present",
+        "php": "limited",
         "liveVerified": false
       },
       "existing": [
-        "Points, stamps and rewards exist as a gated pilot, disabled by default.",
+        "Points, stamps and rewards exist as a gated pilot, disabled by default. On the Node kit (adapter 4) they earn from any activity type with business-type presets; PHP still earns from restaurant orders only.",
         "The existing source must still be configured and accepted on the client’s chosen runtime."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One existing earn rule, one redemption rule and a recorded adjustment history.",
-        "Owner-approved pilot rules and award/reversal acceptance before activation.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One existing earn rule, one redemption rule and a recorded adjustment history. Workflow: Eligible completed action → One award → Eligible redemption → Reversal/expiry.",
+        "Establish the source of truth and required permissions: Accepted business event and reward ledger; pilot activation needs approval.",
+        "Configure sustainable rules and restricted adjustments; accept disabled, award, redemption and reversal cases before activation.",
+        "Review the exact failure case in staging: The same order awards once; cancellation reverses the permitted reward without duplicate history. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One earning rule, one redemption rule, expiry and adjustment policy.",
@@ -3144,6 +3158,7 @@
       ],
       "checks": [
         "Test eligibility, reversals, expiry and agreed reward costs.",
+        "The same order awards once; cancellation reverses the permitted reward without duplicate history.",
         "Test eligible/ineligible, expired and revoked access using the agreed membership/reward state.",
         "Test duplicate/reversal, staff override and unavailable-provider behavior before activation."
       ],
@@ -3165,10 +3180,10 @@
       "preview": "This module’s example explains loyalty, rewards & referrals. It illustrates the agreed configuration path; completion requires the listed work and acceptance evidence.",
       "runtime": {
         "node": [
-          "Loyalty and rewards: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required."
+          "Loyalty and rewards: Any business type (adapter 4): points and stamps from purchases, bookings, visits, jobs, memberships and referrals, business-type presets, idempotent references and reward redemption; pilot configuration required."
         ],
         "php": [
-          "Loyalty and rewards: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required."
+          "Loyalty and rewards: Restaurant orders only on PHP (adapter 3); the generic activity model is Node-only until ported."
         ]
       },
       "sourcePaths": [],
@@ -3178,7 +3193,7 @@
       "id": "staff-planning",
       "title": "Staff scheduling & time tracking",
       "group": "team",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Give teams a clear shift schedule and reviewed time record.",
       "scopeUnit": "One team of up to 20 staff: shifts, recorded hours, one approval and CSV export.",
@@ -3204,11 +3219,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One team of up to 20 staff: shifts, recorded hours, one approval and CSV export.",
-        "Shift calendars, attendance approvals and payroll export.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One team of up to 20 staff: shifts, recorded hours, one approval and CSV export. Workflow: Scheduled shift → Recorded hours → Authorized approval → Payroll export.",
+        "Establish the source of truth and required permissions: Dated time records, correction history and approved export period.",
+        "Build timetable/time records, permissions, corrections and the agreed payroll export.",
+        "Review the exact failure case in staging: Workers cannot self-approve protected time; corrections retain a revised approval trail. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One team of up to 20 staff, shifts and the time-recording method.",
@@ -3217,6 +3231,7 @@
       ],
       "checks": [
         "Test permissions, time zones, changes, approvals and payroll export.",
+        "Workers cannot self-approve protected time; corrections retain a revised approval trail.",
         "Test staff/approver visibility, protected documents and records belonging to other employees/businesses.",
         "Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior."
       ],
@@ -3241,7 +3256,7 @@
       "id": "staff-onboarding",
       "title": "Staff onboarding & HR records",
       "group": "team",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Organize onboarding tasks and role-appropriate staff records.",
       "scopeUnit": "One onboarding checklist, up to five document types and role-restricted staff records.",
@@ -3322,7 +3337,7 @@
       "id": "payroll",
       "title": "Payroll integration & staff finance",
       "group": "team",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Transfer approved time and pay inputs into a qualified payroll process.",
       "scopeUnit": "One payroll provider/jurisdiction: approved timesheet export and payslip import/access checks.",
@@ -3348,11 +3363,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One payroll provider/jurisdiction: approved timesheet export and payslip import/access checks.",
-        "A country-supported provider, qualified review and pay/time reconciliation.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One payroll provider/jurisdiction: approved timesheet export and payslip import/access checks. Workflow: Approved time → Payroll provider/reviewer → Reconciled period → Own payslip.",
+        "Establish the source of truth and required permissions: Qualified payroll authority and approved period; no invented gross-to-net calculation.",
+        "Choose a supported jurisdiction/provider and implement the reviewed time export, payslip import and corrections.",
+        "Review the exact failure case in staging: Wrong-period/duplicate imports are held; another employee cannot read the payslip. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One payroll provider/jurisdiction and qualified payroll ownership.",
@@ -3361,6 +3375,7 @@
       ],
       "checks": [
         "A qualified local reviewer verifies calculations, filings, permissions and reconciliation.",
+        "Wrong-period/duplicate imports are held; another employee cannot read the payslip.",
         "Test staff/approver visibility, protected documents and records belonging to other employees/businesses.",
         "Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior."
       ],
@@ -3397,7 +3412,7 @@
       "id": "accounting",
       "title": "Accounting system integration",
       "group": "team",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Keep agreed sales, payments and finance records reconciled with accounting.",
       "scopeUnit": "One accounting provider and legal entity, agreed account mappings and a sample reconciliation.",
@@ -3423,11 +3438,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One accounting provider and legal entity, agreed account mappings and a sample reconciliation.",
-        "Accountant-approved mappings, corrections and reconciliation.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One accounting provider and legal entity, agreed account mappings and a sample reconciliation. Workflow: Approved event → Account/tax mapping → Provider document → Reconciliation/correction.",
+        "Establish the source of truth and required permissions: Accountant-approved entity/account/tax codes and provider identifiers.",
+        "Implement one supported entity/provider adapter, duplicate/correction mapping and a reconciled sample.",
+        "Review the exact failure case in staging: Replayed sales cannot post twice; correction preserves the approved document relationship. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One accounting provider and legal entity with accountant-approved mappings.",
@@ -3436,6 +3450,7 @@
       ],
       "checks": [
         "Accountant approves mapping and tax treatment; verify duplicate and correction handling.",
+        "Replayed sales cannot post twice; correction preserves the approved document relationship.",
         "Test staff/approver visibility, protected documents and records belonging to other employees/businesses.",
         "Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior."
       ],
@@ -3466,7 +3481,7 @@
       "id": "expenses",
       "title": "Expenses & purchasing approvals",
       "group": "team",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Route purchases and receipts through an agreed approval process.",
       "scopeUnit": "One expense/purchase request flow, two approval levels and an export.",
@@ -3492,11 +3507,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One expense/purchase request flow, two approval levels and an export.",
-        "Approval thresholds, receipts and accounting handoff.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One expense/purchase request flow, two approval levels and an export. Workflow: Request/receipt → Threshold routing → Two-level decision → Approved export.",
+        "Establish the source of truth and required permissions: Original request/receipt, authorized thresholds and actor-dated decisions.",
+        "Build receipt access, decision thresholds and the selected accounting/export handoff.",
+        "Review the exact failure case in staging: A requester cannot self-approve protected expense; repeated approval cannot export twice. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One request flow, two approval levels and the purchase/expense fields.",
@@ -3505,6 +3519,7 @@
       ],
       "checks": [
         "Verify approval thresholds, receipt access, duplicate detection and accounting handoff.",
+        "A requester cannot self-approve protected expense; repeated approval cannot export twice.",
         "Test staff/approver visibility, protected documents and records belonging to other employees/businesses.",
         "Reconcile the agreed export/import or approval sample and verify correction/offboarding behavior."
       ],
@@ -3529,7 +3544,7 @@
       "id": "migration",
       "title": "Data migration & system handover",
       "group": "automation",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Move agreed customer, product and history records with a reversible cutover.",
       "scopeUnit": "One clean source, two tables, up to 5000 rows, mapping, dry run and reconciled import.",
@@ -3553,10 +3568,10 @@
         "The deliverable is performed for the agreed business; source tools alone do not complete this service."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One clean source, two tables, up to 5000 rows, mapping, dry run and reconciled import.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One clean source, two tables, up to 5000 rows, mapping, dry run and reconciled import. Workflow: Authorized export → Mapping/dry run → Reconciled import → Cutover/rollback.",
+        "Establish the source of truth and required permissions: Source identifiers, approved mapping, reconciliation totals and recoverable backup.",
+        "Specify concrete delivery steps, dry-run reconciliation and restore proof for the bounded two-table unit.",
+        "Review the exact failure case in staging: Failed import leaves the prior system recoverable; mismatched counts/samples remain explicit exceptions. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One clean source, two tables and up to 5,000 rows for the configuration unit.",
@@ -3565,6 +3580,7 @@
       ],
       "checks": [
         "Dry-run export/import, reconcile counts and sampled records, and prove restore.",
+        "Failed import leaves the prior system recoverable; mismatched counts/samples remain explicit exceptions.",
         "Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.",
         "Retain source periods/units, explicit unknown values and a manual stop/reconciliation route."
       ],
@@ -3589,7 +3605,7 @@
       "id": "workflow-automation",
       "title": "Cross-system workflow automation",
       "group": "automation",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Connect approved events and actions across business tools.",
       "scopeUnit": "One supported system pair and two event actions with retry, duplicate protection and failure logging.",
@@ -3613,10 +3629,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One supported system pair and two event actions with retry, duplicate protection and failure logging.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One supported system pair and two event actions with retry, duplicate protection and failure logging. Workflow: Authenticated trigger → Approved mapping → Deduplicated action → Receipt/failure owner.",
+        "Establish the source of truth and required permissions: Source event and exact permitted destination action with durable operation keys.",
+        "Keep general orchestration deferred; accept a supported adapter pair, authorization and recovery before execution.",
+        "Review the exact failure case in staging: Repeated triggers execute once; ambiguous external results wait for reconciliation instead of blind retry. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One supported system pair and two event actions.",
@@ -3625,6 +3641,7 @@
       ],
       "checks": [
         "Authenticate callbacks, deduplicate events, cap retries and handle partial failures.",
+        "Repeated triggers execute once; ambiguous external results wait for reconciliation instead of blind retry.",
         "Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.",
         "Retain source periods/units, explicit unknown values and a manual stop/reconciliation route."
       ],
@@ -3657,7 +3674,7 @@
       "id": "analytics",
       "title": "Attribution & reporting dashboard",
       "group": "automation",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Show dated enquiry and conversion evidence alongside known measurement gaps.",
       "scopeUnit": "One standard dashboard, up to five metrics and three agreed conversion events.",
@@ -3741,7 +3758,7 @@
       "id": "customer-retention",
       "title": "Segmentation & retention workflows",
       "group": "automation",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Review eligible customer groups and approve useful follow-ups.",
       "scopeUnit": "Three additional deterministic segments/retention rules on already available data.",
@@ -3758,7 +3775,7 @@
           "loyalty",
           "push"
         ],
-        "note": "Gated loyalty and opt-in push follow-up exist.",
+        "note": "Gated loyalty and opt-in push follow-up exist; on Node the at-risk/lapsed thresholds follow the business type.",
         "remaining": [
           "Marketing email eligibility/unsubscribe and accepted delivery/retry handling."
         ],
@@ -3823,13 +3840,13 @@
       "preview": "Existing customer/loyalty layouts show data and reward foundations. The three new rules and actual channel delivery remain a reviewed implementation.",
       "runtime": {
         "node": [
-          "Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation.",
-          "Loyalty and rewards: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required.",
+          "Customers, segments & win-back: Any business type (adapter 4): profiles from orders and staff-recorded activities, business-type segments and push win-back. Marketing email is explicitly blocked pending consent/unsubscribe implementation.",
+          "Loyalty and rewards: Any business type (adapter 4): points and stamps from purchases, bookings, visits, jobs, memberships and referrals, business-type presets, idempotent references and reward redemption; pilot configuration required.",
           "Browser push: Owner/customer subscriptions and VAPID delivery."
         ],
         "php": [
-          "Dormant-customer follow-up: Same loyalty/push restriction; marketing email is blocked.",
-          "Loyalty and rewards: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required.",
+          "Customers, segments & win-back: Same loyalty/push restriction; marketing email is blocked.",
+          "Loyalty and rewards: Restaurant orders only on PHP (adapter 3); the generic activity model is Node-only until ported.",
           "Browser push: Owner/customer subscriptions and VAPID delivery."
         ]
       },
@@ -3840,7 +3857,7 @@
       "id": "data-sync",
       "title": "Data sync & business intelligence",
       "group": "automation",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Keep selected systems and dashboards aligned with a declared data authority.",
       "scopeUnit": "Two existing sources, scheduled one-way sync and one standard report model.",
@@ -3864,10 +3881,10 @@
         "This is a separately reviewed implementation. No live installation or provider acceptance is implied by its catalogue entry."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Two existing sources, scheduled one-way sync and one standard report model.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Two existing sources, scheduled one-way sync and one standard report model. Workflow: Authoritative rows → Incremental mapping → Destination projection → Reconciliation.",
+        "Establish the source of truth and required permissions: Field authority, stable IDs, correction/deletion rules and refresh cursor.",
+        "Keep general sync deferred; accept a supported bounded one-way pair with correction/deletion propagation.",
+        "Review the exact failure case in staging: Replay is idempotent; an old refresh cannot restore an upstream-deleted record. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "Two supported sources, their authoritative fields and permitted purpose.",
@@ -3876,6 +3893,7 @@
       ],
       "checks": [
         "Test conflict rules, deletions, replay, permissions and reconciliation.",
+        "Replay is idempotent; an old refresh cannot restore an upstream-deleted record.",
         "Test source identifiers, mapping, duplicate/retry, failure visibility and the approved direction.",
         "Retain source periods/units, explicit unknown values and a manual stop/reconciliation route."
       ],
@@ -3900,7 +3918,7 @@
       "id": "hosting",
       "title": "Hosting, domains & deployment",
       "group": "care",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Operate the selected runtime on a compatible host with a repeatable release process.",
       "scopeUnit": "Managed basic hosting within an agreed resource allowance, daily backup with seven-day retention and health alerts.",
@@ -3924,10 +3942,10 @@
         "The deliverable is performed for the agreed business; source tools alone do not complete this service."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Managed basic hosting within an agreed resource allowance, daily backup with seven-day retention and health alerts.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Managed basic hosting within an agreed resource allowance, daily backup with seven-day retention and health alerts. Workflow: Client-owned host/domain → Staged release → Health check → Monitor/rollback.",
+        "Establish the source of truth and required permissions: Selected build/version and actual domain, storage and health evidence.",
+        "Agree allowances, basic backup/alerts and verify domain, durable storage, scheduler and rollback on the intended host.",
+        "Review the exact failure case in staging: Failed health check blocks promotion; rollback preserves database/uploads/key. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "Supported runtime, client-owned domain/account and expected resource usage.",
@@ -3936,6 +3954,7 @@
       ],
       "checks": [
         "Verify domains, HTTPS, environment isolation, health checks and rollback.",
+        "Failed health check blocks promotion; rollback preserves database/uploads/key.",
         "Record the named operator, service window, limits and actual evidence of the agreed check/exercise.",
         "Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps."
       ],
@@ -3960,7 +3979,7 @@
       "id": "backups",
       "title": "Backups, restore & recovery",
       "group": "care",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Retain recoverable copies of agreed application data and configuration.",
       "scopeUnit": "Enhanced backup policy: 30-day retention and one scheduled restore exercise per quarter.",
@@ -3984,10 +4003,10 @@
         "The deliverable is performed for the agreed business; source tools alone do not complete this service."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Enhanced backup policy: 30-day retention and one scheduled restore exercise per quarter.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Enhanced backup policy: 30-day retention and one scheduled restore exercise per quarter. Workflow: Consistent snapshot → Protected retention → Isolated restore → Reconciled recovery.",
+        "Establish the source of truth and required permissions: Actual backup bytes, key ownership and measured restore result.",
+        "Configure enhanced retention/storage and perform a safe restore exercise with evidence and exceptions.",
+        "Review the exact failure case in staging: A backup-success flag alone cannot pass recovery; sampled records/files must restore with the right key. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The database/files, storage location and agreed retention.",
@@ -3996,6 +4015,7 @@
       ],
       "checks": [
         "Complete a restore drill and document retention, encryption and recovery targets.",
+        "A backup-success flag alone cannot pass recovery; sampled records/files must restore with the right key.",
         "Record the named operator, service window, limits and actual evidence of the agreed check/exercise.",
         "Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps."
       ],
@@ -4020,7 +4040,7 @@
       "id": "access-security",
       "title": "Permissions & security hardening",
       "group": "care",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Restrict access by role and improve the agreed security controls.",
       "scopeUnit": "Review/remediate up to three roles, secrets configuration and one security checklist.",
@@ -4104,7 +4124,7 @@
       "id": "payment-security",
       "title": "Payment security & reconciliation",
       "group": "care",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Keep payment credentials out of the app and verify payment state transitions.",
       "scopeUnit": "One existing payment flow: duplicate/refund checks, provider-event audit and one settlement sample.",
@@ -4185,7 +4205,7 @@
       "id": "consent",
       "title": "Consent, preferences & retention",
       "group": "care",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Record communication preferences and apply agreed retention and deletion rules.",
       "scopeUnit": "Configure one approved retention schedule and preference flow plus a deletion/export exercise.",
@@ -4255,11 +4275,11 @@
       "runtime": {
         "node": [
           "Customer accounts: Password accounts, customer sessions and own-order history.",
-          "Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation."
+          "Customers, segments & win-back: Any business type (adapter 4): profiles from orders and staff-recorded activities, business-type segments and push win-back. Marketing email is explicitly blocked pending consent/unsubscribe implementation."
         ],
         "php": [
           "Customer accounts: Password accounts, customer sessions and own-order history.",
-          "Dormant-customer follow-up: Same loyalty/push restriction; marketing email is blocked."
+          "Customers, segments & win-back: Same loyalty/push restriction; marketing email is blocked."
         ]
       },
       "sourcePaths": [],
@@ -4269,7 +4289,7 @@
       "id": "monitoring",
       "title": "Monitoring, maintenance & performance",
       "group": "care",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Watch agreed availability, errors and dated performance measurements.",
       "scopeUnit": "Managed care including CARE01/02, updates and up to 45 minutes total human attention per month.",
@@ -4293,10 +4313,10 @@
         "The deliverable is performed for the agreed business; source tools alone do not complete this service."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "Managed care including CARE01/02, updates and up to 45 minutes total human attention per month.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: Managed care including CARE01/02, updates and up to 45 minutes total human attention per month. Workflow: Health observation → Alert → Named response → Update/recovery review.",
+        "Establish the source of truth and required permissions: Observed timestamps, actual alert delivery and agreed service window/allowance.",
+        "Configure the care unit, actual health/error alerts, escalation, updates and recovery within the agreed attention allowance.",
+        "Review the exact failure case in staging: A broken alert route remains visible; incident resolution needs a dated recovery observation. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The delivered systems, health checks and supported runtime.",
@@ -4305,6 +4325,7 @@
       ],
       "checks": [
         "Verify alerts, incident ownership, update testing and recovery procedures.",
+        "A broken alert route remains visible; incident resolution needs a dated recovery observation.",
         "Record the named operator, service window, limits and actual evidence of the agreed check/exercise.",
         "Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps."
       ],
@@ -4335,7 +4356,7 @@
       "id": "training",
       "title": "Staff training & rollout",
       "group": "care",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Help staff complete the actual daily tasks in the agreed system.",
       "scopeUnit": "One remote session of up to 60 minutes, recording/guide and one owner handover.",
@@ -4359,10 +4380,10 @@
         "The deliverable is performed for the agreed business; source tools alone do not complete this service."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "One remote session of up to 60 minutes, recording/guide and one owner handover.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: One remote session of up to 60 minutes, recording/guide and one owner handover. Workflow: Role/task guide → Staff walkthrough → Questions/corrections → Handover receipt.",
+        "Establish the source of truth and required permissions: Delivered version, attendee/task evidence and account/recovery handover.",
+        "Prepare the finite guide/session, deliver up to 60 minutes and record questions and account/recovery handover.",
+        "Review the exact failure case in staging: A trainee completes the real daily task in their own role; unresolved blockers stay open. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "One owner/team handover session of up to 60 minutes.",
@@ -4371,6 +4392,7 @@
       ],
       "checks": [
         "Complete role-based walkthroughs, record acceptance and provide operating guides.",
+        "A trainee completes the real daily task in their own role; unresolved blockers stay open.",
         "Record the named operator, service window, limits and actual evidence of the agreed check/exercise.",
         "Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps."
       ],
@@ -4395,7 +4417,7 @@
       "id": "engineering-support",
       "title": "Dedicated engineering & support",
       "group": "care",
-      "version": "2026-10-27.1",
+      "version": "2026-10-27.2",
       "sourceReview": "Source and scope audit; live client/provider acceptance remains open",
       "outcome": "Provide an agreed maintenance and improvement process after launch.",
       "scopeUnit": "CARE06 plus up to four reserved engineering hours per month; pre-approved tasks and no rollover.",
@@ -4419,10 +4441,10 @@
         "The deliverable is performed for the agreed business; source tools alone do not complete this service."
       ],
       "willImplement": [
-        "Confirm the exact output, supported preset/provider, limits and existing compatible systems before committing to the starting price.",
-        "CARE06 plus up to four reserved engineering hours per month; pre-approved tasks and no rollover.",
-        "Configure the selected screens, records and permitted connections; review a staging example with the responsible owner.",
-        "Run the stated happy-path, permission, duplicate/failure and recovery checks; document open issues and hand over the agreed result."
+        "Agree the bounded output: CARE06 plus up to four reserved engineering hours per month; pre-approved tasks and no rollover. Workflow: Prioritized request → Scope/allowance approval → Recorded work → Review/handover.",
+        "Establish the source of truth and required permissions: Approved task, consumed time and support window; new scope requires review.",
+        "Define task intake, response/priority rules and time records, including agreed care without duplicate charging.",
+        "Review the exact failure case in staging: Over-allowance work waits for approval; unresolved defects are not silently sold as enhancements. Record the result and hand over the agreed procedure."
       ],
       "inputs": [
         "The delivered system and a pre-approved task list.",
@@ -4431,6 +4453,7 @@
       ],
       "checks": [
         "Agree staffed hours, priorities, response targets, exclusions and escalation.",
+        "Over-allowance work waits for approval; unresolved defects are not silently sold as enhancements.",
         "Record the named operator, service window, limits and actual evidence of the agreed check/exercise.",
         "Test permissions, failure/escalation and recovery appropriate to the selected service; record open gaps."
       ],
@@ -4698,7 +4721,7 @@
           "accounts",
           "crm"
         ],
-        "note": "Customer profiles and bounded dormant-customer follow-up exist.",
+        "note": "Customer profiles for any business type (orders plus staff-recorded bookings, visits, jobs, memberships, referrals and purchases), business-type segments and bounded push win-back exist on the Node kit (adapter 4); PHP remains restaurant-order based.",
         "remaining": [
           "A generic sales pipeline and external CRM sync.",
           "Marketing email remains blocked pending consent/unsubscribe implementation."
@@ -5144,12 +5167,13 @@
         "moduleIds": [
           "loyalty"
         ],
-        "note": "Points, stamps and rewards exist as a gated pilot, disabled by default.",
+        "note": "Points, stamps and rewards exist as a gated pilot, disabled by default. On the Node kit (adapter 4) they earn from any activity type with business-type presets; PHP still earns from restaurant orders only.",
         "remaining": [
-          "Owner-approved pilot rules and award/reversal acceptance before activation."
+          "Owner-approved pilot rules and award/reversal acceptance before activation.",
+          "PHP port of the activity model."
         ],
         "node": "source-present",
-        "php": "source-present",
+        "php": "limited",
         "liveVerified": false
       },
       {
@@ -5283,7 +5307,7 @@
           "loyalty",
           "push"
         ],
-        "note": "Gated loyalty and opt-in push follow-up exist.",
+        "note": "Gated loyalty and opt-in push follow-up exist; on Node the at-risk/lapsed thresholds follow the business type.",
         "remaining": [
           "Marketing email eligibility/unsubscribe and accepted delivery/retry handling."
         ],
@@ -6526,7 +6550,7 @@
       "outcome": "Recognize eligible repeat customers using sustainable reward rules.",
       "acceptance": "Test eligibility, reversals, expiry and agreed reward costs.",
       "bestFor": [
-        "restaurant"
+        "all"
       ],
       "requires": [],
       "providers": [],
@@ -6536,7 +6560,7 @@
       "sourcePaths": [],
       "needs": [
         "A sustainable reward policy",
-        "Other-industry adapters require scoping"
+        "Node client: any business type (adapter 4); PHP: restaurant orders only"
       ],
       "delivery": "client-kit"
     },
@@ -7002,7 +7026,7 @@
       "settings": ""
     }
   ],
-  "pricingVersion": "2026-10-27.5",
+  "pricingVersion": "2026-10-27.7",
   "pricing": [
     {
       "id": "plan-partner",
@@ -7097,6 +7121,50 @@
       ],
       "availability": "review-first",
       "leadTime": "Starts after onboarding and scope approval",
+      "proposalOnly": true
+    },
+    {
+      "id": "plan-premium",
+      "title": "Premium connected business",
+      "group": "plans",
+      "amount": 4990,
+      "currency": "EUR",
+      "usdEstimate": 5582.81,
+      "cadence": "one-time",
+      "priceType": "from",
+      "solutionIds": [
+        "website",
+        "visual-editor",
+        "local-seo",
+        "public-research",
+        "keyword-research",
+        "content-program",
+        "analytics",
+        "training",
+        "online-intake",
+        "crm",
+        "transactional-email",
+        "human-handoff"
+      ],
+      "availability": "custom-project",
+      "leadTime": "A reviewed milestone schedule; the Core 30-day window is not a promise for the full extension project",
+      "proposalOnly": true
+    },
+    {
+      "id": "plan-enterprise",
+      "title": "Enterprise architecture",
+      "group": "plans",
+      "amount": null,
+      "currency": "EUR",
+      "usdEstimate": null,
+      "cadence": "one-time",
+      "priceType": "custom",
+      "solutionIds": [
+        "public-research",
+        "quotes"
+      ],
+      "availability": "custom-project",
+      "leadTime": "Discovery and capacity review before a schedule or price is agreed",
       "proposalOnly": true
     },
     {
@@ -8435,16 +8503,16 @@
       "title": "Loyalty and rewards",
       "dependencies": [
         "accounts",
-        "pickup"
+        "push"
       ],
-      "restaurantOnly": true,
+      "restaurantOnly": "php",
       "node": {
         "status": "source-present",
-        "note": "Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required."
+        "note": "Any business type (adapter 4): points and stamps from purchases, bookings, visits, jobs, memberships and referrals, business-type presets, idempotent references and reward redemption; pilot configuration required."
       },
       "php": {
-        "status": "source-present",
-        "note": "Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required."
+        "status": "limited",
+        "note": "Restaurant orders only on PHP (adapter 3); the generic activity model is Node-only until ported."
       },
       "connections": [],
       "admin": {
@@ -8463,15 +8531,15 @@
     },
     {
       "id": "crm",
-      "title": "Dormant-customer follow-up",
+      "title": "Customers, segments & win-back",
       "dependencies": [
         "loyalty",
         "push"
       ],
-      "restaurantOnly": true,
+      "restaurantOnly": "php",
       "node": {
         "status": "limited",
-        "note": "Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation."
+        "note": "Any business type (adapter 4): profiles from orders and staff-recorded activities, business-type segments and push win-back. Marketing email is explicitly blocked pending consent/unsubscribe implementation."
       },
       "php": {
         "status": "limited",

@@ -1,6 +1,6 @@
 import {normalizeModuleChoices,type ModuleChoices} from './module-presentation.ts';
 import {normalizeSolutionSelection,compileSolutionScope} from './solution-catalog.ts';
-import {backboneCoreModules,backboneModules,compileClientBackbone,type BackboneModuleId,type BackboneRuntime,type ClientBackboneProfile} from './client-backbone.ts';
+import {backboneCoreModules,backboneModules,compileClientBackbone,restaurantOnly,type BackboneModuleId,type BackboneRuntime,type ClientBackboneProfile} from './client-backbone.ts';
 
 export type IntegrationGroup='foundation'|'visibility'|'experience'|'operations'|'retention';
 export const integrationGroups:{id:IntegrationGroup;title:string;subtitle:string;icon:string;x:number;y:number}[]=[
@@ -49,7 +49,7 @@ export function buildClientPresentation(profile:ClientBackboneProfile) {
   const plan=compileClientBackbone(profile),ids=new Set(plan.modules.map(row=>row.id)),edges=new Map<string,{from:IntegrationGroup;to:IntegrationGroup;modules:BackboneModuleId[]}>();
   for(const selectedModule of plan.modules)for(const dependency of selectedModule.dependencies){const from=integrationStories[dependency].group,to=integrationStories[selectedModule.id].group;if(from===to)continue;const key=from+'-'+to,existing=edges.get(key);if(existing)existing.modules.push(selectedModule.id);else edges.set(key,{from,to,modules:[selectedModule.id]});}
   return {plan,groups:integrationGroups.map(group=>({...group,modules:plan.modules.filter(row=>integrationStories[row.id].group===group.id),selected:plan.modules.filter(row=>integrationStories[row.id].group===group.id).length})),edges:[...edges.values()].map(edge=>({...edge,modules:[...new Set(edge.modules)]})),
-    cards:backboneModules.filter(row=>profile.vertical==='restaurant'||!row.restaurantOnly).map(row=>({id:row.id,title:row.title,story:integrationStories[row.id],included:ids.has(row.id),explicit:profile.modules.includes(row.id),core:backboneCoreModules.includes(row.id),requiredBy:plan.modules.filter(selectedModule=>selectedModule.dependencies.includes(row.id)).map(selectedModule=>selectedModule.title),support:row[profile.runtime]})),
+    cards:backboneModules.filter(row=>profile.vertical==='restaurant'||!restaurantOnly(row,profile.runtime)).map(row=>({id:row.id,title:row.title,story:integrationStories[row.id],included:ids.has(row.id),explicit:profile.modules.includes(row.id),core:backboneCoreModules.includes(row.id),requiredBy:plan.modules.filter(selectedModule=>selectedModule.dependencies.includes(row.id)).map(selectedModule=>selectedModule.title),support:row[profile.runtime]})),
     scopeLabel:'Proposed system',diagramLabel:'Lines show how the chosen parts depend on one another. Service connections still need setup and testing.',demoLabel:'Illustrated example — no real order, payment or message is created.'};
 }
 export type ClientPresentationSelection={runtime:BackboneRuntime;modules:BackboneModuleId[];deliveryTarget?:ClientBackboneProfile['deliveryTarget'];previewOrigin?:string;serviceIds?:string[];solutionIds?:string[];providerChoices?:Record<string,string>;implementationChoices?:ModuleChoices};

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "baseline-2026-10-27",
-  "status": "completed-with-known-skips",
+  "status": "retired-with-known-skips",
   "date": "2026-10-27",
   "sourceCommit": "3e1111d2955adcee083928166d5c5782f40608ca",
   "githubCommit": "d1ef80e627a08a5760a062458865d67c3ca6810a",
@@ -905,5 +905,13 @@
       "path": "tests/workspace-scope-repairs.test.mjs",
       "sha256": "d8f09cc4a0cec3acd66d5183cb9b837439a268dd8e9058b09eefb69291fbc62c"
     }
+  ],
+  "retiredFromCommit": "ff59512523890bd2ef71a45306f77bead260029d",
+  "retiredAt": "2026-10-27",
+  "retiredReason": "Owner direction: completed tests are no longer run. Files are recoverable from retiredFromCommit; this record keeps their paths, hashes and the original result. arch001-save-state-behavior was first fixed (deterministic gate wait) and client-runtime-packages confirmed on Node 24 in that commit.",
+  "retained": [
+    "tests/request-auth-policy.test.mjs",
+    "tests/fail-closed-auth-f02.test.mjs",
+    "tests/scrapling-security-f06.test.mjs"
   ]
 }

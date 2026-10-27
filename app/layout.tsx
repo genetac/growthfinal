@@ -14,6 +14,7 @@ import "./welcome/alma-kit.css";
 import "./welcome/delivery-guidance.css";
 import "./admin/project-workspace.css";
 import "./admin/module-lab.css";
+import "./admin/kit-connectors.css";
 import "./ui/architecture-map.css";
 import "./welcome/plan-catalogue.css";
 import { WorkspaceNavigation } from './workspace-navigation';

@@ -5,7 +5,7 @@ const checks = [];
 const check = (name, ok, detail) => { checks.push({ name, status: ok ? 'PASS' : 'ACTION_REQUIRED', detail }); };
 try { validateLocalProject(process.cwd()); check('project', true, 'Package and lockfile match. Scout and Google Places are optional.'); } catch (error) { check('project', false, error.message); }
 const [major, minor] = process.versions.node.split('.').map(Number);
-check('node', major > 22 || major === 22 && minor >= 13, `Node ${process.versions.node}; project minimum 22.13, Node 24 LTS recommended.`);
+check('node', major >= 24, `Node ${process.versions.node}; project minimum Node 24.`);
 try {
   const { chromium } = await import('@playwright/test');
   check('dependencies', true, 'Playwright package is installed.');

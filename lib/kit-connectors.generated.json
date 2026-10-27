@@ -1,0 +1,5328 @@
+{
+ "schemaVersion": 1,
+ "generatedFrom": {
+  "release": "1.12.0-rc.15",
+  "node": {
+   "kit": "Alma-Chaab-Node-v1.12.0-rc.15-growth4.zip",
+   "sha256": "e915ffedd9ae03e0523cb9e71842de7a8be32e136f44b06fdb4692aee23da27f",
+   "upstream": "almachaab-website-v1.12.0-rc.15.zip"
+  },
+  "php": {
+   "kit": "Alma-Chaab-Getspace-v1.12.0-rc.15-growth3.zip",
+   "sha256": "2a64e586fa2f83d5db98d6c687aa6dcc5835fece569de8ffc501ee66738acd12",
+   "upstream": "almachaab-getspace-upload-v1.12.0-rc.15.zip"
+  }
+ },
+ "boundary": "Measured static source coupling of the sanitized reference kits. Not an installation, configuration, provider or deployment record.",
+ "excluded": [
+  "db/",
+  "almachaab-app/data/",
+  "uploads/",
+  "seed-uploads/",
+  "public_html exported assets",
+  "node_modules/"
+ ],
+ "connectors": [
+  {
+   "id": "core",
+   "title": "Shared runtime core",
+   "layer": 0,
+   "host": false,
+   "structural": true,
+   "catalog": [],
+   "note": "Database, settings, encryption vault, validation, HTTP and shared UI primitives.",
+   "declared": [],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/health/route.ts",
+      "sha256": "a304d7a354155a57bd4f69189893b1307314a9696e72cb6167ae8aef519ad74d",
+      "upstreamSha256": null,
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/route.ts",
+      "sha256": "bb3323e70b608cf916b285f8942d8efabb02166f84f9e5a8aa6fe9e417344bce",
+      "upstreamSha256": "bb3323e70b608cf916b285f8942d8efabb02166f84f9e5a8aa6fe9e417344bce",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/globals.css",
+      "sha256": "42fd06cb5ccf12227e18c48913da993317f8548aed1bbc8305a273c26dfba422",
+      "upstreamSha256": "42fd06cb5ccf12227e18c48913da993317f8548aed1bbc8305a273c26dfba422",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/layout.tsx",
+      "sha256": "f8eedef8d3ec5422e3d7cfbb9cd375a082b05d191cea0c8107aa2efa5e19c4b9",
+      "upstreamSha256": "f8eedef8d3ec5422e3d7cfbb9cd375a082b05d191cea0c8107aa2efa5e19c4b9",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/not-found.tsx",
+      "sha256": "52bca2157e14973bfe9e61cc74de734dbd859ba312cb8ff49e14663d556c402f",
+      "upstreamSha256": "52bca2157e14973bfe9e61cc74de734dbd859ba312cb8ff49e14663d556c402f",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/privatumas.css",
+      "sha256": "82dafe20fda60b6ef5a8905c778e6148c746f31b70dba136e9ed7ec0fe7c2b1e",
+      "upstreamSha256": "82dafe20fda60b6ef5a8905c778e6148c746f31b70dba136e9ed7ec0fe7c2b1e",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/ui.tsx",
+      "sha256": "82a5073f65778f7979c18d70122e04e1b7f1b7f6a95935eaf94d1d22effac989",
+      "upstreamSha256": "82a5073f65778f7979c18d70122e04e1b7f1b7f6a95935eaf94d1d22effac989",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/site/icons.tsx",
+      "sha256": "b1d0cf664ba9d40afdcfc5f77aa0318f04333e8afa8a9dd78638370b09136e2a",
+      "upstreamSha256": "b1d0cf664ba9d40afdcfc5f77aa0318f04333e8afa8a9dd78638370b09136e2a",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/accordion.tsx",
+      "sha256": "7251e973cc6896411e3348c1e9cd10bb359934b0e766055c9a3439b07b775edc",
+      "upstreamSha256": "7251e973cc6896411e3348c1e9cd10bb359934b0e766055c9a3439b07b775edc",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/alert-dialog.tsx",
+      "sha256": "59967c334f56dd44100e49b1fc18db428e7f15f5a28b9c2c4f9a3b7dcb4db4b7",
+      "upstreamSha256": "59967c334f56dd44100e49b1fc18db428e7f15f5a28b9c2c4f9a3b7dcb4db4b7",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/alert.tsx",
+      "sha256": "49d8311589b810b106aada8ef7b13f70b2b1f68cfce4e1458b7f31a191f420e9",
+      "upstreamSha256": "49d8311589b810b106aada8ef7b13f70b2b1f68cfce4e1458b7f31a191f420e9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/aspect-ratio.tsx",
+      "sha256": "6a75117416aa89200cf31e8d61643b428e812f479caea857c80004b26d893e79",
+      "upstreamSha256": "6a75117416aa89200cf31e8d61643b428e812f479caea857c80004b26d893e79",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/avatar.tsx",
+      "sha256": "e8672934f1c315f36cdae39380454ba8c2da62aca420dfb827d96693091419c4",
+      "upstreamSha256": "e8672934f1c315f36cdae39380454ba8c2da62aca420dfb827d96693091419c4",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/badge.tsx",
+      "sha256": "f41c11fc13e9a1f1b849349cb51b137ddd27de0a17c5339675c789d58f556cc4",
+      "upstreamSha256": "f41c11fc13e9a1f1b849349cb51b137ddd27de0a17c5339675c789d58f556cc4",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/breadcrumb.tsx",
+      "sha256": "22f3f4c13ed1085c4131379bfccc6fb173a474f861636bc2736506820153aa08",
+      "upstreamSha256": "22f3f4c13ed1085c4131379bfccc6fb173a474f861636bc2736506820153aa08",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/button.tsx",
+      "sha256": "82403231e33fd3d45b111e5e819df194cdfa7cef9a726770185724a60bd20932",
+      "upstreamSha256": "82403231e33fd3d45b111e5e819df194cdfa7cef9a726770185724a60bd20932",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/calendar.tsx",
+      "sha256": "fe832b1ba33bd42a41cd2b66c7e156f5f421af87f8ceb799eea5db48bab6d294",
+      "upstreamSha256": "fe832b1ba33bd42a41cd2b66c7e156f5f421af87f8ceb799eea5db48bab6d294",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/card.tsx",
+      "sha256": "78cdb63dff3ec7ef074ada630ff20a5d8004768b6cbe24ed134a8bfba12bafbb",
+      "upstreamSha256": "78cdb63dff3ec7ef074ada630ff20a5d8004768b6cbe24ed134a8bfba12bafbb",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/chart.tsx",
+      "sha256": "670849399b33fecf7e46aa222c52f6a7c294faac079f5227f8c01c594822fd5d",
+      "upstreamSha256": "670849399b33fecf7e46aa222c52f6a7c294faac079f5227f8c01c594822fd5d",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/checkbox.tsx",
+      "sha256": "4c395ef15549e46068eb3b32a2a10fb5bfdb01f6834a3c0231a218a529015c83",
+      "upstreamSha256": "4c395ef15549e46068eb3b32a2a10fb5bfdb01f6834a3c0231a218a529015c83",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/collapsible.tsx",
+      "sha256": "c2c74dc3e99482d00a57de673b56920860c2ff4b330373d783843f505dc11dae",
+      "upstreamSha256": "c2c74dc3e99482d00a57de673b56920860c2ff4b330373d783843f505dc11dae",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/command.tsx",
+      "sha256": "4fb4f8f95dfbe884ae598661b80e541d62eacdfe2101beab58819ab58b96c2ea",
+      "upstreamSha256": "4fb4f8f95dfbe884ae598661b80e541d62eacdfe2101beab58819ab58b96c2ea",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/context-menu.tsx",
+      "sha256": "6573f8ed4232ae9801a3098a5cd4549b43a1e0ac1fd2c495e552a862d81fba22",
+      "upstreamSha256": "6573f8ed4232ae9801a3098a5cd4549b43a1e0ac1fd2c495e552a862d81fba22",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/dialog.tsx",
+      "sha256": "491a87bfae8f28773624d353bf56b9288d0852413e814d508e0d086dc7b06edb",
+      "upstreamSha256": "491a87bfae8f28773624d353bf56b9288d0852413e814d508e0d086dc7b06edb",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/drawer.tsx",
+      "sha256": "0c9464ed4f95207ff6ec0b8f433f550388ea0fe57fecd36bbe100b084ee46a3e",
+      "upstreamSha256": "0c9464ed4f95207ff6ec0b8f433f550388ea0fe57fecd36bbe100b084ee46a3e",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/dropdown-menu.tsx",
+      "sha256": "9b346378821ba06f9501e4571fd7678cd8819d6833f833daff72bec699565c06",
+      "upstreamSha256": "9b346378821ba06f9501e4571fd7678cd8819d6833f833daff72bec699565c06",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/form.tsx",
+      "sha256": "b41b4b10f5e11b2acc1accb7b027eba0581b5cdd549d3ccef92e30d1f4efcf54",
+      "upstreamSha256": "b41b4b10f5e11b2acc1accb7b027eba0581b5cdd549d3ccef92e30d1f4efcf54",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/hover-card.tsx",
+      "sha256": "031f6a309d87c8e42a2282fccc277dde75e373de8c93dad881582c9dc13e05d0",
+      "upstreamSha256": "031f6a309d87c8e42a2282fccc277dde75e373de8c93dad881582c9dc13e05d0",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/input-otp.tsx",
+      "sha256": "35d561c352fde4e34fc3481839649728300c01cfadac62aa84c375d6d812f4de",
+      "upstreamSha256": "35d561c352fde4e34fc3481839649728300c01cfadac62aa84c375d6d812f4de",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/input.tsx",
+      "sha256": "6628e8fde207857b9ba08910d386eeea8213d7d745b4e0ae8b95332b52730db9",
+      "upstreamSha256": "6628e8fde207857b9ba08910d386eeea8213d7d745b4e0ae8b95332b52730db9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/label.tsx",
+      "sha256": "9ec42c8a57e82311118b794318409ee02b2cebfa49ba6cce8457cff6448cd471",
+      "upstreamSha256": "9ec42c8a57e82311118b794318409ee02b2cebfa49ba6cce8457cff6448cd471",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/menubar.tsx",
+      "sha256": "d3c5b6060323b78aef1b32650e22d3d951d1b125404f76ffb967ed80446a3ddd",
+      "upstreamSha256": "d3c5b6060323b78aef1b32650e22d3d951d1b125404f76ffb967ed80446a3ddd",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/navigation-menu.tsx",
+      "sha256": "d71f57fe0f365541fbf5d00196b0b78a461d8c4f38d35293e5754680d93b9245",
+      "upstreamSha256": "d71f57fe0f365541fbf5d00196b0b78a461d8c4f38d35293e5754680d93b9245",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/pagination.tsx",
+      "sha256": "53ffa0474d07dbfe1fb67f043a0ad7e7d24feecf950e65da8b929a90179c6ad4",
+      "upstreamSha256": "53ffa0474d07dbfe1fb67f043a0ad7e7d24feecf950e65da8b929a90179c6ad4",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/popover.tsx",
+      "sha256": "29a217781737bbf5c430859b3de46097a44ada81c4143c2d05543d2167de0ee1",
+      "upstreamSha256": "29a217781737bbf5c430859b3de46097a44ada81c4143c2d05543d2167de0ee1",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/progress.tsx",
+      "sha256": "e7a89220fb49e18d6613956781cfd5eb38d5da36379e93f5fc90ccec127dc871",
+      "upstreamSha256": "e7a89220fb49e18d6613956781cfd5eb38d5da36379e93f5fc90ccec127dc871",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/radio-group.tsx",
+      "sha256": "b12ca5cef859dd75b274337234bae66e413b0f97845243254a1dedcb2d7a7237",
+      "upstreamSha256": "b12ca5cef859dd75b274337234bae66e413b0f97845243254a1dedcb2d7a7237",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/resizable.tsx",
+      "sha256": "41043c0f3dec3a41e163fcfbba4ed8138eeafcedd1aa40c007c3e195f34d37df",
+      "upstreamSha256": "41043c0f3dec3a41e163fcfbba4ed8138eeafcedd1aa40c007c3e195f34d37df",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/scroll-area.tsx",
+      "sha256": "1c5d0b242d0513848f4bfa9b57ba7f438d9b1120617029941bfaa137196ecead",
+      "upstreamSha256": "1c5d0b242d0513848f4bfa9b57ba7f438d9b1120617029941bfaa137196ecead",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/select.tsx",
+      "sha256": "8795c9fac7c48d565ff6c47cbf4cca8bfefe25d8cb3d7e7aeba36855739a76ab",
+      "upstreamSha256": "8795c9fac7c48d565ff6c47cbf4cca8bfefe25d8cb3d7e7aeba36855739a76ab",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/separator.tsx",
+      "sha256": "e9dddbd8dbbc0eccd683306481b0f0bbc8e2b60ea97817416ebb9fe7fbbbdca8",
+      "upstreamSha256": "e9dddbd8dbbc0eccd683306481b0f0bbc8e2b60ea97817416ebb9fe7fbbbdca8",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/sheet.tsx",
+      "sha256": "3d6a560c635fd91094e43191ecf73b124ccb2537e6060f85d5d31fcf68150e74",
+      "upstreamSha256": "3d6a560c635fd91094e43191ecf73b124ccb2537e6060f85d5d31fcf68150e74",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/skeleton.tsx",
+      "sha256": "f2aea81d8baf2b621945382aabac150e3db40f20d19ac1abea7aff805f1dc33c",
+      "upstreamSha256": "f2aea81d8baf2b621945382aabac150e3db40f20d19ac1abea7aff805f1dc33c",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/slider.tsx",
+      "sha256": "55140ef92c201c82d530dede076603611fbfb2cdc899e4d8459b58f6cbb2b235",
+      "upstreamSha256": "55140ef92c201c82d530dede076603611fbfb2cdc899e4d8459b58f6cbb2b235",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/sonner.tsx",
+      "sha256": "958d33cd8a85293728acad21c1f3881da56b805bc11a3ec862d6aa355c152d90",
+      "upstreamSha256": "958d33cd8a85293728acad21c1f3881da56b805bc11a3ec862d6aa355c152d90",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/switch.tsx",
+      "sha256": "17f2390d98e8ce4d9e90155eac1918266914d6a9ada7c276b5d1c917cef0e969",
+      "upstreamSha256": "17f2390d98e8ce4d9e90155eac1918266914d6a9ada7c276b5d1c917cef0e969",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/table.tsx",
+      "sha256": "7b8c7a952cf49e78aafe5f628c3bd90f7e01bd5602eb5d3650bef5727a8186d7",
+      "upstreamSha256": "7b8c7a952cf49e78aafe5f628c3bd90f7e01bd5602eb5d3650bef5727a8186d7",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/tabs.tsx",
+      "sha256": "e8469e599381cf021ce751c27cca3d8cb06440a45665ca9c2ef2efb0acef1fd9",
+      "upstreamSha256": "e8469e599381cf021ce751c27cca3d8cb06440a45665ca9c2ef2efb0acef1fd9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/textarea.tsx",
+      "sha256": "de4e9fb0fd8e8ed10ea2e475ffe202a922ffe77e3f3edb2c517b0781447ad1b4",
+      "upstreamSha256": "de4e9fb0fd8e8ed10ea2e475ffe202a922ffe77e3f3edb2c517b0781447ad1b4",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/toast.tsx",
+      "sha256": "45d3d86ddb0b098a2bbbdca8458369d4a1fb046f77d9e106b690727ff6658afd",
+      "upstreamSha256": "45d3d86ddb0b098a2bbbdca8458369d4a1fb046f77d9e106b690727ff6658afd",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/toaster.tsx",
+      "sha256": "e4957974d6393d08f8237e6660a522e4f314610c6743b21c28f256efdb7fff7c",
+      "upstreamSha256": "e4957974d6393d08f8237e6660a522e4f314610c6743b21c28f256efdb7fff7c",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/toggle-group.tsx",
+      "sha256": "09eebce0dcbac76f860d4b6df5261c4f385f5ba233f88a0cd8dde91b1772abeb",
+      "upstreamSha256": "09eebce0dcbac76f860d4b6df5261c4f385f5ba233f88a0cd8dde91b1772abeb",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/toggle.tsx",
+      "sha256": "b201563ea8cdef3680a3d9bf272cfc5918a5ab6e1079d7ff8d6273df7fce2849",
+      "upstreamSha256": "b201563ea8cdef3680a3d9bf272cfc5918a5ab6e1079d7ff8d6273df7fce2849",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/ui/tooltip.tsx",
+      "sha256": "8d8a3645f547334b759341daf94a20b12a8ba17e8de4ad6e4e1c64b38842c1e3",
+      "upstreamSha256": "8d8a3645f547334b759341daf94a20b12a8ba17e8de4ad6e4e1c64b38842c1e3",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/hooks/use-load-effect.ts",
+      "sha256": "26a621749ccce32a5218335662abd3007abed656d74dc0111d92befd4fd89770",
+      "upstreamSha256": "26a621749ccce32a5218335662abd3007abed656d74dc0111d92befd4fd89770",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/hooks/use-toast.ts",
+      "sha256": "12f8fcd1101acdd4a1cf6952d85aa8997d2a53aa9956d3cb77a85d441e54b1a9",
+      "upstreamSha256": "12f8fcd1101acdd4a1cf6952d85aa8997d2a53aa9956d3cb77a85d441e54b1a9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/base-url.ts",
+      "sha256": "9509cc34271812f94372470e412e8b871dec9bbd9ee36c88e07297848081d38e",
+      "upstreamSha256": "9509cc34271812f94372470e412e8b871dec9bbd9ee36c88e07297848081d38e",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/db.ts",
+      "sha256": "8d0ae4ac2adbc64fe188cdba891a1199172a68c20f2b66ebfd03887be3194520",
+      "upstreamSha256": "8d0ae4ac2adbc64fe188cdba891a1199172a68c20f2b66ebfd03887be3194520",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/rate-limit.ts",
+      "sha256": "e40c9383448f1e36525dbe3f5677efb5b3bb08418906db0abd05b3d147409d0b",
+      "upstreamSha256": "e40c9383448f1e36525dbe3f5677efb5b3bb08418906db0abd05b3d147409d0b",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/sanitize.ts",
+      "sha256": "570cf6eba9f3b9149a274b1778e54a25cfd4622901022e5f00a5a8a2998864d0",
+      "upstreamSha256": "570cf6eba9f3b9149a274b1778e54a25cfd4622901022e5f00a5a8a2998864d0",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/schema.ts",
+      "sha256": "1c0eccd1419a02b4e139d7b74f4eeb19e0cd3ed19f12c139f4add2a0c8d02276",
+      "upstreamSha256": "1c0eccd1419a02b4e139d7b74f4eeb19e0cd3ed19f12c139f4add2a0c8d02276",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/settings.ts",
+      "sha256": "f25a8927a758d3f076a003dce21c875e1a1df9e1ee9155601cb9ac41b4988e28",
+      "upstreamSha256": "cd3977c057a50d411e1728c2b35adeacc3e2cb7d3740e3fbc3eb805b8149870b",
+      "override": true,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/slug.ts",
+      "sha256": "5e7d4ebd40ae7cb4806c528af309429028c89ee1362adb1991ca08f05545829b",
+      "upstreamSha256": "5e7d4ebd40ae7cb4806c528af309429028c89ee1362adb1991ca08f05545829b",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/turnstile.ts",
+      "sha256": "2161037ec53d4bbdce6951173490709e2cffe659446bd26d19178cb9332b39a0",
+      "upstreamSha256": "2161037ec53d4bbdce6951173490709e2cffe659446bd26d19178cb9332b39a0",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/utils.ts",
+      "sha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d",
+      "upstreamSha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/vault.ts",
+      "sha256": "9d32e86af3615d051fb6525005f08c529aa36ebb434ce418a27f04c75bbd2bca",
+      "upstreamSha256": "9d32e86af3615d051fb6525005f08c529aa36ebb434ce418a27f04c75bbd2bca",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/proxy.ts",
+      "sha256": "befda752ccefd0ec39699266cbfc91d20f09315d9460091de69a9318541f639a",
+      "upstreamSha256": "befda752ccefd0ec39699266cbfc91d20f09315d9460091de69a9318541f639a",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/types/growthos-smtp.d.ts",
+      "sha256": "844947469c01a61e3dc52e55f6979c100efe7664f7dd3b48ea34c7cd32375dad",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api",
+     "/api/health"
+    ],
+    "models": [
+     "Setting",
+     "Settings"
+    ],
+    "packages": [
+     "@prisma/client",
+     "@radix-ui/react-accordion",
+     "@radix-ui/react-alert-dialog",
+     "@radix-ui/react-aspect-ratio",
+     "@radix-ui/react-avatar",
+     "@radix-ui/react-checkbox",
+     "@radix-ui/react-collapsible",
+     "@radix-ui/react-context-menu",
+     "@radix-ui/react-dialog",
+     "@radix-ui/react-dropdown-menu",
+     "@radix-ui/react-hover-card",
+     "@radix-ui/react-label",
+     "@radix-ui/react-menubar",
+     "@radix-ui/react-navigation-menu",
+     "@radix-ui/react-popover",
+     "@radix-ui/react-progress",
+     "@radix-ui/react-radio-group",
+     "@radix-ui/react-scroll-area",
+     "@radix-ui/react-select",
+     "@radix-ui/react-separator",
+     "@radix-ui/react-slider",
+     "@radix-ui/react-slot",
+     "@radix-ui/react-switch",
+     "@radix-ui/react-tabs",
+     "@radix-ui/react-toast",
+     "@radix-ui/react-toggle",
+     "@radix-ui/react-toggle-group",
+     "@radix-ui/react-tooltip",
+     "class-variance-authority",
+     "clsx",
+     "cmdk",
+     "crypto",
+     "input-otp",
+     "lucide-react",
+     "next",
+     "next-themes",
+     "nodemailer",
+     "react",
+     "react-day-picker",
+     "react-hook-form",
+     "react-resizable-panels",
+     "recharts",
+     "sonner",
+     "tailwind-merge",
+     "tailwindcss",
+     "tw-animate-css",
+     "vaul"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Config.php",
+      "sha256": "88945e75f7681656fe67cc77d511487cb36780d8371ab1838adf31819868d60c",
+      "upstreamSha256": "88945e75f7681656fe67cc77d511487cb36780d8371ab1838adf31819868d60c",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "almachaab-app/src/Db.php",
+      "sha256": "588e23292adc718011d398f4f2c498bba81887be87f10207876fe46cdebf3f15",
+      "upstreamSha256": "588e23292adc718011d398f4f2c498bba81887be87f10207876fe46cdebf3f15",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Health.php",
+      "sha256": "db63c93f6f3c4dd5900f0eb50604fa9d4e9994ab7f101ad10de0d8126967a940",
+      "upstreamSha256": "db63c93f6f3c4dd5900f0eb50604fa9d4e9994ab7f101ad10de0d8126967a940",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Http.php",
+      "sha256": "10e4121f525711bba949f2884e6ad65e55e741890e833c732ae334bfa7cb7809",
+      "upstreamSha256": "10e4121f525711bba949f2884e6ad65e55e741890e833c732ae334bfa7cb7809",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/HttpError.php",
+      "sha256": "0fddd61c0fdfc8e66d1f15eaa96338e8abfb37645023e186c59a4cd2736b6934",
+      "upstreamSha256": "0fddd61c0fdfc8e66d1f15eaa96338e8abfb37645023e186c59a4cd2736b6934",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Json.php",
+      "sha256": "e4925137fa8bdad792af7433b4314d90f6bca73edb6879e927ff7e623e42462f",
+      "upstreamSha256": "e4925137fa8bdad792af7433b4314d90f6bca73edb6879e927ff7e623e42462f",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Password.php",
+      "sha256": "f8380a478a90a5a7b89441ae1b25a93df3fc0325d70a68256620eef43f104919",
+      "upstreamSha256": "f8380a478a90a5a7b89441ae1b25a93df3fc0325d70a68256620eef43f104919",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/RateLimit.php",
+      "sha256": "d9b83aff8fd563eaf5ba2ebe0f4864e758460ce4638e73ab93e0ed3fbba09a17",
+      "upstreamSha256": "d9b83aff8fd563eaf5ba2ebe0f4864e758460ce4638e73ab93e0ed3fbba09a17",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Router.php",
+      "sha256": "9aba73c91abbecae983077a177175274079427621c61131b710b3b946144f464",
+      "upstreamSha256": "9aba73c91abbecae983077a177175274079427621c61131b710b3b946144f464",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Settings.php",
+      "sha256": "0db9e444f4975b34a25a2522e7a9b1375081af23a02ddb2961567b15c11ae1ad",
+      "upstreamSha256": "c7d5ed00d2d727033f76040c8deccc3d4647377e7c75f49de811e923a7dae65a",
+      "override": true,
+      "clientSpecific": true
+     },
+     {
+      "path": "almachaab-app/src/V.php",
+      "sha256": "e5fc6c31ac0477a027f7bf18a29260833e9e2c870c8369ead4775b9b451e0eee",
+      "upstreamSha256": "e5fc6c31ac0477a027f7bf18a29260833e9e2c870c8369ead4775b9b451e0eee",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Vault.php",
+      "sha256": "e1fe89b5efcd03ca27624f366cbf693a225cf0b9f9e7107ef9f3c742b76de767",
+      "upstreamSha256": "e1fe89b5efcd03ca27624f366cbf693a225cf0b9f9e7107ef9f3c742b76de767",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "GET /api/?",
+     "GET /api/health"
+    ],
+    "handlers": {
+     "PublicApi::health": "f6520e1e04d4a5e12a6ebd1ac1351842f7a56b66fd6747fb6046030f55b758a5",
+     "PublicApi::hello": "29b90ad049d9063abfbc0c7cfb25c3c7dca59dfbaa00d19aefbccd26f67e2b99"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "business",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Settings → Content",
+      "src/lib/schema.ts → src/lib/business-content.ts",
+      "src/lib/schema.ts → src/lib/hours.ts",
+      "src/lib/settings.ts → src/lib/business-content.ts"
+     ]
+    },
+    {
+     "id": "content",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Health → Publish",
+      "src/app/layout.tsx → src/app/cms-public.css",
+      "src/lib/settings.ts → src/lib/content-management.ts"
+     ]
+    },
+    {
+     "id": "email",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/lib/settings.ts → src/lib/email-templates.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "business",
+   "title": "Business configuration",
+   "layer": 1,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "local-seo"
+   ],
+   "note": "Site identity, opening hours, visitor information and announcements.",
+   "declared": [],
+   "node": {
+    "files": [
+     {
+      "path": "src/components/admin/BusinessTab.tsx",
+      "sha256": "69926a49bb053ecb34018821bec289235445b5c2809423e45d85c0ba93af90ed",
+      "upstreamSha256": "69926a49bb053ecb34018821bec289235445b5c2809423e45d85c0ba93af90ed",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/site/helpers.ts",
+      "sha256": "c79b662a1b1d9500b5db59492f508235181e78d0049600f96e078ba5ea8a012a",
+      "upstreamSha256": "c79b662a1b1d9500b5db59492f508235181e78d0049600f96e078ba5ea8a012a",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/site-links.ts",
+      "sha256": "6b3d89d10dda189b451d4d326822b05ad23c0ecac7cdf5cb37906fae97209b42",
+      "upstreamSha256": "6b3d89d10dda189b451d4d326822b05ad23c0ecac7cdf5cb37906fae97209b42",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/announcement.ts",
+      "sha256": "7de90df8c1e7cb610ed6d45dd8e0ff0fbd183c25846756c7d908e31cd9a17014",
+      "upstreamSha256": "7de90df8c1e7cb610ed6d45dd8e0ff0fbd183c25846756c7d908e31cd9a17014",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/business-content.ts",
+      "sha256": "a0a9f89fe5fd42e82a4b422749a75e62609c737bd0ae3770a2f11d4b8ce482b0",
+      "upstreamSha256": "a0a9f89fe5fd42e82a4b422749a75e62609c737bd0ae3770a2f11d4b8ce482b0",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/header-buttons.ts",
+      "sha256": "bb807fdfed1aa0d4c72e90a06c118e5a6af9c7920a61252f1158cba78107092e",
+      "upstreamSha256": "bb807fdfed1aa0d4c72e90a06c118e5a6af9c7920a61252f1158cba78107092e",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/hours.ts",
+      "sha256": "2a225f694663cd09482e027aebf5fd22e7b2ba165d63ecd7381a6d1b075259fb",
+      "upstreamSha256": "2a225f694663cd09482e027aebf5fd22e7b2ba165d63ecd7381a6d1b075259fb",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/visitor.ts",
+      "sha256": "4a12fd6245a3d82ae4a093582881fb6c751f87964e774d8a8e464a66e124cac7",
+      "upstreamSha256": "4a12fd6245a3d82ae4a093582881fb6c751f87964e774d8a8e464a66e124cac7",
+      "override": false,
+      "clientSpecific": true
+     }
+    ],
+    "routes": [],
+    "models": [],
+    "packages": [
+     ", ",
+     "react"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Content.php",
+      "sha256": "0300bccc1361680e1e69735ab7f9632cbf3e3f687a6963ca85de9a20dec9fd2b",
+      "upstreamSha256": "0300bccc1361680e1e69735ab7f9632cbf3e3f687a6963ca85de9a20dec9fd2b",
+      "override": false,
+      "clientSpecific": true
+     }
+    ],
+    "routes": [],
+    "handlers": {}
+   },
+   "dependsOn": [
+    {
+     "id": "content",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/BusinessTab.tsx → src/components/admin/use-cms-document.ts",
+      "src/components/site/site-links.ts → src/lib/content-management.ts",
+      "src/lib/announcement.ts → src/lib/content-management.ts",
+      "src/lib/header-buttons.ts → src/lib/content-management.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Content → Config",
+      "Content → Db",
+      "Content → Json",
+      "src/components/admin/BusinessTab.tsx → src/components/admin/ui.tsx",
+      "src/components/site/helpers.ts → src/lib/settings.ts"
+     ]
+    },
+    {
+     "id": "visual-editor",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/BusinessTab.tsx → src/components/admin/DraftToolbar.tsx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "title": "Admin and staff access",
+   "layer": 1,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "access-security",
+    "human-handoff",
+    "training"
+   ],
+   "note": "",
+   "declared": [
+    "business"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/help/attachment/route.ts",
+      "sha256": "f3ab5647e95829fdb1792b2d5bbb22e50371ae1adf7d78ba1d00597e440c5c30",
+      "upstreamSha256": "f3ab5647e95829fdb1792b2d5bbb22e50371ae1adf7d78ba1d00597e440c5c30",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/help/route.ts",
+      "sha256": "78bf1dd367991bde9fc6d87a241fb07261b735cd44d2c6c8b9b6aba072d837e9",
+      "upstreamSha256": "78bf1dd367991bde9fc6d87a241fb07261b735cd44d2c6c8b9b6aba072d837e9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/login/route.ts",
+      "sha256": "398127119afea7bd208800e274ce6ca1eb1cf2ec423e7334c49089ccf4ec0b13",
+      "upstreamSha256": "398127119afea7bd208800e274ce6ca1eb1cf2ec423e7334c49089ccf4ec0b13",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/logout/route.ts",
+      "sha256": "d395c4d8f0a97ec8818f7216e3f40da02606bac5183db957ff2d92f038a4a88d",
+      "upstreamSha256": "d395c4d8f0a97ec8818f7216e3f40da02606bac5183db957ff2d92f038a4a88d",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/session/route.ts",
+      "sha256": "d68a66033d4e3c6cde3de55956f8c1e4809f4408d9be3b0e31809d47f649a326",
+      "upstreamSha256": "d68a66033d4e3c6cde3de55956f8c1e4809f4408d9be3b0e31809d47f649a326",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/staff/route.ts",
+      "sha256": "273a740f8fe9709b91303466ee102fb49f30a6f7604af41740495dfe7a38afc9",
+      "upstreamSha256": "273a740f8fe9709b91303466ee102fb49f30a6f7604af41740495dfe7a38afc9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/AdminLogin.tsx",
+      "sha256": "7dc7f0b3d01767f1f7023a82fe35ab8dc1b78461d497b30b7bd1d35fc4334a40",
+      "upstreamSha256": "7dc7f0b3d01767f1f7023a82fe35ab8dc1b78461d497b30b7bd1d35fc4334a40",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/admin/StaffHelpTabs.tsx",
+      "sha256": "34b5509117973431c7dd391d0597e3c9de17c31d5a26e0554789894a1b575beb",
+      "upstreamSha256": "34b5509117973431c7dd391d0597e3c9de17c31d5a26e0554789894a1b575beb",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/StaffTab.tsx",
+      "sha256": "f90cae104511d22ef2834b40a00b9710281832d5da639dab42042d2ffdc5c7eb",
+      "upstreamSha256": "f90cae104511d22ef2834b40a00b9710281832d5da639dab42042d2ffdc5c7eb",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/auth.ts",
+      "sha256": "a70a44327b841d549f283921235e02a797405e91ff48f80b18fbf064553cb5ee",
+      "upstreamSha256": "a70a44327b841d549f283921235e02a797405e91ff48f80b18fbf064553cb5ee",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/staff-access.ts",
+      "sha256": "c8087b615556668db6a8ae68826d1f70b5995a25c3df2ba6debe06ddfbbf62ba",
+      "upstreamSha256": "c8087b615556668db6a8ae68826d1f70b5995a25c3df2ba6debe06ddfbbf62ba",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/staff.ts",
+      "sha256": "c0b82c403db05226eb5602c38111981537c44ab80e389afb8c4be24bfe5289d8",
+      "upstreamSha256": "c0b82c403db05226eb5602c38111981537c44ab80e389afb8c4be24bfe5289d8",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/admin/help",
+     "/api/admin/help/attachment",
+     "/api/admin/login",
+     "/api/admin/logout",
+     "/api/admin/session",
+     "/api/admin/staff"
+    ],
+    "models": [
+     "Setting"
+    ],
+    "packages": [
+     "crypto",
+     "fs",
+     "next",
+     "path",
+     "react",
+     "sharp"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Auth.php",
+      "sha256": "5f3b8523d69c0171120c7a06f190ddf5395ee78fcf009e840321feb7c590e210",
+      "upstreamSha256": "5f3b8523d69c0171120c7a06f190ddf5395ee78fcf009e840321feb7c590e210",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Staff.php",
+      "sha256": "cbbf4c15e0323e69bce8a8ce43ac0067d1445db93c79119d2208d8f0aabb7898",
+      "upstreamSha256": "cbbf4c15e0323e69bce8a8ce43ac0067d1445db93c79119d2208d8f0aabb7898",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "GET /api/admin/session",
+     "POST /api/admin/session",
+     "POST /api/admin/login",
+     "POST /api/admin/logout",
+     "GET /api/admin/staff",
+     "PUT /api/admin/staff",
+     "GET /api/admin/help",
+     "POST /api/admin/help",
+     "PUT /api/admin/help",
+     "GET /api/admin/help/attachment",
+     "POST /api/admin/help/attachment"
+    ],
+    "handlers": {
+     "AdminApi::helpAccess": "6e14c9fe9f2f3819facc0d4fed19cb2dae2ed1e601a6ae6623dab6e51a620448",
+     "AdminApi::helpAttachmentGet": "57cacbb155a91fbd48ec04b9c4fbd7af96e85c0cd236fd95dd934d2733b2e096",
+     "AdminApi::helpAttachmentPost": "155775c7b5d82c29c500fccfb807b49795fd21666074e1c4695fd732b2ae7274",
+     "AdminApi::helpCreate": "24c6c7b1c99ad22454363fca8a4936e9faaacb34c8caa4a582f999f5f626f78e",
+     "AdminApi::helpList": "aa56127940d33ba264eb2f52cfaf4d1a8a4ab32216fd3a8d431608420b3d1016",
+     "AdminApi::helpUpdate": "ff077d64baf662f706f6b0b7f9155fe2130b93ba16c9910a9a6ea49ac8dc1a6a",
+     "AdminApi::login": "7f85d8510de70eda51aa3c02c86db6c81277dc68fb51c34736b5833e724ba354",
+     "AdminApi::logout": "b8c513be16cfc205883dd374ce77859e028279d197335860af2f6d11a10b57f5",
+     "AdminApi::session": "8229213d498fec3e8171abba80ad80fe6c815f4745fc870fe23cf01fb79b55ba",
+     "AdminApi::sessionPost": "83c6c90d39e2dd29c9f1e7d23ff755f0252a614a57c9e1d58b1edfb7a1d7fcdd",
+     "AdminApi::staffList": "61787b296a9e31377fc1ef120f075f739003fbb32752e1046bfd33be76d46f7c",
+     "AdminApi::staffSave": "8d0168c99501fb8facb22ad15a36ab0d14efb398bb4d51d31308d11ee04c15b9"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "content",
+     "kind": "code",
+     "runtimes": [
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::helpAttachmentPost → Cms",
+      "AdminApi::helpCreate → Cms"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::helpAccess → Db",
+      "AdminApi::helpAccess → Http",
+      "AdminApi::helpAccess → Json",
+      "AdminApi::helpAttachmentGet → Config",
+      "AdminApi::helpAttachmentGet → Http",
+      "AdminApi::helpAttachmentPost → Config",
+      "AdminApi::helpAttachmentPost → Db",
+      "AdminApi::helpAttachmentPost → Http",
+      "AdminApi::helpAttachmentPost → Json",
+      "AdminApi::helpAttachmentPost → Settings",
+      "AdminApi::helpCreate → Db",
+      "AdminApi::helpCreate → Http"
+     ]
+    },
+    {
+     "id": "media",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::helpAttachmentPost → Images",
+      "src/app/api/admin/help/attachment/route.ts → src/lib/uploads.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "content",
+   "title": "Content and publishing",
+   "layer": 2,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "content-program",
+    "website"
+   ],
+   "note": "",
+   "declared": [
+    "admin"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/[slug]/page.tsx",
+      "sha256": "13eb3bc7b3e9ab7dbbbb84d41600463bd1f97ff01dafa87e77c35fbe7db65571",
+      "upstreamSha256": "13eb3bc7b3e9ab7dbbbb84d41600463bd1f97ff01dafa87e77c35fbe7db65571",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/articles/[id]/route.ts",
+      "sha256": "95659788802fe1eeafa2f6e3c153e0ee494a0f9c1b1b4ca9f3e19b4ff3b3b6d6",
+      "upstreamSha256": "95659788802fe1eeafa2f6e3c153e0ee494a0f9c1b1b4ca9f3e19b4ff3b3b6d6",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/articles/route.ts",
+      "sha256": "1cc98af1cb402a4d2af71e86529996bc192d5f2e5da2d5940744479758daf1e0",
+      "upstreamSha256": "1cc98af1cb402a4d2af71e86529996bc192d5f2e5da2d5940744479758daf1e0",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/bootstrap/route.ts",
+      "sha256": "46d6a73cc86fe7171ee33157d2c5e230b564b1324e51c11f497990df3b729a6a",
+      "upstreamSha256": "46d6a73cc86fe7171ee33157d2c5e230b564b1324e51c11f497990df3b729a6a",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/cms/route.ts",
+      "sha256": "117a25c510236ea520a799465c9bdc5d494c36dd83ef878adf4d9df36592e412",
+      "upstreamSha256": "117a25c510236ea520a799465c9bdc5d494c36dd83ef878adf4d9df36592e412",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/content/route.ts",
+      "sha256": "629c1285c7ffa030b2d2c6e0b2ff22385edfef0428515b7e672db0a41e28a907",
+      "upstreamSha256": "629c1285c7ffa030b2d2c6e0b2ff22385edfef0428515b7e672db0a41e28a907",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/cms-public.css",
+      "sha256": "2bca091e502cf5e199c8a338599a745b688b5c93069bdd5a917eb63cea7edcb9",
+      "upstreamSha256": "2bca091e502cf5e199c8a338599a745b688b5c93069bdd5a917eb63cea7edcb9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/straipsniai.css",
+      "sha256": "494250c0e24b8bf15f2f16a557fe347f6879f11f7f68c28bea0f3c8432f60c19",
+      "upstreamSha256": "494250c0e24b8bf15f2f16a557fe347f6879f11f7f68c28bea0f3c8432f60c19",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/straipsniai/[slug]/page.tsx",
+      "sha256": "f80d9fe0fb655afaecced597c5f86f1be239dbd6e70b1bc582b80ccc006c7e14",
+      "upstreamSha256": "f80d9fe0fb655afaecced597c5f86f1be239dbd6e70b1bc582b80ccc006c7e14",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/straipsniai/page.tsx",
+      "sha256": "4a754ff79312b3f36a9f96ba7a755b2e2023ecd55eef887876441296511b8d61",
+      "upstreamSha256": "4a754ff79312b3f36a9f96ba7a755b2e2023ecd55eef887876441296511b8d61",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/ArticlesTab.tsx",
+      "sha256": "89b86ef652399d45ec6348ac2f6953029d61c9adf780e6a411ac5ee675d49357",
+      "upstreamSha256": "89b86ef652399d45ec6348ac2f6953029d61c9adf780e6a411ac5ee675d49357",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/ContentAreaTab.tsx",
+      "sha256": "e38a41ba983ed41da0f9a6066ffc2f911b49aba25f7572f9244abafe09eefa32",
+      "upstreamSha256": "e38a41ba983ed41da0f9a6066ffc2f911b49aba25f7572f9244abafe09eefa32",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/ContentTab.tsx",
+      "sha256": "3ba3ec44f3a2f93ea536aa57a72f6a48a7c5cce5291f44b9e18545f689f104e6",
+      "upstreamSha256": "3ba3ec44f3a2f93ea536aa57a72f6a48a7c5cce5291f44b9e18545f689f104e6",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/admin/DocumentEditor.tsx",
+      "sha256": "d02ec28856bead9fed81a59aa55282faa8056dde3d41604c8183cebcab353527",
+      "upstreamSha256": "d02ec28856bead9fed81a59aa55282faa8056dde3d41604c8183cebcab353527",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/ManagedContentEditor.tsx",
+      "sha256": "5ffd36a0ab02b04c7a5df42a1ec790e2fa6c9e6ba678d390ff2f6503052b3848",
+      "upstreamSha256": "5ffd36a0ab02b04c7a5df42a1ec790e2fa6c9e6ba678d390ff2f6503052b3848",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/PublishStatus.tsx",
+      "sha256": "fa38dcbf69f0602277dd6729a3c726ada0cc78f458b7335634f67887e3048b34",
+      "upstreamSha256": "fa38dcbf69f0602277dd6729a3c726ada0cc78f458b7335634f67887e3048b34",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/RichDocument.tsx",
+      "sha256": "a83584b34b0a0e94078cdb3a57f3a04cea12f057d18bb627033cbc6347f0b4f1",
+      "upstreamSha256": "a83584b34b0a0e94078cdb3a57f3a04cea12f057d18bb627033cbc6347f0b4f1",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/RichTextEditor.tsx",
+      "sha256": "6bc96fb464ba284c3241bd6ddb424363897d815cb0971b8120dd7081236aa550",
+      "upstreamSha256": "6bc96fb464ba284c3241bd6ddb424363897d815cb0971b8120dd7081236aa550",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/blocks-to-html.tsx",
+      "sha256": "ec2a64cb393adbb1de53153b3c834e2617406787e8970142208698829df7ec26",
+      "upstreamSha256": "ec2a64cb393adbb1de53153b3c834e2617406787e8970142208698829df7ec26",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/use-cms-document.ts",
+      "sha256": "9fbcb258c8eb3cbe3bd323ecc18990a14e1918803973d8892fc14a4825bc78b2",
+      "upstreamSha256": "9fbcb258c8eb3cbe3bd323ecc18990a14e1918803973d8892fc14a4825bc78b2",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/cms/ArticleCards.tsx",
+      "sha256": "7def54d9664f11f7628472fb15c04d4d6898c24f51ec50ca74a6988af4670731",
+      "upstreamSha256": "7def54d9664f11f7628472fb15c04d4d6898c24f51ec50ca74a6988af4670731",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/cms/ArticleView.tsx",
+      "sha256": "3128cbba4c9a7677729558f0aeee84eefa9f4c7e0e9dec53dee17f600d4e1efa",
+      "upstreamSha256": "3128cbba4c9a7677729558f0aeee84eefa9f4c7e0e9dec53dee17f600d4e1efa",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/cms/DocumentBlocks.tsx",
+      "sha256": "63523be18c844fc980d3a8d177b429e568231c258906e908b176829fb582e725",
+      "upstreamSha256": "63523be18c844fc980d3a8d177b429e568231c258906e908b176829fb582e725",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/cms/EditText.tsx",
+      "sha256": "3c6df7f061cd5a8642f9ee98d23b233929a7393419c746a40572f007ca6aef29",
+      "upstreamSha256": "3c6df7f061cd5a8642f9ee98d23b233929a7393419c746a40572f007ca6aef29",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/cms/LiveContent.tsx",
+      "sha256": "3006f411c89ea5dc83bf41109bb59a3a876deaef3924d6e8de038df6a3780f68",
+      "upstreamSha256": "3006f411c89ea5dc83bf41109bb59a3a876deaef3924d6e8de038df6a3780f68",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/cms/StandalonePage.tsx",
+      "sha256": "9d862d7f4b563e44120a929d8ba1021a358ccfdfd0921f198715c4614aae051b",
+      "upstreamSha256": "9d862d7f4b563e44120a929d8ba1021a358ccfdfd0921f198715c4614aae051b",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/cms/cms-page.css",
+      "sha256": "7ff4461ae6d0b81fe04a84bb04426e275a26d184933f56b89b122c7311064935",
+      "upstreamSha256": "7ff4461ae6d0b81fe04a84bb04426e275a26d184933f56b89b122c7311064935",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/article-body.tsx",
+      "sha256": "f103d10356ebd0ea0ee75a7e88d68c792b320c5d27696105ac5c75a5bc551e98",
+      "upstreamSha256": "f103d10356ebd0ea0ee75a7e88d68c792b320c5d27696105ac5c75a5bc551e98",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/cms-schema.ts",
+      "sha256": "bb70cb3afa11ff2ea406c5732b0d29e14061c9e3083753a86f23986ed6df4a2a",
+      "upstreamSha256": "bb70cb3afa11ff2ea406c5732b0d29e14061c9e3083753a86f23986ed6df4a2a",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/cms.ts",
+      "sha256": "56a8e1441e2507e38a10fc455bd8884b156db04a2ff2f59084fe6e74fcc92311",
+      "upstreamSha256": "56a8e1441e2507e38a10fc455bd8884b156db04a2ff2f59084fe6e74fcc92311",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/content-management.ts",
+      "sha256": "8f5ec4d2f8349f31bd7d57669c73a0996dadd98e4282e9c25c084803cde9d95d",
+      "upstreamSha256": "8f5ec4d2f8349f31bd7d57669c73a0996dadd98e4282e9c25c084803cde9d95d",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/document-blocks.ts",
+      "sha256": "01f8847f01912068406a078a4a36b9bd8a3b8a553823d2bf7dec1f3d75b6e802",
+      "upstreamSha256": "01f8847f01912068406a078a4a36b9bd8a3b8a553823d2bf7dec1f3d75b6e802",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/[slug]",
+     "/api/admin/articles",
+     "/api/admin/articles/[id]",
+     "/api/admin/bootstrap",
+     "/api/admin/cms",
+     "/api/admin/content",
+     "/straipsniai",
+     "/straipsniai/[slug]"
+    ],
+    "models": [
+     "Article",
+     "Category",
+     "Setting"
+    ],
+    "packages": [
+     "@mdxeditor/editor",
+     "@prisma/client",
+     "@tiptap/extension-highlight",
+     "@tiptap/extension-image",
+     "@tiptap/extension-table",
+     "@tiptap/extension-text-align",
+     "@tiptap/extension-text-style",
+     "@tiptap/react",
+     "@tiptap/starter-kit",
+     "crypto",
+     "next",
+     "react",
+     "react-dom",
+     "react-markdown",
+     "zod"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Cms.php",
+      "sha256": "c4abcee213c2a5b18a3acc76e259bfd77762a74bd2da5aba0aeb0dd83fe1de24",
+      "upstreamSha256": "c4abcee213c2a5b18a3acc76e259bfd77762a74bd2da5aba0aeb0dd83fe1de24",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Publish.php",
+      "sha256": "0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4",
+      "upstreamSha256": "0bd7ebfd0f93ec211d28aeeda56225194349af0b7730161ea88b064edf79eff4",
+      "override": false,
+      "clientSpecific": true
+     }
+    ],
+    "routes": [
+     "GET /api/admin/bootstrap",
+     "GET /api/admin/publish",
+     "POST /api/admin/publish",
+     "GET /api/build/snapshot",
+     "GET /api/admin/cms",
+     "POST /api/admin/cms",
+     "PUT /api/admin/cms",
+     "GET /api/admin/content",
+     "PUT /api/admin/content",
+     "GET /api/admin/articles",
+     "POST /api/admin/articles",
+     "PUT /api/admin/articles/([A-Za-z0-9_-]+)",
+     "DELETE /api/admin/articles/([A-Za-z0-9_-]+)",
+     "GET /api/page",
+     "GET /api/article"
+    ],
+    "handlers": {
+     "AdminApi::bootstrap": "1e2b735af271ba8d6905b71cc1b83c0f6e6af6419bea8ad1e59f87993a94aaa2",
+     "AdminApi::publishNow": "805a2815e0cda960154f1dab169b86d3aa9ff4f96e5f550fb821125db36b8b2d",
+     "AdminApi::publishStatus": "6f5459c633d2a66cd34fedc3e1992765f3d885af043db4cc40058792d25878df",
+     "AdminApi::snapshot": "1ec4a20c02779c5840016a5d119daf6cf75906008f53c6e52c7c713e40c044a5",
+     "CmsApi::articleDelete": "6bb3ae393f2d2dc51c36cea5762007f16002551fde449e6959df7023e430b722",
+     "CmsApi::articlePut": "6ea229e9e0e14ff3d17a14cc448549f01a1f5ca31693693a15a6c7033ea6512a",
+     "CmsApi::articleRow": "f94ca077097b0f1c3b7f7025eb3515060f23132759627acad10f470fa5833a52",
+     "CmsApi::articlesGet": "937e95748fe78638613f8b30027aadc7ba0c5d80a0d582d6d6ce495140bb8a8a",
+     "CmsApi::articlesPost": "85f9c3a8619f353b70e6b490ee7857b3bb3f97fb247115f7602b80a190e05452",
+     "CmsApi::contentGet": "5ae6685156ed84392cc7f48b23b687c884996e5672a75f2664704989a5c68e93",
+     "CmsApi::contentPut": "b7ac8d8ac838b8bd303c08991928fdd54cf906853d124bdd1fba7316abc6aeaa",
+     "CmsApi::create": "bc8918539e606726292ead663271792b60fa15ba69eb9e40665c49804f8ac226",
+     "CmsApi::get": "cdc64fdcd4e66529a19df4c46235464412bdee3f5aa7df830a12211f3953fcb5",
+     "CmsApi::put": "8f420a168d4c770ff00a9ce58f10e424f878cc1c0afbf424429054871bbb37c5",
+     "PublicApi::article": "9f33b1d7a8f85a905445a138b5fd9ac65a2c3bcc742fd837c0ce30f67398ee66",
+     "PublicApi::page": "88e744154aaacd2e49db25eecb633b76d0918e93e5662af8e69103b72e7caf6c"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::bootstrap → Auth",
+      "AdminApi::publishNow → Auth",
+      "AdminApi::publishStatus → Auth",
+      "CmsApi::articleDelete → Auth",
+      "CmsApi::articlePut → Auth",
+      "CmsApi::articlesGet → Auth",
+      "CmsApi::articlesPost → Auth",
+      "CmsApi::contentGet → Auth",
+      "CmsApi::contentPut → Auth",
+      "CmsApi::create → Auth",
+      "CmsApi::get → Auth",
+      "CmsApi::put → Auth"
+     ]
+    },
+    {
+     "id": "business",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CmsApi::articlePut → Content",
+      "CmsApi::articlesPost → Content",
+      "CmsApi::contentPut → Content",
+      "CmsApi::put → Content",
+      "src/components/admin/ContentTab.tsx → src/lib/visitor.ts",
+      "src/components/admin/DocumentEditor.tsx → src/lib/business-content.ts",
+      "src/components/cms/DocumentBlocks.tsx → src/lib/business-content.ts",
+      "src/components/cms/DocumentBlocks.tsx → src/lib/hours.ts",
+      "src/components/cms/DocumentBlocks.tsx → src/lib/visitor.ts",
+      "src/lib/content-management.ts → src/lib/announcement.ts",
+      "src/lib/content-management.ts → src/lib/header-buttons.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::bootstrap → Http",
+      "AdminApi::bootstrap → Settings",
+      "AdminApi::publishNow → Http",
+      "AdminApi::publishStatus → Http",
+      "AdminApi::snapshot → Config",
+      "AdminApi::snapshot → Http",
+      "Cms → Db",
+      "Cms → Json",
+      "Cms → Settings",
+      "CmsApi::articleDelete → Http",
+      "CmsApi::articleDelete → Json",
+      "CmsApi::articlePut → Http"
+     ]
+    },
+    {
+     "id": "menu",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::bootstrap → Menu",
+      "Cms → Menu",
+      "src/app/api/admin/bootstrap/route.ts → src/lib/public-menu.ts"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "code",
+     "runtimes": [
+      "php"
+     ],
+     "evidence": [
+      "Cms → Orders"
+     ]
+    },
+    {
+     "id": "seo",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/straipsniai/[slug]/page.tsx → src/components/seo/JsonLd.tsx"
+     ]
+    },
+    {
+     "id": "site",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/cms/ArticleView.tsx → src/components/site/SiteFooter.tsx",
+      "src/components/cms/ArticleView.tsx → src/components/site/SiteHeader.tsx",
+      "src/components/cms/StandalonePage.tsx → src/components/site/SiteFooter.tsx",
+      "src/components/cms/StandalonePage.tsx → src/components/site/SiteHeader.tsx"
+     ]
+    },
+    {
+     "id": "site-ai",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/ContentAreaTab.tsx → src/components/admin/AiAssist.tsx",
+      "src/components/admin/ContentTab.tsx → src/components/admin/AiAssist.tsx",
+      "src/components/admin/DocumentEditor.tsx → src/components/admin/AiAssist.tsx"
+     ]
+    },
+    {
+     "id": "visual-editor",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/ContentAreaTab.tsx → src/components/admin/DraftToolbar.tsx",
+      "src/components/admin/DocumentEditor.tsx → src/components/admin/DeviceBar.tsx",
+      "src/components/admin/DocumentEditor.tsx → src/components/admin/DraftToolbar.tsx",
+      "src/components/admin/DocumentEditor.tsx → src/components/admin/InspectorResize.tsx",
+      "src/components/admin/DocumentEditor.tsx → src/components/admin/PortalFrame.tsx",
+      "src/components/admin/DocumentEditor.tsx → src/components/admin/use-style-editing.tsx",
+      "src/components/admin/DocumentEditor.tsx → src/components/builder/BuilderEditor.tsx",
+      "src/components/admin/DocumentEditor.tsx → src/lib/contrast.ts",
+      "src/components/admin/DocumentEditor.tsx → src/lib/style-overrides.ts",
+      "src/components/admin/DocumentEditor.tsx → src/lib/theme-css.ts",
+      "src/components/cms/ArticleView.tsx → src/lib/style-overrides.ts",
+      "src/components/cms/ArticleView.tsx → src/lib/theme-css.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "title": "Media library",
+   "layer": 2,
+   "host": false,
+   "structural": false,
+   "catalog": [],
+   "note": "",
+   "declared": [
+    "admin"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/media/route.ts",
+      "sha256": "65cd1a4be3630c0f2b29d5fc8091aaf6132aaed0f6e27a346708723182d8f74b",
+      "upstreamSha256": "65cd1a4be3630c0f2b29d5fc8091aaf6132aaed0f6e27a346708723182d8f74b",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/upload/route.ts",
+      "sha256": "3fd1151029e721f48b55f09521a1020824b01b58400912b50fbd0371d91444a0",
+      "upstreamSha256": "3fd1151029e721f48b55f09521a1020824b01b58400912b50fbd0371d91444a0",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/files/[name]/route.ts",
+      "sha256": "c28775afc2983e466cc815de7e2aa8c39e56eedcf44b341c68e44c1906ac3806",
+      "upstreamSha256": "c28775afc2983e466cc815de7e2aa8c39e56eedcf44b341c68e44c1906ac3806",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/FocusPicker.tsx",
+      "sha256": "fb36d4f27389975769f0b7680a6b5681adab3c265b19bb6ba75ae54920b228b0",
+      "upstreamSha256": "fb36d4f27389975769f0b7680a6b5681adab3c265b19bb6ba75ae54920b228b0",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/MediaTab.tsx",
+      "sha256": "52c881da140a72fe67320bebda7212719d72ac9648776708d1b68f86ba232cc1",
+      "upstreamSha256": "52c881da140a72fe67320bebda7212719d72ac9648776708d1b68f86ba232cc1",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/uploads.ts",
+      "sha256": "7dc3e379c8dc0fe21b02d7729d938c3c8a106da387235794e5ead345d4b81232",
+      "upstreamSha256": "7dc3e379c8dc0fe21b02d7729d938c3c8a106da387235794e5ead345d4b81232",
+      "override": false,
+      "clientSpecific": true
+     }
+    ],
+    "routes": [
+     "/api/admin/media",
+     "/api/admin/upload",
+     "/api/files/[name]"
+    ],
+    "models": [
+     "Media",
+     "Setting"
+    ],
+    "packages": [
+     "crypto",
+     "fs",
+     "next",
+     "path",
+     "react",
+     "sharp"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Images.php",
+      "sha256": "2af69b6023737faddb888e8a1904c7421dc0d075c401cae024b573d1dd3ea101",
+      "upstreamSha256": "2af69b6023737faddb888e8a1904c7421dc0d075c401cae024b573d1dd3ea101",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "GET /api/admin/media",
+     "PATCH /api/admin/media",
+     "POST /api/admin/upload",
+     "GET /api/files/([^/]+)"
+    ],
+    "handlers": {
+     "CmsApi::mediaGet": "20fe11cd748a5b0d7609d26bb2490d38b241e3556ac6c5a0a17abf8b3e74f0fd",
+     "CmsApi::mediaPatch": "389a42841e357825787e266aa6424911d71c61ea68ebe9dea06a50c5790665b6",
+     "CmsApi::upload": "0d0331e03953030795969b7bacfc3a81ee5ab69f69a32b4322f8171063aa512f",
+     "PublicApi::file": "7d048b656e2ed41d091d63912fcc65ddbb31b785a3c6bdde3f1a09b2298bbdb4"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CmsApi::mediaGet → Auth",
+      "CmsApi::mediaPatch → Auth",
+      "CmsApi::upload → Auth",
+      "src/app/api/admin/media/route.ts → src/lib/auth.ts",
+      "src/app/api/admin/upload/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CmsApi::mediaGet → Db",
+      "CmsApi::mediaGet → Http",
+      "CmsApi::mediaGet → Json",
+      "CmsApi::mediaPatch → Db",
+      "CmsApi::mediaPatch → Http",
+      "CmsApi::mediaPatch → Json",
+      "CmsApi::mediaPatch → Settings",
+      "CmsApi::upload → Config",
+      "CmsApi::upload → Db",
+      "CmsApi::upload → Http",
+      "PublicApi::file → Config",
+      "src/app/api/admin/media/route.ts → src/lib/db.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seo",
+   "title": "SEO and page metadata",
+   "layer": 2,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "local-seo"
+   ],
+   "note": "",
+   "declared": [
+    "content"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/robots.ts",
+      "sha256": "932d498e937373c4f1f71e6eafd0e5642d754c80290b06e95e73a9a863a45aa3",
+      "upstreamSha256": "932d498e937373c4f1f71e6eafd0e5642d754c80290b06e95e73a9a863a45aa3",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/sitemap.ts",
+      "sha256": "6fb9f45d60f54f863ea273f283b6605602b74c91a481f08aa6a405cfd288d352",
+      "upstreamSha256": "6fb9f45d60f54f863ea273f283b6605602b74c91a481f08aa6a405cfd288d352",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/seo/JsonLd.tsx",
+      "sha256": "29c5362bcf0f2748412ed7459c729fa5b3a498cc49c31b5705bdfd4ba477787a",
+      "upstreamSha256": "29c5362bcf0f2748412ed7459c729fa5b3a498cc49c31b5705bdfd4ba477787a",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [],
+    "models": [
+     "Article",
+     "Setting"
+    ],
+    "packages": [
+     "next"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [],
+    "handlers": {}
+   },
+   "dependsOn": [
+    {
+     "id": "content",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/sitemap.ts → src/lib/cms.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/sitemap.ts → src/lib/db.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "locations",
+   "title": "Branches and pricing",
+   "layer": 2,
+   "host": false,
+   "structural": false,
+   "catalog": [],
+   "note": "",
+   "declared": [
+    "admin"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/locations/route.ts",
+      "sha256": "3aa0ec1d42f39fb7995e62669732a6258939c4f9c3651680843473f67bbe00c0",
+      "upstreamSha256": "3aa0ec1d42f39fb7995e62669732a6258939c4f9c3651680843473f67bbe00c0",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/locations.ts",
+      "sha256": "e8c396674650e7c44123e83a95be6aee8d996fb1c0af0c531f4e9aae4eef5981",
+      "upstreamSha256": "e8c396674650e7c44123e83a95be6aee8d996fb1c0af0c531f4e9aae4eef5981",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/admin/locations"
+    ],
+    "models": [
+     "Location"
+    ],
+    "packages": [
+     "next"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [
+     "GET /api/admin/locations",
+     "POST /api/admin/locations",
+     "PUT /api/admin/locations",
+     "DELETE /api/admin/locations"
+    ],
+    "handlers": {
+     "OrdersApi::locationsDelete": "f017fe3d6c00adbc8ddc8fb51f2695a40fc47ff22f65f24eeee2f2398b4df753",
+     "OrdersApi::locationsGet": "e54d2973e3643ffa670b62dd2b7c4514f46d4ade4dbde8c1c47aeedd51922aa4",
+     "OrdersApi::locationsPost": "9bda3d6a127a47a6a4d0c5bdaf5b5d4b5cea22f1ce558c95ec40143ff41a889f",
+     "OrdersApi::locationsPut": "f74754a05827a8959e77424ffdcbe9c4b08dcba19950f93d2208875a22485692"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "OrdersApi::locationsDelete → Auth",
+      "OrdersApi::locationsGet → Auth",
+      "OrdersApi::locationsPost → Auth",
+      "OrdersApi::locationsPut → Auth",
+      "src/app/api/admin/locations/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "OrdersApi::locationsDelete → Db",
+      "OrdersApi::locationsDelete → Http",
+      "OrdersApi::locationsGet → Db",
+      "OrdersApi::locationsGet → Http",
+      "OrdersApi::locationsPost → Db",
+      "OrdersApi::locationsPost → Http",
+      "OrdersApi::locationsPut → Db",
+      "OrdersApi::locationsPut → Http",
+      "src/app/api/admin/locations/route.ts → src/lib/db.ts",
+      "src/lib/locations.ts → src/lib/db.ts",
+      "src/lib/locations.ts → src/lib/settings.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "email",
+   "title": "Transactional email",
+   "layer": 2,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "transactional-email"
+   ],
+   "note": "",
+   "declared": [
+    "business"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/email-preview/route.ts",
+      "sha256": "71768a3c2b1b39d45725ebd05714b45610806977e45fa1498c0de6692c8f9662",
+      "upstreamSha256": "71768a3c2b1b39d45725ebd05714b45610806977e45fa1498c0de6692c8f9662",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/email-test/route.ts",
+      "sha256": "8ec0413d45341d6d1d222a5b908683c7ea6782c38a915f4ffb972bd2b501f89c",
+      "upstreamSha256": "8ec0413d45341d6d1d222a5b908683c7ea6782c38a915f4ffb972bd2b501f89c",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/email-templates.ts",
+      "sha256": "aa0b5de89240759537f92b1e7eef48a1931787852956d53164dad90d77f60a02",
+      "upstreamSha256": "aa0b5de89240759537f92b1e7eef48a1931787852956d53164dad90d77f60a02",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/mail.ts",
+      "sha256": "bc9ea8202755191a549512bb553d8bdda6a7860775cc2651b0c451994d37ec7a",
+      "upstreamSha256": "ce99ef9702e4c906c945296f8a2f9bf20e16baaca54c440782c78db4acd2f50a",
+      "override": true,
+      "clientSpecific": true
+     }
+    ],
+    "routes": [
+     "/api/admin/email-preview",
+     "/api/admin/email-test"
+    ],
+    "models": [],
+    "packages": [
+     "@prisma/client",
+     "growthos-smtp",
+     "next"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Mail.php",
+      "sha256": "a547ce70079a35ed6398680e1ebf3d5bde6bca6f1282f0b6c7c27e57e3c10d0c",
+      "upstreamSha256": "40b395f79b2e0cc47b909c6970e180f767b34163cccc5efd768309bc41e30bfe",
+      "override": true,
+      "clientSpecific": true
+     },
+     {
+      "path": "almachaab-app/src/Smtp.php",
+      "sha256": "6be6c91f2a943e2762ba05262fe6cd2c3888725b7c6cada52cae070fa8079b03",
+      "upstreamSha256": "77ef2a59690271360aad5ca14381a056afbe8749c201380e0ba0af4ae2f06f42",
+      "override": true,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "POST /api/admin/email-preview",
+     "POST /api/admin/email-test"
+    ],
+    "handlers": {
+     "AdminApi::emailPreview": "c527a0fa1df0c33e8415696bca585122090d0dc6c3c142a110611df52e434cdc",
+     "AdminApi::emailTest": "00605241a7ed0039ac54e094bbcc128100b724a5e0b34faeb2c8dbe8f772bbd8"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::emailPreview → Auth",
+      "AdminApi::emailTest → Auth",
+      "src/app/api/admin/email-preview/route.ts → src/lib/auth.ts",
+      "src/app/api/admin/email-test/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::emailPreview → Config",
+      "AdminApi::emailPreview → Http",
+      "AdminApi::emailPreview → Json",
+      "AdminApi::emailTest → Http",
+      "Mail → Config",
+      "Mail → Json",
+      "Mail → Settings",
+      "Smtp → Config",
+      "src/app/api/admin/email-preview/route.ts → src/lib/base-url.ts",
+      "src/lib/mail.ts → src/lib/settings.ts"
+     ]
+    },
+    {
+     "id": "outbox",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/lib/mail.ts → src/lib/delivery-state.ts"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Mail → Orders",
+      "src/lib/mail.ts → src/lib/track-auth.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "push",
+   "title": "Browser push",
+   "layer": 2,
+   "host": false,
+   "structural": false,
+   "catalog": [],
+   "note": "",
+   "declared": [
+    "accounts",
+    "admin"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/push/route.ts",
+      "sha256": "4c30d655e135fb058f401e361b483a0fdabc6c11ce819e071780808ca7bf0509",
+      "upstreamSha256": "4c30d655e135fb058f401e361b483a0fdabc6c11ce819e071780808ca7bf0509",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/me/push/route.ts",
+      "sha256": "58418fdeef3a28af7d4b052e72d03bee2667457d5ea3eb07f4739a1bc7b1096c",
+      "upstreamSha256": "58418fdeef3a28af7d4b052e72d03bee2667457d5ea3eb07f4739a1bc7b1096c",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/push-client.ts",
+      "sha256": "623bd6eab4a0463b97843419ec1a3e3e21627acbef6b56bc75b8ddcd8c543c35",
+      "upstreamSha256": "623bd6eab4a0463b97843419ec1a3e3e21627acbef6b56bc75b8ddcd8c543c35",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/push.ts",
+      "sha256": "5d1ae697fe3557569475f4298da9adc8f43f8cbdf45ffc98bb41c3bc227b6355",
+      "upstreamSha256": "3ad42ef23bb1c16f5b6f917a053c0acdf2bf1cc330207b8b854a92961e73bf43",
+      "override": true,
+      "clientSpecific": true
+     }
+    ],
+    "routes": [
+     "/api/admin/push",
+     "/api/me/push"
+    ],
+    "models": [
+     "PushSubscription"
+    ],
+    "packages": [
+     "next",
+     "web-push"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Push.php",
+      "sha256": "34b1f15bd847c60be50b4551406bf9c8e448b7ccdd9c40ab0f566c929c59cec1",
+      "upstreamSha256": "0e9e087dcdfbe5536a87a908e449d48323dc688ad33f557a04b19d81b84973ad",
+      "override": true,
+      "clientSpecific": true
+     }
+    ],
+    "routes": [
+     "GET /api/admin/push",
+     "POST /api/admin/push",
+     "DELETE /api/admin/push",
+     "GET /api/me/push",
+     "POST /api/me/push",
+     "DELETE /api/me/push"
+    ],
+    "handlers": {
+     "CustomerApi::pushDelete": "ed63840ffcbff7b7baf2264556966e2ac1201426801f225b74152a7dd2e324c4",
+     "CustomerApi::pushGet": "ff6779687e85d33485399654a383edc83b6ad87d83ccc98736941d61dd2f7154",
+     "CustomerApi::pushPost": "a0c6dda05d39694580bc71467d8d8a6dc8e68f9bbe431280e3987ac62d0be8fd",
+     "OrdersApi::pushDelete": "555715315b95b5f5b46b055a5ac6a7ba2d469ceb17df5e057747c76afdf85598",
+     "OrdersApi::pushGet": "520236cdfc98b8c383c905218e7039364f0611f54f2d856de1e1dba3b2bae823",
+     "OrdersApi::pushPost": "f9f79ece9130b2cf59c848627b8d2a833ea37658b4dee7b061861dde02e41ffb"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "accounts",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/me/push/route.ts → src/lib/userauth.ts"
+     ]
+    },
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "OrdersApi::pushDelete → Auth",
+      "OrdersApi::pushGet → Auth",
+      "OrdersApi::pushPost → Auth",
+      "src/app/api/admin/push/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CustomerApi::pushDelete → Db",
+      "CustomerApi::pushDelete → Http",
+      "CustomerApi::pushGet → Db",
+      "CustomerApi::pushGet → Http",
+      "CustomerApi::pushPost → Http",
+      "CustomerApi::pushPost → Json",
+      "OrdersApi::pushDelete → Db",
+      "OrdersApi::pushDelete → Http",
+      "OrdersApi::pushGet → Db",
+      "OrdersApi::pushGet → Http",
+      "OrdersApi::pushPost → Db",
+      "OrdersApi::pushPost → Http"
+     ]
+    },
+    {
+     "id": "outbox",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/lib/push.ts → src/lib/delivery-state.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ratings",
+   "title": "Automatic Google rating refresh",
+   "layer": 2,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "reputation"
+   ],
+   "note": "No files of its own: the rating modes live inside the core settings module.",
+   "declared": [
+    "business"
+   ],
+   "node": {
+    "files": [],
+    "routes": [],
+    "models": [],
+    "packages": []
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [],
+    "handlers": {}
+   },
+   "dependsOn": []
+  },
+  {
+   "id": "visual-editor",
+   "title": "Visual website editor",
+   "layer": 3,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "visual-editor"
+   ],
+   "note": "",
+   "declared": [
+    "content",
+    "media",
+    "admin"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/admin/preview/page.tsx",
+      "sha256": "39404c304411265f0368caf0180112fb8ebc81b6bfeea847bb7d3d6e78d73481",
+      "upstreamSha256": "39404c304411265f0368caf0180112fb8ebc81b6bfeea847bb7d3d6e78d73481",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/ClientPreview.tsx",
+      "sha256": "634ca1f1dc5fe03b0246aba9c7fdf2577099c3c6bfa4f6092bdd8619a1a99758",
+      "upstreamSha256": "634ca1f1dc5fe03b0246aba9c7fdf2577099c3c6bfa4f6092bdd8619a1a99758",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/DesignPanel.tsx",
+      "sha256": "89b193976dbaa035c4834b3e8c3c00b4f5e4abc289d360d9c18fdf8d55f343a3",
+      "upstreamSha256": "89b193976dbaa035c4834b3e8c3c00b4f5e4abc289d360d9c18fdf8d55f343a3",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/DeviceBar.tsx",
+      "sha256": "70f9dce2133294d3161996c364b58852736cac67e4cfff85ddc38864dfeb73d5",
+      "upstreamSha256": "70f9dce2133294d3161996c364b58852736cac67e4cfff85ddc38864dfeb73d5",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/DraftToolbar.tsx",
+      "sha256": "03c3d7648197c33fd5e3702539fb37978f2ef451937f3cea2402802eb86bea4e",
+      "upstreamSha256": "03c3d7648197c33fd5e3702539fb37978f2ef451937f3cea2402802eb86bea4e",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/HeaderPanel.tsx",
+      "sha256": "2fcf10bc5738d8ba2ab3754e57a84364e2beca2fde44e95adc05feceddeaf7ad",
+      "upstreamSha256": "2fcf10bc5738d8ba2ab3754e57a84364e2beca2fde44e95adc05feceddeaf7ad",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/InspectorResize.tsx",
+      "sha256": "8f6be607f6fb6c3bb211871badfbebb82a1e6723f5e074bfb3aaffb272d121b4",
+      "upstreamSha256": "8f6be607f6fb6c3bb211871badfbebb82a1e6723f5e074bfb3aaffb272d121b4",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/PortalFrame.tsx",
+      "sha256": "2963f142a60a48cb83bcc335bd3b55aec791d775f85279a35987e47c5aa4dd1f",
+      "upstreamSha256": "2963f142a60a48cb83bcc335bd3b55aec791d775f85279a35987e47c5aa4dd1f",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/PreviewSelectionBridge.tsx",
+      "sha256": "8233edc2b1e831a9dba36435ac6513779c01769d9d3a19e39a3bb229040a5c88",
+      "upstreamSha256": "8233edc2b1e831a9dba36435ac6513779c01769d9d3a19e39a3bb229040a5c88",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/SelectionOverlay.tsx",
+      "sha256": "6967ed655dc3fd2b092952356bd10277ffa76659e6466619c81f79599ceeb167",
+      "upstreamSha256": "6967ed655dc3fd2b092952356bd10277ffa76659e6466619c81f79599ceeb167",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/StyleBar.tsx",
+      "sha256": "179d91305d7f4dd3390d65936eae5f9e79bf3ceb7b8dfb639112485fd0f26e69",
+      "upstreamSha256": "179d91305d7f4dd3390d65936eae5f9e79bf3ceb7b8dfb639112485fd0f26e69",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/ThemeTab.tsx",
+      "sha256": "06646269267a53174e05d725449ce226084f30a0c0587ecd76e995ad34945406",
+      "upstreamSha256": "06646269267a53174e05d725449ce226084f30a0c0587ecd76e995ad34945406",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/admin/VisualSiteEditor.tsx",
+      "sha256": "d66f78ad47c9327bfcb4805ef3ee6e2e2895305ed9356dfb53bf58d8d0f95db9",
+      "upstreamSha256": "d66f78ad47c9327bfcb4805ef3ee6e2e2895305ed9356dfb53bf58d8d0f95db9",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/admin/device-store.ts",
+      "sha256": "84cf03140804ecea5c0f2251c6026b02b45276de578d014c34a9b060c59ad189",
+      "upstreamSha256": "84cf03140804ecea5c0f2251c6026b02b45276de578d014c34a9b060c59ad189",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/use-style-editing.tsx",
+      "sha256": "41772bff3e270394553e47d29bb54b09b81855118ff22185970a7e83bb63b127",
+      "upstreamSha256": "41772bff3e270394553e47d29bb54b09b81855118ff22185970a7e83bb63b127",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/builder/BuilderEditor.tsx",
+      "sha256": "d39186a98ace4f560ba5a644c1483757dfb975eacb81a19727f602bfd4d0eaa9",
+      "upstreamSha256": "d39186a98ace4f560ba5a644c1483757dfb975eacb81a19727f602bfd4d0eaa9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/builder/BuilderRender.tsx",
+      "sha256": "97c84d9bac210c451b10c0dac450669c26ee71d28841bc1a314d3b485d8477ab",
+      "upstreamSha256": "97c84d9bac210c451b10c0dac450669c26ee71d28841bc1a314d3b485d8477ab",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/builder/blocks.tsx",
+      "sha256": "6f931ef75d44616ce35b988105fa67ff3b4e9f728e7602702db7e08422ba5b11",
+      "upstreamSha256": "6f931ef75d44616ce35b988105fa67ff3b4e9f728e7602702db7e08422ba5b11",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/builder/builder.css",
+      "sha256": "3d3428cc31ceaa0e7249b321ed3f937a8ff8e945909b8adfa3735447561ed17c",
+      "upstreamSha256": "3d3428cc31ceaa0e7249b321ed3f937a8ff8e945909b8adfa3735447561ed17c",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/builder/editor-config.tsx",
+      "sha256": "9fe0b1f6b6fea63c702a10d928965208d24ecd6ae8dcb47a0f8613d74445c849",
+      "upstreamSha256": "9fe0b1f6b6fea63c702a10d928965208d24ecd6ae8dcb47a0f8613d74445c849",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/builder-data.ts",
+      "sha256": "29108d206e08aa94d282fef071ba7b7f1fae746d3910d26b8c39bf7ac82b1fe3",
+      "upstreamSha256": "29108d206e08aa94d282fef071ba7b7f1fae746d3910d26b8c39bf7ac82b1fe3",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/contrast.ts",
+      "sha256": "af511b9d1132e2968ddd5e98377d9b22ca455a684d20272ad6b7634fc93cc60b",
+      "upstreamSha256": "af511b9d1132e2968ddd5e98377d9b22ca455a684d20272ad6b7634fc93cc60b",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/element-path.ts",
+      "sha256": "6de7be1a9194ef41014c484a8f537a8187a90eb4ddef916b7fa0f300213a09a9",
+      "upstreamSha256": "6de7be1a9194ef41014c484a8f537a8187a90eb4ddef916b7fa0f300213a09a9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/section-styles.ts",
+      "sha256": "983fd7fdeda2570a9f391e541d39765b5301845742895ad6970d0f62727a9519",
+      "upstreamSha256": "983fd7fdeda2570a9f391e541d39765b5301845742895ad6970d0f62727a9519",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/style-overrides.ts",
+      "sha256": "4907f56dbf8994bfc1ffc3859d33dbb4cd47812e9c78a4553fa6ae3bb5072cc5",
+      "upstreamSha256": "4907f56dbf8994bfc1ffc3859d33dbb4cd47812e9c78a4553fa6ae3bb5072cc5",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/theme-css.ts",
+      "sha256": "bf0d81ee2677ba3a54c0b25f9b464f3f0297eec8964576db85aa298e07d4af03",
+      "upstreamSha256": "bf0d81ee2677ba3a54c0b25f9b464f3f0297eec8964576db85aa298e07d4af03",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/admin/preview"
+    ],
+    "models": [],
+    "packages": [
+     ", ",
+     "@puckeditor/core",
+     "next",
+     "react",
+     "react-dom"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [
+     "GET /api/admin/preview"
+    ],
+    "handlers": {
+     "AdminApi::preview": "f22fdeab659133a526d644ef708ac3b3c3343dae83fe005666d8976832c8dd5a"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::preview → Auth",
+      "src/app/admin/preview/page.tsx → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "business",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::preview → Content",
+      "src/components/admin/HeaderPanel.tsx → src/lib/header-buttons.ts"
+     ]
+    },
+    {
+     "id": "content",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::preview → Cms",
+      "src/app/admin/preview/page.tsx → src/components/cms/StandalonePage.tsx",
+      "src/app/admin/preview/page.tsx → src/lib/cms.ts",
+      "src/components/admin/ClientPreview.tsx → src/components/cms/StandalonePage.tsx",
+      "src/components/admin/DraftToolbar.tsx → src/components/admin/use-cms-document.ts",
+      "src/components/admin/ThemeTab.tsx → src/components/admin/use-cms-document.ts",
+      "src/components/admin/VisualSiteEditor.tsx → src/components/admin/DocumentEditor.tsx",
+      "src/components/admin/VisualSiteEditor.tsx → src/components/admin/RichTextEditor.tsx",
+      "src/components/admin/VisualSiteEditor.tsx → src/components/admin/use-cms-document.ts",
+      "src/components/admin/VisualSiteEditor.tsx → src/lib/content-management.ts",
+      "src/components/builder/blocks.tsx → src/lib/content-management.ts",
+      "src/components/builder/editor-config.tsx → src/components/admin/RichTextEditor.tsx"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::preview → Http",
+      "AdminApi::preview → Json",
+      "AdminApi::preview → Settings",
+      "src/app/admin/preview/page.tsx → src/app/privatumas.css",
+      "src/app/admin/preview/page.tsx → src/lib/settings.ts",
+      "src/components/admin/DesignPanel.tsx → src/components/admin/ui.tsx",
+      "src/components/admin/DraftToolbar.tsx → src/components/admin/ui.tsx",
+      "src/components/admin/HeaderPanel.tsx → src/components/admin/ui.tsx",
+      "src/components/admin/StyleBar.tsx → src/components/admin/ui.tsx",
+      "src/components/admin/ThemeTab.tsx → src/components/admin/ui.tsx",
+      "src/components/admin/VisualSiteEditor.tsx → src/components/admin/ui.tsx",
+      "src/components/builder/blocks.tsx → src/lib/sanitize.ts"
+     ]
+    },
+    {
+     "id": "media",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/DesignPanel.tsx → src/components/admin/FocusPicker.tsx",
+      "src/components/builder/editor-config.tsx → src/components/admin/FocusPicker.tsx"
+     ]
+    },
+    {
+     "id": "menu",
+     "kind": "code",
+     "runtimes": [
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::preview → Menu"
+     ]
+    },
+    {
+     "id": "site",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/admin/preview/page.tsx → src/app/page.tsx",
+      "src/app/admin/preview/page.tsx → src/app/site-addendum.css",
+      "src/app/admin/preview/page.tsx → src/app/site-mobile.css",
+      "src/app/admin/preview/page.tsx → src/app/site-scoped.css",
+      "src/components/admin/ClientPreview.tsx → src/components/site/AlmaSite.tsx",
+      "src/components/admin/VisualSiteEditor.tsx → src/components/site/AlmaSite.tsx"
+     ]
+    },
+    {
+     "id": "site-ai",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/VisualSiteEditor.tsx → src/components/admin/AiAssist.tsx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "menu",
+   "title": "Menu and availability",
+   "layer": 3,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "restaurant-menu",
+    "product-catalog"
+   ],
+   "note": "",
+   "declared": [
+    "content",
+    "media"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/menu/route.ts",
+      "sha256": "f966a51dc0c14fce190209f8a302856117a5d1c6b485c091a1bb0aee5da85857",
+      "upstreamSha256": "f966a51dc0c14fce190209f8a302856117a5d1c6b485c091a1bb0aee5da85857",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/DietaryRow.tsx",
+      "sha256": "ffabf2988e21ea5555dfd3e0dff8efc0aeef42b4f86033b1cedb7907e9363e99",
+      "upstreamSha256": "ffabf2988e21ea5555dfd3e0dff8efc0aeef42b4f86033b1cedb7907e9363e99",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/MenuTab.tsx",
+      "sha256": "4663b09b7309c9dad59ef17d7b3f348411c98805179a5242dae44223492cc89a",
+      "upstreamSha256": "4663b09b7309c9dad59ef17d7b3f348411c98805179a5242dae44223492cc89a",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/site/MenuBrowser.tsx",
+      "sha256": "41db76fbd91a374233ea814b95f9fcae764d5e47a5bd698d8fe9b876e6d189c4",
+      "upstreamSha256": "41db76fbd91a374233ea814b95f9fcae764d5e47a5bd698d8fe9b876e6d189c4",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/public-menu.ts",
+      "sha256": "cb2093a512684c2d65494808765e21f91b863a3b3a16ae3525fda7c31446a5e7",
+      "upstreamSha256": "cb2093a512684c2d65494808765e21f91b863a3b3a16ae3525fda7c31446a5e7",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/admin/menu"
+    ],
+    "models": [
+     "Category",
+     "MenuItem"
+    ],
+    "packages": [
+     "next",
+     "react"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Menu.php",
+      "sha256": "e54a4b3b306f772ee15446f5b05e94f8fef446eb66fe72ee47d3f6e835cddfa0",
+      "upstreamSha256": "e54a4b3b306f772ee15446f5b05e94f8fef446eb66fe72ee47d3f6e835cddfa0",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "GET /api/admin/menu",
+     "POST /api/admin/menu",
+     "PATCH /api/admin/menu",
+     "DELETE /api/admin/menu"
+    ],
+    "handlers": {
+     "CmsApi::menuChecks": "310ce54df255234f65b7e0e1415ef5beeea7b422374a692264f5d988402dc721",
+     "CmsApi::menuDelete": "9daf07855fa9aebc0f9c7e15327d70294f0fe64fcdb6781ffea1a23e76603b5f",
+     "CmsApi::menuGet": "f24053acf6e3637264deea1b629f0105f69dd5ed06d4fb9e7efb5e3c9797bb1e",
+     "CmsApi::menuPatch": "349155ec017d27c9ea2416792ab6ad9797e9d0f9b0c4b56b5bc29a9daf3a5f52",
+     "CmsApi::menuPost": "cf362197ddae8d5b424c3eed51dc5f29e3fd9d81f7a3cb3c4d66206ba1be4e4c"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CmsApi::menuDelete → Auth",
+      "CmsApi::menuGet → Auth",
+      "CmsApi::menuPatch → Auth",
+      "CmsApi::menuPost → Auth",
+      "src/app/api/admin/menu/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "business",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CmsApi::menuDelete → Content",
+      "CmsApi::menuPatch → Content",
+      "CmsApi::menuPost → Content",
+      "src/components/site/MenuBrowser.tsx → src/components/site/helpers.ts"
+     ]
+    },
+    {
+     "id": "content",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CmsApi::menuDelete → Cms",
+      "CmsApi::menuGet → Cms",
+      "CmsApi::menuPatch → Cms",
+      "CmsApi::menuPost → Cms",
+      "src/app/api/admin/menu/route.ts → src/lib/cms-schema.ts",
+      "src/app/api/admin/menu/route.ts → src/lib/cms.ts",
+      "src/app/api/admin/menu/route.ts → src/lib/content-management.ts",
+      "src/components/admin/DietaryRow.tsx → src/components/admin/use-cms-document.ts",
+      "src/components/admin/MenuTab.tsx → src/components/admin/use-cms-document.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CmsApi::menuDelete → Http",
+      "CmsApi::menuDelete → Json",
+      "CmsApi::menuGet → Db",
+      "CmsApi::menuGet → Http",
+      "CmsApi::menuGet → Json",
+      "CmsApi::menuPatch → Db",
+      "CmsApi::menuPatch → Http",
+      "CmsApi::menuPatch → Json",
+      "CmsApi::menuPost → Db",
+      "CmsApi::menuPost → Http",
+      "Menu → Db",
+      "Menu → Json"
+     ]
+    },
+    {
+     "id": "visual-editor",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/DietaryRow.tsx → src/components/admin/DraftToolbar.tsx",
+      "src/components/admin/MenuTab.tsx → src/components/admin/DraftToolbar.tsx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accounts",
+   "title": "Customer accounts",
+   "layer": 3,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "customer-portal"
+   ],
+   "note": "",
+   "declared": [
+    "business"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/auth/login/route.ts",
+      "sha256": "34ce17b848134f11757c29fd0f0118b70b351816c879fe08484968bf05448ddc",
+      "upstreamSha256": "34ce17b848134f11757c29fd0f0118b70b351816c879fe08484968bf05448ddc",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/auth/logout/route.ts",
+      "sha256": "4e1ddb7242d45f3decb70b1ddd291caf11e442f5fc7f0d406490702fc7e945e2",
+      "upstreamSha256": "4e1ddb7242d45f3decb70b1ddd291caf11e442f5fc7f0d406490702fc7e945e2",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/auth/me/route.ts",
+      "sha256": "b01503c372eb3e057c2a053225c5a17e8fb6fee1bbc87db454966d22f1b1c852",
+      "upstreamSha256": "b01503c372eb3e057c2a053225c5a17e8fb6fee1bbc87db454966d22f1b1c852",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/auth/register/route.ts",
+      "sha256": "7d0300c2e76e6984c205e343ff095bad4ed0b49a1d7edf34bad00b4a2fe1c81b",
+      "upstreamSha256": "7d0300c2e76e6984c205e343ff095bad4ed0b49a1d7edf34bad00b4a2fe1c81b",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/me/orders/route.ts",
+      "sha256": "4d6ea362f02b30d0982d1206e76d316d0dc89d6fabe209de8bbe1b8e7b6ac1cb",
+      "upstreamSha256": "4d6ea362f02b30d0982d1206e76d316d0dc89d6fabe209de8bbe1b8e7b6ac1cb",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/mano/account.css",
+      "sha256": "0867e0b0f80b7ecc04fb0b3eb16ba20c6bd33f996824260368fbea86f1736d00",
+      "upstreamSha256": "0867e0b0f80b7ecc04fb0b3eb16ba20c6bd33f996824260368fbea86f1736d00",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/mano/page.tsx",
+      "sha256": "842dc797332338dc1dd2bb8b149fe52806703d27904340c8f1fed4edd8b989d5",
+      "upstreamSha256": "842dc797332338dc1dd2bb8b149fe52806703d27904340c8f1fed4edd8b989d5",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/AccountClient.tsx",
+      "sha256": "c310d54fa35733259724a4c20505004ac542375cd27669e0cde08422cbdf389f",
+      "upstreamSha256": "4d63f841a27fe529cf9175f09563106c5c65eda55c55349857858abd7dd50670",
+      "override": true,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/userauth.ts",
+      "sha256": "6bba15c2e953b3a96cfc3220183bde63ef98ebf5f42e36a28c25d472954b3538",
+      "upstreamSha256": "6bba15c2e953b3a96cfc3220183bde63ef98ebf5f42e36a28c25d472954b3538",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/auth/login",
+     "/api/auth/logout",
+     "/api/auth/me",
+     "/api/auth/register",
+     "/api/me/orders",
+     "/mano"
+    ],
+    "models": [
+     "Account",
+     "Order",
+     "User"
+    ],
+    "packages": [
+     "crypto",
+     "next",
+     "next-auth",
+     "react"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/UserAuth.php",
+      "sha256": "407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32",
+      "upstreamSha256": "407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "POST /api/auth/login",
+     "POST /api/auth/register",
+     "POST /api/auth/logout",
+     "GET /api/me/orders",
+     "GET /api/auth/me"
+    ],
+    "handlers": {
+     "CustomerApi::login": "bb89df82fbf8d8be34ec1500657128a494d2e0e3e3f4f40f3320a3c787374d99",
+     "CustomerApi::logout": "9b558be6be08e42a0584bb94312ddf6f56459aa569cae259e85e3c9e078f68ac",
+     "CustomerApi::orders": "a2b15f1e9b29948be376ffadca3b4c306386fcfef3a1c0e55cbe4c024ee7f167",
+     "CustomerApi::register": "4a642604f130689340b4b61caf176bd12fccf8f18926c0d8f4a938616db227ad",
+     "PublicApi::me": "407f673fb73ab9a2a8b9f366bdfcfc2e82cfdbef7d9fac12df8a246fe5e33f9f"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/auth/login/route.ts → src/lib/auth.ts",
+      "src/app/api/auth/register/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CustomerApi::login → Db",
+      "CustomerApi::login → Http",
+      "CustomerApi::login → RateLimit",
+      "CustomerApi::logout → Http",
+      "CustomerApi::orders → Db",
+      "CustomerApi::orders → Http",
+      "CustomerApi::register → Db",
+      "CustomerApi::register → Http",
+      "CustomerApi::register → RateLimit",
+      "PublicApi::me → Db",
+      "PublicApi::me → Http",
+      "UserAuth → Db"
+     ]
+    },
+    {
+     "id": "loyalty",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CustomerApi::register → Loyalty",
+      "src/app/api/auth/register/route.ts → src/lib/loyalty.ts"
+     ]
+    },
+    {
+     "id": "payments",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/site/AccountClient.tsx → src/components/site/PayLaterBox.tsx"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CustomerApi::orders → Orders",
+      "src/app/api/me/orders/route.ts → src/lib/orders.ts",
+      "src/app/mano/page.tsx → src/app/track.css",
+      "src/components/site/AccountClient.tsx → src/components/site/OrderTracker.tsx"
+     ]
+    },
+    {
+     "id": "push",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/site/AccountClient.tsx → src/components/admin/push-client.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "social-login",
+   "title": "Social sign-in",
+   "layer": 3,
+   "host": false,
+   "structural": false,
+   "catalog": [],
+   "note": "",
+   "declared": [
+    "accounts"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/auth/[...nextauth]/route.ts",
+      "sha256": "c87b7ce3ac6a8a6f20c6670752b598f8f10af3f5b17d4fe5b7fe391354cddfac",
+      "upstreamSha256": "c87b7ce3ac6a8a6f20c6670752b598f8f10af3f5b17d4fe5b7fe391354cddfac",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/auth/social-config/route.ts",
+      "sha256": "2ba3b702b4254ba1b87fc41460f52b13f670770028e0bef9b831030744d4c9c5",
+      "upstreamSha256": "2ba3b702b4254ba1b87fc41460f52b13f670770028e0bef9b831030744d4c9c5",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/auth/social/bridge/route.ts",
+      "sha256": "13bde32d04ab8565a76c5383338907914ff7c7fb32ee5167e4fe266e6c26ec83",
+      "upstreamSha256": "13bde32d04ab8565a76c5383338907914ff7c7fb32ee5167e4fe266e6c26ec83",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/auth/telegram/route.ts",
+      "sha256": "d49245aad76482f015f4f658899e953d66c30875185282719d5990c019ab117a",
+      "upstreamSha256": "d49245aad76482f015f4f658899e953d66c30875185282719d5990c019ab117a",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/nextauth-options.ts",
+      "sha256": "f740fbf944018f3a39ad93b1766f890767f8cbf36f70827af1ff22ef48ce09a7",
+      "upstreamSha256": "f740fbf944018f3a39ad93b1766f890767f8cbf36f70827af1ff22ef48ce09a7",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/social-auth.ts",
+      "sha256": "c309cc9db927ead4192feeb3bb512b5d9cc7994c836d09a2508a373c9a1b9a86",
+      "upstreamSha256": "c309cc9db927ead4192feeb3bb512b5d9cc7994c836d09a2508a373c9a1b9a86",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/auth/[...nextauth]",
+     "/api/auth/social-config",
+     "/api/auth/social/bridge",
+     "/api/auth/telegram"
+    ],
+    "models": [
+     "Account",
+     "User"
+    ],
+    "packages": [
+     "crypto",
+     "next",
+     "next-auth"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [
+     "GET /api/auth/social-config"
+    ],
+    "handlers": {
+     "PublicApi::socialConfig": "90c3aae70b31cb1eb9b10d92ca825b36c8ddf0b12eed0bc345bf2b3f92c08ff9"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "accounts",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/auth/social/bridge/route.ts → src/lib/userauth.ts",
+      "src/app/api/auth/telegram/route.ts → src/lib/userauth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "PublicApi::socialConfig → Http",
+      "PublicApi::socialConfig → Settings",
+      "src/app/api/auth/social-config/route.ts → src/lib/turnstile.ts",
+      "src/app/api/auth/social/bridge/route.ts → src/lib/base-url.ts",
+      "src/app/api/auth/social/bridge/route.ts → src/lib/db.ts",
+      "src/app/api/auth/telegram/route.ts → src/lib/db.ts",
+      "src/app/api/auth/telegram/route.ts → src/lib/turnstile.ts",
+      "src/lib/nextauth-options.ts → src/lib/db.ts",
+      "src/lib/nextauth-options.ts → src/lib/settings.ts",
+      "src/lib/social-auth.ts → src/lib/db.ts",
+      "src/lib/social-auth.ts → src/lib/settings.ts"
+     ]
+    },
+    {
+     "id": "loyalty",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/lib/social-auth.ts → src/lib/loyalty.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "site-ai",
+   "title": "AI editing assistant",
+   "layer": 3,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "web-chat"
+   ],
+   "note": "",
+   "declared": [
+    "content",
+    "admin"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/ai/route.ts",
+      "sha256": "bcac3a698cfcd6eb5562b9a6f432af34623bcd745486632e85a9016f4544d6c9",
+      "upstreamSha256": "bcac3a698cfcd6eb5562b9a6f432af34623bcd745486632e85a9016f4544d6c9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/AiAssist.tsx",
+      "sha256": "eff98ba8fd76e1c863bbcec0c0828d4fab96c1e5501df0513c321e5fc925a34e",
+      "upstreamSha256": "eff98ba8fd76e1c863bbcec0c0828d4fab96c1e5501df0513c321e5fc925a34e",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/ai-edit.ts",
+      "sha256": "2c58b4a0e29a3a9173b15a5c21163f5de73e3ff9e3fc7a97de0d1a6758ad65f6",
+      "upstreamSha256": "2c58b4a0e29a3a9173b15a5c21163f5de73e3ff9e3fc7a97de0d1a6758ad65f6",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/ai-server.ts",
+      "sha256": "4bd2ac9d556099a3cd82769103f85e983b221f604bb961b7a4b68aedaac774a4",
+      "upstreamSha256": "4bd2ac9d556099a3cd82769103f85e983b221f604bb961b7a4b68aedaac774a4",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/admin/ai"
+    ],
+    "models": [
+     "Setting"
+    ],
+    "packages": [
+     "next",
+     "react"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [
+     "GET /api/admin/ai",
+     "PUT /api/admin/ai",
+     "POST /api/admin/ai"
+    ],
+    "handlers": {
+     "AiApi::apply": "433561c8bff74428a7f9fccfcfc1cfa4ff7cea93548df8ca4cc1bc2b0b7c79bb",
+     "AiApi::applyOne": "5594cc8e2a660b5b7ba241978107423706c014640dc49ef8eac3f63ab3f70139",
+     "AiApi::call": "e0f4a3d3ff09715d0b59dc62c4add4ff0b8ed60ada45e322dd5a486fe4f4412e",
+     "AiApi::cleanFiles": "3d3d92586090be19ba542714fa4152be39d9859fba8833f088bf7069346eaee9",
+     "AiApi::config": "0ce0bded7638b8766d5db0e71b45c384aff24c5fa79f3f10aee392e825dded4b",
+     "AiApi::get": "5e1b5647c4862fb58ac078254f7e413341d136dbc16a8528690787e1fb2c4ef7",
+     "AiApi::kind": "ae5d2f91be9161202239aebd821c84fc765281415d6a206dc71b87708e8831ab",
+     "AiApi::masked": "a305d632f7000601adb1696612663ae49412000e0f538da5ac9abe5ce9208180",
+     "AiApi::parse": "3ef82b2ebcb927e06efe1b3f6f8683933e106c6234e04389e4fb65022c0a06b3",
+     "AiApi::post": "a4b21e4a4bf64236178ec97e443152a9a83f3d823e817713c5dd57b4f59e38f9",
+     "AiApi::providers": "009af47087ab7fa05ddd19aec4345c2e74c7324e9d05cf89940e7df2c5ee0f13",
+     "AiApi::put": "9f3dba90f886f6aa597fc3c2dde2b516927f7995f0368ef9b838345aef72c0b7",
+     "AiApi::request": "0458cfe0f61ecc81d7b33ec69772dda96fa28d42f7f6b5d220c68bb806fa23a4"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AiApi::get → Auth",
+      "AiApi::post → Auth",
+      "AiApi::put → Auth",
+      "src/app/api/admin/ai/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "business",
+     "kind": "code",
+     "runtimes": [
+      "php"
+     ],
+     "evidence": [
+      "AiApi::post → Content"
+     ]
+    },
+    {
+     "id": "content",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/lib/ai-server.ts → src/lib/cms-schema.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AiApi::call → Config",
+      "AiApi::config → Json",
+      "AiApi::config → Settings",
+      "AiApi::config → Vault",
+      "AiApi::get → Http",
+      "AiApi::post → Http",
+      "AiApi::post → Json",
+      "AiApi::post → RateLimit",
+      "AiApi::providers → Config",
+      "AiApi::put → Http",
+      "AiApi::put → Json",
+      "AiApi::put → Settings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pickup",
+   "title": "Pickup orders and kitchen",
+   "layer": 4,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "pickup-delivery",
+    "table-reservations"
+   ],
+   "note": "",
+   "declared": [
+    "menu",
+    "locations"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/kitchen/route.ts",
+      "sha256": "8f332561b74599d48e2b7907aa3b97abce66c83cbc18d2137ef424d3b5e07cf0",
+      "upstreamSha256": "8f332561b74599d48e2b7907aa3b97abce66c83cbc18d2137ef424d3b5e07cf0",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/orders/[id]/route.ts",
+      "sha256": "0255f1ee2008f1871f745b37b2a2df259ec69ce8da293d59699fde02b1a5189e",
+      "upstreamSha256": "084a762fa383ab0971099feb6bc63573acba75ecfca8709ec27dc562a09cffc0",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/orders/route.ts",
+      "sha256": "1b2b726cdff77789155bee7ef6e377d51bf29a46fa0e5e938ab8115d005ddbae",
+      "upstreamSha256": "1b2b726cdff77789155bee7ef6e377d51bf29a46fa0e5e938ab8115d005ddbae",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/overview/route.ts",
+      "sha256": "8834d507e17ce4a230a30862abcc415c1c27c8f223a713f7de5970090a926151",
+      "upstreamSha256": "8834d507e17ce4a230a30862abcc415c1c27c8f223a713f7de5970090a926151",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/orders/route.ts",
+      "sha256": "951ba983aefd694f4722824909e1dfa3e10bbbc7f4c355396466dae151cd5002",
+      "upstreamSha256": "40ce9d38f58df198585a5622aff0057d837859c314abdb75d5ce30c3b7f59805",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/track/[number]/route.ts",
+      "sha256": "5843335564d497f67642d82abc39e84240fa78b7c29ef0fc260942386828b1ec",
+      "upstreamSha256": "5843335564d497f67642d82abc39e84240fa78b7c29ef0fc260942386828b1ec",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/sekti/page.tsx",
+      "sha256": "73003507f3e1981993d2f5d574a39e85d27dd97c0857253ce52bef67629775fe",
+      "upstreamSha256": "73003507f3e1981993d2f5d574a39e85d27dd97c0857253ce52bef67629775fe",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/track.css",
+      "sha256": "d8bbc67db7cc128e1b79a839aabfd83c933164d4842077369270873fb5f7c2a6",
+      "upstreamSha256": "d8bbc67db7cc128e1b79a839aabfd83c933164d4842077369270873fb5f7c2a6",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/virtuve/VirtuveClient.tsx",
+      "sha256": "46f9faa21faa3f2838b529007728bbd8e43abd3318485bebe05228bcda61e8dd",
+      "upstreamSha256": "46f9faa21faa3f2838b529007728bbd8e43abd3318485bebe05228bcda61e8dd",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/virtuve/kitchen.css",
+      "sha256": "eba20d3b5612bb6306796f240dfaa4d8f845a8695bf073f79dd04945ba6d48da",
+      "upstreamSha256": "eba20d3b5612bb6306796f240dfaa4d8f845a8695bf073f79dd04945ba6d48da",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/virtuve/page.tsx",
+      "sha256": "0ce404fbac42fb6c05cc8f80ee89488791b182c27a335c0efadcf0d8c668ec36",
+      "upstreamSha256": "0ce404fbac42fb6c05cc8f80ee89488791b182c27a335c0efadcf0d8c668ec36",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/admin/KitchenApp.tsx",
+      "sha256": "43dc63b492fae992b7a07b0d1b49b56654558e1770d3b8e237aca663b6873187",
+      "upstreamSha256": "43dc63b492fae992b7a07b0d1b49b56654558e1770d3b8e237aca663b6873187",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/admin/OrdersTab.tsx",
+      "sha256": "de86daf9e1b24fe677a24fa9a9a51f016f26b5e9f9416982424943f5defb0258",
+      "upstreamSha256": "de86daf9e1b24fe677a24fa9a9a51f016f26b5e9f9416982424943f5defb0258",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/kitchen.css",
+      "sha256": "a3d8d10fbefe7c15bc9f0f8cbc494f3e03cc5080f6ecffccb4d8c137ff718898",
+      "upstreamSha256": "a3d8d10fbefe7c15bc9f0f8cbc494f3e03cc5080f6ecffccb4d8c137ff718898",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/site/Checkout.tsx",
+      "sha256": "20931d0c049c7d3087ba760267488c7e721cd85c6848cceefaf9837c30a579e3",
+      "upstreamSha256": "20931d0c049c7d3087ba760267488c7e721cd85c6848cceefaf9837c30a579e3",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/OrderTracker.tsx",
+      "sha256": "dec0cb170574b9b25090f81174136f5330e1201263490204382db6bd4836ecde",
+      "upstreamSha256": "dec0cb170574b9b25090f81174136f5330e1201263490204382db6bd4836ecde",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/TrackClient.tsx",
+      "sha256": "6898a8ddc38ff6427e548c1bc752faa482fba4a1fec66b3b6a6dc30e0e249b83",
+      "upstreamSha256": "6898a8ddc38ff6427e548c1bc752faa482fba4a1fec66b3b6a6dc30e0e249b83",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/lib/checkout.ts",
+      "sha256": "dbb9c82f1a68931836cf4921c0fc6272dcd4a85aea9ecfab246870f9d946558f",
+      "upstreamSha256": "e7edb7b70c72d880854e6283924328b402fb1857204f28d997992a9c24325bcb",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/fulfill.ts",
+      "sha256": "465502ddcc5965496150790fad0b5e535ee51048a293b9cc4582bd43a1f9670a",
+      "upstreamSha256": "dcffc6f687c4dce0de5bfa580977f14282ae2b288c9a5952fa256931bdbd8f77",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/order-access.ts",
+      "sha256": "46738a4dd79a20299ffa1b08337728b29cc5e27b52bd19070e077c607e926ead",
+      "upstreamSha256": "46738a4dd79a20299ffa1b08337728b29cc5e27b52bd19070e077c607e926ead",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/order-transaction.ts",
+      "sha256": "b567d24b1dd7d87a85cb1f40c31d11eaea39898ffc0891601b6a2214fa9ece42",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/orders.ts",
+      "sha256": "8e7d9aead8e3d301b98db4b8c8603a3dc6046e885fe307cb72b98601aa783aa9",
+      "upstreamSha256": "cc3948c16611b83113b84cb8409419c4ed573f5016d6bdfa21ca509f9102f4d8",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/track-auth.ts",
+      "sha256": "bc1c4cb1049ffc4b1fd63af150b7f13800aa61d260c977dca61948a820baffb4",
+      "upstreamSha256": "bc1c4cb1049ffc4b1fd63af150b7f13800aa61d260c977dca61948a820baffb4",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/admin/kitchen",
+     "/api/admin/orders",
+     "/api/admin/orders/[id]",
+     "/api/admin/overview",
+     "/api/orders",
+     "/api/track/[number]",
+     "/sekti",
+     "/virtuve"
+    ],
+    "models": [
+     "Order",
+     "Setting"
+    ],
+    "packages": [
+     "@prisma/client",
+     "crypto",
+     "next",
+     "node:crypto",
+     "react"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Orders.php",
+      "sha256": "2ad8c783422d6e4fbbd86646aa9a54bad6ce045f180ff3d6ce875fd46e756aa7",
+      "upstreamSha256": "32d61ea945fa06ea20e7557e4a8c2e696d2cd335f16fdf0c5da082b09ff3f82c",
+      "override": true,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "GET /api/admin/orders",
+     "PATCH /api/admin/orders/([A-Za-z0-9_-]+)",
+     "DELETE /api/admin/orders/([A-Za-z0-9_-]+)",
+     "GET /api/admin/overview",
+     "GET /api/admin/kitchen",
+     "PUT /api/admin/kitchen",
+     "POST /api/orders",
+     "GET /api/track/([^/]+)"
+    ],
+    "handlers": {
+     "OrdersApi::delete": "3850a0942ccc05c1a3f0144f591843d1eebe6563696f84cf04a0bb34ae14866b",
+     "OrdersApi::kitchen": "c20d47ee433d06c6f8850a346c89b201769989aa8c4396c850d6c7f0a64ec024",
+     "OrdersApi::kitchenShape": "9314c8b736444ca635a2d8538af94b0f46569e6b500a441549dfa89fd0cc4e3f",
+     "OrdersApi::kitchenView": "5d39bd81a7b9639aa0887ddfc5b1446b8ed38b06caa81582b077ea321c6c24ed",
+     "OrdersApi::kitchenViewPut": "8d115e52c833569c60980143a640a3f5ee25f63a514c1d00a9a7614f36b9213c",
+     "OrdersApi::list": "d10957fe2e1f79a3830bf684fafc298613e264ad477ecc0036d3612d014e9ad0",
+     "OrdersApi::overview": "361331e386635320cdae47e84d97cdb660ae02bb367d680ec6d5050c099071b2",
+     "OrdersApi::patch": "18d71b5d566cd2e3bac2d0eac8e3b003de5fbd0640da3381cbc143ad04030950",
+     "PublicApi::createOrder": "c415d656f81ea62ce50698c572aa85656c8be06e123aa413b379cd2dac8d49fa",
+     "PublicApi::track": "1be82b5cf3b75cf506bc4d40cb6da973f6b81938ada342e8143289ecbb62a23b"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "accounts",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Orders → UserAuth",
+      "PublicApi::createOrder → UserAuth",
+      "src/app/api/orders/route.ts → src/lib/userauth.ts",
+      "src/app/api/track/[number]/route.ts → src/lib/userauth.ts",
+      "src/lib/checkout.ts → src/lib/userauth.ts",
+      "src/lib/order-access.ts → src/lib/userauth.ts"
+     ]
+    },
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "OrdersApi::delete → Auth",
+      "OrdersApi::kitchen → Auth",
+      "OrdersApi::kitchenViewPut → Auth",
+      "OrdersApi::list → Auth",
+      "OrdersApi::overview → Auth",
+      "OrdersApi::patch → Auth",
+      "src/app/api/admin/kitchen/route.ts → src/lib/auth.ts",
+      "src/app/api/admin/kitchen/route.ts → src/lib/staff-access.ts",
+      "src/app/api/admin/orders/[id]/route.ts → src/lib/auth.ts",
+      "src/app/api/admin/orders/route.ts → src/lib/auth.ts",
+      "src/app/api/admin/overview/route.ts → src/lib/auth.ts",
+      "src/app/api/orders/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "business",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/site/Checkout.tsx → src/components/site/helpers.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Orders → Config",
+      "Orders → Db",
+      "Orders → Http",
+      "Orders → Json",
+      "Orders → RateLimit",
+      "Orders → Settings",
+      "OrdersApi::delete → Http",
+      "OrdersApi::kitchen → Db",
+      "OrdersApi::kitchen → Http",
+      "OrdersApi::kitchenShape → Db",
+      "OrdersApi::kitchenView → Config",
+      "OrdersApi::kitchenView → Json"
+     ]
+    },
+    {
+     "id": "crm",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "PublicApi::createOrder → Customers",
+      "src/components/admin/OrdersTab.tsx → src/components/admin/CustomersTab.tsx"
+     ]
+    },
+    {
+     "id": "email",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "OrdersApi::patch → Mail",
+      "src/app/api/admin/orders/[id]/route.ts → src/lib/mail.ts",
+      "src/app/api/orders/route.ts → src/lib/mail.ts",
+      "src/lib/fulfill.ts → src/lib/mail.ts"
+     ]
+    },
+    {
+     "id": "live-updates",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/admin/orders/[id]/route.ts → src/lib/events.ts",
+      "src/app/api/orders/route.ts → src/lib/events.ts",
+      "src/lib/fulfill.ts → src/lib/events.ts"
+     ]
+    },
+    {
+     "id": "locations",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/orders/route.ts → src/lib/locations.ts",
+      "src/lib/checkout.ts → src/lib/locations.ts"
+     ]
+    },
+    {
+     "id": "loyalty",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "OrdersApi::patch → Loyalty",
+      "src/lib/fulfill.ts → src/lib/loyalty.ts"
+     ]
+    },
+    {
+     "id": "menu",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/site/Checkout.tsx → src/components/site/MenuBrowser.tsx"
+     ]
+    },
+    {
+     "id": "outbox",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "PublicApi::createOrder → Outbox",
+      "src/app/api/orders/route.ts → src/lib/client-outbox.ts",
+      "src/lib/fulfill.ts → src/lib/client-outbox.ts"
+     ]
+    },
+    {
+     "id": "payments",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/site/Checkout.tsx → src/components/site/PayMarks.tsx",
+      "src/components/site/OrderTracker.tsx → src/components/site/PayLaterBox.tsx"
+     ]
+    },
+    {
+     "id": "push",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/orders/route.ts → src/lib/push.ts",
+      "src/lib/fulfill.ts → src/lib/push.ts"
+     ]
+    },
+    {
+     "id": "site",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/site/Checkout.tsx → src/components/site/sections.tsx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reservations",
+   "title": "Restaurant reservations",
+   "layer": 4,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "table-reservations"
+   ],
+   "note": "No files of its own: reservation requests are a mode of the pickup checkout and share its order lifecycle.",
+   "declared": [
+    "locations"
+   ],
+   "node": {
+    "files": [],
+    "routes": [],
+    "models": [],
+    "packages": []
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [],
+    "handlers": {}
+   },
+   "dependsOn": []
+  },
+  {
+   "id": "live-updates",
+   "title": "Live order updates",
+   "layer": 4,
+   "host": false,
+   "structural": false,
+   "catalog": [],
+   "note": "",
+   "declared": [
+    "pickup"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/orders/stream/route.ts",
+      "sha256": "555e4fd246e030ba1d7da5e03996af3c305b567a51bc07581aa3990976e42395",
+      "upstreamSha256": "555e4fd246e030ba1d7da5e03996af3c305b567a51bc07581aa3990976e42395",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/track/[number]/stream/route.ts",
+      "sha256": "dfb7f997945d5f6d2561612ccc746e6ed6839dee5fef881a899c5fbb17d951e9",
+      "upstreamSha256": "dfb7f997945d5f6d2561612ccc746e6ed6839dee5fef881a899c5fbb17d951e9",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/events.ts",
+      "sha256": "35856b2adda027adc644f8aeadfcf964fc24cd9bd42be9d1036488a209526da4",
+      "upstreamSha256": "35856b2adda027adc644f8aeadfcf964fc24cd9bd42be9d1036488a209526da4",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/orders/stream",
+     "/api/track/[number]/stream"
+    ],
+    "models": [
+     "Order"
+    ],
+    "packages": [
+     "events",
+     "next"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [
+     "GET /api/(orders/stream|track/[^/]+/stream)"
+    ],
+    "handlers": {
+     "PublicApi::noStream": "247fe5446f7278b7243652980f59ff08eaaba55ea729fb18f548fa8e04c6f8c2"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "accounts",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/track/[number]/stream/route.ts → src/lib/userauth.ts"
+     ]
+    },
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/orders/stream/route.ts → src/lib/auth.ts",
+      "src/app/api/track/[number]/stream/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/track/[number]/stream/route.ts → src/lib/db.ts"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/track/[number]/stream/route.ts → src/lib/track-auth.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recommendations",
+   "title": "Menu recommendations",
+   "layer": 4,
+   "host": false,
+   "structural": false,
+   "catalog": [],
+   "note": "",
+   "declared": [
+    "menu",
+    "pickup"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/recommendations/route.ts",
+      "sha256": "2d8e94a063854ad00fdf9b28acd61252f562781a05ee5d93276298a1698812a8",
+      "upstreamSha256": "2d8e94a063854ad00fdf9b28acd61252f562781a05ee5d93276298a1698812a8",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/recommendations.ts",
+      "sha256": "479e73f85672b4d5df393dea6c73f430b4dd4ea828ca3844ab9445b0fc90f736",
+      "upstreamSha256": "479e73f85672b4d5df393dea6c73f430b4dd4ea828ca3844ab9445b0fc90f736",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/recommendations"
+    ],
+    "models": [
+     "MenuItem",
+     "Order"
+    ],
+    "packages": [
+     "next"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [
+     "GET /api/recommendations"
+    ],
+    "handlers": {
+     "PublicApi::recommendations": "9b6e7cd742c529d8955496758849d185744310102c44dc9b8a70d0834341a500"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "PublicApi::recommendations → Db",
+      "PublicApi::recommendations → Http",
+      "src/lib/recommendations.ts → src/lib/db.ts"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "code",
+     "runtimes": [
+      "php"
+     ],
+     "evidence": [
+      "PublicApi::recommendations → Orders"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "payments",
+   "title": "Online payments",
+   "layer": 4,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "payments"
+   ],
+   "note": "",
+   "declared": [
+    "pickup"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/checkout/paypal/capture/route.ts",
+      "sha256": "c1af618769904e640b83b7351f11c14e82225cf8cb24c0b153b8c57e12723958",
+      "upstreamSha256": "c1af618769904e640b83b7351f11c14e82225cf8cb24c0b153b8c57e12723958",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/checkout/paypal/existing/route.ts",
+      "sha256": "b63ae631a99ea0559054f59f049c00a310af17b42f3b5b3e71d92f916a5c29a7",
+      "upstreamSha256": "b63ae631a99ea0559054f59f049c00a310af17b42f3b5b3e71d92f916a5c29a7",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/checkout/paypal/route.ts",
+      "sha256": "55f5e585926beee4d9c56c6b4914ccdccbc7d3332637b163394752e04e994f3f",
+      "upstreamSha256": "55f5e585926beee4d9c56c6b4914ccdccbc7d3332637b163394752e04e994f3f",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/checkout/stripe/existing/route.ts",
+      "sha256": "3ac310350ec452b6ee895e4dfe22e74d8b09199188fa4c14c97ac83450652089",
+      "upstreamSha256": "3ac310350ec452b6ee895e4dfe22e74d8b09199188fa4c14c97ac83450652089",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/checkout/stripe/route.ts",
+      "sha256": "4debe9bce6baf211cbf33b9e2295539999e869ea3db5d3145452bf427aa685ed",
+      "upstreamSha256": "4debe9bce6baf211cbf33b9e2295539999e869ea3db5d3145452bf427aa685ed",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/checkout/stripe/verify/route.ts",
+      "sha256": "337c4e335d0fe9d2b4b32b11f7403272e3fa7324a6f18f375476b3c94ba2fcca",
+      "upstreamSha256": "337c4e335d0fe9d2b4b32b11f7403272e3fa7324a6f18f375476b3c94ba2fcca",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/payments/config/route.ts",
+      "sha256": "4063a4350b4d78bf003f969650c52fbe9410ab4e63555ee0d090bc0adc0bee4b",
+      "upstreamSha256": "4063a4350b4d78bf003f969650c52fbe9410ab4e63555ee0d090bc0adc0bee4b",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/webhooks/stripe/route.ts",
+      "sha256": "f17f7ae392dbe062e25e9905b70f4b361fde10e96bcbe0cbaa4a9e1e30d8b6fb",
+      "upstreamSha256": "f17f7ae392dbe062e25e9905b70f4b361fde10e96bcbe0cbaa4a9e1e30d8b6fb",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/site/PayLaterBox.tsx",
+      "sha256": "53b89adedcf4160fc19b8ce7fe94b45e679d2d05ec07222f4f26a1cd08bfcc1a",
+      "upstreamSha256": "53b89adedcf4160fc19b8ce7fe94b45e679d2d05ec07222f4f26a1cd08bfcc1a",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/site/PayMarks.tsx",
+      "sha256": "bc5676e2ad2299107f2414dfb4c4c4c37eee85db2736c44f1faf2fe1e27e0cc2",
+      "upstreamSha256": "bc5676e2ad2299107f2414dfb4c4c4c37eee85db2736c44f1faf2fe1e27e0cc2",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/payments.ts",
+      "sha256": "0e24541bc3920c5406a1e67d1749a367dbe56ba50339f156cd2b196ff0c7e84e",
+      "upstreamSha256": "0e24541bc3920c5406a1e67d1749a367dbe56ba50339f156cd2b196ff0c7e84e",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/checkout/paypal",
+     "/api/checkout/paypal/capture",
+     "/api/checkout/paypal/existing",
+     "/api/checkout/stripe",
+     "/api/checkout/stripe/existing",
+     "/api/checkout/stripe/verify",
+     "/api/payments/config",
+     "/api/webhooks/stripe"
+    ],
+    "models": [
+     "Order"
+    ],
+    "packages": [
+     "next",
+     "react",
+     "stripe"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [
+     "GET /api/payments/config"
+    ],
+    "handlers": {
+     "PublicApi::paymentsConfig": "a7676314dbe7aa1ee07f70c1b6220943b5cf81fe0c05ff2a8efece5c8910773b"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "PublicApi::paymentsConfig → Http",
+      "PublicApi::paymentsConfig → Json",
+      "PublicApi::paymentsConfig → Settings",
+      "src/app/api/checkout/paypal/capture/route.ts → src/lib/base-url.ts",
+      "src/app/api/checkout/paypal/capture/route.ts → src/lib/db.ts",
+      "src/app/api/checkout/paypal/capture/route.ts → src/lib/settings.ts",
+      "src/app/api/checkout/paypal/existing/route.ts → src/lib/db.ts",
+      "src/app/api/checkout/paypal/route.ts → src/lib/base-url.ts",
+      "src/app/api/checkout/paypal/route.ts → src/lib/db.ts",
+      "src/app/api/checkout/paypal/route.ts → src/lib/settings.ts",
+      "src/app/api/checkout/stripe/existing/route.ts → src/lib/base-url.ts",
+      "src/app/api/checkout/stripe/existing/route.ts → src/lib/db.ts"
+     ]
+    },
+    {
+     "id": "live-updates",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/checkout/paypal/existing/route.ts → src/lib/events.ts",
+      "src/app/api/checkout/paypal/route.ts → src/lib/events.ts",
+      "src/app/api/checkout/stripe/existing/route.ts → src/lib/events.ts",
+      "src/app/api/checkout/stripe/route.ts → src/lib/events.ts"
+     ]
+    },
+    {
+     "id": "locations",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/payments/config/route.ts → src/lib/locations.ts"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "PublicApi::paymentsConfig → Orders",
+      "src/app/api/checkout/paypal/capture/route.ts → src/lib/fulfill.ts",
+      "src/app/api/checkout/paypal/capture/route.ts → src/lib/orders.ts",
+      "src/app/api/checkout/paypal/existing/route.ts → src/lib/checkout.ts",
+      "src/app/api/checkout/paypal/existing/route.ts → src/lib/order-access.ts",
+      "src/app/api/checkout/paypal/existing/route.ts → src/lib/track-auth.ts",
+      "src/app/api/checkout/paypal/route.ts → src/lib/checkout.ts",
+      "src/app/api/checkout/stripe/existing/route.ts → src/lib/checkout.ts",
+      "src/app/api/checkout/stripe/existing/route.ts → src/lib/order-access.ts",
+      "src/app/api/checkout/stripe/existing/route.ts → src/lib/track-auth.ts",
+      "src/app/api/checkout/stripe/route.ts → src/lib/checkout.ts",
+      "src/app/api/checkout/stripe/verify/route.ts → src/lib/fulfill.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "loyalty",
+   "title": "Loyalty and rewards",
+   "layer": 4,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "loyalty"
+   ],
+   "note": "Node adapter 4: earns from purchases, bookings, visits, jobs, memberships and referrals, with business-type presets.",
+   "declared": [
+    "accounts",
+    "push"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/loyalty/route.ts",
+      "sha256": "f4489e105c6457eee2a1ee163d7dc6b180bb084f272ff7434dbf4ce7e2dd2b4a",
+      "upstreamSha256": "2fc601e07bf27d55b5fc5d2c3ba493c283e40160c7298533cb7126322dde36e6",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/me/loyalty/route.ts",
+      "sha256": "32c30c72888e7259e2f3ae51670f789494f900f5c2a4b3bd7fa0141b72ee1c33",
+      "upstreamSha256": "a9867d660fab999a72bb166b44563cca60c2c7536c9dc69a09fc431ddc3faf88",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/me/redeem/route.ts",
+      "sha256": "b1d4f65e30bf7803b1fac4f284a1ff6c783d9faa75e1e749ef6b6602c8ff75b4",
+      "upstreamSha256": "b1d4f65e30bf7803b1fac4f284a1ff6c783d9faa75e1e749ef6b6602c8ff75b4",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/engagement.ts",
+      "sha256": "c39cc05158b09a75d10615cf7e718ef8225b9414ad3c608b8d4d7bf9f260f73e",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/loyalty.ts",
+      "sha256": "f7f4e17849d85a2864e8c4dfb4721865a7b2f08a0c776508169ed017b7173045",
+      "upstreamSha256": "6cad6957a81c2a3ef2fb4ffd484c0972f6ae3617714ed1757033022621bb6182",
+      "override": true,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/admin/loyalty",
+     "/api/me/loyalty",
+     "/api/me/redeem"
+    ],
+    "models": [
+     "LoyaltyProfile",
+     "LoyaltyTransaction",
+     "Reward",
+     "RewardRedemption"
+    ],
+    "packages": [
+     "@prisma/client",
+     "crypto",
+     "next"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Loyalty.php",
+      "sha256": "01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa",
+      "upstreamSha256": "549721d8747275b61284ccfe77e543303639afd3e65afb5bbfefd576a76541e1",
+      "override": true,
+      "clientSpecific": true
+     }
+    ],
+    "routes": [
+     "GET /api/admin/loyalty",
+     "PUT /api/admin/loyalty",
+     "POST /api/admin/loyalty",
+     "GET /api/me/loyalty",
+     "POST /api/me/redeem"
+    ],
+    "handlers": {
+     "CustomerApi::loyalty": "f1826340db285391715afb95ec3e1f1e99ea581711a61384c1970f5733b943cf",
+     "CustomerApi::redeem": "78f3335226707a92cd56d9c24a2b738151e1987c348ea0e1ebf901c6dd57d88f",
+     "LoyaltyApi::get": "cbab2be9b7273b74c78175170297c33b6a404f55abf9c8ca0773b8b50a4851ee",
+     "LoyaltyApi::post": "8a49363f84425b341169e666164c00e61f01d0372b363b824170f76dae72701b",
+     "LoyaltyApi::put": "0587412150d8936fa520690ff7ff28aa5e3288b2c4ce5015499082d3670a5414",
+     "LoyaltyApi::reward": "96d12e8a7440a57281bb9bcfa9a7bef06a336a10d5e1273946807520c3ae346b"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "accounts",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/me/loyalty/route.ts → src/lib/userauth.ts",
+      "src/app/api/me/redeem/route.ts → src/lib/userauth.ts"
+     ]
+    },
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "LoyaltyApi::get → Auth",
+      "LoyaltyApi::post → Auth",
+      "LoyaltyApi::put → Auth",
+      "src/app/api/admin/loyalty/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CustomerApi::loyalty → Db",
+      "CustomerApi::loyalty → Http",
+      "CustomerApi::redeem → Http",
+      "Loyalty → Db",
+      "Loyalty → Http",
+      "Loyalty → Json",
+      "Loyalty → Settings",
+      "LoyaltyApi::get → Db",
+      "LoyaltyApi::get → Http",
+      "LoyaltyApi::post → Db",
+      "LoyaltyApi::post → Http",
+      "LoyaltyApi::put → Http"
+     ]
+    },
+    {
+     "id": "outbox",
+     "kind": "code",
+     "runtimes": [
+      "php"
+     ],
+     "evidence": [
+      "Loyalty → Outbox"
+     ]
+    },
+    {
+     "id": "push",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CustomerApi::redeem → Push",
+      "Loyalty → Push",
+      "src/app/api/me/redeem/route.ts → src/lib/push.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crm",
+   "title": "Customers, segments & win-back",
+   "layer": 4,
+   "host": false,
+   "structural": false,
+   "catalog": [
+    "crm",
+    "customer-retention"
+   ],
+   "note": "Node adapter 4: profiles from orders and recorded activities for any business type; segments and win-back follow the business type.",
+   "declared": [
+    "loyalty",
+    "push"
+   ],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/crm/winback/route.ts",
+      "sha256": "c809ca77ee865a157db01fdc719c041e69985a96360992666dd67d235601fe87",
+      "upstreamSha256": "05d2b9937bef52cb6c0176d22f0f8eaee2d5f18db891b357d8675f283df97fd7",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/admin/customers/route.ts",
+      "sha256": "0e0718235cea693cf4e71f63cf350b66cd45c7e03fd81660f3515c2134eff19f",
+      "upstreamSha256": "878aa7685a3168ab8c5dec4c1274a8aac4cf1422a54c15bb6f0e723cc56723f2",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/api/cron/winback/route.ts",
+      "sha256": "227b3db1c7bfe1ff11494ae21d043ed56845360c66fa87534a77ea9472ee92ee",
+      "upstreamSha256": "c818004295ff4971d6dcba3bc81e31038cb01d1220c99f188d90b3b84b68a0fe",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/CustomersTab.tsx",
+      "sha256": "f56bf1d6a698154b113489f1b9b560e5dc9215345f169cb2c769ee2a8851fe28",
+      "upstreamSha256": "29446941c2ef2704e0ccc453513e0a1f7ae50a23233433a8dd7057b0a261a8bc",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/engagement.css",
+      "sha256": "6fc77dba2e9346db157d0ef779cbb23f34beb8bb729c09c3651096444ba2a21e",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/crm.ts",
+      "sha256": "dee44bfb4d4946a241e9b44d84c2dc3424dd19df91baea2276a2dc8338439471",
+      "upstreamSha256": "647a49645b793a382f2fadc4cce0fc18ac9542822821eee77aadd5320b20fdb6",
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/customer-activity.ts",
+      "sha256": "b45c3561339cbced9fbce6621b2a688c88ead109233deb9a749a4d0b9340b64a",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/customers.ts",
+      "sha256": "a3ba587232db7e46584e1270bb214ef942edffefc3cd239a6b70ac3aaa09b416",
+      "upstreamSha256": "31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb",
+      "override": true,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/admin/crm/winback",
+     "/api/admin/customers",
+     "/api/cron/winback"
+    ],
+    "models": [
+     "LoyaltyProfile",
+     "Order",
+     "PushSubscription",
+     "User"
+    ],
+    "packages": [
+     "crypto",
+     "next",
+     "react"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/Customers.php",
+      "sha256": "ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73",
+      "upstreamSha256": "ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "GET /api/admin/customers",
+     "GET /api/admin/crm/winback",
+     "POST /api/admin/crm/winback",
+     "GET /api/cron/winback",
+     "POST /api/cron/winback"
+    ],
+    "handlers": {
+     "CustomersApi::list": "da55643175780d1b14014789f3eca51cc766135a0d71c72fad50c86adabb74c7",
+     "LoyaltyApi::cron": "3b8e260a690fd2d93268ecd8ce188df84ec2f304114daba230930ae133f72cdf",
+     "LoyaltyApi::winbackGet": "66956d99d6ea8cb7756b2c856e7aab2a98bdba1077e5616b859cf21bba4727e2",
+     "LoyaltyApi::winbackPost": "b8af09438946b56ae1bd1bb887af499a3241bea6d35fbb43dd97624b95a4877b"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CustomersApi::list → Auth",
+      "LoyaltyApi::winbackGet → Auth",
+      "LoyaltyApi::winbackPost → Auth",
+      "src/app/api/admin/crm/winback/route.ts → src/lib/auth.ts",
+      "src/app/api/admin/customers/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Customers → Db",
+      "CustomersApi::list → Db",
+      "CustomersApi::list → Http",
+      "LoyaltyApi::cron → Config",
+      "LoyaltyApi::cron → Db",
+      "LoyaltyApi::cron → Http",
+      "LoyaltyApi::winbackGet → Http",
+      "LoyaltyApi::winbackGet → Settings",
+      "LoyaltyApi::winbackPost → Http",
+      "src/app/api/admin/customers/route.ts → src/lib/db.ts",
+      "src/app/api/cron/winback/route.ts → src/lib/base-url.ts",
+      "src/components/admin/CustomersTab.tsx → src/components/admin/ui.tsx"
+     ]
+    },
+    {
+     "id": "email",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/lib/crm.ts → src/lib/mail.ts"
+     ]
+    },
+    {
+     "id": "loyalty",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "LoyaltyApi::cron → Loyalty",
+      "LoyaltyApi::winbackGet → Loyalty",
+      "LoyaltyApi::winbackPost → Loyalty",
+      "src/app/api/admin/customers/route.ts → src/lib/engagement.ts",
+      "src/app/api/admin/customers/route.ts → src/lib/loyalty.ts",
+      "src/components/admin/CustomersTab.tsx → src/lib/engagement.ts",
+      "src/lib/crm.ts → src/lib/loyalty.ts",
+      "src/lib/customer-activity.ts → src/lib/engagement.ts",
+      "src/lib/customer-activity.ts → src/lib/loyalty.ts",
+      "src/lib/customers.ts → src/lib/engagement.ts"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "CustomersApi::list → Orders",
+      "src/app/api/admin/customers/route.ts → src/lib/orders.ts"
+     ]
+    },
+    {
+     "id": "push",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/lib/crm.ts → src/lib/push.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outbox",
+   "title": "Growth OS delivery outbox",
+   "layer": 4,
+   "host": false,
+   "structural": true,
+   "catalog": [
+    "transactional-email"
+   ],
+   "note": "Growth OS adapter overlay: durable notification and signed-outcome jobs.",
+   "declared": [],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/admin/outbox/route.ts",
+      "sha256": "4fd035e92429a71b843134b49c7711fe21ffe4448147f0accc9ae9d087d0a181",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/client-outbox.ts",
+      "sha256": "b712d1733b0910d28a63e9085c47cf85cbd0bce8b727178125d38ce80109789e",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/delivery-command.ts",
+      "sha256": "e039c093d98f97eaebfa74bdcc0e82b711b64740455faa83ee620fcd3b98c06f",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/delivery-state.ts",
+      "sha256": "a81e7e78ddaed03c1cea38563ca1ba35999100c9cf511c1921f73e54aaacab0f",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/lib/growth-outcomes.ts",
+      "sha256": "c39163d0838658569871f63aa5bbb0321e729eede65a67586eb1e180766df180",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/api/admin/outbox"
+    ],
+    "models": [
+     "Order",
+     "PushSubscription",
+     "Setting"
+    ],
+    "packages": [
+     "@prisma/client",
+     "next",
+     "node:crypto"
+    ]
+   },
+   "php": {
+    "classFiles": [
+     {
+      "path": "almachaab-app/src/GrowthOutcomes.php",
+      "sha256": "b5d8b64b3d00b8b2951d415c3e3edab325b2cf049fa6dc81c83cd3f981062436",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     },
+     {
+      "path": "almachaab-app/src/Outbox.php",
+      "sha256": "320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168",
+      "upstreamSha256": null,
+      "override": true,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "GET /api/admin/outbox",
+     "POST /api/admin/outbox"
+    ],
+    "handlers": {
+     "OutboxApi::get": "e0b0baa06a6939b6ba6abefbbbf0b81657be26d11849bc96b6169f798f7fd19a",
+     "OutboxApi::post": "1207d8a722ebe6d7d30c79774f4bbd76c2b3ed3a604c8f1449c43e1afa80f7ec"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "OutboxApi::get → Auth",
+      "OutboxApi::post → Auth",
+      "src/app/api/admin/outbox/route.ts → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "GrowthOutcomes → Db",
+      "GrowthOutcomes → Json",
+      "Outbox → Db",
+      "Outbox → Json",
+      "Outbox → Settings",
+      "OutboxApi::get → Http",
+      "OutboxApi::post → Http",
+      "src/lib/client-outbox.ts → src/lib/db.ts"
+     ]
+    },
+    {
+     "id": "email",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Outbox → Mail",
+      "src/lib/client-outbox.ts → src/lib/mail.ts"
+     ]
+    },
+    {
+     "id": "live-updates",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/lib/client-outbox.ts → src/lib/events.ts"
+     ]
+    },
+    {
+     "id": "loyalty",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Outbox → Loyalty",
+      "src/lib/client-outbox.ts → src/lib/loyalty.ts"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "OutboxApi::post → Orders",
+      "src/app/api/admin/outbox/route.ts → src/lib/order-transaction.ts"
+     ]
+    },
+    {
+     "id": "push",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "Outbox → Push",
+      "src/lib/client-outbox.ts → src/lib/push.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "title": "Public site shell & sections",
+   "layer": 5,
+   "host": true,
+   "structural": true,
+   "catalog": [
+    "website",
+    "accessibility",
+    "multilingual",
+    "consent"
+   ],
+   "note": "Composes the public pages. Today it imports menu, checkout and consent statically.",
+   "declared": [],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/api/site/route.ts",
+      "sha256": "0b9e5022179b4dd7c54e36a1ebd8853716735ebfe90cd16032ceee9e85c76b10",
+      "upstreamSha256": "0b9e5022179b4dd7c54e36a1ebd8853716735ebfe90cd16032ceee9e85c76b10",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/apie-mus/apie-mus.css",
+      "sha256": "79c36f4fd4311d8a373bc9cf6638913f1e0b6f47d0e209d93042d0bab81d0a98",
+      "upstreamSha256": "79c36f4fd4311d8a373bc9cf6638913f1e0b6f47d0e209d93042d0bab81d0a98",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/apie-mus/page.tsx",
+      "sha256": "8787da1bf5608b6dbdad9b7daeda90c1149667feccfcd51ae4946e0970df76fd",
+      "upstreamSha256": "8787da1bf5608b6dbdad9b7daeda90c1149667feccfcd51ae4946e0970df76fd",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/page.tsx",
+      "sha256": "24a6db1b4cb368f42641e28b4ced95bc12c7581b122de350b3a0b8bc810aebc4",
+      "upstreamSha256": "24a6db1b4cb368f42641e28b4ced95bc12c7581b122de350b3a0b8bc810aebc4",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/privatumas/page.tsx",
+      "sha256": "bed71b59f574437992e95404d079d2e04f2b75442b03e17cf17c2a45f2c61afd",
+      "upstreamSha256": "bed71b59f574437992e95404d079d2e04f2b75442b03e17cf17c2a45f2c61afd",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/site-addendum.css",
+      "sha256": "43478453671715569367c43afe54fbfc544f57b0431e3d0f8480e5a464ab7bb7",
+      "upstreamSha256": "43478453671715569367c43afe54fbfc544f57b0431e3d0f8480e5a464ab7bb7",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/site-mobile.css",
+      "sha256": "e81e189bb1dc57d685d1cd9940d89ba5d8e1230893a5d935cd48769e5362a1cb",
+      "upstreamSha256": "e81e189bb1dc57d685d1cd9940d89ba5d8e1230893a5d935cd48769e5362a1cb",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/site-scoped.css",
+      "sha256": "15a968dcfde3f96b196e3bd7f9771cfa10baba55ac739edf4c715165cee0c13f",
+      "upstreamSha256": "15a968dcfde3f96b196e3bd7f9771cfa10baba55ac739edf4c715165cee0c13f",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/site.css",
+      "sha256": "62790018ebead05b40ea9bc50679882ad729710932bd69d89c5e4ab4ae390d63",
+      "upstreamSha256": "62790018ebead05b40ea9bc50679882ad729710932bd69d89c5e4ab4ae390d63",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/AlmaSite.tsx",
+      "sha256": "e438e3ad9b7bd3058324f6fec8a64b68b9e7b9ac5736ba49867f949133285eab",
+      "upstreamSha256": "e438e3ad9b7bd3058324f6fec8a64b68b9e7b9ac5736ba49867f949133285eab",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/CookieConsent.css",
+      "sha256": "c734d6c9d605ce0d361301fd47227d1d95420d2c961a0f22e87694efdcbb165e",
+      "upstreamSha256": "c734d6c9d605ce0d361301fd47227d1d95420d2c961a0f22e87694efdcbb165e",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/CookieConsent.tsx",
+      "sha256": "2698b46a1dc9e9e75c6440573498011901e35f08ad026145cd87da65e637de5d",
+      "upstreamSha256": "2698b46a1dc9e9e75c6440573498011901e35f08ad026145cd87da65e637de5d",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/site/LiveAlmaSite.tsx",
+      "sha256": "1a0006226d3b78fa1c968d54a576b13c062df8e26f770153ae4aa84e00e1a5d1",
+      "upstreamSha256": "1a0006226d3b78fa1c968d54a576b13c062df8e26f770153ae4aa84e00e1a5d1",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/site/SiteFooter.tsx",
+      "sha256": "d20b669f9b4280f72c44fc1a161f41fc44a6ce788cc30fdef37580819330b2df",
+      "upstreamSha256": "d20b669f9b4280f72c44fc1a161f41fc44a6ce788cc30fdef37580819330b2df",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/SiteHeader.tsx",
+      "sha256": "a313e363b51dd6a9c1cdc0c5f49e6815424fbeff9cde93e705d2861ab345c186",
+      "upstreamSha256": "a313e363b51dd6a9c1cdc0c5f49e6815424fbeff9cde93e705d2861ab345c186",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/sections.tsx",
+      "sha256": "bd1142999c6cbfe85f57e473afa656d2508ea0b00efefb2074cca0efaf8f2a7f",
+      "upstreamSha256": "bd1142999c6cbfe85f57e473afa656d2508ea0b00efefb2074cca0efaf8f2a7f",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/site/site-header.css",
+      "sha256": "a95f3e023b8e856c67bc037e6c4fb13c65d8ceedf427223faaa47123d9258cab",
+      "upstreamSha256": "a95f3e023b8e856c67bc037e6c4fb13c65d8ceedf427223faaa47123d9258cab",
+      "override": false,
+      "clientSpecific": false
+     }
+    ],
+    "routes": [
+     "/",
+     "/api/site",
+     "/apie-mus",
+     "/privatumas"
+    ],
+    "models": [
+     "Article",
+     "Category"
+    ],
+    "packages": [
+     "next",
+     "react"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [
+     "GET /api/site"
+    ],
+    "handlers": {
+     "PublicApi::site": "a7e63912d1cb80340ca817b6b0c704149aa63b2e8cb99af4d11ff347786f1191"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/apie-mus/page.tsx → src/lib/auth.ts",
+      "src/app/page.tsx → src/lib/auth.ts",
+      "src/app/privatumas/page.tsx → src/lib/auth.ts"
+     ]
+    },
+    {
+     "id": "business",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/page.tsx → src/lib/business-content.ts",
+      "src/app/page.tsx → src/lib/hours.ts",
+      "src/app/page.tsx → src/lib/visitor.ts",
+      "src/components/site/AlmaSite.tsx → src/components/site/helpers.ts",
+      "src/components/site/SiteFooter.tsx → src/components/site/site-links.ts",
+      "src/components/site/SiteHeader.tsx → src/components/site/site-links.ts",
+      "src/components/site/SiteHeader.tsx → src/lib/announcement.ts",
+      "src/components/site/SiteHeader.tsx → src/lib/header-buttons.ts",
+      "src/components/site/sections.tsx → src/components/site/helpers.ts",
+      "src/components/site/sections.tsx → src/components/site/site-links.ts",
+      "src/components/site/sections.tsx → src/lib/visitor.ts"
+     ]
+    },
+    {
+     "id": "content",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/apie-mus/page.tsx → src/components/cms/StandalonePage.tsx",
+      "src/app/apie-mus/page.tsx → src/lib/cms.ts",
+      "src/app/privatumas/page.tsx → src/components/cms/StandalonePage.tsx",
+      "src/app/privatumas/page.tsx → src/lib/cms.ts",
+      "src/components/site/AlmaSite.tsx → src/components/cms/EditText.tsx",
+      "src/components/site/sections.tsx → src/components/cms/EditText.tsx"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "PublicApi::site → Http",
+      "PublicApi::site → Settings",
+      "src/app/api/site/route.ts → src/lib/db.ts",
+      "src/app/api/site/route.ts → src/lib/settings.ts",
+      "src/app/apie-mus/page.tsx → src/app/privatumas.css",
+      "src/app/apie-mus/page.tsx → src/lib/db.ts",
+      "src/app/apie-mus/page.tsx → src/lib/schema.ts",
+      "src/app/apie-mus/page.tsx → src/lib/settings.ts",
+      "src/app/page.tsx → src/lib/db.ts",
+      "src/app/page.tsx → src/lib/schema.ts",
+      "src/app/page.tsx → src/lib/settings.ts",
+      "src/app/privatumas/page.tsx → src/app/privatumas.css"
+     ]
+    },
+    {
+     "id": "menu",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "PublicApi::site → Menu",
+      "src/app/api/site/route.ts → src/lib/public-menu.ts",
+      "src/app/page.tsx → src/lib/public-menu.ts",
+      "src/components/site/AlmaSite.tsx → src/components/site/MenuBrowser.tsx"
+     ]
+    },
+    {
+     "id": "payments",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/privatumas/page.tsx → src/lib/payments.ts"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/site/AlmaSite.tsx → src/components/site/Checkout.tsx"
+     ]
+    },
+    {
+     "id": "seo",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/apie-mus/page.tsx → src/components/seo/JsonLd.tsx",
+      "src/app/page.tsx → src/components/seo/JsonLd.tsx"
+     ]
+    },
+    {
+     "id": "social-login",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/privatumas/page.tsx → src/lib/social-auth.ts"
+     ]
+    },
+    {
+     "id": "visual-editor",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/apie-mus/page.tsx → src/lib/theme-css.ts",
+      "src/app/page.tsx → src/lib/theme-css.ts",
+      "src/components/site/AlmaSite.tsx → src/components/builder/BuilderRender.tsx",
+      "src/components/site/AlmaSite.tsx → src/lib/section-styles.ts",
+      "src/components/site/AlmaSite.tsx → src/lib/style-overrides.ts",
+      "src/components/site/LiveAlmaSite.tsx → src/lib/theme-css.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "admin-shell",
+   "title": "Admin shell",
+   "layer": 5,
+   "host": true,
+   "structural": true,
+   "catalog": [],
+   "note": "Hosts every connector’s admin tab. Today the tab list is imported statically.",
+   "declared": [],
+   "node": {
+    "files": [
+     {
+      "path": "src/app/admin/admin-shell.css",
+      "sha256": "429f0e0d5b3520256b23b6ddc20e2e9f053714fe2ed9f5f76be5f570d57cebaa",
+      "upstreamSha256": "429f0e0d5b3520256b23b6ddc20e2e9f053714fe2ed9f5f76be5f570d57cebaa",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/app/admin/admin.css",
+      "sha256": "9a48eb515d724812b95d7c7e6ba0c022005ef0f8962a7700a95f9213d203acd0",
+      "upstreamSha256": "9a48eb515d724812b95d7c7e6ba0c022005ef0f8962a7700a95f9213d203acd0",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/admin/page.tsx",
+      "sha256": "ce379f4dd798722b17dd178e259796fe4540f4cbd425ddeb6a0898e0f5b30334",
+      "upstreamSha256": "ce379f4dd798722b17dd178e259796fe4540f4cbd425ddeb6a0898e0f5b30334",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/app/api/admin/settings/route.ts",
+      "sha256": "e880e656861948ec9a40348ea8532ff97a4cf0d65b5456d9e3a28d56ba110e78",
+      "upstreamSha256": "e880e656861948ec9a40348ea8532ff97a4cf0d65b5456d9e3a28d56ba110e78",
+      "override": false,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/admin/AdminApp.tsx",
+      "sha256": "446d0b86eb43cff2d9eb981f81e435a399023f1e803046a3dbee193b6a4ef8aa",
+      "upstreamSha256": "114dada7d9b6b846e8bc8cb85eeef05f24e37bbd3d8748ad4ad2c27e7803b1ea",
+      "override": true,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/admin/EnterpriseTabs.tsx",
+      "sha256": "4e4ea430f707ca1b7e3a2186979dd745c551c26022ffd28bc628f7efd69386ec",
+      "upstreamSha256": "9388b297be855e8e1d86cd519665dea544ca0c108edb142da2cd500d99435644",
+      "override": true,
+      "clientSpecific": true
+     },
+     {
+      "path": "src/components/admin/SettingsExtras.tsx",
+      "sha256": "f7330aea80656251d48b566e397e77d317324a843ab4c4ed4efa169ea97ff910",
+      "upstreamSha256": "f7330aea80656251d48b566e397e77d317324a843ab4c4ed4efa169ea97ff910",
+      "override": false,
+      "clientSpecific": false
+     },
+     {
+      "path": "src/components/admin/SettingsTab.tsx",
+      "sha256": "f0e8cc9725cafd998b3a9f3587c90ba66ce027db8ac3390c0c7af9561ed97f84",
+      "upstreamSha256": "f0e8cc9725cafd998b3a9f3587c90ba66ce027db8ac3390c0c7af9561ed97f84",
+      "override": false,
+      "clientSpecific": true
+     }
+    ],
+    "routes": [
+     "/admin",
+     "/api/admin/settings"
+    ],
+    "models": [],
+    "packages": [
+     "next",
+     "react"
+    ]
+   },
+   "php": {
+    "classFiles": [],
+    "routes": [
+     "GET /api/admin/settings",
+     "PUT /api/admin/settings"
+    ],
+    "handlers": {
+     "AdminApi::settingsGet": "0d029aa86fb44a374564ef86ebe1022b25a5e27b00e9dda3f89f994f9fea6162",
+     "AdminApi::settingsPut": "f34ab79a9a0a724e9d92f4dd47e383ae568befdbdbd99823fc100a88be788593"
+    }
+   },
+   "dependsOn": [
+    {
+     "id": "admin",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::settingsGet → Auth",
+      "AdminApi::settingsPut → Auth",
+      "src/app/admin/page.tsx → src/lib/auth.ts",
+      "src/app/api/admin/settings/route.ts → src/lib/auth.ts",
+      "src/components/admin/AdminApp.tsx → src/components/admin/AdminLogin.tsx",
+      "src/components/admin/AdminApp.tsx → src/components/admin/StaffHelpTabs.tsx",
+      "src/components/admin/AdminApp.tsx → src/components/admin/StaffTab.tsx",
+      "src/components/admin/SettingsExtras.tsx → src/lib/staff-access.ts"
+     ]
+    },
+    {
+     "id": "business",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::settingsPut → Content",
+      "src/components/admin/AdminApp.tsx → src/components/admin/BusinessTab.tsx",
+      "src/components/admin/SettingsTab.tsx → src/components/admin/BusinessTab.tsx"
+     ]
+    },
+    {
+     "id": "content",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::settingsPut → Cms",
+      "AdminApi::settingsPut → Publish",
+      "src/app/api/admin/settings/route.ts → src/lib/cms-schema.ts",
+      "src/app/api/admin/settings/route.ts → src/lib/cms.ts",
+      "src/app/api/admin/settings/route.ts → src/lib/content-management.ts",
+      "src/components/admin/AdminApp.tsx → src/components/admin/ArticlesTab.tsx",
+      "src/components/admin/AdminApp.tsx → src/components/admin/ContentAreaTab.tsx",
+      "src/components/admin/AdminApp.tsx → src/components/admin/ContentTab.tsx",
+      "src/components/admin/AdminApp.tsx → src/components/admin/DocumentEditor.tsx",
+      "src/components/admin/AdminApp.tsx → src/components/admin/PublishStatus.tsx",
+      "src/components/admin/SettingsTab.tsx → src/components/admin/PublishStatus.tsx"
+     ]
+    },
+    {
+     "id": "core",
+     "kind": "code",
+     "runtimes": [
+      "node",
+      "php"
+     ],
+     "evidence": [
+      "AdminApi::settingsGet → Http",
+      "AdminApi::settingsGet → Json",
+      "AdminApi::settingsGet → Settings",
+      "AdminApi::settingsPut → Http",
+      "AdminApi::settingsPut → Json",
+      "AdminApi::settingsPut → Settings",
+      "src/app/api/admin/settings/route.ts → src/lib/db.ts",
+      "src/app/api/admin/settings/route.ts → src/lib/settings.ts",
+      "src/components/admin/AdminApp.tsx → src/components/admin/ui.tsx",
+      "src/components/admin/EnterpriseTabs.tsx → src/components/admin/ui.tsx",
+      "src/components/admin/EnterpriseTabs.tsx → src/hooks/use-load-effect.ts",
+      "src/components/admin/SettingsExtras.tsx → src/components/admin/ui.tsx"
+     ]
+    },
+    {
+     "id": "crm",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/AdminApp.tsx → src/components/admin/CustomersTab.tsx",
+      "src/components/admin/EnterpriseTabs.tsx → src/components/admin/engagement.css"
+     ]
+    },
+    {
+     "id": "email",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/SettingsTab.tsx → src/lib/email-templates.ts"
+     ]
+    },
+    {
+     "id": "media",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/AdminApp.tsx → src/components/admin/MediaTab.tsx"
+     ]
+    },
+    {
+     "id": "menu",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/AdminApp.tsx → src/components/admin/MenuTab.tsx"
+     ]
+    },
+    {
+     "id": "payments",
+     "kind": "code",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/api/admin/settings/route.ts → src/lib/payments.ts"
+     ]
+    },
+    {
+     "id": "pickup",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/AdminApp.tsx → src/components/admin/KitchenApp.tsx",
+      "src/components/admin/AdminApp.tsx → src/components/admin/OrdersTab.tsx",
+      "src/components/admin/SettingsExtras.tsx → src/components/admin/kitchen.css"
+     ]
+    },
+    {
+     "id": "push",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/AdminApp.tsx → src/components/admin/push-client.ts",
+      "src/components/admin/SettingsTab.tsx → src/components/admin/push-client.ts"
+     ]
+    },
+    {
+     "id": "site",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/app/admin/page.tsx → src/app/site-addendum.css",
+      "src/app/admin/page.tsx → src/app/site-mobile.css",
+      "src/app/admin/page.tsx → src/app/site-scoped.css"
+     ]
+    },
+    {
+     "id": "visual-editor",
+     "kind": "component",
+     "runtimes": [
+      "node"
+     ],
+     "evidence": [
+      "src/components/admin/AdminApp.tsx → src/components/admin/ThemeTab.tsx",
+      "src/components/admin/AdminApp.tsx → src/components/admin/VisualSiteEditor.tsx"
+     ]
+    }
+   ]
+  }
+ ],
+ "phpApiMethods": {
+  "almachaab-app/src/Api/AdminApi.php": {
+   "session": "8229213d498fec3e8171abba80ad80fe6c815f4745fc870fe23cf01fb79b55ba",
+   "tooMany": "7727dd2f7ccdff9071b38a7bcf43dde4b87b7dd1c6bb3df4beb0ce374a9d3f80",
+   "login": "7f85d8510de70eda51aa3c02c86db6c81277dc68fb51c34736b5833e724ba354",
+   "ownerLogin": "23bdb7345221c77ec1ada4e38709beb9de865ae1fcce6b46635b4ebfd3c156ea",
+   "sessionPost": "83c6c90d39e2dd29c9f1e7d23ff755f0252a614a57c9e1d58b1edfb7a1d7fcdd",
+   "logout": "b8c513be16cfc205883dd374ce77859e028279d197335860af2f6d11a10b57f5",
+   "staffList": "61787b296a9e31377fc1ef120f075f739003fbb32752e1046bfd33be76d46f7c",
+   "staffSave": "8d0168c99501fb8facb22ad15a36ab0d14efb398bb4d51d31308d11ee04c15b9",
+   "mask": "754dd6d7a1b3e763ee7ba4c6aecd316a5c4b5d6e537894abbaff29c7f9013f4a",
+   "masked": "a9f36f0ba8c9a31d9d01f9deafd3cad5dc4f55a4ce53163a22f7cb240d789d50",
+   "safeStore": "e5eb0f9645032112e25e7281bba2a5fcc75b352c8ac947820da60750d5557682",
+   "settingsGet": "0d029aa86fb44a374564ef86ebe1022b25a5e27b00e9dda3f89f994f9fea6162",
+   "settingsPut": "f34ab79a9a0a724e9d92f4dd47e383ae568befdbdbd99823fc100a88be788593",
+   "publishStatus": "6f5459c633d2a66cd34fedc3e1992765f3d885af043db4cc40058792d25878df",
+   "publishNow": "805a2815e0cda960154f1dab169b86d3aa9ff4f96e5f550fb821125db36b8b2d",
+   "snapshot": "1ec4a20c02779c5840016a5d119daf6cf75906008f53c6e52c7c713e40c044a5",
+   "changeOwnerPassword": "1061824cb2f3a6daa3af3b0b010234d6d9ad1747b08551d585483116858caaf9",
+   "bootstrap": "1e2b735af271ba8d6905b71cc1b83c0f6e6af6419bea8ad1e59f87993a94aaa2",
+   "preview": "f22fdeab659133a526d644ef708ac3b3c3343dae83fe005666d8976832c8dd5a",
+   "helpList": "aa56127940d33ba264eb2f52cfaf4d1a8a4ab32216fd3a8d431608420b3d1016",
+   "helpCreate": "24c6c7b1c99ad22454363fca8a4936e9faaacb34c8caa4a582f999f5f626f78e",
+   "helpUpdate": "ff077d64baf662f706f6b0b7f9155fe2130b93ba16c9910a9a6ea49ac8dc1a6a",
+   "helpAccess": "6e14c9fe9f2f3819facc0d4fed19cb2dae2ed1e601a6ae6623dab6e51a620448",
+   "helpAttachmentGet": "57cacbb155a91fbd48ec04b9c4fbd7af96e85c0cd236fd95dd934d2733b2e096",
+   "helpAttachmentPost": "155775c7b5d82c29c500fccfb807b49795fd21666074e1c4695fd732b2ae7274",
+   "emailPreview": "c527a0fa1df0c33e8415696bca585122090d0dc6c3c142a110611df52e434cdc",
+   "emailTest": "00605241a7ed0039ac54e094bbcc128100b724a5e0b34faeb2c8dbe8f772bbd8"
+  },
+  "almachaab-app/src/Api/AiApi.php": {
+   "providers": "009af47087ab7fa05ddd19aec4345c2e74c7324e9d05cf89940e7df2c5ee0f13",
+   "config": "0ce0bded7638b8766d5db0e71b45c384aff24c5fa79f3f10aee392e825dded4b",
+   "masked": "a305d632f7000601adb1696612663ae49412000e0f538da5ac9abe5ce9208180",
+   "get": "5e1b5647c4862fb58ac078254f7e413341d136dbc16a8528690787e1fb2c4ef7",
+   "put": "9f3dba90f886f6aa597fc3c2dde2b516927f7995f0368ef9b838345aef72c0b7",
+   "post": "a4b21e4a4bf64236178ec97e443152a9a83f3d823e817713c5dd57b4f59e38f9",
+   "cleanFiles": "3d3d92586090be19ba542714fa4152be39d9859fba8833f088bf7069346eaee9",
+   "kind": "ae5d2f91be9161202239aebd821c84fc765281415d6a206dc71b87708e8831ab",
+   "call": "e0f4a3d3ff09715d0b59dc62c4add4ff0b8ed60ada45e322dd5a486fe4f4412e",
+   "request": "0458cfe0f61ecc81d7b33ec69772dda96fa28d42f7f6b5d220c68bb806fa23a4",
+   "parse": "3ef82b2ebcb927e06efe1b3f6f8683933e106c6234e04389e4fb65022c0a06b3",
+   "apply": "433561c8bff74428a7f9fccfcfc1cfa4ff7cea93548df8ca4cc1bc2b0b7c79bb",
+   "applyOne": "5594cc8e2a660b5b7ba241978107423706c014640dc49ef8eac3f63ab3f70139"
+  },
+  "almachaab-app/src/Api/CmsApi.php": {
+   "keyPermission": "975dfa090e9435323db41f003e9e6b45bcbb6a2003bc1960d495356ba465c03a",
+   "articleRow": "f94ca077097b0f1c3b7f7025eb3515060f23132759627acad10f470fa5833a52",
+   "get": "cdc64fdcd4e66529a19df4c46235464412bdee3f5aa7df830a12211f3953fcb5",
+   "create": "bc8918539e606726292ead663271792b60fa15ba69eb9e40665c49804f8ac226",
+   "applyArticle": "f4c8359e3c15bddc008076aed1a6d8e16fc0b92317d2a6b5a049018721f9ddf2",
+   "applyMenuItem": "a376086e6664e50dc01351ee73bef8a1c0e9f36377537e87e64ec7b7ea56a6ce",
+   "put": "8f420a168d4c770ff00a9ce58f10e424f878cc1c0afbf424429054871bbb37c5",
+   "contentGet": "5ae6685156ed84392cc7f48b23b687c884996e5672a75f2664704989a5c68e93",
+   "contentPut": "b7ac8d8ac838b8bd303c08991928fdd54cf906853d124bdd1fba7316abc6aeaa",
+   "menuGet": "f24053acf6e3637264deea1b629f0105f69dd5ed06d4fb9e7efb5e3c9797bb1e",
+   "menuChecks": "310ce54df255234f65b7e0e1415ef5beeea7b422374a692264f5d988402dc721",
+   "menuPost": "cf362197ddae8d5b424c3eed51dc5f29e3fd9d81f7a3cb3c4d66206ba1be4e4c",
+   "menuPatch": "349155ec017d27c9ea2416792ab6ad9797e9d0f9b0c4b56b5bc29a9daf3a5f52",
+   "menuDelete": "9daf07855fa9aebc0f9c7e15327d70294f0fe64fcdb6781ffea1a23e76603b5f",
+   "articlesGet": "937e95748fe78638613f8b30027aadc7ba0c5d80a0d582d6d6ce495140bb8a8a",
+   "articlesPost": "85f9c3a8619f353b70e6b490ee7857b3bb3f97fb247115f7602b80a190e05452",
+   "articlePut": "6ea229e9e0e14ff3d17a14cc448549f01a1f5ca31693693a15a6c7033ea6512a",
+   "articleDelete": "6bb3ae393f2d2dc51c36cea5762007f16002551fde449e6959df7023e430b722",
+   "mediaGet": "20fe11cd748a5b0d7609d26bb2490d38b241e3556ac6c5a0a17abf8b3e74f0fd",
+   "mediaPatch": "389a42841e357825787e266aa6424911d71c61ea68ebe9dea06a50c5790665b6",
+   "upload": "0d0331e03953030795969b7bacfc3a81ee5ab69f69a32b4322f8171063aa512f"
+  },
+  "almachaab-app/src/Api/CustomerApi.php": {
+   "turnstile": "d9757d8e44c1532dbb45ecd0c3a6e6d16528bb8a0683bc7aff5ae96bea3b0fef",
+   "str": "4e4edadeae594b7bf0cd71406669cacb0e391a141bcbc85cf97b082bbaf08844",
+   "login": "bb89df82fbf8d8be34ec1500657128a494d2e0e3e3f4f40f3320a3c787374d99",
+   "register": "4a642604f130689340b4b61caf176bd12fccf8f18926c0d8f4a938616db227ad",
+   "logout": "9b558be6be08e42a0584bb94312ddf6f56459aa569cae259e85e3c9e078f68ac",
+   "user": "083317e2e3bad72bdd98714729cb58f80fe9432d9d0491e9e264026781dd9a49",
+   "orders": "a2b15f1e9b29948be376ffadca3b4c306386fcfef3a1c0e55cbe4c024ee7f167",
+   "loyalty": "f1826340db285391715afb95ec3e1f1e99ea581711a61384c1970f5733b943cf",
+   "redeem": "78f3335226707a92cd56d9c24a2b738151e1987c348ea0e1ebf901c6dd57d88f",
+   "pushGet": "ff6779687e85d33485399654a383edc83b6ad87d83ccc98736941d61dd2f7154",
+   "pushPost": "a0c6dda05d39694580bc71467d8d8a6dc8e68f9bbe431280e3987ac62d0be8fd",
+   "pushDelete": "ed63840ffcbff7b7baf2264556966e2ac1201426801f225b74152a7dd2e324c4"
+  },
+  "almachaab-app/src/Api/CustomersApi.php": {
+   "list": "da55643175780d1b14014789f3eca51cc766135a0d71c72fad50c86adabb74c7"
+  },
+  "almachaab-app/src/Api/LoyaltyApi.php": {
+   "reward": "96d12e8a7440a57281bb9bcfa9a7bef06a336a10d5e1273946807520c3ae346b",
+   "get": "cbab2be9b7273b74c78175170297c33b6a404f55abf9c8ca0773b8b50a4851ee",
+   "put": "0587412150d8936fa520690ff7ff28aa5e3288b2c4ce5015499082d3670a5414",
+   "post": "8a49363f84425b341169e666164c00e61f01d0372b363b824170f76dae72701b",
+   "winbackGet": "66956d99d6ea8cb7756b2c856e7aab2a98bdba1077e5616b859cf21bba4727e2",
+   "winbackPost": "b8af09438946b56ae1bd1bb887af499a3241bea6d35fbb43dd97624b95a4877b",
+   "cron": "3b8e260a690fd2d93268ecd8ce188df84ec2f304114daba230930ae133f72cdf"
+  },
+  "almachaab-app/src/Api/OrdersApi.php": {
+   "list": "d10957fe2e1f79a3830bf684fafc298613e264ad477ecc0036d3612d014e9ad0",
+   "patch": "18d71b5d566cd2e3bac2d0eac8e3b003de5fbd0640da3381cbc143ad04030950",
+   "delete": "3850a0942ccc05c1a3f0144f591843d1eebe6563696f84cf04a0bb34ae14866b",
+   "dayStart": "4555de393244d9e1261e7405dacf865156bc7e3572be53ee3f019d03c9c6354f",
+   "overview": "361331e386635320cdae47e84d97cdb660ae02bb367d680ec6d5050c099071b2",
+   "kitchenShape": "9314c8b736444ca635a2d8538af94b0f46569e6b500a441549dfa89fd0cc4e3f",
+   "kitchenView": "5d39bd81a7b9639aa0887ddfc5b1446b8ed38b06caa81582b077ea321c6c24ed",
+   "kitchen": "c20d47ee433d06c6f8850a346c89b201769989aa8c4396c850d6c7f0a64ec024",
+   "kitchenViewPut": "8d115e52c833569c60980143a640a3f5ee25f63a514c1d00a9a7614f36b9213c",
+   "pushGet": "520236cdfc98b8c383c905218e7039364f0611f54f2d856de1e1dba3b2bae823",
+   "pushPost": "f9f79ece9130b2cf59c848627b8d2a833ea37658b4dee7b061861dde02e41ffb",
+   "upsertSub": "73d151fb3b912e657a841c84a4b9cbe9a993ceb030e545976cd3208dcc4f9a8f",
+   "pushDelete": "555715315b95b5f5b46b055a5ac6a7ba2d469ceb17df5e057747c76afdf85598",
+   "locRow": "301a71382bd413ae556ed9f9a3f6f320dc533d1f5f3292ac5468fec693e7e729",
+   "locInput": "4580d568bc2a598d4418c9a2b0a5ccc264594fe0f26ac84c776371e5b50c0b81",
+   "locationsGet": "e54d2973e3643ffa670b62dd2b7c4514f46d4ade4dbde8c1c47aeedd51922aa4",
+   "locationsPost": "9bda3d6a127a47a6a4d0c5bdaf5b5d4b5cea22f1ce558c95ec40143ff41a889f",
+   "locationsPut": "f74754a05827a8959e77424ffdcbe9c4b08dcba19950f93d2208875a22485692",
+   "locationsDelete": "f017fe3d6c00adbc8ddc8fb51f2695a40fc47ff22f65f24eeee2f2398b4df753"
+  },
+  "almachaab-app/src/Api/OutboxApi.php": {
+   "get": "e0b0baa06a6939b6ba6abefbbbf0b81657be26d11849bc96b6169f798f7fd19a",
+   "post": "1207d8a722ebe6d7d30c79774f4bbd76c2b3ed3a604c8f1449c43e1afa80f7ec"
+  },
+  "almachaab-app/src/Api/PublicApi.php": {
+   "hello": "29b90ad049d9063abfbc0c7cfb25c3c7dca59dfbaa00d19aefbccd26f67e2b99",
+   "health": "f6520e1e04d4a5e12a6ebd1ac1351842f7a56b66fd6747fb6046030f55b758a5",
+   "site": "a7e63912d1cb80340ca817b6b0c704149aa63b2e8cb99af4d11ff347786f1191",
+   "page": "88e744154aaacd2e49db25eecb633b76d0918e93e5662af8e69103b72e7caf6c",
+   "article": "9f33b1d7a8f85a905445a138b5fd9ac65a2c3bcc742fd837c0ce30f67398ee66",
+   "articleCards": "2cfa995b819dd8c9fba9b90d4d7ca3ae20fe77a81273d7965a7d2f48b029abb6",
+   "noStream": "247fe5446f7278b7243652980f59ff08eaaba55ea729fb18f548fa8e04c6f8c2",
+   "createOrder": "c415d656f81ea62ce50698c572aa85656c8be06e123aa413b379cd2dac8d49fa",
+   "track": "1be82b5cf3b75cf506bc4d40cb6da973f6b81938ada342e8143289ecbb62a23b",
+   "file": "7d048b656e2ed41d091d63912fcc65ddbb31b785a3c6bdde3f1a09b2298bbdb4",
+   "recommendations": "9b6e7cd742c529d8955496758849d185744310102c44dc9b8a70d0834341a500",
+   "paymentsConfig": "a7676314dbe7aa1ee07f70c1b6220943b5cf81fe0c05ff2a8efece5c8910773b",
+   "socialConfig": "90c3aae70b31cb1eb9b10d92ca825b36c8ddf0b12eed0bc345bf2b3f92c08ff9",
+   "me": "407f673fb73ab9a2a8b9f366bdfcfc2e82cfdbef7d9fac12df8a246fe5e33f9f"
+  }
+ },
+ "phpApiUpstreamMethods": {
+  "almachaab-app/src/Api/AdminApi.php": {
+   "session": "8229213d498fec3e8171abba80ad80fe6c815f4745fc870fe23cf01fb79b55ba",
+   "tooMany": "7727dd2f7ccdff9071b38a7bcf43dde4b87b7dd1c6bb3df4beb0ce374a9d3f80",
+   "login": "7f85d8510de70eda51aa3c02c86db6c81277dc68fb51c34736b5833e724ba354",
+   "ownerLogin": "23bdb7345221c77ec1ada4e38709beb9de865ae1fcce6b46635b4ebfd3c156ea",
+   "sessionPost": "83c6c90d39e2dd29c9f1e7d23ff755f0252a614a57c9e1d58b1edfb7a1d7fcdd",
+   "logout": "b8c513be16cfc205883dd374ce77859e028279d197335860af2f6d11a10b57f5",
+   "staffList": "61787b296a9e31377fc1ef120f075f739003fbb32752e1046bfd33be76d46f7c",
+   "staffSave": "8d0168c99501fb8facb22ad15a36ab0d14efb398bb4d51d31308d11ee04c15b9",
+   "mask": "754dd6d7a1b3e763ee7ba4c6aecd316a5c4b5d6e537894abbaff29c7f9013f4a",
+   "masked": "a9f36f0ba8c9a31d9d01f9deafd3cad5dc4f55a4ce53163a22f7cb240d789d50",
+   "safeStore": "e5eb0f9645032112e25e7281bba2a5fcc75b352c8ac947820da60750d5557682",
+   "settingsGet": "0d029aa86fb44a374564ef86ebe1022b25a5e27b00e9dda3f89f994f9fea6162",
+   "settingsPut": "f34ab79a9a0a724e9d92f4dd47e383ae568befdbdbd99823fc100a88be788593",
+   "publishStatus": "6f5459c633d2a66cd34fedc3e1992765f3d885af043db4cc40058792d25878df",
+   "publishNow": "805a2815e0cda960154f1dab169b86d3aa9ff4f96e5f550fb821125db36b8b2d",
+   "snapshot": "1ec4a20c02779c5840016a5d119daf6cf75906008f53c6e52c7c713e40c044a5",
+   "changeOwnerPassword": "1061824cb2f3a6daa3af3b0b010234d6d9ad1747b08551d585483116858caaf9",
+   "bootstrap": "1e2b735af271ba8d6905b71cc1b83c0f6e6af6419bea8ad1e59f87993a94aaa2",
+   "preview": "f22fdeab659133a526d644ef708ac3b3c3343dae83fe005666d8976832c8dd5a",
+   "helpList": "aa56127940d33ba264eb2f52cfaf4d1a8a4ab32216fd3a8d431608420b3d1016",
+   "helpCreate": "24c6c7b1c99ad22454363fca8a4936e9faaacb34c8caa4a582f999f5f626f78e",
+   "helpUpdate": "ff077d64baf662f706f6b0b7f9155fe2130b93ba16c9910a9a6ea49ac8dc1a6a",
+   "helpAccess": "6e14c9fe9f2f3819facc0d4fed19cb2dae2ed1e601a6ae6623dab6e51a620448",
+   "helpAttachmentGet": "57cacbb155a91fbd48ec04b9c4fbd7af96e85c0cd236fd95dd934d2733b2e096",
+   "helpAttachmentPost": "155775c7b5d82c29c500fccfb807b49795fd21666074e1c4695fd732b2ae7274",
+   "emailPreview": "c527a0fa1df0c33e8415696bca585122090d0dc6c3c142a110611df52e434cdc",
+   "emailTest": "00605241a7ed0039ac54e094bbcc128100b724a5e0b34faeb2c8dbe8f772bbd8"
+  },
+  "almachaab-app/src/Api/AiApi.php": {
+   "providers": "009af47087ab7fa05ddd19aec4345c2e74c7324e9d05cf89940e7df2c5ee0f13",
+   "config": "0ce0bded7638b8766d5db0e71b45c384aff24c5fa79f3f10aee392e825dded4b",
+   "masked": "a305d632f7000601adb1696612663ae49412000e0f538da5ac9abe5ce9208180",
+   "get": "5e1b5647c4862fb58ac078254f7e413341d136dbc16a8528690787e1fb2c4ef7",
+   "put": "9f3dba90f886f6aa597fc3c2dde2b516927f7995f0368ef9b838345aef72c0b7",
+   "post": "a4b21e4a4bf64236178ec97e443152a9a83f3d823e817713c5dd57b4f59e38f9",
+   "cleanFiles": "3d3d92586090be19ba542714fa4152be39d9859fba8833f088bf7069346eaee9",
+   "kind": "ae5d2f91be9161202239aebd821c84fc765281415d6a206dc71b87708e8831ab",
+   "call": "e0f4a3d3ff09715d0b59dc62c4add4ff0b8ed60ada45e322dd5a486fe4f4412e",
+   "request": "0458cfe0f61ecc81d7b33ec69772dda96fa28d42f7f6b5d220c68bb806fa23a4",
+   "parse": "3ef82b2ebcb927e06efe1b3f6f8683933e106c6234e04389e4fb65022c0a06b3",
+   "apply": "433561c8bff74428a7f9fccfcfc1cfa4ff7cea93548df8ca4cc1bc2b0b7c79bb",
+   "applyOne": "5594cc8e2a660b5b7ba241978107423706c014640dc49ef8eac3f63ab3f70139"
+  },
+  "almachaab-app/src/Api/CmsApi.php": {
+   "keyPermission": "975dfa090e9435323db41f003e9e6b45bcbb6a2003bc1960d495356ba465c03a",
+   "articleRow": "f94ca077097b0f1c3b7f7025eb3515060f23132759627acad10f470fa5833a52",
+   "get": "cdc64fdcd4e66529a19df4c46235464412bdee3f5aa7df830a12211f3953fcb5",
+   "create": "bc8918539e606726292ead663271792b60fa15ba69eb9e40665c49804f8ac226",
+   "applyArticle": "f4c8359e3c15bddc008076aed1a6d8e16fc0b92317d2a6b5a049018721f9ddf2",
+   "applyMenuItem": "a376086e6664e50dc01351ee73bef8a1c0e9f36377537e87e64ec7b7ea56a6ce",
+   "put": "8f420a168d4c770ff00a9ce58f10e424f878cc1c0afbf424429054871bbb37c5",
+   "contentGet": "5ae6685156ed84392cc7f48b23b687c884996e5672a75f2664704989a5c68e93",
+   "contentPut": "b7ac8d8ac838b8bd303c08991928fdd54cf906853d124bdd1fba7316abc6aeaa",
+   "menuGet": "f24053acf6e3637264deea1b629f0105f69dd5ed06d4fb9e7efb5e3c9797bb1e",
+   "menuChecks": "310ce54df255234f65b7e0e1415ef5beeea7b422374a692264f5d988402dc721",
+   "menuPost": "cf362197ddae8d5b424c3eed51dc5f29e3fd9d81f7a3cb3c4d66206ba1be4e4c",
+   "menuPatch": "349155ec017d27c9ea2416792ab6ad9797e9d0f9b0c4b56b5bc29a9daf3a5f52",
+   "menuDelete": "9daf07855fa9aebc0f9c7e15327d70294f0fe64fcdb6781ffea1a23e76603b5f",
+   "articlesGet": "937e95748fe78638613f8b30027aadc7ba0c5d80a0d582d6d6ce495140bb8a8a",
+   "articlesPost": "85f9c3a8619f353b70e6b490ee7857b3bb3f97fb247115f7602b80a190e05452",
+   "articlePut": "6ea229e9e0e14ff3d17a14cc448549f01a1f5ca31693693a15a6c7033ea6512a",
+   "articleDelete": "6bb3ae393f2d2dc51c36cea5762007f16002551fde449e6959df7023e430b722",
+   "mediaGet": "20fe11cd748a5b0d7609d26bb2490d38b241e3556ac6c5a0a17abf8b3e74f0fd",
+   "mediaPatch": "389a42841e357825787e266aa6424911d71c61ea68ebe9dea06a50c5790665b6",
+   "upload": "0d0331e03953030795969b7bacfc3a81ee5ab69f69a32b4322f8171063aa512f"
+  },
+  "almachaab-app/src/Api/CustomerApi.php": {
+   "turnstile": "d9757d8e44c1532dbb45ecd0c3a6e6d16528bb8a0683bc7aff5ae96bea3b0fef",
+   "str": "4e4edadeae594b7bf0cd71406669cacb0e391a141bcbc85cf97b082bbaf08844",
+   "login": "bb89df82fbf8d8be34ec1500657128a494d2e0e3e3f4f40f3320a3c787374d99",
+   "register": "4a642604f130689340b4b61caf176bd12fccf8f18926c0d8f4a938616db227ad",
+   "logout": "9b558be6be08e42a0584bb94312ddf6f56459aa569cae259e85e3c9e078f68ac",
+   "user": "083317e2e3bad72bdd98714729cb58f80fe9432d9d0491e9e264026781dd9a49",
+   "orders": "a2b15f1e9b29948be376ffadca3b4c306386fcfef3a1c0e55cbe4c024ee7f167",
+   "loyalty": "f1826340db285391715afb95ec3e1f1e99ea581711a61384c1970f5733b943cf",
+   "redeem": "78f3335226707a92cd56d9c24a2b738151e1987c348ea0e1ebf901c6dd57d88f",
+   "pushGet": "ff6779687e85d33485399654a383edc83b6ad87d83ccc98736941d61dd2f7154",
+   "pushPost": "a0c6dda05d39694580bc71467d8d8a6dc8e68f9bbe431280e3987ac62d0be8fd",
+   "pushDelete": "ed63840ffcbff7b7baf2264556966e2ac1201426801f225b74152a7dd2e324c4"
+  },
+  "almachaab-app/src/Api/CustomersApi.php": {
+   "list": "da55643175780d1b14014789f3eca51cc766135a0d71c72fad50c86adabb74c7"
+  },
+  "almachaab-app/src/Api/LoyaltyApi.php": {
+   "reward": "96d12e8a7440a57281bb9bcfa9a7bef06a336a10d5e1273946807520c3ae346b",
+   "get": "cbab2be9b7273b74c78175170297c33b6a404f55abf9c8ca0773b8b50a4851ee",
+   "put": "0587412150d8936fa520690ff7ff28aa5e3288b2c4ce5015499082d3670a5414",
+   "post": "8a49363f84425b341169e666164c00e61f01d0372b363b824170f76dae72701b",
+   "winbackGet": "66956d99d6ea8cb7756b2c856e7aab2a98bdba1077e5616b859cf21bba4727e2",
+   "winbackPost": "b8af09438946b56ae1bd1bb887af499a3241bea6d35fbb43dd97624b95a4877b",
+   "cron": "3b8e260a690fd2d93268ecd8ce188df84ec2f304114daba230930ae133f72cdf"
+  },
+  "almachaab-app/src/Api/OrdersApi.php": {
+   "list": "d10957fe2e1f79a3830bf684fafc298613e264ad477ecc0036d3612d014e9ad0",
+   "patch": "997a1b9cd1228f022dc821519c000ee38e046fb778f442b239308fc93c9f802f",
+   "delete": "c32c58622e2aaef197558a72780a50616fbfc880a255f9add90d0241c571a5f3",
+   "dayStart": "4555de393244d9e1261e7405dacf865156bc7e3572be53ee3f019d03c9c6354f",
+   "overview": "361331e386635320cdae47e84d97cdb660ae02bb367d680ec6d5050c099071b2",
+   "kitchenShape": "9314c8b736444ca635a2d8538af94b0f46569e6b500a441549dfa89fd0cc4e3f",
+   "kitchenView": "5d39bd81a7b9639aa0887ddfc5b1446b8ed38b06caa81582b077ea321c6c24ed",
+   "kitchen": "c20d47ee433d06c6f8850a346c89b201769989aa8c4396c850d6c7f0a64ec024",
+   "kitchenViewPut": "8d115e52c833569c60980143a640a3f5ee25f63a514c1d00a9a7614f36b9213c",
+   "pushGet": "520236cdfc98b8c383c905218e7039364f0611f54f2d856de1e1dba3b2bae823",
+   "pushPost": "f9f79ece9130b2cf59c848627b8d2a833ea37658b4dee7b061861dde02e41ffb",
+   "upsertSub": "73d151fb3b912e657a841c84a4b9cbe9a993ceb030e545976cd3208dcc4f9a8f",
+   "pushDelete": "555715315b95b5f5b46b055a5ac6a7ba2d469ceb17df5e057747c76afdf85598",
+   "locRow": "301a71382bd413ae556ed9f9a3f6f320dc533d1f5f3292ac5468fec693e7e729",
+   "locInput": "4580d568bc2a598d4418c9a2b0a5ccc264594fe0f26ac84c776371e5b50c0b81",
+   "locationsGet": "e54d2973e3643ffa670b62dd2b7c4514f46d4ade4dbde8c1c47aeedd51922aa4",
+   "locationsPost": "9bda3d6a127a47a6a4d0c5bdaf5b5d4b5cea22f1ce558c95ec40143ff41a889f",
+   "locationsPut": "f74754a05827a8959e77424ffdcbe9c4b08dcba19950f93d2208875a22485692",
+   "locationsDelete": "f017fe3d6c00adbc8ddc8fb51f2695a40fc47ff22f65f24eeee2f2398b4df753"
+  },
+  "almachaab-app/src/Api/PublicApi.php": {
+   "hello": "29b90ad049d9063abfbc0c7cfb25c3c7dca59dfbaa00d19aefbccd26f67e2b99",
+   "health": "f6520e1e04d4a5e12a6ebd1ac1351842f7a56b66fd6747fb6046030f55b758a5",
+   "site": "a7e63912d1cb80340ca817b6b0c704149aa63b2e8cb99af4d11ff347786f1191",
+   "page": "88e744154aaacd2e49db25eecb633b76d0918e93e5662af8e69103b72e7caf6c",
+   "article": "9f33b1d7a8f85a905445a138b5fd9ac65a2c3bcc742fd837c0ce30f67398ee66",
+   "articleCards": "2cfa995b819dd8c9fba9b90d4d7ca3ae20fe77a81273d7965a7d2f48b029abb6",
+   "noStream": "247fe5446f7278b7243652980f59ff08eaaba55ea729fb18f548fa8e04c6f8c2",
+   "createOrder": "fdcbfb3b5d74d45a2ddcfa68cba4259bef3fae5e3a4a78e327a0e174b9a52e07",
+   "track": "1be82b5cf3b75cf506bc4d40cb6da973f6b81938ada342e8143289ecbb62a23b",
+   "file": "7d048b656e2ed41d091d63912fcc65ddbb31b785a3c6bdde3f1a09b2298bbdb4",
+   "recommendations": "9b6e7cd742c529d8955496758849d185744310102c44dc9b8a70d0834341a500",
+   "paymentsConfig": "a7676314dbe7aa1ee07f70c1b6220943b5cf81fe0c05ff2a8efece5c8910773b",
+   "socialConfig": "90c3aae70b31cb1eb9b10d92ca825b36c8ddf0b12eed0bc345bf2b3f92c08ff9",
+   "me": "407f673fb73ab9a2a8b9f366bdfcfc2e82cfdbef7d9fac12df8a246fe5e33f9f"
+  }
+ },
+ "unassigned": {
+  "node": [],
+  "php": []
+ }
+}

@@ -526,6 +526,13 @@
       "when": 1793059233138,
       "tag": "0076_delivery_operations",
       "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "6",
+      "when": 1793132361423,
+      "tag": "0077_module_business_pricing",
+      "breakpoints": true
     }
   ]
 }

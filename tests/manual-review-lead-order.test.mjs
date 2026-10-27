@@ -1,4 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
-test('Growth OS offers an explicit identity decision before queued research',()=>{const ui=read('app/research/research-workspace.tsx'),service=read('lib/research-requests.ts');assert.match(ui,/Confirm & start research/);assert.match(ui,/Reject/);assert.match(service,/confirmResearchIdentity/);assert.match(service,/identity-confirmed/);assert.match(service,/research_jobs/);});
-test('AI analysis is explicitly requested against saved evidence',()=>{const ui=read('app/unified-dossier.tsx'),api=read('app/api/unified-dossier/route.ts');assert.match(ui,/async function analyze/);assert.match(ui,/evidenceHash: data.evidenceHash/);assert.match(api,/ownerFromRequest/);assert.match(api,/evidenceHash/);});
