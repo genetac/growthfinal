@@ -3752,3 +3752,14 @@ export const deliveryProjectGrants = sqliteTable('delivery_project_grants', {
   memberEmail:text('member_email').notNull(),capabilitiesJson:text('capabilities_json').notNull().default('[]'),expiresAt:text('expires_at'),
   updatedBy:text('updated_by').notNull(),updatedAt:text('updated_at').notNull(),
 },t=>[uniqueIndex('delivery_grant_member_idx').on(t.workspaceId,t.projectKey,t.memberEmail),index('delivery_grant_workspace_member_idx').on(t.workspaceId,t.memberEmail)]);
+/** Owner-set module price per business type (migration 0077). amount_cents NULL = custom quote. */
+export const moduleBusinessPrices = sqliteTable('module_business_prices', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),moduleId:text('module_id').notNull(),businessType:text('business_type').notNull(),
+  amountCents:integer('amount_cents'),currency:text('currency').notNull().default('EUR'),updatedBy:text('updated_by').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[uniqueIndex('module_business_price_idx').on(t.workspaceId,t.moduleId,t.businessType)]);
+/** Business type of a registered request: detected from the first page, then confirmed or changed by an operator (migration 0077). */
+export const intakeBusinessTypes = sqliteTable('intake_business_types', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),requestId:text('request_id').notNull(),
+  businessType:text('business_type').notNull(),detectedType:text('detected_type').notNull(),matched:text('matched').notNull().default(''),
+  confirmedBy:text('confirmed_by').notNull(),confirmedAt:text('confirmed_at').notNull(),
+},t=>[uniqueIndex('intake_business_type_request_idx').on(t.workspaceId,t.requestId)]);

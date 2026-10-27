@@ -192,6 +192,21 @@
         }
       ],
       "receipt": "tests/completed/generic-engagement-20261027200245576.json"
+    },
+    {
+      "id": "module-business-pricing",
+      "purpose": "Each catalogue module is priced per business type (fit, custom quote, owner override) and the business type is detected from the first page and confirmed by an operator.",
+      "status": "active",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-business-pricing/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-business-pricing/boundaries.test.mjs"
+        }
+      ]
     }
   ]
 }

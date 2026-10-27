@@ -1,9 +1,10 @@
 'use client';
 import {useEffect,useMemo,useState,type ChangeEvent} from 'react';
 import {backboneModules} from '@/lib/client-backbone';
+import {ModulePricingView} from './module-pricing-view';
 import {kitConnectorLayers,kitClosure,kitBacklog,compareKitTree,detectKitRuntime,splitPhpMethods,sha256Hex,kitCompareSkips,type KitConnectorManifest,type KitManifestConnector,type KitComparison,type KitTreeFile} from '@/lib/kit-connectors';
 
-type Tab='map'|'package'|'sync'|'backlog';
+type Tab='modules'|'map'|'package'|'sync'|'backlog';
 type PhpState='present'|'limited'|'missing';
 const W=172,H=52,GX=38,GY=16,X0=8,Y0=30;
 const TEXT=/\.(tsx?|mts|mjs|css|php)$/i, MAX_FILES=4000, MAX_BYTES=2_000_000;
@@ -18,7 +19,7 @@ function runtimeState(c:KitManifestConnector,runtime:'node'|'php'):[PhpState,str
 export function KitConnectors(){
  const [manifest,setManifest]=useState<KitConnectorManifest|null>(null);
  const [failed,setFailed]=useState('');
- const [tab,setTab]=useState<Tab>('map');
+ const [tab,setTab]=useState<Tab>('modules');
  const [selected,setSelected]=useState('pickup');
  const [picked,setPicked]=useState<Set<string>>(()=>new Set(['site','menu','pickup']));
  const [codeOnly,setCodeOnly]=useState(false);
@@ -26,9 +27,10 @@ export function KitConnectors(){
  if(failed)return <section className="kc-page"><div className="cui-message error" role="alert">{failed}</div></section>;
  if(!manifest)return <section className="kc-page"><p className="kc-muted" role="status">Loading the Broader kit connector map…</p></section>;
  return <section className="kc-page" aria-labelledby="kc-title">
-  <header className="kc-heading"><div><p className="ml-eyebrow">BROADER KIT · CONNECTORS<b>NEW</b></p><h1 id="kc-title">Every module as its own connector.</h1>
-   <p>The rc.{manifest.generatedFrom.release.split('rc.')[1]} Node and PHP kits split into {manifest.connectors.length} connectors, measured from their real imports and class references. Use it to see what a client’s selection actually ships, what blocks separate delivery, and which connectors a fix in the original project touches.</p></div>
-   <nav className="kc-tabs" aria-label="Connector views">{([['map','Map'],['package','Package for a client'],['sync','Bring in changes'],['backlog','Decoupling backlog']] as [Tab,string][]).map(([id,label])=><button key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</nav></header>
+  <header className="kc-heading"><div><p className="ml-eyebrow">MODULE MAP<b>NEW</b></p><h1 id="kc-title">Every module, priced per business, built from connectors.</h1>
+   <p>The rc.{manifest.generatedFrom.release.split('rc.')[1]} Node and PHP kits split into {manifest.connectors.length} connectors, measured from their real imports and class references. Choose a business type to see each of the 61 catalogue modules at its price for that type, then follow a module to the connectors that build it, what a client’s selection actually ships, and what still blocks separate delivery.</p></div>
+   <nav className="kc-tabs" aria-label="Connector views">{([['modules','Modules & prices'],['map','Connectors'],['package','Package for a client'],['sync','Bring in changes'],['backlog','Decoupling backlog']] as [Tab,string][]).map(([id,label])=><button key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</nav></header>
+  {tab==='modules'&&<ModulePricingView manifest={manifest} onOpenConnector={id=>{setSelected(id);setTab('map');}}/>}
   {tab==='map'&&<MapView manifest={manifest} selected={selected} onSelect={setSelected}/>}
   {tab==='package'&&<PackageView manifest={manifest} picked={picked} setPicked={setPicked} codeOnly={codeOnly} setCodeOnly={setCodeOnly}/>}
   {tab==='sync'&&<SyncView manifest={manifest} onOpen={id=>{setSelected(id);setTab('map');}}/>}

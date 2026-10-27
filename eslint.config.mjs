@@ -22,6 +22,7 @@ const eslintConfig = defineConfig([
     "client-runtime-adapters/overlays/**",
     // The engagement preview compiles against an installed Node kit.
     "presentation-demos/engagement-preview/**",
+    "presentation-demos/module-map-preview/**",
   ]),
   {
     files: [

@@ -43,6 +43,7 @@
     "**/supabase/functions/**",
     "client-runtime-adapters/overlays",
     "presentation-demos/engagement-preview",
+    "presentation-demos/module-map-preview",
     "tests/client-runtime"
   ]
 }

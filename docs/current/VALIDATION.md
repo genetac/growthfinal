@@ -272,3 +272,16 @@ Live API checks against its SQLite database:
 - `awardForOrder` €31.40: 31 points, credited once under the order-id key.
 
 Screenshots covered the loyalty, customers, win-back and /mano views. Getspace/Render kits are byte-identical to the committed adapter 3 files. Not covered: the PHP runtime, a hosted deployment, real push delivery, Windows.
+
+## Module map pricing per business type — 27 October 2026
+
+New pair `module-business-pricing`: 6/6 (detection in LT/EN, fit/custom-quote/override pricing, loyalty scope from kit presets, input bounds, empty/oversized detection input, no invented amounts). Migration 0077 was generated with drizzle-kit, renumbered to follow 0076 (`prevId` chain intact) and applied locally after 0001–0076; schema conformance passes.
+
+Against the local dev server (loopback mode, Google Fonts stubbed and not committed), with a session cookie and same-origin header:
+- set loyalty/fitness €790, persisted across reload; crm/health custom quote, then reset to the module price;
+- invalid module, type, amount, request and operation were each rejected;
+- offers activated locally and three first-page requests registered; detected fitness, beauty and trades from Lithuanian categories;
+- confirm and change saved with actor and time, detected value retained;
+- Playwright on `/admin?view=connectors` at 1500px and 390px: price save notice, recommended filter, phone layout.
+
+Not covered: hosted D1, restricted-member denial against a real team, per-type prices in the public cart/quotes (not wired).

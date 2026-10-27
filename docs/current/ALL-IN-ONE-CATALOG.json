@@ -6550,7 +6550,7 @@
       "outcome": "Recognize eligible repeat customers using sustainable reward rules.",
       "acceptance": "Test eligibility, reversals, expiry and agreed reward costs.",
       "bestFor": [
-        "restaurant"
+        "all"
       ],
       "requires": [],
       "providers": [],
@@ -6560,7 +6560,7 @@
       "sourcePaths": [],
       "needs": [
         "A sustainable reward policy",
-        "Other-industry adapters require scoping"
+        "Node client: any business type (adapter 4); PHP: restaurant orders only"
       ],
       "delivery": "client-kit"
     },

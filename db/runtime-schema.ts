@@ -1823,6 +1823,28 @@ CREATE TABLE IF NOT EXISTS delivery_projects (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS delivery_project_workspace_key_idx ON delivery_projects (workspace_id,project_key);
+CREATE TABLE IF NOT EXISTS intake_business_types (
+  id text PRIMARY KEY NOT NULL,
+  workspace_id text NOT NULL,
+  request_id text NOT NULL,
+  business_type text NOT NULL,
+  detected_type text NOT NULL,
+  matched text DEFAULT '' NOT NULL,
+  confirmed_by text NOT NULL,
+  confirmed_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS intake_business_type_request_idx ON intake_business_types (workspace_id,request_id);
+CREATE TABLE IF NOT EXISTS module_business_prices (
+  id text PRIMARY KEY NOT NULL,
+  workspace_id text NOT NULL,
+  module_id text NOT NULL,
+  business_type text NOT NULL,
+  amount_cents integer,
+  currency text DEFAULT 'EUR' NOT NULL,
+  updated_by text NOT NULL,
+  updated_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS module_business_price_idx ON module_business_prices (workspace_id,module_id,business_type);
 
 `
   .replace(/\s+/g, " ")
