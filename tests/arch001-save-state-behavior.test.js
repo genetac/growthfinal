@@ -289,11 +289,15 @@ function latestPersisted(data) {
     // cloudSyncApplyingPullV84 is set AFTER cloudInvokeV84 resolves, so the
     // deterministic observation window must open inside the pull's try block:
     // defer getReusableMemoryV78, which the pull awaits after the flag is set.
-    let releaseMemory;
+    let releaseMemory, reachedGate;
     const memoryGate = new Promise((res) => { releaseMemory = res; });
+    // Signal when the pull is actually parked at the gate (flag set), instead
+    // of assuming a fixed sleep is long enough; under load it was not.
+    const atGate = new Promise((res) => { reachedGate = res; });
     const originalGetMemory = t.context.getReusableMemoryV78;
     t.context.getReusableMemoryV78 = async (...a) => {
       const value = await originalGetMemory(...a);
+      reachedGate();
       await memoryGate;
       return value;
     };
@@ -313,7 +317,7 @@ function latestPersisted(data) {
     t.context.scheduleAutomaticGeoAiOptimizationSyncV83 = () => {};
     t.context.syncAutomaticClientReviewJobsV81 = async () => {};
     const pull = t.context.pullCloudVaultV84();
-    await new Promise((r) => hostSetTimeout(r, 5));
+    await atGate;
     assert.equal(t.spies.v84.length, 0, 'no V84 scheduling before pull resolves');
     // Concurrent save DURING the pull window (flag set, pull pending on the memory gate):
     // the V84 layer gate must suppress scheduling.
