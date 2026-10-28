@@ -117,9 +117,14 @@ CREATE TABLE IF NOT EXISTS eng_redemptions (
   hold_id TEXT REFERENCES eng_holds(id),
   reference TEXT,
   requested_by TEXT NOT NULL, approved_by TEXT,
+  approval_id TEXT,                  -- set when the cost needed a second look first
+  note TEXT,
   at TEXT NOT NULL, settled_at TEXT,
   UNIQUE (account_id, key)
 );
+CREATE UNIQUE INDEX IF NOT EXISTS eng_redemptions_reference ON eng_redemptions(reference) WHERE reference IS NOT NULL;
+CREATE INDEX IF NOT EXISTS eng_redemptions_reward ON eng_redemptions(reward_id, state);
+CREATE INDEX IF NOT EXISTS eng_redemptions_approval ON eng_redemptions(approval_id);
 
 CREATE TABLE IF NOT EXISTS eng_approvals (
   id TEXT PRIMARY KEY,

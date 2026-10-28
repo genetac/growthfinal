@@ -89,13 +89,17 @@ export function migrateLegacyLoyalty(engine: SqliteEngagement, legacy: DatabaseS
   }
 
   const insRedemption = db.prepare(`INSERT INTO eng_redemptions (id, tenant_id, account_id, reward_id, cost, state, key, hold_id, reference, requested_by, approved_by, at, settled_at)
-    VALUES (?,?,?,?,?, 'fulfilled', ?, NULL, ?, 'legacy-import', NULL, ?, ?) ON CONFLICT(id) DO NOTHING`);
+    VALUES (?,?,?,?,?, ?, ?, NULL, ?, 'legacy-import', NULL, ?, ?) ON CONFLICT(id) DO NOTHING`);
   for (const r of legacy.prepare('SELECT * FROM "RewardRedemption"').all() as Row[]) {
     const acct = accountOfProfile.get(String(r.profileId));
     const rewardRow = db.prepare('SELECT id FROM eng_rewards WHERE id = ?').get(`legacy-${r.rewardId}`);
     if (!acct || !rewardRow) continue;
     const created = iso(r.createdAt, opts.now);
-    const res = insRedemption.run(`legacy-${r.id}`, engine.tenant, acct, `legacy-${r.rewardId}`, Number(r.pointsSpent), `legacy:redemption:${r.id}`, String(r.code), created, r.status === 'used' ? iso(r.usedAt, created) : created);
+    // The points were spent when the voucher was issued, so an unused voucher is `held` without a hold:
+    // staff can still mark it used, and nothing is deducted twice.
+    const state = r.status === 'used' ? 'fulfilled' : r.status === 'issued' ? 'held' : 'lapsed';
+    const settled = state === 'held' ? null : r.status === 'used' ? iso(r.usedAt, created) : created;
+    const res = insRedemption.run(`legacy-${r.id}`, engine.tenant, acct, `legacy-${r.rewardId}`, Number(r.pointsSpent), state, `legacy:redemption:${r.id}`, String(r.code), created, settled);
     report.redemptionsCopied += Number(res.changes);
     if (r.status === 'issued') report.vouchersOutstanding++;
   }

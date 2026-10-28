@@ -3,16 +3,16 @@
 // member are decided one after the other, never on the same stale view.
 
 import type { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
+import { SCHEMA_SQL } from './schema-sql.ts';
 import {
-  EngagementError, accountEvent, adjustmentKey, decide as decideApproval, decideCommand, eventsFor, evaluate, liabilityReport, lookupsFor, openAccount,
-  pseudonymToken, requestApproval, requirementFor, retentionPlan,
+  EngagementError, accountEvent, checkRedeem, move, voucherCode, adjustmentKey, decide as decideApproval, decideCommand, eventsFor, evaluate, liabilityReport, lookupsFor, openAccount,
+  pseudonymToken, requestApproval, requirementFor, retentionPlan, validateRewardSeed,
   type Account, type Activity, type ApprovalRequest, type ApprovalRole, type ApprovalSettings, type ApprovalSubject, type Command, type Decision,
-  type DecisionRefusal, type EarnRule, type Entry, type Hold, type LiabilityReport, type Lot, type ProgramConfig, type ProgramPolicy,
+  type DecisionRefusal, type EarnRule, type Redemption, type RedeemRefusal, type Refusal, type Reward, type Entry, type Hold, type LiabilityReport, type Lot, type ProgramConfig, type ProgramPolicy,
 } from '../../packages/engagement-core/src/index.ts';
 
-export const schemaSql = () => readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
+export const schemaSql = () => SCHEMA_SQL;
 
 type Row = Record<string, unknown>;
 const num = (v: unknown) => Number(v);
@@ -226,6 +226,7 @@ export class SqliteEngagement {
       if (!r.ok) return r;
       this.saveApproval(r.request);
       let decision: Decision | null = null;
+      if (r.request.subject === 'redemption' && r.request.state !== 'pending') this.settleRedemptionApproval(r.request, input.now);
       if (r.request.state === 'approved' && r.request.subject === 'adjustment' && r.request.accountId) {
         decision = this.runInside(r.request.accountId, { type: 'adjust', key: adjustmentKey(r.request), amount: r.request.amount, approvalId: r.request.id, note: r.request.reason, actor: r.request.requestedBy }, input.now);
       }
@@ -236,6 +237,188 @@ export class SqliteEngagement {
   /** Solo-mode approvals decided by the requester in the period: the operator's weekly digest. */
   soloDigest(from: string, to: string): ApprovalRequest[] {
     return (this.db.prepare("SELECT * FROM eng_approvals WHERE tenant_id = ? AND mode = 'solo' AND state = 'approved' AND decided_by = requested_by AND decided_at >= ? AND decided_at < ?").all(this.tenant, from, to) as Row[]).map((r) => this.toApproval(r));
+  }
+
+  // -------------------------------------------------------------------------
+  // Rewards and redemptions. The price always comes from the reward row; a voucher is a
+  // hold on the member's value that turns into a spend when staff use the code, and returns
+  // to the member by itself if the code is never used.
+
+  /** Mirror a catalogue entry (the kit keeps its own reward list) so redemptions can refer to it. */
+  upsertReward(programId: string, r: { key: string; name: string; cost: number; status: 'draft' | 'active' | 'paused' | 'retired'; stock?: number | null; perMemberLimit?: number | null; availableFrom?: string | null; availableUntil?: string | null; approvalAbove?: number | null; fulfilment?: Reward['fulfilment']; restricted?: boolean; cashValue?: boolean; luckBased?: boolean }): Reward {
+    return this.tx(() => {
+      this.config(programId); // unknown program fails here
+      const bad = validateRewardSeed(r).map((m) => `${m.path}: ${m.message}`);
+      if (bad.length) throw new EngagementError('invalid_reward', bad.join('; '));
+      const id = `rw:${programId}:${r.key}`;
+      this.db.prepare(`INSERT INTO eng_rewards (id, tenant_id, program_id, key, name, cost, stock, per_member_limit, available_from, available_until, status, fulfilment, approval_above)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+        ON CONFLICT(program_id, key) DO UPDATE SET name = excluded.name, cost = excluded.cost, stock = excluded.stock, per_member_limit = excluded.per_member_limit,
+          available_from = excluded.available_from, available_until = excluded.available_until, status = excluded.status, fulfilment = excluded.fulfilment, approval_above = excluded.approval_above`)
+        .run(id, this.tenant, programId, r.key, r.name, r.cost, r.stock ?? null, r.perMemberLimit ?? null, r.availableFrom ?? null, r.availableUntil ?? null, r.status, r.fulfilment ?? 'code', r.approvalAbove ?? null);
+      return this.rewardByKey(programId, r.key)!;
+    });
+  }
+
+  private toReward(r: Row): Reward {
+    return {
+      id: String(r.id), programId: String(r.program_id), name: String(r.name), cost: num(r.cost), stock: r.stock === null ? null : num(r.stock),
+      perMemberLimit: r.per_member_limit === null ? null : num(r.per_member_limit), availableFrom: str(r.available_from), availableUntil: str(r.available_until),
+      status: r.status as Reward['status'], fulfilment: r.fulfilment as Reward['fulfilment'], approvalAbove: r.approval_above === null ? null : num(r.approval_above),
+      restricted: num(r.restricted) === 1, cashValue: num(r.cash_value) === 1, luckBased: num(r.luck_based) === 1,
+    };
+  }
+
+  rewardByKey(programId: string, key: string): Reward | undefined {
+    const r = this.db.prepare('SELECT * FROM eng_rewards WHERE program_id = ? AND key = ? AND tenant_id = ?').get(programId, key, this.tenant) as Row | undefined;
+    return r ? this.toReward(r) : undefined;
+  }
+
+  private toRedemption(r: Row): Redemption & { approvalId: string | null; note: string | null } {
+    return {
+      id: String(r.id), accountId: String(r.account_id), rewardId: String(r.reward_id), cost: num(r.cost), state: r.state as Redemption['state'], key: String(r.key),
+      holdId: str(r.hold_id), reference: str(r.reference), requestedBy: String(r.requested_by), approvedBy: str(r.approved_by), at: String(r.at), settledAt: str(r.settled_at),
+      approvalId: str(r.approval_id), note: str(r.note),
+    };
+  }
+
+  redemptionsOf(accountId: string) {
+    return (this.db.prepare('SELECT * FROM eng_redemptions WHERE account_id = ? ORDER BY at DESC, rowid DESC').all(accountId) as Row[]).map((r) => this.toRedemption(r));
+  }
+
+  redemptionByCode(code: string) {
+    const r = this.db.prepare('SELECT * FROM eng_redemptions WHERE reference = ?').get(code) as Row | undefined;
+    return r ? this.toRedemption(r) : undefined;
+  }
+
+  /**
+   * Redeem a reward. Returns a voucher in state `held` (value set aside for `voucherMinutes`),
+   * or `awaiting_approval` when the cost is above the program's limit. A repeated key returns
+   * the same redemption.
+   */
+  redeem(input: { accountId: string; rewardKey: string; key: string; by: string; now: string; clientPrice?: number; voucherMinutes?: number; codePrefix?: string; random?: () => number }):
+    { ok: true; redemption: Redemption & { approvalId: string | null }; approval?: ApprovalRequest; replayed: boolean; clientPriceIgnored: boolean } | { ok: false; refusal: RedeemRefusal | Refusal | 'unknown_reward' | 'key_conflict' } {
+    return this.tx(() => {
+      const acct = this.db.prepare('SELECT * FROM eng_accounts WHERE id = ? AND tenant_id = ?').get(input.accountId, this.tenant) as Row | undefined;
+      if (!acct) throw new Error(`no account ${input.accountId}`);
+      const programId = String(acct.program_id);
+      const reward = this.rewardByKey(programId, input.rewardKey);
+      if (!reward) return { ok: false as const, refusal: 'unknown_reward' as const };
+      const prior = this.db.prepare('SELECT * FROM eng_redemptions WHERE account_id = ? AND key = ?').get(input.accountId, input.key) as Row | undefined;
+      if (prior) {
+        const p = this.toRedemption(prior);
+        return p.rewardId === reward.id ? { ok: true as const, redemption: p, replayed: true, clientPriceIgnored: false } : { ok: false as const, refusal: 'key_conflict' as const };
+      }
+      const config = this.config(programId);
+      const live = "('requested','awaiting_approval','held','fulfilled')";
+      const memberCount = num((this.db.prepare(`SELECT COUNT(*) AS c FROM eng_redemptions WHERE account_id = ? AND reward_id = ? AND state IN ${live}`).get(input.accountId, reward.id) as Row).c);
+      const committed = num((this.db.prepare(`SELECT COUNT(*) AS c FROM eng_redemptions WHERE reward_id = ? AND state IN ${live}`).get(reward.id) as Row).c);
+      const check = checkRedeem({ reward, programId, now: input.now, memberCount, committed, clientPrice: input.clientPrice, programApprovalAbove: config.approvals.redemptionApprovalAbove });
+      if (!check.ok) return { ok: false as const, refusal: check.refusal! };
+      const id = randomUUID();
+      const base = { id, accountId: input.accountId, rewardId: reward.id, cost: check.cost, key: input.key, requestedBy: input.by, at: input.now };
+      if (check.needsApproval) {
+        // The reward must be affordable now; the hold is placed once someone approves.
+        const a = toAccount(acct);
+        if (a.balance - a.held < check.cost) return { ok: false as const, refusal: 'insufficient_value' as const };
+        const approval = requestApproval({ id: randomUUID(), subject: 'redemption', accountId: input.accountId, amount: check.cost, reason: `Redeem ${reward.name}`, requestedBy: input.by, now: input.now, settings: config.approvals });
+        this.saveApproval(approval);
+        this.db.prepare(`INSERT INTO eng_redemptions (id, tenant_id, account_id, reward_id, cost, state, key, hold_id, reference, requested_by, approved_by, approval_id, note, at, settled_at)
+          VALUES (?,?,?,?,?,'awaiting_approval',?,NULL,NULL,?,NULL,?,NULL,?,NULL)`).run(id, this.tenant, input.accountId, reward.id, check.cost, input.key, input.by, approval.id, input.now);
+        return { ok: true as const, redemption: { ...this.toRedemption(this.db.prepare('SELECT * FROM eng_redemptions WHERE id = ?').get(id) as Row) }, approval, replayed: false, clientPriceIgnored: check.clientPriceIgnored };
+      }
+      const placed = this.placeHold(base, input);
+      if (!placed.ok) return { ok: false as const, refusal: placed.refusal };
+      return { ok: true as const, redemption: placed.redemption, replayed: false, clientPriceIgnored: check.clientPriceIgnored };
+    });
+  }
+
+  private placeHold(base: { id: string; accountId: string; rewardId: string; cost: number; key: string; requestedBy: string; at: string }, o: { now: string; voucherMinutes?: number; codePrefix?: string; random?: () => number }, approval?: { id: string; by: string }) {
+    const d = this.runInside(base.accountId, { type: 'hold', key: `redeem:${base.key}`, amount: base.cost, minutes: o.voucherMinutes }, o.now);
+    if (d.outcome === 'refused') return { ok: false as const, refusal: d.refusal! };
+    const hold = d.holds[0];
+    let code = voucherCode(o.codePrefix ?? 'RWD', o.random);
+    for (let i = 0; i < 20 && this.db.prepare('SELECT 1 FROM eng_redemptions WHERE reference = ?').get(code); i++) code = voucherCode(o.codePrefix ?? 'RWD', o.random);
+    this.db.prepare(`INSERT INTO eng_redemptions (id, tenant_id, account_id, reward_id, cost, state, key, hold_id, reference, requested_by, approved_by, approval_id, note, at, settled_at)
+      VALUES (?,?,?,?,?,'held',?,?,?,?,?,?,NULL,?,NULL) ON CONFLICT(id) DO UPDATE SET state = 'held', hold_id = excluded.hold_id, reference = excluded.reference, approved_by = excluded.approved_by`)
+      .run(base.id, this.tenant, base.accountId, base.rewardId, base.cost, base.key, hold.id, code, base.requestedBy, approval?.by ?? null, approval?.id ?? null, base.at);
+    return { ok: true as const, redemption: this.toRedemption(this.db.prepare('SELECT * FROM eng_redemptions WHERE id = ?').get(base.id) as Row) };
+  }
+
+  /** An approval for a redemption was decided: place the hold, or cancel the request. */
+  private settleRedemptionApproval(req: ApprovalRequest, now: string) {
+    const row = this.db.prepare('SELECT * FROM eng_redemptions WHERE approval_id = ?').get(req.id) as Row | undefined;
+    if (!row || row.state !== 'awaiting_approval') return;
+    const red = this.toRedemption(row);
+    if (req.state !== 'approved') { this.setRedemption(red, 'cancelled', now, 'approval declined'); return; }
+    const placed = this.placeHold({ ...red }, { now }, { id: req.id, by: req.decidedBy ?? 'unknown' });
+    if (!placed.ok) this.setRedemption(red, 'cancelled', now, `could not place hold: ${placed.refusal}`);
+  }
+
+  private setRedemption(r: Redemption, to: Redemption['state'], now: string, note?: string) {
+    const next = move(r, to, now);
+    this.db.prepare('UPDATE eng_redemptions SET state = ?, settled_at = ?, note = COALESCE(?, note) WHERE id = ?').run(next.state, next.settledAt, note ?? null, r.id);
+  }
+
+  /** Staff use a voucher code: the held value becomes a spend. Vouchers issued before the migration have no hold and are only marked used. */
+  useVoucher(code: string, input: { by: string; now: string }): { ok: true; redemption: Redemption } | { ok: false; refusal: 'unknown_code' | 'already_used' | 'expired' | 'not_usable' } {
+    return this.tx(() => {
+      const r = this.redemptionByCode(code.trim().toUpperCase());
+      if (!r) return { ok: false as const, refusal: 'unknown_code' as const };
+      if (r.state === 'fulfilled') return { ok: false as const, refusal: 'already_used' as const };
+      if (r.state !== 'held') return { ok: false as const, refusal: r.state === 'lapsed' ? 'expired' as const : 'not_usable' as const };
+      if (r.holdId) {
+        const d = this.runInside(r.accountId, { type: 'capture', holdId: r.holdId, key: `spend:${r.id}`, sourceType: 'redemption', sourceId: r.id, actor: input.by }, input.now);
+        if (d.outcome === 'refused') {
+          if (d.refusal === 'hold_expired' || d.refusal === 'hold_not_open') { this.runInside(r.accountId, { type: 'lapse' }, input.now); this.setRedemption(r, 'lapsed', input.now, 'voucher expired'); return { ok: false as const, refusal: 'expired' as const }; }
+          return { ok: false as const, refusal: 'not_usable' as const };
+        }
+      }
+      this.setRedemption(r, 'fulfilled', input.now);
+      return { ok: true as const, redemption: this.redemptionByCode(r.reference!)! };
+    });
+  }
+
+  /** Give the value back before the voucher is used. */
+  cancelRedemption(id: string, input: { by: string; now: string }): boolean {
+    return this.tx(() => {
+      const row = this.db.prepare('SELECT * FROM eng_redemptions WHERE id = ?').get(id) as Row | undefined;
+      if (!row) return false;
+      const r = this.toRedemption(row);
+      if (r.state !== 'held' && r.state !== 'awaiting_approval' && r.state !== 'requested') return false;
+      if (r.holdId) this.runInside(r.accountId, { type: 'release', holdId: r.holdId }, input.now);
+      this.setRedemption(r, 'cancelled', input.now, `cancelled by ${input.by}`);
+      return true;
+    });
+  }
+
+  /** A used voucher turns out to be wrong: put the value back as a new lot. */
+  reverseRedemption(id: string, input: { by: string; now: string }): boolean {
+    return this.tx(() => {
+      const row = this.db.prepare('SELECT * FROM eng_redemptions WHERE id = ?').get(id) as Row | undefined;
+      if (!row) return false;
+      const r = this.toRedemption(row);
+      const spend = this.db.prepare('SELECT id FROM eng_entries WHERE account_id = ? AND key = ?').get(r.accountId, `spend:${r.id}`) as Row | undefined;
+      if (r.state !== 'fulfilled' || !spend) return false;
+      const d = this.runInside(r.accountId, { type: 'undo', key: `undo:${r.id}`, targetId: String(spend.id), note: `voucher reversed by ${input.by}`, actor: input.by }, input.now);
+      if (d.outcome === 'refused') return false;
+      this.setRedemption(r, 'reversed', input.now);
+      return true;
+    });
+  }
+
+  /** Vouchers nobody used: release the value (the ledger lapses the hold) and mark the redemption. Run from the reconcile job. */
+  lapseRedemptions(now: string): number {
+    const due = this.db.prepare("SELECT DISTINCT account_id FROM eng_holds WHERE state = 'held' AND expires_at <= ? AND tenant_id = ?").all(now, this.tenant) as Row[];
+    let n = 0;
+    for (const a of due) {
+      this.tx(() => {
+        this.runInside(String(a.account_id), { type: 'lapse' }, now);
+        const rows = this.db.prepare("SELECT r.* FROM eng_redemptions r JOIN eng_holds h ON h.id = r.hold_id WHERE r.account_id = ? AND r.state = 'held' AND h.state = 'lapsed'").all(String(a.account_id)) as Row[];
+        for (const row of rows) { this.setRedemption(this.toRedemption(row), 'lapsed', now, 'voucher expired'); n++; }
+      });
+    }
+    return n;
   }
 
   // -------------------------------------------------------------------------

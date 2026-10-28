@@ -57,6 +57,18 @@ export interface ProgramConfig {
   referral: ReferralPolicy | null;
 }
 
+/** Problems with one reward: price, and the things no reward may be (cash, alcohol and tobacco, a draw, a donation). */
+export function validateRewardSeed(r: Pick<RewardSeed, 'key' | 'cost'> & Partial<RewardSeed>): { path: string; message: string }[] {
+  const e: { path: string; message: string }[] = [];
+  if (!KEY.test(r.key)) e.push({ path: 'key', message: 'invalid' });
+  if (!Number.isSafeInteger(r.cost) || r.cost < 1) e.push({ path: 'cost', message: 'whole number ≥ 1' });
+  if (r.fulfilment === 'donation') e.push({ path: 'fulfilment', message: 'donation is not allowed: points have no cash value' });
+  if (r.cashValue) e.push({ path: 'cashValue', message: 'rewards cannot be redeemed for cash' });
+  if (r.restricted) e.push({ path: 'restricted', message: 'alcohol, tobacco and other restricted products can never be rewards' });
+  if (r.luckBased) e.push({ path: 'luckBased', message: 'random prizes and draws are not allowed' });
+  return e;
+}
+
 export function validateApprovals(a: ApprovalSettings | undefined): string[] {
   const e: string[] = [];
   if (!a) return ['missing'];
@@ -138,13 +150,9 @@ export function validateProgram(c: ProgramConfig): string[] {
   if (c.rewards.length > LIMITS.rewards) at('rewards', `at most ${LIMITS.rewards}`);
   const rk = new Set<string>();
   c.rewards.forEach((r, i) => {
-    if (!KEY.test(r.key) || rk.has(r.key)) at(`rewards[${i}].key`, 'invalid or duplicate');
+    if (rk.has(r.key)) at(`rewards[${i}].key`, 'duplicate');
     rk.add(r.key);
-    if (!Number.isSafeInteger(r.cost) || r.cost < 1) at(`rewards[${i}].cost`, 'whole number ≥ 1');
-    if (r.fulfilment === 'donation') at(`rewards[${i}].fulfilment`, 'donation is not allowed: points have no cash value');
-    if (r.cashValue) at(`rewards[${i}].cashValue`, 'rewards cannot be redeemed for cash');
-    if (r.restricted) at(`rewards[${i}].restricted`, 'alcohol, tobacco and other restricted products can never be rewards');
-    if (r.luckBased) at(`rewards[${i}].luckBased`, 'random prizes and draws are not allowed');
+    for (const m of validateRewardSeed(r)) at(`rewards[${i}].${m.path}`, m.message);
   });
   if (c.referral) {
     if (c.referral.referrerAward < 0 || c.referral.refereeAward < 0) at('referral', 'awards cannot be negative');
