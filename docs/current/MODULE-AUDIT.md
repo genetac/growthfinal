@@ -1919,7 +1919,7 @@ ID: `crm` · Partly in Broader kit · Completion requires the selected scope and
 - **conditional · Data sync & business intelligence:** If another CRM must remain synchronized or authoritative. A local sales pipeline does not include arbitrary two-way vendor synchronization.
 - **conditional · Email campaigns & automation:** If consented nurture campaigns are requested. Contact storage and follow-up notes do not authorize campaign sending.
 
-**Runtime boundary:** Node limited; PHP limited. Customer accounts: Password accounts, customer sessions and own-order history. Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation. Customer accounts: Password accounts, customer sessions and own-order history. Dormant-customer follow-up: Same loyalty/push restriction; marketing email is blocked.
+**Runtime boundary:** Node limited; PHP limited. Customer accounts: Password accounts, customer sessions and own-order history. Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is off until the owner switches it on: consent checked at send time, one-click unsubscribe, suppression list, dry run and approval. Not yet tried against a real mail provider. Customer accounts: Password accounts, customer sessions and own-order history. Dormant-customer follow-up: Same loyalty/push restriction; marketing email works as in Node, off until the owner switches it on.
 
 **Acceptance cases — defined, not claimed executed**
 
@@ -1960,7 +1960,7 @@ ID: `crm` · Partly in Broader kit · Completion requires the selected scope and
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
 - php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `f3b29768974b7ba929cf252f5372b5d4a50422e180949fe8c969f5fe4406ea7c`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `1a3b8b988d4d361104d7cf5ee845449f633817ef8ef4a4f75d77adc2dc637e14`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `95c16def82d255b2d0e8729ba58cc71ec40006f9093f7b66c0384f9d6c169643`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -2550,7 +2550,7 @@ ID: `transactional-email` · In Broader kit · Completion requires the selected 
 - node kit `src/lib/client-outbox.ts` · SHA-256 `b712d1733b0910d28a63e9085c47cf85cbd0bce8b727178125d38ce80109789e`
 - php kit `almachaab-app/src/Mail.php` · SHA-256 `a547ce70079a35ed6398680e1ebf3d5bde6bca6f1282f0b6c7c27e57e3c10d0c`
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
-- php kit `almachaab-app/src/Smtp.php` · SHA-256 `6be6c91f2a943e2762ba05262fe6cd2c3888725b7c6cada52cae070fa8079b03`
+- php kit `almachaab-app/src/Smtp.php` · SHA-256 `feb813b75f43cf4a67f9e77629fee9b584a0b18235c53288103d1d9afe953e66`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -2636,7 +2636,7 @@ ID: `email-marketing` · Partly in Broader kit · Completion requires the select
 - **conditional · Unified CRM & sales pipeline:** If audience/contact data needs a new sales pipeline or import beyond the current record store. A basic contact record may already be supplied by Core; do not charge it again.
 - **conditional · Segmentation & retention workflows:** Only for additional segments/rules beyond the two agreed marketing journeys. The same rule or journey must not be billed twice under two module names.
 
-**Runtime boundary:** Node limited; PHP limited. Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation. Dormant-customer follow-up: Same loyalty/push restriction; marketing email is blocked.
+**Runtime boundary:** Node limited; PHP limited. Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is off until the owner switches it on: consent checked at send time, one-click unsubscribe, suppression list, dry run and approval. Not yet tried against a real mail provider. Dormant-customer follow-up: Same loyalty/push restriction; marketing email works as in Node, off until the owner switches it on.
 
 **Acceptance cases — defined, not claimed executed**
 
@@ -2672,7 +2672,7 @@ ID: `email-marketing` · Partly in Broader kit · Completion requires the select
 - node kit `src/lib/customers.ts` · SHA-256 `31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb`
 - node kit `src/app/api/admin/crm/winback/route.ts` · SHA-256 `05d2b9937bef52cb6c0176d22f0f8eaee2d5f18db891b357d8675f283df97fd7`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `1a3b8b988d4d361104d7cf5ee845449f633817ef8ef4a4f75d77adc2dc637e14`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `95c16def82d255b2d0e8729ba58cc71ec40006f9093f7b66c0384f9d6c169643`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -4333,7 +4333,7 @@ ID: `pickup-delivery` · Partly in Broader kit · Completion requires the select
 - php kit `almachaab-app/src/Api/OrdersApi.php` · SHA-256 `d7f99a389babf8600b7e376104ac1d395b75de8ff91104e78ab971c639037954`
 - php kit `almachaab-app/src/Mail.php` · SHA-256 `a547ce70079a35ed6398680e1ebf3d5bde6bca6f1282f0b6c7c27e57e3c10d0c`
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
-- php kit `almachaab-app/src/Smtp.php` · SHA-256 `6be6c91f2a943e2762ba05262fe6cd2c3888725b7c6cada52cae070fa8079b03`
+- php kit `almachaab-app/src/Smtp.php` · SHA-256 `feb813b75f43cf4a67f9e77629fee9b584a0b18235c53288103d1d9afe953e66`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -5389,8 +5389,8 @@ ID: `loyalty` · In Broader kit · Completion requires the selected scope and ev
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
 - `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
-- node kit `src/lib/loyalty.ts` · SHA-256 `be12a11d5b3e072b9d92bb51ce61d0b09afc991895480807b7d294591fe98205`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `1a3b8b988d4d361104d7cf5ee845449f633817ef8ef4a4f75d77adc2dc637e14`
+- node kit `src/lib/loyalty.ts` · SHA-256 `0ef07b5d3376c7f5e4248091bd5b28dc6c63f921b1a365f4b475410177caf906`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `95c16def82d255b2d0e8729ba58cc71ec40006f9093f7b66c0384f9d6c169643`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -6414,7 +6414,7 @@ ID: `customer-retention` · Partly in Broader kit · Completion requires the sel
 - **conditional · SMS campaigns & reminders:** Only if SMS is a selected channel. Destination, template, opt-out and provider charges require separate acceptance.
 - **required · Unified CRM & sales pipeline:** If the selected workflow has no compatible existing foundation for this dependency. Already included work or an approved existing system can satisfy this prerequisite.
 
-**Runtime boundary:** Node limited; PHP limited. Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation. Loyalty and rewards: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required. Browser push: Owner/customer subscriptions and VAPID delivery. Dormant-customer follow-up: Same loyalty/push restriction; marketing email is blocked. Loyalty and rewards: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required. Browser push: Owner/customer subscriptions and VAPID delivery.
+**Runtime boundary:** Node limited; PHP limited. Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is off until the owner switches it on: consent checked at send time, one-click unsubscribe, suppression list, dry run and approval. Not yet tried against a real mail provider. Loyalty and rewards: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required. Browser push: Owner/customer subscriptions and VAPID delivery. Dormant-customer follow-up: Same loyalty/push restriction; marketing email works as in Node, off until the owner switches it on. Loyalty and rewards: Points/stamps, reward redemption and order-linked award deduplication; pilot configuration required. Browser push: Owner/customer subscriptions and VAPID delivery.
 
 **Acceptance cases — defined, not claimed executed**
 
@@ -6447,15 +6447,15 @@ ID: `customer-retention` · Partly in Broader kit · Completion requires the sel
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/push.ts` · SHA-256 `5d1ae697fe3557569475f4298da9adc8f43f8cbdf45ffc98bb41c3bc227b6355`
 - node kit `src/lib/client-outbox.ts` · SHA-256 `b712d1733b0910d28a63e9085c47cf85cbd0bce8b727178125d38ce80109789e`
-- node kit `src/lib/loyalty.ts` · SHA-256 `be12a11d5b3e072b9d92bb51ce61d0b09afc991895480807b7d294591fe98205`
+- node kit `src/lib/loyalty.ts` · SHA-256 `0ef07b5d3376c7f5e4248091bd5b28dc6c63f921b1a365f4b475410177caf906`
 - node kit `src/lib/crm.ts` · SHA-256 `996bc4fdf33cd640408b08d9b6f546a51d55adfdde0f5c18a0eb25e7c46f36b2`
 - node kit `src/lib/customers.ts` · SHA-256 `31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb`
 - node kit `src/app/api/admin/crm/winback/route.ts` · SHA-256 `05d2b9937bef52cb6c0176d22f0f8eaee2d5f18db891b357d8675f283df97fd7`
 - php kit `almachaab-app/src/Push.php` · SHA-256 `34b1f15bd847c60be50b4551406bf9c8e448b7ccdd9c40ab0f566c929c59cec1`
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `1a3b8b988d4d361104d7cf5ee845449f633817ef8ef4a4f75d77adc2dc637e14`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `95c16def82d255b2d0e8729ba58cc71ec40006f9093f7b66c0384f9d6c169643`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `1a3b8b988d4d361104d7cf5ee845449f633817ef8ef4a4f75d77adc2dc637e14`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `95c16def82d255b2d0e8729ba58cc71ec40006f9093f7b66c0384f9d6c169643`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -7134,7 +7134,7 @@ ID: `consent` · Partly in Broader kit · Completion requires the selected scope
 - **conditional · SMS campaigns & reminders:** Only if SMS preferences and opt-out are part of the scope. Country/provider support must be confirmed.
 - **conditional · Data sync & business intelligence:** If choices/deletion must propagate into an additional external system. The named system needs an accepted mapping, retry and failure owner.
 
-**Runtime boundary:** Node limited; PHP limited. Customer accounts: Password accounts, customer sessions and own-order history. Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is explicitly blocked pending consent/unsubscribe implementation. Customer accounts: Password accounts, customer sessions and own-order history. Dormant-customer follow-up: Same loyalty/push restriction; marketing email is blocked.
+**Runtime boundary:** Node limited; PHP limited. Customer accounts: Password accounts, customer sessions and own-order history. Dormant-customer follow-up: Loyalty pilot gate; push workflow exists. Marketing email is off until the owner switches it on: consent checked at send time, one-click unsubscribe, suppression list, dry run and approval. Not yet tried against a real mail provider. Customer accounts: Password accounts, customer sessions and own-order history. Dormant-customer follow-up: Same loyalty/push restriction; marketing email works as in Node, off until the owner switches it on.
 
 **Acceptance cases — defined, not claimed executed**
 
@@ -7173,7 +7173,7 @@ ID: `consent` · Partly in Broader kit · Completion requires the selected scope
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
 - php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `f3b29768974b7ba929cf252f5372b5d4a50422e180949fe8c969f5fe4406ea7c`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `1a3b8b988d4d361104d7cf5ee845449f633817ef8ef4a4f75d77adc2dc637e14`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `95c16def82d255b2d0e8729ba58cc71ec40006f9093f7b66c0384f9d6c169643`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 

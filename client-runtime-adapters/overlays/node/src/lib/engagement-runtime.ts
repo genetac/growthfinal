@@ -13,6 +13,7 @@ import { db } from "./db";
 import { getSetting, setSetting } from "./settings";
 import { SqliteEngagement } from "./engagement/adapters/sqlite/store";
 import { ContactStore } from "./engagement/adapters/sqlite/contacts";
+import { CampaignStore } from "./engagement/adapters/sqlite/campaigns";
 import { migrateLegacyLoyalty, type MigrationReport } from "./engagement/adapters/sqlite/legacy-migration";
 import {
   approvalsFromEuro, blueprintFor, rateFromDecimal, validateProgram,
@@ -66,11 +67,59 @@ export async function desiredPrograms(): Promise<{ points: ProgramConfig; stamps
     points.enrolment.termsVersion = TERMS_VERSION;
   }
   if (!find("stamps")) {
-    stamps.rewards = [{ key: "full-card", name: "Full stamp card", cost: Math.max(1, cfg.stampGoal), stock: null, perMemberLimit: null, fulfilment: "counter", approvalAbove: null }];
+    stamps.rewards = [{ key: "full-card", name: DEFAULT_STAMP_REWARD, cost: Math.max(1, cfg.stampGoal), stock: null, perMemberLimit: null, fulfilment: "counter", approvalAbove: null }];
     stamps.approvals = approvalsFromEuro(stamps, { mode: stamps.approvals.mode });
     stamps.enrolment.termsVersion = TERMS_VERSION;
   }
+  // The business's own wording for the full-card reward wins over the imported or default name; the price does not change.
+  const own = (await rewardWording()).stampRewardName;
+  if (own) stamps.rewards = stamps.rewards.map((r) => (r.key === "full-card" ? { ...r, name: own } : r));
   return { points, stamps };
+}
+
+// --------------------------------------------------------------------------------------
+// Reward wording. Names come from the signed program file (suggested by business type in Growth OS) or the kit's
+// defaults, and the owner or staff can rename them here. Every name passes the same check: no alcohol, tobacco,
+// cash or prize draws.
+
+export const DEFAULT_STAMP_REWARD = "Dovana už pilną kortelę";
+const NEVER_REWARD_WORDS = ["grynieji", "grynaisiais", "pinigai", "pinigų", "cash", "loterija", "loterijos", "lottery", "burtai", "traukimas", "raffle", "jackpot", "kokteilis", "cocktail", "kaljanas"];
+export interface RewardWording { stampRewardName: string | null; by: string | null; at: string | null }
+export async function rewardWording(): Promise<RewardWording> {
+  return { stampRewardName: null, by: null, at: null, ...((await getSetting<Partial<RewardWording>>("engagement:wording")) || {}) };
+}
+/** Why a reward name cannot be used, or null. */
+export async function rewardNameProblem(name: string): Promise<string | null> {
+  const n = name.trim();
+  if (n.length < 2 || n.length > 80) return "Prizo pavadinimas turi būti 2–80 simbolių.";
+  const rs = await restrictedSettings();
+  if (looksRestricted(n, "", { ...rs, keywords: [...rs.keywords, ...NEVER_REWARD_WORDS] })) return "Alkoholis, tabakas, pinigai ir loterijos negali būti prizais.";
+  return null;
+}
+export async function setStampRewardName(name: string | null, by: string) {
+  if (name !== null) { const bad = await rewardNameProblem(name); if (bad) throw new Error(bad); }
+  await setSetting("engagement:wording", { stampRewardName: name === null ? null : name.trim(), by, at: new Date().toISOString() });
+  await refreshPrograms();
+}
+
+/**
+ * Rewards in the imported program file become entries of the kit's own reward catalogue (id cfg-<key>), so members see
+ * them and staff can rename them. A later file updates a reward only if nobody changed it here since the last import.
+ */
+async function syncImportedRewards(points: ProgramConfig) {
+  const imported = await getSetting<{ programs?: ProgramConfig[] }>("engagement:config");
+  if (!imported?.programs?.some((p) => p.key === "points")) return;
+  const seen = (await getSetting<Record<string, { name: string; cost: number }>>("engagement:imported-rewards")) || {};
+  const next: Record<string, { name: string; cost: number }> = { ...seen };
+  for (const r of points.rewards) {
+    const id = `cfg-${r.key}`;
+    if (await rewardNameProblem(r.name)) continue;
+    const row = await db.reward.findUnique({ where: { id } });
+    if (!row) await db.reward.create({ data: { id, name: r.name, description: "", pointsCost: r.cost, active: true, sortOrder: await db.reward.count() } });
+    else if (seen[r.key] && row.name === seen[r.key].name && row.pointsCost === seen[r.key].cost) await db.reward.update({ where: { id }, data: { name: r.name, pointsCost: r.cost } });
+    next[r.key] = { name: r.name, cost: r.cost };
+  }
+  await setSetting("engagement:imported-rewards", next);
 }
 
 /** regularCount / atRiskDays / lapsedDays: from the imported blueprint when there is one, otherwise the restaurant defaults. */
@@ -79,7 +128,7 @@ export async function segmentThresholds() {
   return imported?.segments ?? blueprintFor("restaurant").segments;
 }
 
-type Runtime = { engine: SqliteEngagement; contacts: ContactStore; ready: Promise<void> };
+type Runtime = { engine: SqliteEngagement; contacts: ContactStore; campaigns: CampaignStore; ready: Promise<void> };
 const g = globalThis as unknown as { __engagement?: Runtime };
 
 /** The open store, before first-boot work has finished. Only the boot itself may use this. */
@@ -88,7 +137,7 @@ function open(): Runtime {
     const engine = new SqliteEngagement(openSqlite(engagementDbFile()), process.env.GROWTH_OS_BUSINESS_ID || "kit");
     engine.migrate();
     const contacts = new ContactStore(engine);
-    g.__engagement = { engine, contacts, ready: Promise.resolve() };
+    g.__engagement = { engine, contacts, campaigns: new CampaignStore(engine, contacts), ready: Promise.resolve() };
     g.__engagement.ready = bootConfigFile(engine).then(() => syncPrograms(engine)).then(() => bootMigration(engine, contacts));
   }
   return g.__engagement;
@@ -119,6 +168,7 @@ async function syncPrograms(engine: SqliteEngagement) {
     // Rewards that are part of the program itself (the full stamp card) live in the ledger's catalogue.
     for (const r of cfg.rewards) engine.upsertReward(id, { key: r.key, name: r.name, cost: r.cost, status: cfg.status === "active" ? "active" : "draft", stock: r.stock, perMemberLimit: r.perMemberLimit, approvalAbove: r.approvalAbove, fulfilment: r.fulfilment });
   }
+  await syncImportedRewards(want.points);
 }
 
 /** What the member page shows as the earning rate and the stamp goal: read from the running programs. */
@@ -126,7 +176,7 @@ export async function displayRates() {
   const { engine } = await runtime();
   const rate = engine.config(POINTS_PROGRAM).rules.find((r) => r.status === "active" && r.award.type === "rate");
   const card = engine.config(STAMPS_PROGRAM).rewards.find((r) => r.key === "full-card");
-  return { pointsPerEuro: rate && rate.award.type === "rate" ? (rate.award.amount * 100) / rate.award.perMinor : 0, stampGoal: card?.cost ?? 8 };
+  return { pointsPerEuro: rate && rate.award.type === "rate" ? (rate.award.amount * 100) / rate.award.perMinor : 0, stampGoal: card?.cost ?? 8, stampRewardName: card?.name ?? DEFAULT_STAMP_REWARD };
 }
 
 /** Re-read the owner's settings after they change (loyalty admin PUT, imported blueprint). */

@@ -76,8 +76,8 @@ catch (Throwable $e) { echo json_encode(['ok' => false, 'error' => $e->getMessag
   dispose(dir);
 });
 
-test('what the kit ships is the pinned engine: schema and vectors come from the vendored copy', () => {
-  const vendor = (f) => readFileSync(new URL(`../../../vendor/growth-engagement/${f}`, import.meta.url));
+test('what the kit ships comes from engagement/: schema and vectors are byte-for-byte those of the engine', () => {
+  const vendor = (f) => readFileSync(new URL(`../../../engagement/${f}`, import.meta.url));
   assert.deepEqual(readFileSync(join(engineDir, 'schema.sql')), vendor('adapters/sqlite/schema.sql'));
   assert.deepEqual(readFileSync(join(kit, 'local-test/vectors/policy-v1.json')), vendor('vectors/policy-v1.json'));
   assert.deepEqual(readFileSync(join(kit, 'local-test/vectors/ledger-v1.json')), vendor('vectors/ledger-v1.json'));

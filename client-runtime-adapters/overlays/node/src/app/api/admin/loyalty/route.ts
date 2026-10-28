@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { isAdmin, cmsActor } from "@/lib/auth";
 import { getLoyaltyConfig, setLoyaltyConfig, markRedemptionUsed } from "@/lib/loyalty";
-import { POINTS_PROGRAM, looksRestricted, restrictedSettings, runtime } from "@/lib/engagement-runtime";
+import { POINTS_PROGRAM, rewardNameProblem, runtime } from "@/lib/engagement-runtime";
 
 export const dynamic = "force-dynamic";
 
@@ -65,10 +65,8 @@ export async function POST(req: NextRequest) {
     const description = String(b.description || "").slice(0, 300);
     const active = b.active === undefined ? true : Boolean(b.active);
     // Alcohol and tobacco are never rewards, and points are never cash.
-    const rs = await restrictedSettings();
-    if (looksRestricted(name, "", rs) || looksRestricted(description, "", rs)) {
-      return NextResponse.json({ error: "Alkoholio ir tabako gaminiai negali būti prizais." }, { status: 400 });
-    }
+    const problem = (await rewardNameProblem(name)) ?? (description.trim().length >= 2 ? await rewardNameProblem(description.slice(0, 80)) : null);
+    if (problem) return NextResponse.json({ error: problem }, { status: 400 });
     const data = { name, pointsCost, description, active };
     const reward = id
       ? await db.reward.update({ where: { id }, data })

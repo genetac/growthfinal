@@ -5,6 +5,7 @@
  *   php ~/almachaab-app/cron.php winback [days]   (optional, when the loyalty pilot is on)
  *   php ~/almachaab-app/cron.php engagement-reconcile  (every 15 minutes, when loyalty is on)
  *   php ~/almachaab-app/cron.php retention             (monthly)
+ *   php ~/almachaab-app/cron.php campaigns             (hourly; does nothing while marketing e-mail is off)
  *   php ~/almachaab-app/cron.php check            — server readiness report
  *   ALMA_OWNER_PASSWORD=… php cron.php owner-password — set the /admin owner password (demo/containers)
  */
@@ -33,6 +34,9 @@ try {
             break;
         case 'engagement-reconcile':
             echo json_encode(Alma\Api\LoyaltyApi::reconcile(), JSON_UNESCAPED_UNICODE), "\n";
+            break;
+        case 'campaigns':
+            echo json_encode(Alma\MarketingEmail::sendDue(), JSON_UNESCAPED_UNICODE), "\n";
             break;
         case 'retention':
             echo json_encode(Alma\Api\LoyaltyApi::retention(), JSON_UNESCAPED_UNICODE), "\n";

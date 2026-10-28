@@ -183,6 +183,8 @@ $payload = function (int $version, string $bp = 'bp-1', int $perEuro = 2): array
     $points['rules'][0]['award'] = ['type' => 'rate', 'amount' => $perEuro, 'perMinor' => 100];
     $points['expiry'] = ['mode' => 'after_days', 'days' => 365];
     $stamps['rewards'][0]['cost'] = 4;
+    $stamps['rewards'][0]['name'] = 'Patiekalas dovanų už pilną kortelę';
+    $points['rewards'] = [['key' => 'hot-drink', 'name' => $version >= 2 ? 'Kava arba arbata dovanų' : 'Kava dovanų', 'cost' => 30, 'stock' => null, 'perMemberLimit' => null, 'fulfilment' => 'counter', 'approvalAbove' => null]];
     return ['schema' => 1, 'kind' => 'engagement-config', 'issuedAt' => '2026-10-28T09:00:00.000Z', 'source' => ['intakeId' => 'intake-1', 'blueprintId' => $bp, 'version' => $version], 'businessType' => 'restaurant',
         'programs' => [$points, $stamps], 'segments' => ['regularCount' => 3, 'atRiskDays' => 20, 'lapsedDays' => 40], 'restrictedKeywords' => ['arakas'], 'regulatedConfirmation' => null];
 };
@@ -201,7 +203,21 @@ same(Runtime::importConfig($env1, 'owner')['replay'], true, 'the same file again
 throws(fn() => Runtime::importConfig($sign($payload(1, 'bp-1', 3), $seed), 'owner'), '/not newer/', 'reused version');
 throws(fn() => Runtime::importConfig($sign($payload(2, 'someone-elses'), $seed), 'owner'), '/different business/', 'another business');
 Runtime::importConfig($sign($payload(2, 'bp-1', 2), $seed), 'owner');
-same(Runtime::displayRates(), ['pointsPerEuro' => 2, 'stampGoal' => 4], 'display rates follow the imported programs');
+same(Runtime::displayRates(), ['pointsPerEuro' => 2, 'stampGoal' => 4, 'stampRewardName' => 'Patiekalas dovanų už pilną kortelę'], 'display rates follow the imported programs');
+// reward wording: program-file rewards reach the kit catalogue; a later file renames only what nobody renamed here
+same(Db::value('SELECT name FROM Reward WHERE id = ?', ['cfg-hot-drink']), 'Kava arba arbata dovanų', 'version 2 renamed the reward the kit had not touched');
+Db::exec('UPDATE Reward SET name = ? WHERE id = ?', ['Mūsų kava', 'cfg-hot-drink']);
+Runtime::refreshPrograms();
+same(Db::value('SELECT name FROM Reward WHERE id = ?', ['cfg-hot-drink']), 'Mūsų kava', 'a name the staff chose is kept');
+Runtime::setStampRewardName('Nemokamas falafelis', 'staff1');
+same(Runtime::displayRates()['stampRewardName'], 'Nemokamas falafelis', 'own stamp reward name');
+same(Loyalty::memberView('u1')['stampRewardName'], 'Nemokamas falafelis', 'member page shows the own name');
+throws(fn() => Runtime::setStampRewardName('Taurė vyno', 'staff1'), '/Alkoholis/', 'alcohol name refused');
+throws(fn() => Runtime::setStampRewardName('10 € grynaisiais', 'staff1'), '/pinigai/', 'cash name refused');
+check(Runtime::rewardNameProblem('Loterijos bilietas') !== null, 'a draw is refused');
+Runtime::setStampRewardName(null, 'staff1');
+same(Runtime::displayRates()['stampRewardName'], 'Patiekalas dovanų už pilną kortelę', 'clearing the own name returns to the program file');
+$ok('reward wording: program-file rewards reach the catalogue; staff renames survive later files; no alcohol, cash or draws');
 $user('u6', 'carl2@example.lt', 'Carl2');
 Loyalty::enrolMember('u6', ['consent' => true, 'adultConfirmed' => true]);
 $order('o7', ['userId' => 'u6', 'customerName' => 'Carl2', 'email' => 'carl2@example.lt', 'total' => 5, 'itemsJson' => $lines(['m-food', 'x', 5, 1]), 'createdAt' => $ms('2026-04-01T12:00:00Z'), 'paidAt' => $ms('2026-04-01T12:05:00Z')]);

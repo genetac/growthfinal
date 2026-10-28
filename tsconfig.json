@@ -43,8 +43,8 @@
     "**/supabase/functions/**",
     "client-runtime-adapters/overlays",
     "tests/client-runtime",
-    "vendor/growth-engagement/adapters",
-    "vendor/growth-engagement/**/test",
-    "vendor/growth-engagement/scripts"
+    "engagement/adapters",
+    "engagement/**/test",
+    "engagement/scripts"
   ]
 }

@@ -71,6 +71,7 @@ interface LoyaltyData {
   needsReconfirm?: boolean;
   terms?: string;
   stampGoal: number;
+  stampRewardName?: string;
   pointsPerEuro: number;
   profile: { points: number; lifetimePoints: number; stamps: number; totalStamps: number; held?: number; stampCardReady?: boolean } | null;
   rewards: { id: string; name: string; description: string; pointsCost: number; affordable: boolean }[];
@@ -662,7 +663,7 @@ export function AccountClient({
                         ))}
                       </div>
                       <small>
-                        {(loyalty.profile?.stamps ?? 0)} / {loyalty.stampGoal} — užsakymas su stampu kiekvieną kartą
+                        {(loyalty.profile?.stamps ?? 0)} / {loyalty.stampGoal} — užsakymas su stampu kiekvieną kartą{loyalty.stampRewardName ? ` · už pilną kortelę: ${loyalty.stampRewardName}` : ""}
                       </small>
                     </div>
                   </div>

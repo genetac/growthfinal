@@ -5,7 +5,7 @@
  *
  *   php local-test/vectors.php [vectors-dir]
  *
- * The default directory is local-test/vectors, copied into the kit by the kit builder from vendor/growth-engagement/vectors.
+ * The default directory is local-test/vectors, copied into the kit by the kit builder from engagement/vectors.
  * Exit status 0 = every vector matches. Writes nothing.
  */
 declare(strict_types=1);

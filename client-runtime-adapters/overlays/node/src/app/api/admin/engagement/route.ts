@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { can, cmsActor, getSessionState } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, runtime } from "@/lib/engagement-runtime";
+import { DEFAULT_STAMP_REWARD, POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, rewardNameProblem, rewardWording, runtime, setStampRewardName } from "@/lib/engagement-runtime";
 import { contactForUser, enrolMember, markRedemptionUsed } from "@/lib/loyalty";
 import { eraseMember } from "@/lib/retention";
 import { ConfigImportError, importEngagementConfig, importedConfig } from "@/lib/engagement-config";
+import { MarketingError, contactStats, marketingSettings, sendCampaignBatch, setMarketingSettings } from "@/lib/marketing-email";
+import { segmentThresholds } from "@/lib/engagement-runtime";
 import type { ApprovalRole } from "@/lib/engagement/packages/engagement-core/src/index";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +16,8 @@ export const dynamic = "force-dynamic";
  *   GET                   → programs, approvals waiting, open vouchers, things needing a person, liability, contacts to review
  *   POST { action, ... }  → import-config · adjust · decide · use-voucher · cancel-voucher · enrol · erase · resolve-attention
  *                           · review-resolve · merge-plan · merge-request · merge · backfill-contacts
+ *                           · marketing-settings (owner) · campaign-create · campaign-dry-run · campaign-approve · campaign-send · campaign-cancel
+ *                           · stamp-reward-name · reward-wording (owner or staff: rename rewards; alcohol, tobacco, cash and draws are refused)
  * Everything is recorded with who did it. Nobody approves their own request.
  */
 
@@ -45,6 +49,13 @@ export async function GET() {
     contacts: contacts.list().length,
     config: await (async () => { const c = await importedConfig(); return c ? { source: "imported", version: c.source.version, businessType: c.businessType, payloadSha256: c.payloadSha256, importedAt: c.importedAt, importedBy: c.importedBy } : { source: "settings" }; })(),
     verificationKeyConfigured: Boolean((process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY || "").trim()),
+    marketing: { settings: await marketingSettings(), campaigns: (await runtime()).campaigns.list() },
+    wording: await (async () => {
+      const w = await rewardWording();
+      const card = engine.config(STAMPS_PROGRAM).rewards.find((r) => r.key === "full-card");
+      const catalog = await db.reward.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }], select: { id: true, name: true, description: true, pointsCost: true, active: true } });
+      return { stampRewardName: card?.name ?? DEFAULT_STAMP_REWARD, stampRewardOwnName: w.stampRewardName, changedBy: w.by, changedAt: w.at, rewards: catalog.map((r) => ({ ...r, source: r.id.startsWith("cfg-") ? "program file" : "kit" })) };
+    })(),
   });
 }
 
@@ -111,6 +122,45 @@ export async function POST(req: NextRequest) {
       const r = contacts.merge(String(b.survivorId), String(b.mergedId), { by: actor, now, approvalId: b.approvalId ? String(b.approvalId) : undefined });
       return r.ok ? NextResponse.json(r) : NextResponse.json(r, { status: 409 });
     }
+    if (action === "marketing-settings") {
+      const v = (b.value || {}) as Record<string, unknown>;
+      return NextResponse.json({ ok: true, settings: await setMarketingSettings({ enabled: typeof v.enabled === "boolean" ? v.enabled : undefined, senderName: typeof v.senderName === "string" ? v.senderName : undefined, postalAddress: typeof v.postalAddress === "string" ? v.postalAddress : undefined, perRun: v.perRun === undefined ? undefined : Number(v.perRun), perDay: v.perDay === undefined ? undefined : Number(v.perDay) }, actor, role) });
+    }
+    if (action === "campaign-create") {
+      const { campaigns } = await runtime();
+      return NextResponse.json({ ok: true, campaign: campaigns.create({ subject: String(b.subject || ""), body: String(b.body || ""), audience: String(b.audience || "all") as never, by: actor, now }) });
+    }
+    if (action === "campaign-dry-run") {
+      const { campaigns } = await runtime();
+      return NextResponse.json({ ok: true, ...campaigns.dryRun(String(b.id || ""), { stats: await contactStats(), thresholds: await segmentThresholds(), now }) });
+    }
+    if (action === "campaign-approve") {
+      const { campaigns } = await runtime();
+      const mode = engine.config(POINTS_PROGRAM).approvals.mode;
+      const r = campaigns.approve(String(b.id || ""), { by: actor, role, mode, now });
+      return r.ok ? NextResponse.json(r) : bad(r.refusal, 409);
+    }
+    if (action === "campaign-send") return NextResponse.json({ ok: true, ...(await sendCampaignBatch(String(b.id || ""), now)) });
+    if (action === "campaign-cancel") {
+      const { campaigns } = await runtime();
+      return NextResponse.json({ ok: campaigns.cancel(String(b.id || "")) });
+    }
+    if (action === "stamp-reward-name") {
+      const name = typeof b.name === "string" && b.name.trim() ? b.name : null;
+      await setStampRewardName(name, actor);
+      return NextResponse.json({ ok: true, stampRewardName: name });
+    }
+    if (action === "reward-wording") {
+      const id = String(b.rewardId || "");
+      const name = String(b.name || "").trim();
+      const description = typeof b.description === "string" ? b.description.trim().slice(0, 300) : undefined;
+      const problem = (await rewardNameProblem(name)) ?? (description && description.length >= 2 ? await rewardNameProblem(description.slice(0, 80)) : null);
+      if (problem) return bad(problem);
+      const row = await db.reward.findUnique({ where: { id } });
+      if (!row) return bad("Prizas nerastas.", 404);
+      const reward = await db.reward.update({ where: { id }, data: { name, ...(description !== undefined ? { description } : {}) } });
+      return NextResponse.json({ ok: true, reward: { id: reward.id, name: reward.name, description: reward.description }, by: actor });
+    }
     if (action === "backfill-contacts") return NextResponse.json({ ok: true, ...(await backfillContactsFromKit()) });
     if (action === "erase-user") {
       const userId = String(b.userId || "");
@@ -119,8 +169,8 @@ export async function POST(req: NextRequest) {
     }
   } catch (e) {
     if (e instanceof ConfigImportError) return NextResponse.json({ error: e.message, errors: e.errors }, { status: 422 });
+    if (e instanceof MarketingError) return bad(e.message, 409);
     return bad(e instanceof Error ? e.message : "Klaida.");
   }
-  void db;
   return bad("unknown-action");
 }

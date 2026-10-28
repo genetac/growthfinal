@@ -12,10 +12,11 @@ import { ensureWorkspaceIdentity } from './product-data';
 import { actorFromRequest, runtimeValue } from './runtime';
 import { suggestedIndustry } from './solution-catalog';
 import { engagementUnits, restrictionsFor, unitFit } from './engagement-units';
+import { WORDING_LOCALES, rewardWordingErrors, suggestRewards, type RewardWording, type WordingLocale } from './engagement-rewards';
 import {
   BUSINESS_TYPES, NO_BLUEPRINT_SECTORS, approvalsFromEuro, blueprintFor, keypairFromSeed, signEnvelope, validateConfigPayload, validateProgram, validateThresholds, FIXED_TERMS,
   type ApprovalSettings, type BusinessType, type EngagementConfigPayload, type ProgramConfig, type RegulatedConfirmation, type SegmentThresholds, type SignedEnvelope,
-} from '../vendor/growth-engagement/packages/engagement-core/src/index.ts';
+} from '../engagement/packages/engagement-core/src/index.ts';
 
 type Row = Record<string, unknown>;
 export class BlueprintError extends Error {
@@ -34,6 +35,13 @@ export interface BlueprintConfig {
   restrictedKeywords: string[];
   /** Euro limits the approval thresholds were converted from, kept so a rate change can be re-converted. */
   thresholds: { mode: ApprovalSettings['mode']; adjustEuro: number; redemptionEuro: number; coolOffHours: number };
+  /** Where the reward names came from: the business type (entered or detected), or an operator's edit. Older drafts have none. */
+  wording?: RewardWording;
+}
+
+/** Reward names and stamp-card wording for the type, in the business's language; recorded as coming from the business type. */
+function withSuggestedRewards(c: BlueprintConfig, locale: WordingLocale, by: string, at: string): BlueprintConfig {
+  return { ...c, programs: suggestRewards(c.programs, c.businessType, locale), wording: { source: 'business-type', businessType: c.businessType, locale, at, by } };
 }
 
 const NO_BLUEPRINT_PATTERNS: Record<(typeof NO_BLUEPRINT_SECTORS)[number], RegExp> = {
@@ -47,6 +55,7 @@ export function noBlueprintSector(category: string): (typeof NO_BLUEPRINT_SECTOR
 }
 
 const isType = (t: string): t is BusinessType => (BUSINESS_TYPES as readonly string[]).includes(t);
+const localeOf = (l: unknown): WordingLocale => (WORDING_LOCALES as readonly unknown[]).includes(l) ? (l as WordingLocale) : 'lt';
 
 /** The programs a type starts with. Health starts as one draft stamp program: nothing earns until an adviser has confirmed. */
 export function initialConfig(type: BusinessType, opts: { mode?: ApprovalSettings['mode']; adjustEuro?: number; redemptionEuro?: number; coolOffHours?: number } = {}): BlueprintConfig {
@@ -72,6 +81,7 @@ export function validateBlueprint(c: BlueprintConfig, regulated: RegulatedConfir
   for (const m of validateThresholds(c.segments ?? ({} as SegmentThresholds))) out.push(`segments: ${m}`);
   const t = c.thresholds;
   if (!t || !['team', 'solo'].includes(t.mode) || !(t.adjustEuro >= 0) || !(t.redemptionEuro > 0)) out.push('thresholds: mode, adjustEuro ≥ 0 and redemptionEuro > 0 are required');
+  for (const m of rewardWordingErrors(c.programs ?? [], c.restrictedKeywords ?? [])) out.push(m);
   if (c.restrictedKeywords.length > 100 || c.restrictedKeywords.some((k) => typeof k !== 'string' || k.trim().length < 2 || k.length > 40)) out.push('restrictedKeywords: up to 100 words of 2-40 characters');
   if (c.businessType === 'health') {
     if (!regulated || !regulated.confirmedBy?.trim() || !regulated.role?.trim() || !regulated.scope?.trim() || Number.isNaN(Date.parse(regulated.at))) out.push('regulatedConfirmation: a health program needs the adviser\'s written confirmation (who, role, when, scope)');
@@ -160,7 +170,7 @@ export async function engagementState(request: Request, intakeId: string) {
   };
 }
 
-export async function createDraft(request: Request, input: { intakeId: string; businessType?: string; mode?: ApprovalSettings['mode'] }) {
+export async function createDraft(request: Request, input: { intakeId: string; businessType?: string; mode?: ApprovalSettings['mode']; locale?: string }) {
   const { access, workspace, actor } = await context(request, 'operate');
   const intake = await intakeFor(workspace.id, access, input.intakeId);
   const sector = noBlueprintSector(intake.category);
@@ -171,8 +181,8 @@ export async function createDraft(request: Request, input: { intakeId: string; b
   if (open) throw new BlueprintError('This request already has an open draft. Edit it or approve it first.', 409);
   const last = await sql('SELECT MAX(version) AS v FROM engagement_blueprints WHERE workspace_id=? AND intake_id=?', workspace.id, intake.id).first<Row>();
   const version = Number(last?.v ?? 0) + 1;
-  const config = initialConfig(type, { mode: input.mode });
   const id = uid(), at = now();
+  const config = withSuggestedRewards(initialConfig(type, { mode: input.mode }), localeOf(input.locale), actor, at);
   await sql(`INSERT INTO engagement_blueprints (id, workspace_id, intake_id, business_type, type_confirmed, version, revision, config_json, status, created_by, created_at, updated_by, updated_at)
     VALUES (?,?,?,?,0,?,1,?,'draft',?,?,?,?)`).bind(id, workspace.id, intake.id, type, version, JSON.stringify(config), actor, at, actor, at).run();
   await audit(workspace.id, intake.businessId, actor, 'engagement.blueprint.created', { blueprint: id, intake: intake.id, version, businessType: type, changes: diffSummary(null, config) });
@@ -185,6 +195,8 @@ export interface SaveInput {
   mode?: ApprovalSettings['mode']; adjustEuro?: number; redemptionEuro?: number; coolOffHours?: number;
   programs?: ProgramConfig[]; segments?: SegmentThresholds; restrictedKeywords?: string[];
   regulatedConfirmation?: RegulatedConfirmation | null;
+  /** Replace the reward names with the business type's suggestions (optionally in another language). */
+  suggestRewards?: boolean; locale?: string;
 }
 
 /** Edit an open draft. Every save is validated; invalid input is rejected with paths and nothing is stored. */
@@ -200,10 +212,15 @@ export async function saveDraft(request: Request, input: SaveInput) {
   if (input.businessType && input.businessType !== cur.businessType) {
     if (!isType(input.businessType)) throw new BlueprintError('Unknown business type.', 400);
     // A different type starts from that type's blueprint; the operator's earlier edits to programs do not carry over.
-    config = initialConfig(input.businessType, config.thresholds);
+    config = withSuggestedRewards(initialConfig(input.businessType, config.thresholds), localeOf(input.locale ?? cur.config.wording?.locale), actor, now());
     type = input.businessType;
   }
-  if (input.programs) config.programs = input.programs.map((p) => ({ ...p, businessType: config.businessType }));
+  if (input.programs) {
+    const before = JSON.stringify(config.programs.map((p) => p.rewards));
+    config.programs = input.programs.map((p) => ({ ...p, businessType: config.businessType }));
+    if (JSON.stringify(config.programs.map((p) => p.rewards)) !== before) config.wording = { source: 'edited', businessType: config.businessType, locale: localeOf(input.locale ?? config.wording?.locale), at: now(), by: actor };
+  }
+  if (input.suggestRewards) config = withSuggestedRewards(config, localeOf(input.locale ?? config.wording?.locale), actor, now());
   if (input.segments) config.segments = input.segments;
   if (input.restrictedKeywords) config.restrictedKeywords = input.restrictedKeywords.map((k) => String(k).trim().toLowerCase());
   const t = config.thresholds;
@@ -218,7 +235,7 @@ export async function saveDraft(request: Request, input: SaveInput) {
   if (input.redemptionEuro !== undefined) t.redemptionEuro = input.redemptionEuro;
   if (input.coolOffHours !== undefined) t.coolOffHours = input.coolOffHours;
   else if (input.mode) t.coolOffHours = input.mode === 'solo' ? Math.max(24, t.coolOffHours) : 0;
-  if (input.mode || input.adjustEuro !== undefined || input.redemptionEuro !== undefined || input.coolOffHours !== undefined || input.businessType || input.programs) {
+  if (input.mode || input.adjustEuro !== undefined || input.redemptionEuro !== undefined || input.coolOffHours !== undefined || input.businessType || input.programs || input.suggestRewards) {
     // Approval limits are always derived from the euro limits and the program's earn rate.
     config.programs = config.programs.map((p) => ({ ...p, approvals: approvalsFromEuro(p, t) }));
   }

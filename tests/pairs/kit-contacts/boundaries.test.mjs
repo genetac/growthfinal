@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { assertAll } from '../../helpers/vendor-engine.mjs';
+import { assertAll } from '../../helpers/engine.mjs';
 
 test('an ambiguous match is never merged; two funded accounts cannot merge without an approval made for exactly that pair', () => {
   assertAll(assert, 'ambiguous order is never merged|matching: user first|two funded accounts need an approved transfer|solo mode needs the operator|merge: consent follows', 5);

@@ -91,7 +91,7 @@ export function createShim(databaseFile, seedSql) {
   const db = {
     user: table('User'), order: table('Order'), reward: table('Reward'), rewardRedemption: table('RewardRedemption'),
     pushSubscription: table('PushSubscription'), loyaltyProfile: table('LoyaltyProfile'), loyaltyTransaction: table('LoyaltyTransaction'),
-    category: table('Category'), menuItem, setting,
+    category: table('Category'), menuItem, setting, settings: table('Settings'),
     $disconnect: async () => {},
   };
   return { db, sql };

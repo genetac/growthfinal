@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "reward-wording",
+  "status": "completed",
+  "completedAt": "2026-10-28T12:22:14.025Z",
+  "sourceBaseCommit": "a8fff76a0bb762b0e176ff2108db71c4d10327a0",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/reward-wording/behavior.test.mjs tests/pairs/reward-wording/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "582deed6af0efa622137cc6ea2085246e11c3d653d384a4d77ecb098b6f8df1a",
+  "testFiles": [
+    {
+      "path": "tests/pairs/reward-wording/behavior.test.mjs",
+      "sha256": "93da7d1135a3b2d99e5ba40186ece3d97d1df1538e202ca9b91545121aa097ac"
+    },
+    {
+      "path": "tests/pairs/reward-wording/boundaries.test.mjs",
+      "sha256": "dbb4a50552bd18c07e99ef2846cfd19d4446bf5e97d6bbae3a20bb4a401b0762"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Assembles a scratch PHP kit exactly as the kit builder does (base kit + tracked overlay + pinned engine files) so tests can run the real PHP code.
+// Assembles a scratch PHP kit exactly as the kit builder does (base kit + tracked overlay + engine files from engagement/) so tests can run the real PHP code.
 // Nothing here touches public/client-kits or any client data. Each call returns a fresh directory.
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, copyFileSync, existsSync, rmSync } from 'node:fs';
@@ -25,8 +25,8 @@ export function buildPhpKit() {
   if (z.status !== 0) throw new Error('could not extract the base PHP kit: ' + z.stderr);
   cpSync(join(root, 'client-runtime-adapters/overlays/php'), dir, { recursive: true });
   const e = run('python3', [join(root, 'scripts/upgrade-client-kits.py'), '--emit-php-engine', dir]);
-  if (e.status !== 0) throw new Error('could not copy the pinned engine files: ' + e.stderr);
-  copyFileSync(join(root, 'tests/client-runtime/php-engagement.php'), join(dir, 'php-engagement.php'));
+  if (e.status !== 0) throw new Error('could not copy the engine files from engagement/: ' + e.stderr);
+  for (const f of ['php-engagement.php', 'php-marketing.php']) copyFileSync(join(root, 'tests/client-runtime', f), join(dir, f));
   return dir;
 }
 

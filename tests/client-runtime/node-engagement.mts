@@ -181,6 +181,44 @@ dormant = await findDormantCustomers(30);
 assert.equal(dormant.find((d) => d.userId === 'u5')!.hasPush, false, 'withdrawal is honoured at send time even though the subscription remains');
 ok('win-back: push consent is checked when the campaign runs');
 
+// ---- marketing e-mail (KIT-CRM-2): off by default, consent checked at send time, one-click unsubscribe ------------------
+{
+  const mk = await import('./src/lib/marketing-email');
+  const { setSetting } = await import('./src/lib/settings');
+  process.env.SITE_URL = 'https://client.example';
+  assert.equal((await mk.marketingSettings()).enabled, false);
+  await assert.rejects(mk.setMarketingSettings({ enabled: true, senderName: 'Alma Chaab', postalAddress: 'Didžioji g. 25, Kėdainiai' }, 'staff1', 'staff'), /savininkas/);
+  await assert.rejects(mk.setMarketingSettings({ enabled: true, senderName: 'Alma Chaab', postalAddress: '' }, 'owner', 'owner'), /pašto adresą/);
+  await setSetting('email', { enabled: true, host: 'smtp.example', port: 465, secure: true, user: 'news@client.example', pass: 'controlled', from: '', fromName: 'Alma Chaab', notifyEmail: '' });
+  await mk.setMarketingSettings({ enabled: true, senderName: 'Alma Chaab', postalAddress: 'Didžioji g. 25, Kėdainiai', perRun: 50, perDay: 300 }, 'owner', 'owner');
+  const sentTo: { to: string; html: string; headers: Record<string, string> }[] = [];
+  mk.setMarketingTransport(async (to, msg) => { sentTo.push({ to, html: msg.html, headers: msg.headers }); return { ok: true, receipt: 'r' + sentTo.length }; });
+  const { campaigns } = await runtime();
+  const c = campaigns.create({ subject: 'Rudens meniu', body: 'Turime naujų patiekalų.\n<b>nauja</b>', audience: 'all', by: 'staff1', now: new Date().toISOString() });
+  const dry = campaigns.dryRun(c.id, { stats: await mk.contactStats(), thresholds: blueprintFor('restaurant').segments, now: new Date().toISOString() });
+  assert.ok(dry.count >= 1, 'Jonas ticked the newsletter box');
+  assert.equal(campaigns.approve(c.id, { by: 'staff2', role: 'staff', mode: 'team', now: new Date().toISOString() }).ok, false, 'the first campaign needs the owner');
+  assert.equal(campaigns.approve(c.id, { by: 'owner', role: 'owner', mode: 'team', now: new Date().toISOString() }).ok, true);
+  const r = await mk.sendCampaignBatch(c.id);
+  assert.equal(r.sent, dry.count);
+  const jonasMail = sentTo.find((m) => m.to === 'jonas@example.lt')!;
+  assert.ok(jonasMail, 'Jonas got it');
+  assert.ok(!jonasMail.html.includes('<b>nauja</b>') && jonasMail.html.includes('&lt;b&gt;nauja&lt;/b&gt;'), 'text body, never markup');
+  assert.ok(jonasMail.html.includes('Didžioji g. 25, Kėdainiai'));
+  assert.equal(jonasMail.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
+  const token = new URL(jonasMail.headers['List-Unsubscribe'].slice(1, -1)).searchParams.get('t')!;
+  assert.deepEqual(await mk.unsubscribe(token), { ok: true, already: false });
+  assert.equal(contacts.canContact(contacts.forLink('order', 'o5')!.id, 'marketing_email'), false);
+  const c2 = campaigns.create({ subject: 'Žiemos meniu', body: 'Turime naujų patiekalų žiemai.', audience: 'all', by: 'staff1', now: new Date().toISOString() });
+  const dry2 = campaigns.dryRun(c2.id, { stats: await mk.contactStats(), thresholds: blueprintFor('restaurant').segments, now: new Date().toISOString() });
+  assert.equal(dry2.count, dry.count - 1, 'after unsubscribing, Jonas is left out');
+  await mk.setMarketingSettings({ enabled: false }, 'owner', 'owner');
+  await assert.rejects(mk.sendCampaignBatch(c2.id), /išjungti/);
+  assert.deepEqual(await mk.sendDueCampaigns(), { enabled: false, campaigns: [] });
+  mk.setMarketingTransport(null);
+  ok('marketing e-mail: owner switches it on; first campaign needs the owner; text body; one-click unsubscribe is honoured; nothing goes out while off');
+}
+
 
 // ---- a signed configuration from Growth OS ---------------------------------------------------------------------------
 const seed = Uint8Array.from({ length: 32 }, (_, i) => 40 + i);
@@ -191,6 +229,8 @@ const makePayload = (version: number, blueprintId = 'bp-1', perEuro = 2) => {
   points.rules[0] = { ...points.rules[0], award: { type: 'rate', amount: perEuro, perMinor: 100 } };
   points.expiry = { mode: 'after_days', days: 365 };
   stamps.rewards[0].cost = 4;
+  stamps.rewards[0].name = 'Patiekalas dovanų už pilną kortelę';
+  points.rewards = [{ key: 'hot-drink', name: version >= 2 ? 'Kava arba arbata dovanų' : 'Kava dovanų', cost: 30, stock: null, perMemberLimit: null, fulfilment: 'counter', approvalAbove: null }];
   return { schema: 1 as const, kind: 'engagement-config' as const, issuedAt: '2026-10-28T09:00:00.000Z', source: { intakeId: 'intake-1', blueprintId, version }, businessType: 'restaurant', programs: [points, stamps], segments: { regularCount: 3, atRiskDays: 20, lapsedDays: 40 }, restrictedKeywords: ['arakas'], regulatedConfirmation: null };
 };
 delete process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY;
@@ -212,7 +252,25 @@ await assert.rejects(importEngagementConfig(await signEnvelope(makePayload(1, 'b
 await assert.rejects(importEngagementConfig(await signEnvelope(makePayload(2, 'someone-elses'), seed), 'owner'), /different business/);
 await importEngagementConfig(await signEnvelope(makePayload(2, 'bp-1', 2), seed), 'owner');
 const rates = await (await import('./src/lib/engagement-runtime')).displayRates();
-assert.deepEqual(rates, { pointsPerEuro: 2, stampGoal: 4 });
+assert.deepEqual(rates, { pointsPerEuro: 2, stampGoal: 4, stampRewardName: 'Patiekalas dovanų už pilną kortelę' });
+{
+  // reward wording: the program file's rewards appear in the kit catalogue; a later file renames only what nobody renamed here
+  const rt = await import('./src/lib/engagement-runtime');
+  const cfgReward = await shim.reward.findUnique({ where: { id: 'cfg-hot-drink' } });
+  assert.equal(cfgReward?.name, 'Kava arba arbata dovanų', 'version 2 renamed the reward the kit had not touched');
+  await shim.reward.update({ where: { id: 'cfg-hot-drink' }, data: { name: 'Mūsų kava' } });
+  await rt.refreshPrograms();
+  assert.equal((await shim.reward.findUnique({ where: { id: 'cfg-hot-drink' } }))?.name, 'Mūsų kava', 'a name the staff chose is kept');
+  await rt.setStampRewardName('Nemokamas falafelis', 'staff1');
+  assert.equal((await rt.displayRates()).stampRewardName, 'Nemokamas falafelis');
+  assert.equal((await loyalty.memberView('u1')).stampRewardName, 'Nemokamas falafelis');
+  await assert.rejects(rt.setStampRewardName('Taurė vyno', 'staff1'), /Alkoholis/);
+  await assert.rejects(rt.setStampRewardName('10 € grynaisiais', 'staff1'), /pinigai/);
+  assert.match(String(await rt.rewardNameProblem('Loterijos bilietas')), /loterijos/i);
+  await rt.setStampRewardName(null, 'staff1');
+  assert.equal((await rt.displayRates()).stampRewardName, 'Patiekalas dovanų už pilną kortelę', 'clearing the own name returns to the program file');
+  ok('reward wording: program-file rewards reach the catalogue; staff renames survive later files; no alcohol, cash or draws');
+}
 // a kit built for this client may carry the file itself; it is checked exactly like an upload
 const filePath = join(scratch, 'engagement-config.json');
 const fileEnv = await signEnvelope(makePayload(3, 'bp-1', 2), seed);

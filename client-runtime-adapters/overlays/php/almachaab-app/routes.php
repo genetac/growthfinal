@@ -76,6 +76,9 @@ R::add('POST', '#^/api/admin/engagement$#', 'EngagementApi::post');
 R::add('GET', '#^/api/cron/winback$#', 'LoyaltyApi::cron');
 R::add('POST', '#^/api/cron/engagement-reconcile$#', 'LoyaltyApi::cronReconcile');
 R::add('POST', '#^/api/cron/retention$#', 'LoyaltyApi::cronRetention');
+R::add('POST', '#^/api/cron/campaigns$#', 'LoyaltyApi::cronCampaigns');
+R::add('GET', '#^/api/unsubscribe$#', 'UnsubscribeApi::get');
+R::add('POST', '#^/api/unsubscribe$#', 'UnsubscribeApi::post');
 R::add('POST', '#^/api/cron/winback$#', 'LoyaltyApi::cron');
 // ---- customers (/mano)
 R::add('POST', '#^/api/auth/login$#', 'CustomerApi::login');

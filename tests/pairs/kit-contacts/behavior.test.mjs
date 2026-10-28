@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { assertAll } from '../../helpers/vendor-engine.mjs';
+import { assertAll } from '../../helpers/engine.mjs';
 
 test('one contact per real person: phone-only customers earn, orders join the right person, a funded-by-one merge re-points', () => {
   assertAll(assert, 'backfill: a phone-only|backfill: one contact per real person|backfill reuses existing|merge: an account only one contact|identifiers are normalised|duplicate candidates', 5);

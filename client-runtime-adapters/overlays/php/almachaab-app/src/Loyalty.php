@@ -229,7 +229,7 @@ final class Loyalty
         $enrolled = $points !== null;
         $stampGoal = (int) $cfg['stampGoal'];
         return [
-            'enabled' => (bool) $cfg['enabled'], 'stampGoal' => $stampGoal, 'pointsPerEuro' => $cfg['pointsPerEuro'],
+            'enabled' => (bool) $cfg['enabled'], 'stampGoal' => $stampGoal, 'stampRewardName' => $cfg['stampRewardName'], 'pointsPerEuro' => $cfg['pointsPerEuro'],
             'enrolled' => $enrolled, 'needsEnrolment' => (bool) $cfg['enabled'] && !$enrolled, 'needsReconfirm' => (bool) $cfg['enabled'] && $enrolled && !isset($consent['loyalty']),
             'termsVersion' => Runtime::TERMS_VERSION,
             'terms' => 'Taškai neturi piniginės vertės, jų negalima perleisti kitam asmeniui ar išsimokėti pinigais; juos galima iškeisti tik šioje įmonėje. Alkoholis ir tabakas taškų neuždirba ir nėra prizai.',

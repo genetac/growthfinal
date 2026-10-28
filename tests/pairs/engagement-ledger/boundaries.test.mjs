@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { assertAll } from '../../helpers/vendor-engine.mjs';
+import { assertAll } from '../../helpers/engine.mjs';
 
 const root = new URL('../../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -21,23 +21,19 @@ test('only the eligible part of an order earns', () => {
   assertAll(assert, 'eligible amount|purchase without|lacks|fixed purchase award', 3);
 });
 
-test('the vendored engine matches its lock; an edited, added or removed file is caught', async () => {
-  const { verify } = await import(new URL('scripts/verify-vendored.mjs', root).href);
-  assert.deepEqual(verify(), []);
-  const scratch = mkdtempSync(join(tmpdir(), 'vendor-check-'));
+test('the kits get the engine straight from engagement/: same code, only import extensions changed, and a recorded content digest', () => {
+  const r = spawnSync('python3', [new URL('scripts/upgrade-client-kits.py', root).pathname, '--emit-engine', mkdtempSync(join(tmpdir(), 'engine-copy-'))], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const provenance = JSON.parse(r.stdout);
+  assert.equal(provenance.version, JSON.parse(read('engagement/package.json')).version);
+  assert.match(provenance.contentSha256, /^[0-9a-f]{64}$/);
+  const scratch = mkdtempSync(join(tmpdir(), 'engine-copy-'));
   try {
-    const copy = join(scratch, 'vendor');
-    cpSync(new URL('vendor/growth-engagement', root).pathname, copy, { recursive: true, filter: (s) => !s.includes('node_modules') });
-    const lock = new URL('vendor/growth-engagement.lock.json', root).pathname;
-    const target = join(copy, 'packages/engagement-core/src/ledger.ts');
-    writeFileSync(target, readFileSync(target, 'utf8') + '\n// edited downstream\n');
-    assert.ok(verify(copy, lock).some((e) => e.includes('edited here instead of upstream: packages/engagement-core/src/ledger.ts')));
-    writeFileSync(join(copy, 'extra.ts'), 'export {};');
-    assert.ok(verify(copy, lock).some((e) => e.startsWith('not in the lock: extra.ts')));
-    rmSync(join(copy, 'package.json'));
-    assert.ok(verify(copy, lock).some((e) => e.startsWith('missing: package.json')));
-    const r = spawnSync(process.execPath, [new URL('scripts/verify-vendored.mjs', root).pathname], { encoding: 'utf8' });
-    assert.equal(r.status, 0, r.stderr);
+    spawnSync('python3', [new URL('scripts/upgrade-client-kits.py', root).pathname, '--emit-engine', scratch]);
+    const source = read('engagement/packages/engagement-core/src/ledger.ts');
+    const copy = readFileSync(join(scratch, 'src/lib/engagement/packages/engagement-core/src/ledger.ts'), 'utf8');
+    assert.equal(copy.split('\n').slice(2).join('\n'), source.replace(/((?:from|import)\s*\(?\s*['"])(\.{1,2}\/[^'"]+?)\.ts(['"])/g, '$1$2$3'));
+    assert.match(copy, /Edit engagement\/, not this copy/);
   } finally { rmSync(scratch, { recursive: true, force: true }); }
 });
 
@@ -52,7 +48,7 @@ test('the kit never decrements a balance directly, never packages the engine dat
 });
 
 test('the engine has no Node-only modules outside memory.ts and the adapters, so Workers can run it', () => {
-  const dir = new URL('vendor/growth-engagement/packages/engagement-core/src/', root);
+  const dir = new URL('engagement/packages/engagement-core/src/', root);
   for (const f of readdirSync(dir)) {
     const text = readFileSync(new URL(f, dir), 'utf8');
     assert.ok(!/from 'node:/.test(text), `${f} imports a Node built-in`);

@@ -25,13 +25,15 @@ final class Runtime
 
     private static ?Store $engine = null;
     private static ?ContactStore $contacts = null;
+    private static ?CampaignStore $campaigns = null;
     private static bool $booting = false;
     private static bool $ready = false;
 
-    public static function reset(): void { self::$engine = null; self::$contacts = null; self::$ready = false; self::$booting = false; }
+    public static function reset(): void { self::$engine = null; self::$contacts = null; self::$campaigns = null; self::$ready = false; self::$booting = false; }
 
     public static function engine(): Store { self::boot(); return self::$engine; }
     public static function contacts(): ContactStore { self::boot(); return self::$contacts; }
+    public static function campaigns(): CampaignStore { self::boot(); return self::$campaigns ??= new CampaignStore(self::$engine, self::$contacts); }
 
     private static function open(): void
     {
@@ -82,11 +84,65 @@ final class Runtime
             $points['enrolment']['termsVersion'] = self::TERMS_VERSION;
         }
         if (!$find('stamps')) {
-            $stamps['rewards'] = [['key' => 'full-card', 'name' => 'Full stamp card', 'cost' => max(1, (int) $cfg['stampGoal']), 'stock' => null, 'perMemberLimit' => null, 'fulfilment' => 'counter', 'approvalAbove' => null]];
+            $stamps['rewards'] = [['key' => 'full-card', 'name' => self::DEFAULT_STAMP_REWARD, 'cost' => max(1, (int) $cfg['stampGoal']), 'stock' => null, 'perMemberLimit' => null, 'fulfilment' => 'counter', 'approvalAbove' => null]];
             $stamps['approvals'] = Program::approvalsFromEuro($stamps, ['mode' => $stamps['approvals']['mode']]);
             $stamps['enrolment']['termsVersion'] = self::TERMS_VERSION;
         }
+        // The business's own wording for the full-card reward wins over the imported or default name; the price does not change.
+        $own = self::rewardWording()['stampRewardName'];
+        if ($own) $stamps['rewards'] = array_map(fn($r) => $r['key'] === 'full-card' ? ['name' => $own] + $r : $r, $stamps['rewards']);
         return ['points' => $points, 'stamps' => $stamps];
+    }
+
+    // ---- reward wording: names from the program file or the defaults; the owner or staff can rename them ----
+
+    public const DEFAULT_STAMP_REWARD = 'Dovana už pilną kortelę';
+    private const NEVER_REWARD_WORDS = ['grynieji', 'grynaisiais', 'pinigai', 'pinigų', 'cash', 'loterija', 'loterijos', 'lottery', 'burtai', 'traukimas', 'raffle', 'jackpot', 'kokteilis', 'cocktail', 'kaljanas'];
+
+    public static function rewardWording(): array
+    {
+        $w = Settings::get('engagement:wording');
+        return (is_array($w) ? $w : []) + ['stampRewardName' => null, 'by' => null, 'at' => null];
+    }
+
+    /** Why a reward name cannot be used, or null. */
+    public static function rewardNameProblem(string $name): ?string
+    {
+        $n = trim($name);
+        if (mb_strlen($n) < 2 || mb_strlen($n) > 80) return 'Prizo pavadinimas turi būti 2–80 simbolių.';
+        $rs = self::restrictedSettings();
+        $rs['keywords'] = [...$rs['keywords'], ...self::NEVER_REWARD_WORDS];
+        return self::looksRestricted($n, '', $rs) ? 'Alkoholis, tabakas, pinigai ir loterijos negali būti prizais.' : null;
+    }
+
+    public static function setStampRewardName(?string $name, string $by): void
+    {
+        if ($name !== null && ($bad = self::rewardNameProblem($name))) throw new EngagementError('invalid_reward_name', $bad);
+        Settings::set('engagement:wording', ['stampRewardName' => $name === null ? null : trim($name), 'by' => $by, 'at' => Units::now()]);
+        Settings::reset();
+        self::refreshPrograms();
+    }
+
+    /** Rewards in the imported program file become entries of the kit's reward catalogue (id cfg-<key>); a later file updates one only if nobody renamed it here. */
+    private static function syncImportedRewards(array $points): void
+    {
+        $imported = self::importedConfig();
+        $has = false;
+        foreach ($imported['programs'] ?? [] as $p) if (($p['key'] ?? null) === 'points') $has = true;
+        if (!$has) return;
+        $seen = Settings::get('engagement:imported-rewards');
+        $seen = is_array($seen) ? $seen : [];
+        $next = $seen;
+        foreach ($points['rewards'] as $r) {
+            if (self::rewardNameProblem($r['name'])) continue;
+            $id = 'cfg-' . $r['key'];
+            $row = Db::one('SELECT * FROM Reward WHERE id = ?', [$id]);
+            if (!$row) Db::insert('Reward', ['id' => $id, 'name' => $r['name'], 'description' => '', 'pointsCost' => $r['cost'], 'active' => 1, 'sortOrder' => (int) Db::value('SELECT COUNT(*) FROM Reward'), 'createdAt' => Db::now()]);
+            elseif (isset($seen[$r['key']]) && $row['name'] === $seen[$r['key']]['name'] && (int) $row['pointsCost'] === (int) $seen[$r['key']]['cost']) Db::exec('UPDATE Reward SET name = ?, pointsCost = ? WHERE id = ?', [$r['name'], $r['cost'], $id]);
+            $next[$r['key']] = ['name' => $r['name'], 'cost' => $r['cost']];
+        }
+        Settings::set('engagement:imported-rewards', $next);
+        Settings::reset();
     }
 
     public static function segmentThresholds(): array
@@ -105,6 +161,7 @@ final class Runtime
             try { $engine->config($id); $engine->updateProgram($id, $cfg, $now); } catch (EngagementError $e) { if ($e->errorCode !== 'unknown_program') throw $e; $engine->addProgram($id, $cfg, $now); }
             foreach ($cfg['rewards'] as $r) $engine->upsertReward($id, ['key' => $r['key'], 'name' => $r['name'], 'cost' => $r['cost'], 'status' => $cfg['status'] === 'active' ? 'active' : 'draft', 'stock' => $r['stock'], 'perMemberLimit' => $r['perMemberLimit'], 'approvalAbove' => $r['approvalAbove'], 'fulfilment' => $r['fulfilment']]);
         }
+        self::syncImportedRewards($want['points']);
     }
 
     public static function refreshPrograms(): void { self::open(); self::syncPrograms(); }
@@ -118,7 +175,7 @@ final class Runtime
         $card = null;
         foreach ($engine->config(self::STAMPS_PROGRAM)['rewards'] as $r) if ($r['key'] === 'full-card') $card = $r;
         $ppe = $rate ? $rate['award']['amount'] * 100 / $rate['award']['perMinor'] : 0;
-        return ['pointsPerEuro' => floor($ppe) == $ppe ? (int) $ppe : $ppe, 'stampGoal' => $card['cost'] ?? 8];
+        return ['pointsPerEuro' => floor($ppe) == $ppe ? (int) $ppe : $ppe, 'stampGoal' => $card['cost'] ?? 8, 'stampRewardName' => $card['name'] ?? self::DEFAULT_STAMP_REWARD];
     }
 
     // ---- signed configuration (the kit stays offline; the file is carried in) ----------------------

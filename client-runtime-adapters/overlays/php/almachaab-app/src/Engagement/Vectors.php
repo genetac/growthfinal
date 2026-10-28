@@ -100,6 +100,26 @@ final class Vectors
             $got = array_map(fn($pr) => ['key' => $pr['key'], 'status' => $pr['status'], 'approvals' => $pr['approvals'], 'rules' => array_map(fn($r) => $r['id'], $pr['rules']), 'errors' => Program::validate($pr)], Program::blueprintFor($b['type'])['programs']);
             self::check($problems, $checked, "blueprint {$b['type']}", $got, $b['programs']);
         }
+        if (isset($p['campaigns'])) $problems = [...$problems, ...self::campaigns($p['campaigns'], $checked)];
+        return $problems;
+    }
+
+    public static function campaigns(array $c, int &$checked): array
+    {
+        $problems = [];
+        foreach ($c['validation'] as $i => $v) self::check($problems, $checked, "campaign validation $i", Campaigns::validate($v['input']), $v['errors']);
+        foreach ($c['audience'] as $a) {
+            self::check($problems, $checked, "campaign audience {$a['audience']}", Campaigns::audience($a['rows'], $a['audience'], $a['sent']), $a['result']);
+            self::check($problems, $checked, "campaign audience {$a['audience']} (none sent)", Campaigns::audience($a['rows'], $a['audience']), $a['withoutSent']);
+        }
+        foreach ($c['approvals'] as $a) self::check($problems, $checked, "campaign approval {$a['name']}", Campaigns::approve($a['c'], $a['input']), $a['result']);
+        foreach ($c['batches'] as $i => $b) self::check($problems, $checked, "campaign batch $i", Campaigns::batchSize($b['waiting'], $b['sentToday'], ['perRun' => $b['perRun'], 'perDay' => $b['perDay']]), $b['size']);
+        foreach ($c['suppression'] as $i => $s) self::check($problems, $checked, "suppression $i", Campaigns::isSuppressed($s['suppressedAt'], $s['grantAt']), $s['suppressed']);
+        foreach ($c['hashes'] as $h) self::check($problems, $checked, "email hash {$h['email']}", Campaigns::emailHash($h['email']), $h['hash']);
+        $key = Campaigns::unsubscribeKey($c['tokens']['secret']);
+        self::check($problems, $checked, 'unsubscribe key', Campaigns::b64url($key), $c['tokens']['key']);
+        self::check($problems, $checked, 'unsubscribe token', Campaigns::unsubscribeToken($key, 'contact-1', 'camp-1'), $c['tokens']['token']);
+        self::check($problems, $checked, 'unsubscribe token verifies', Campaigns::verifyUnsubscribeToken($key, $c['tokens']['token']), ['contactId' => 'contact-1', 'campaignId' => 'camp-1']);
         return $problems;
     }
 }

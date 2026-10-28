@@ -4,7 +4,9 @@ import {useCallback,useEffect,useState} from 'react';
 type Fit={fit:string;why:string};
 type Unit={id:string;title:string;status:string;state:string;scope:string[];excludes:string[];acceptance:string[];fit:Fit};
 type Blueprint={id:string;version:number;revision:number;status:'draft'|'approved'|'exported';businessType:string;typeConfirmed:boolean;updatedBy:string;approvedBy:string|null;exportedAt:string|null;errors:string[];regulatedConfirmation:{confirmedBy:string;role:string;at:string;scope:string}|null;
- config:{thresholds:{mode:'team'|'solo';adjustEuro:number;redemptionEuro:number;coolOffHours:number};programs:{key:string;name:string;status:string;unit:string;approvals:{adjustFreeUpTo:number;redemptionApprovalAbove:number|null;coolOffHours:number};rules:unknown[];rewards:unknown[]}[];segments:{regularCount:number;atRiskDays:number;lapsedDays:number};restrictedKeywords:string[]}};
+ config:{thresholds:{mode:'team'|'solo';adjustEuro:number;redemptionEuro:number;coolOffHours:number};programs:Program[];segments:{regularCount:number;atRiskDays:number;lapsedDays:number};restrictedKeywords:string[];wording?:{source:'business-type'|'edited';businessType:string;locale:'lt'|'en';at:string;by:string}}};
+type Reward={key:string;name:string;cost:number;[k:string]:unknown};
+type Program={key:string;name:string;status:string;unit:string;approvals:{adjustFreeUpTo:number;redemptionApprovalAbove:number|null;coolOffHours:number};rules:unknown[];rewards:Reward[];[k:string]:unknown};
 type State={intake:{id:string;name:string;category:string};suggestedType:string|null;noBlueprintSector:string|null;restrictions:{fit:string;summary:string;reasons:string[]};units:Unit[];blueprints:Blueprint[];boundary:string};
 
 const TYPES=['restaurant','beauty','fitness','retail','services','trades','health','accommodation','education','events','nonprofit','general'];
@@ -28,6 +30,8 @@ export function EngagementPanel({intakeId,canWork,canApprove}:{intakeId:string;c
    <table><thead><tr><th>Program</th><th>Status</th><th>Adjust without approval up to</th><th>Redemptions needing approval above</th><th>Rules</th><th>Rewards</th></tr></thead><tbody>{b.config.programs.map(p=><tr key={p.key}><td>{p.name} ({p.unit})</td><td>{p.status}</td><td>{p.approvals.adjustFreeUpTo}</td><td>{p.approvals.redemptionApprovalAbove??'never'}</td><td>{p.rules.length}</td><td>{p.rewards.length}</td></tr>)}</tbody></table>
    <p><small>Segments: regular from {b.config.segments.regularCount} visits · at risk after {b.config.segments.atRiskDays} days · lapsed after {b.config.segments.lapsedDays} days. Restricted words added: {b.config.restrictedKeywords.join(', ')||'none'}. Points have no cash value, cannot be transferred and are redeemed only with the business.</small></p>
    {b.errors.length>0&&<ul className="am-note" role="alert">{b.errors.map(e=><li key={e}>{e}</li>)}</ul>}
+   <p><small>Reward names: {b.config.wording?(b.config.wording.source==='edited'?`edited by ${b.config.wording.by}`:`suggested for ${b.config.wording.businessType}`)+` (${b.config.wording.locale==='lt'?'Lithuanian':'English'})`:'from the engine defaults'} · {b.config.programs.flatMap(p=>p.rewards.map(r=>`${r.name} (${r.cost} ${p.unit})`)).join(' · ')||'no rewards'}</small></p>
+   {b.status==='draft'&&<RewardEditor key={'rw:'+b.id+':'+b.revision} b={b} disabled={!canWork||busy} onSave={body=>void act({action:'save-draft',id:b.id,revision:b.revision,...body})}/>}
    {b.status==='draft'&&<DraftForm key={b.id+':'+b.revision} b={b} disabled={!canWork||busy} canApprove={canApprove} onSave={body=>void act({action:'save-draft',id:b.id,revision:b.revision,confirmType:true,...body})} onApprove={()=>void act({action:'approve',id:b.id,revision:b.revision})}/>}
    {b.status!=='draft'&&canApprove&&<p><button type="button" className="cui-primary" disabled={busy} onClick={()=>void act({action:'export',id:b.id},`engagement-config-v${b.version}.json`)}>Download signed file for the client kit</button> <button type="button" className="cui-secondary" disabled={busy||!!draft} onClick={()=>void act({action:'new-version',id:b.id})}>Start a new version</button></p>}
   </article>)}
@@ -52,5 +56,18 @@ function DraftForm({b,disabled,canApprove,onSave,onApprove}:{b:Blueprint;disable
   {type==='health'&&<><p className="am-note">A health program stays a draft until the client’s own adviser has confirmed in writing.</p><label>Adviser<input value={who} onChange={e=>setWho(e.target.value)}/></label><label>Role<input value={role} onChange={e=>setRole(e.target.value)}/></label><label>What was confirmed<input value={scope} onChange={e=>setScope(e.target.value)}/></label></>}
   <button type="button" className="cui-secondary" onClick={()=>onSave({businessType:type,mode,adjustEuro:Number(adjust),redemptionEuro:Number(redeem),...(type==='health'?{regulatedConfirmation:{confirmedBy:who,role,at:b.regulatedConfirmation?.at||new Date().toISOString(),scope}}:{})})}>Save and confirm type</button>
   {canApprove&&<button type="button" className="cui-primary" onClick={onApprove}>Approve (a second operator)</button>}
+ </fieldset>;
+}
+
+/** Reward names and prices for the draft. Suggestions follow the business type; anything can be renamed. Alcohol, tobacco, cash and prize draws are refused on save. */
+function RewardEditor({b,disabled,onSave}:{b:Blueprint;disabled:boolean;onSave:(body:Record<string,unknown>)=>void}){
+ const [programs,setPrograms]=useState<Program[]>(()=>structuredClone(b.config.programs)),[locale,setLocale]=useState<'lt'|'en'>(b.config.wording?.locale||'lt');
+ const edit=(pi:number,ri:number,patch:Partial<Reward>)=>setPrograms(ps=>ps.map((p,i)=>i!==pi?p:{...p,rewards:p.rewards.map((r,j)=>j!==ri?r:{...r,...patch})}));
+ return <fieldset disabled={disabled}><legend>Rewards and their wording</legend>
+  {programs.map((p,pi)=><div key={p.key}><p><strong>{p.name}</strong> ({p.unit})</p>{p.rewards.length===0&&<p className="am-note">No rewards in this program.</p>}
+   {p.rewards.map((r,ri)=><p key={r.key}><label>Name<input value={r.name} maxLength={80} onChange={e=>edit(pi,ri,{name:e.target.value})}/></label> <label>Price ({p.unit})<input inputMode="numeric" value={String(r.cost)} onChange={e=>edit(pi,ri,{cost:Math.trunc(Number(e.target.value))||0})}/></label></p>)}</div>)}
+  <label>Language<select value={locale} onChange={e=>setLocale(e.target.value as 'lt'|'en')}><option value="lt">Lithuanian</option><option value="en">English</option></select></label>
+  <button type="button" className="cui-secondary" onClick={()=>onSave({programs,locale})}>Save reward wording</button>
+  <button type="button" className="cui-secondary" onClick={()=>onSave({suggestRewards:true,locale})}>Use suggestions for {b.businessType}</button>
  </fieldset>;
 }

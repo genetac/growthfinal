@@ -20,8 +20,8 @@ const eslintConfig = defineConfig([
     "scout/dist/**",
     // Client overlays are typechecked inside their generated runtime kits.
     "client-runtime-adapters/overlays/**",
-    // Vendored engagement engine: locked by vendor/growth-engagement.lock.json, tested in its own suite.
-    "vendor/growth-engagement/**",
+    // Customer value engine: plain TypeScript run with node type stripping, tested in its own suites.
+    "engagement/**",
   ]),
   {
     files: [

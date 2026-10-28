@@ -82,6 +82,8 @@
     "test:pair": "node tests/run-all-tests.cjs --pair",
     "test:complete": "node scripts/complete-test-pair.mjs",
     "test:completed": "node tests/run-all-tests.cjs --completed",
+    "test:archive": "node tests/run-all-tests.cjs --archive",
+    "test:close-stage": "node scripts/archive-test-stage.mjs",
     "test:regression": "node tests/run-all-tests.cjs --all"
   },
   "dependencies": {

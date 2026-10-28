@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     const body = JSON.parse(await readBoundedText(request, 120_000)) as Record<string, unknown> & { action?: string };
     const str = (v: unknown) => (typeof v === 'string' ? v : '');
     switch (body.action) {
-      case 'create-draft': return json(await createDraft(request, { intakeId: str(body.intakeId), businessType: body.businessType === undefined ? undefined : str(body.businessType), mode: body.mode === 'team' || body.mode === 'solo' ? body.mode : undefined }));
+      case 'create-draft': return json(await createDraft(request, { intakeId: str(body.intakeId), businessType: body.businessType === undefined ? undefined : str(body.businessType), mode: body.mode === 'team' || body.mode === 'solo' ? body.mode : undefined, locale: body.locale === undefined ? undefined : str(body.locale) }));
       case 'save-draft': return json(await saveDraft(request, body as never));
       case 'approve': return json(await approveBlueprint(request, { id: str(body.id), revision: Number(body.revision) }));
       case 'new-version': return json(await newVersion(request, { id: str(body.id) }));

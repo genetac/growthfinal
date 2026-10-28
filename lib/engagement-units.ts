@@ -5,7 +5,7 @@
  * stay in the existing module price records; units add scope, acceptance checks and the restrictions
  * that apply to a business type. Nothing here installs code or proves a client has the feature.
  */
-import { BUSINESS_TYPES, NO_BLUEPRINT_SECTORS, type BusinessType } from '../vendor/growth-engagement/packages/engagement-core/src/index.ts';
+import { BUSINESS_TYPES, NO_BLUEPRINT_SECTORS, type BusinessType } from '../engagement/packages/engagement-core/src/index.ts';
 
 export type UnitStatus = 'built' | 'partial' | 'planned' | 'blocked' | 'internal';
 export type UnitFit = 'fits' | 'restricted' | 'custom_quote';
@@ -66,18 +66,18 @@ export const engagementUnits: EngagementUnit[] = [
   {
     id: 'KIT-CRM-1', module: { catalogue: 'crm', backbone: 'crm' }, title: 'One customer record per real person',
     scope: ['Canonical contacts built from accounts and orders', 'Phone-only customers included', 'A review list for matches nobody may decide automatically', 'Consent records for loyalty, push and marketing e-mail', 'Merge with the customer\'s points handled by an approval', 'Segments from the program blueprint', 'Retention: reminder at 18 months, closure and unlinking at 24, erase-me on request'],
-    excludes: ['Marketing e-mail sending (KIT-CRM-2)', 'Merging by guess'],
+    excludes: ['Marketing e-mail sending (that is KIT-CRM-2)', 'Merging by guess'],
     dependsOn: [], status: 'partial',
-    state: 'Built for the Node kit and tested against a stand-in for the kit database layer. The PHP kit mirror is not built.',
+    state: 'Built in the Node and PHP kits. The PHP kit is tested on native PHP/SQLite; the Node kit against a stand-in for its Prisma layer.',
     acceptance: ['One contact per real person', 'An ambiguous match is not merged', 'Two funded accounts cannot merge without an approval', 'A withdrawn consent is honoured at send time', 'After erasure the ledger still balances and the person is no longer linked'],
   },
   {
     id: 'KIT-CRM-2', module: { catalogue: 'customer-retention', backbone: 'crm' }, title: 'Marketing e-mail with consent and unsubscribe',
     scope: ['A one-click unsubscribe link in every message', 'A suppression list', 'Marketing e-mail consent required', 'Sending through the existing SMTP adapter, rate-limited'],
-    excludes: ['Any send before its own test pair passes'],
-    dependsOn: ['KIT-CRM-1'], status: 'blocked',
-    state: 'Specified in docs/engagement/kit-crm-2.md. Sending stays blocked in the kit by design until this unit has its own passing test pair.',
-    acceptance: ['No message without a granted marketing_email consent', 'Unsubscribe works without signing in and is honoured immediately'],
+    excludes: ['Sending before the owner switches it on with a sender name and a postal address', 'Bought or imported lists', 'Open and click tracking'],
+    dependsOn: ['KIT-CRM-1'], status: 'built',
+    state: 'Built in the Node and PHP kits and off by default: the owner switches it on, every campaign has a dry run and an approval (the owner for the first one), and sends go out in limited batches. Tested with a recorded transport; not yet tried against a real mail provider.',
+    acceptance: ['No message without a granted marketing_email consent at the moment of sending', 'Unsubscribe works without signing in and is honoured immediately', 'A suppressed address is not mailed until the person agrees again', 'Every message carries the sender, a postal address and List-Unsubscribe headers'],
   },
   {
     id: 'HOSTED-1', module: { catalogue: null, backbone: null }, title: 'Hosted multi-business engine (internal)',
@@ -116,7 +116,7 @@ export function restrictionsFor(type: string): TypeRestrictions {
   return { fit: health ? 'restricted' : t === 'general' ? 'custom_quote' : 'fits', summary, reasons, needsRegulatedConfirmation: health, memberIsGuardian: guardian, noBlueprint: false };
 }
 
-/** The unit's fit for one business type. KIT-CRM-2 is blocked everywhere; HOSTED-1 is internal. */
+/** The unit's fit for one business type. A blocked unit is blocked everywhere; HOSTED-1 is internal. */
 export function unitFit(unitId: string, type: string): { fit: UnitFit | 'blocked' | 'internal'; why: string } {
   const u = engagementUnit(unitId);
   if (u.status === 'internal') return { fit: 'internal', why: 'Not offered to clients.' };

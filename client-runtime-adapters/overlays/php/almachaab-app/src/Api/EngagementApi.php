@@ -4,13 +4,15 @@ declare(strict_types=1);
 namespace Alma\Api;
 
 use Alma\Engagement\{EngagementError, Runtime, Units};
-use Alma\{Auth, Db, Http, HttpError, Loyalty};
+use Alma\{Auth, Db, Http, HttpError, Loyalty, MarketingEmail};
 
 /**
  * Engagement admin — one route for the review page (/engagement-review.html). Port of app/api/admin/engagement/route.ts.
  *   GET                   → programs, approvals waiting, open vouchers, things needing a person, liability, contacts to review
  *   POST { action, ... }  → import-config · adjust · decide · use-voucher · cancel-voucher · enrol · erase · resolve-attention
  *                           · review-resolve · merge-plan · merge-request · merge · backfill-contacts · erase-user
+ *                           · marketing-settings (owner) · campaign-create · campaign-dry-run · campaign-approve · campaign-send · campaign-cancel
+ *                           · stamp-reward-name · reward-wording (owner or staff rename rewards; alcohol, tobacco, cash and draws are refused)
  * Everything is recorded with who did it. Nobody approves their own request.
  */
 final class EngagementApi
@@ -29,7 +31,21 @@ final class EngagementApi
             'restricted' => Runtime::restrictedSettings(), 'contacts' => count($contacts->list()),
             'config' => $imp ? ['source' => 'imported', 'version' => $imp['source']['version'], 'businessType' => $imp['businessType'], 'payloadSha256' => $imp['payloadSha256'], 'importedAt' => $imp['importedAt'], 'importedBy' => $imp['importedBy']] : ['source' => 'settings'],
             'verificationKeyConfigured' => Runtime::publicKey() !== '',
+            'marketing' => ['settings' => MarketingEmail::settings(), 'campaigns' => Runtime::campaigns()->list()],
+            'wording' => self::wording(),
         ]);
+    }
+
+    private static function wording(): array
+    {
+        $w = Runtime::rewardWording();
+        $card = null;
+        foreach (Runtime::engine()->config(Runtime::STAMPS_PROGRAM)['rewards'] as $r) if ($r['key'] === 'full-card') $card = $r;
+        return [
+            'stampRewardName' => $card['name'] ?? Runtime::DEFAULT_STAMP_REWARD, 'stampRewardOwnName' => $w['stampRewardName'], 'changedBy' => $w['by'], 'changedAt' => $w['at'],
+            'rewards' => array_map(fn($r) => ['id' => $r['id'], 'name' => $r['name'], 'description' => $r['description'], 'pointsCost' => (int) $r['pointsCost'], 'active' => Db::bool($r['active']), 'source' => str_starts_with($r['id'], 'cfg-') ? 'program file' : 'kit'],
+                Db::all('SELECT id, name, description, pointsCost, active FROM Reward ORDER BY sortOrder ASC, createdAt ASC')),
+        ];
     }
 
     private static function str(array $b, string $k): string { return is_scalar($b[$k] ?? null) ? (string) $b[$k] : ''; }
@@ -88,6 +104,35 @@ final class EngagementApi
                 case 'merge':
                     $r = $contacts->merge(self::str($b, 'survivorId'), self::str($b, 'mergedId'), ['by' => $actor, 'now' => $now, 'approvalId' => self::str($b, 'approvalId') ?: null]);
                     Http::send($r['ok'] ? 200 : 409, $r);
+                case 'marketing-settings':
+                    $v = is_array($b['value'] ?? null) ? $b['value'] : [];
+                    Http::ok(['ok' => true, 'settings' => MarketingEmail::setSettings($v, $actor, $role)]);
+                case 'campaign-create':
+                    Http::ok(['ok' => true, 'campaign' => Runtime::campaigns()->create(['subject' => self::str($b, 'subject'), 'body' => self::str($b, 'body'), 'audience' => self::str($b, 'audience') ?: 'all', 'by' => $actor, 'now' => $now])]);
+                case 'campaign-dry-run':
+                    Http::ok(['ok' => true] + Runtime::campaigns()->dryRun(self::str($b, 'id'), MarketingEmail::contactStats(), Runtime::segmentThresholds(), $now));
+                case 'campaign-approve':
+                    $mode = $engine->config(Runtime::POINTS_PROGRAM)['approvals']['mode'];
+                    $r = Runtime::campaigns()->approve(self::str($b, 'id'), ['by' => $actor, 'role' => $role, 'mode' => $mode, 'now' => $now]);
+                    if (!$r['ok']) $bad($r['refusal'], 409);
+                    Http::ok($r);
+                case 'campaign-send':
+                    Http::ok(['ok' => true] + MarketingEmail::sendBatch(self::str($b, 'id'), $now));
+                case 'campaign-cancel':
+                    Http::ok(['ok' => Runtime::campaigns()->cancel(self::str($b, 'id'), $now)]);
+                case 'stamp-reward-name':
+                    $name = is_string($b['name'] ?? null) && trim($b['name']) !== '' ? $b['name'] : null;
+                    Runtime::setStampRewardName($name, $actor);
+                    Http::ok(['ok' => true, 'stampRewardName' => $name]);
+                case 'reward-wording':
+                    $name = trim(self::str($b, 'name'));
+                    $desc = is_string($b['description'] ?? null) ? mb_substr(trim($b['description']), 0, 300) : null;
+                    $problem = Runtime::rewardNameProblem($name) ?? ($desc !== null && mb_strlen($desc) >= 2 ? Runtime::rewardNameProblem(mb_substr($desc, 0, 80)) : null);
+                    if ($problem) $bad($problem);
+                    $id = self::str($b, 'rewardId');
+                    if (!Db::one('SELECT id FROM Reward WHERE id = ?', [$id])) $bad('Prizas nerastas.', 404);
+                    Db::exec('UPDATE Reward SET name = ?' . ($desc !== null ? ', description = ?' : '') . ' WHERE id = ?', $desc !== null ? [$name, $desc, $id] : [$name, $id]);
+                    Http::ok(['ok' => true, 'reward' => ['id' => $id, 'name' => $name, 'description' => $desc], 'by' => $actor]);
                 case 'backfill-contacts':
                     Http::ok(['ok' => true] + Runtime::backfillContactsFromKit());
                 case 'erase-user':

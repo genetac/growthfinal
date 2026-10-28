@@ -62,9 +62,9 @@ final class LoyaltyApi
         if ($action === 'saveReward') {
             $name = mb_substr(trim(is_scalar($b['name'] ?? null) ? (string) $b['name'] : ''), 0, 120);
             if (mb_strlen($name) < 2) throw new HttpError(400, 'Įveskite prizo pavadinimą.');
-            $rs = Runtime::restrictedSettings();
             $desc = mb_substr(is_scalar($b['description'] ?? null) ? (string) $b['description'] : '', 0, 300);
-            if (Runtime::looksRestricted($name, '', $rs) || Runtime::looksRestricted($desc, '', $rs)) throw new HttpError(400, 'Alkoholio ir tabako gaminiai negali būti prizais.');
+            $problem = Runtime::rewardNameProblem($name) ?? (mb_strlen(trim($desc)) >= 2 ? Runtime::rewardNameProblem(mb_substr($desc, 0, 80)) : null);
+            if ($problem) throw new HttpError(400, $problem);
             $data = [
                 'name' => $name, 'pointsCost' => max(0, min(1000000, (int) floor(is_numeric($b['pointsCost'] ?? null) ? (float) $b['pointsCost'] : 0))),
                 'description' => mb_substr(is_scalar($b['description'] ?? null) ? (string) $b['description'] : '', 0, 300),
@@ -163,6 +163,13 @@ final class LoyaltyApi
         }
         foreach (array_slice($violations, 0, 20) as $v) $engine->attention('ledger_violation', $v['account'] . ':' . $v['rule'], ['account' => $v['account'], 'rule' => $v['rule']], $now);
         return ['at' => $now, 'contacts' => $contacts, 'ordersChecked' => $checked, 'awarded' => $awarded, 'reversed' => $reversed, 'vouchersLapsed' => $lapsed, 'violations' => count($violations)];
+    }
+
+    /** Hourly: continue approved marketing campaigns in limited batches. Does nothing while marketing e-mail is off. */
+    public static function cronCampaigns(): void
+    {
+        self::guardCron();
+        Http::ok(['ok' => true, 'at' => Units::now()] + \Alma\MarketingEmail::sendDue());
     }
 
     /** Monthly: remind inactive consented members at 18 months, close and unlink at 24. */

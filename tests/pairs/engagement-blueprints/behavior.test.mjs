@@ -9,7 +9,7 @@ test('a detected business type becomes a draft that is edited, approved by a sec
   assert.equal(state.restrictions.fit, 'fits');
   assert.ok(state.restrictions.reasons.some((r) => /Alcohol and tobacco/.test(r)));
   const loyalty = state.units.find((u) => u.id === 'VALUE-CORE-1');
-  assert.deepEqual([loyalty.fit.fit, state.units.find((u) => u.id === 'KIT-CRM-2').fit.fit, state.units.find((u) => u.id === 'HOSTED-1').fit.fit], ['fits', 'blocked', 'internal']);
+  assert.deepEqual([loyalty.fit.fit, state.units.find((u) => u.id === 'KIT-CRM-2').fit.fit, state.units.find((u) => u.id === 'HOSTED-1').fit.fit], ['fits', 'fits', 'internal']); // KIT-CRM-2 built on 28 October 2026
 
   // draft: the type's blueprint with approval limits converted from euros (1 point per euro → 20 and 100 points)
   const draft = await lib.createDraft(req(), { intakeId });

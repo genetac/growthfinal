@@ -5,36 +5,31 @@ import hashlib,json,pathlib,zipfile,re,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 ADAPTER=4 # adapter 4 = customer value engine (ledger, contacts, consent, retention) in both runtimes
 def digest(raw):return hashlib.sha256(raw).hexdigest()
-# --- Customer value engine (vendor/growth-engagement) -------------------------------------
-ENGINE_DIR=ROOT/'vendor/growth-engagement'
-ENGINE_LOCK=ROOT/'vendor/growth-engagement.lock.json'
-ENGINE_NODE_FILES=['packages/engagement-core/src/*.ts','adapters/sqlite/store.ts','adapters/sqlite/contacts.ts','adapters/sqlite/legacy-migration.ts','adapters/sqlite/schema-sql.ts']
+# --- Customer value engine (engagement/) -------------------------------------------------
+ENGINE_DIR=ROOT/'engagement'
+ENGINE_NODE_FILES=['packages/engagement-core/src/*.ts','adapters/sqlite/store.ts','adapters/sqlite/contacts.ts','adapters/sqlite/campaigns.ts','adapters/sqlite/legacy-migration.ts','adapters/sqlite/schema-sql.ts']
 ENGINE_PHP_SCHEMA='adapters/sqlite/schema.sql'
 def _specifiers(source):
  """Relative imports lose their .ts extension: the kit's TypeScript and bundler do not use it."""
  return re.sub(r"((?:from|import)\s*\(?\s*['\"])(\.{1,2}/[^'\"]+?)\.ts(['\"])",r"\1\2\3",source)
-def engine_lock():
- return json.loads(ENGINE_LOCK.read_text())
+def engine_version():
+ return json.loads((ENGINE_DIR/'package.json').read_text())['version']
 def engine_node_files():
- """{kit path: bytes} for the engine copy inside the Node kit, pinned by the lock file."""
- lock=engine_lock();out={}
+ """{kit path: bytes} for the engine copy inside the Node kit, taken from engagement/."""
+ out={}
  for pattern in ENGINE_NODE_FILES:
   for path in sorted(ENGINE_DIR.glob(pattern)):
    rel=path.relative_to(ENGINE_DIR).as_posix()
-   assert rel in lock['files'] and digest(path.read_bytes())==lock['files'][rel],'vendored engine differs from its lock: '+rel
-   header='/* eslint-disable */\n// Copied from growth-engagement %s (%s) by scripts/upgrade-client-kits.py. Do not edit here.\n'%(lock['version'],lock['sourceCommit'] or 'bootstrap import')
+   header='/* eslint-disable */\n// Copied from growthfinal engagement/ %s by scripts/upgrade-client-kits.py. Edit engagement/, not this copy.\n'%engine_version()
    out['src/lib/engagement/'+rel]=(header+_specifiers(path.read_text())).encode()
  return out
 def engine_php_files():
- """{kit path: bytes} for the PHP kit: the store's schema and the golden vectors the port is replayed against, pinned by the lock file."""
- lock=engine_lock();out={}
- for rel,name in [(ENGINE_PHP_SCHEMA,'almachaab-app/src/Engagement/schema.sql'),('vectors/ledger-v1.json','local-test/vectors/ledger-v1.json'),('vectors/policy-v1.json','local-test/vectors/policy-v1.json')]:
-  path=ENGINE_DIR/rel;assert rel in lock['files'] and digest(path.read_bytes())==lock['files'][rel],'vendored engine differs from its lock: '+rel
-  out[name]=path.read_bytes()
- return out
+ """{kit path: bytes} for the PHP kit: the store's schema and the golden vectors the port is replayed against."""
+ return {name:(ENGINE_DIR/rel).read_bytes() for rel,name in [(ENGINE_PHP_SCHEMA,'almachaab-app/src/Engagement/schema.sql'),('vectors/ledger-v1.json','local-test/vectors/ledger-v1.json'),('vectors/policy-v1.json','local-test/vectors/policy-v1.json')]}
 def engine_provenance():
- lock=engine_lock()
- return {'package':lock['package'],'version':lock['version'],'sourceCommit':lock['sourceCommit'],'origin':lock['origin']}
+ """Version plus one digest over every engine file shipped to a kit, so two kits can be compared."""
+ files={**engine_node_files(),**engine_php_files()}
+ return {'package':'growth-engagement','version':engine_version(),'source':'growthfinal engagement/','contentSha256':digest(''.join(k+digest(files[k]) for k in sorted(files)).encode())}
 def build():
  registry_path=ROOT/'public/client-kits/registry.json';registry=json.loads(registry_path.read_text())
  for row in registry['packages']:
@@ -43,7 +38,7 @@ def build():
   overlay=ROOT/'client-runtime-adapters/overlays'/row['runtime'];changed={}
   for path in sorted(overlay.rglob('*')):
    if path.is_file():name=path.relative_to(overlay).as_posix();files[name]=path.read_bytes();changed[name]=digest(files[name])
-  # The customer value engine: pinned copy of the vendored engine (Node), or its schema and golden vectors (PHP).
+  # The customer value engine from engagement/: source copy (Node), or its schema and golden vectors (PHP).
   for name,content in (engine_node_files() if row['runtime']=='node' else engine_php_files()).items():files[name]=content;changed[name]=digest(content)
   # One readable review surface is shared by both runtimes.
   prefix='public/' if row['runtime']=='node' else 'public_html/'

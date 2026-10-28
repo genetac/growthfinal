@@ -29,7 +29,7 @@ try {
   run("typecheck", "npm", ["run","typecheck"]);
   run("lint", "npm", ["run","lint"]);
   run("production build", "npm", ["run","build"]);
-  run("repository tests", process.execPath, ["tests/run-all-tests.cjs"]);
+  run("repository tests (archived stages and the current stage)", process.execPath, ["tests/run-all-tests.cjs", "--all"]);
   run("runtime checksums", "npm", ["run","validate:checksums"]);
   run("Wrangler launch config", "npm", ["run","launch:check"]);
   run("Wrangler dry-run bundle", process.execPath, ["scripts/inspect-worker-bundle.mjs"]);

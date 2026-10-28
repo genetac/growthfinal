@@ -12,22 +12,23 @@ npm run verify:schema
 npm run verify:client-kits
 ```
 
-The full recursive runner includes the completed baseline, registered pairs and nested tests. `node tests/run-all-tests.cjs --list` enumerates every regression without running it. For current work use `npm run test:active` or `npm run test:pair -- <pair-id>`; `npm run test:complete -- <pair-id>` runs and records a passing pair. The [test workflow](../../tests/README.md) explains preserved results and the full CI/release run. Historical passes and skips remain historical evidence.
+`node tests/run-all-tests.cjs` runs the current test stage only. Finished stages are archived in `tests/archive/` and rerun with `npm run test:archive`; `npm run test:regression` (`--all`) runs both and is what release certification uses. `node tests/run-all-tests.cjs --list` enumerates every runnable test without running it. `npm run test:pair -- <pair-id>` runs one pair and `npm run test:complete -- <pair-id>` records a passing pair. The [test workflow](../../tests/README.md) explains stages, receipts and revisions.
 
 For controlled browser/extension checks use [the browser guide](../../tests/browser/README.md). For extracted Node/PHP runtime acceptance use [client-runtime contracts](../../tests/client-runtime/README.md); run them only against isolated client data and instrumented providers. Public-source/provider, Windows, actual host, restore and production-load acceptance remain separate.
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
-## Customer value engine — 28 October 2026
+## Customer value engine and test stages — 28 October 2026
 
-Run in a Linux container with Node 24.22.1 (fetched from the npm registry for this run), PHP 8.3.6 and no network access to Prisma engines or any provider. Nothing below is CI, a browser check, a deployment or a live provider test.
+Run in a Linux container with Node 24.22.1 (fetched from the npm registry for this run), PHP 8.3.6 and no access to Prisma engines or any mail provider. Nothing below is CI, a browser check, a deployment or a live provider test.
 
-- Engine suites (`vendor/growth-engagement`): 107 tests pass. Golden vectors: PHP reproduces all 143 comparisons (5 ledger scenarios plus rules, approvals, thresholds, identifiers, matching, backfill, segments, consent, retention, blueprints).
-- Active pairs `engagement-ledger`, `engagement-blueprints`, `kit-contacts`, `kit-consent-retention`, `engagement-php`: 40 tests pass. The PHP pair includes a five-process race that produced exactly one voucher.
-- `tests/client-runtime/node-engagement.mts` (Prisma replaced by a SQLite stand-in) and `php-engagement.php` (native PDO SQLite): PASS, 14 and 15 checks.
-- `python3 scripts/verify-client-kits.py`: PASS for the three adapter 4 archives. `npx tsc --noEmit`: PASS. ESLint: no errors in files added or changed for this work; the repository still has 8 existing `react-hooks` errors in other files (`crm-workspace`, `project-architecture` (line 13, present before this work), `project-workspace`, `project-status`, `research-workspace`, `module-explorer`) that were not touched.
-- Full recursive runner (`node tests/run-all-tests.cjs`): **887 total, 885 passed, 0 failed, 2 existing historical-fixture skips**. The first run of the day had one failure, the generated module audit, whose recorded hashes pointed at files this change edited; it was regenerated with `scripts/audit-module-journey.mjs` and passes. Release manifests were re-frozen for this intentional change.
-- Not run: PHP 8.1 itself (the floor is guarded by a syntax and function check), real Prisma, Docker, a browser, shared hosting, GitHub Actions, any D1 remote migration.
+- Test stages: stage 1 was closed with one run of every earlier test (`node scripts/archive-test-stage.mjs`): **883 tests, 881 passed, 0 failed, 2 historical-fixture skips**; 250 files recorded, 2 retired (the old single-baseline workflow tests). After the stage-2 changes the archive was rerun (`npm run test:archive`): **883, 881 passed, 0 failed, 2 skips**, with three archived tests revised on purpose and recorded in the ledger (KIT-CRM-2 is no longer blocked).
+- Stage 2 (`node tests/run-all-tests.cjs`): pairs `test-stages`, `reward-wording`, `marketing-email`: **17 tests, 17 passed**.
+- Engine: 106 tests pass. PHP reproduces all **177** golden-vector comparisons (ledger, policy and campaign rules, address hashes and unsubscribe tokens).
+- Kit contracts: `node-engagement.mts` (Prisma replaced by a stand-in) PASS, 16 checks; `php-engagement.php` PASS, 16 checks; `php-marketing.php` PASS, 6 checks. Mail was recorded by a test transport, never sent.
+- `python3 scripts/verify-client-kits.py`: PASS for the three adapter 4 archives. `npx tsc --noEmit` (repository and the extracted Node kit): PASS. ESLint: no errors in files added or changed for this work; the repository still has 8 earlier `react-hooks` errors in files not touched here.
+- Release manifests and the module audit were regenerated for this intentional change.
+- Not run: PHP 8.1 itself, real Prisma, Docker, a browser, shared hosting, GitHub Actions, any remote D1 migration, any real mail provider.
 
 ## Module journey audit and navigation — 27 October 2026
 

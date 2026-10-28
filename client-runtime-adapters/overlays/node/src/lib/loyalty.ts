@@ -229,6 +229,7 @@ export async function memberView(userId: string) {
   return {
     enabled: cfg.enabled,
     stampGoal: cfg.stampGoal,
+    stampRewardName: cfg.stampRewardName,
     pointsPerEuro: cfg.pointsPerEuro,
     enrolled,
     needsEnrolment: cfg.enabled && !enrolled,
