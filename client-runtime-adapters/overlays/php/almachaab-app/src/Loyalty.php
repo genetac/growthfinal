@@ -79,7 +79,14 @@ final class Loyalty
         if (!$before['points'] && $cfg['enabled'] && (int) $cfg['welcomeBonus'] > 0) {
             $engine->run($points['id'], ['type' => 'earn', 'key' => 'welcome:' . $points['id'], 'amount' => (int) $cfg['welcomeBonus'], 'sourceType' => 'welcome', 'sourceId' => $contact['id'], 'note' => 'Sveikinimo dovana'], $now);
         }
-        return ['contactId' => $contact['id'], 'pointsAccountId' => $points['id'], 'stampsAccountId' => $stamps['id']];
+        // A friend's code. A wrong or blocked code never stops the enrolment; the member is told what happened.
+        $referral = null;
+        $code = trim((string) ($in['referralCode'] ?? ''));
+        if ($code !== '') {
+            $r = Runtime::referrals()->join(mb_substr($code, 0, 32), $contact['id'], $now);
+            $referral = $r['ok'] ? ['ok' => true, 'state' => $r['referral']['state']] : ['ok' => false, 'refusal' => $r['refusal']];
+        }
+        return ['contactId' => $contact['id'], 'pointsAccountId' => $points['id'], 'stampsAccountId' => $stamps['id'], 'referral' => $referral];
     }
 
     /** One-time welcome bonus. It is granted when the member enrols; for members already enrolled this is a no-op. */
@@ -118,6 +125,10 @@ final class Loyalty
                 foreach ($d['entries'] as $e) if ($e['kind'] === 'earn') { if ($kind === 'points') $points += $e['delta']; else $stamps += $e['delta']; }
             }
         }
+        // Tiers and referrals look at the same activity: the tier is recomputed, a referral pays on the first qualifying order.
+        $now = self::now();
+        if ($accounts['points'] && $accounts['points']['status'] === 'active') Runtime::tiers()->evaluate($accounts['points']['id'], $now);
+        foreach (Runtime::referrals()->onActivity($contact['id'], $activity, $now) as $paid) Runtime::tiers()->evaluate($paid['referrerAccountId'], $now);
         return $points > 0 || $stamps > 0 ? ['points' => $points, 'stamps' => $stamps] : null;
     }
 
@@ -140,7 +151,13 @@ final class Loyalty
     /** An order was cancelled or refunded: take back what it earned. Whatever cannot be taken back is raised for the owner. */
     public static function reverseForOrder(string $orderId, string $actor = 'system'): array
     {
-        return Runtime::engine()->reverseSource('orders', $orderId, self::now(), $actor);
+        $engine = Runtime::engine(); $now = self::now();
+        $r = $engine->reverseSource('orders', $orderId, $now, $actor);
+        $r['referralsReversed'] = Runtime::referrals()->onReversed('orders', $orderId, $now, $actor);
+        $c = Runtime::contacts()->forLink('order', $orderId);
+        $acct = $c ? self::accountsOf($c['id'])['points'] : null;
+        if ($acct && $acct['status'] === 'active') Runtime::tiers()->evaluate($acct['id'], $now);
+        return $r;
     }
 
     // ---------- rewards ----------
@@ -228,7 +245,18 @@ final class Loyalty
         $consent = Consent::current($contacts->consents($contact['id']));
         $enrolled = $points !== null;
         $stampGoal = (int) $cfg['stampGoal'];
+        $nowIso = self::now();
+        $tier = $points && $points['status'] === 'active' ? Runtime::tiers()->evaluate($points['id'], $nowIso) : null;
+        $unit = fn(string $basis, int $v) => $basis === 'spend_minor' ? preg_replace('/\.00$/', '', number_format($v / 100, 2, '.', '')) . ' €' : ($basis === 'visits' ? "$v apsilank." : "$v tšk.");
+        $refPolicy = Runtime::referrals()->policy(Runtime::POINTS_PROGRAM);
+        $refCode = $points && $refPolicy ? Runtime::referrals()->codeFor($points['id'], $nowIso, Runtime::CODE_PREFIX) : null;
         return [
+            'tier' => $tier ? ['name' => $tier['tier']['name'] ?? null, 'next' => $tier['next'] ? ['name' => $tier['next']['tier']['name'], 'missing' => $unit($tier['ladder']['basis'], (int) $tier['next']['missing'])] : null,
+                'pendingName' => $tier['pending'] ? ($tier['pending']['tier']['name'] ?? 'be lygio') : null, 'pendingAt' => $tier['pending']['at'] ?? null, 'periodEndsAt' => $tier['periodEndsAt'],
+                'levels' => array_map(fn($t) => ['name' => $t['name'], 'needs' => $unit($tier['ladder']['basis'], (int) $t['threshold'])], $tier['ladder']['tiers'])] : null,
+            'referral' => $refPolicy && $refCode ? ['code' => $refCode, 'referrerAward' => (int) $refPolicy['referrerAward'], 'refereeAward' => (int) $refPolicy['refereeAward'], 'minEuro' => $refPolicy['minAmountMinor'] / 100,
+                'made' => array_map(fn($r) => ['state' => $r['state'], 'at' => $r['issuedAt']], Runtime::referrals()->madeBy($points['id']))] : null,
+            'referralOpen' => (bool) $refPolicy,
             'enabled' => (bool) $cfg['enabled'], 'stampGoal' => $stampGoal, 'stampRewardName' => $cfg['stampRewardName'], 'pointsPerEuro' => $cfg['pointsPerEuro'],
             'enrolled' => $enrolled, 'needsEnrolment' => (bool) $cfg['enabled'] && !$enrolled, 'needsReconfirm' => (bool) $cfg['enabled'] && $enrolled && !isset($consent['loyalty']),
             'termsVersion' => Runtime::TERMS_VERSION,

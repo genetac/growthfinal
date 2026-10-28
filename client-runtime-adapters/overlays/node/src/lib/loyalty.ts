@@ -1,7 +1,7 @@
 import { db } from "./db";
 import { setSetting } from "./settings";
 import {
-  POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, VOUCHER_MINUTES, activityFromOrder, displayRates, loyaltySettings, looksRestricted, newKey, refreshPrograms, restrictedSettings, runtime, type LoyaltySettings,
+  CODE_PREFIX, POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, VOUCHER_MINUTES, activityFromOrder, displayRates, loyaltySettings, looksRestricted, newKey, refreshPrograms, restrictedSettings, runtime, type LoyaltySettings,
 } from "./engagement-runtime";
 import type { Order } from "@prisma/client";
 import { currentConsent } from "./engagement/packages/engagement-core/src/index";
@@ -70,8 +70,8 @@ async function accountsOf(contactId: string) {
  * Open the member's accounts after they consent and confirm they are an adult. Idempotent.
  * `by` is set when staff enrol someone on their behalf (a phone customer who agreed in person).
  */
-export async function enrolMember(userId: string | null, input: { contactId?: string; adultConfirmed: boolean; consent: boolean; by?: string }) {
-  const { engine, contacts } = await runtime();
+export async function enrolMember(userId: string | null, input: { contactId?: string; adultConfirmed: boolean; consent: boolean; by?: string; referralCode?: string }) {
+  const { engine, contacts, referrals } = await runtime();
   if (!input.consent) throw new Error("Reikia sutikimo dalyvauti lojalumo programoje.");
   if (!input.adultConfirmed) throw new Error("Dalyvauti gali tik pilnamečiai (18+). Vaiko vardu registruojasi tėvai ar globėjai.");
   const contact = input.contactId ? contacts.get(input.contactId) : userId ? await contactForUser(userId) : undefined;
@@ -86,7 +86,13 @@ export async function enrolMember(userId: string | null, input: { contactId?: st
   if (!before.points && cfg.enabled && cfg.welcomeBonus > 0) {
     engine.run(points.id, { type: "earn", key: `welcome:${points.id}`, amount: cfg.welcomeBonus, sourceType: "welcome", sourceId: contact.id, note: "Sveikinimo dovana" }, now);
   }
-  return { contactId: contact.id, pointsAccountId: points.id, stampsAccountId: stamps.id };
+  // A friend's code. A wrong or blocked code never stops the enrolment; the member is told what happened.
+  let referral: { ok: boolean; state?: string; refusal?: string } | null = null;
+  if (input.referralCode && input.referralCode.trim()) {
+    const r = referrals.join({ code: input.referralCode, refereeContactId: contact.id, now });
+    referral = r.ok ? { ok: true, state: r.referral.state } : { ok: false, refusal: r.refusal };
+  }
+  return { contactId: contact.id, pointsAccountId: points.id, stampsAccountId: stamps.id, referral };
 }
 
 /** One-time welcome bonus. It is granted when the member enrols; for members who already are enrolled this is a no-op. */
@@ -129,13 +135,24 @@ export async function awardForOrder(
       for (const e of d.entries) if (e.kind === "earn") { if (kind === "points") points += e.delta; else stamps += e.delta; }
     }
   }
+  // Tiers and referrals look at the same activity: the member's tier is recomputed, and a referral pays out on the first qualifying order.
+  const { tiers, referrals } = await runtime();
+  const now = new Date().toISOString();
+  if (accounts.points?.status === "active") tiers.evaluate(accounts.points.id, now);
+  for (const r of referrals.onActivity(contact.id, activity, now)) tiers.evaluate(r.referrerAccountId, now);
   return points > 0 || stamps > 0 ? { points, stamps } : null;
 }
 
 /** An order was cancelled or refunded: take back what it earned. Whatever cannot be taken back is raised for the owner. */
 export async function reverseForOrder(orderId: string, actor = "system") {
-  const { engine } = await runtime();
-  return engine.reverseSource("orders", orderId, new Date().toISOString(), actor);
+  const { engine, contacts, tiers, referrals } = await runtime();
+  const now = new Date().toISOString();
+  const r = engine.reverseSource("orders", orderId, now, actor);
+  const referralsReversed = referrals.onReversed("orders", orderId, now, actor);
+  const c = contacts.forLink("order", orderId);
+  const acct = c ? engine.accountsOfSubject(c.id).find((a) => a.programKey === "points") : undefined;
+  if (acct?.status === "active") tiers.evaluate(acct.id, now);
+  return { ...r, referralsReversed };
 }
 
 // ----------------------------------------------------------------------------------------
@@ -224,6 +241,12 @@ export async function memberView(userId: string) {
   const rows = [...(points ? engine.redemptionsOf(points.id) : []), ...(stamps ? engine.redemptionsOf(stamps.id) : [])];
   const nameOf = (rewardId: string) => engine.db.prepare("SELECT name FROM eng_rewards WHERE id = ?").get(rewardId) as { name?: string } | undefined;
   const consent = currentConsent(contacts.consents(contact.id));
+  const { tiers, referrals } = await runtime();
+  const nowIso = new Date().toISOString();
+  const tier = points && points.status === "active" ? tiers.evaluate(points.id, nowIso) : null;
+  const unitOf = (basis: string, v: number) => (basis === "spend_minor" ? `${(v / 100).toFixed(2).replace(/\.00$/, "")} €` : basis === "visits" ? `${v} apsilank.` : `${v} tšk.`);
+  const refPolicy = referrals.policy(POINTS_PROGRAM);
+  const refCode = points && refPolicy ? referrals.codeFor(points.id, nowIso, CODE_PREFIX) : null;
   const enrolled = Boolean(points);
   const migratedWithoutConsent = enrolled && !consent.loyalty;
   return {
@@ -239,6 +262,13 @@ export async function memberView(userId: string) {
     profile: enrolled
       ? { points: spendable, held: points!.held, lifetimePoints: points!.totals.earned, stamps: stamps ? Math.min(stamps.balance, cfg.stampGoal) : 0, stampCardReady: stamps ? stamps.balance - stamps.held >= cfg.stampGoal : false, totalStamps: stamps?.totals.earned ?? 0 }
       : null,
+    tier: tier
+      ? { name: tier.tier?.name ?? null, next: tier.next ? { name: tier.next.tier.name, missing: unitOf(tier.ladder.basis, tier.next.missing) } : null, pendingName: tier.pending ? tier.pending.tier?.name ?? "be lygio" : null, pendingAt: tier.pending?.at ?? null, periodEndsAt: tier.periodEndsAt, levels: tier.ladder.tiers.map((t) => ({ name: t.name, needs: unitOf(tier.ladder.basis, t.threshold) })) }
+      : null,
+    referral: refPolicy && refCode
+      ? { code: refCode, referrerAward: refPolicy.referrerAward, refereeAward: refPolicy.refereeAward, minEuro: refPolicy.minAmountMinor / 100, made: referrals.madeBy(points!.id).map((r) => ({ state: r.state, at: r.issuedAt })) }
+      : null,
+    referralOpen: Boolean(refPolicy),
     rewards: rewards.filter((r) => !looksRestricted(r.name, "", restricted) && !looksRestricted(r.description, "", restricted)).map((r) => ({ id: r.id, name: r.name, description: r.description, pointsCost: r.pointsCost, affordable: spendable >= r.pointsCost })),
     redemptions: rows.slice(0, 20).map((r) => ({ ...toVoucher(r, names), rewardName: nameOf(r.rewardId)?.name ?? "Prizas" })),
     transactions: [...(pointsHistory?.entries ?? [])].reverse().slice(0, 20).map((e) => ({ id: e.id, type: e.kind === "spend" ? "redeem" : e.kind, points: e.delta, note: e.note ?? "", createdAt: e.at })),

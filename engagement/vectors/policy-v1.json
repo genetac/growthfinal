@@ -3228,5 +3228,3709 @@
       "key": "ZX6QhBcv-v-BISb_0v2YgA40TTN5KQpnMXEjuYBF4MQ",
       "token": "eyJjIjoiY29udGFjdC0xIiwiayI6ImNhbXAtMSIsInAiOiJtYXJrZXRpbmdfZW1haWwifQ.QQTOlv7ru12cB7D3MiYWsu5sF9gPLO2yrftbEbRhJ-M"
     }
+  },
+  "tiersReferrals": {
+    "periods": [
+      {
+        "start": "2026-01-31T00:00:00.000Z",
+        "months": 1,
+        "now": "2026-04-15T00:00:00.000Z",
+        "endsAt": "2026-04-30T00:00:00.000Z"
+      },
+      {
+        "start": "2026-01-31T00:00:00.000Z",
+        "months": 3,
+        "now": "2026-01-31T00:00:00.000Z",
+        "endsAt": "2026-04-30T00:00:00.000Z"
+      },
+      {
+        "start": "2025-02-28T10:00:00.000Z",
+        "months": 12,
+        "now": "2026-06-01T00:00:00.000Z",
+        "endsAt": "2027-02-28T10:00:00.000Z"
+      },
+      {
+        "start": "2026-05-31T00:00:00.000Z",
+        "months": 1,
+        "now": "2026-06-30T23:59:59.000Z",
+        "endsAt": "2026-07-31T00:00:00.000Z"
+      }
+    ],
+    "ladders": [
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "errors": []
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "errors": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "a",
+              "name": "A",
+              "rank": 1,
+              "threshold": 5
+            },
+            {
+              "key": "a",
+              "name": "B",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "errors": [
+          "duplicate rank 1",
+          "duplicate key a",
+          "tier a must need more than a"
+        ]
+      }
+    ],
+    "evaluations": [
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 10000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 10000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 10000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-04-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 10000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 10000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-04-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 10000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 10000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 10000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-04-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-04-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "silver",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 20000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 20000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 20000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 20000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 20000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "down",
+          "effectiveAt": "2026-04-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 20000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 20000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 20000
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "down",
+          "effectiveAt": "2026-04-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "gold",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": 365,
+          "downgrade": "period_end",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "silver",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10000
+            },
+            {
+              "key": "gold",
+              "name": "G",
+              "rank": 2,
+              "threshold": 30000
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 5
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 5
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 5
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 5
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 5
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 5
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 5
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 0,
+          "spendMinor": 0,
+          "visits": 0,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 5
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "silver",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "silver",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "gold",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "gold",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 9999,
+          "spendMinor": 9999,
+          "visits": 4,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "change": "down",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": {
+            "tier": "reg",
+            "missing": 1
+          }
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 10000,
+          "spendMinor": 10000,
+          "visits": 5,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 29999,
+          "spendMinor": 29999,
+          "visits": 14,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 30000,
+          "spendMinor": 30000,
+          "visits": 15,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": null,
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "silver",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "gold",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "up",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": null,
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      },
+      {
+        "ladder": {
+          "basis": "visits",
+          "windowDays": 365,
+          "downgrade": "immediate",
+          "periodMonths": 3,
+          "tiers": [
+            {
+              "key": "reg",
+              "name": "R",
+              "rank": 1,
+              "threshold": 5
+            }
+          ]
+        },
+        "snapshot": {
+          "valueEarned": 50000,
+          "spendMinor": 50000,
+          "visits": 25,
+          "at": "2026-03-01T00:00:00.000Z"
+        },
+        "current": "reg",
+        "periodEndsAt": "2026-04-01T00:00:00.000Z",
+        "result": {
+          "tier": "reg",
+          "change": "none",
+          "effectiveAt": "2026-03-01T00:00:00.000Z",
+          "toNext": null
+        }
+      }
+    ],
+    "identifiers": [
+      {
+        "input": "Ana.B+x@Gmail.com",
+        "email": "anab@gmail.com",
+        "phone": null,
+        "code": "ANABXGMAILCOM"
+      },
+      {
+        "input": "ana@googlemail.com",
+        "email": "ana@googlemail.com",
+        "phone": null,
+        "code": "ANAGOOGLEMAILCOM"
+      },
+      {
+        "input": " Jo@X.lt ",
+        "email": "jo@x.lt",
+        "phone": null,
+        "code": "JOXLT"
+      },
+      {
+        "input": "bad",
+        "email": null,
+        "phone": null,
+        "code": "BAD"
+      },
+      {
+        "input": "",
+        "email": null,
+        "phone": null,
+        "code": ""
+      },
+      {
+        "input": "+370 600 00001",
+        "email": null,
+        "phone": "37060000001",
+        "code": "37060000001"
+      },
+      {
+        "input": "00370-600-00001",
+        "email": null,
+        "phone": "37060000001",
+        "code": "0037060000001"
+      },
+      {
+        "input": "ab-12 c",
+        "email": null,
+        "phone": "12",
+        "code": "AB12C"
+      }
+    ],
+    "fraud": [
+      {
+        "referrer": {
+          "contactId": "a",
+          "email": "ana@x.lt"
+        },
+        "referee": {
+          "contactId": "a"
+        },
+        "already": false,
+        "flags": [
+          "self_referral"
+        ]
+      },
+      {
+        "referrer": {
+          "contactId": "a",
+          "email": "a.na@gmail.com"
+        },
+        "referee": {
+          "contactId": "b",
+          "email": "ana+1@gmail.com"
+        },
+        "already": false,
+        "flags": [
+          "same_email"
+        ]
+      },
+      {
+        "referrer": {
+          "contactId": "a",
+          "phone": "+370 600 00001"
+        },
+        "referee": {
+          "contactId": "b",
+          "phone": "0037060000001"
+        },
+        "already": true,
+        "flags": [
+          "same_phone",
+          "already_referred"
+        ]
+      },
+      {
+        "referrer": {
+          "contactId": "a",
+          "householdKey": "h1"
+        },
+        "referee": {
+          "contactId": "b",
+          "householdKey": "h1"
+        },
+        "already": false,
+        "flags": [
+          "same_household"
+        ]
+      },
+      {
+        "referrer": {
+          "contactId": "a",
+          "email": "a@x.lt"
+        },
+        "referee": {
+          "contactId": "b",
+          "email": "b@x.lt"
+        },
+        "already": false,
+        "flags": []
+      }
+    ],
+    "qualify": [
+      {
+        "referral": {
+          "id": "r1",
+          "programId": "p",
+          "code": "ALMA1234",
+          "referrerAccountId": "acc-a",
+          "referrerContactId": "a",
+          "refereeContactId": "b",
+          "state": "joined",
+          "flags": [],
+          "issuedAt": "2026-01-01T00:00:00.000Z",
+          "qualifiedBy": null,
+          "lapsesAt": null
+        },
+        "activity": {
+          "id": "o1",
+          "kind": "purchase",
+          "contactId": "b",
+          "amountMinor": 1000
+        },
+        "policy": {
+          "qualifyingKind": "purchase",
+          "minAmountMinor": 1000,
+          "referrerAward": 50,
+          "refereeAward": 20,
+          "lapseDays": 30
+        },
+        "result": {
+          "id": "r1",
+          "programId": "p",
+          "code": "ALMA1234",
+          "referrerAccountId": "acc-a",
+          "referrerContactId": "a",
+          "refereeContactId": "b",
+          "state": "qualified",
+          "flags": [],
+          "issuedAt": "2026-01-01T00:00:00.000Z",
+          "qualifiedBy": {
+            "kind": "purchase",
+            "activityId": "o1"
+          },
+          "lapsesAt": null
+        }
+      },
+      {
+        "referral": {
+          "id": "r1",
+          "programId": "p",
+          "code": "ALMA1234",
+          "referrerAccountId": "acc-a",
+          "referrerContactId": "a",
+          "refereeContactId": "b",
+          "state": "joined",
+          "flags": [],
+          "issuedAt": "2026-01-01T00:00:00.000Z",
+          "qualifiedBy": null,
+          "lapsesAt": null
+        },
+        "activity": {
+          "id": "o2",
+          "kind": "purchase",
+          "contactId": "b",
+          "amountMinor": 999
+        },
+        "policy": {
+          "qualifyingKind": "purchase",
+          "minAmountMinor": 1000,
+          "referrerAward": 50,
+          "refereeAward": 20,
+          "lapseDays": 30
+        },
+        "result": {
+          "id": "r1",
+          "programId": "p",
+          "code": "ALMA1234",
+          "referrerAccountId": "acc-a",
+          "referrerContactId": "a",
+          "refereeContactId": "b",
+          "state": "joined",
+          "flags": [],
+          "issuedAt": "2026-01-01T00:00:00.000Z",
+          "qualifiedBy": null,
+          "lapsesAt": null
+        }
+      },
+      {
+        "referral": {
+          "id": "r1",
+          "programId": "p",
+          "code": "ALMA1234",
+          "referrerAccountId": "acc-a",
+          "referrerContactId": "a",
+          "refereeContactId": "b",
+          "state": "joined",
+          "flags": [],
+          "issuedAt": "2026-01-01T00:00:00.000Z",
+          "qualifiedBy": null,
+          "lapsesAt": null
+        },
+        "activity": {
+          "id": "o3",
+          "kind": "booking",
+          "contactId": "b",
+          "amountMinor": 5000
+        },
+        "policy": {
+          "qualifyingKind": "purchase",
+          "minAmountMinor": 1000,
+          "referrerAward": 50,
+          "refereeAward": 20,
+          "lapseDays": 30
+        },
+        "result": {
+          "id": "r1",
+          "programId": "p",
+          "code": "ALMA1234",
+          "referrerAccountId": "acc-a",
+          "referrerContactId": "a",
+          "refereeContactId": "b",
+          "state": "joined",
+          "flags": [],
+          "issuedAt": "2026-01-01T00:00:00.000Z",
+          "qualifiedBy": null,
+          "lapsesAt": null
+        }
+      },
+      {
+        "referral": {
+          "id": "r1",
+          "programId": "p",
+          "code": "ALMA1234",
+          "referrerAccountId": "acc-a",
+          "referrerContactId": "a",
+          "refereeContactId": "b",
+          "state": "joined",
+          "flags": [],
+          "issuedAt": "2026-01-01T00:00:00.000Z",
+          "qualifiedBy": null,
+          "lapsesAt": null
+        },
+        "activity": {
+          "id": "o4",
+          "kind": "purchase",
+          "contactId": "c",
+          "amountMinor": 5000
+        },
+        "policy": {
+          "qualifyingKind": "purchase",
+          "minAmountMinor": 1000,
+          "referrerAward": 50,
+          "refereeAward": 20,
+          "lapseDays": 30
+        },
+        "result": {
+          "id": "r1",
+          "programId": "p",
+          "code": "ALMA1234",
+          "referrerAccountId": "acc-a",
+          "referrerContactId": "a",
+          "refereeContactId": "b",
+          "state": "joined",
+          "flags": [],
+          "issuedAt": "2026-01-01T00:00:00.000Z",
+          "qualifiedBy": null,
+          "lapsesAt": null
+        }
+      }
+    ],
+    "payoutKeys": {
+      "referrer": "referral:r1:referrer",
+      "referee": "referral:r1:referee"
+    }
   }
 }

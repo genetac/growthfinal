@@ -1,6 +1,6 @@
 # Growth engagement engine
 
-Customer value programs for Growth OS: points, stamp cards, rewards, refunds, expiry, approvals, customer contacts, consent and retention. Each business switches behaviour on through validated configuration, not code. Tier ladders and referral policies can be configured and validated, but no client kit uses them yet. This folder is part of growthfinal; the Node and PHP client kits get their copy from here when `scripts/upgrade-client-kits.py` builds them.
+Customer value programs for Growth OS: points, stamp cards, rewards, refunds, expiry, approvals, customer contacts, consent and retention. Each business switches behaviour on through validated configuration, not code. Tier ladders and refer-a-friend policies run in both client kits since 0.3.0. This folder is part of growthfinal; the Node and PHP client kits get their copy from here when `scripts/upgrade-client-kits.py` builds them.
 
 ## How it is built
 

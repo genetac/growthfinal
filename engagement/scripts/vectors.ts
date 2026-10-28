@@ -6,6 +6,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
+  currentPeriodEnd, evaluateTier, validateLadder, fraudSignals, normEmail, normPhone, normCode, qualify, payoutKeys,
   CAMPAIGN_AUDIENCES, approveCampaign, b64url, batchSize, campaignAudience, emailHash, isSuppressed, unsubscribeKey, unsubscribeToken, validateCampaign,
   MemoryStore, backfillContacts, blueprintFor, currentConsent, decide, evaluate, matchContact, mergeConsent, normalizeEmail, normalizePhone, segmentOf, requestApproval, requirementFor, retentionPlan, validateProgram, BUSINESS_TYPES,
   type Activity, type ApprovalRole, type ApprovalSettings, type ApprovalSubject, type Command, type EarnRule, type ProgramPolicy,
@@ -212,6 +213,33 @@ async function runCampaigns() {
   };
 }
 
+function runTiersReferrals() {
+  const ladder = { basis: 'spend_minor' as const, windowDays: 365, downgrade: 'period_end' as const, periodMonths: 3, tiers: [{ key: 'silver', name: 'S', rank: 1, threshold: 10000 }, { key: 'gold', name: 'G', rank: 2, threshold: 30000 }] };
+  const imm = { ...ladder, basis: 'visits' as const, downgrade: 'immediate' as const, tiers: [{ key: 'reg', name: 'R', rank: 1, threshold: 5 }] };
+  const snaps = [0, 9999, 10000, 29999, 30000, 50000].map((m) => ({ valueEarned: m, spendMinor: m, visits: Math.floor(m / 2000), at: '2026-03-01T00:00:00.000Z' }));
+  const policy = { qualifyingKind: 'purchase' as const, minAmountMinor: 1000, referrerAward: 50, refereeAward: 20, lapseDays: 30 };
+  const base = { id: 'r1', programId: 'p', code: 'ALMA1234', referrerAccountId: 'acc-a', referrerContactId: 'a', refereeContactId: 'b', state: 'joined' as const, flags: [], issuedAt: '2026-01-01T00:00:00.000Z', qualifiedBy: null, lapsesAt: null };
+  return {
+    periods: [['2026-01-31T00:00:00.000Z', 1, '2026-04-15T00:00:00.000Z'], ['2026-01-31T00:00:00.000Z', 3, '2026-01-31T00:00:00.000Z'], ['2025-02-28T10:00:00.000Z', 12, '2026-06-01T00:00:00.000Z'], ['2026-05-31T00:00:00.000Z', 1, '2026-06-30T23:59:59.000Z']]
+      .map(([start, months, now]) => ({ start, months, now, endsAt: currentPeriodEnd(start as string, months as number, now as string) })),
+    ladders: [ladder, imm, { ...ladder, tiers: [{ key: 'a', name: 'A', rank: 1, threshold: 5 }, { key: 'a', name: 'B', rank: 1, threshold: 5 }] }].map((l) => ({ ladder: l, errors: validateLadder(l) })),
+    evaluations: [ladder, imm].flatMap((l) => snaps.flatMap((s) => [null, 'silver', 'gold', 'reg'].flatMap((cur) => [null, '2026-04-01T00:00:00.000Z'].map((end) => ({ ladder: l, snapshot: s, current: cur, periodEndsAt: end, result: evaluateTier(l, s, cur, end) }))))),
+    identifiers: ['Ana.B+x@Gmail.com', 'ana@googlemail.com', ' Jo@X.lt ', 'bad', '', '+370 600 00001', '00370-600-00001', 'ab-12 c'].map((v) => ({ input: v, email: normEmail(v), phone: normPhone(v), code: normCode(v) })),
+    fraud: [
+      [{ contactId: 'a', email: 'ana@x.lt' }, { contactId: 'a' }, false],
+      [{ contactId: 'a', email: 'a.na@gmail.com' }, { contactId: 'b', email: 'ana+1@gmail.com' }, false],
+      [{ contactId: 'a', phone: '+370 600 00001' }, { contactId: 'b', phone: '0037060000001' }, true],
+      [{ contactId: 'a', householdKey: 'h1' }, { contactId: 'b', householdKey: 'h1' }, false],
+      [{ contactId: 'a', email: 'a@x.lt' }, { contactId: 'b', email: 'b@x.lt' }, false],
+    ].map(([a, b, already]) => ({ referrer: a, referee: b, already, flags: fraudSignals(a as never, b as never, already as boolean) })),
+    qualify: [
+      { id: 'o1', kind: 'purchase', contactId: 'b', amountMinor: 1000 }, { id: 'o2', kind: 'purchase', contactId: 'b', amountMinor: 999 },
+      { id: 'o3', kind: 'booking', contactId: 'b', amountMinor: 5000 }, { id: 'o4', kind: 'purchase', contactId: 'c', amountMinor: 5000 },
+    ].map((act) => ({ referral: base, activity: act, policy, result: qualify(base, act as never, policy) })),
+    payoutKeys: payoutKeys(base),
+  };
+}
+
 function runPolicy() {
   return {
     version: 1,
@@ -241,7 +269,7 @@ const file = new URL('../vectors/ledger-v1.json', import.meta.url);
 const policyFile = new URL('../vectors/policy-v1.json', import.meta.url);
 const mode = process.argv[2] ?? 'check';
 const now = JSON.stringify({ version: 1, scenarios: run() }, null, 2) + '\n';
-const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns() }, null, 2) + '\n';
+const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals() }, null, 2) + '\n';
 if (mode === 'write') { writeFileSync(file, now); writeFileSync(policyFile, policyNow); console.log('vectors written'); }
 else if (readFileSync(file, 'utf8') !== now) { console.error('engine output differs from vectors/ledger-v1.json'); process.exit(1); }
 else if (readFileSync(policyFile, 'utf8') !== policyNow) { console.error('engine output differs from vectors/policy-v1.json'); process.exit(1); }

@@ -15,8 +15,8 @@ Value is never stored as an editable number. It's a history of entries, and the 
 | Rules | `src/rules.ts` | Closed condition language: equal, not equal, one of, at least, at most, has tag, lacks tag. Two award types: fixed or rate. Purchases earn on `eligibleAmountMinor` only |
 | Rewards | `src/rewards.ts` | Server-side price, stock, per-member limit, availability window, redemption states, voucher codes |
 | Approvals | `src/approvals.ts` | Team mode (second person) or solo mode (cool-off and digest); thresholds in spend-equivalent units; lapse |
-| Tiers | `src/tiers.ts` | Ladder validation; deterministic evaluation; downgrade now or at period end (not used by a kit yet) |
-| Referrals | `src/referrals.ts` | Codes, fraud signals, qualifying activity, one payout key per side (not used by a kit yet) |
+| Tiers | `src/tiers.ts` | Ladder validation; deterministic evaluation; downgrade now or at period end; period ends counted from joining. Store: `adapters/sqlite/tiers.ts` (snapshot from `eng_activities` and earn entries, `eng_tier_states`, append-only `eng_tier_changes`) |
+| Referrals | `src/referrals.ts` | Codes, fraud signals, qualifying activity, one payout key per side. Store: `adapters/sqlite/referrals.ts` (one shared code per member in `eng_referral_codes`, one referral per referred person, payouts reversed with the qualifying activity) |
 | Contacts | `src/contacts.ts` | One contact per person: normalised e-mail and phone, matching, backfill from users and orders, review list, merge plan |
 | Merge | `src/merge.ts` | What happens to programs when two customer records are one person |
 | Consent | `src/consent.ts` | Append-only records per purpose (`loyalty`, `push`, `marketing_email`); the latest decides |

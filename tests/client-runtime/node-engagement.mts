@@ -327,6 +327,45 @@ assert.equal((await loyalty.markRedemptionUsed(card.code)).status, 'used');
 assert.equal(engine.history(stamps6.id).account.balance, 0);
 ok('a full stamp card redeems once into a voucher');
 
+// ---- tiers and referrals (VALUE-TIERS-3, VALUE-REFER-4): set by the owner, shown to the member ----------------------
+const rt = await import('./src/lib/engagement-runtime');
+await assert.rejects(rt.saveTierSettings({ enabled: true }, 'staff1', 'staff'), /savininkas/);
+await assert.rejects(rt.saveTierSettings({ enabled: true, tiers: [{ name: 'Auksinis', threshold: 50 }, { name: 'Sidabrinis', threshold: 40 }] }, 'owner', 'owner'), /daugiau/);
+await assert.rejects(rt.saveReferralSettings({ enabled: true, referrerAward: 0, refereeAward: 0 }, 'owner', 'owner'), /Bent viena/);
+await rt.saveTierSettings({ enabled: true, basis: 'spend', tiers: [{ name: 'Sidabrinis', threshold: 20 }, { name: 'Auksinis', threshold: 100 }] }, 'owner', 'owner');
+await rt.saveReferralSettings({ enabled: true, referrerAward: 30, refereeAward: 10, minEuro: 5, lapseDays: 60 }, 'owner', 'owner');
+assert.equal((await runtime()).engine.config(POINTS_PROGRAM).ladder?.tiers[0].threshold, 2000, 'euros are stored as cents');
+user('u17', 'vika@example.lt', 'Vika'); user('u18', 'tomas@example.lt', 'Tomas'); user('u19', 'ieva@example.lt', 'Ieva');
+await loyalty.enrolMember('u17', { consent: true, adultConfirmed: true });
+order('t1', { userId: 'u17', customerName: 'Vika', email: 'vika@example.lt', total: 25, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 4]) });
+await loyalty.awardForOrder(await o('t1'));
+const v17 = await loyalty.memberView('u17');
+assert.equal(v17.tier?.name, 'Sidabrinis');
+assert.deepEqual(v17.tier?.next, { name: 'Auksinis', missing: '75 €' });
+const refCode = v17.referral!.code;
+assert.match(refCode, /^ALM[2-9A-Z]{5}$/);
+const p17 = () => engine.accountsOfSubject(c17.id).find((a) => a.programKey === 'points')!;
+const c17 = await loyalty.contactForUser('u17');
+const before17 = p17().balance;
+const j18 = await loyalty.enrolMember('u18', { consent: true, adultConfirmed: true, referralCode: ' ' + refCode.toLowerCase() });
+assert.deepEqual(j18.referral, { ok: true, state: 'joined' });
+const c18 = await loyalty.contactForUser('u18');
+const p18 = () => engine.accountsOfSubject(c18.id).find((a) => a.programKey === 'points')!;
+const before18 = p18().balance;
+order('t2', { userId: 'u18', customerName: 'Tomas', email: 'tomas@example.lt', total: 12.5, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 2]) });
+const earned18 = (await loyalty.awardForOrder(await o('t2')))!.points;
+assert.equal(await loyalty.awardForOrder(await o('t2')), null, 'replaying the order changes nothing');
+assert.equal(p17().balance - before17, 30, 'the friend who shared the code is paid once');
+assert.equal(p18().balance - before18, earned18 + 10, 'the new customer gets the order points and the welcome points');
+assert.equal((await loyalty.memberView('u17')).referral!.made.filter((m) => m.state === 'rewarded').length, 1);
+const rev = await loyalty.reverseForOrder('t2', 'staff');
+assert.equal(rev.referralsReversed, 1);
+assert.equal(p17().balance, before17, 'a refunded first order takes the referral points back');
+assert.equal((await loyalty.enrolMember('u17', { consent: true, adultConfirmed: true, referralCode: refCode })).referral?.state, 'blocked', 'nobody refers themselves');
+assert.deepEqual((await loyalty.enrolMember('u19', { consent: true, adultConfirmed: true, referralCode: 'NOPE2345' })).referral, { ok: false, refusal: 'unknown_code' });
+assert.equal((await loyalty.memberView('u19')).profile !== null, true, 'a wrong code does not stop the joining');
+ok('tiers and referrals: owner-only settings in euros; tier shown with what is missing; a referral pays each side once and is taken back on refund');
+
 // ---- erasure and retention -------------------------------------------------------------------------------------------
 const erased = await eraseMember('u4', 'member:u4');
 assert.equal(erased.forfeited, 36);

@@ -26,14 +26,18 @@ final class Runtime
     private static ?Store $engine = null;
     private static ?ContactStore $contacts = null;
     private static ?CampaignStore $campaigns = null;
+    private static ?TierStore $tiers = null;
+    private static ?ReferralStore $referrals = null;
     private static bool $booting = false;
     private static bool $ready = false;
 
-    public static function reset(): void { self::$engine = null; self::$contacts = null; self::$campaigns = null; self::$ready = false; self::$booting = false; }
+    public static function reset(): void { self::$engine = null; self::$contacts = null; self::$campaigns = null; self::$tiers = null; self::$referrals = null; self::$ready = false; self::$booting = false; }
 
     public static function engine(): Store { self::boot(); return self::$engine; }
     public static function contacts(): ContactStore { self::boot(); return self::$contacts; }
     public static function campaigns(): CampaignStore { self::boot(); return self::$campaigns ??= new CampaignStore(self::$engine, self::$contacts); }
+    public static function tiers(): TierStore { self::boot(); return self::$tiers ??= new TierStore(self::$engine); }
+    public static function referrals(): ReferralStore { self::boot(); return self::$referrals ??= new ReferralStore(self::$engine); }
 
     private static function open(): void
     {
@@ -88,10 +92,102 @@ final class Runtime
             $stamps['approvals'] = Program::approvalsFromEuro($stamps, ['mode' => $stamps['approvals']['mode']]);
             $stamps['enrolment']['termsVersion'] = self::TERMS_VERSION;
         }
+        // Tiers and referrals as the owner set them in the admin panel win over the imported file.
+        $tierSet = self::tierSettings();
+        if ($tierSet['setAt']) $points['ladder'] = $tierSet['enabled'] ? self::ladderFrom($tierSet) : null;
+        $refSet = self::referralSettings();
+        if ($refSet['setAt']) $points['referral'] = $refSet['enabled'] ? self::referralPolicyFrom($refSet) : null;
         // The business's own wording for the full-card reward wins over the imported or default name; the price does not change.
         $own = self::rewardWording()['stampRewardName'];
         if ($own) $stamps['rewards'] = array_map(fn($r) => $r['key'] === 'full-card' ? ['name' => $own] + $r : $r, $stamps['rewards']);
         return ['points' => $points, 'stamps' => $stamps];
+    }
+
+    // ---- tiers (VALUE-TIERS-3) and referrals (VALUE-REFER-4), set by the owner; thresholds in euros, visits or points ----
+
+    public const TIER_DEFAULTS = ['enabled' => false, 'basis' => 'spend', 'windowDays' => 365, 'downgrade' => 'period_end', 'periodMonths' => 12, 'tiers' => [['name' => 'Sidabrinis', 'threshold' => 100], ['name' => 'Auksinis', 'threshold' => 300]], 'setBy' => null, 'setAt' => null];
+    public const REFERRAL_DEFAULTS = ['enabled' => false, 'referrerAward' => 50, 'refereeAward' => 20, 'minEuro' => 10, 'lapseDays' => 60, 'setBy' => null, 'setAt' => null];
+    private const BASIS = ['spend' => 'spend_minor', 'visits' => 'visits', 'points' => 'value_earned'];
+
+    public static function tierSettings(): array { $v = Settings::get('engagement:tiers'); return array_merge(self::TIER_DEFAULTS, is_array($v) ? $v : []); }
+    public static function referralSettings(): array { $v = Settings::get('engagement:referral'); return array_merge(self::REFERRAL_DEFAULTS, is_array($v) ? $v : []); }
+
+    public static function ladderFrom(array $s): array
+    {
+        $tiers = [];
+        foreach (array_values($s['tiers']) as $i => $t) $tiers[] = ['key' => 'tier-' . ($i + 1), 'name' => trim((string) $t['name']), 'rank' => $i + 1, 'threshold' => (int) round($s['basis'] === 'spend' ? (float) $t['threshold'] * 100 : (float) $t['threshold'])];
+        return ['basis' => self::BASIS[$s['basis']] ?? 'spend_minor', 'windowDays' => $s['windowDays'] === null ? null : (int) $s['windowDays'], 'downgrade' => $s['downgrade'], 'periodMonths' => (int) $s['periodMonths'], 'tiers' => $tiers];
+    }
+
+    public static function tierSettingsProblems(array $s): array
+    {
+        $out = [];
+        if (!isset(self::BASIS[$s['basis']])) $out[] = 'Pasirinkite, pagal ką skaičiuojami lygiai.';
+        if ($s['windowDays'] !== null && (!is_int($s['windowDays']) || $s['windowDays'] < 30 || $s['windowDays'] > 730)) $out[] = 'Laikotarpis turi būti 30–730 dienų arba „visas laikas“.';
+        if (!is_int($s['periodMonths']) || $s['periodMonths'] < 1 || $s['periodMonths'] > 24) $out[] = 'Lygio peržiūros laikotarpis turi būti 1–24 mėn.';
+        if (!in_array($s['downgrade'], ['period_end', 'immediate'], true)) $out[] = 'Netinkama lygio sumažinimo taisyklė.';
+        if ($s['enabled'] && (count($s['tiers']) < 1 || count($s['tiers']) > Tiers::KIT_MAX_TIERS)) $out[] = 'Galima turėti 1–' . Tiers::KIT_MAX_TIERS . ' lygius.';
+        foreach (array_values($s['tiers']) as $i => $t) {
+            $n = trim((string) ($t['name'] ?? ''));
+            if (mb_strlen($n) < 2 || mb_strlen($n) > 40) $out[] = ($i + 1) . ' lygio pavadinimas turi būti 2–40 simbolių.';
+            if (!is_numeric($t['threshold'] ?? null) || (float) $t['threshold'] <= 0) $out[] = ($i + 1) . ' lygio riba turi būti didesnė už 0.';
+        }
+        if (!$out) foreach (Program::validateLadder(self::ladderFrom($s)) as $m) $out[] = str_contains($m, 'must need more') ? 'Kiekvienas kitas lygis turi reikalauti daugiau nei ankstesnis.' : $m;
+        return $out;
+    }
+
+    public static function saveTierSettings(array $in, string $by, string $role): array
+    {
+        if ($role !== 'owner') throw new EngagementError('owner_only', 'Tik savininkas gali keisti lygius.');
+        $cur = self::tierSettings();
+        $next = [
+            'enabled' => is_bool($in['enabled'] ?? null) ? $in['enabled'] : $cur['enabled'],
+            'basis' => (string) ($in['basis'] ?? $cur['basis']),
+            'windowDays' => array_key_exists('windowDays', $in) ? ($in['windowDays'] === null ? null : (is_numeric($in['windowDays']) ? (int) $in['windowDays'] : -1)) : $cur['windowDays'],
+            'downgrade' => (string) ($in['downgrade'] ?? $cur['downgrade']),
+            'periodMonths' => array_key_exists('periodMonths', $in) ? (is_numeric($in['periodMonths']) ? (int) $in['periodMonths'] : -1) : $cur['periodMonths'],
+            'tiers' => is_array($in['tiers'] ?? null) ? array_map(fn($t) => ['name' => (string) ($t['name'] ?? ''), 'threshold' => is_numeric($t['threshold'] ?? null) ? $t['threshold'] + 0 : 0], array_values($in['tiers'])) : $cur['tiers'],
+            'setBy' => $by, 'setAt' => Units::now(),
+        ];
+        if ($bad = self::tierSettingsProblems($next)) throw new EngagementError('invalid_tiers', implode(' ', $bad));
+        Settings::set('engagement:tiers', $next);
+        Settings::reset();
+        self::refreshPrograms();
+        return $next;
+    }
+
+    public static function referralPolicyFrom(array $s): array
+    {
+        return ['qualifyingKind' => 'purchase', 'minAmountMinor' => (int) round((float) $s['minEuro'] * 100), 'referrerAward' => (int) $s['referrerAward'], 'refereeAward' => (int) $s['refereeAward'], 'lapseDays' => $s['lapseDays'] === null ? null : (int) $s['lapseDays']];
+    }
+
+    public static function referralSettingsProblems(array $s): array
+    {
+        $out = [];
+        foreach ([[$s['referrerAward'], 'Kviečiančiojo'], [$s['refereeAward'], 'Pakviestojo']] as [$v, $label]) if (!is_int($v) || $v < 0 || $v > 100000) $out[] = "$label taškai turi būti sveikas skaičius 0–100000.";
+        if ((int) $s['referrerAward'] + (int) $s['refereeAward'] <= 0) $out[] = 'Bent viena pusė turi ką nors gauti.';
+        if (!is_numeric($s['minEuro']) || $s['minEuro'] < 0 || $s['minEuro'] > 10000) $out[] = 'Mažiausia pirmo užsakymo suma turi būti 0–10000 €.';
+        if ($s['lapseDays'] !== null && (!is_int($s['lapseDays']) || $s['lapseDays'] < 7 || $s['lapseDays'] > 365)) $out[] = 'Pirmą užsakymą reikia atlikti per 7–365 dienas.';
+        return $out;
+    }
+
+    public static function saveReferralSettings(array $in, string $by, string $role): array
+    {
+        if ($role !== 'owner') throw new EngagementError('owner_only', 'Tik savininkas gali keisti rekomendacijų programą.');
+        $cur = self::referralSettings();
+        $int = fn($k) => array_key_exists($k, $in) ? (is_numeric($in[$k]) && (float) $in[$k] == (int) $in[$k] ? (int) $in[$k] : -1) : $cur[$k];
+        $next = [
+            'enabled' => is_bool($in['enabled'] ?? null) ? $in['enabled'] : $cur['enabled'],
+            'referrerAward' => $int('referrerAward'), 'refereeAward' => $int('refereeAward'),
+            'minEuro' => array_key_exists('minEuro', $in) ? (is_numeric($in['minEuro']) ? $in['minEuro'] + 0 : -1) : $cur['minEuro'],
+            'lapseDays' => array_key_exists('lapseDays', $in) ? ($in['lapseDays'] === null ? null : $int('lapseDays')) : $cur['lapseDays'],
+            'setBy' => $by, 'setAt' => Units::now(),
+        ];
+        if ($bad = self::referralSettingsProblems($next)) throw new EngagementError('invalid_referral', implode(' ', $bad));
+        Settings::set('engagement:referral', $next);
+        Settings::reset();
+        self::refreshPrograms();
+        return $next;
     }
 
     // ---- reward wording: names from the program file or the defaults; the owner or staff can rename them ----

@@ -23,7 +23,15 @@ final class Store
         return (string) file_get_contents($file);
     }
 
-    public function migrate(): void { Db::pdo()->exec(self::schemaSql()); }
+    public function migrate(): void
+    {
+        // Before 0.3 eng_referrals had one row per code and was never written by any kit. An empty table of that shape is replaced.
+        $old = Db::one("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'eng_referrals'");
+        if ($old && str_contains((string) $old['sql'], "'issued'") && (int) Db::value('SELECT COUNT(*) FROM eng_referrals') === 0) {
+            Db::pdo()->exec('DROP INDEX IF EXISTS eng_referrals_one_referee; DROP TABLE eng_referrals;');
+        }
+        Db::pdo()->exec(self::schemaSql());
+    }
 
     public function tx(callable $fn): mixed { return Db::tx($fn); }
 
@@ -143,6 +151,8 @@ final class Store
         $now ??= $activity['at'];
         return $this->tx(function () use ($accountId, $activity, $now) {
             $a = Db::one('SELECT program_id FROM eng_accounts WHERE id = ?', [$accountId]);
+            Db::exec('INSERT INTO eng_activities (tenant_id, account_id, source, activity_id, kind, amount_minor, eligible_minor, at) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING',
+                [$this->tenant, $accountId, $activity['source'], $activity['id'], $activity['kind'], $activity['amountMinor'] ?? null, $activity['eligibleAmountMinor'] ?? null, $activity['at']]);
             $out = [];
             foreach (Rules::evaluate($this->rules((string) $a['program_id']), $activity) as $m) {
                 $out[] = $this->runInside($accountId, ['type' => 'earn', 'key' => $m['key'], 'amount' => $m['amount'], 'sourceType' => $activity['source'], 'sourceId' => $activity['id'], 'note' => "rule {$m['ruleId']}@{$m['ruleVersion']}"], $now);
@@ -218,6 +228,7 @@ final class Store
     public function reverseSource(string $sourceType, string $sourceId, string $now, string $actor): array
     {
         return $this->tx(function () use ($sourceType, $sourceId, $now, $actor) {
+            Db::exec('UPDATE eng_activities SET reversed_at = ? WHERE tenant_id = ? AND source = ? AND activity_id = ? AND reversed_at IS NULL', [$now, $this->tenant, $sourceType, $sourceId]);
             $reversed = 0; $unrecovered = 0; $accounts = [];
             foreach (Db::all("SELECT id, account_id, key FROM eng_entries WHERE source_type = ? AND source_id = ? AND kind = 'earn' AND tenant_id = ?", [$sourceType, $sourceId, $this->tenant]) as $e) {
                 $d = $this->runInside((string) $e['account_id'], ['type' => 'undo', 'key' => 'refund:' . $e['key'], 'targetId' => (string) $e['id'], 'note' => "reversed: $sourceType $sourceId", 'actor' => $actor], $now);

@@ -108,13 +108,13 @@ final class CustomerApi
         Http::ok(Loyalty::memberView($u['id']));
     }
 
-    /** Join the loyalty program. The member agrees to the terms and confirms they are 18 or older; both answers are recorded. */
+    /** Join the loyalty program. The member agrees to the terms and confirms they are 18 or older; both answers are recorded. An optional friend's code never stops the joining. */
     public static function enrol(): void
     {
         $u = self::user();
         $b = Http::json(true);
-        Loyalty::enrolMember($u['id'], ['consent' => ($b['consent'] ?? false) === true, 'adultConfirmed' => ($b['adult'] ?? false) === true]);
-        Http::ok(['ok' => true]);
+        $r = Loyalty::enrolMember($u['id'], ['consent' => ($b['consent'] ?? false) === true, 'adultConfirmed' => ($b['adult'] ?? false) === true, 'referralCode' => is_string($b['referralCode'] ?? null) ? $b['referralCode'] : null]);
+        Http::ok(['ok' => true, 'referral' => $r['referral']]);
     }
 
     /** "Erase me": unredeemed points are forfeited, accounts are closed and unlinked, consents are withdrawn. Orders keep their own retention. */

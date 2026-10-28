@@ -14,10 +14,12 @@ import { getSetting, setSetting } from "./settings";
 import { SqliteEngagement } from "./engagement/adapters/sqlite/store";
 import { ContactStore } from "./engagement/adapters/sqlite/contacts";
 import { CampaignStore } from "./engagement/adapters/sqlite/campaigns";
+import { TierStore } from "./engagement/adapters/sqlite/tiers";
+import { ReferralStore } from "./engagement/adapters/sqlite/referrals";
 import { migrateLegacyLoyalty, type MigrationReport } from "./engagement/adapters/sqlite/legacy-migration";
 import {
-  approvalsFromEuro, blueprintFor, rateFromDecimal, validateProgram,
-  type Activity, type ProgramConfig,
+  KIT_MAX_TIERS, approvalsFromEuro, blueprintFor, rateFromDecimal, validateLadder, validateProgram,
+  type Activity, type Ladder, type ProgramConfig, type ReferralPolicy,
 } from "./engagement/packages/engagement-core/src/index";
 
 export const POINTS_PROGRAM = "prog-points";
@@ -25,7 +27,7 @@ export const STAMPS_PROGRAM = "prog-stamps";
 /** How long an unused voucher keeps its value set aside before it returns to the member. */
 export const VOUCHER_MINUTES = Number(process.env.ENGAGEMENT_VOUCHER_MINUTES) > 0 ? Number(process.env.ENGAGEMENT_VOUCHER_MINUTES) : 30 * 24 * 60;
 export const TERMS_VERSION = "terms-1";
-const CODE_PREFIX = "ALMA";
+export const CODE_PREFIX = "ALMA";
 
 type Sqlite = ConstructorParameters<typeof SqliteEngagement>[0];
 
@@ -72,6 +74,11 @@ export async function desiredPrograms(): Promise<{ points: ProgramConfig; stamps
     stamps.enrolment.termsVersion = TERMS_VERSION;
   }
   // The business's own wording for the full-card reward wins over the imported or default name; the price does not change.
+  // Tiers and referrals as the owner set them in the admin panel win over the imported file.
+  const tierSet = await tierSettings();
+  if (tierSet.setAt) points.ladder = tierSet.enabled ? ladderFrom(tierSet) : null;
+  const refSet = await referralSettings();
+  if (refSet.setAt) points.referral = refSet.enabled ? referralPolicyFrom(refSet) : null;
   const own = (await rewardWording()).stampRewardName;
   if (own) stamps.rewards = stamps.rewards.map((r) => (r.key === "full-card" ? { ...r, name: own } : r));
   return { points, stamps };
@@ -122,13 +129,95 @@ async function syncImportedRewards(points: ProgramConfig) {
   await setSetting("engagement:imported-rewards", next);
 }
 
+// --------------------------------------------------------------------------------------
+// Tiers (VALUE-TIERS-3) and referrals (VALUE-REFER-4), set by the owner in the admin panel. Thresholds are entered in
+// euros (spend), visits or points; the engine stores whole numbers (spend in cents).
+
+export type TierBasis = "spend" | "visits" | "points";
+export interface TierSettings { enabled: boolean; basis: TierBasis; windowDays: number | null; downgrade: "period_end" | "immediate"; periodMonths: number; tiers: { name: string; threshold: number }[]; setBy: string | null; setAt: string | null }
+const TIER_DEFAULTS: TierSettings = { enabled: false, basis: "spend", windowDays: 365, downgrade: "period_end", periodMonths: 12, tiers: [{ name: "Sidabrinis", threshold: 100 }, { name: "Auksinis", threshold: 300 }], setBy: null, setAt: null };
+export async function tierSettings(): Promise<TierSettings> {
+  return { ...TIER_DEFAULTS, ...((await getSetting<Partial<TierSettings>>("engagement:tiers")) || {}) };
+}
+const BASIS: Record<TierBasis, Ladder["basis"]> = { spend: "spend_minor", visits: "visits", points: "value_earned" };
+export function ladderFrom(s: Pick<TierSettings, "basis" | "windowDays" | "downgrade" | "periodMonths" | "tiers">): Ladder {
+  return {
+    basis: BASIS[s.basis], windowDays: s.windowDays, downgrade: s.downgrade, periodMonths: s.periodMonths,
+    tiers: s.tiers.map((t, i) => ({ key: `tier-${i + 1}`, name: t.name.trim(), rank: i + 1, threshold: s.basis === "spend" ? Math.round(t.threshold * 100) : Math.round(t.threshold) })),
+  };
+}
+/** Problems with tier settings, in Lithuanian, or an empty list. */
+export function tierSettingsProblems(s: TierSettings): string[] {
+  const out: string[] = [];
+  if (!["spend", "visits", "points"].includes(s.basis)) out.push("Pasirinkite, pagal ką skaičiuojami lygiai.");
+  if (s.windowDays !== null && (!Number.isInteger(s.windowDays) || s.windowDays < 30 || s.windowDays > 730)) out.push("Laikotarpis turi būti 30–730 dienų arba „visas laikas“.");
+  if (!Number.isInteger(s.periodMonths) || s.periodMonths < 1 || s.periodMonths > 24) out.push("Lygio peržiūros laikotarpis turi būti 1–24 mėn.");
+  if (s.downgrade !== "period_end" && s.downgrade !== "immediate") out.push("Netinkama lygio sumažinimo taisyklė.");
+  if (s.enabled && (s.tiers.length < 1 || s.tiers.length > KIT_MAX_TIERS)) out.push(`Galima turėti 1–${KIT_MAX_TIERS} lygius.`);
+  s.tiers.forEach((t, i) => {
+    if (typeof t.name !== "string" || t.name.trim().length < 2 || t.name.trim().length > 40) out.push(`${i + 1} lygio pavadinimas turi būti 2–40 simbolių.`);
+    if (!Number.isFinite(t.threshold) || t.threshold <= 0) out.push(`${i + 1} lygio riba turi būti didesnė už 0.`);
+  });
+  if (!out.length) for (const m of validateLadder(ladderFrom(s))) out.push(m.includes("must need more") ? "Kiekvienas kitas lygis turi reikalauti daugiau nei ankstesnis." : m);
+  return out;
+}
+export async function saveTierSettings(input: Partial<TierSettings>, by: string, role: string): Promise<TierSettings> {
+  if (role !== "owner") throw new Error("Tik savininkas gali keisti lygius.");
+  const cur = await tierSettings();
+  const next: TierSettings = {
+    enabled: typeof input.enabled === "boolean" ? input.enabled : cur.enabled,
+    basis: (input.basis ?? cur.basis) as TierBasis,
+    windowDays: input.windowDays === undefined ? cur.windowDays : input.windowDays === null ? null : Number(input.windowDays),
+    downgrade: input.downgrade ?? cur.downgrade,
+    periodMonths: input.periodMonths === undefined ? cur.periodMonths : Number(input.periodMonths),
+    tiers: Array.isArray(input.tiers) ? input.tiers.map((t) => ({ name: String(t?.name ?? ""), threshold: Number(t?.threshold) })) : cur.tiers,
+    setBy: by, setAt: new Date().toISOString(),
+  };
+  const bad = tierSettingsProblems(next);
+  if (bad.length) throw new Error(bad.join(" "));
+  await setSetting("engagement:tiers", next);
+  await refreshPrograms();
+  return next;
+}
+
+export interface ReferralSettings { enabled: boolean; referrerAward: number; refereeAward: number; minEuro: number; lapseDays: number | null; setBy: string | null; setAt: string | null }
+const REFERRAL_DEFAULTS: ReferralSettings = { enabled: false, referrerAward: 50, refereeAward: 20, minEuro: 10, lapseDays: 60, setBy: null, setAt: null };
+export async function referralSettings(): Promise<ReferralSettings> {
+  return { ...REFERRAL_DEFAULTS, ...((await getSetting<Partial<ReferralSettings>>("engagement:referral")) || {}) };
+}
+export const referralPolicyFrom = (s: ReferralSettings): ReferralPolicy => ({ qualifyingKind: "purchase", minAmountMinor: Math.round(s.minEuro * 100), referrerAward: s.referrerAward, refereeAward: s.refereeAward, lapseDays: s.lapseDays });
+export function referralSettingsProblems(s: ReferralSettings): string[] {
+  const out: string[] = [];
+  for (const [v, label] of [[s.referrerAward, "Kviečiančiojo"], [s.refereeAward, "Pakviestojo"]] as const) if (!Number.isInteger(v) || v < 0 || v > 100_000) out.push(`${label} taškai turi būti sveikas skaičius 0–100000.`);
+  if (s.referrerAward + s.refereeAward <= 0) out.push("Bent viena pusė turi ką nors gauti.");
+  if (!Number.isFinite(s.minEuro) || s.minEuro < 0 || s.minEuro > 10_000) out.push("Mažiausia pirmo užsakymo suma turi būti 0–10000 €.");
+  if (s.lapseDays !== null && (!Number.isInteger(s.lapseDays) || s.lapseDays < 7 || s.lapseDays > 365)) out.push("Pirmą užsakymą reikia atlikti per 7–365 dienas.");
+  return out;
+}
+export async function saveReferralSettings(input: Partial<ReferralSettings>, by: string, role: string): Promise<ReferralSettings> {
+  if (role !== "owner") throw new Error("Tik savininkas gali keisti rekomendacijų programą.");
+  const cur = await referralSettings();
+  const n = (v: unknown, d: number) => (v === undefined ? d : Number(v));
+  const next: ReferralSettings = {
+    enabled: typeof input.enabled === "boolean" ? input.enabled : cur.enabled,
+    referrerAward: n(input.referrerAward, cur.referrerAward), refereeAward: n(input.refereeAward, cur.refereeAward), minEuro: n(input.minEuro, cur.minEuro),
+    lapseDays: input.lapseDays === undefined ? cur.lapseDays : input.lapseDays === null ? null : Number(input.lapseDays),
+    setBy: by, setAt: new Date().toISOString(),
+  };
+  const bad = referralSettingsProblems(next);
+  if (bad.length) throw new Error(bad.join(" "));
+  await setSetting("engagement:referral", next);
+  await refreshPrograms();
+  return next;
+}
+
 /** regularCount / atRiskDays / lapsedDays: from the imported blueprint when there is one, otherwise the restaurant defaults. */
 export async function segmentThresholds() {
   const imported = await getSetting<{ segments?: { regularCount: number; atRiskDays: number; lapsedDays: number } }>("engagement:config");
   return imported?.segments ?? blueprintFor("restaurant").segments;
 }
 
-type Runtime = { engine: SqliteEngagement; contacts: ContactStore; campaigns: CampaignStore; ready: Promise<void> };
+type Runtime = { engine: SqliteEngagement; contacts: ContactStore; campaigns: CampaignStore; tiers: TierStore; referrals: ReferralStore; ready: Promise<void> };
 const g = globalThis as unknown as { __engagement?: Runtime };
 
 /** The open store, before first-boot work has finished. Only the boot itself may use this. */
@@ -137,7 +226,7 @@ function open(): Runtime {
     const engine = new SqliteEngagement(openSqlite(engagementDbFile()), process.env.GROWTH_OS_BUSINESS_ID || "kit");
     engine.migrate();
     const contacts = new ContactStore(engine);
-    g.__engagement = { engine, contacts, campaigns: new CampaignStore(engine, contacts), ready: Promise.resolve() };
+    g.__engagement = { engine, contacts, campaigns: new CampaignStore(engine, contacts), tiers: new TierStore(engine), referrals: new ReferralStore(engine), ready: Promise.resolve() };
     g.__engagement.ready = bootConfigFile(engine).then(() => syncPrograms(engine)).then(() => bootMigration(engine, contacts));
   }
   return g.__engagement;

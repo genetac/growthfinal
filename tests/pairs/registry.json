@@ -84,6 +84,22 @@
         }
       ],
       "receipt": "tests/completed/newsletter-consent-20261028123940463.json"
+    },
+    {
+      "id": "tiers-referrals",
+      "purpose": "Owners set up to 4 member tiers (spend, visits or points) and a refer-a-friend reward in the admin panel of both kits; tiers follow recorded activity with downgrades at the period end, and a referral pays each side once, is blocked for self-referral, shared contacts and existing customers, and is taken back if the first order is refunded.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/tiers-referrals/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/tiers-referrals/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/tiers-referrals-20261028135614971.json"
     }
   ]
 }

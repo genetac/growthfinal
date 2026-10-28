@@ -32,7 +32,7 @@ export const engagementUnits: EngagementUnit[] = [
     scope: ['One program, points or stamps', 'Up to 3 earning rules and up to 10 rewards', 'Vouchers that set points aside, with refunds, expiry choice and approvals', 'A member view of balance, held points, vouchers and history'],
     excludes: ['Cash value or transfers between members (never)', 'Alcohol or tobacco as earning or reward items (never)', 'Random prizes or draws (never)', 'Gift cards (a separate product)'],
     dependsOn: [], status: 'partial',
-    state: 'Engine, SQLite store and Node kit integration are built and tested against a stand-in for the kit database layer. Not run on the real kit database layer, not on PHP, not deployed to any client.',
+    state: 'Built in the Node and PHP kits. The PHP kit is tested on native PHP/SQLite; the Node kit against a stand-in for its Prisma layer. Not deployed to any client.',
     acceptance: ['The same order awards once', 'A refund after spend is applied once and the shortfall is shown to a person', 'Two taps on one balance create one voucher', 'Only the eligible part of an order earns', 'A member without consent or the 18+ confirmation cannot join'],
   },
   {
@@ -45,16 +45,16 @@ export const engagementUnits: EngagementUnit[] = [
   {
     id: 'VALUE-TIERS-3', module: { catalogue: 'loyalty', backbone: 'loyalty' }, title: 'Tiers',
     scope: ['Up to 4 tiers on one basis (value earned, spend or visits)', 'A downgrade rule'], excludes: ['Paid tiers'],
-    dependsOn: ['VALUE-CORE-1'], status: 'planned',
-    state: 'Decision logic is tested in the engine. Storage, kit screens and member view are not built.',
+    dependsOn: ['VALUE-CORE-1'], status: 'built',
+    state: 'Built in the Node and PHP kits: the owner sets up to 4 tiers by spend, visits or points in the admin panel; members see their tier and what is missing (Node member page; PHP through the API). A nightly job applies downgrades at the period end. Tiers are a status only: no extra earning or benefits per tier yet. Not deployed to any client.',
     acceptance: ['Tier is a pure function of recorded activity', 'A downgrade waits for the period end'],
   },
   {
     id: 'VALUE-REFER-4', module: { catalogue: 'loyalty', backbone: 'loyalty' }, title: 'Referrals',
     scope: ['Referral codes', 'A fraud check on shared e-mail or phone', 'A reward to one or both sides after a qualifying activity'], excludes: ['Payments for referrals in money'],
-    dependsOn: ['VALUE-CORE-1'], status: 'planned',
-    state: 'Decision logic is tested in the engine. Storage, kit screens and issuing codes are not built.',
-    acceptance: ['A person cannot refer themselves', 'Each side is paid once'],
+    dependsOn: ['VALUE-CORE-1'], status: 'built',
+    state: 'Built in the Node and PHP kits: one code per member, entered by the new customer when joining; blocked for self-referral, shared e-mail or phone and existing customers; both sides paid once after the first qualifying order and taken back if it is refunded. Blocked referrals cannot be released by staff yet. Not deployed to any client.',
+    acceptance: ['A person cannot refer themselves', 'Each side is paid once', 'A refunded first order takes both payouts back'],
   },
   {
     id: 'VALUE-CONNECT-5', module: { catalogue: 'loyalty', backbone: 'loyalty' }, title: 'One activity source wired end to end',

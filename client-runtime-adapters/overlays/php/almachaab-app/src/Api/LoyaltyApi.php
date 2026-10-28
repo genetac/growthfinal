@@ -156,13 +156,15 @@ final class LoyaltyApi
         $reversed = 0;
         foreach (Db::all("SELECT id FROM \"Order\" WHERE createdAt >= ? AND status = 'cancelled'", [$since]) as $o) $reversed += Loyalty::reverseForOrder($o['id'], 'reconcile')['reversed'];
         $lapsed = $engine->lapseRedemptions($now);
+        $tierRun = Runtime::tiers()->evaluateAll($now);
+        $referralsLapsed = Runtime::referrals()->lapseDue($now);
         $violations = [];
         foreach (Db::all('SELECT id, program_id FROM eng_accounts') as $a) {
             $h = $engine->history($a['id']);
             foreach (Invariants::checkAccount($h + ['shortfall' => $engine->config($a['program_id'])['shortfall']]) as $v) $violations[] = ['account' => $a['id']] + $v;
         }
         foreach (array_slice($violations, 0, 20) as $v) $engine->attention('ledger_violation', $v['account'] . ':' . $v['rule'], ['account' => $v['account'], 'rule' => $v['rule']], $now);
-        return ['at' => $now, 'contacts' => $contacts, 'ordersChecked' => $checked, 'awarded' => $awarded, 'reversed' => $reversed, 'vouchersLapsed' => $lapsed, 'violations' => count($violations)];
+        return ['at' => $now, 'contacts' => $contacts, 'ordersChecked' => $checked, 'awarded' => $awarded, 'reversed' => $reversed, 'vouchersLapsed' => $lapsed, 'tiers' => $tierRun, 'referralsLapsed' => $referralsLapsed, 'violations' => count($violations)];
     }
 
     /** Hourly: continue approved marketing campaigns in limited batches. Does nothing while marketing e-mail is off. */

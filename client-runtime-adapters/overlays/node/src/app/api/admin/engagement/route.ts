@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { can, cmsActor, getSessionState } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { DEFAULT_STAMP_REWARD, POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, rewardNameProblem, rewardWording, runtime, setStampRewardName } from "@/lib/engagement-runtime";
+import { DEFAULT_STAMP_REWARD, POINTS_PROGRAM, referralSettings, saveReferralSettings, saveTierSettings, tierSettings, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, rewardNameProblem, rewardWording, runtime, setStampRewardName } from "@/lib/engagement-runtime";
 import { contactForUser, enrolMember, markRedemptionUsed } from "@/lib/loyalty";
 import { eraseMember } from "@/lib/retention";
 import { ConfigImportError, importEngagementConfig, importedConfig } from "@/lib/engagement-config";
@@ -21,6 +21,7 @@ export const dynamic = "force-dynamic";
  *                           · consent-record (staff record a customer's yes/no to newsletters) · suppress-address
  *                           · marketing-settings (owner) · campaign-create · campaign-dry-run · campaign-approve · campaign-send · campaign-cancel
  *                           · stamp-reward-name · reward-wording (owner or staff: rename rewards; alcohol, tobacco, cash and draws are refused)
+ *                           · tier-settings · referral-settings (owner: tiers by spend, visits or points; referral awards for both sides)
  * Everything is recorded with who did it. Nobody approves their own request.
  */
 
@@ -54,6 +55,8 @@ export async function GET() {
     verificationKeyConfigured: Boolean((process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY || "").trim()),
     marketing: { settings: await marketingSettings(), campaigns: (await runtime()).campaigns.list() },
     mail: await mailServices(),
+    tiers: { settings: await tierSettings(), ladder: engine.config(POINTS_PROGRAM).ladder, members: (await runtime()).tiers.counts() },
+    referrals: { settings: await referralSettings(), policy: engine.config(POINTS_PROGRAM).referral, list: (await runtime()).referrals.list(100) },
     wording: await (async () => {
       const w = await rewardWording();
       const card = engine.config(STAMPS_PROGRAM).rewards.find((r) => r.key === "full-card");
@@ -190,6 +193,8 @@ export async function POST(req: NextRequest) {
       const reward = await db.reward.update({ where: { id }, data: { name, ...(description !== undefined ? { description } : {}) } });
       return NextResponse.json({ ok: true, reward: { id: reward.id, name: reward.name, description: reward.description }, by: actor });
     }
+    if (action === "tier-settings") return NextResponse.json({ ok: true, settings: await saveTierSettings((b.value || {}) as never, actor, role) });
+    if (action === "referral-settings") return NextResponse.json({ ok: true, settings: await saveReferralSettings((b.value || {}) as never, actor, role) });
     if (action === "backfill-contacts") return NextResponse.json({ ok: true, ...(await backfillContactsFromKit()) });
     if (action === "erase-user") {
       const userId = String(b.userId || "");

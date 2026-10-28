@@ -7,7 +7,7 @@ ADAPTER=4 # adapter 4 = customer value engine (ledger, contacts, consent, retent
 def digest(raw):return hashlib.sha256(raw).hexdigest()
 # --- Customer value engine (engagement/) -------------------------------------------------
 ENGINE_DIR=ROOT/'engagement'
-ENGINE_NODE_FILES=['packages/engagement-core/src/*.ts','adapters/sqlite/store.ts','adapters/sqlite/contacts.ts','adapters/sqlite/campaigns.ts','adapters/sqlite/legacy-migration.ts','adapters/sqlite/schema-sql.ts']
+ENGINE_NODE_FILES=['packages/engagement-core/src/*.ts','adapters/sqlite/store.ts','adapters/sqlite/contacts.ts','adapters/sqlite/campaigns.ts','adapters/sqlite/tiers.ts','adapters/sqlite/referrals.ts','adapters/sqlite/legacy-migration.ts','adapters/sqlite/schema-sql.ts']
 ENGINE_PHP_SCHEMA='adapters/sqlite/schema.sql'
 def _specifiers(source):
  """Relative imports lose their .ts extension: the kit's TypeScript and bundler do not use it."""

@@ -47,7 +47,14 @@ export class SqliteEngagement {
     this.tenant = tenant;
   }
 
-  migrate() { this.db.exec(schemaSql()); }
+  migrate() {
+    // Before 0.3 eng_referrals had one row per code and was never written by any kit. An empty table of that shape is replaced.
+    const old = this.db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'eng_referrals'").get() as Row | undefined;
+    if (old && String(old.sql).includes("'issued'") && num((this.db.prepare('SELECT COUNT(*) AS c FROM eng_referrals').get() as Row).c) === 0) {
+      this.db.exec('DROP INDEX IF EXISTS eng_referrals_one_referee; DROP TABLE eng_referrals;');
+    }
+    this.db.exec(schemaSql());
+  }
 
   private depth = 0;
 
@@ -127,6 +134,7 @@ export class SqliteEngagement {
    */
   reverseSource(sourceType: string, sourceId: string, now: string, actor: string): { reversed: number; unrecovered: number; accounts: number } {
     return this.tx(() => {
+      this.db.prepare('UPDATE eng_activities SET reversed_at = ? WHERE tenant_id = ? AND source = ? AND activity_id = ? AND reversed_at IS NULL').run(now, this.tenant, sourceType, sourceId);
       const earns = this.db.prepare("SELECT id, account_id, key FROM eng_entries WHERE source_type = ? AND source_id = ? AND kind = 'earn' AND tenant_id = ?").all(sourceType, sourceId, this.tenant) as Row[];
       let reversed = 0, unrecovered = 0;
       const accounts = new Set<string>();
@@ -178,6 +186,8 @@ export class SqliteEngagement {
   record(accountId: string, activity: Activity, now = activity.at): Decision[] {
     return this.tx(() => {
       const a = this.db.prepare('SELECT program_id FROM eng_accounts WHERE id = ?').get(accountId) as Row;
+      this.db.prepare('INSERT INTO eng_activities (tenant_id, account_id, source, activity_id, kind, amount_minor, eligible_minor, at) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING')
+        .run(this.tenant, accountId, activity.source, activity.id, activity.kind, activity.amountMinor ?? null, activity.eligibleAmountMinor ?? null, activity.at);
       return evaluate(this.rules(String(a.program_id)), activity).map((m) =>
         this.runInside(accountId, { type: 'earn', key: m.key, amount: m.amount, sourceType: activity.source, sourceId: activity.id, note: `rule ${m.ruleId}@${m.ruleVersion}` }, now));
     });

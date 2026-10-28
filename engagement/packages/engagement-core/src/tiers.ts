@@ -3,6 +3,7 @@
 // down follows the program's policy.
 
 import type { Iso } from './types.ts';
+import { addMonths } from './retention.ts';
 
 export type TierBasis = 'value_earned' | 'spend_minor' | 'visits';
 
@@ -66,3 +67,16 @@ export function evaluateTier(l: Ladder, s: Snapshot, current: string | null, per
   }
   return { tier: current, change: 'none', effectiveAt: s.at, toNext };
 }
+
+/**
+ * The end of the tier period that contains `now`. Periods start when the member joined and last
+ * `months` months each, always counted from the start so month ends do not drift.
+ */
+export function currentPeriodEnd(start: Iso, months: number, now: Iso): Iso {
+  let k = 1;
+  while (k < 1200 && Date.parse(addMonths(start, k * months)) <= Date.parse(now)) k++;
+  return addMonths(start, k * months);
+}
+
+/** Clients sell up to 4 tiers (unit VALUE-TIERS-3); the engine itself allows 8. */
+export const KIT_MAX_TIERS = 4;

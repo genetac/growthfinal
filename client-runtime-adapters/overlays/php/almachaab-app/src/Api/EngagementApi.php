@@ -11,6 +11,7 @@ use Alma\{Auth, Db, Http, HttpError, Loyalty, MailServices, MarketingEmail};
  *   GET                   → programs, approvals waiting, open vouchers, things needing a person, liability, contacts to review
  *   POST { action, ... }  → import-config · adjust · decide · use-voucher · cancel-voucher · enrol · erase · resolve-attention
  *                           · review-resolve · merge-plan · merge-request · merge · backfill-contacts · erase-user
+ *                           · tier-settings · referral-settings (owner: tiers by spend, visits or points; referral awards for both sides)
  *                           · mail-service-save · mail-service-test (owner: provider, login, password/API key, test message)
  *                           · consent-record (staff record a customer's yes/no to newsletters) · suppress-address
  *                           · marketing-settings (owner) · campaign-create · campaign-dry-run · campaign-approve · campaign-send · campaign-cancel
@@ -35,6 +36,8 @@ final class EngagementApi
             'verificationKeyConfigured' => Runtime::publicKey() !== '',
             'marketing' => ['settings' => MarketingEmail::settings(), 'campaigns' => Runtime::campaigns()->list()],
             'mail' => MailServices::view(),
+            'tiers' => ['settings' => Runtime::tierSettings(), 'ladder' => $engine->config(Runtime::POINTS_PROGRAM)['ladder'] ?? null, 'members' => Runtime::tiers()->counts()],
+            'referrals' => ['settings' => Runtime::referralSettings(), 'policy' => $engine->config(Runtime::POINTS_PROGRAM)['referral'] ?? null, 'list' => Runtime::referrals()->list(100)],
             'wording' => self::wording(),
         ]);
     }
@@ -155,6 +158,10 @@ final class EngagementApi
                     if (!Db::one('SELECT id FROM Reward WHERE id = ?', [$id])) $bad('Prizas nerastas.', 404);
                     Db::exec('UPDATE Reward SET name = ?' . ($desc !== null ? ', description = ?' : '') . ' WHERE id = ?', $desc !== null ? [$name, $desc, $id] : [$name, $id]);
                     Http::ok(['ok' => true, 'reward' => ['id' => $id, 'name' => $name, 'description' => $desc], 'by' => $actor]);
+                case 'tier-settings':
+                    Http::ok(['ok' => true, 'settings' => Runtime::saveTierSettings(is_array($b['value'] ?? null) ? $b['value'] : [], $actor, $role)]);
+                case 'referral-settings':
+                    Http::ok(['ok' => true, 'settings' => Runtime::saveReferralSettings(is_array($b['value'] ?? null) ? $b['value'] : [], $actor, $role)]);
                 case 'backfill-contacts':
                     Http::ok(['ok' => true] + Runtime::backfillContactsFromKit());
                 case 'erase-user':

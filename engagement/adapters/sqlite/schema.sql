@@ -149,22 +149,80 @@ CREATE TABLE IF NOT EXISTS eng_approvals (
   CHECK (state <> 'approved' OR decided_by IS NOT NULL OR direct = 1)
 );
 
+-- Referrals (VALUE-REFER-4). Each member has one code to share; each referred person has at most one
+-- referral per program, whatever its outcome, so the same person cannot be referred twice.
+CREATE TABLE IF NOT EXISTS eng_referral_codes (
+  tenant_id TEXT NOT NULL,
+  code TEXT NOT NULL,
+  program_id TEXT NOT NULL REFERENCES eng_programs(id),
+  account_id TEXT NOT NULL REFERENCES eng_accounts(id),
+  contact_id TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (tenant_id, code),
+  UNIQUE (account_id)
+);
+
 CREATE TABLE IF NOT EXISTS eng_referrals (
   id TEXT PRIMARY KEY,
   tenant_id TEXT NOT NULL,
   program_id TEXT NOT NULL REFERENCES eng_programs(id),
-  code TEXT NOT NULL,
+  code TEXT NOT NULL,                -- the referrer's shared code
   referrer_account_id TEXT NOT NULL REFERENCES eng_accounts(id),
   referrer_contact_id TEXT NOT NULL,
-  referee_contact_id TEXT,
-  state TEXT NOT NULL CHECK (state IN ('issued','joined','qualified','rewarded','blocked','lapsed')),
+  referee_contact_id TEXT NOT NULL,
+  state TEXT NOT NULL CHECK (state IN ('joined','qualified','rewarded','blocked','lapsed','reversed')),
   flags TEXT NOT NULL DEFAULT '[]',
-  issued_at TEXT NOT NULL, lapses_at TEXT,
-  qualified_by TEXT,
-  UNIQUE (tenant_id, code)
+  issued_at TEXT NOT NULL,           -- when the referred person used the code
+  lapses_at TEXT,                    -- the qualifying activity must happen before this
+  qualified_by TEXT,                 -- JSON {kind, source, activityId}
+  rewarded_at TEXT,
+  UNIQUE (program_id, referee_contact_id)
 );
-CREATE UNIQUE INDEX IF NOT EXISTS eng_referrals_one_referee
-  ON eng_referrals(program_id, referee_contact_id) WHERE referee_contact_id IS NOT NULL AND state IN ('joined','qualified','rewarded');
+CREATE INDEX IF NOT EXISTS eng_referrals_code ON eng_referrals(tenant_id, code);
+CREATE INDEX IF NOT EXISTS eng_referrals_open ON eng_referrals(referee_contact_id, state);
+
+-- What happened, per account, for tiers by spend or visits. Ids and amounts only, never personal data.
+CREATE TABLE IF NOT EXISTS eng_activities (
+  tenant_id TEXT NOT NULL,
+  account_id TEXT NOT NULL REFERENCES eng_accounts(id),
+  source TEXT NOT NULL,
+  activity_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  amount_minor INTEGER,
+  eligible_minor INTEGER,
+  at TEXT NOT NULL,
+  reversed_at TEXT,
+  PRIMARY KEY (account_id, source, activity_id)
+);
+CREATE INDEX IF NOT EXISTS eng_activities_at ON eng_activities(account_id, at);
+
+-- Tiers (VALUE-TIERS-3). The tier is recomputed from recorded activity; this row only remembers the result,
+-- the current period and a downgrade that waits for the period end.
+CREATE TABLE IF NOT EXISTS eng_tier_states (
+  account_id TEXT PRIMARY KEY REFERENCES eng_accounts(id),
+  tenant_id TEXT NOT NULL,
+  tier TEXT,
+  period_start TEXT NOT NULL,
+  period_ends_at TEXT NOT NULL,
+  pending_tier TEXT,
+  pending_at TEXT,                   -- set when a downgrade waits for the period end
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS eng_tier_changes (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  account_id TEXT NOT NULL REFERENCES eng_accounts(id),
+  from_tier TEXT,
+  to_tier TEXT,
+  reason TEXT NOT NULL,              -- activity, period_end, ladder_change
+  at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS eng_tier_changes_account ON eng_tier_changes(account_id, at);
+CREATE TRIGGER IF NOT EXISTS eng_tier_changes_no_update BEFORE UPDATE ON eng_tier_changes
+BEGIN SELECT RAISE(ABORT, 'eng_tier_changes is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS eng_tier_changes_no_delete BEFORE DELETE ON eng_tier_changes
+BEGIN SELECT RAISE(ABORT, 'eng_tier_changes is append-only'); END;
 
 -- Written in the same transaction as the change; a worker delivers them.
 CREATE TABLE IF NOT EXISTS eng_outbox (

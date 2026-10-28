@@ -77,6 +77,9 @@ interface LoyaltyData {
   rewards: { id: string; name: string; description: string; pointsCost: number; affordable: boolean }[];
   redemptions: { id: string; code: string; status: string; pointsSpent: number; rewardName: string; createdAt: string; usedAt: string | null }[];
   transactions: { id: string; type: string; points: number; note: string; createdAt: string }[];
+  tier?: { name: string | null; next: { name: string; missing: string } | null; pendingName: string | null; pendingAt: string | null; periodEndsAt: string; levels: { name: string; needs: string }[] } | null;
+  referral?: { code: string; referrerAward: number; refereeAward: number; minEuro: number; made: { state: string; at: string }[] } | null;
+  referralOpen?: boolean;
 }
 
 function eur(v: number) {
@@ -107,6 +110,8 @@ export function AccountClient({
   const [redeemMsg, setRedeemMsg] = useState("");
   const [joinConsent, setJoinConsent] = useState(false);
   const [joinAdult, setJoinAdult] = useState(false);
+  // A friend's referral code, prefilled from a shared link (?ref=CODE).
+  const [joinCode, setJoinCode] = useState(() => (typeof window === "undefined" ? "" : (new URLSearchParams(window.location.search).get("ref") || "").slice(0, 16)));
   const [joinMsg, setJoinMsg] = useState("");
   const [redeeming, setRedeeming] = useState("");
   const [pushStatus, setPushStatus] = useState<PushStatus | null>(null);
@@ -320,10 +325,12 @@ export function AccountClient({
 
   async function joinLoyalty() {
     setJoinMsg("");
-    const res = await fetch("/api/me/loyalty/enrol", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ consent: joinConsent, adult: joinAdult }) });
+    const res = await fetch("/api/me/loyalty/enrol", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ consent: joinConsent, adult: joinAdult, referralCode: joinCode.trim() || undefined }) });
     const json = await res.json().catch(() => ({}));
     if (!res.ok) { setJoinMsg(json.error || "Prisijungti nepavyko."); return; }
-    setJoinMsg("✓ Jūs dalyvaujate lojalumo programoje.");
+    const ref = json.referral as { ok: boolean; state?: string; refusal?: string } | null;
+    const refNote = !ref ? "" : !ref.ok ? " Draugo kodas nerastas arba rekomendacijos šiuo metu neveikia." : ref.state === "joined" ? " Draugo kodas priimtas — po pirmo užsakymo abu gausite taškų." : ref.state === "blocked" ? " Draugo kodo panaudoti negalima (rekomendacijos skirtos naujiems klientams)." : "";
+    setJoinMsg("✓ Jūs dalyvaujate lojalumo programoje." + refNote);
     void loadLoyalty();
   }
 
@@ -641,12 +648,38 @@ export function AccountClient({
                       <small>{loyalty.terms}</small>
                       <label><input type="checkbox" checked={joinConsent} onChange={(e) => setJoinConsent(e.target.checked)} /> Sutinku su lojalumo programos sąlygomis ir privatumo pranešimu.</label>
                       <label><input type="checkbox" checked={joinAdult} onChange={(e) => setJoinAdult(e.target.checked)} /> Man yra 18 metų arba daugiau (vaiko vardu registruojasi tėvai ar globėjai).</label>
+                      {loyalty.referralOpen && loyalty.needsEnrolment && (
+                        <label>Draugo kodas (nebūtina): <input value={joinCode} onChange={(e) => setJoinCode(e.target.value)} maxLength={16} autoComplete="off" /></label>
+                      )}
                     </div>
                     <button className="account-push-btn" disabled={!joinConsent || !joinAdult} onClick={joinLoyalty}>Prisijungti</button>
                   </div>
                 )}
                 {joinMsg && <div className="account-redeem-msg">{joinMsg}</div>}
                 <NewsletterSwitch />
+                {loyalty.tier && (
+                  <div className="account-push" aria-label="Narystės lygis">
+                    <div>
+                      <strong>Jūsų lygis: {loyalty.tier.name ?? "dar be lygio"}</strong>
+                      <small>
+                        {loyalty.tier.next ? `Iki lygio „${loyalty.tier.next.name}“ trūksta ${loyalty.tier.next.missing}.` : "Pasiekėte aukščiausią lygį."}
+                        {loyalty.tier.pendingName && loyalty.tier.pendingAt ? ` Jei iki ${new Date(loyalty.tier.pendingAt).toLocaleDateString("lt-LT")} nieko nepasikeis, lygis bus „${loyalty.tier.pendingName}“.` : ""}
+                      </small>
+                      <small>Lygiai: {loyalty.tier.levels.map((l) => `${l.name} — ${l.needs}`).join(" · ")}</small>
+                    </div>
+                  </div>
+                )}
+                {loyalty.referral && (
+                  <div className="account-push" aria-label="Pakviesk draugą">
+                    <div>
+                      <strong>Pakviesk draugą: <code>{loyalty.referral.code}</code></strong>
+                      <small>
+                        Draugas įveda šį kodą prisijungdamas prie programos. Po jo pirmo užsakymo{loyalty.referral.minEuro > 0 ? ` (nuo ${loyalty.referral.minEuro} €)` : ""} jūs gausite {loyalty.referral.referrerAward} tšk.{loyalty.referral.refereeAward > 0 ? `, draugas — ${loyalty.referral.refereeAward} tšk.` : "."} Kodas skirtas naujiems klientams.
+                      </small>
+                      {loyalty.referral.made.length > 0 && <small>Pakviesta: {loyalty.referral.made.length} · apdovanota: {loyalty.referral.made.filter((m) => m.state === "rewarded").length}</small>}
+                    </div>
+                  </div>
+                )}
                 <div className="account-loyalty-grid">
                   <div className="account-points-card">
                     <div className="account-points-head">

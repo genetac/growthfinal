@@ -4,7 +4,8 @@
 import type { Id, Iso } from './types.ts';
 import type { ActivityKind } from './rules.ts';
 
-export type ReferralState = 'issued' | 'joined' | 'qualified' | 'rewarded' | 'blocked' | 'lapsed';
+/** reversed: the qualifying activity was refunded and both payouts were taken back. */
+export type ReferralState = 'issued' | 'joined' | 'qualified' | 'rewarded' | 'blocked' | 'lapsed' | 'reversed';
 
 export interface Referral {
   id: Id;
@@ -76,3 +77,6 @@ export function referralCode(seed: string, random: () => number = Math.random): 
   for (let i = 0; i < 5; i++) tail += alphabet[Math.floor(random() * alphabet.length)];
   return `${head}${tail}`;
 }
+
+/** Codes members type or share: letters and digits only, case does not matter. */
+export const normCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);

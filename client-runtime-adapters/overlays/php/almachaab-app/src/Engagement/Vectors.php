@@ -101,6 +101,7 @@ final class Vectors
             self::check($problems, $checked, "blueprint {$b['type']}", $got, $b['programs']);
         }
         if (isset($p['campaigns'])) $problems = [...$problems, ...self::campaigns($p['campaigns'], $checked)];
+        if (isset($p['tiersReferrals'])) $problems = [...$problems, ...self::tiersReferrals($p['tiersReferrals'], $checked)];
         return $problems;
     }
 
@@ -120,6 +121,23 @@ final class Vectors
         self::check($problems, $checked, 'unsubscribe key', Campaigns::b64url($key), $c['tokens']['key']);
         self::check($problems, $checked, 'unsubscribe token', Campaigns::unsubscribeToken($key, 'contact-1', 'camp-1'), $c['tokens']['token']);
         self::check($problems, $checked, 'unsubscribe token verifies', Campaigns::verifyUnsubscribeToken($key, $c['tokens']['token']), ['contactId' => 'contact-1', 'campaignId' => 'camp-1']);
+        return $problems;
+    }
+
+    public static function tiersReferrals(array $t, int &$checked): array
+    {
+        $problems = [];
+        foreach ($t['periods'] as $i => $p) self::check($problems, $checked, "tier period $i", Tiers::currentPeriodEnd($p['start'], $p['months'], $p['now']), $p['endsAt']);
+        foreach ($t['ladders'] as $i => $l) self::check($problems, $checked, "ladder $i", Program::validateLadder($l['ladder']), $l['errors']);
+        foreach ($t['evaluations'] as $i => $e) self::check($problems, $checked, "tier evaluation $i", Tiers::evaluate($e['ladder'], $e['snapshot'], $e['current'], $e['periodEndsAt']), $e['result']);
+        foreach ($t['identifiers'] as $id) {
+            self::check($problems, $checked, "referral email {$id['input']}", Referrals::normEmail($id['input']), $id['email']);
+            self::check($problems, $checked, "referral phone {$id['input']}", Referrals::normPhone($id['input']), $id['phone']);
+            self::check($problems, $checked, "referral code {$id['input']}", Referrals::normCode($id['input']), $id['code']);
+        }
+        foreach ($t['fraud'] as $i => $f) self::check($problems, $checked, "fraud signals $i", Referrals::fraudSignals($f['referrer'], $f['referee'], $f['already']), $f['flags']);
+        foreach ($t['qualify'] as $q) self::check($problems, $checked, "qualify {$q['activity']['id']}", Referrals::qualify($q['referral'], $q['activity'], $q['policy']), $q['result']);
+        self::check($problems, $checked, 'payout keys', Referrals::payoutKeys(['id' => 'r1']), $t['payoutKeys']);
         return $problems;
     }
 }
