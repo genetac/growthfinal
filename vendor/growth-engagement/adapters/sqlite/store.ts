@@ -1,0 +1,316 @@
+// SQLite adapter (node:sqlite, Node 24). One BEGIN IMMEDIATE transaction per
+// command: SQLite then allows a single writer, so two redemptions for the same
+// member are decided one after the other, never on the same stale view.
+
+import type { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import {
+  EngagementError, accountEvent, adjustmentKey, decide as decideApproval, decideCommand, eventsFor, evaluate, liabilityReport, lookupsFor, openAccount,
+  pseudonymToken, requestApproval, requirementFor, retentionPlan,
+  type Account, type Activity, type ApprovalRequest, type ApprovalRole, type ApprovalSettings, type ApprovalSubject, type Command, type Decision,
+  type DecisionRefusal, type EarnRule, type Entry, type Hold, type LiabilityReport, type Lot, type ProgramConfig, type ProgramPolicy,
+} from '../../packages/engagement-core/src/index.ts';
+
+export const schemaSql = () => readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
+
+type Row = Record<string, unknown>;
+const num = (v: unknown) => Number(v);
+const str = (v: unknown) => (v === null || v === undefined ? null : String(v));
+
+const toAccount = (r: Row): Account => ({
+  id: String(r.id), programId: String(r.program_id), status: r.status as Account['status'],
+  balance: num(r.balance), held: num(r.held), debt: num(r.debt),
+  totals: { earned: num(r.earned), spent: num(r.spent), expired: num(r.expired), reversed: num(r.reversed), adjusted: num(r.adjusted) },
+  lastActivityAt: str(r.last_activity_at), revision: num(r.revision),
+});
+const toEntry = (r: Row): Entry => ({
+  id: String(r.id), accountId: String(r.account_id), kind: r.kind as Entry['kind'], delta: num(r.delta),
+  balanceAfter: num(r.balance_after), heldAfter: num(r.held_after), key: String(r.key),
+  sourceType: str(r.source_type), sourceId: str(r.source_id), undoes: str(r.undoes), approvalId: str(r.approval_id),
+  note: str(r.note), actor: str(r.actor), at: String(r.at), lotEffects: JSON.parse(String(r.lot_effects)),
+});
+const toLot = (r: Row): Lot => ({
+  id: String(r.id), accountId: String(r.account_id), entryId: String(r.entry_id), original: num(r.original), remaining: num(r.remaining),
+  earnedAt: String(r.earned_at), expiresAt: str(r.expires_at), state: r.state as Lot['state'],
+});
+const toHold = (r: Row): Hold => ({
+  id: String(r.id), accountId: String(r.account_id), amount: num(r.amount), state: r.state as Hold['state'], key: String(r.key),
+  createdAt: String(r.created_at), expiresAt: String(r.expires_at), settledAt: str(r.settled_at),
+});
+
+export class SqliteEngagement {
+  db: DatabaseSync;
+  tenant: string;
+  constructor(db: DatabaseSync, tenant = 'local') {
+    this.db = db;
+    this.tenant = tenant;
+  }
+
+  migrate() { this.db.exec(schemaSql()); }
+
+  private tx<T>(fn: () => T): T {
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      const out = fn();
+      this.db.exec('COMMIT');
+      return out;
+    } catch (e) {
+      this.db.exec('ROLLBACK');
+      throw e;
+    }
+  }
+
+  policy(programId: string): ProgramPolicy {
+    const c = this.config(programId);
+    return { unit: c.unit, expiry: c.expiry, shortfall: c.shortfall, holdMinutes: c.holdMinutes };
+  }
+
+  rules(programId: string): EarnRule[] {
+    const r = this.db.prepare('SELECT config FROM eng_programs WHERE id = ? AND tenant_id = ?').get(programId, this.tenant) as Row;
+    return JSON.parse(String(r.config)).rules;
+  }
+
+  addProgram(id: string, config: { key: string; status: string } & Record<string, unknown>, now: string) {
+    this.db.prepare('INSERT INTO eng_programs (id, tenant_id, key, config, status, created_at) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING')
+      .run(id, this.tenant, config.key, JSON.stringify(config), config.status, now);
+  }
+
+  config(programId: string): ProgramConfig {
+    const r = this.db.prepare('SELECT config FROM eng_programs WHERE id = ? AND tenant_id = ?').get(programId, this.tenant) as Row | undefined;
+    if (!r) throw new Error(`unknown program ${programId}`);
+    return JSON.parse(String(r.config)) as ProgramConfig;
+  }
+
+  /**
+   * Find or create the member's account. A new account needs the consent the program asks for
+   * and the member's confirmation that they are an adult (H6). Existing members carried over
+   * from the old tables are enrolled with `migrated: true`, which skips both and leaves the
+   * fields empty so the kit can ask them again.
+   */
+  enrol(programId: string, subject: { type: 'contact' | 'organization'; id: string }, consent?: { at: string; version: string }, opts: { adultConfirmedAt?: string; migrated?: boolean; now?: string } = {}): Account {
+    return this.tx(() => {
+      const found = this.db.prepare('SELECT * FROM eng_accounts WHERE program_id = ? AND subject_type = ? AND subject_id = ?').get(programId, subject.type, subject.id) as Row | undefined;
+      if (found) return toAccount(found);
+      if (!opts.migrated) {
+        const c = this.config(programId);
+        if (c.enrolment.consentRequired && !consent) throw new EngagementError('consent_required', 'this program needs the member\'s consent before an account is opened');
+        if (c.enrolment.adultConfirmationRequired && !opts.adultConfirmedAt) throw new EngagementError('adult_confirmation_required', 'members must confirm they are 18 or older (the parent or guardian enrols for a child)');
+      }
+      const a = openAccount(randomUUID(), programId);
+      this.db.prepare(`INSERT INTO eng_accounts (id, tenant_id, program_id, subject_type, subject_id, status, balance, held, debt, earned, spent, expired, reversed, adjusted, last_activity_at, consent_at, consent_version, opened_at, adult_confirmed_at, revision)
+        VALUES (?,?,?,?,?,?,0,0,0,0,0,0,0,0,NULL,?,?,?,?,0)`).run(a.id, this.tenant, programId, subject.type, subject.id, a.status, consent?.at ?? null, consent?.version ?? null, opts.now ?? consent?.at ?? new Date().toISOString(), opts.adultConfirmedAt ?? null);
+      return a;
+    });
+  }
+
+  run(accountId: string, command: Command, now = new Date().toISOString()): Decision {
+    return this.tx(() => this.runInside(accountId, command, now));
+  }
+
+  /** Evaluate an activity against the program's rules and post every match, atomically. */
+  record(accountId: string, activity: Activity, now = activity.at): Decision[] {
+    return this.tx(() => {
+      const a = this.db.prepare('SELECT program_id FROM eng_accounts WHERE id = ?').get(accountId) as Row;
+      return evaluate(this.rules(String(a.program_id)), activity).map((m) =>
+        this.runInside(accountId, { type: 'earn', key: m.key, amount: m.amount, sourceType: activity.source, sourceId: activity.id, note: `rule ${m.ruleId}@${m.ruleVersion}` }, now));
+    });
+  }
+
+  private runInside(accountId: string, command: Command, now: string): Decision {
+    const row = this.db.prepare('SELECT * FROM eng_accounts WHERE id = ? AND tenant_id = ?').get(accountId, this.tenant) as Row | undefined;
+    if (!row) throw new Error(`no account ${accountId}`);
+    const account = toAccount(row);
+    const lots = (this.db.prepare("SELECT * FROM eng_lots WHERE account_id = ? AND state = 'open'").all(accountId) as Row[]).map(toLot);
+    const holds = (this.db.prepare("SELECT * FROM eng_holds WHERE account_id = ? AND state = 'held'").all(accountId) as Row[]).map(toHold);
+    const need = lookupsFor(command);
+    const one = (sql: string, ...args: (string | number)[]) => this.db.prepare(sql).get(...args) as Row | undefined;
+    const prior = need.entryKey ? one('SELECT * FROM eng_entries WHERE account_id = ? AND key = ?', accountId, need.entryKey) : undefined;
+    const priorHold = need.holdKey ? one('SELECT * FROM eng_holds WHERE account_id = ? AND key = ?', accountId, need.holdKey) : undefined;
+    const target = need.targetEntryId ? one('SELECT * FROM eng_entries WHERE id = ? AND account_id = ?', need.targetEntryId, accountId) : undefined;
+    const targetLots = target ? (this.db.prepare('SELECT * FROM eng_lots WHERE entry_id = ?').all(String(target.id)) as Row[]).map(toLot) : undefined;
+    const undone = target ? num((one('SELECT COALESCE(SUM(ABS(delta)),0) AS s FROM eng_entries WHERE undoes = ?', String(target.id)) as Row).s) : undefined;
+
+    const policy = this.policy(account.programId);
+    const decision = decideCommand(
+      { view: { account, lots, holds }, prior: prior && toEntry(prior), priorHold: priorHold && toHold(priorHold), target: target && toEntry(target), targetLots, alreadyUndone: undone },
+      command, { now, policy, newId: () => randomUUID() },
+    );
+    if (decision.outcome !== 'applied') return decision;
+    this.persist(decision, account, now);
+    return decision;
+  }
+
+  private persist(d: Decision, before: Account, now: string) {
+    const a = d.account;
+    const res = this.db.prepare(`UPDATE eng_accounts SET status=?, balance=?, held=?, debt=?, earned=?, spent=?, expired=?, reversed=?, adjusted=?, last_activity_at=?, revision=?
+      WHERE id=? AND revision=?`).run(a.status, a.balance, a.held, a.debt, a.totals.earned, a.totals.spent, a.totals.expired, a.totals.reversed, a.totals.adjusted, a.lastActivityAt, a.revision, a.id, before.revision);
+    if (Number(res.changes) !== 1) throw new Error('stale_revision');
+    let seq = num((this.db.prepare('SELECT COALESCE(MAX(seq),0) AS s FROM eng_entries WHERE account_id = ?').get(a.id) as Row).s);
+    const insEntry = this.db.prepare(`INSERT INTO eng_entries (id, tenant_id, account_id, seq, kind, delta, balance_after, held_after, key, source_type, source_id, undoes, approval_id, note, actor, lot_effects, at)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+    for (const e of d.entries) insEntry.run(e.id, this.tenant, a.id, ++seq, e.kind, e.delta, e.balanceAfter, e.heldAfter, e.key, e.sourceType, e.sourceId, e.undoes, e.approvalId, e.note, e.actor, JSON.stringify(e.lotEffects), e.at);
+    const upLot = this.db.prepare(`INSERT INTO eng_lots (id, tenant_id, account_id, entry_id, original, remaining, earned_at, expires_at, state) VALUES (?,?,?,?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET remaining = excluded.remaining, state = excluded.state`);
+    for (const l of d.lots) upLot.run(l.id, this.tenant, l.accountId, l.entryId, l.original, l.remaining, l.earnedAt, l.expiresAt, l.state);
+    const upHold = this.db.prepare(`INSERT INTO eng_holds (id, tenant_id, account_id, amount, state, key, created_at, expires_at, settled_at) VALUES (?,?,?,?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET state = excluded.state, settled_at = excluded.settled_at`);
+    for (const h of d.holds) upHold.run(h.id, this.tenant, h.accountId, h.amount, h.state, h.key, h.createdAt, h.expiresAt, h.settledAt);
+    const out = this.db.prepare('INSERT INTO eng_outbox (id, tenant_id, type, payload, created_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING');
+    for (const ev of eventsFor(d, { tenant: this.tenant, program: a.programId, now, previousStatus: before.status })) out.run(ev.id, this.tenant, ev.type, JSON.stringify(ev), now);
+  }
+
+  // -------------------------------------------------------------------------
+  // Approvals (H2). Small adjustments are applied by one person; larger ones wait
+  // for a second person (team mode) or for the owner after a cool-off (solo mode).
+
+  private toApproval(r: Row): ApprovalRequest {
+    return {
+      id: String(r.id), subject: String(r.subject) as ApprovalSubject, accountId: str(r.account_id), amount: num(r.amount), reason: String(r.reason),
+      requestedBy: String(r.requested_by), requestedAt: String(r.requested_at), state: String(r.state) as ApprovalRequest['state'],
+      decidedBy: str(r.decided_by), decidedAt: str(r.decided_at), lapsesAt: String(r.lapses_at), mode: String(r.mode) as ApprovalRequest['mode'],
+      coolOffUntil: str(r.cool_off_until), needs: JSON.parse(String(r.needs)), grants: JSON.parse(String(r.grants)),
+    };
+  }
+
+  approval(id: string): ApprovalRequest | undefined {
+    const r = this.db.prepare('SELECT * FROM eng_approvals WHERE id = ? AND tenant_id = ?').get(id, this.tenant) as Row | undefined;
+    return r ? this.toApproval(r) : undefined;
+  }
+
+  private saveApproval(a: ApprovalRequest, direct = false) {
+    this.db.prepare(`INSERT INTO eng_approvals (id, tenant_id, subject, account_id, amount, reason, requested_by, requested_at, state, decided_by, decided_at, lapses_at, mode, cool_off_until, needs, grants, direct)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET state = excluded.state, decided_by = excluded.decided_by, decided_at = excluded.decided_at, grants = excluded.grants`)
+      .run(a.id, this.tenant, a.subject, a.accountId, a.amount, a.reason, a.requestedBy, a.requestedAt, a.state, a.decidedBy, a.decidedAt, a.lapsesAt, a.mode, a.coolOffUntil, JSON.stringify(a.needs), JSON.stringify(a.grants), direct ? 1 : 0);
+  }
+
+  private settingsOf(accountId: string): ApprovalSettings {
+    const a = this.db.prepare('SELECT program_id FROM eng_accounts WHERE id = ?').get(accountId) as Row;
+    return this.config(String(a.program_id)).approvals;
+  }
+
+  /**
+   * Ask for a manual adjustment. At or below the program's free limit it is applied
+   * straight away (reason and actor are still recorded). Above it, a request is created
+   * and nothing changes until `decideRequest` approves it.
+   */
+  requestAdjustment(input: { accountId: string; amount: number; reason: string; by: string; now: string }): { approval: ApprovalRequest; decision: Decision | null } {
+    return this.tx(() => {
+      const settings = this.settingsOf(input.accountId);
+      const req = requestApproval({ id: randomUUID(), subject: 'adjustment', accountId: input.accountId, amount: input.amount, reason: input.reason, requestedBy: input.by, now: input.now, settings });
+      if (!requirementFor(settings, 'adjustment', input.amount).required) {
+        const done: ApprovalRequest = { ...req, state: 'approved', decidedAt: input.now, needs: [], coolOffUntil: null };
+        this.saveApproval(done, true);
+        const decision = this.runInside(input.accountId, { type: 'adjust', key: adjustmentKey(done), amount: input.amount, approvalId: done.id, note: done.reason, actor: input.by }, input.now);
+        return { approval: done, decision };
+      }
+      this.saveApproval(req);
+      return { approval: req, decision: null };
+    });
+  }
+
+  /** Approve or decline. An approved adjustment is posted in the same transaction. */
+  decideRequest(id: string, input: { by: string; approve: boolean; now: string; role?: ApprovalRole }): { ok: true; approval: ApprovalRequest; decision: Decision | null } | { ok: false; refusal: DecisionRefusal | 'unknown_request' } {
+    return this.tx(() => {
+      const req = this.approval(id);
+      if (!req) return { ok: false as const, refusal: 'unknown_request' as const };
+      const r = decideApproval(req, input);
+      if (!r.ok) return r;
+      this.saveApproval(r.request);
+      let decision: Decision | null = null;
+      if (r.request.state === 'approved' && r.request.subject === 'adjustment' && r.request.accountId) {
+        decision = this.runInside(r.request.accountId, { type: 'adjust', key: adjustmentKey(r.request), amount: r.request.amount, approvalId: r.request.id, note: r.request.reason, actor: r.request.requestedBy }, input.now);
+      }
+      return { ok: true as const, approval: r.request, decision };
+    });
+  }
+
+  /** Solo-mode approvals decided by the requester in the period: the operator's weekly digest. */
+  soloDigest(from: string, to: string): ApprovalRequest[] {
+    return (this.db.prepare("SELECT * FROM eng_approvals WHERE tenant_id = ? AND mode = 'solo' AND state = 'approved' AND decided_by = requested_by AND decided_at >= ? AND decided_at < ?").all(this.tenant, from, to) as Row[]).map((r) => this.toApproval(r));
+  }
+
+  // -------------------------------------------------------------------------
+  // Liability, erasure and retention (H3, H4).
+
+  /** Outstanding value for the client's accountant. Read-only. */
+  liabilityReport(programId: string, now: string, costPerUnitMinor?: number): LiabilityReport {
+    const accounts = (this.db.prepare('SELECT * FROM eng_accounts WHERE program_id = ? AND tenant_id = ?').all(programId, this.tenant) as Row[]).map(toAccount);
+    const lots = (this.db.prepare("SELECT l.* FROM eng_lots l JOIN eng_accounts a ON a.id = l.account_id WHERE a.program_id = ? AND l.state = 'open'").all(programId) as Row[]).map(toLot);
+    return liabilityReport({ programId, now, accounts, lots, costPerUnitMinor });
+  }
+
+  /**
+   * Replace the person's link with a random token and drop consent records. Only
+   * closed accounts qualify, and only subject_id and the consent fields change:
+   * entries, lots and holds are never touched, so checkAccount() still passes.
+   */
+  pseudonymize(accountId: string, now: string): boolean {
+    return this.tx(() => this.pseudonymizeInside(accountId, now));
+  }
+
+  private pseudonymizeInside(accountId: string, now: string): boolean {
+    const r = this.db.prepare('SELECT * FROM eng_accounts WHERE id = ? AND tenant_id = ?').get(accountId, this.tenant) as Row | undefined;
+    if (!r) throw new Error(`no account ${accountId}`);
+    if (r.status !== 'closed') throw new EngagementError('not_closed', 'only a closed account can be pseudonymized');
+    if (r.pseudonymized_at) return false;
+    this.db.prepare(`UPDATE eng_accounts SET subject_id = ?, consent_at = NULL, consent_version = NULL, adult_confirmed_at = NULL, pseudonymized_at = ? WHERE id = ?`)
+      .run(pseudonymToken(() => randomUUID()), now, accountId);
+    const ev = accountEvent('engagement.account.pseudonymized.v1', { tenant: this.tenant, program: String(r.program_id), account: accountId, at: now });
+    this.db.prepare('INSERT INTO eng_outbox (id, tenant_id, type, payload, created_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING').run(ev.id, this.tenant, ev.type, JSON.stringify(ev), now);
+    return true;
+  }
+
+  /** The person asked to be erased: write off what is left, close, and unlink. Safe to repeat. */
+  erase(accountId: string, now: string, actor: string): { forfeited: number } {
+    return this.tx(() => {
+      const before = num((this.db.prepare('SELECT balance FROM eng_accounts WHERE id = ?').get(accountId) as Row).balance);
+      this.runInside(accountId, { type: 'forfeit', key: `forfeit:erasure:${accountId}`, reason: 'erasure', actor }, now);
+      this.pseudonymizeInside(accountId, now);
+      const after = num((this.db.prepare('SELECT balance FROM eng_accounts WHERE id = ?').get(accountId) as Row).balance);
+      return { forfeited: before - after };
+    });
+  }
+
+  /**
+   * Monthly job. 18 months without activity: remind (consented members only, once).
+   * 24 months: expire what the policy expires, write off the rest, close and unlink.
+   * Returns who was reminded and who was closed so the kit can send the reminders.
+   */
+  retentionSweep(now: string): { reminded: string[]; closed: string[] } {
+    const rows = this.db.prepare('SELECT * FROM eng_accounts WHERE tenant_id = ? AND pseudonymized_at IS NULL').all(this.tenant) as Row[];
+    const plan = retentionPlan(rows.map((r) => ({
+      accountId: String(r.id), status: r.status as Account['status'], referenceAt: str(r.last_activity_at) ?? str(r.opened_at),
+      consented: r.consent_at !== null, pseudonymized: false, remindedAt: str(r.reminded_at),
+    })), now);
+    const reminded: string[] = [], closed: string[] = [];
+    for (const step of plan) {
+      this.tx(() => {
+        const r = this.db.prepare('SELECT * FROM eng_accounts WHERE id = ?').get(step.accountId) as Row;
+        if (step.action === 'remind') {
+          this.db.prepare('UPDATE eng_accounts SET reminded_at = ? WHERE id = ?').run(now, step.accountId);
+          const ev = accountEvent('engagement.account.retention_reminder.v1', { tenant: this.tenant, program: String(r.program_id), account: step.accountId, at: now });
+          this.db.prepare('INSERT INTO eng_outbox (id, tenant_id, type, payload, created_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING').run(ev.id, this.tenant, ev.type, JSON.stringify(ev), now);
+          reminded.push(step.accountId);
+        } else {
+          this.runInside(step.accountId, { type: 'expire' }, now);
+          this.runInside(step.accountId, { type: 'forfeit', key: `forfeit:inactivity:${step.accountId}`, reason: 'inactivity', actor: 'retention-sweep' }, now);
+          this.pseudonymizeInside(step.accountId, now);
+          closed.push(step.accountId);
+        }
+      });
+    }
+    return { reminded, closed };
+  }
+
+  history(accountId: string) {
+    const account = toAccount(this.db.prepare('SELECT * FROM eng_accounts WHERE id = ?').get(accountId) as Row);
+    return {
+      account,
+      entries: (this.db.prepare('SELECT * FROM eng_entries WHERE account_id = ? ORDER BY seq').all(accountId) as Row[]).map(toEntry),
+      lots: (this.db.prepare('SELECT * FROM eng_lots WHERE account_id = ?').all(accountId) as Row[]).map(toLot),
+      holds: (this.db.prepare('SELECT * FROM eng_holds WHERE account_id = ?').all(accountId) as Row[]).map(toHold),
+    };
+  }
+}

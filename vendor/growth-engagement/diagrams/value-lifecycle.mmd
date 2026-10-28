@@ -1,0 +1,14 @@
+stateDiagram-v2
+  direction LR
+  state "Lot (earned value)" as LOT {
+    [*] --> open: earn · opening · positive adjust · undo of a spend
+    open --> used: spent by capture or debt repayment
+    open --> expired: expiry run (not if shielded by a valid hold)
+    open --> withdrawn: refund or negative adjust
+  }
+  state "Hold (promised value)" as HOLD {
+    [*] --> held: hold (spendable ≥ amount)
+    held --> captured: capture → spend entry
+    held --> released: release
+    held --> lapsed: deadline passed
+  }

@@ -1,0 +1,967 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "name": "earn-hold-spend-refund-block",
+      "policy": {
+        "unit": "points",
+        "expiry": {
+          "mode": "never"
+        },
+        "shortfall": "block",
+        "holdMinutes": 30
+      },
+      "steps": [
+        {
+          "at": "2026-01-01T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "earn:orders:o1:r",
+            "amount": 100,
+            "sourceType": "orders",
+            "sourceId": "o1"
+          },
+          "ref": "e1"
+        },
+        {
+          "at": "2026-01-01T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "earn:orders:o1:r",
+            "amount": 100,
+            "sourceType": "orders",
+            "sourceId": "o1"
+          }
+        },
+        {
+          "at": "2026-01-01T09:01:00.000Z",
+          "command": {
+            "type": "hold",
+            "key": "h1",
+            "amount": 80
+          },
+          "ref": "h1"
+        },
+        {
+          "at": "2026-01-01T09:02:00.000Z",
+          "command": {
+            "type": "hold",
+            "key": "h2",
+            "amount": 30
+          }
+        },
+        {
+          "at": "2026-01-01T09:03:00.000Z",
+          "command": {
+            "type": "capture",
+            "holdId": "",
+            "key": "spend:h1"
+          },
+          "holdRef": "h1"
+        },
+        {
+          "at": "2026-01-02T09:00:00.000Z",
+          "command": {
+            "type": "undo",
+            "key": "refund:o1",
+            "targetId": ""
+          },
+          "targetRef": "e1"
+        }
+      ],
+      "results": [
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "earn",
+              "delta": 100,
+              "balanceAfter": 100,
+              "key": "earn:orders:o1:r"
+            }
+          ],
+          "account": {
+            "balance": 100,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 100,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "replayed",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "earn",
+              "delta": 100,
+              "balanceAfter": 100,
+              "key": "earn:orders:o1:r"
+            }
+          ],
+          "account": {
+            "balance": 100,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 100,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 100,
+            "held": 80,
+            "debt": 0,
+            "totals": {
+              "earned": 100,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "refused",
+          "refusal": "insufficient_value",
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 100,
+            "held": 80,
+            "debt": 0,
+            "totals": {
+              "earned": 100,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "spend",
+              "delta": -80,
+              "balanceAfter": 20,
+              "key": "spend:h1"
+            }
+          ],
+          "account": {
+            "balance": 20,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 100,
+              "spent": 80,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 80,
+          "entries": [
+            {
+              "kind": "reverse",
+              "delta": -20,
+              "balanceAfter": 0,
+              "key": "refund:o1"
+            }
+          ],
+          "account": {
+            "balance": 0,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 100,
+              "spent": 80,
+              "expired": 0,
+              "reversed": 20,
+              "adjusted": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "carry-debt-then-repay",
+      "policy": {
+        "unit": "points",
+        "expiry": {
+          "mode": "never"
+        },
+        "shortfall": "carry_debt",
+        "holdMinutes": 30
+      },
+      "steps": [
+        {
+          "at": "2026-01-01T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "a",
+            "amount": 50,
+            "sourceType": "orders",
+            "sourceId": "o1"
+          },
+          "ref": "e1"
+        },
+        {
+          "at": "2026-01-01T09:01:00.000Z",
+          "command": {
+            "type": "hold",
+            "key": "h",
+            "amount": 50
+          },
+          "ref": "h"
+        },
+        {
+          "at": "2026-01-01T09:02:00.000Z",
+          "command": {
+            "type": "capture",
+            "holdId": "",
+            "key": "spend:h"
+          },
+          "holdRef": "h"
+        },
+        {
+          "at": "2026-01-02T09:00:00.000Z",
+          "command": {
+            "type": "undo",
+            "key": "refund:o1",
+            "targetId": ""
+          },
+          "targetRef": "e1"
+        },
+        {
+          "at": "2026-01-03T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "b",
+            "amount": 20,
+            "sourceType": "orders",
+            "sourceId": "o2"
+          }
+        },
+        {
+          "at": "2026-01-04T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "c",
+            "amount": 40,
+            "sourceType": "orders",
+            "sourceId": "o3"
+          }
+        }
+      ],
+      "results": [
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "earn",
+              "delta": 50,
+              "balanceAfter": 50,
+              "key": "a"
+            }
+          ],
+          "account": {
+            "balance": 50,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 50,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 50,
+            "held": 50,
+            "debt": 0,
+            "totals": {
+              "earned": 50,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "spend",
+              "delta": -50,
+              "balanceAfter": 0,
+              "key": "spend:h"
+            }
+          ],
+          "account": {
+            "balance": 0,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 50,
+              "spent": 50,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "reverse",
+              "delta": -50,
+              "balanceAfter": -50,
+              "key": "refund:o1"
+            }
+          ],
+          "account": {
+            "balance": -50,
+            "held": 0,
+            "debt": 50,
+            "totals": {
+              "earned": 50,
+              "spent": 50,
+              "expired": 0,
+              "reversed": 50,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "earn",
+              "delta": 20,
+              "balanceAfter": -30,
+              "key": "b"
+            }
+          ],
+          "account": {
+            "balance": -30,
+            "held": 0,
+            "debt": 30,
+            "totals": {
+              "earned": 70,
+              "spent": 50,
+              "expired": 0,
+              "reversed": 50,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "earn",
+              "delta": 40,
+              "balanceAfter": 10,
+              "key": "c"
+            }
+          ],
+          "account": {
+            "balance": 10,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 110,
+              "spent": 50,
+              "expired": 0,
+              "reversed": 50,
+              "adjusted": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "expiry-shielded-by-hold",
+      "policy": {
+        "unit": "points",
+        "expiry": {
+          "mode": "after_days",
+          "days": 30
+        },
+        "shortfall": "block",
+        "holdMinutes": 30
+      },
+      "steps": [
+        {
+          "at": "2026-01-01T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "a",
+            "amount": 100,
+            "sourceType": "orders",
+            "sourceId": "o1"
+          }
+        },
+        {
+          "at": "2026-01-21T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "b",
+            "amount": 50,
+            "sourceType": "orders",
+            "sourceId": "o2"
+          }
+        },
+        {
+          "at": "2026-01-30T09:00:00.000Z",
+          "command": {
+            "type": "hold",
+            "key": "h",
+            "amount": 70,
+            "minutes": 43200
+          },
+          "ref": "h"
+        },
+        {
+          "at": "2026-02-01T09:00:00.000Z",
+          "command": {
+            "type": "expire"
+          }
+        },
+        {
+          "at": "2026-02-01T09:00:00.000Z",
+          "command": {
+            "type": "expire"
+          }
+        },
+        {
+          "at": "2026-02-02T09:00:00.000Z",
+          "command": {
+            "type": "capture",
+            "holdId": "",
+            "key": "spend:h"
+          },
+          "holdRef": "h"
+        },
+        {
+          "at": "2026-02-21T09:00:00.000Z",
+          "command": {
+            "type": "expire"
+          }
+        }
+      ],
+      "results": [
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "earn",
+              "delta": 100,
+              "balanceAfter": 100,
+              "key": "a"
+            }
+          ],
+          "account": {
+            "balance": 100,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 100,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "earn",
+              "delta": 50,
+              "balanceAfter": 150,
+              "key": "b"
+            }
+          ],
+          "account": {
+            "balance": 150,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 150,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 150,
+            "held": 70,
+            "debt": 0,
+            "totals": {
+              "earned": 150,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "expire",
+              "delta": -30,
+              "balanceAfter": 120,
+              "key": "expire:lot_00003:30"
+            }
+          ],
+          "account": {
+            "balance": 120,
+            "held": 70,
+            "debt": 0,
+            "totals": {
+              "earned": 150,
+              "spent": 0,
+              "expired": 30,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "replayed",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 120,
+            "held": 70,
+            "debt": 0,
+            "totals": {
+              "earned": 150,
+              "spent": 0,
+              "expired": 30,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "spend",
+              "delta": -70,
+              "balanceAfter": 50,
+              "key": "spend:h"
+            }
+          ],
+          "account": {
+            "balance": 50,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 150,
+              "spent": 70,
+              "expired": 30,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "expire",
+              "delta": -50,
+              "balanceAfter": 0,
+              "key": "expire:lot_00005:50"
+            }
+          ],
+          "account": {
+            "balance": 0,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 150,
+              "spent": 70,
+              "expired": 80,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "forfeit-releases-holds-and-closes",
+      "policy": {
+        "unit": "points",
+        "expiry": {
+          "mode": "after_days",
+          "days": 90
+        },
+        "shortfall": "block",
+        "holdMinutes": 30
+      },
+      "steps": [
+        {
+          "at": "2026-01-01T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "a",
+            "amount": 80,
+            "sourceType": "orders",
+            "sourceId": "o1"
+          }
+        },
+        {
+          "at": "2026-01-11T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "b",
+            "amount": 40,
+            "sourceType": "orders",
+            "sourceId": "o2"
+          }
+        },
+        {
+          "at": "2026-01-12T09:00:00.000Z",
+          "command": {
+            "type": "hold",
+            "key": "h",
+            "amount": 50
+          },
+          "ref": "h"
+        },
+        {
+          "at": "2026-01-13T09:00:00.000Z",
+          "command": {
+            "type": "forfeit",
+            "key": "forfeit:erasure:acct",
+            "reason": "erasure",
+            "actor": "member"
+          }
+        },
+        {
+          "at": "2026-01-13T09:00:00.000Z",
+          "command": {
+            "type": "forfeit",
+            "key": "forfeit:erasure:acct",
+            "reason": "erasure",
+            "actor": "member"
+          }
+        },
+        {
+          "at": "2026-01-14T09:00:00.000Z",
+          "command": {
+            "type": "earn",
+            "key": "c",
+            "amount": 5,
+            "sourceType": "orders",
+            "sourceId": "o3"
+          }
+        },
+        {
+          "at": "2026-01-14T09:00:00.000Z",
+          "command": {
+            "type": "capture",
+            "holdId": "",
+            "key": "spend:h"
+          },
+          "holdRef": "h"
+        }
+      ],
+      "results": [
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "earn",
+              "delta": 80,
+              "balanceAfter": 80,
+              "key": "a"
+            }
+          ],
+          "account": {
+            "balance": 80,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 80,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "earn",
+              "delta": 40,
+              "balanceAfter": 120,
+              "key": "b"
+            }
+          ],
+          "account": {
+            "balance": 120,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 120,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 120,
+            "held": 50,
+            "debt": 0,
+            "totals": {
+              "earned": 120,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "expire",
+              "delta": -120,
+              "balanceAfter": 0,
+              "key": "forfeit:erasure:acct"
+            }
+          ],
+          "account": {
+            "balance": 0,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 120,
+              "spent": 0,
+              "expired": 120,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "replayed",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [
+            {
+              "kind": "expire",
+              "delta": -120,
+              "balanceAfter": 0,
+              "key": "forfeit:erasure:acct"
+            }
+          ],
+          "account": {
+            "balance": 0,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 120,
+              "spent": 0,
+              "expired": 120,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "refused",
+          "refusal": "account_closed",
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 0,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 120,
+              "spent": 0,
+              "expired": 120,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "refused",
+          "refusal": "hold_not_found",
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 0,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 120,
+              "spent": 0,
+              "expired": 120,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "forfeit-with-nothing-left",
+      "policy": {
+        "unit": "stamps",
+        "expiry": {
+          "mode": "never"
+        },
+        "shortfall": "block",
+        "holdMinutes": 30
+      },
+      "steps": [
+        {
+          "at": "2026-01-01T09:00:00.000Z",
+          "command": {
+            "type": "forfeit",
+            "key": "forfeit:inactivity:acct",
+            "reason": "inactivity",
+            "actor": "retention-sweep"
+          }
+        },
+        {
+          "at": "2026-01-02T09:00:00.000Z",
+          "command": {
+            "type": "forfeit",
+            "key": "forfeit:inactivity:acct",
+            "reason": "inactivity",
+            "actor": "retention-sweep"
+          }
+        }
+      ],
+      "results": [
+        {
+          "outcome": "applied",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 0,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 0,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        },
+        {
+          "outcome": "replayed",
+          "refusal": null,
+          "unrecovered": 0,
+          "entries": [],
+          "account": {
+            "balance": 0,
+            "held": 0,
+            "debt": 0,
+            "totals": {
+              "earned": 0,
+              "spent": 0,
+              "expired": 0,
+              "reversed": 0,
+              "adjusted": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

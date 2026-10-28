@@ -1,0 +1,20 @@
+{
+  "name": "growth-engagement",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Customer value programs for Growth OS: a storage-free decision engine with SQLite (client kit) and PostgreSQL (hosted, RLS) adapters.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test packages/engagement-core/test/*.test.ts adapters/sqlite/test/*.test.ts adapters/postgres/test/*.test.ts packages/contracts/test/*.test.ts && node scripts/vectors.ts check",
+    "check:provenance": "node scripts/check-provenance.mjs ../internal/crm-loyalty-integration",
+    "check": "npm test && npm run check:provenance",
+    "vectors": "node scripts/vectors.ts write"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.x"
+  },
+  "license": "UNLICENSED"
+}
