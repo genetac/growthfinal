@@ -3752,3 +3752,15 @@ export const deliveryProjectGrants = sqliteTable('delivery_project_grants', {
   memberEmail:text('member_email').notNull(),capabilitiesJson:text('capabilities_json').notNull().default('[]'),expiresAt:text('expires_at'),
   updatedBy:text('updated_by').notNull(),updatedAt:text('updated_at').notNull(),
 },t=>[uniqueIndex('delivery_grant_member_idx').on(t.workspaceId,t.projectKey,t.memberEmail),index('delivery_grant_workspace_member_idx').on(t.workspaceId,t.memberEmail)]);
+
+/** Program configurations the agency drafts per client intake (customer value engine). Ledgers never live here. */
+export const engagementBlueprints = sqliteTable('engagement_blueprints', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),intakeId:text('intake_id').notNull(),
+  businessType:text('business_type').notNull(),typeConfirmed:integer('type_confirmed').notNull().default(0),
+  version:integer('version').notNull(),revision:integer('revision').notNull().default(1),
+  configJson:text('config_json').notNull(),status:text('status').notNull().default('draft'),
+  regulatedConfirmationJson:text('regulated_confirmation_json'),
+  createdBy:text('created_by').notNull(),createdAt:createdAt(),updatedBy:text('updated_by').notNull(),updatedAt:text('updated_at').notNull(),
+  approvedBy:text('approved_by'),approvedAt:text('approved_at'),
+  exportedAt:text('exported_at'),exportHash:text('export_hash'),
+},t=>[uniqueIndex('engagement_blueprint_version_idx').on(t.workspaceId,t.intakeId,t.version),index('engagement_blueprint_status_idx').on(t.workspaceId,t.intakeId,t.status)]);

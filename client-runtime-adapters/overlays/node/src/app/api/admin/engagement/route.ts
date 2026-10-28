@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, runtime } from "@/lib/engagement-runtime";
 import { contactForUser, enrolMember, markRedemptionUsed } from "@/lib/loyalty";
 import { eraseMember } from "@/lib/retention";
+import { ConfigImportError, importEngagementConfig, importedConfig } from "@/lib/engagement-config";
 import type { ApprovalRole } from "@/lib/engagement/packages/engagement-core/src/index";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 /**
  * Engagement admin — one route for the review page (/engagement-review.html):
  *   GET                   → programs, approvals waiting, open vouchers, things needing a person, liability, contacts to review
- *   POST { action, ... }  → adjust · decide · use-voucher · cancel-voucher · enrol · erase · resolve-attention
+ *   POST { action, ... }  → import-config · adjust · decide · use-voucher · cancel-voucher · enrol · erase · resolve-attention
  *                           · review-resolve · merge-plan · merge-request · merge · backfill-contacts
  * Everything is recorded with who did it. Nobody approves their own request.
  */
@@ -42,6 +43,8 @@ export async function GET() {
     liability: { points: engine.liabilityReport(POINTS_PROGRAM, now), stamps: engine.liabilityReport(STAMPS_PROGRAM, now) },
     restricted: await restrictedSettings(),
     contacts: contacts.list().length,
+    config: await (async () => { const c = await importedConfig(); return c ? { source: "imported", version: c.source.version, businessType: c.businessType, payloadSha256: c.payloadSha256, importedAt: c.importedAt, importedBy: c.importedBy } : { source: "settings" }; })(),
+    verificationKeyConfigured: Boolean((process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY || "").trim()),
   });
 }
 
@@ -55,6 +58,12 @@ export async function POST(req: NextRequest) {
   const bad = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
   try {
+    if (action === "import-config") {
+      // Only the owner brings in a configuration; staff cannot change the rules of the program.
+      if (role !== "owner") return bad("Tik savininkas gali įkelti konfigūraciją.", 403);
+      const r = await importEngagementConfig(b.envelope, actor);
+      return NextResponse.json({ ok: true, replay: r.replay, version: r.config.source.version, businessType: r.config.businessType });
+    }
     if (action === "adjust") {
       const contact = contacts.get(String(b.contactId || ""));
       if (!contact) return bad("Klientas nerastas.", 404);
@@ -109,6 +118,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, ...(await eraseMember(userId, actor)) });
     }
   } catch (e) {
+    if (e instanceof ConfigImportError) return NextResponse.json({ error: e.message, errors: e.errors }, { status: 422 });
     return bad(e instanceof Error ? e.message : "Klaida.");
   }
   void db;

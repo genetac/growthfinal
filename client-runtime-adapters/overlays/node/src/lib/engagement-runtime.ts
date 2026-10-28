@@ -110,7 +110,17 @@ async function syncPrograms(engine: SqliteEngagement) {
     const bad = validateProgram(cfg);
     if (bad.length) throw new Error(`Lojalumo programos nustatymai netinkami: ${bad.join("; ")}`);
     try { engine.config(id); engine.updateProgram(id, cfg, now); } catch { engine.addProgram(id, cfg as never, now); }
+    // Rewards that are part of the program itself (the full stamp card) live in the ledger's catalogue.
+    for (const r of cfg.rewards) engine.upsertReward(id, { key: r.key, name: r.name, cost: r.cost, status: cfg.status === "active" ? "active" : "draft", stock: r.stock, perMemberLimit: r.perMemberLimit, approvalAbove: r.approvalAbove, fulfilment: r.fulfilment });
   }
+}
+
+/** What the member page shows as the earning rate and the stamp goal: read from the running programs. */
+export async function displayRates() {
+  const { engine } = await runtime();
+  const rate = engine.config(POINTS_PROGRAM).rules.find((r) => r.status === "active" && r.award.type === "rate");
+  const card = engine.config(STAMPS_PROGRAM).rewards.find((r) => r.key === "full-card");
+  return { pointsPerEuro: rate && rate.award.type === "rate" ? (rate.award.amount * 100) / rate.award.perMinor : 0, stampGoal: card?.cost ?? 8 };
 }
 
 /** Re-read the owner's settings after they change (loyalty admin PUT, imported blueprint). */
@@ -197,7 +207,8 @@ const DEFAULT_KEYWORDS = [
 ];
 export async function restrictedSettings(): Promise<RestrictedSettings> {
   const saved = (await getSetting<Partial<RestrictedSettings>>("engagement:restricted")) || {};
-  return { itemIds: saved.itemIds ?? [], categoryIds: saved.categoryIds ?? [], keywords: [...new Set([...DEFAULT_KEYWORDS, ...(saved.keywords ?? [])])], allowItemIds: saved.allowItemIds ?? [] };
+  const imported = await getSetting<{ restrictedKeywords?: string[] }>("engagement:config");
+  return { itemIds: saved.itemIds ?? [], categoryIds: saved.categoryIds ?? [], keywords: [...new Set([...DEFAULT_KEYWORDS, ...(saved.keywords ?? []), ...(imported?.restrictedKeywords ?? [])])], allowItemIds: saved.allowItemIds ?? [] };
 }
 const words = (s: string) => s.toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 export function looksRestricted(name: string, categoryName: string, s: RestrictedSettings): boolean {

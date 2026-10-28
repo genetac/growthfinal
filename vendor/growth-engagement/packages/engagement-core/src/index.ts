@@ -17,3 +17,4 @@ export * from './liability.ts';
 export * from './contacts.ts';
 export * from './consent.ts';
 export * from './segments.ts';
+export * from './config-envelope.ts';

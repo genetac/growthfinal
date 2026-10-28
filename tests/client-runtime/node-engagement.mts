@@ -32,7 +32,8 @@ const { runtime, bootReport, backfillContactsFromKit, eligibleFor, POINTS_PROGRA
 const loyalty = await import('./src/lib/loyalty');
 const { runRetention, eraseMember } = await import('./src/lib/retention');
 const { findDormantCustomers } = await import('./src/lib/crm');
-const { checkAccount } = await import('./src/lib/engagement/packages/engagement-core/src/index');
+const { checkAccount, blueprintFor, keypairFromSeed, signEnvelope, b64url } = await import('./src/lib/engagement/packages/engagement-core/src/index');
+const { importEngagementConfig, ConfigImportError } = await import('./src/lib/engagement-config');
 
 const checks: string[] = [];
 const ok = (name: string) => checks.push(name);
@@ -179,6 +180,56 @@ contacts.recordConsent(c5.id, 'push', 'withdrawn', { version: 'v', source: 'memb
 dormant = await findDormantCustomers(30);
 assert.equal(dormant.find((d) => d.userId === 'u5')!.hasPush, false, 'withdrawal is honoured at send time even though the subscription remains');
 ok('win-back: push consent is checked when the campaign runs');
+
+
+// ---- a signed configuration from Growth OS ---------------------------------------------------------------------------
+const seed = Uint8Array.from({ length: 32 }, (_, i) => 40 + i);
+const pair = await keypairFromSeed(seed);
+const makePayload = (version: number, blueprintId = 'bp-1', perEuro = 2) => {
+  const bp = blueprintFor('restaurant', { mode: 'team' });
+  const [points, stamps] = structuredClone(bp.programs);
+  points.rules[0] = { ...points.rules[0], award: { type: 'rate', amount: perEuro, perMinor: 100 } };
+  points.expiry = { mode: 'after_days', days: 365 };
+  stamps.rewards[0].cost = 4;
+  return { schema: 1 as const, kind: 'engagement-config' as const, issuedAt: '2026-10-28T09:00:00.000Z', source: { intakeId: 'intake-1', blueprintId, version }, businessType: 'restaurant', programs: [points, stamps], segments: { regularCount: 3, atRiskDays: 20, lapsedDays: 40 }, restrictedKeywords: ['arakas'], regulatedConfirmation: null };
+};
+delete process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY;
+await assert.rejects(importEngagementConfig(await signEnvelope(makePayload(1), seed), 'owner'), /no verification key/);
+process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY = b64url(pair.publicKeyRaw);
+const env1 = await signEnvelope(makePayload(1), seed);
+const tampered = JSON.parse(JSON.stringify(env1)); tampered.payload.programs[0].approvals.adjustFreeUpTo = 99999;
+await assert.rejects(importEngagementConfig(tampered, 'owner'), (e: any) => e instanceof ConfigImportError && /could not be verified/.test(e.message));
+const stranger = await signEnvelope(makePayload(1), Uint8Array.from({ length: 32 }, (_, i) => 90 - i));
+await assert.rejects(importEngagementConfig(stranger, 'owner'), ConfigImportError);
+const award0 = engine.config(POINTS_PROGRAM).rules[0].award as any;
+assert.equal((award0.amount * 100) / award0.perMinor, 1, 'nothing changed by the refused files: still 1 point per euro');
+const imp = await importEngagementConfig(env1, 'owner');
+assert.equal(imp.replay, false);
+assert.deepEqual(engine.config(POINTS_PROGRAM).rules, makePayload(1).programs[0].rules, 'the kit\'s rules are exactly the imported rules');
+assert.deepEqual(engine.config(POINTS_PROGRAM).expiry, { mode: 'after_days', days: 365 });
+assert.equal((await importEngagementConfig(env1, 'owner')).replay, true, 'importing the same file again changes nothing');
+await assert.rejects(importEngagementConfig(await signEnvelope(makePayload(1, 'bp-1', 3), seed), 'owner'), /not newer/);
+await assert.rejects(importEngagementConfig(await signEnvelope(makePayload(2, 'someone-elses'), seed), 'owner'), /different business/);
+await importEngagementConfig(await signEnvelope(makePayload(2, 'bp-1', 2), seed), 'owner');
+const rates = await (await import('./src/lib/engagement-runtime')).displayRates();
+assert.deepEqual(rates, { pointsPerEuro: 2, stampGoal: 4 });
+user('u6', 'carl2@example.lt', 'Carl2');
+await loyalty.enrolMember('u6', { consent: true, adultConfirmed: true });
+order('o7', { userId: 'u6', customerName: 'Carl2', email: 'carl2@example.lt', total: 5, itemsJson: lines(['m-food', 'x', 5, 1]), createdAt: Date.parse('2026-04-01T12:00:00Z'), paidAt: Date.parse('2026-04-01T12:05:00Z') });
+assert.deepEqual(await loyalty.awardForOrder(await o('o7')), { points: 10, stamps: 1 }, 'the imported rate (2 points per euro) applies');
+ok('signed configuration: refused when unsigned, tampered, for another business or older; accepted once; the kit\'s rules match the file');
+
+// ---- the full stamp card ------------------------------------------------------------------------------------------------
+const c6 = await loyalty.contactForUser('u6');
+const stamps6 = engine.accountsOfSubject(c6.id).find((a) => a.programKey === 'stamps')!;
+await assert.rejects(loyalty.redeemStampCard('u6'), /neužpildyta/);
+engine.run(stamps6.id, { type: 'earn', key: 'more-stamps', amount: 3, sourceType: 'test', sourceId: 's' });
+assert.equal((await loyalty.memberView('u6')).profile!.stampCardReady, true);
+const card = await loyalty.redeemStampCard('u6', 'card-1');
+assert.match(card.code, /^ALMA-/);
+assert.equal((await loyalty.markRedemptionUsed(card.code)).status, 'used');
+assert.equal(engine.history(stamps6.id).account.balance, 0);
+ok('a full stamp card redeems once into a voucher');
 
 // ---- erasure and retention -------------------------------------------------------------------------------------------
 const erased = await eraseMember('u4', 'member:u4');

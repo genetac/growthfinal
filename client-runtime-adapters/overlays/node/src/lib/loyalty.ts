@@ -1,7 +1,7 @@
 import { db } from "./db";
 import { setSetting } from "./settings";
 import {
-  POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, VOUCHER_MINUTES, activityFromOrder, loyaltySettings, looksRestricted, newKey, refreshPrograms, restrictedSettings, runtime, type LoyaltySettings,
+  POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, VOUCHER_MINUTES, activityFromOrder, displayRates, loyaltySettings, looksRestricted, newKey, refreshPrograms, restrictedSettings, runtime, type LoyaltySettings,
 } from "./engagement-runtime";
 import type { Order } from "@prisma/client";
 import { currentConsent } from "./engagement/packages/engagement-core/src/index";
@@ -211,7 +211,7 @@ export async function markRedemptionUsed(code: string, by = "staff") {
 // The member's own view
 
 export async function memberView(userId: string) {
-  const cfg = await getLoyaltyConfig();
+  const cfg = { ...(await getLoyaltyConfig()), ...(await displayRates()) };
   const { engine, contacts } = await runtime();
   const contact = await contactForUser(userId);
   const { points, stamps } = await accountsOf(contact.id);
