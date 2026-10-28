@@ -2048,7 +2048,7 @@
     },
     {
       "path": "tests/pairs/kit-consent-retention/boundaries.test.mjs",
-      "sha256": "d4af59a70e1a811ea77d7a9fb9035c031ac6c07fa2791c8fca16513069bb34cd",
+      "sha256": "a20c1dda073aac92bf25e70db31c35c64017630a91180d87dec5ea3315a6947a",
       "state": "run",
       "origin": {
         "kind": "pair",
@@ -2516,6 +2516,13 @@
       "to": "988cc2d8c623ab473f389105ed7d8bd7db152119715d3002c776daf43582985a",
       "at": "2026-10-28",
       "why": "Restored under decision D2; the fixture import now points at tests/helpers/engagement-blueprints-fixture.mjs, where the fixture moved on 28 October."
+    },
+    {
+      "path": "tests/pairs/kit-consent-retention/boundaries.test.mjs",
+      "from": "d4af59a70e1a811ea77d7a9fb9035c031ac6c07fa2791c8fca16513069bb34cd",
+      "to": "a20c1dda073aac92bf25e70db31c35c64017630a91180d87dec5ea3315a6947a",
+      "at": "2026-10-28",
+      "why": "Kept tests may outlive the registry they were written against: the KIT-CRM-2 pair is found in the current registry or in a kept finished stage."
     }
   ],
   "deletion": {

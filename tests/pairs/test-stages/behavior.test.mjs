@@ -22,7 +22,9 @@ test('everyday runs cover the current stage; restored stage-1 tests run as regre
     assert.ok(kept.some((f) => f.path === p), `${p} is restored`);
   assert.ok(kept.every((f) => existsSync(join(root, f.path)) && f.restored?.why), 'every restored file is present and says why');
   assert.ok(stage1.files.filter((f) => f.state === 'deleted').every((f) => !existsSync(join(root, f.path))), 'files still marked deleted are absent');
-  assert.deepEqual(workflow.selectTestFiles(plan, 'archive'), kept.map((f) => f.path).sort(), 'the regression run is exactly the kept files');
+  const allKept = plan.archives.flatMap((s) => s.files.filter((f) => f.state === 'run').map((f) => f.path)).sort();
+  assert.deepEqual(workflow.selectTestFiles(plan, 'archive'), allKept, 'the regression run is exactly the kept files of every finished stage');
+  assert.ok(kept.every((f) => allKept.includes(f.path)));
   assert.match(stage1.policy.rule, /kept and rerun/);
 });
 

@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-28T15:54:10.547Z",
-  "fileCount": 1519,
+  "generatedAt": "2026-10-28T16:00:50.032Z",
+  "fileCount": 1520,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "test-policy-d2",
-    "reason": "Keep finished tests; restore critical regression suites"
+    "operation": "close-stage-2",
+    "reason": "Stage 2 closed and kept; stage 3 opened for the CRM and loyalty plan"
   },
   "files": [
     {
@@ -6957,8 +6957,13 @@
     },
     {
       "path": "tests/archive/stage-1.json",
-      "size": 91061,
-      "sha256": "3d55509c1b258399541365d45f6511bc1766bc3e0277568652f0e0ff4e5ddbb4"
+      "size": 91492,
+      "sha256": "f1b264491f5dcdbe86105b06b0d5a70f628859eaa6592f00cd42c56bf6504012"
+    },
+    {
+      "path": "tests/archive/stage-2.json",
+      "size": 8519,
+      "sha256": "0b8ab3c8e81d65350d535c51c8da4a7a0b548dd319042a401ba61ced5f0129b6"
     },
     {
       "path": "tests/audit-recovery-security.test.mjs",
@@ -7422,8 +7427,8 @@
     },
     {
       "path": "tests/pairs/kit-consent-retention/boundaries.test.mjs",
-      "size": 2185,
-      "sha256": "d4af59a70e1a811ea77d7a9fb9035c031ac6c07fa2791c8fca16513069bb34cd"
+      "size": 2575,
+      "sha256": "a20c1dda073aac92bf25e70db31c35c64017630a91180d87dec5ea3315a6947a"
     },
     {
       "path": "tests/pairs/kit-contacts/behavior.test.mjs",
@@ -7467,8 +7472,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 4088,
-      "sha256": "e044dca59221e290e41c304ea4d45d7b9ac0b13cef718a0976fa9a1e344876e6"
+      "size": 96,
+      "sha256": "bbc94d35553cb8bfd8f479dffaa400ceb74fcaa58f12a8f06c450b7b58a48462"
     },
     {
       "path": "tests/pairs/reward-wording/behavior.test.mjs",
@@ -7482,8 +7487,8 @@
     },
     {
       "path": "tests/pairs/test-stages/behavior.test.mjs",
-      "size": 3046,
-      "sha256": "204f7b0c7bb620a20a52efd75c3cd518354bfdcc20d53a6704601820a6f371ea"
+      "size": 3221,
+      "sha256": "ae6070e756b2fb273e2401a98691c8a8eeb6a5faf950f0491489c379faafaee3"
     },
     {
       "path": "tests/pairs/test-stages/boundaries.test.mjs",

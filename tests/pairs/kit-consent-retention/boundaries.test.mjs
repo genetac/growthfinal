@@ -17,8 +17,10 @@ test('the marketing e-mail path stays blocked until KIT-CRM-2 has its own passin
   const crm = readFileSync(new URL('client-runtime-adapters/overlays/node/src/lib/crm.ts', root), 'utf8');
   assert.match(crm, /Reklaminiai laiškai išjungti/);
   assert.match(crm, /if\(opts\.sendEmail!==false\)throw/);
+  // Revised again 28 October 2026: the pair may sit in the current registry or in a finished, kept stage.
   const registry = JSON.parse(readFileSync(new URL('tests/pairs/registry.json', root), 'utf8'));
-  assert.ok(registry.pairs.some((p) => p.id === 'marketing-email'), 'KIT-CRM-2 has its own pair');
+  const kept = ['stage-2.json', 'stage-3.json'].map((n) => { try { return JSON.parse(readFileSync(new URL('tests/archive/' + n, root), 'utf8')); } catch { return { files: [] }; } });
+  assert.ok(registry.pairs.some((p) => p.id === 'marketing-email') || kept.some((l) => l.files.some((x) => x.origin?.pair === 'marketing-email' && x.state === 'run')), 'KIT-CRM-2 has its own pair');
   const units = readFileSync(new URL('lib/engagement-units.ts', root), 'utf8');
   assert.match(units, /id: 'KIT-CRM-2'[\s\S]*?status: 'built'/);
   const backbone = readFileSync(new URL('lib/client-backbone.ts', root), 'utf8');
