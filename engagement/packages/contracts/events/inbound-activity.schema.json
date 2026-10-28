@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "growth-engagement/events/inbound-activity.schema.json",
+  "title": "Activity accepted by the engine",
+  "description": "What another module (orders, bookings, check-in, jobs, memberships) hands the engine. The amount must come from the server-side record, never from a browser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "source",
+    "at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "kind": {
+      "enum": [
+        "purchase",
+        "booking",
+        "visit",
+        "job",
+        "membership",
+        "referral",
+        "review",
+        "custom"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{1,39}$"
+    },
+    "at": {
+      "type": "string"
+    },
+    "amountMinor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "channel": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "locationId": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 40
+      },
+      "maxItems": 20
+    },
+    "itemCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "eligibleAmountMinor": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The part of the amount that may earn: total minus alcohol, tobacco, tips, delivery fees, deposits and gift-card sales. Computed on the server. Never greater than amountMinor."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "purchase"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "eligibleAmountMinor"
+        ]
+      }
+    }
+  ]
+}

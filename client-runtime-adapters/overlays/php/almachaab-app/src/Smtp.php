@@ -42,7 +42,8 @@ final class Smtp
         return $res;
     }
 
-    public function send(string $fromEmail, string $fromName, string $to, string $subject, string $html): array
+    /** extraHeaders: name => value, for List-Unsubscribe on marketing mail. Names and values are checked for line breaks. */
+    public function send(string $fromEmail, string $fromName, string $to, string $subject, string $html, array $extraHeaders = []): array
     {
         $this->submitted = false;
         $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'SNI_enabled' => true, 'peer_name' => $this->host]]);
@@ -66,7 +67,8 @@ final class Smtp
             $this->cmd(base64_encode($this->user), [334], true);
             $this->cmd(base64_encode($this->pass), [235], true);
             $this->cmd('MAIL FROM:<' . self::addr($fromEmail) . '>', [250]);
-            $this->cmd('RCPT TO:<' . self::addr($to) . '>', [250, 251]);
+            try { $this->cmd('RCPT TO:<' . self::addr($to) . '>', [250, 251]); }
+            catch (SmtpFailure $e) { throw new SmtpFailure($e->deliveryState, 'Recipient refused: ' . $e->getMessage()); }
             $this->cmd('DATA', [354]);
             $domain = substr(strrchr($fromEmail, '@') ?: '@localhost', 1);
             $messageId = '<'.bin2hex(random_bytes(12)).'@'.$domain.'>';
@@ -80,6 +82,10 @@ final class Smtp
                 'Content-Type: text/html; charset=UTF-8',
                 'Content-Transfer-Encoding: base64',
             ];
+            foreach ($extraHeaders as $name => $value) {
+                if (!preg_match('/^[A-Za-z][A-Za-z0-9-]{0,60}$/', (string) $name) || preg_match('/[\r\n]/', (string) $value)) throw new SmtpFailure('failed', 'Invalid message header');
+                $headers[] = $name . ': ' . $value;
+            }
             $body = implode("\r\n", $headers) . "\r\n\r\n" . rtrim(chunk_split(base64_encode($html), 76, "\r\n")) . "\r\n.";
             $this->submitted = true;
             $this->cmd($body, [250]);

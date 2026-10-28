@@ -12,11 +12,98 @@ npm run verify:schema
 npm run verify:client-kits
 ```
 
-The full recursive runner includes the completed baseline, registered pairs and nested tests. `node tests/run-all-tests.cjs --list` enumerates every regression without running it. For current work use `npm run test:active` or `npm run test:pair -- <pair-id>`; `npm run test:complete -- <pair-id>` runs and records a passing pair. The [test workflow](../../tests/README.md) explains preserved results and the full CI/release run. Historical passes and skips remain historical evidence.
+`node tests/run-all-tests.cjs` runs the current test stage. Finished stages are recorded in `tests/archive/`; their test files are kept and run with `node tests/run-all-tests.cjs --regression` (decision D2). CI runs both. `node tests/run-all-tests.cjs --list` enumerates every runnable test without running it. `npm run test:pair -- <pair-id>` runs one pair and `npm run test:complete -- <pair-id>` records a passing pair. The [test workflow](../../tests/README.md) explains stages, receipts and revisions.
 
 For controlled browser/extension checks use [the browser guide](../../tests/browser/README.md). For extracted Node/PHP runtime acceptance use [client-runtime contracts](../../tests/client-runtime/README.md); run them only against isolated client data and instrumented providers. Public-source/provider, Windows, actual host, restore and production-load acceptance remain separate.
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
+
+## Scan archive (Growth Decisions A–B) and review page languages — 29 October 2026
+
+Same container. Nothing below is CI, a deployment or a live provider call.
+
+- Migration `0078_market_observations` (also in the runtime bootstrap and Drizzle schemas). The migration chain and upgrade-transition tests (kept stage-1 suites) were revised with recorded revisions: 77 files, 41 marked by the bootstrap fixture, 202 tables.
+- Pair `scan-archive`: recorded DataForSEO answers through the real orchestrator, real SQL on the D1 stand-in and an in-memory R2. Covers archive with raw answer, reuse at no cost for another business, forced fresh and expired answers, runs without an archive unchanged, blueprint reuse without counting requests, backfill once without changing scans, prior knowledge without other businesses' private data, credentials kept out, archive failure not losing a paid answer.
+- Pair `review-languages`: every fixed text has a Lithuanian translation; the browser walk switches the PHP owner page to Lithuanian on phone and desktop.
+- Stage 3: 73 tests pass. Regression: 161 pass, 2 historical skips. Full release set (`--all`): 236 tests, 234 pass, 2 skips.
+- Not run: a live DataForSEO call (no credentials here; it costs money), the Scan archive panel in a browser.
+
+## Phases 8–11: PHP member page, newsletter gate, onboarding, owner controls, operations — 29 October 2026
+
+Same container (Node 24.22.1, PHP 8.3.6, headless Chromium). Nothing below is CI, a real host or a real mail provider.
+
+- Engine 0.8.0: **145 tests pass**; PHP reproduces all **1,125** golden-vector comparisons (420 simulator cases added). Store tests show the simulator matches what is booked and the integrity check finds a tampered balance.
+- PHP contracts all PASS, including the new `php-mail-readiness.php`, `php-launch.php` and `php-operations.php` (restore drill in a separate process). `node-engagement.mts` PASS on the stand-in and on the real Prisma Client, with the newsletter gate, owner controls and operations blocks.
+- Browser (`tests/client-runtime/php-member-page-browser.mjs`): on the PHP kit served by `php -S`, phone and desktop: join, friend code, tier and boost, newsletter switch kept after reload, a friend joining with the code, the rewarded invitation; the owner's review page with checklist, health, simulator and ledger check. No page errors or failed requests.
+- Stage 3: 55 tests pass; regression 163 tests, 161 pass, 2 historical skips. Kits rebuilt; `verify-client-kits.py` PASS for all three archives.
+- Not run: GitHub Actions (all runs in the repository end in `startup_failure`), the Node kit's pages and the Growth OS panel in a browser, PHP 8.1, a real host.
+
+## Referral release and cancel — 28 October 2026
+
+- Engine 0.7.0: **141 tests pass**; PHP reproduces all **705** golden-vector comparisons (release rule cases added). Referral tables from 0.6 are rebuilt with their rows (tested).
+- `php-referral-release.php` and every other PHP contract PASS; `node-engagement.mts` PASS on the stand-in and on the real Prisma Client.
+- Not run: a browser, PHP 8.1, GitHub Actions, the kit's production Prisma engine.
+
+## Tier benefits and overrides — 28 October 2026
+
+Same container. Nothing below is CI, a browser check or a deployment.
+
+- Engine 0.6.0: **138 tests pass**; PHP reproduces all **673** golden-vector comparisons (effective tier, boost, thank-you and tier-only reward cases added).
+- Kit contracts: `php-tier-benefits.php` (5 groups) and all other PHP contracts PASS; `node-engagement.mts` PASS on the stand-in and on the real Prisma Client.
+- Stage 3: 23 tests pass (pair `tier-benefits` added; `coverage-map` and `manual-activities` reopened for code that moved). Regression: 163 tests, 161 passed, 2 skips — one kept stage-2 test revised with a recorded revision because the gap it pinned (no tier benefits) was closed.
+- Not run: a browser, PHP 8.1, GitHub Actions, the kit's production Prisma engine.
+
+## Staff-recorded activities — 28 October 2026
+
+Same container. Nothing below is CI, a browser check or a deployment.
+
+- Engine 0.5.0: **133 tests pass**; PHP reproduces every golden-vector comparison (approval subjects `manual_activity` and `referral_release` added).
+- Kit contracts: `php-manual.php` (restaurant till sale; fitness club pilot with visits, an approved membership payment and a correction) PASS; all other PHP contracts PASS; `node-engagement.mts` PASS on the stand-in and on the real Prisma Client (22 checks).
+- Stage 3: pairs `coverage-map` (reopened: both kits now declare staff recording), `ledger-refunds`, `manual-activities`: all pass.
+- Not run: a browser, PHP 8.1, GitHub Actions, the kit's production Prisma engine.
+
+## Refunds, explanations and real Prisma — 28 October 2026
+
+Same container (Node 24.22.1, PHP 8.3.6). Nothing below is CI, a browser check or a deployment.
+
+- Engine 0.4.0: **129 tests pass**; PHP reproduces all **531** golden-vector comparisons (180 refund cases added).
+- **Real Prisma Client:** `node-engagement.mts` passes on Prisma Client 6.19.3 (Rust-free `engineType "client"`, libSQL driver adapter, prepared by `scripts/prepare-real-prisma.mjs`) — 21 checks, `"realPrisma": true` — and on the stand-in. The real client found one test defect the stand-in hid: a reward created without `await` (Prisma runs a query only when it is awaited); fixed. The kit's production query engine (Rust) still cannot be downloaded here and was not run.
+- PHP contracts: `php-ledger.php` (3 groups), `php-coverage.php`, `php-tiers-referrals.php`, `php-engagement.php`, `php-marketing.php`: PASS.
+- Stage 3: pairs `coverage-map` and `ledger-refunds`, 12 tests, all pass. Regression (`--regression`): 163 tests, 161 passed, 2 historical skips.
+- Not run: PHP 8.1, a browser, GitHub Actions, any deployment or real mail provider.
+
+## Test policy D2 and coverage map — 28 October 2026
+
+Same container (Node 24.22.1, PHP 8.3.6, no Prisma engines, no mail provider). Nothing below is CI, a browser check or a deployment.
+
+- Decision D2: 28 stage-1 files restored from Git history and kept as regression tests. Stage 2 closed (files kept): closing run 163 tests, 161 passed, 2 historical skips. `node tests/run-all-tests.cjs --regression`: **163 tests, 161 passed, 0 failed, 2 skipped**.
+- Stage 3 (`node tests/run-all-tests.cjs`): pair `coverage-map`, **7 tests, 7 passed**.
+- Engine: **125 tests pass**. PHP reproduces all **351** golden-vector comparisons (37 coverage cases added).
+- Kit contracts: `php-coverage.php` PASS (5 check groups), `php-tiers-referrals.php`, `php-engagement.php`, `php-marketing.php` PASS; `node-engagement.mts` (Prisma replaced by a stand-in) PASS, 19 checks.
+- `python3 scripts/verify-client-kits.py`: PASS for the three rebuilt adapter 4 archives. `npx tsc --noEmit` (repository and the extracted Node kit): PASS.
+- Not run: PHP 8.1, real Prisma, a browser, GitHub Actions, any deployment, any real mail provider.
+
+## Member tiers and refer-a-friend — 28 October 2026
+
+Same container (Node 24.22.1, PHP 8.3.6, no Prisma engines, no mail provider). Nothing below is CI, a browser check or a deployment.
+
+- Stage 2 (`node tests/run-all-tests.cjs`): 6 pairs including the new `tiers-referrals`: **36 tests, 36 passed**.
+- Engine 0.3.0: **119 tests pass**. PHP reproduces all **314** golden-vector comparisons (tiers and referrals added).
+- Kit contracts: `node-engagement.mts` (Prisma replaced by a stand-in) PASS, 18 checks; `php-tiers-referrals.php` PASS, 4 check groups; `php-engagement.php` and `php-marketing.php` PASS.
+- `python3 scripts/verify-client-kits.py`: PASS for the three rebuilt adapter 4 archives. `npx tsc --noEmit` (repository and the extracted Node kit): PASS. ESLint on the changed kit files: no errors.
+- Not run: PHP 8.1 itself, real Prisma, a browser (admin forms and member page), GitHub Actions, any deployment.
+
+## Customer value engine, mail services and test stages — 28 October 2026
+
+Run in a Linux container with Node 24.22.1 (fetched from the npm registry for this run), PHP 8.3.6 and no access to Prisma engines or any mail provider. Nothing below is CI, a browser check, a deployment or a live provider test.
+
+- Stage 1 closed with one run of every earlier test: **883 tests, 881 passed, 0 failed, 2 historical-fixture skips**. Its 250 files were then deleted at the owner's request and recorded in `tests/archive/stage-1.json` (path, hash, origin). The runner refuses any test with the same path or content. The npm scripts and the CI steps that ran those files (release identity/safety, F-02 authentication) were removed; `scripts/audit-readonly.mjs` now checks that the F-02 and F-06 suites are recorded in the ledger instead of present.
+- Stage 2 (`node tests/run-all-tests.cjs`): pairs `test-stages`, `reward-wording`, `marketing-email`, `mail-services`, `newsletter-consent`: **30 tests, 30 passed**.
+- Engine: 107 tests pass. PHP reproduces all **177** golden-vector comparisons.
+- Kit contracts: `node-engagement.mts` (Prisma replaced by a stand-in) PASS, 17 checks; `php-engagement.php` PASS, 16 checks; `php-marketing.php` PASS, 7 checks. Mail was recorded by test transports, never sent.
+- `python3 scripts/verify-client-kits.py`: PASS for the three adapter 4 archives. `npx tsc --noEmit` (repository and the extracted Node kit): PASS. `node scripts/audit-readonly.mjs`: PASS (the stale TEST-002 policy entry was removed because legacy source-text tests no longer exist). ESLint: no errors in files added or changed for this work; 8 earlier `react-hooks` errors in untouched files remain.
+- Release manifests and the module audit were regenerated for this intentional change.
+- Not run: PHP 8.1 itself, real Prisma, Docker, a browser, shared hosting, GitHub Actions, any remote D1 migration, any real mail provider.
 
 ## Module journey audit and navigation — 27 October 2026
 

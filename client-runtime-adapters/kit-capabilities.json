@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "meaning": "What each client kit build can do, for the coverage map (engagement/packages/engagement-core/src/coverage.ts). The kit builder copies the runtime's list into the kit. A capability is listed only when it is built and has a passing test; anything not listed is treated as missing (provider work).",
+  "runtimes": {
+    "node": [
+      "orders",
+      "member_page_tiers",
+      "member_page_referrals",
+      "member_page_newsletter",
+      "manual_activity",
+      "tier_benefits",
+      "referral_release"
+    ],
+    "php": [
+      "orders",
+      "member_page_tiers",
+      "member_page_referrals",
+      "member_page_newsletter",
+      "manual_activity",
+      "tier_benefits",
+      "referral_release"
+    ]
+  }
+}

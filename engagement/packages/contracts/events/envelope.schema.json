@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "growth-engagement/events/envelope.schema.json",
+  "title": "Engagement event",
+  "description": "Every event the engagement engine writes to its outbox. Ids and numbers only; no personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "tenant",
+    "program",
+    "account",
+    "at",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "description": "account id + ledger key: the same change always has the same id"
+    },
+    "type": {
+      "enum": [
+        "engagement.value.earned.v1",
+        "engagement.value.spent.v1",
+        "engagement.value.reversed.v1",
+        "engagement.value.expired.v1",
+        "engagement.value.adjusted.v1",
+        "engagement.value.opened.v1",
+        "engagement.hold.changed.v1",
+        "engagement.account.status_changed.v1",
+        "engagement.account.retention_reminder.v1",
+        "engagement.account.pseudonymized.v1"
+      ]
+    },
+    "tenant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "program": {
+      "type": "string",
+      "minLength": 1
+    },
+    "account": {
+      "type": "string",
+      "minLength": 1
+    },
+    "at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ]
+      }
+    }
+  }
+}

@@ -10,7 +10,10 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "runtime:check": "node scripts/runtime-setup.mjs --check",
-    "outbox:drain": "node --import tsx scripts/drain-client-outbox.mts"
+    "outbox:drain": "node --import tsx scripts/drain-client-outbox.mts",
+    "backup": "node --import tsx scripts/operations.mts backup",
+    "restore:check": "node --import tsx scripts/operations.mts restore-check",
+    "integrity": "node --import tsx scripts/operations.mts integrity"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

@@ -52,7 +52,7 @@ test('invalid or credential-bearing origins, locale and time zone cannot enter a
 });
 test('automation contract does not present proposed durable events or disabled marketing email as running features',()=>{
   const plan=compileClientBackbone({...restaurant,modules:['crm','payments']});assert.equal(plan.automation.state,'durable-client-outbox');assert.match(plan.automation.delivery,/durable notification and signed-outcome jobs/);
-  assert.match(plan.modules.find(row=>row.id==='crm').support.note,/email.*blocked/);assert.ok(plan.automation.proposedEvents.includes('payment.verified'));
+  assert.match(plan.modules.find(row=>row.id==='crm').support.note,/email is off until the owner switches it on/);assert.ok(plan.automation.proposedEvents.includes('payment.verified'));
   assert.equal(plan.adminSections.find(row=>row.moduleId==='loyalty').permission,'owner');assert.equal(plan.adminSections.find(row=>row.moduleId==='accounts').permission,'customers');
   assert.equal(plan.contracts.contentWrite.conflictStatus,409);assert.ok(plan.contracts.documents.blockTypes.includes('business'));
 });

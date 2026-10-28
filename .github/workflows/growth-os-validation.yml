@@ -45,11 +45,12 @@ jobs:
           sha256sum -c --strict SHA256SUMS-COMMERCIAL.txt
           cmp SHA256SUMS.txt SHA256SUMS-COMMERCIAL.txt
 
-      - name: Gate 3 — runtime checksums + release safety + release identity
+      # Release identity and F-02 authentication were restored on 28 October 2026 (decision D2) and run here again.
+      # (The release-safety test this gate once named, tests/release-safety-gate-v9584.test.js, is not in Git history.)
+      - name: Gate 3 — runtime checksums + release identity
         run: |
           sha256sum -c --strict runtime-file-checksums-v9660.sha256
           node scripts/verify-runtime-checksums.mjs
-          node tests/release-safety-gate-v9584.test.js
           node tests/release-identity-v1.test.mjs
 
       - name: Gate 4 — targeted authentication regression tests (F-02 forged-header matrix)
@@ -60,15 +61,25 @@ jobs:
           node scripts/check-schema-conformance.mjs
           python3 scripts/verify-client-kits.py
 
+      # The PHP port must reproduce the engine's golden vectors on every change. Current-stage PHP tests run in Gate 7.
+      # The runner's preinstalled PHP is used (8.3 at the time of writing); the 8.1 floor is guarded by a syntax/function check, not by running 8.1.
+      - name: Gate 5b — PHP runtime and engine parity (golden vectors)
+        run: |
+          php -v
+          php -r 'foreach (["pdo_sqlite","sodium","mbstring"] as $e) { if (!extension_loaded($e)) { fwrite(STDERR, "missing PHP extension $e\n"); exit(1); } }'
+          php client-runtime-adapters/overlays/php/local-test/vectors.php engagement/vectors
+
       - name: Gate 6 — typecheck, lint, verified production build
         run: |
           npm run typecheck
           npm run lint
           npm run build
 
-      - name: Gate 7 — full nested test suite + release artifact + archive pair
+      # The current test stage and every kept test of finished stages (regression, decision D2).
+      - name: Gate 7 — current-stage and regression tests + release artifact + archive pair
         run: |
           node tests/run-all-tests.cjs
+          node tests/run-all-tests.cjs --regression
           npm run validate:artifact
           npm run package:all
           node scripts/validate-release-archive.mjs --kind unified "public/downloads/Growth-OS-Unified-v$(node -p "require('./product.config.json').unifiedVersion").zip"

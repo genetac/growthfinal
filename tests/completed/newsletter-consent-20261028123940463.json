@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "newsletter-consent",
+  "status": "completed",
+  "completedAt": "2026-10-28T12:39:40.463Z",
+  "sourceBaseCommit": "14ff09a66ab55ade79e220f60e5a45282ce712e5",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/newsletter-consent/behavior.test.mjs tests/pairs/newsletter-consent/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "a7da0dfef3ccdfe309fd1483800e628e6dbbbf41d9829835b42806d74e91f190",
+  "testFiles": [
+    {
+      "path": "tests/pairs/newsletter-consent/behavior.test.mjs",
+      "sha256": "28999e310fbd4fcff284df28c1973e2f6fcb1ca8ff172a68afdd5e832d593250"
+    },
+    {
+      "path": "tests/pairs/newsletter-consent/boundaries.test.mjs",
+      "sha256": "753f4a44336ccc63dd662ce20bbfdacf0d5f96ccba4fdce7c54544f915bb9d14"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "tiers-referrals",
+  "status": "completed",
+  "completedAt": "2026-10-28T13:56:14.971Z",
+  "sourceBaseCommit": "24c3cb5940c17a0ffd77d38b3b658b4d3bb94961",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/tiers-referrals/behavior.test.mjs tests/pairs/tiers-referrals/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "a7dd5e2dc6b76677d5bf7193499d7eb730009e37cab4e7e4c555d4cb6df60f1b",
+  "testFiles": [
+    {
+      "path": "tests/pairs/tiers-referrals/behavior.test.mjs",
+      "sha256": "e55a28ed98b842b972f805d7fd619701efd897d3b4ed2c02ecddf341271b2fd1"
+    },
+    {
+      "path": "tests/pairs/tiers-referrals/boundaries.test.mjs",
+      "sha256": "66e451b0784ef50793d52e28ab3f8e4853c2780959e7c36f223f834d1e048933"
+    }
+  ]
+}

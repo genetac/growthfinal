@@ -1,19 +1,24 @@
-# Test workflow
+# Test workflow: stages
 
-The completed baseline is recorded in [baseline-2026-10-27.json](completed/baseline-2026-10-27.json): 220 preserved test files, 797 passes and two skipped historical fixtures in its original run. Those files retain their paths, can still be run and protect current behavior. A previous pass is a historical observation, not proof the current code or a live provider passed.
+Tests are grouped in **stages**. Each stage starts counting from 1.
 
-For meaningful new behavior or fixes, create `tests/pairs/<pair-id>/behavior.test.mjs` and `boundaries.test.mjs` (Node `.js`/`.cjs` equivalents are supported). Register exactly those two paths and an `active` status in [registry.json](pairs/registry.json). Behavior tests exercise the actual useful outcome; boundary tests exercise permissions, invalid input, failure, isolation or recovery appropriate to that change. Avoid a test that merely repeats the implementation.
+- **Current stage**: [registry.json](pairs/registry.json) has the stage number and its pairs. Every meaningful new behavior or fix gets one pair in `tests/pairs/<pair-id>/`: `behavior.test.mjs` (the useful outcome) and `boundaries.test.mjs` (failure, refusal and edge cases). `.js`/`.cjs` equivalents are supported. Shared fixtures go in `tests/helpers/`.
+- **Finished stages**: `tests/archive/stage-N.json` lists every test of that stage: path, SHA-256, state, where it came from (pair and receipt, or the 27 October baseline) and the result of the run that closed the stage. Their files are **kept** (state `run`) and rerun as regression tests.
+- **Rule (decision D2, 28 October 2026):** finished tests are kept and rerun; stages still count from 1. A kept test that changes needs a revision recorded in its ledger. Stage 1 was deleted on 28 October 2026 before D2: 28 critical files were restored from Git history (`24c3cb5^`) and are marked `run`; the other rows stay `deleted`, and the runner refuses a new file at their path or with their content — restore the original instead.
+- **Receipts**: `tests/completed/` keeps the receipts of completed pairs and the 27 October baseline record, as history.
 
 ```text
-npm run test:active                         # active new pairs
-npm run test:pair -- <pair-id>              # one active or completed pair
+node tests/run-all-tests.cjs                # the current stage (npm test and CI use this)
+npm run test:active                         # current-stage pairs still active
+npm run test:pair -- <pair-id>              # one pair
 npm run test:complete -- <pair-id>          # run, save receipt, mark completed
-npm run test:completed                      # recorded baseline and completed pairs
-npm run test:regression                     # all registered tests, release/CI
-node tests/run-all-tests.cjs --summary      # counts and historical boundary
-node tests/run-all-tests.cjs --list         # every regression; no execution
+npm run test:regression                     # kept tests of finished stages
+npm run test:release                        # regression + current stage (release checks)
+npm run test:close-stage                    # run the stage with the regression tests, record it, keep the files, open the next stage
+node tests/run-all-tests.cjs --summary      # stage, pairs, finished stages and their recorded results
+node tests/run-all-tests.cjs --list         # every runnable test file; no execution
 ```
 
-Completion requires an actual nonempty passing run. The receipt records original counts, skipped tests, Node version, test-file hashes and the run-log digest; it does not certify a provider or production. Failed, cancelled, all-skipped or concurrently changed runs cannot be marked complete. Previous receipts stay available when a pair is re-run. The registry validates exactly two distinct roles per pair, rejects unregistered tests and verifies preserved source hashes. If an old assertion genuinely needs revision, explicitly review its invariant and update/reopen the baseline with a new dated receipt rather than silently overwriting history.
+`test:close-stage` refuses while a pair is still active and records nothing unless the run (stage and regression tests) passes cleanly. `--retire <path>=<reason>` notes a test whose behaviour was deliberately replaced; it is recorded and no longer run. A recorded result is evidence of that run, not proof about the current build or a live provider.
 
-`npm test`, `node tests/run-all-tests.cjs`, source certification and CI retain the full recursive regression suite, including completed tests. New changes can run a relevant pair first and broaden coverage for their actual risk.
+PHP-dependent tests assemble a scratch kit from the base archive, the tracked overlay and the engine files from `engagement/` (`tests/helpers/php-kit.mjs`) and need `php` with PDO SQLite and sodium; without PHP they fail instead of skipping. Kit-level contracts that need a full extracted kit live in `tests/client-runtime/`; they are scripts, not stage tests.

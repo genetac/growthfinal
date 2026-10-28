@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "coverage-map",
+  "status": "completed",
+  "completedAt": "2026-10-28T18:30:32.101Z",
+  "sourceBaseCommit": "732b22a6d288b5c21f8bad58268ee23aebd7a6a7",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/coverage-map/behavior.test.mjs tests/pairs/coverage-map/boundaries.test.mjs",
+  "result": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "e2a8555a448d28cdc20caabe13908e038cc0c730d9a96c9d1be14ffeb292f76a",
+  "testFiles": [
+    {
+      "path": "tests/pairs/coverage-map/behavior.test.mjs",
+      "sha256": "d9d6124355c5d5e6d37647e61c115a2eef0c464d5e2e5f05eb7a733d283bf18f"
+    },
+    {
+      "path": "tests/pairs/coverage-map/boundaries.test.mjs",
+      "sha256": "2d9a7429119f92f0faf91f7e85b2abb92bd6cda0a3fb061a15a4f59f5d31d831"
+    }
+  ]
+}

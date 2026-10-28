@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 27 October 2026. Repository: **genetac/growthfinal**, private, `main`.
+Updated: 28 October 2026. Repository: **genetac/growthfinal**, private, `main`.
 
 ## Baseline and priorities
 
@@ -23,6 +23,12 @@ Do not load every verification report or every versioned contract into context. 
 rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
 The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. Current Python stealth/error rendering fallback and robots-error allow were observed, not fixed by the planning update. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+
+## Customer value engine (28 October 2026)
+
+Loyalty, member tiers, refer-a-friend, customer contacts, consent, approvals, retention, reward wording, newsletter e-mails (KIT-CRM-2) and hand-configured mail services (Gmail, Microsoft 365, Brevo, SendGrid, Mailgun, Amazon SES, Postmark, Mailjet, Zoho or any SMTP server) run on one storage-free engine in [`engagement/`](../../engagement/README.md) (v0.2.0, a normal folder of this repository) in both client runtimes (adapter 4 kits). Growth OS drafts, approves and signs per-business program files from the Module map, with reward names suggested from the business type. Read [the engine guide](ENGAGEMENT-ENGINE.md) for what is built, the rules, decisions that differ from the plan and what is not verified. Newsletters are off until a client's owner switches them on and have not been tried against a real mail provider. Tiers, referrals, the hosted product and the lawyer review are not done.
+
+Tests are organised in stages ([tests/README.md](../../tests/README.md)). Everything written before 28 October 2026 was stage 1: it was run once, recorded in `tests/archive/stage-1.json` and its files were deleted; under decision D2 (same day) the 28 critical files were restored and finished tests are now kept and rerun as regression tests (`npm run test:regression`). Stages still count from 1. The CRM and loyalty plan, its decisions and phase gates are in [CRM-LOYALTY-IMPLEMENTATION.md](CRM-LOYALTY-IMPLEMENTATION.md); the release check and handover (what can be offered today, open limitations, decisions) in [CRM-LOYALTY-HANDOVER.md](CRM-LOYALTY-HANDOVER.md).
 
 ## Current interface and administration foundation
 

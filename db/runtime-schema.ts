@@ -1823,6 +1823,77 @@ CREATE TABLE IF NOT EXISTS delivery_projects (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS delivery_project_workspace_key_idx ON delivery_projects (workspace_id,project_key);
+CREATE TABLE IF NOT EXISTS engagement_blueprints (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	intake_id text NOT NULL,
+	business_type text NOT NULL,
+	type_confirmed integer DEFAULT 0 NOT NULL,
+	version integer NOT NULL,
+	revision integer DEFAULT 1 NOT NULL,
+	config_json text NOT NULL,
+	status text DEFAULT 'draft' NOT NULL,
+	regulated_confirmation_json text,
+	created_by text NOT NULL,
+	created_at text NOT NULL,
+	updated_by text NOT NULL,
+	updated_at text NOT NULL,
+	approved_by text,
+	approved_at text,
+	exported_at text,
+	export_hash text
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS engagement_blueprint_version_idx ON engagement_blueprints (workspace_id,intake_id,version);
+CREATE INDEX IF NOT EXISTS engagement_blueprint_status_idx ON engagement_blueprints (workspace_id,intake_id,status);
+CREATE TABLE IF NOT EXISTS market_observations (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	scope text NOT NULL,
+	business_id text,
+	request_hash text NOT NULL,
+	provider text NOT NULL,
+	endpoint text NOT NULL,
+	capability text NOT NULL,
+	adapter_version text NOT NULL,
+	subject_kind text NOT NULL,
+	subject_key text NOT NULL,
+	location_code text NOT NULL DEFAULT '',
+	language text NOT NULL DEFAULT '',
+	device text NOT NULL DEFAULT '',
+	request_json text NOT NULL,
+	status text NOT NULL,
+	item_count integer NOT NULL DEFAULT 0,
+	cost_usd real NOT NULL DEFAULT 0,
+	task_id text NOT NULL DEFAULT '',
+	rows_json text NOT NULL DEFAULT '[]',
+	raw_key text,
+	raw_sha256 text,
+	source text NOT NULL,
+	captured_at text NOT NULL,
+	fresh_until text NOT NULL,
+	created_at text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS market_observation_request_idx ON market_observations (workspace_id,request_hash,captured_at);
+CREATE INDEX IF NOT EXISTS market_observation_subject_idx ON market_observations (workspace_id,subject_kind,subject_key,captured_at);
+CREATE INDEX IF NOT EXISTS market_observation_market_idx ON market_observations (workspace_id,location_code,language,capability,captured_at);
+CREATE INDEX IF NOT EXISTS market_observation_business_idx ON market_observations (workspace_id,business_id,captured_at);
+CREATE UNIQUE INDEX IF NOT EXISTS market_observation_source_idx ON market_observations (workspace_id,source,request_hash);
+CREATE TABLE IF NOT EXISTS observation_uses (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	business_id text,
+	run_id text NOT NULL,
+	observation_id text NOT NULL,
+	provider text NOT NULL,
+	capability text NOT NULL,
+	mode text NOT NULL,
+	cost_usd real NOT NULL DEFAULT 0,
+	used_at text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS observation_use_run_idx ON observation_uses (workspace_id,run_id);
+CREATE INDEX IF NOT EXISTS observation_use_spend_idx ON observation_uses (workspace_id,provider,used_at);
+CREATE UNIQUE INDEX IF NOT EXISTS observation_use_once_idx ON observation_uses (run_id,observation_id);
 
 `
   .replace(/\s+/g, " ")

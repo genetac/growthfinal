@@ -13,6 +13,7 @@ export async function POST(request: Request) {
       businessId?: string;
       profile?: ProviderEvidenceBundle["profile"];
       budgetLimitUsd?: number;
+      forceFresh?: boolean;
     };
     if (!input.businessId) throw new Error("Choose a business dossier first.");
     if (input.profile && !["credit-saver", "complete"].includes(input.profile)) {
@@ -33,6 +34,7 @@ export async function POST(request: Request) {
         profile: input.profile,
         budgetLimitUsd:
           input.budgetLimitUsd === undefined ? undefined : budget,
+        forceFresh: input.forceFresh === true,
       },
     );
     return NextResponse.json({

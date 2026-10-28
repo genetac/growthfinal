@@ -37,11 +37,12 @@ export async function markOrderPaid(
 export async function awardLoyaltyFor(orderId: string) {
   try {
     const order = await db.order.findUnique({ where: { id: orderId } });
-    if (!order?.userId) return null;
+    if (!order) return null;
     const cfg = await getLoyaltyConfig();
     if (!cfg.enabled) return null;
+    // Guests count too, once staff have enrolled their contact; awardForOrder finds the person.
     const award = await awardForOrder(order);
-    if (award && award.points > 0) {
+    if (award && award.points > 0 && order.userId) {
       sendPushToUser(order.userId, {
         title: `＋ ${award.points} lojalumo taškų ✓`,
         body: `Užsakymas #${order.number} — jau turite taškų prizams /mano puslapyje.`,

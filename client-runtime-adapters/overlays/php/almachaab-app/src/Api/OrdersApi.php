@@ -62,7 +62,7 @@ final class OrdersApi
             $status = (string) $body['status'];
             if (!in_array($status, Orders::statuses(), true)) throw new HttpError(400, 'bad-status');
             if ($current['status']==='cancelled' && $status!=='cancelled') throw new HttpError(409,'Create a new order after inventory release.');
-            if ($status==='cancelled' && $current['status']!=='cancelled') { Orders::releaseStock($id);$current=Db::one('SELECT * FROM "Order" WHERE id=?',[$id]);if ($current['paymentStatus']==='paid') throw new HttpError(409,'Reconcile payment before cancellation.'); }
+            if ($status==='cancelled' && $current['status']!=='cancelled') { Orders::releaseStock($id);$current=Db::one('SELECT * FROM "Order" WHERE id=?',[$id]);if ($current['paymentStatus']==='paid') throw new HttpError(409,'Reconcile payment before cancellation.'); try { Loyalty::reverseForOrder($id, 'admin'); } catch (\Throwable) {} }
             $data['status'] = $status;
             $data['isRead'] = 1;
             if ($status !== $current['status']) $emailEvent = $status;

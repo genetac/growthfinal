@@ -1,3 +1,4 @@
+import { d1ObservationArchive } from "./market-observations";
 import {researchWebsite} from "./business-link-classification";
 import { fetchPublicWebsite } from "./public-web-fetch";
 import type {
@@ -985,7 +986,8 @@ async function dataForSeo(
   cost: number;
   providerEvidence: ProviderEvidenceBundle;
 }> {
-  const result = await runProviderSerpSnapshot(business,resolveResearchProviderCredentials(await resolveWorkspaceIntegrationValues(business.workspaceId)));
+  // Every answer goes to the scan archive; a fresh SERP for the same query and market is reused, not paid again.
+  const result = await runProviderSerpSnapshot(business,resolveResearchProviderCredentials(await resolveWorkspaceIntegrationValues(business.workspaceId)),d1ObservationArchive({workspaceId:business.workspaceId,businessId:business.id,runId:`scan:${business.id}:${crypto.randomUUID()}`}));
   return {
     competitors: result.competitors,
     visibility: result.visibility,

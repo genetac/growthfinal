@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "review-languages",
+  "status": "completed",
+  "completedAt": "2026-10-28T23:04:58.412Z",
+  "sourceBaseCommit": "889045499d12d606336d466e4326edc7384c40e9",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/review-languages/behavior.test.mjs tests/pairs/review-languages/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "ab6203960013646f18214be55acdcf4ddb9b9cac6b9fab4200eb0b41857a5888",
+  "testFiles": [
+    {
+      "path": "tests/pairs/review-languages/behavior.test.mjs",
+      "sha256": "9891fe30c1c200bf3b1b3066a53ee8b5373f749f2860113479cd9fef3f71eeaa"
+    },
+    {
+      "path": "tests/pairs/review-languages/boundaries.test.mjs",
+      "sha256": "79bcb7c39f71a20d7e9b9c7f11fa98b214cf819914b30ca7ee1dfbb12df20747"
+    }
+  ]
+}

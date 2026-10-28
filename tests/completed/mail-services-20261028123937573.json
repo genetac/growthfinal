@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "mail-services",
+  "status": "completed",
+  "completedAt": "2026-10-28T12:39:37.573Z",
+  "sourceBaseCommit": "14ff09a66ab55ade79e220f60e5a45282ce712e5",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/mail-services/behavior.test.mjs tests/pairs/mail-services/boundaries.test.mjs",
+  "result": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "130c8c3cd2e223747deeafb5fbde90e29442b8cb6354f02f49ce8591e1103cae",
+  "testFiles": [
+    {
+      "path": "tests/pairs/mail-services/behavior.test.mjs",
+      "sha256": "5ebfd5fee0676ab8e58610ce0fa3a8958ef27096825be86ecd73bdf36f925647"
+    },
+    {
+      "path": "tests/pairs/mail-services/boundaries.test.mjs",
+      "sha256": "27d8f21c23d871f506d6f363e848fa955b60df5ea92df89a5148516a7665b0e4"
+    }
+  ]
+}

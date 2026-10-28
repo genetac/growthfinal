@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "engagement-blueprints",
+  "status": "completed",
+  "completedAt": "2026-10-28T07:20:40.449Z",
+  "sourceBaseCommit": "600b1658deb3e09185becd5a2ac6f83833742b35",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/engagement-blueprints/behavior.test.mjs tests/pairs/engagement-blueprints/boundaries.test.mjs",
+  "result": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "eaf0303bfbcff55de78cdfed1187326bc4bac93f06333c1da5c7f5d397e34563",
+  "testFiles": [
+    {
+      "path": "tests/pairs/engagement-blueprints/behavior.test.mjs",
+      "sha256": "78a4c6d09751a3c31aac34f9147b880c878168e63cb17c8874b9b9e5b7702fbc"
+    },
+    {
+      "path": "tests/pairs/engagement-blueprints/boundaries.test.mjs",
+      "sha256": "9895f89919bd152814352403c26deab97f46e193a9984996d58704e3a07adbf0"
+    }
+  ]
+}

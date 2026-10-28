@@ -13,13 +13,15 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // Scout standalone product folder: scout/extension/ is a generated,
-    // byte-pinned copy of the canonical extension runtime (drift-guarded by
-    // tests/scout-standalone-extension-sync.test.mjs) and scout/dist/ is
+    // byte-pinned copy of the canonical extension runtime (kept current by
+    // `npm run scout:sync`) and scout/dist/ is
     // build output — neither is editable source.
     "scout/extension/**",
     "scout/dist/**",
     // Client overlays are typechecked inside their generated runtime kits.
     "client-runtime-adapters/overlays/**",
+    // Customer value engine: plain TypeScript run with node type stripping, tested in its own suites.
+    "engagement/**",
   ]),
   {
     files: [

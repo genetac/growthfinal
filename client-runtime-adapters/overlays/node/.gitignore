@@ -1,0 +1,9 @@
+.env
+.env.local
+**/custom.db*
+**/engagement.db*
+**/config.php
+node_modules
+.next
+uploads/
+almachaab-app/data/uploads/

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "tier-benefits",
+  "status": "completed",
+  "completedAt": "2026-10-28T18:03:26.321Z",
+  "sourceBaseCommit": "4ad0cc2bcacdfa2c1c268cdeee18c594c00f0ba2",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/tier-benefits/behavior.test.mjs tests/pairs/tier-benefits/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "d0c4cbc72c25794b726675380c1fa8f1e15d31a59840510f5bd2c2d533f5f893",
+  "testFiles": [
+    {
+      "path": "tests/pairs/tier-benefits/behavior.test.mjs",
+      "sha256": "4ffd772de93b747191022ca411bd5472cdb124ef5baa44df1fd4a82a32fb50cb"
+    },
+    {
+      "path": "tests/pairs/tier-benefits/boundaries.test.mjs",
+      "sha256": "f5f2d3cd8dc09356954877f545d5c78ab07b3e8356b47f375768020b8d46b056"
+    }
+  ]
+}

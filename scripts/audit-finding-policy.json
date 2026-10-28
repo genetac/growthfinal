@@ -31,16 +31,6 @@
       "reason": "sidepanel.js sends resume-canonical-research with no background onMessage handler; implement the handler or remove the call (plan item 2.7).",
       "expires": "2026-12-31",
       "removalCriteria": "The orphaned message is handled in background.js or the sidepanel call is removed; then delete this entry."
-    },
-    {
-      "findingId": "TEST-002",
-      "severity": "P1",
-      "ledgerRef": "AUDIT-REPORT T-series test debt",
-      "title": "Many tests appear source-text-oriented; behavioral coverage needs proof",
-      "owner": "Phase 5 test modernization",
-      "reason": "Legacy source-text contracts remain; new integrity repairs have behavioral tests. Scout modernization is separate.",
-      "expires": "2026-12-31",
-      "removalCriteria": "Replace legacy source-text tests until the scanner count is below 100, then remove this entry."
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "engagement-php",
+  "status": "completed",
+  "completedAt": "2026-10-28T07:20:52.787Z",
+  "sourceBaseCommit": "600b1658deb3e09185becd5a2ac6f83833742b35",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/engagement-php/behavior.test.mjs tests/pairs/engagement-php/boundaries.test.mjs",
+  "result": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "b48a3ff80986e5823553137c9e0564cdbc8010039b2c36f2ac8cc3e0a434b4fd",
+  "testFiles": [
+    {
+      "path": "tests/pairs/engagement-php/behavior.test.mjs",
+      "sha256": "c633ec2cc495dbb008c5541df8be24186bf65b6f2d9b8aded4ad824af56b30b0"
+    },
+    {
+      "path": "tests/pairs/engagement-php/boundaries.test.mjs",
+      "sha256": "074fd77789b4ea178c29265d93d4cfaa8d51b9e857f6de24f224c64c36d404b2"
+    }
+  ]
+}

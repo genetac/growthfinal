@@ -130,4 +130,4 @@ npm.cmd run local:start
 
 Keep the launch terminal open and use its printed URL. The launcher starts the app and standalone collector, applies local migrations and initializes the session capability. Scout and Google Places remain optional. Complete source consent when requested and confirm the exact business before research continues. A hosted app needs its own isolated HTTPS collector; it cannot use a visitor's localhost collector.
 
-Maintainer checks: npm.cmd run typecheck; node tests/run-all-tests.cjs; npm.cmd run test:d1; npm.cmd run verify:schema. Controlled tests do not replace a real discovery/research journey in the intended runtime.
+Maintainer checks: npm.cmd run typecheck; node tests/run-all-tests.cjs (current test stage); npm.cmd run verify:schema. Controlled tests do not replace a real discovery/research journey in the intended runtime.

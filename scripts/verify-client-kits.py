@@ -21,7 +21,10 @@ def verify():
             if php:
                 assert registry['release'] in archive.read('almachaab-app/bootstrap.php').decode()
                 for name in ['public_html/robots.txt','public_html/__next._full.txt','public_html/admin/__next._full.txt']:
-                    assert name in checksums['preservedFiles'] and archive.read(name),'Static route or crawl asset omitted'
+                    # Present either as the base kit's page or as the page rebuilt from the Node source (php-member-pages).
+                    assert (name in checksums['preservedFiles'] or name in checksums.get('integrityOverlaySha256',{})) and archive.read(name),'Static route or crawl asset omitted'
+                assert 'public_html/api/index.php' in names and 'public_html/.htaccess' in names,'PHP API front controller omitted'
+                assert not any('__nera' in n for n in names),'Build placeholder pages shipped'
             else:
                 assert json.loads(archive.read('package.json'))['version']==registry['release']
                 assert registry['release'] in archive.read('src/app/api/health/route.ts').decode()

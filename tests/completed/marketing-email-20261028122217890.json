@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "marketing-email",
+  "status": "completed",
+  "completedAt": "2026-10-28T12:22:17.890Z",
+  "sourceBaseCommit": "a8fff76a0bb762b0e176ff2108db71c4d10327a0",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/marketing-email/behavior.test.mjs tests/pairs/marketing-email/boundaries.test.mjs",
+  "result": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "63d2e00905a8eb2e14ab179c17a2b36fe7cdc327a5f45460be024ab7c0b881e9",
+  "testFiles": [
+    {
+      "path": "tests/pairs/marketing-email/behavior.test.mjs",
+      "sha256": "7847a3013b7ddcfcaa6ebba55005ed147ffbb5c23bbc48523f0e4b083e6558b6"
+    },
+    {
+      "path": "tests/pairs/marketing-email/boundaries.test.mjs",
+      "sha256": "68ea9abcb9fb9eae9ac0ec356572aa141d2e1b45fd6a6e74d8ab1ad42b5dfb5f"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+flowchart LR
+  subgraph GOS["Growth OS · agency workspace (Workers + D1)"]
+    MAP["Module map<br/>units · prices per business type"]
+    DET["Business type<br/>detected → confirmed"]
+    BP["blueprintFor(type)<br/>validated program config"]
+    DET --> BP --> MAP
+  end
+
+  subgraph CORE["Engagement engine · pure TypeScript"]
+    RULES["Earning rules"]
+    LEDGER["Ledger decisions<br/>lots · holds · refunds · expiry"]
+    POLICY["Approvals · tiers · referrals · merge"]
+    RULES --> LEDGER
+    POLICY --> LEDGER
+  end
+
+  subgraph KIT["Client kit · one deployment per business"]
+    SRC["Orders · bookings · check-ins · jobs"]
+    SQLITE[("engagement.db<br/>SQLite adapter")]
+    APP["Admin · member page · vouchers"]
+  end
+
+  subgraph HOSTED["Hosted option"]
+    PG[("PostgreSQL adapter<br/>forced RLS per tenant")]
+  end
+
+  PHP["PHP kit port<br/>replays golden vectors"]
+
+  BP -- "config" --> CORE
+  SRC -- "activity (server amount)" --> CORE
+  CORE --> SQLITE
+  CORE -.-> PG
+  CORE -. "same behaviour" .-> PHP
+  SQLITE -- "outbox events" --> APP

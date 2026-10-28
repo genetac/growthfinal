@@ -42,6 +42,9 @@
     "growth-os-core",
     "**/supabase/functions/**",
     "client-runtime-adapters/overlays",
-    "tests/client-runtime"
+    "tests/client-runtime",
+    "engagement/adapters",
+    "engagement/**/test",
+    "engagement/scripts"
   ]
 }

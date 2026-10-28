@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "stage": 2,
+  "status": "archived",
+  "archivedAt": "2026-10-28T15:55:34.344Z",
+  "sourceCommit": "24ffd3338705f47412a88e2573e4079086925e85",
+  "meaning": "These tests passed in the run below (together with the kept regression tests of earlier stages). They are kept and rerun as regression tests; a recorded result is evidence of that run only.",
+  "lastRun": {
+    "total": 163,
+    "passed": 161,
+    "failed": 0,
+    "skipped": 2,
+    "cancelled": 0,
+    "node": "v24.22.1",
+    "command": "node scripts/archive-test-stage.mjs",
+    "runLogSha256": "3ef7784af0d22bcffe867f0fd5f87574b5863d2729a00c2232b4e40c01e8195b",
+    "skippedTests": [
+      "historical pre-refactor byte identity (external fixture) — Historical capture is not in the source repository; current migration, retry and upgrade contracts run separately.",
+      "historical pre-refactor schema census (external fixture) — Historical capture unavailable; do not fabricate it from current code."
+    ]
+  },
+  "files": [
+    {
+      "path": "tests/pairs/mail-services/behavior.test.mjs",
+      "sha256": "5ebfd5fee0676ab8e58610ce0fa3a8958ef27096825be86ecd73bdf36f925647",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "mail-services",
+        "role": "behavior",
+        "purpose": "The owner connects any common mail provider by hand from the admin panel (presets, encrypted keys, test message, optional separate newsletter service), in both kits.",
+        "receipt": "tests/completed/mail-services-20261028123937573.json"
+      }
+    },
+    {
+      "path": "tests/pairs/mail-services/boundaries.test.mjs",
+      "sha256": "27d8f21c23d871f506d6f363e848fa955b60df5ea92df89a5148516a7665b0e4",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "mail-services",
+        "role": "boundaries",
+        "purpose": "The owner connects any common mail provider by hand from the admin panel (presets, encrypted keys, test message, optional separate newsletter service), in both kits.",
+        "receipt": "tests/completed/mail-services-20261028123937573.json"
+      }
+    },
+    {
+      "path": "tests/pairs/marketing-email/behavior.test.mjs",
+      "sha256": "7847a3013b7ddcfcaa6ebba55005ed147ffbb5c23bbc48523f0e4b083e6558b6",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "marketing-email",
+        "role": "behavior",
+        "purpose": "KIT-CRM-2: marketing e-mail in both kits, off by default; consent checked at send time; signed one-click unsubscribe; append-only suppression list; dry run, approval and batch limits.",
+        "receipt": "tests/completed/marketing-email-20261028122217890.json"
+      }
+    },
+    {
+      "path": "tests/pairs/marketing-email/boundaries.test.mjs",
+      "sha256": "68ea9abcb9fb9eae9ac0ec356572aa141d2e1b45fd6a6e74d8ab1ad42b5dfb5f",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "marketing-email",
+        "role": "boundaries",
+        "purpose": "KIT-CRM-2: marketing e-mail in both kits, off by default; consent checked at send time; signed one-click unsubscribe; append-only suppression list; dry run, approval and batch limits.",
+        "receipt": "tests/completed/marketing-email-20261028122217890.json"
+      }
+    },
+    {
+      "path": "tests/pairs/newsletter-consent/behavior.test.mjs",
+      "sha256": "28999e310fbd4fcff284df28c1973e2f6fcb1ca8ff172a68afdd5e832d593250",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "newsletter-consent",
+        "role": "behavior",
+        "purpose": "Members switch newsletters on and off themselves, staff record a yes or no and block addresses by hand, and hard bounces block an address, in both kits.",
+        "receipt": "tests/completed/newsletter-consent-20261028123940463.json"
+      }
+    },
+    {
+      "path": "tests/pairs/newsletter-consent/boundaries.test.mjs",
+      "sha256": "753f4a44336ccc63dd662ce20bbfdacf0d5f96ccba4fdce7c54544f915bb9d14",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "newsletter-consent",
+        "role": "boundaries",
+        "purpose": "Members switch newsletters on and off themselves, staff record a yes or no and block addresses by hand, and hard bounces block an address, in both kits.",
+        "receipt": "tests/completed/newsletter-consent-20261028123940463.json"
+      }
+    },
+    {
+      "path": "tests/pairs/reward-wording/behavior.test.mjs",
+      "sha256": "55ba501e9cbfc4e1ce787bfbdc2c8c824b241ea76f661f1e9f721efc989c6a93",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "reward-wording",
+        "role": "behavior",
+        "purpose": "Reward names fit the business type (entered or detected), can be renamed by operators in Growth OS and by staff in both kits, and never name alcohol, tobacco, cash or a prize draw.",
+        "receipt": "tests/completed/reward-wording-20261028123936708.json"
+      }
+    },
+    {
+      "path": "tests/pairs/reward-wording/boundaries.test.mjs",
+      "sha256": "961ce478ab2e6e8cb8b12718177462a2114a0e7d4ba56a24e4813223ce81dc4f",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "reward-wording",
+        "role": "boundaries",
+        "purpose": "Reward names fit the business type (entered or detected), can be renamed by operators in Growth OS and by staff in both kits, and never name alcohol, tobacco, cash or a prize draw.",
+        "receipt": "tests/completed/reward-wording-20261028123936708.json"
+      }
+    },
+    {
+      "path": "tests/pairs/test-stages/behavior.test.mjs",
+      "sha256": "ae6070e756b2fb273e2401a98691c8a8eeb6a5faf950f0491489c379faafaee3",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "test-stages",
+        "role": "behavior",
+        "purpose": "Everyday runs cover only the current stage and count from 1; finished stages are recorded with hashes and their tests are kept and rerun as regression tests (decision D2).",
+        "receipt": "tests/completed/test-stages-20261028155402261.json"
+      }
+    },
+    {
+      "path": "tests/pairs/test-stages/boundaries.test.mjs",
+      "sha256": "98f4b9e080acede7757f56352f270f70b525b60d9dcea3bb09149107e7921e92",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "test-stages",
+        "role": "boundaries",
+        "purpose": "Everyday runs cover only the current stage and count from 1; finished stages are recorded with hashes and their tests are kept and rerun as regression tests (decision D2).",
+        "receipt": "tests/completed/test-stages-20261028155402261.json"
+      }
+    },
+    {
+      "path": "tests/pairs/tiers-referrals/behavior.test.mjs",
+      "sha256": "e55a28ed98b842b972f805d7fd619701efd897d3b4ed2c02ecddf341271b2fd1",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "tiers-referrals",
+        "role": "behavior",
+        "purpose": "Owners set up to 4 member tiers (spend, visits or points) and a refer-a-friend reward in the admin panel of both kits; tiers follow recorded activity with downgrades at the period end, and a referral pays each side once, is blocked for self-referral, shared contacts and existing customers, and is taken back if the first order is refunded.",
+        "receipt": "tests/completed/tiers-referrals-20261028135614971.json"
+      }
+    },
+    {
+      "path": "tests/pairs/tiers-referrals/boundaries.test.mjs",
+      "sha256": "bd4ea5332831b60eb7eed67f2a099025e73ef99f6610835802e752b39d1d5298",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "tiers-referrals",
+        "role": "boundaries",
+        "purpose": "Owners set up to 4 member tiers (spend, visits or points) and a refer-a-friend reward in the admin panel of both kits; tiers follow recorded activity with downgrades at the period end, and a referral pays each side once, is blocked for self-referral, shared contacts and existing customers, and is taken back if the first order is refunded.",
+        "receipt": "tests/completed/tiers-referrals-20261028135614971.json"
+      }
+    }
+  ],
+  "revisions": [
+    {
+      "path": "tests/pairs/test-stages/behavior.test.mjs",
+      "from": "204f7b0c7bb620a20a52efd75c3cd518354bfdcc20d53a6704601820a6f371ea",
+      "to": "ae6070e756b2fb273e2401a98691c8a8eeb6a5faf950f0491489c379faafaee3",
+      "at": "2026-10-28",
+      "why": "The regression selection covers the kept files of every finished stage, not only stage 1."
+    },
+    {
+      "path": "tests/pairs/tiers-referrals/boundaries.test.mjs",
+      "from": "66e451b0784ef50793d52e28ab3f8e4853c2780959e7c36f223f834d1e048933",
+      "to": "bd4ea5332831b60eb7eed67f2a099025e73ef99f6610835802e752b39d1d5298",
+      "at": "2026-10-28",
+      "why": "Phase 6 added tier benefits; the assertion that the unit text names the old gap was replaced by one that the unit describes its benefits and its deployment state."
+    }
+  ]
+}
