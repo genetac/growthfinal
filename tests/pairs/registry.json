@@ -17,7 +17,8 @@
           "path": "tests/pairs/test-stages/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/test-stages-20261028122210807.json"
+      "reopened": "2026-10-28: finished stages are now deleted, not kept runnable",
+      "receipt": "tests/completed/test-stages-20261028123933579.json"
     },
     {
       "id": "reward-wording",
@@ -33,7 +34,8 @@
           "path": "tests/pairs/reward-wording/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/reward-wording-20261028122214025.json"
+      "reopened": "2026-10-28: the shared blueprint fixture moved to tests/helpers when stage-1 tests were deleted",
+      "receipt": "tests/completed/reward-wording-20261028123936708.json"
     },
     {
       "id": "marketing-email",
@@ -50,6 +52,38 @@
         }
       ],
       "receipt": "tests/completed/marketing-email-20261028122217890.json"
+    },
+    {
+      "id": "mail-services",
+      "purpose": "The owner connects any common mail provider by hand from the admin panel (presets, encrypted keys, test message, optional separate newsletter service), in both kits.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/mail-services/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/mail-services/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/mail-services-20261028123937573.json"
+    },
+    {
+      "id": "newsletter-consent",
+      "purpose": "Members switch newsletters on and off themselves, staff record a yes or no and block addresses by hand, and hard bounces block an address, in both kits.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/newsletter-consent/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/newsletter-consent/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/newsletter-consent-20261028123940463.json"
     }
   ]
 }

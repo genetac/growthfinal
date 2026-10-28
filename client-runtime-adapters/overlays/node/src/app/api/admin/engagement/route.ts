@@ -6,6 +6,7 @@ import { contactForUser, enrolMember, markRedemptionUsed } from "@/lib/loyalty";
 import { eraseMember } from "@/lib/retention";
 import { ConfigImportError, importEngagementConfig, importedConfig } from "@/lib/engagement-config";
 import { MarketingError, contactStats, marketingSettings, sendCampaignBatch, setMarketingSettings } from "@/lib/marketing-email";
+import { MailServiceError, mailServices, saveMailService, testMailService } from "@/lib/mail-services";
 import { segmentThresholds } from "@/lib/engagement-runtime";
 import type { ApprovalRole } from "@/lib/engagement/packages/engagement-core/src/index";
 
@@ -16,6 +17,8 @@ export const dynamic = "force-dynamic";
  *   GET                   → programs, approvals waiting, open vouchers, things needing a person, liability, contacts to review
  *   POST { action, ... }  → import-config · adjust · decide · use-voucher · cancel-voucher · enrol · erase · resolve-attention
  *                           · review-resolve · merge-plan · merge-request · merge · backfill-contacts
+ *                           · mail-service-save · mail-service-test (owner: provider, login, password/API key, test message)
+ *                           · consent-record (staff record a customer's yes/no to newsletters) · suppress-address
  *                           · marketing-settings (owner) · campaign-create · campaign-dry-run · campaign-approve · campaign-send · campaign-cancel
  *                           · stamp-reward-name · reward-wording (owner or staff: rename rewards; alcohol, tobacco, cash and draws are refused)
  * Everything is recorded with who did it. Nobody approves their own request.
@@ -50,6 +53,7 @@ export async function GET() {
     config: await (async () => { const c = await importedConfig(); return c ? { source: "imported", version: c.source.version, businessType: c.businessType, payloadSha256: c.payloadSha256, importedAt: c.importedAt, importedBy: c.importedBy } : { source: "settings" }; })(),
     verificationKeyConfigured: Boolean((process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY || "").trim()),
     marketing: { settings: await marketingSettings(), campaigns: (await runtime()).campaigns.list() },
+    mail: await mailServices(),
     wording: await (async () => {
       const w = await rewardWording();
       const card = engine.config(STAMPS_PROGRAM).rewards.find((r) => r.key === "full-card");
@@ -122,6 +126,31 @@ export async function POST(req: NextRequest) {
       const r = contacts.merge(String(b.survivorId), String(b.mergedId), { by: actor, now, approvalId: b.approvalId ? String(b.approvalId) : undefined });
       return r.ok ? NextResponse.json(r) : NextResponse.json(r, { status: 409 });
     }
+    if (action === "mail-service-save") {
+      const target = b.target === "newsletter" ? "newsletter" : "main";
+      return NextResponse.json({ ok: true, mail: await saveMailService(target, (b.value || {}) as Record<string, unknown>, actor, role) });
+    }
+    if (action === "mail-service-test") {
+      const target = b.target === "newsletter" ? "newsletter" : "main";
+      return NextResponse.json({ ok: true, test: await testMailService(target, String(b.to || "").trim(), actor, role) });
+    }
+    if (action === "consent-record") {
+      // A customer said yes or no in person or on the phone. Recorded as a new consent row with who wrote it down.
+      const c = contacts.get(String(b.contactId || ""));
+      if (!c || c.mergedInto) return bad("Klientas nerastas.", 404);
+      if (b.state !== "granted" && b.state !== "withdrawn") return bad("Nurodykite sutikimą arba atsisakymą.");
+      if (b.state === "granted" && !c.emailNorm) return bad("Šis klientas neturi el. pašto adreso.");
+      contacts.recordConsent(c.id, "marketing_email", b.state, { version: String(b.version || "staff-recorded").slice(0, 60), source: `staff:${actor}`, at: now });
+      return NextResponse.json({ ok: true, canContact: contacts.canContact(c.id, "marketing_email") });
+    }
+    if (action === "suppress-address") {
+      // Someone asked by phone or e-mail not to receive newsletters, or an address bounced outside the kit.
+      const email = String(b.email || "").trim().toLowerCase();
+      if (!/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(email)) return bad("Įveskite tikrą el. pašto adresą.");
+      const { campaigns } = await runtime();
+      campaigns.suppress(email, String(b.reason || "staff").slice(0, 40), `staff:${actor}`, now);
+      return NextResponse.json({ ok: true });
+    }
     if (action === "marketing-settings") {
       const v = (b.value || {}) as Record<string, unknown>;
       return NextResponse.json({ ok: true, settings: await setMarketingSettings({ enabled: typeof v.enabled === "boolean" ? v.enabled : undefined, senderName: typeof v.senderName === "string" ? v.senderName : undefined, postalAddress: typeof v.postalAddress === "string" ? v.postalAddress : undefined, perRun: v.perRun === undefined ? undefined : Number(v.perRun), perDay: v.perDay === undefined ? undefined : Number(v.perDay) }, actor, role) });
@@ -170,6 +199,7 @@ export async function POST(req: NextRequest) {
   } catch (e) {
     if (e instanceof ConfigImportError) return NextResponse.json({ error: e.message, errors: e.errors }, { status: 422 });
     if (e instanceof MarketingError) return bad(e.message, 409);
+    if (e instanceof MailServiceError) return bad(e.message, 400);
     return bad(e instanceof Error ? e.message : "Klaida.");
   }
   return bad("unknown-action");

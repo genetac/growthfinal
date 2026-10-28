@@ -1,6 +1,6 @@
-import nodemailer from "growthos-smtp";
 import { db } from "./db";
-import { getSetting, setSetting, getSettings } from "./settings";
+import { getSetting, setSetting } from "./settings";
+import { sendVia, smtpFor } from "./mail-services";
 import { runtime, segmentThresholds } from "./engagement-runtime";
 import { unsubscribeKey, type Campaign } from "./engagement/packages/engagement-core/src/index";
 import type { Recipient, SendResult, Stats } from "./engagement/adapters/sqlite/campaigns";
@@ -33,8 +33,7 @@ export async function setMarketingSettings(patch: Partial<MarketingSettings>, by
   if (next.enabled) {
     if (next.senderName.length < 2) throw new MarketingError("Įveskite siuntėjo pavadinimą.");
     if (next.postalAddress.length < 10) throw new MarketingError("Įveskite pašto adresą: jis rodomas kiekviename laiške.");
-    const email = (await getSettings()).email;
-    if (!email.enabled || !email.user || !email.pass) throw new MarketingError("Pirmiausia sukonfigūruokite el. pašto siuntimą (SMTP).");
+    if (!(await smtpFor("newsletter"))) throw new MarketingError("Pirmiausia sukonfigūruokite el. pašto siuntimą (SMTP).");
     if (!process.env.APP_SECRET_KEY) throw new MarketingError("APP_SECRET_KEY nenustatytas: be jo negalima pasirašyti atsisakymo nuorodų.");
   }
   next.changedBy = by; next.changedAt = new Date().toISOString();
@@ -83,17 +82,12 @@ export function setMarketingTransport(fn: typeof transportOverride) { transportO
 
 async function deliver(to: string, msg: ReturnType<typeof composeMessage>, s: MarketingSettings): Promise<SendResult> {
   if (transportOverride) return transportOverride(to, msg);
-  const cfg = (await getSettings()).email;
-  if (!cfg.enabled || !cfg.user || !cfg.pass) return { ok: false, state: "failed", error: "email-disabled" };
-  try {
-    const tr = nodemailer.createTransport({ host: cfg.host, port: cfg.port, secure: cfg.secure, requireTLS: !cfg.secure, tls: { minVersion: "TLSv1.2" }, auth: { user: cfg.user, pass: cfg.pass }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 30000 });
-    const from = cfg.from || cfg.user;
-    const receipt = await tr.sendMail({ from: `"${s.senderName.replace(/"/g, "")}" <${from}>`, to, subject: msg.subject, html: msg.html, headers: msg.headers });
-    if (!receipt.accepted?.length) return { ok: false, state: "failed", error: "SMTP did not accept the recipient." };
-    return { ok: true, receipt: String(receipt.messageId || "").slice(0, 300) };
-  } catch (e) {
-    return { ok: false, state: "uncertain", error: e instanceof Error ? e.message.slice(0, 200) : "send failed" };
-  }
+  const cfg = await smtpFor("newsletter");
+  if (!cfg) return { ok: false, state: "failed", error: "email-disabled" };
+  const r = await sendVia(cfg, { to, subject: msg.subject, html: msg.html, headers: msg.headers, fromName: s.senderName });
+  if (r.ok) return { ok: true, receipt: r.receipt };
+  // A refusal of the recipient address (5xx) is permanent: the address is suppressed so it is not tried again.
+  return { ok: false, state: r.state, error: r.error, permanent: r.state === "failed" && /\b(55[0-3]|5\.1\.[0-9])\b|recipient|mailbox|address/i.test(r.error) };
 }
 
 /** Send the next batch of one approved campaign. Refused while marketing e-mail is switched off. */

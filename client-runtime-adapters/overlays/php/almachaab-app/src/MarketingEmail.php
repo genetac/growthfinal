@@ -34,8 +34,7 @@ final class MarketingEmail
         if ($n['enabled']) {
             if (mb_strlen($n['senderName']) < 2) throw new HttpError(409, 'Įveskite siuntėjo pavadinimą.');
             if (mb_strlen($n['postalAddress']) < 10) throw new HttpError(409, 'Įveskite pašto adresą: jis rodomas kiekviename laiške.');
-            $email = Json::obj(Settings::all()['email']);
-            if (empty($email['enabled']) || empty($email['user']) || empty($email['pass'])) throw new HttpError(409, 'Pirmiausia sukonfigūruokite el. pašto siuntimą (SMTP).');
+            if (!MailServices::smtpFor('newsletter')) throw new HttpError(409, 'Pirmiausia sukonfigūruokite el. pašto siuntimą (SMTP).');
             if (strlen(trim((string) Config::get('app_secret_key', ''))) < 32) throw new HttpError(409, 'app_secret_key nenustatytas: be jo negalima pasirašyti atsisakymo nuorodų.');
         }
         $n['changedBy'] = $by; $n['changedAt'] = Units::now();
@@ -86,18 +85,10 @@ final class MarketingEmail
     private static function deliver(string $to, array $msg, array $s): array
     {
         if (self::$transport) return (self::$transport)($to, $msg);
-        $cfg = Json::obj(Settings::all()['email']);
-        if (empty($cfg['enabled']) || empty($cfg['user']) || empty($cfg['pass'])) return ['ok' => false, 'state' => 'failed', 'error' => 'email-disabled'];
-        try {
-            $smtp = new Smtp((string) $cfg['host'], (int) $cfg['port'], (bool) $cfg['secure'], (string) $cfg['user'], (string) $cfg['pass']);
-            $from = !empty($cfg['from']) ? (string) $cfg['from'] : (string) $cfg['user'];
-            $receipt = $smtp->send($from, $s['senderName'], $to, $msg['subject'], $msg['html'], $msg['headers']);
-            return ['ok' => true, 'receipt' => $receipt['receiptId'] ?? ''];
-        } catch (SmtpFailure $e) {
-            return ['ok' => false, 'state' => $e->deliveryState === 'uncertain' ? 'uncertain' : 'failed', 'error' => $e->getMessage()];
-        } catch (\Throwable) {
-            return ['ok' => false, 'state' => 'uncertain', 'error' => 'Email acceptance is unknown.'];
-        }
+        $cfg = MailServices::smtpFor('newsletter');
+        if (!$cfg) return ['ok' => false, 'state' => 'failed', 'error' => 'email-disabled'];
+        // A refusal of the recipient address (5xx) is permanent: the store suppresses it so it is not tried again.
+        return MailServices::send($cfg, $to, $msg['subject'], $msg['html'], $msg['headers'], $s['senderName']);
     }
 
     public static function sendBatch(string $id, ?string $now = null): array

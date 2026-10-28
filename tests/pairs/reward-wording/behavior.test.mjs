@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { asOwner, as, adminEmail, intakeId, lib, req, reset, setCategory } from '../engagement-blueprints/fixture.mjs';
+import { asOwner, as, adminEmail, intakeId, lib, req, reset, setCategory } from '../../helpers/engagement-blueprints-fixture.mjs';
 import { buildPhpKit, run, dispose } from '../../helpers/php-kit.mjs';
 const words = await import('../../../lib/engagement-rewards.ts');
 

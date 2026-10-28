@@ -4,13 +4,15 @@ declare(strict_types=1);
 namespace Alma\Api;
 
 use Alma\Engagement\{EngagementError, Runtime, Units};
-use Alma\{Auth, Db, Http, HttpError, Loyalty, MarketingEmail};
+use Alma\{Auth, Db, Http, HttpError, Loyalty, MailServices, MarketingEmail};
 
 /**
  * Engagement admin — one route for the review page (/engagement-review.html). Port of app/api/admin/engagement/route.ts.
  *   GET                   → programs, approvals waiting, open vouchers, things needing a person, liability, contacts to review
  *   POST { action, ... }  → import-config · adjust · decide · use-voucher · cancel-voucher · enrol · erase · resolve-attention
  *                           · review-resolve · merge-plan · merge-request · merge · backfill-contacts · erase-user
+ *                           · mail-service-save · mail-service-test (owner: provider, login, password/API key, test message)
+ *                           · consent-record (staff record a customer's yes/no to newsletters) · suppress-address
  *                           · marketing-settings (owner) · campaign-create · campaign-dry-run · campaign-approve · campaign-send · campaign-cancel
  *                           · stamp-reward-name · reward-wording (owner or staff rename rewards; alcohol, tobacco, cash and draws are refused)
  * Everything is recorded with who did it. Nobody approves their own request.
@@ -32,6 +34,7 @@ final class EngagementApi
             'config' => $imp ? ['source' => 'imported', 'version' => $imp['source']['version'], 'businessType' => $imp['businessType'], 'payloadSha256' => $imp['payloadSha256'], 'importedAt' => $imp['importedAt'], 'importedBy' => $imp['importedBy']] : ['source' => 'settings'],
             'verificationKeyConfigured' => Runtime::publicKey() !== '',
             'marketing' => ['settings' => MarketingEmail::settings(), 'campaigns' => Runtime::campaigns()->list()],
+            'mail' => MailServices::view(),
             'wording' => self::wording(),
         ]);
     }
@@ -104,6 +107,25 @@ final class EngagementApi
                 case 'merge':
                     $r = $contacts->merge(self::str($b, 'survivorId'), self::str($b, 'mergedId'), ['by' => $actor, 'now' => $now, 'approvalId' => self::str($b, 'approvalId') ?: null]);
                     Http::send($r['ok'] ? 200 : 409, $r);
+                case 'mail-service-save':
+                    Http::ok(['ok' => true, 'mail' => MailServices::save(($b['target'] ?? '') === 'newsletter' ? 'newsletter' : 'main', is_array($b['value'] ?? null) ? $b['value'] : [], $actor, $role)]);
+                case 'mail-service-test':
+                    Http::ok(['ok' => true, 'test' => MailServices::test(($b['target'] ?? '') === 'newsletter' ? 'newsletter' : 'main', trim(self::str($b, 'to')), $actor, $role)]);
+                case 'consent-record':
+                    // A customer said yes or no in person or on the phone. Recorded as a new consent row with who wrote it down.
+                    $c = $contacts->get(self::str($b, 'contactId'));
+                    if (!$c || $c['mergedInto']) $bad('Klientas nerastas.', 404);
+                    $state = self::str($b, 'state');
+                    if (!in_array($state, ['granted', 'withdrawn'], true)) $bad('Nurodykite sutikimą arba atsisakymą.');
+                    if ($state === 'granted' && !$c['emailNorm']) $bad('Šis klientas neturi el. pašto adreso.');
+                    $contacts->recordConsent($c['id'], 'marketing_email', $state, ['version' => mb_substr(self::str($b, 'version') ?: 'staff-recorded', 0, 60), 'source' => 'staff:' . $actor, 'at' => $now]);
+                    Http::ok(['ok' => true, 'canContact' => $contacts->canContact($c['id'], 'marketing_email')]);
+                case 'suppress-address':
+                    // Someone asked by phone or e-mail not to receive newsletters, or an address bounced outside the kit.
+                    $email = strtolower(trim(self::str($b, 'email')));
+                    if (!preg_match('/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/', $email)) $bad('Įveskite tikrą el. pašto adresą.');
+                    Runtime::campaigns()->suppress($email, mb_substr(self::str($b, 'reason') ?: 'staff', 0, 40), 'staff:' . $actor, $now);
+                    Http::ok(['ok' => true]);
                 case 'marketing-settings':
                     $v = is_array($b['value'] ?? null) ? $b['value'] : [];
                     Http::ok(['ok' => true, 'settings' => MarketingEmail::setSettings($v, $actor, $role)]);

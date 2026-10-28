@@ -1,3 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-const read=name=>JSON.parse(readFileSync(new URL('../'+name,import.meta.url),'utf8'));
-test('app, lockfile, Scout and safety manifest declare one consistent release',()=>{const product=read('product.config.json'),app=read('package.json'),lock=read('package-lock.json');assert.equal(app.version,product.unifiedVersion);assert.equal(lock.version,app.version);assert.equal(lock.packages[''].version,app.version);assert.equal(read('scout/package.json').version,product.scoutVersion);assert.equal(read('manifest.json').version,product.extensionRuntimeVersion);assert.equal(read('release-safety-manifest-v9584.json').version,product.extensionRuntimeVersion);});

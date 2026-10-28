@@ -89,6 +89,8 @@ R::add('GET', '#^/api/me/loyalty$#', 'CustomerApi::loyalty');
 R::add('POST', '#^/api/me/redeem$#', 'CustomerApi::redeem');
 R::add('POST', '#^/api/me/loyalty/enrol$#', 'CustomerApi::enrol');
 R::add('POST', '#^/api/me/erase$#', 'CustomerApi::erase');
+R::add('GET', '#^/api/me/newsletter$#', 'CustomerApi::newsletterGet');
+R::add('POST', '#^/api/me/newsletter$#', 'CustomerApi::newsletterPost');
 R::add('GET', '#^/api/me/push$#', 'CustomerApi::pushGet');
 R::add('POST', '#^/api/me/push$#', 'CustomerApi::pushPost');
 R::add('DELETE', '#^/api/me/push$#', 'CustomerApi::pushDelete');

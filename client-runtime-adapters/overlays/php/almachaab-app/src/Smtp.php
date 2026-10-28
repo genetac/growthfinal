@@ -67,7 +67,8 @@ final class Smtp
             $this->cmd(base64_encode($this->user), [334], true);
             $this->cmd(base64_encode($this->pass), [235], true);
             $this->cmd('MAIL FROM:<' . self::addr($fromEmail) . '>', [250]);
-            $this->cmd('RCPT TO:<' . self::addr($to) . '>', [250, 251]);
+            try { $this->cmd('RCPT TO:<' . self::addr($to) . '>', [250, 251]); }
+            catch (SmtpFailure $e) { throw new SmtpFailure($e->deliveryState, 'Recipient refused: ' . $e->getMessage()); }
             $this->cmd('DATA', [354]);
             $domain = substr(strrchr($fromEmail, '@') ?: '@localhost', 1);
             $messageId = '<'.bin2hex(random_bytes(12)).'@'.$domain.'>';

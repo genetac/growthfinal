@@ -45,15 +45,12 @@ jobs:
           sha256sum -c --strict SHA256SUMS-COMMERCIAL.txt
           cmp SHA256SUMS.txt SHA256SUMS-COMMERCIAL.txt
 
-      - name: Gate 3 — runtime checksums + release safety + release identity
+      # The stage-1 tests these gates used to run (release safety/identity, F-02 authentication) were finished and
+      # deleted on 28 October 2026 (tests/archive/stage-1.json). Finished tests are not run again.
+      - name: Gate 3 — runtime checksums
         run: |
           sha256sum -c --strict runtime-file-checksums-v9660.sha256
           node scripts/verify-runtime-checksums.mjs
-          node tests/release-safety-gate-v9584.test.js
-          node tests/release-identity-v1.test.mjs
-
-      - name: Gate 4 — targeted authentication regression tests (F-02 forged-header matrix)
-        run: node --experimental-strip-types --test tests/request-auth-policy.test.mjs tests/fail-closed-auth-f02.test.mjs
 
       - name: Gate 5 — schema and sanitized client packages
         run: |

@@ -646,6 +646,7 @@ export function AccountClient({
                   </div>
                 )}
                 {joinMsg && <div className="account-redeem-msg">{joinMsg}</div>}
+                <NewsletterSwitch />
                 <div className="account-loyalty-grid">
                   <div className="account-points-card">
                     <div className="account-points-head">
@@ -1007,4 +1008,32 @@ function TelegramWidget({ bot, onAuth }: { bot: string; onAuth: (u: TelegramWidg
   }, [bot]);
 
   return <div ref={hostRef} className="telegram-widget-host" aria-label="Prisijungti per Telegram" />;
+}
+
+/** The member's own newsletter switch (consent to marketing e-mail). Order e-mails are not affected. */
+function NewsletterSwitch() {
+  const [state, setState] = useState<{ subscribed: boolean; email: string | null } | null>(null);
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    let live = true;
+    fetch("/api/me/newsletter", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (live && j) setState(j); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  if (!state) return null;
+  async function toggle(subscribe: boolean) {
+    setMsg("");
+    const r = await fetch("/api/me/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subscribe }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { setMsg(j.error || "Nepavyko išsaugoti."); return; }
+    setState((s) => (s ? { ...s, subscribed: j.subscribed } : s));
+    setMsg(j.subscribed ? "Gausite mūsų naujienas el. paštu." : "Naujienų el. paštu nebesiųsime.");
+  }
+  return (
+    <div className="account-redeem-msg">
+      <label>
+        <input type="checkbox" checked={state.subscribed} disabled={!state.email} onChange={(e) => void toggle(e.target.checked)} /> Noriu gauti naujienas ir pasiūlymus el. paštu{state.email ? ` (${state.email})` : ""}
+      </label>
+      {msg && <small> {msg}</small>}
+    </div>
+  );
 }

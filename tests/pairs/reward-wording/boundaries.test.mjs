@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { intakeId, lib, req, reset, rows } from '../engagement-blueprints/fixture.mjs';
+import { intakeId, lib, req, reset, rows } from '../../helpers/engagement-blueprints-fixture.mjs';
 const words = await import('../../../lib/engagement-rewards.ts');
 const engine = await import('../../../engagement/packages/engagement-core/src/index.ts');
 

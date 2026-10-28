@@ -1832,7 +1832,7 @@ ID: `customer-portal` · In Broader kit · Completion requires the selected scop
 - node kit `src/lib/userauth.ts` · SHA-256 `6bba15c2e953b3a96cfc3220183bde63ef98ebf5f42e36a28c25d472954b3538`
 - node kit `src/lib/order-access.ts` · SHA-256 `46738a4dd79a20299ffa1b08337728b29cc5e27b52bd19070e077c607e926ead`
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
-- php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `f3b29768974b7ba929cf252f5372b5d4a50422e180949fe8c969f5fe4406ea7c`
+- php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `91aefc45750b0f4fc77c099427c4f47e80d835a0f681ba8a8ec7f15770c6fa39`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -1958,7 +1958,7 @@ ID: `crm` · Partly in Broader kit · Completion requires the selected scope and
 - node kit `src/lib/customers.ts` · SHA-256 `31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb`
 - node kit `src/app/api/admin/crm/winback/route.ts` · SHA-256 `05d2b9937bef52cb6c0176d22f0f8eaee2d5f18db891b357d8675f283df97fd7`
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
-- php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `f3b29768974b7ba929cf252f5372b5d4a50422e180949fe8c969f5fe4406ea7c`
+- php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `91aefc45750b0f4fc77c099427c4f47e80d835a0f681ba8a8ec7f15770c6fa39`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `95c16def82d255b2d0e8729ba58cc71ec40006f9093f7b66c0384f9d6c169643`
 
@@ -2550,7 +2550,7 @@ ID: `transactional-email` · In Broader kit · Completion requires the selected 
 - node kit `src/lib/client-outbox.ts` · SHA-256 `b712d1733b0910d28a63e9085c47cf85cbd0bce8b727178125d38ce80109789e`
 - php kit `almachaab-app/src/Mail.php` · SHA-256 `a547ce70079a35ed6398680e1ebf3d5bde6bca6f1282f0b6c7c27e57e3c10d0c`
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
-- php kit `almachaab-app/src/Smtp.php` · SHA-256 `feb813b75f43cf4a67f9e77629fee9b584a0b18235c53288103d1d9afe953e66`
+- php kit `almachaab-app/src/Smtp.php` · SHA-256 `f1aa882ce33ea221faa3636d1cf1d8ba186fe6d9a935b95391e1b267dd22551d`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -4333,7 +4333,7 @@ ID: `pickup-delivery` · Partly in Broader kit · Completion requires the select
 - php kit `almachaab-app/src/Api/OrdersApi.php` · SHA-256 `d7f99a389babf8600b7e376104ac1d395b75de8ff91104e78ab971c639037954`
 - php kit `almachaab-app/src/Mail.php` · SHA-256 `a547ce70079a35ed6398680e1ebf3d5bde6bca6f1282f0b6c7c27e57e3c10d0c`
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
-- php kit `almachaab-app/src/Smtp.php` · SHA-256 `feb813b75f43cf4a67f9e77629fee9b584a0b18235c53288103d1d9afe953e66`
+- php kit `almachaab-app/src/Smtp.php` · SHA-256 `f1aa882ce33ea221faa3636d1cf1d8ba186fe6d9a935b95391e1b267dd22551d`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -6929,7 +6929,7 @@ ID: `access-security` · Partly in Broader kit · Completion requires the select
 - php kit `almachaab-app/src/Auth.php` · SHA-256 `5f3b8523d69c0171120c7a06f190ddf5395ee78fcf009e840321feb7c590e210`
 - php kit `almachaab-app/src/Staff.php` · SHA-256 `cbbf4c15e0323e69bce8a8ce43ac0067d1445db93c79119d2208d8f0aabb7898`
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
-- php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `f3b29768974b7ba929cf252f5372b5d4a50422e180949fe8c969f5fe4406ea7c`
+- php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `91aefc45750b0f4fc77c099427c4f47e80d835a0f681ba8a8ec7f15770c6fa39`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -7171,7 +7171,7 @@ ID: `consent` · Partly in Broader kit · Completion requires the selected scope
 - node kit `src/lib/customers.ts` · SHA-256 `31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb`
 - node kit `src/app/api/admin/crm/winback/route.ts` · SHA-256 `05d2b9937bef52cb6c0176d22f0f8eaee2d5f18db891b357d8675f283df97fd7`
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
-- php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `f3b29768974b7ba929cf252f5372b5d4a50422e180949fe8c969f5fe4406ea7c`
+- php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `91aefc45750b0f4fc77c099427c4f47e80d835a0f681ba8a8ec7f15770c6fa39`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
 - php kit `almachaab-app/src/Loyalty.php` · SHA-256 `95c16def82d255b2d0e8729ba58cc71ec40006f9093f7b66c0384f9d6c169643`
 

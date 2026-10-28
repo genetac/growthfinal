@@ -20,7 +20,8 @@ const toCampaign = (r: Row): Campaign => ({
 });
 
 export interface Recipient { contactId: string; name: string; email: string; unsubscribeToken: string }
-export type SendResult = { ok: true; receipt?: string } | { ok: false; state: 'failed' | 'uncertain'; error?: string };
+/** permanent: the server refused this address for good (a hard bounce); it is suppressed so it is never tried again. */
+export type SendResult = { ok: true; receipt?: string } | { ok: false; state: 'failed' | 'uncertain'; error?: string; permanent?: boolean };
 export type Stats = Record<string, { count: number; lastAt: string | null }>;
 
 export class CampaignStore {
@@ -126,6 +127,7 @@ export class CampaignStore {
       this.db.prepare('INSERT INTO eng_campaign_sends (campaign_id, contact_id, tenant_id, email_hash, state, detail, at) VALUES (?,?,?,?,?,?,?) ON CONFLICT DO NOTHING')
         .run(id, contactId, this.tenant, emailHashSync(p.emailNorm!), result.ok ? 'sent' : result.state, result.ok ? (result.receipt ?? null) : String(result.error ?? '').slice(0, 200), input.now);
       if (result.ok) sent++; else failed++;
+      if (!result.ok && result.permanent) this.suppress(p.emailNorm!, 'bounce', `campaign:${id}`, input.now);
     }
     const remaining = campaignAudience(this.audienceRows(input.stats, input.thresholds, input.now), c.audience, this.sentTo(id)).eligible.length;
     if (remaining === 0) this.db.prepare("UPDATE eng_campaigns SET state = 'sent', finished_at = ? WHERE id = ? AND state = 'sending'").run(input.now, id);

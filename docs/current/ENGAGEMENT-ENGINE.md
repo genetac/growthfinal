@@ -6,10 +6,10 @@ Status date: 28 October 2026. Engine version **0.2.0**, in [`engagement/`](../..
 
 | Area | Where | Verified by |
 |---|---|---|
-| Engine: ledger of entries/lots/holds, rules with `eligibleAmountMinor` and `lacks`, approvals (team/solo, spend-equivalent thresholds), no-cash-value terms, liability report, retention (18/24 months), contacts, merge plan, consent, segments, signed configuration, marketing campaigns | `engagement/packages/engagement-core` | 106 engine tests; golden vectors (`engagement/vectors`) |
+| Engine: ledger of entries/lots/holds, rules with `eligibleAmountMinor` and `lacks`, approvals (team/solo, spend-equivalent thresholds), no-cash-value terms, liability report, retention (18/24 months), contacts, merge plan, consent, segments, signed configuration, marketing campaigns | `engagement/packages/engagement-core` | 107 engine tests; golden vectors (`engagement/vectors`) |
 | SQLite store, contacts, campaigns and suppressions, legacy-loyalty migration | `engagement/adapters/sqlite` | engine tests |
-| Node kit: runtime, loyalty, CRM, retention, newsletters, reward wording, signed-config import, member/admin/cron routes, review page | `client-runtime-adapters/overlays/node`, `shared/engagement-review.html` | `tests/client-runtime/node-engagement.mts` (Prisma replaced by a stand-in) |
-| PHP 8.1 kit: the same, on the kit's own SQLite file | `client-runtime-adapters/overlays/php/almachaab-app/src/{Engagement,Loyalty.php,MarketingEmail.php,Api}` | 177 golden-vector comparisons; `php-engagement.php` and `php-marketing.php` on native PHP/PDO SQLite; a five-process redemption race |
+| Node kit: runtime, loyalty, CRM, retention, newsletters, mail services, reward wording, signed-config import, member/admin/cron routes, review page | `client-runtime-adapters/overlays/node`, `shared/engagement-review.html` | `tests/client-runtime/node-engagement.mts` (Prisma replaced by a stand-in) |
+| PHP 8.1 kit: the same, on the kit's own SQLite file | `client-runtime-adapters/overlays/php/almachaab-app/src/{Engagement,Loyalty.php,MarketingEmail.php,MailServices.php,Api}` | 177 golden-vector comparisons; `php-engagement.php` and `php-marketing.php` on native PHP/PDO SQLite; a five-process redemption race |
 | Growth OS: unit registry, Module map panel, blueprint drafts with reward wording, owner approval, signed export (migration `0077_engagement_blueprints`) | `lib/engagement-units.ts`, `lib/engagement-rewards.ts`, `lib/engagement-blueprints.ts`, `app/api/engagement-blueprint`, `app/admin/engagement-panel.tsx` | stage-2 pair `reward-wording`, archived blueprint pairs |
 | Kits | `scripts/upgrade-client-kits.py` builds adapter **4** (`…-growth4.zip`) for Node and PHP | `npm run verify:client-kits` (Node 24) |
 
@@ -29,6 +29,14 @@ Status date: 28 October 2026. Engine version **0.2.0**, in [`engagement/`](../..
 - **In the kit.** The client's owner or staff rename any reward and the stamp-card prize on `/engagement-review.html` (both runtimes). Rewards from the program file appear in the kit's catalogue (`cfg-<key>`); a later file renames one only if nobody renamed it in the kit.
 - **Everywhere**, names with alcohol, tobacco, cash or prize-draw words (Lithuanian and English, plus the business's own list) are refused.
 
+## Mail services (set up by hand in the admin panel)
+
+On `/engagement-review.html` → **Mail service**, the owner connects the service that sends e-mails. Pick a provider, paste the login and password (or API key), save, then send a test message.
+- **Providers:** Gmail / Google Workspace, Microsoft 365, Outlook.com, Brevo, SendGrid, Mailgun (EU and US), Amazon SES (by region), Postmark, Mailjet, Zoho, or any other SMTP server. The preset fills the server, port and encryption, and shows what to paste and the provider's own conditions.
+- **SMTP for all of them, with TLS:** port 465 with SSL or 587 with STARTTLS; unencrypted port 25 is refused. Providers that also have HTTP sending APIs are reached through their SMTP endpoint, so no extra code or keys per provider are needed.
+- **Two connections:** the main service sends order and account e-mails (the same setting the kit's own settings tab edits). Newsletters use it too, unless a separate newsletter service is set up and switched on. Postmark newsletters go on its broadcast stream automatically.
+- **Secrets:** passwords and keys are stored encrypted (`APP_SECRET_KEY` / `app_secret_key`) and never sent back to the browser. An empty password field keeps the saved one. Only the owner changes the service or sends a test; the last test result is shown.
+
 ## Newsletter e-mails (KIT-CRM-2)
 
 - **Off by default.** Only the owner switches it on, and only with a sender name, a postal address, working SMTP settings and the kit's secret key.
@@ -37,7 +45,8 @@ Status date: 28 October 2026. Engine version **0.2.0**, in [`engagement/`](../..
 - **Checks at send time.** Before each message, the person is checked again: their latest `marketing_email` consent must be a grant, and no unsubscribe may be newer than that grant. Nobody is attempted twice per campaign; uncertain sends are recorded, not retried.
 - **What every message carries.** The sender, the postal address, why the person gets it, a signed one-click unsubscribe link, and `List-Unsubscribe` / `List-Unsubscribe-Post` headers.
 - **Unsubscribing.** Opening the link shows a page with one button; the POST (or the mail app's one-click POST) withdraws consent and adds the address to an append-only suppression list. The list is kept by address hash, so erasure and merges do not undo it. A later fresh consent lifts it.
-- **Consent source today:** the checkout newsletter tick, recorded as a consent record by the reconcile job. There is no member-page newsletter switch and no staff screen for recording it yet.
+- **Getting consent:** the checkout newsletter tick (recorded by the reconcile job); the member's own switch on the account page (`/api/me/newsletter`; shown on the Node member page, API only on the PHP kit's prebuilt page); and staff recording a customer's yes or no on the review page. Every change is a new consent record saying who and where.
+- **Bounces:** when the mail server permanently refuses a recipient (a 5xx answer to that address), the address is blocked automatically. Timeouts and login errors are not treated as bounces. Staff can also block an address by hand (asked us, bounced elsewhere, complained).
 - **Unchanged:** the old win-back campaign still never sends e-mail, and order and account e-mails do not use this code.
 
 ## Decisions made while implementing
@@ -60,6 +69,6 @@ A per-client kit can carry its signed program file: `python3 scripts/upgrade-cli
 ## Not done, or not verified
 
 - Not run: a real Prisma run (the Node kit test uses a SQLite-backed stand-in), a browser check of the admin panel, review page or member page, PHP 8.1 itself (tests ran on 8.3; the 8.1 floor is a syntax and function check), shared hosting, Docker, GitHub Actions, any deployment or remote D1 migration.
-- The newsletter has never sent through a real mail provider. Messages were recorded by a test transport; deliverability, spam-folder placement and bounce handling are untested. Bounces and complaints are not fed back into the suppression list automatically.
-- The PHP kit's prebuilt member page does not show the stamp-card prize name; the Node member page does. Both admin APIs and the shared review page support renaming.
+- No message has gone through a real mail provider. Every provider preset is set up from that provider's published SMTP settings, but none was tried with a real account here. Deliverability and spam-folder placement are untested. Bounces reported later by e-mail (asynchronous bounce messages) and provider complaint webhooks are not read; only refusals during sending block an address automatically.
+- The PHP kit's prebuilt member page shows neither the stamp-card prize name nor the newsletter switch (both APIs exist); the Node member page shows both.
 - Not started: tiers and referrals in a kit, the hosted product, the lawyer review.

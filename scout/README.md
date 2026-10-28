@@ -20,10 +20,10 @@ it — whatever the distribution needs) and it works on its own:
 
 `extension/` is a derived, provenance-stamped copy of the canonical extension
 source (which stays at the unified root — the single editable source). It is
-regenerated with `npm run scout:sync` and pinned by a regression test
-(`tests/scout-standalone-extension-sync.test.mjs`) that hard-fails if the copy
-ever drifts from the canonical source, so the Scout you export is always
-exactly the Scout the platform runs.
+regenerated with `npm run scout:sync`. Run it after every extension change,
+so the Scout you export is exactly the Scout the platform runs. (The drift test
+that used to enforce this was finished and deleted in test stage 1; see
+`tests/archive/stage-1.json`.)
 
 ## One-command build
 

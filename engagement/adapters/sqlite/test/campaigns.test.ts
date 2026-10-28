@@ -114,6 +114,24 @@ test('campaign: decisions are pure and match the rules (validation, solo owner, 
   assert.equal(await verifyUnsubscribeToken(key, '<script>'), null);
 });
 
+test('campaign: a hard bounce suppresses the address so it is never tried again; a temporary failure does not', async () => {
+  const { contacts, campaigns } = fresh();
+  const gone = person(contacts, 'Gone', 'gone@x.lt', 'granted');
+  const busy = person(contacts, 'Busy', 'busy@x.lt', 'granted');
+  const c = campaigns.create({ subject: 'Naujas meniu', body: 'Turime naujų patiekalų, užsukite.', audience: 'all', by: 'staff1', now: NOW });
+  campaigns.dryRun(c.id, { stats: {}, thresholds: T, now: NOW });
+  campaigns.approve(c.id, { by: 'owner', role: 'owner', mode: 'team', now: NOW });
+  const key = await unsubscribeKey('secret-for-tests-0123456789abcdef');
+  const send = async (r: Recipient) => (r.contactId === gone.id ? { ok: false as const, state: 'failed' as const, error: '550 mailbox unavailable', permanent: true } : { ok: false as const, state: 'uncertain' as const, error: 'timeout' });
+  await campaigns.sendBatch(c.id, { stats: {}, thresholds: T, now: later(1), limits: { perRun: 50, perDay: 300 }, key, send });
+  assert.ok(campaigns.suppressedAt('gone@x.lt'), 'the bounced address is suppressed');
+  assert.equal(campaigns.suppressedAt('busy@x.lt'), null, 'a timeout is not a bounce');
+  const c2 = campaigns.create({ subject: 'Antras laiškas', body: 'Dar viena žinutė visiems.', audience: 'all', by: 'staff1', now: NOW });
+  const dry = campaigns.dryRun(c2.id, { stats: {}, thresholds: T, now: later(2) });
+  assert.deepEqual([dry.count, dry.excluded.suppressed], [1, 1]);
+  void busy;
+});
+
 test('campaign: suppressions cannot be edited or deleted', () => {
   const { engine, campaigns } = fresh();
   campaigns.suppress('ana@x.lt', 'staff', 'owner', NOW);

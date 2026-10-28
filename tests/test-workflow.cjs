@@ -1,8 +1,9 @@
 // Test stages.
 //
-// Every stage of implementation starts counting from 1. When a stage is finished, all of its tests are recorded in an archive
-// ledger (tests/archive/stage-N.json) with their hashes and the last full result, and they leave everyday runs. Archived tests
-// stay in place and runnable: `--archive` runs them, `--all` runs archive + current stage (release checks only).
+// Every stage of implementation starts counting from 1. When a stage is finished, all of its tests are run once, recorded in
+// an archive ledger (tests/archive/stage-N.json) with their hashes and that last result, and their files are DELETED.
+// Rule: a finished test is never written or run again. The runner refuses any test file whose path or content (sha256)
+// matches a deleted test of an earlier stage. New behaviour gets new tests in the current stage.
 // The current stage lives in tests/pairs/registry.json: one behavior + one boundaries file per change.
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const ARCHIVE_DIR='tests/archive',REGISTRY='tests/pairs/registry.json';
@@ -15,13 +16,15 @@ function testPath(value){if(typeof value!=='string'||!/^tests\/(?:[a-zA-Z0-9_.-]
 function resultIsCompleted(r){return r&&['total','passed','failed','skipped','cancelled'].every(k=>Number.isSafeInteger(r[k])&&r[k]>=0)&&r.total>0&&r.passed>0&&r.failed===0&&r.cancelled===0&&r.total===r.passed+r.skipped;}
 function validateArchive(stage){
  if(stage.schemaVersion!==1||stage.status!=='archived'||!Number.isSafeInteger(stage.stage)||stage.stage<1||!resultIsCompleted(stage.lastRun)||!Array.isArray(stage.files)||!stage.files.length)throw Error('An archived stage needs its number, its last passing run and its files.');
- for(const row of stage.files){testPath(row.path);if(!/^[a-f0-9]{64}$/.test(row.sha256)||!['run','retired'].includes(row.state))throw Error('Invalid archived test entry: '+row.path);if(row.state==='retired'&&!(typeof row.why==='string'&&row.why.trim()))throw Error('A retired test needs the reason: '+row.path);}
+ for(const row of stage.files){testPath(row.path);if(!/^[a-f0-9]{64}$/.test(row.sha256)||!['run','retired','deleted'].includes(row.state))throw Error('Invalid archived test entry: '+row.path);if(row.state==='retired'&&!(typeof row.why==='string'&&row.why.trim()))throw Error('A retired test needs the reason: '+row.path);}
 }
 function validateInventory(archives,registry,discovered){
  if(!Array.isArray(archives))throw Error('Archived stages are required.');
  if(registry.schemaVersion!==1||!Number.isSafeInteger(registry.stage)||!Array.isArray(registry.pairs))throw Error('A current-stage registry with its stage number is required.');
  const used=new Set(),ids=new Set();const add=file=>{testPath(file);if(used.has(file))throw Error('Test registered twice: '+file);used.add(file);};
- for(const stage of archives){validateArchive(stage);if(stage.stage>=registry.stage)throw Error('The current stage must come after every archived stage.');for(const row of stage.files)add(row.path);}
+ const gone=new Map(),goneHash=new Map();
+ for(const stage of archives){validateArchive(stage);if(stage.stage>=registry.stage)throw Error('The current stage must come after every archived stage.');for(const row of stage.files){if(row.state==='deleted'){gone.set(row.path,stage.stage);goneHash.set(row.sha256,row.path);}else add(row.path);}}
+ for(const file of discovered)if(gone.has(file))throw Error('Test '+file+' was finished in stage '+gone.get(file)+' and deleted. Finished tests are never run again; write a new test for new behaviour in the current stage.');
  for(const pair of registry.pairs){
   if(typeof pair.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pair.id)||pair.id.length>70||ids.has(pair.id))throw Error('Use unique stable pair identifiers.');ids.add(pair.id);
   if(!['active','completed'].includes(pair.status)||typeof pair.purpose!=='string'||!pair.purpose.trim())throw Error('A pair needs a purpose and active/completed state.');
@@ -38,8 +41,10 @@ function readArchives(root){
  return fs.readdirSync(dir).filter(n=>/^stage-\d+\.json$/.test(n)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6))).map(n=>JSON.parse(readRegular(root,ARCHIVE_DIR+'/'+n)));
 }
 function loadTestPlan(root){
- root=path.resolve(root);const archives=readArchives(root),registry=JSON.parse(readRegular(root,REGISTRY)),plan=validateInventory(archives,registry,discoverTests(root));
- for(const stage of archives)for(const row of stage.files)if(digest(readRegular(root,row.path))!==row.sha256)throw Error('Archived test changed: '+row.path+' (stage '+stage.stage+'). Archived tests are records; put new behavior in a current-stage pair, or record an explicit revision in the stage ledger.');
+ root=path.resolve(root);const archives=readArchives(root),registry=JSON.parse(readRegular(root,REGISTRY)),discovered=discoverTests(root),plan=validateInventory(archives,registry,discovered);
+ const deletedHashes=new Map(archives.flatMap(s=>s.files.filter(f=>f.state==='deleted').map(f=>[f.sha256,f.path])));
+ for(const file of discovered){const h=digest(readRegular(root,file));if(deletedHashes.has(h))throw Error('Test '+file+' is a copy of '+deletedHashes.get(h)+', which was finished and deleted. Finished tests are never run again.');}
+ for(const stage of archives)for(const row of stage.files)if(row.state!=='deleted'&&digest(readRegular(root,row.path))!==row.sha256)throw Error('Archived test changed: '+row.path+' (stage '+stage.stage+'). Archived tests are records; put new behavior in a current-stage pair, or record an explicit revision in the stage ledger.');
  for(const pair of plan.pairs)if(pair.status==='completed'){
   const receipt=JSON.parse(readRegular(root,pair.receipt));if(receipt.pairId!==pair.id||receipt.status!=='completed'||!resultIsCompleted(receipt.result)||!Array.isArray(receipt.testFiles)||receipt.testFiles.length!==2)throw Error('Invalid completed-pair evidence: '+pair.id);
   for(const row of pair.tests){const saved=receipt.testFiles.find(f=>f.path===row.path);if(!saved||digest(readRegular(root,row.path))!==saved.sha256)throw Error('Completed pair changed: '+pair.id+'. Create a new pair for new behavior.');}

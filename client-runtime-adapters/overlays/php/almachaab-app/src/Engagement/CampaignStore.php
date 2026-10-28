@@ -122,6 +122,7 @@ final class CampaignStore
             Db::exec('INSERT INTO eng_campaign_sends (campaign_id, contact_id, tenant_id, email_hash, state, detail, at) VALUES (?,?,?,?,?,?,?) ON CONFLICT DO NOTHING',
                 [$id, $contactId, $this->tenant(), Campaigns::emailHash((string) $p['emailNorm']), $ok ? 'sent' : (($result['state'] ?? 'failed') === 'uncertain' ? 'uncertain' : 'failed'), $ok ? ($result['receipt'] ?? null) : mb_substr((string) ($result['error'] ?? ''), 0, 200), $in['now']]);
             if ($ok) $sent++; else $failed++;
+            if (!$ok && !empty($result['permanent'])) $this->suppress((string) $p['emailNorm'], 'bounce', 'campaign:' . $id, $in['now']);
         }
         $remaining = count(Campaigns::audience($this->audienceRows($in['stats'], $in['thresholds'], $in['now']), $c['audience'], $this->sentTo($id))['eligible']);
         if ($remaining === 0) Db::exec("UPDATE eng_campaigns SET state = 'sent', finished_at = ? WHERE id = ? AND state = 'sending'", [$in['now'], $id]);

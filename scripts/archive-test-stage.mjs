@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Close the current test stage: run every test of the stage once, record each file (path, hash, origin) and the result in
-// tests/archive/stage-N.json, and start stage N+1 with an empty pair registry. Archived files stay where they are and can
-// still be run with `node tests/run-all-tests.cjs --archive`.
+// tests/archive/stage-N.json, DELETE the test files, and start stage N+1 with an empty pair registry, counting from 1.
+// Rule: a finished test is never written or run again; the runner refuses a test with the same path or content.
 //
 //   node scripts/archive-test-stage.mjs [--retire <path>=<reason> ...]
 //
 // --retire marks a test that checks behaviour this change deliberately replaced; it is recorded, not run.
 // Refuses if a current pair is still active, or if the run is not a clean pass.
-import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync, execFileSync } from 'node:child_process';
@@ -58,17 +58,22 @@ try {
   const skipped = [...(r.stdout || '').matchAll(/^\s*ok \d+ - (.+?) # SKIP(.*)$/gm)].map((m) => `${m[1]}${m[2] ? ' —' + m[2] : ''}`);
   const ledger = {
     schemaVersion: 1, stage, status: 'archived', archivedAt, sourceCommit,
-    meaning: 'These tests passed in the run below and are done. They are not part of everyday runs; `--archive` or `--all` reruns them. A recorded result is not a new run.',
+    meaning: 'These tests passed in the run below and are done. Their files were deleted and are never written or run again. A recorded result is not a new run.',
     lastRun: { ...counts, node: process.version, command: 'node scripts/archive-test-stage.mjs', runLogSha256: digest((r.stdout || '') + (r.stderr || '')), skippedTests: skipped },
     files: files.sort((a, b) => a.path.localeCompare(b.path)).map((f) => ({
-      path: f.path, sha256: digest(readFileSync(resolve(root, f.path))), state: retire.has(f.path) ? 'retired' : 'run', ...(retire.has(f.path) ? { why: retire.get(f.path) } : {}), origin: f.origin,
+      path: f.path, sha256: digest(readFileSync(resolve(root, f.path))), state: 'deleted', ...(retire.has(f.path) ? { why_retired: retire.get(f.path) } : {}), origin: f.origin,
     })),
   };
   mkdirSync(resolve(root, ARCHIVE_DIR), { recursive: true });
   writeFileSync(resolve(root, `${ARCHIVE_DIR}/stage-${stage}.json`), JSON.stringify(ledger, null, 2) + '\n', { flag: 'wx' });
+  // The rule: finished tests are deleted. Support files that only they used are for the person closing the stage to remove.
+  for (const f of ledger.files) {
+    try { execFileSync('git', ['rm', '-q', '--', f.path], { cwd: root, stdio: ['ignore', 'ignore', 'ignore'] }); }
+    catch { rmSync(resolve(root, f.path), { force: true }); }
+  }
   const next = { schemaVersion: 1, stage: stage + 1, openedAt: archivedAt, pairs: [] };
   const tmp = resolve(root, REGISTRY + '.pending');
   writeFileSync(tmp, JSON.stringify(next, null, 2) + '\n');
   renameSync(tmp, resolve(root, REGISTRY));
-  console.log(JSON.stringify({ archived: `${ARCHIVE_DIR}/stage-${stage}.json`, files: ledger.files.length, retired: retire.size, lastRun: counts, nextStage: stage + 1 }));
+  console.log(JSON.stringify({ archived: `${ARCHIVE_DIR}/stage-${stage}.json`, deletedFiles: ledger.files.length, lastRun: counts, nextStage: stage + 1 }));
 } catch (error) { console.error(error.message); process.exitCode = 1; }

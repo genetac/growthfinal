@@ -212,11 +212,41 @@ ok('win-back: push consent is checked when the campaign runs');
   const c2 = campaigns.create({ subject: 'Žiemos meniu', body: 'Turime naujų patiekalų žiemai.', audience: 'all', by: 'staff1', now: new Date().toISOString() });
   const dry2 = campaigns.dryRun(c2.id, { stats: await mk.contactStats(), thresholds: blueprintFor('restaurant').segments, now: new Date().toISOString() });
   assert.equal(dry2.count, dry.count - 1, 'after unsubscribing, Jonas is left out');
+  // mail services set up by hand: presets, encrypted keys, test message, separate newsletter service, hard bounces
+  const ms = await import('./src/lib/mail-services');
+  await assert.rejects(ms.saveMailService('main', { preset: 'brevo', user: 'me@x.lt', enabled: true }, 'staff1', 'staff'), /savininkas/);
+  await assert.rejects(ms.saveMailService('main', { preset: 'custom', host: 'mail.client.example', port: 25, user: 'x', pass: 'p', enabled: true }, 'owner', 'owner'), /25 prievadas/);
+  const v = await ms.saveMailService('main', { preset: 'brevo', user: 'login@smtp-brevo.com', pass: 'xsmtpsib-secret-key', from: 'news@client.example', fromName: 'Alma Chaab', enabled: true }, 'owner', 'owner');
+  assert.deepEqual([v.main.preset, v.main.host, v.main.port, v.main.passwordSet], ['brevo', 'smtp-relay.brevo.com', 587, true]);
+  assert.ok(!JSON.stringify(v).includes('xsmtpsib-secret-key'), 'the key is never sent back');
+  const raw = JSON.parse((sql.prepare("SELECT value FROM \"Setting\" WHERE key = 'email'").get() as { value: string }).value);
+  assert.notEqual(raw.pass, 'xsmtpsib-secret-key', 'the key is stored encrypted');
+  await ms.saveMailService('main', { preset: 'brevo', user: 'login@smtp-brevo.com', pass: '', from: 'news@client.example', enabled: true }, 'owner', 'owner');
+  assert.equal((await ms.smtpFor('main'))!.pass, 'xsmtpsib-secret-key', 'an empty password keeps the saved one');
+  const recorded: { host: string; to: string; headers: Record<string, string> }[] = [];
+  ms.setMailTransportForTests(async (cfg, m) => { recorded.push({ host: cfg.host, to: m.to, headers: m.headers }); return m.to === 'bounce@example.lt' ? { ok: false, state: 'failed', error: '550 5.1.1 mailbox unavailable' } : { ok: true, receipt: 'r' }; });
+  assert.equal((await ms.testMailService('main', 'owner@client.example', 'owner', 'owner')).ok, true);
+  assert.equal(recorded[0].host, 'smtp-relay.brevo.com');
+  await ms.saveMailService('newsletter', { useMain: false, preset: 'postmark', user: 'tok', pass: 'tok', from: 'news@client.example', enabled: true }, 'owner', 'owner');
+  mk.setMarketingTransport(null);
+  user('u9', 'bounce@example.lt', 'Bounce');
+  const c9 = await loyalty.contactForUser('u9');
+  contacts.recordConsent(c9.id, 'marketing_email', 'granted', { version: 'v', source: 'staff:owner', at: new Date().toISOString() });
+  const c3 = campaigns.create({ subject: 'Pavasario meniu', body: 'Turime naujų patiekalų pavasariui.', audience: 'all', by: 'staff1', now: new Date().toISOString() });
+  campaigns.dryRun(c3.id, { stats: await mk.contactStats(), thresholds: blueprintFor('restaurant').segments, now: new Date().toISOString() });
+  assert.equal(campaigns.approve(c3.id, { by: 'staff2', role: 'staff', mode: 'team', now: new Date().toISOString() }).ok, true);
+  recorded.length = 0;
+  await mk.sendCampaignBatch(c3.id);
+  const b = recorded.find((r) => r.to === 'bounce@example.lt')!;
+  assert.deepEqual([b.host, b.headers['X-PM-Message-Stream']], ['smtp.postmarkapp.com', 'broadcast'], 'newsletters go through their own service on the broadcast stream');
+  assert.ok(campaigns.suppressedAt('bounce@example.lt'), 'a hard bounce blocks the address');
+  ms.setMailTransportForTests(null);
   await mk.setMarketingSettings({ enabled: false }, 'owner', 'owner');
   await assert.rejects(mk.sendCampaignBatch(c2.id), /išjungti/);
   assert.deepEqual(await mk.sendDueCampaigns(), { enabled: false, campaigns: [] });
   mk.setMarketingTransport(null);
   ok('marketing e-mail: owner switches it on; first campaign needs the owner; text body; one-click unsubscribe is honoured; nothing goes out while off');
+  ok('mail services: owner only; presets fill the connection; keys encrypted and never shown; test message; separate newsletter service; hard bounces blocked');
 }
 
 

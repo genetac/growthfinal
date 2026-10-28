@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-use Alma\{Config, Db, Json, MarketingEmail, Settings, Smtp};
+use Alma\{Config, Db, Json, MailServices, MarketingEmail, Settings, Smtp};
 use Alma\Engagement\{Campaigns, Runtime, Units};
 
 define('ALMA_APP_DIR', __DIR__ . '/almachaab-app');
@@ -100,6 +100,45 @@ check($campaigns->suppressedAt('cecilija@example.lt') !== null, 'address suppres
 $c2 = $campaigns->create(['subject' => 'Žiemos meniu', 'body' => 'Turime naujų patiekalų žiemai.', 'audience' => 'all', 'by' => 'staff1', 'now' => Units::now()]);
 same($campaigns->dryRun($c2['id'], MarketingEmail::contactStats(), Runtime::segmentThresholds(), Units::now())['count'], 1, 'only Ana now');
 $checks[] = 'unsubscribe: signed one-click link withdraws and suppresses; forged links do nothing; repeat is safe';
+
+// ---- mail services set up by hand: presets, encrypted keys, test message, separate newsletter service ----------------
+throws(fn() => MailServices::save('main', ['preset' => 'brevo', 'user' => 'me@client.example', 'enabled' => true], 'staff1', 'staff'), '/savininkas/', 'staff cannot change the mail service');
+throws(fn() => MailServices::save('main', ['preset' => 'custom', 'host' => 'not a host', 'user' => 'x', 'pass' => 'p', 'enabled' => true], 'owner', 'owner'), '/SMTP serverio/', 'a bad host is refused');
+throws(fn() => MailServices::save('main', ['preset' => 'custom', 'host' => 'mail.client.example', 'port' => 25, 'user' => 'x', 'pass' => 'p', 'enabled' => true], 'owner', 'owner'), '/25 prievadas/', 'plain port 25 is refused');
+$v = MailServices::save('main', ['preset' => 'brevo', 'user' => 'login@smtp-brevo.com', 'pass' => 'xsmtpsib-secret-key', 'from' => 'news@client.example', 'fromName' => 'Alma Chaab', 'enabled' => true], 'owner', 'owner');
+same([$v['main']['preset'], $v['main']['host'], $v['main']['port'], $v['main']['secure'], $v['main']['passwordSet']], ['brevo', 'smtp-relay.brevo.com', 587, false, true], 'Brevo preset fills the connection');
+check(!str_contains(json_encode($v), 'xsmtpsib-secret-key'), 'the key is never sent back');
+check(str_starts_with((string) Json::obj(Json::decode((string) Db::value("SELECT value FROM Setting WHERE key = 'email'")))['pass'], 'enc:v1:'), 'the key is stored encrypted');
+$v = MailServices::save('main', ['preset' => 'brevo', 'user' => 'login@smtp-brevo.com', 'pass' => '', 'from' => 'news@client.example', 'enabled' => true], 'owner', 'owner');
+same(MailServices::smtpFor('main')['pass'], 'xsmtpsib-secret-key', 'an empty password keeps the saved one');
+$v = MailServices::save('main', ['preset' => 'ses', 'region' => 'eu-west-1', 'user' => 'AKIASMTPUSER', 'pass' => 'ses-smtp-pass', 'enabled' => true], 'owner', 'owner');
+same($v['main']['host'], 'email-smtp.eu-west-1.amazonaws.com', 'SES region picks the host');
+throws(fn() => MailServices::save('main', ['preset' => 'ses', 'region' => 'mars-1', 'user' => 'u', 'pass' => 'p', 'enabled' => true], 'owner', 'owner'), '/regionas/', 'unknown region refused');
+$tests = [];
+MailServices::$transport = function (array $cfg, array $m) use (&$tests) { $tests[] = ['cfg' => $cfg, 'm' => $m]; return ['ok' => true, 'receipt' => 'r']; };
+$t = MailServices::test('main', 'owner@client.example', 'owner', 'owner');
+same([$t['ok'], $tests[0]['cfg']['host'], $tests[0]['m']['to']], [true, 'email-smtp.eu-west-1.amazonaws.com', 'owner@client.example'], 'a test message goes through the saved service');
+same(MailServices::view()['lastTest']['ok'], true, 'the last test is shown in the panel');
+// a separate newsletter service on Postmark: newsletters go through it with the broadcast stream header
+MailServices::save('newsletter', ['useMain' => false, 'preset' => 'postmark', 'user' => 'server-token', 'pass' => 'server-token', 'from' => 'news@client.example', 'fromName' => 'Alma Chaab', 'enabled' => true], 'owner', 'owner');
+same(MailServices::smtpFor('newsletter')['host'], 'smtp.postmarkapp.com', 'newsletters use their own service');
+same(MailServices::smtpFor('main')['host'], 'email-smtp.eu-west-1.amazonaws.com', 'order e-mails keep the main service');
+MarketingEmail::$transport = null;
+MarketingEmail::setSettings(['enabled' => true, 'perRun' => 50, 'perDay' => 100], 'owner', 'owner');
+$contacts->recordConsent($id('o2'), 'marketing_email', 'granted', ['version' => 'v2', 'source' => 'member-page', 'at' => Units::now()]);
+$c3 = $campaigns->create(['subject' => 'Pavasario meniu', 'body' => 'Turime naujų patiekalų pavasariui.', 'audience' => 'all', 'by' => 'staff1', 'now' => Units::now()]);
+$campaigns->dryRun($c3['id'], MarketingEmail::contactStats(), Runtime::segmentThresholds(), Units::now());
+$campaigns->approve($c3['id'], ['by' => 'staff2', 'role' => 'staff', 'mode' => 'team', 'now' => Units::now()]);
+$tests = [];
+MailServices::$transport = function (array $cfg, array $m) use (&$tests) { $tests[] = ['cfg' => $cfg, 'm' => $m]; return $m['to'] === 'benas@example.lt' ? ['ok' => false, 'state' => 'failed', 'error' => 'Recipient refused: SMTP did not accept delivery (550)', 'permanent' => true] : ['ok' => true, 'receipt' => 'r']; };
+MarketingEmail::sendBatch($c3['id']);
+same(count($tests), 2, 'Ana and Benas (who agreed again) are mailed');
+check($campaigns->suppressedAt('ana@example.lt') === null, 'a delivered address is not blocked');
+same([$tests[0]['cfg']['host'], $tests[0]['m']['headers']['X-PM-Message-Stream'] ?? null], ['smtp.postmarkapp.com', 'broadcast'], 'through the newsletter service, on the broadcast stream');
+check(isset($tests[0]['m']['headers']['List-Unsubscribe']), 'unsubscribe header kept');
+check($campaigns->suppressedAt('benas@example.lt') !== null, 'a hard bounce blocks the address');
+MailServices::$transport = null;
+$checks[] = 'mail services: owner only; presets fill the connection; keys encrypted and never shown; test message; separate newsletter service; hard bounces blocked';
 
 // ---- erasure, switching off -----------------------------------------------------------------------------------------
 $contacts->erase($id('o1'), ['now' => Units::now(), 'actor' => 'member']);

@@ -9,9 +9,8 @@
 //
 // It is a DERIVED artifact, never a second editable source: the canonical
 // extension source stays at the unified root, and
-// tests/scout-standalone-extension-sync.test.mjs fails the regression suite
-// whenever this copy drifts from the canonical root (any extension change
-// requires `npm run scout:sync` before commit).
+// any extension change requires `npm run scout:sync` before commit (the drift
+// test that enforced this was finished and deleted in test stage 1).
 
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, readdirSync, rmSync, statSync } from 'node:fs';

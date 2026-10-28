@@ -4,7 +4,7 @@
   "status": "archived",
   "archivedAt": "2026-10-28T11:55:03.401Z",
   "sourceCommit": "a8fff76a0bb762b0e176ff2108db71c4d10327a0",
-  "meaning": "These tests passed in the run below and are done. They are not part of everyday runs; `--archive` or `--all` reruns them. A recorded result is not a new run.",
+  "meaning": "Record of finished tests. The files were deleted on 28 October 2026 at the owner’s request; path, hash, origin and the last passing run are kept here as proof of what was tested.",
   "lastRun": {
     "total": 883,
     "passed": 881,
@@ -23,7 +23,7 @@
     {
       "path": "tests/active-scan-card-v11.test.js",
       "sha256": "7cb5725447d9286a294c82e7ace41c610b3015f62f1356631d8b1f87cb8f69a4",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -32,7 +32,7 @@
     {
       "path": "tests/agency-attention-queue-v9580.test.mjs",
       "sha256": "957cf3600f89dbf5d728c557c3951a7f1310df93e746c1458dbba7f706cba1e9",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -41,7 +41,7 @@
     {
       "path": "tests/agency-god-mode-v9400.test.mjs",
       "sha256": "394decc163b41d2f4120bd41ed445ad6cbb58957365001f93abffb3999d95320",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -50,7 +50,7 @@
     {
       "path": "tests/agency-order-qualification-v9420.test.mjs",
       "sha256": "75ec6226119a428fd33afa7ad2ed588a6a0ab7428668025bd0512eecce6f5990",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -59,7 +59,7 @@
     {
       "path": "tests/agency-sales-pipeline-v9410.test.mjs",
       "sha256": "ef6c62667d4d3d806ed6045072f43a2f7e1bc4fc96ceed37aec6dd5405de97cf",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -68,7 +68,7 @@
     {
       "path": "tests/ai-connection-bootstrap-v401.test.mjs",
       "sha256": "6331d869850c1a0de8810ba6f356a67582815ddb660a4009e81612fb6ad744d8",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -77,7 +77,7 @@
     {
       "path": "tests/ai-connection-repair.test.js",
       "sha256": "ec4e607d1b851e4b232cb71c5339b2b2d1ea69b00619aabc82b4d7a192a867ee",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -86,7 +86,7 @@
     {
       "path": "tests/ai-connection-verification-state.static.test.js",
       "sha256": "c8c08f96ac9379b43cfcbd7067cedf179815ec55ae552331af92cf884f0ccee2",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -95,7 +95,7 @@
     {
       "path": "tests/ai-connection-verification-state.test.js",
       "sha256": "7afd1302f0f24f7f633f3f124a962d707ce74fc8241aea3fcbc011d1e0d827b6",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -104,7 +104,7 @@
     {
       "path": "tests/ai-review-audit.test.mjs",
       "sha256": "a4f3c2809e38af8596f47064a45f74a04fed365aa41e0f284f781b61aa17b673",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -113,7 +113,7 @@
     {
       "path": "tests/ai-review-workspace-isolation.test.mjs",
       "sha256": "ce4334b4774c73b1e53128e21e9c6da50df2ebe4c6a25bd82fece7e1e1b0e442",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -122,7 +122,7 @@
     {
       "path": "tests/ai-route-required.test.mjs",
       "sha256": "591afbd9aab0437bd243381ba66dfaf1ed0485c2aead0f437e9bd6ace5d6d3a3",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -131,7 +131,7 @@
     {
       "path": "tests/ai-strategy-boundary-v928.test.mjs",
       "sha256": "1b5310a7f0d9de810956c00b061c914544050d5d8d73b2043ad53f1dd7c6fa40",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -140,7 +140,7 @@
     {
       "path": "tests/ai-task-router-v056.test.mjs",
       "sha256": "50cf68e5b698cfb272a319cb8cc1fd8e0fe769d25eb699e63c1f5c267142680a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -149,7 +149,7 @@
     {
       "path": "tests/alma-kit-capabilities.test.mjs",
       "sha256": "4bd45043d5c95858cc81c2dbe4ca9af77a8d63addb2f5171e6cac04c55ac6216",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -158,7 +158,7 @@
     {
       "path": "tests/api-accuracy-notice-v11.test.js",
       "sha256": "92749b153a679e283a7a4770c4f7e3f38a4b03529e35f9e5e5e77a11a80f4f95",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -167,7 +167,7 @@
     {
       "path": "tests/api-free-rekvizitai-main-scan-v9167.test.js",
       "sha256": "146b2ab5c670b4fbb8ef899cea4237353cc085510f4c89d65b02ad2134d032b5",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -176,7 +176,7 @@
     {
       "path": "tests/api-liveness-persistence.test.js",
       "sha256": "17794225b84e7f680a987ddf41e363a9dc619d3629bfb35227ae3b0734d062b0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -185,7 +185,7 @@
     {
       "path": "tests/api-liveness-storage.behavior.test.js",
       "sha256": "8d7749b17764a524aef9b4a1e13592698ea408572b0d25409dbf49f1b54a88e9",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -194,7 +194,7 @@
     {
       "path": "tests/api-truth-and-sticky-nav.test.js",
       "sha256": "34d199209ce80c1ad06b78f98cfe8c930e64efead49c65c532b40667a3755cb9",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -203,7 +203,7 @@
     {
       "path": "tests/arch001-dispatch-ai-queue-behavior.test.js",
       "sha256": "1d06c5092e2d113dd1c9ea4f01f1e2a790a3217258313dce7c15eabf66c43690",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -212,7 +212,7 @@
     {
       "path": "tests/arch001-enqueue-ai-job-behavior.test.js",
       "sha256": "1d224371588f7ede8f93a575767f13963136f82bfc98c274fd21b4c00955d28c",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -221,7 +221,7 @@
     {
       "path": "tests/arch001-execute-ai-job-behavior.test.js",
       "sha256": "44c6a16be5df1464fd01d59ecfd1ea3ab456f77b3a44aaecd84d9bdcd1db6772",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -230,7 +230,7 @@
     {
       "path": "tests/arch001-initialize-behavior.test.js",
       "sha256": "7c1985d20362ab83f3ac5e873bd67369e6f1240a59ba1bf12361ab2558acd99a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -239,7 +239,7 @@
     {
       "path": "tests/arch001-save-state-behavior.test.js",
       "sha256": "8ed47b2f4249b13115e576af6d6df17285f7c59eaf29fb61e1abe85259faa4c0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -248,7 +248,7 @@
     {
       "path": "tests/artifact-view-csp.test.cjs",
       "sha256": "372f523ab249f5d738378e26f30665bcb684dcf613a81c41e3e014640fd02753",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -257,7 +257,7 @@
     {
       "path": "tests/artifact-view.test.cjs",
       "sha256": "f5aa258f6c00df8794447f6af32167c4f9082b53ed21a8a2a8be50ec2a7fc2ad",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -266,7 +266,7 @@
     {
       "path": "tests/audit-logger-redaction.test.mjs",
       "sha256": "7690e789fb8ecd72bf6b46de582151b9e0cac4093e2a80c7a195e7afc774ca46",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -275,7 +275,7 @@
     {
       "path": "tests/audit-recovery-security.test.mjs",
       "sha256": "9db4601053318bb796f583c2c8ba1de847e914264bffd97a61a1f37e956ee263",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -284,7 +284,7 @@
     {
       "path": "tests/authority-operations.test.mjs",
       "sha256": "de49724674e1dcbdb343e05c60aabad81f02facd93e7ea4392b711cc81523229",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -293,7 +293,7 @@
     {
       "path": "tests/b0-security-hardening-migration.test.mjs",
       "sha256": "1eddd38a825056569fce292911f02644d5b36e519c53f3d8ec8ad042573c0065",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -302,7 +302,7 @@
     {
       "path": "tests/backend-visual-alignment.test.mjs",
       "sha256": "f0f12f1e30361c952532383aba7995a7cd730261ac95e51b2554e2565e89839b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -311,7 +311,7 @@
     {
       "path": "tests/background-b0-mitigations.test.cjs",
       "sha256": "f754beaedf8761602c981d9ac55b3eab6e0bfb143c7d00bf0385fc6f0e5d29a0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -320,7 +320,7 @@
     {
       "path": "tests/blueprint-alignment-layout.test.mjs",
       "sha256": "25090fb8576da79737be52dfb431616d8690d150559efacf14ee36f96a36d4cd",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -329,7 +329,7 @@
     {
       "path": "tests/browser-smoke-skip.test.cjs",
       "sha256": "ad301968bf6a512b76ddb9820dfcdb8962cf7502d59aa7965e38fc8e344cb855",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -338,7 +338,7 @@
     {
       "path": "tests/business-economics-constraints-v926.test.mjs",
       "sha256": "698f9522692bda60bdd6bf1ca986c4fcc1770a8dd798d2440e55e3464f6629c2",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -347,7 +347,7 @@
     {
       "path": "tests/business-identity-gateway-v9160.test.mjs",
       "sha256": "e3939c80d2692f7eada049b09adb3b235af1db6663ddd1796606f1fd327c8c60",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -356,7 +356,7 @@
     {
       "path": "tests/business-link-classification.test.mjs",
       "sha256": "5cfbb6f533bfcdaef17026e6a4ea96282ea40204f63e7d334b46c2b69ab83760",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -365,7 +365,7 @@
     {
       "path": "tests/business-lookup-active-profile-hotfix.test.mjs",
       "sha256": "9882d12a1807d571513a2f09765c3e7e8b128976c5bc0fb19e7bd8ac34b14a66",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -374,7 +374,7 @@
     {
       "path": "tests/business-lookup-v9130.test.js",
       "sha256": "b2e65a0ccc95f32f5aa7f91193564c88a8868b50c0832ae00a2001c79019ee98",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -383,7 +383,7 @@
     {
       "path": "tests/business-lookup.test.mjs",
       "sha256": "0c4a88a87ce23fd96ae80357c0a45abeb5b516cc9ef69f3d2b6aeb624711ca5c",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -392,7 +392,7 @@
     {
       "path": "tests/business-outcome-receipts-v054.test.mjs",
       "sha256": "ed326cab0cbc2ea3ec3b3ffc4824578618f6615b1b47eae172b9b04d6f29fcfd",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -401,7 +401,7 @@
     {
       "path": "tests/campaign-blueprint.test.mjs",
       "sha256": "f7dcb8c3d4529a19c3efdf0bc7769ff30eeabca2fbbc333e4d3b3a5a7770d700",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -410,7 +410,7 @@
     {
       "path": "tests/canonical-action-authority-step3.test.mjs",
       "sha256": "54796ac7c0fff4a0dc6c9d51ae61e238d8ee709818ee60f234591a13572a3844",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -419,7 +419,7 @@
     {
       "path": "tests/canonical-analysis-seo-geo-step4.test.mjs",
       "sha256": "e8ec51fcaffa1f258a257222db11c207e5262b18d3e46667635e1955f3f2e7db",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -428,7 +428,7 @@
     {
       "path": "tests/canonical-convergence-v1.test.mjs",
       "sha256": "4c9556478520fbc6f499443059e3de3eb1f927536818c3f8e73bcfc2b537c121",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -437,7 +437,7 @@
     {
       "path": "tests/canonical-dossier-step2.test.mjs",
       "sha256": "79324e44c36a20fd74a35eeebb0733f4efb990994cb7c06e104d53d3aad84f0e",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -446,7 +446,7 @@
     {
       "path": "tests/canonical-engine-step1.test.mjs",
       "sha256": "a01b015f8486a4c992286f87c12e5cdccc914f3f1911a7745bddbf0b51bdfad0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -455,7 +455,7 @@
     {
       "path": "tests/canonical-evidence-persistence-v921.test.mjs",
       "sha256": "3e0e15bda33244fd0990218147dec3c9793b338ebe8f812194d3f91044c3e9b7",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -464,7 +464,7 @@
     {
       "path": "tests/canonical-master-source-v3030.test.mjs",
       "sha256": "f6028469df5b645a3db729cb29a4c272de628e00c1226e9fb234d5246c6c9434",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -473,7 +473,7 @@
     {
       "path": "tests/canonical-research-facade-v2.test.mjs",
       "sha256": "46aae5926ac786b46b40046eec72b0e92ff8f34a0ea915d273656df40fdb2cf0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -482,7 +482,7 @@
     {
       "path": "tests/canonical-scan-storage.test.mjs",
       "sha256": "bf6a28d2a09a7cd811c526e1bda6b467a08ea58e0a776112bb3a9005a03bb05b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -491,7 +491,7 @@
     {
       "path": "tests/canonical-schema-conformance.test.mjs",
       "sha256": "43cd0d9a174b98f0463b44c1356f63685f6a6ce4c3fbe8e965f99050f0856cda",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -500,7 +500,7 @@
     {
       "path": "tests/client-backbone.test.mjs",
       "sha256": "6e7852d8ca891c9b26c82e325d861d24cc4f2344cfa96de8080be75b3da8fd60",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -509,7 +509,7 @@
     {
       "path": "tests/client-dossier-delivery.test.mjs",
       "sha256": "93b3680e07879039c9816173c308d9bd0a977d19d28884eb1535d986513b2f25",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -518,7 +518,7 @@
     {
       "path": "tests/client-module-guards.test.mjs",
       "sha256": "439ca80f51b32c4bde12e3e7461f3d45a9f77406aef7430ae01f9e54522793d2",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -527,7 +527,7 @@
     {
       "path": "tests/client-plan-experience.test.mjs",
       "sha256": "c6133d527f0f5f088a830c2840fc7c6fc075c562e9cf98ab195c80013e66b0ee",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -536,7 +536,7 @@
     {
       "path": "tests/client-presentation.test.mjs",
       "sha256": "710b1a2fec310e1585a0d2630039fa04c265cf3b84c36853f46a609be46c3cf6",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -545,7 +545,7 @@
     {
       "path": "tests/client-project-api.test.mjs",
       "sha256": "4c99a02e5d6f6c5dc7c2200d7b7eff608047bc933e91468e9b174974a14756d9",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -554,7 +554,7 @@
     {
       "path": "tests/client-project-builder.test.mjs",
       "sha256": "1cdb74341f09c29457fe571c2f3a3611e11991b2549232a616251d6ad8c0c428",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -563,7 +563,7 @@
     {
       "path": "tests/client-runtime-contracts.test.mjs",
       "sha256": "9619d43923da4be06e416d005e3471b069cd00d11bac11129be2b26ba05d7458",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -572,7 +572,7 @@
     {
       "path": "tests/client-runtime-packages.test.mjs",
       "sha256": "35687a4d1bb10684fb9ca750a461240f0a5a60cf9219a4888dce762f15b03c85",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -581,7 +581,7 @@
     {
       "path": "tests/closed-loop-growth-action-v9340.test.mjs",
       "sha256": "7f4e9b12165f270323eb34cb7006c59dd79e1ad8c3b856f3e95dfc8099c023e5",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -590,7 +590,7 @@
     {
       "path": "tests/cloud-setup-helper.test.mjs",
       "sha256": "dff927542211e20ce6417782cd7014ae44035c6815387175f311093f49060349",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -599,7 +599,7 @@
     {
       "path": "tests/cloudflare-native-orchestration-v9360.test.mjs",
       "sha256": "d1b4c4e63aa34e6ead25ddf4a018f99e13332a14dc086f3cd22db0cfabbc6ff1",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -608,7 +608,7 @@
     {
       "path": "tests/collapsible-history-v11.test.js",
       "sha256": "89d9333253f471f6f7e36ec29394068cca1062ab90d2cbb2df92fc587550a9f7",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -617,7 +617,7 @@
     {
       "path": "tests/collector-workspace.test.mjs",
       "sha256": "54bb0491d59048f02fca94f236b794470ac73ad1a9011fe69ba605b00db91a83",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -626,7 +626,7 @@
     {
       "path": "tests/commercial-delivery.test.mjs",
       "sha256": "5b90308d9c493b5c9f5cb2e2939477bef494e980834fc634494afd739a470236",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -635,7 +635,7 @@
     {
       "path": "tests/commercial-unification.test.mjs",
       "sha256": "e805a4ee1e98027f8e2402bd723a47d4685a28ffbf32c888c128574894f24a12",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -644,7 +644,7 @@
     {
       "path": "tests/company-workflow-continue-resume-v9554.test.js",
       "sha256": "a94e799e07720a25949993c23cc07efce7a15915294bf656231a24a0f2ba1a11",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -653,7 +653,7 @@
     {
       "path": "tests/company-workflow-individual-stop-v9552.test.js",
       "sha256": "456478fdc874a775e4c8df34c502879485fe7f63135bcce7a7d5709a3dd224b0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -662,7 +662,7 @@
     {
       "path": "tests/company-workflow-selected-controls-v9553.test.js",
       "sha256": "2fdae0266dd10725365d206113fc7fb9d766ca52203e075f4f0d1badae7463c7",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -671,7 +671,7 @@
     {
       "path": "tests/company-workflow-single-owner-v9593.test.js",
       "sha256": "d3ca5b21b020a4af7b4a3fca3138262e418b7ec2a315173a3be13b236078e13b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -680,7 +680,7 @@
     {
       "path": "tests/company-workflow-stable-navigation-v9556.test.js",
       "sha256": "f108eda02aca9199122ef332bad068c1c3088ac4d750e47e5cb3512f326d5c6c",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -689,7 +689,7 @@
     {
       "path": "tests/connection-center.test.mjs",
       "sha256": "01e4de3d848e6a6545cdb572ac4e8fbe6bb9ea9f41365438976465d9a4490bd0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -698,7 +698,7 @@
     {
       "path": "tests/connector-capability-framework-v929.test.mjs",
       "sha256": "de962bdc33bd8eb896cc89679ca9223648ee503f22578cbcc55cd6eb0fe43524",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -707,7 +707,7 @@
     {
       "path": "tests/content-intelligence/csi01-contracts.test.mjs",
       "sha256": "5bed167eedb145f962830017e96e8970f55ff35cfbffdcdf847ebb12ee0cca8a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -716,7 +716,7 @@
     {
       "path": "tests/content-intelligence/csi02-protected-spans.test.mjs",
       "sha256": "49ca27c8b19efe7a846c3cab85e5e9a0b059cf8533daed461f9b6bf756911656",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -725,7 +725,7 @@
     {
       "path": "tests/content-intelligence/csi03-claim-grounding.test.mjs",
       "sha256": "2715bb8df80e1636f5d9d50ea94637af8571ceae310f468c039061eb8d7f4f23",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -734,7 +734,7 @@
     {
       "path": "tests/content-intelligence/csi04-copy-quality.test.mjs",
       "sha256": "8c876c1dc0574e94465dae13f2834ba0e0af51fc6f8d97c986c856a60826e745",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -743,7 +743,7 @@
     {
       "path": "tests/content-intelligence/csi05-voice-profile.test.mjs",
       "sha256": "19b97f010b831d0ae824da63a201ff633d9faa70d7de6cd5b4145922721603c6",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -752,7 +752,7 @@
     {
       "path": "tests/content-intelligence/csi06-artifact-engine.test.mjs",
       "sha256": "40acc6d1a421192cc231d8fd1c1724073ae51040ad839d38172d9c217a38c081",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -761,7 +761,7 @@
     {
       "path": "tests/content-intelligence/csi07-sales-cold-email.test.mjs",
       "sha256": "0b0d5aabb671c5109af50035876201df0082669d27e4ee91961de73004d7c48a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -770,7 +770,7 @@
     {
       "path": "tests/content-intelligence/csi08-seo-keyword-plan.test.mjs",
       "sha256": "1ebf589fb0f6fbff485650d4446d3c065270d7944c30d932f153948b92f1622d",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -779,7 +779,7 @@
     {
       "path": "tests/content-intelligence/csi09-backlink-authority.test.mjs",
       "sha256": "1807d191983df2a320c2f58acad71fd7b2ea603c3f1540d51fcc8dfe7fbf7434",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -788,7 +788,7 @@
     {
       "path": "tests/content-intelligence/csi10-proposal-client-report.test.mjs",
       "sha256": "3fdbfa2699da4c4e113a851f8dbb27dc1961772a15335ee60086a97ea07972e3",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -797,7 +797,7 @@
     {
       "path": "tests/content-intelligence/csi11-lead-website-mvp.test.mjs",
       "sha256": "a8ede8205ed35ece640e886ff18098d7d53cf20ae4ddb51d013b959aa8f2bce5",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -806,7 +806,7 @@
     {
       "path": "tests/content-intelligence/csi12-agent-tools.test.mjs",
       "sha256": "71edea94a24f564fc8b5a2644269124f529a2b2e7969230e96b6aeb96c5ea5a8",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -815,7 +815,7 @@
     {
       "path": "tests/content-intelligence/csi13-5-live-ai-deepseek.test.mjs",
       "sha256": "db964b26fbe5028551a1b6e8faf1dc7e576909758907ccf8fc17e06d789f9540",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -824,7 +824,7 @@
     {
       "path": "tests/content-intelligence/csi13-commercial-ui.test.mjs",
       "sha256": "ef86349c263c44f68b669bf5791303713aa16b489147efab6c663f2512b0a9e6",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -833,7 +833,7 @@
     {
       "path": "tests/content-intelligence/csi14-outcome-learning.test.mjs",
       "sha256": "11d55f68a686289f6a63de1b29633b184b9cb2217a4217a4b309aa2ea243d92b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -842,7 +842,7 @@
     {
       "path": "tests/content-intelligence/csi15-production-hardening.test.mjs",
       "sha256": "968673e6635132048e6abb3f1ec3b554edf5062c9fe04aa58bf3b2dcb26d1a22",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -851,7 +851,7 @@
     {
       "path": "tests/content-production.test.mjs",
       "sha256": "ae4573a2af19842edca3ba1b4c56c6666fc5e3045325bd7ded874f429a30e4ef",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -860,7 +860,7 @@
     {
       "path": "tests/continuous-autopilot-v9570.test.mjs",
       "sha256": "92541596a5f5e361a7a9d581b2d6e040784992d18c8b5748f812ea75816833ae",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -869,7 +869,7 @@
     {
       "path": "tests/continuous-monitoring-change-detection-v9330.test.mjs",
       "sha256": "9ef26e247ff0ab1774dc79700d0615a92795a2ab1398ddd616aba7eaf3fa84eb",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -878,7 +878,7 @@
     {
       "path": "tests/contracts-doc-sync.test.mjs",
       "sha256": "614afbb0f8be40d3ae29ab65fec3ec3e78ddd7b873b05fd4d56bf3c72f39d5b8",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -887,7 +887,7 @@
     {
       "path": "tests/contracts-types-sync.test.mjs",
       "sha256": "dc05d0c09e5b47bac86d48c3c2b9cb1754635cff9b2460529133eb1fcea24271",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -896,7 +896,7 @@
     {
       "path": "tests/d1-0056-0060-rewrite.test.mjs",
       "sha256": "b1ca6ae979c7c15f609c6bf75e529346d36ab6e8b14e3c7bf99660570830282f",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -905,7 +905,7 @@
     {
       "path": "tests/d1-migration-chain.test.mjs",
       "sha256": "e24e91d962ac8091817c7e4181d653d07cfe0cd3d1aabe33d26ee36fdcb5eeb1",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -914,7 +914,7 @@
     {
       "path": "tests/d1-runtime-bootstrap.test.mjs",
       "sha256": "f99d8b03bf0b027035ca9157c42a2cd8f17d2edc1c8184783f36ec3ece43fae5",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -923,7 +923,7 @@
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
       "sha256": "9195f9a01c4df79f0192a15831c5f376999f4691580fc7c6ce52c5e3570701c6",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -932,7 +932,7 @@
     {
       "path": "tests/deterministic-maps-and-final-review-v9602.test.js",
       "sha256": "1ebb15fe12ec11466adc49448678ba0137d3b140f51fef5c5b038757cd95027a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -941,7 +941,7 @@
     {
       "path": "tests/direct-final-ai-execution-v9597.behavior.test.js",
       "sha256": "f756b9debb824726a15e94dca30666d9788d4234ae5e6d253659e69a9b4302ef",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -950,7 +950,7 @@
     {
       "path": "tests/direct-final-ai-stop-v9599.behavior.test.js",
       "sha256": "3264ad97cdb76a9d880d8ca0d699003bf1a1dbf8cccb4b64df7d9be55bc8d14a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -959,7 +959,7 @@
     {
       "path": "tests/discovery-flow-regression.test.mjs",
       "sha256": "52a76263f91ede1ffdba0d2c3092fa6f97b461788567c5b0d03f8ae12b0a1b6e",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -968,7 +968,7 @@
     {
       "path": "tests/discovery-lookup-gate.test.mjs",
       "sha256": "9f019f9e56f006fea8424f3413a26bcc612481ac0efb4f93b08cac741e1a5252",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -977,7 +977,7 @@
     {
       "path": "tests/docs-drift.test.mjs",
       "sha256": "48e702995f59addff683d263ce8d72307470e08a81cf032fb778fb67d57febc0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -986,7 +986,7 @@
     {
       "path": "tests/dossier-collapsible-readiness-and-report-leads-v9575.test.js",
       "sha256": "c4a2d5cad304bde2035cec239256530607142c3d18aa149f780f2398e33937fa",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -995,7 +995,7 @@
     {
       "path": "tests/dossier-external-research-and-priority-recovery-v9581.test.js",
       "sha256": "40b2700c628ff20b94034813f1f5bd81554843cbf7d2fb0316c34fc917f7e3bb",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1004,7 +1004,7 @@
     {
       "path": "tests/dossier-first-repair-and-report-consolidation-v9578.test.js",
       "sha256": "3e88131b42abdadbb78a543456a46351accdc981067ca322067ead577255c84d",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1013,7 +1013,7 @@
     {
       "path": "tests/dossier-first-scan-actions-v9585.test.js",
       "sha256": "aede1058cb7d3f557380af9c7c6b4dfb64ed518f9af050a507a86d8a8f08b54b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1022,7 +1022,7 @@
     {
       "path": "tests/dossier-priority-and-unified-readiness-v9572.test.js",
       "sha256": "29bb67c8162d105d703d907634f4bd374513a334b8896bade9708367a18b40db",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1031,7 +1031,7 @@
     {
       "path": "tests/dossier-priority-score-and-actions-v9573.test.js",
       "sha256": "97f2f688bd9acb6efeebe33d194752202e2096ba4d67b2ea4c7dada078d710fa",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1040,7 +1040,7 @@
     {
       "path": "tests/dossier-stable-accordion-viewport-v9577.test.js",
       "sha256": "83a5199af92001da829f03f7295aed3e8fe08f5e79fb2eb056a75e593ce024f8",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1049,7 +1049,7 @@
     {
       "path": "tests/dossier-visual-status-and-final-review-collapse-v9583.test.js",
       "sha256": "7be8f0abef115bb3e44fbc6467882fea12447bd23861ef4f26963a5f03353170",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1058,7 +1058,7 @@
     {
       "path": "tests/dossier-workspace-design.test.mjs",
       "sha256": "5c914b93c3345dfd60ee456145cf34a48feaac1694876b03bd12c2b963acf698",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1067,7 +1067,7 @@
     {
       "path": "tests/durable-logged-lead-review-v9600.test.js",
       "sha256": "d3d4a3821f74464572366aaa3d55fe65e0b845d6007ff0a6df99b99bae23590b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1076,7 +1076,7 @@
     {
       "path": "tests/durable-workflow-orchestration-v9310.test.mjs",
       "sha256": "3b9aeb5499d18072c0c73f68a5b6728d75ced34193240d417358d3af9526f8b7",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1085,7 +1085,7 @@
     {
       "path": "tests/economic-opportunity-next-best-action-v943.test.mjs",
       "sha256": "2e5ff740e4bf089ed45ab8558e6e2cc9b41974eac6f6b6839ae9965b25e2b19b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1094,7 +1094,7 @@
     {
       "path": "tests/edge-functions-cors-hardening.test.mjs",
       "sha256": "3a7233a398d3ee1ac42ed46e566ed214f73b0c2723b65a0c13f250a56d5e0169",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1103,7 +1103,7 @@
     {
       "path": "tests/edge-redirect-runtime.test.mjs",
       "sha256": "d08a35e6283d71496f86814ff4c804f4d2b2e0fc2c033f3acb01cbb8b1fbaa1c",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1112,7 +1112,7 @@
     {
       "path": "tests/engine-integrity-runtime.test.mjs",
       "sha256": "6e9037926762e604aeb0445f65e03edb40172a78c5d74141c666293018bdc696",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1121,7 +1121,7 @@
     {
       "path": "tests/engine-trust-repairs.test.mjs",
       "sha256": "afc627767e1f9ae869eccbb55639ae832034db4e3e2e90c71c57f92b544fcf53",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1130,7 +1130,7 @@
     {
       "path": "tests/entity-consistency-canonical-evidence-v925.test.mjs",
       "sha256": "5aa723640722d0226dd3ec6d6e5ac14cf9f168fa6dfb8ea71a840379268d955e",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1139,7 +1139,7 @@
     {
       "path": "tests/event-bus-idempotency.test.mjs",
       "sha256": "be064c9298726fd186b8359d64b30e2a64eb9c8473ee9d21afd45d777137af17",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1148,7 +1148,7 @@
     {
       "path": "tests/event-registry-aliases.test.mjs",
       "sha256": "0691cc4dae749ceaed10d4c856ad750b5379f77ad886a7a8c58e24563823b6ff",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1157,7 +1157,7 @@
     {
       "path": "tests/evidence-claims-bind-ceiling.test.mjs",
       "sha256": "5e408c84caa298a3d583d27e96784c53f82094c8810900497843b4cb76890037",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1166,7 +1166,7 @@
     {
       "path": "tests/evidence-first-crawl-and-registry-v9800.test.js",
       "sha256": "795fb30270e6ebd9a535ec4eca4e94faced2e5263220fc47653d3a69118ac8d5",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1175,7 +1175,7 @@
     {
       "path": "tests/evidence-first-scan.test.mjs",
       "sha256": "b1708b202118a6550221c891b263f790f516694f68accd752a8c96e3a68d6b65",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1184,7 +1184,7 @@
     {
       "path": "tests/exact-clean-name-rekvizitai-v9165.test.js",
       "sha256": "8f28664c15bc9494d1cf708468ae9c1d86a9964db294c02f3a72552dfbdb3bc2",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1193,7 +1193,7 @@
     {
       "path": "tests/experiments-outcome-measurement-v9370.test.mjs",
       "sha256": "f92a35d4aeec4b0b7d147ff7680d41bd235dab9f7d5235adc860dc947b5b6c47",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1202,7 +1202,7 @@
     {
       "path": "tests/extension-context-recovery-v9151.test.js",
       "sha256": "ca28ab24d73114fc3d83ba2b20e752ba0bb04c36a2f482243f3fed949e754a8d",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1211,7 +1211,7 @@
     {
       "path": "tests/fail-closed-auth-f02.test.mjs",
       "sha256": "f38231aa0f08123c36aa866786d666dcfda1e3744248e8424ecb42bd4b5bc4f8",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1220,7 +1220,7 @@
     {
       "path": "tests/final-review-evidence-lock-persistence-v9566.test.js",
       "sha256": "8af1a15fb7bb21fa8a1800435f6348bf903605f8aae0c55fb5cc6cddbf95a2f3",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1229,7 +1229,7 @@
     {
       "path": "tests/final-review-implementation-and-priority-continuity-v9586.test.js",
       "sha256": "5583262290990f5c24092ab1008e7c98b40764dadd3bcc700d73eff2de4c56fc",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1238,7 +1238,7 @@
     {
       "path": "tests/final-review-sequence-v9555.static.test.js",
       "sha256": "afdcc01e298fa99b7adfc802f8fd3d6f01b0f345630a4755e7fe2f32e3da9fa6",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1247,7 +1247,7 @@
     {
       "path": "tests/final-review-single-flight-and-storage-v9660.test.js",
       "sha256": "d19df9aac04e7a8bc66ac4579c90d46e869114bad363d6c1ba36cd0c0b62f586",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1256,7 +1256,7 @@
     {
       "path": "tests/first-analysis-recovery-v1250.test.js",
       "sha256": "c6b2517b8016ed376fb1eff5731b26ea1c69d7e1b93fb273eafa8100ba85f0cf",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1265,7 +1265,7 @@
     {
       "path": "tests/formal-verification-receipts-v9320.test.mjs",
       "sha256": "e31881e2e11edbd493bb380799d32e0d2b7f84c9a7a285a4c7361560e4affd5c",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1274,7 +1274,7 @@
     {
       "path": "tests/google-business-profile-oauth.test.mjs",
       "sha256": "50cb809bbbe9622811002772e391a7e7f5849e135277159b2851dd9eac863abc",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1283,7 +1283,7 @@
     {
       "path": "tests/google-business-profile-operations.test.mjs",
       "sha256": "70f85f4d62c3b703f612dc41d1f51ccc6be77cb3289c254a054f79bbfb8f1f6b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1292,7 +1292,7 @@
     {
       "path": "tests/google-business-profile-performance-v944.test.mjs",
       "sha256": "6b4fcf341ab7038474c786e55088ae9629aa8dedaffb334a4dd2188af8a09d92",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1301,7 +1301,7 @@
     {
       "path": "tests/google-business-profile-review-operations.test.mjs",
       "sha256": "3cc006bb747f890acde6a57bbb6f19275f6e2cc8ca58755fd407a9e0cd24b6fa",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1310,7 +1310,7 @@
     {
       "path": "tests/google-places-scan-status-and-final-reading-v9562.test.js",
       "sha256": "cf7b91123a988a01455d272229345603bea9d35c28da09a881ac12a69e92d06b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1319,7 +1319,7 @@
     {
       "path": "tests/google-places-verified-rating-v9559.test.js",
       "sha256": "35f181c19d6bb6a60ce52b9f3124daf0f11dd918fbb799444cc019bae95f207b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1328,7 +1328,7 @@
     {
       "path": "tests/google-search-console-oauth-v051.test.mjs",
       "sha256": "37777942495b7e2f55803dce454ac3a77e8704c6f9ff666a3d59a6395ce12adb",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1337,7 +1337,7 @@
     {
       "path": "tests/governed-rollback-v9350.test.mjs",
       "sha256": "b2ae827afdcf01d4cda5272edf1c5c8b4c37d09a208cb415b93c3fa33b0d0c23",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1346,7 +1346,7 @@
     {
       "path": "tests/growth-os-guided-delivery.test.mjs",
       "sha256": "168a910378e62e6e09714a03d3ff1fec096643ac758b45a67111fed5fb7a0f4e",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1355,7 +1355,7 @@
     {
       "path": "tests/growth-program-canonical-action-bridge-v160.test.mjs",
       "sha256": "9c628c6c5801e00f02e20bb8210771bfbc89b46c3c744f8e3fe6f3891ec2965a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1364,7 +1364,7 @@
     {
       "path": "tests/growth-program-dynamic-execution-windows-v120.test.mjs",
       "sha256": "d8d4697395e47b9a4a9d56217df8d00667c977f483c0b4eed3f1f9ce65c5856e",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1373,7 +1373,7 @@
     {
       "path": "tests/growth-program-foundation-v110.test.mjs",
       "sha256": "efa2b31a8143bbb2d9cf0ae42109a733609b970c8e4bd9490c378cbc3bc7f17e",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1382,7 +1382,7 @@
     {
       "path": "tests/growth-program-opportunity-bridge-v150.test.mjs",
       "sha256": "4fc40a2513015a04d95f74b87a837fc91c0532cf1bf5106fed3f3deae5c12d37",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1391,7 +1391,7 @@
     {
       "path": "tests/growth-program-persistence-v180.test.mjs",
       "sha256": "b48ddccf10148a507246b9024ad2c2fa06063b376291fdb260fe135db30a5fcb",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1400,7 +1400,7 @@
     {
       "path": "tests/growth-program-source-ingestion-v111.test.mjs",
       "sha256": "8dd0af588459008728ab5c2b0bc0a8360b34c2607e021d1e734d48b33b027ab9",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1409,7 +1409,7 @@
     {
       "path": "tests/growth-program-verification-receipts-v170.test.mjs",
       "sha256": "51a14d92aa003171ffb743c0c1222475e8b7e1ee8984dc48eec13ee0c8f4120d",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1418,7 +1418,7 @@
     {
       "path": "tests/guided-growth-scan-and-launch-v9610.test.js",
       "sha256": "45e6b6e97eece3dcbac529bb97e4c9b6062ea117c70b6c30bfb53545044fe807",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1427,7 +1427,7 @@
     {
       "path": "tests/guided-growth-setup-v10d.test.mjs",
       "sha256": "cb101755c700ee1e9518755d4fbdfca063acde4981846d4ad6bcf69d18f5ecde",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1436,7 +1436,7 @@
     {
       "path": "tests/hosted-mobile-prospect-pipeline-v048.test.mjs",
       "sha256": "26958be286fc5b92ca908636bf707602ae21ecdef52166005e0417ec58f198ac",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1445,7 +1445,7 @@
     {
       "path": "tests/individual-review-v10.test.js",
       "sha256": "a334517c73a4bd58ece4787d5cce5e6b65681d521f472a5d76db0417896dcbd5",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1454,7 +1454,7 @@
     {
       "path": "tests/internal-ai-job-registry-v130.test.mjs",
       "sha256": "ed5c4c888f4623ecdae0dc1f1258b087f7a83cbb12af9a095d9d17e729b2266c",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1463,7 +1463,7 @@
     {
       "path": "tests/internal-ai-job-runner-v140.test.mjs",
       "sha256": "e21ef26b663276a9c022d1c7da70bb37f39a49d008a55a07e470caa747ba8b10",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1472,7 +1472,7 @@
     {
       "path": "tests/internal-ai-job-validation-a06.test.mjs",
       "sha256": "260e0e99800259df009d16df8dd2232cae80c987a391de0bd137acec5599eb1d",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1481,7 +1481,7 @@
     {
       "path": "tests/keyword-research-workspace-v9574.test.js",
       "sha256": "b861a0f1a8b5a8c1dfd53ce6bfa60972d8e689ff82600f3b7c9ef9673d33ec8f",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1490,7 +1490,7 @@
     {
       "path": "tests/keyword-workspace-visibility-and-provider-warning-v9576.test.js",
       "sha256": "0930e4d5dca98fbd12c3b8f2903252c3bbc304508d626c3370df1ff50b1588fb",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1499,7 +1499,7 @@
     {
       "path": "tests/lead-desk-event-emission-full.test.mjs",
       "sha256": "c0b7a46b6f1afffa681e090b89fe993ce65f0c51ceb687f165639e0d814183e5",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1508,7 +1508,7 @@
     {
       "path": "tests/lead-desk-event-emission.test.mjs",
       "sha256": "0d53df4bebe9119a923c112f0dc2a41ec051e744266a9b3a243b8da447ea4704",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1517,7 +1517,7 @@
     {
       "path": "tests/lead-desk-truth-and-optional-measurements-v9567.test.js",
       "sha256": "9a0046df33762c3d8593d7842be064808ba480d027d9371f931b9085f4587f27",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1526,7 +1526,7 @@
     {
       "path": "tests/lemur-action-launcher-v9690.test.js",
       "sha256": "a4d13d28fbf99e17fc11e76a8d03a90bae0d15972c1306c12d0f4b31954b966a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1535,7 +1535,7 @@
     {
       "path": "tests/local-session-worker-startup.test.mjs",
       "sha256": "84bc33cd04e01c4ae20be8c58c6824681587708df09344732066e1c22a8d9f72",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1544,7 +1544,7 @@
     {
       "path": "tests/local-worker-vars.test.mjs",
       "sha256": "67e7a86ef543bbb3c22c4a05c4de94f601fe37e4bcc7f9f18d5fbdebe8b1e886",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1553,7 +1553,7 @@
     {
       "path": "tests/main-ai-connection.test.mjs",
       "sha256": "7d462968b0c1e4a7809e15dfc3c3d6d049a3ce36237d214419c6f548b0a80afd",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1562,7 +1562,7 @@
     {
       "path": "tests/managed-client-launch-v051.test.mjs",
       "sha256": "2684657de0552960c9713953e7815cb857db39e38dde78e6a0b1f4b0e2f7ddf1",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1571,7 +1571,7 @@
     {
       "path": "tests/managed-site-releases.test.mjs",
       "sha256": "f2f7ff913a589dd4567fc780f9f8974a6d734d4f2bd76b42c4f4a826ab0c57fb",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1580,7 +1580,7 @@
     {
       "path": "tests/manifest-least-privilege-sec001.test.mjs",
       "sha256": "2659f80f6af3dcb6a0c0c7a67ba5798b547afeff7d9178aada65af8828c0d409",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1589,7 +1589,7 @@
     {
       "path": "tests/manual-blueprint-control-v10e.test.mjs",
       "sha256": "ae187939d4fe9ebee8a6017b8dd0b4ce1dda3fb2c972781d142439a5a2eb22ad",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1598,7 +1598,7 @@
     {
       "path": "tests/manual-final-review-recovery-v9560.test.js",
       "sha256": "a7f83d03e075e894c44206be15f188d7c5a35dd0a1139737a3cdab55be4caa19",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1607,7 +1607,7 @@
     {
       "path": "tests/manual-review-and-no-website-order-v9650.test.js",
       "sha256": "3ccef1b133eefca3a404d99b3e1e3626ebffce7e4f9dad107bf40b8263b1331b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1616,7 +1616,7 @@
     {
       "path": "tests/manual-review-lead-order.test.mjs",
       "sha256": "e86934382657cf63a8b349fe150d82db01074e780333602415d35bf7fbcecf73",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1625,7 +1625,7 @@
     {
       "path": "tests/manual-review-workflow-v9551.test.js",
       "sha256": "430705e4d19280c1686641805228f08cb0066f721534d23feb6ebb67c50c7801",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1634,7 +1634,7 @@
     {
       "path": "tests/maps-browser-evidence-persistence-v9175.test.js",
       "sha256": "b7c94f433b97d0a516ee238d36eb6732b7770d78abb2dbee3d9e4117496315de",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1643,7 +1643,7 @@
     {
       "path": "tests/maps-consent-state.test.mjs",
       "sha256": "412be5dacf6cc603e4463cabd6e03f54c280b1016128adbbd8ad222b3852d693",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1652,7 +1652,7 @@
     {
       "path": "tests/maps-evidence-dossier-v9182.test.js",
       "sha256": "650b515625c8baf5811250e87ae4c1c3132e407a141dd6ced02767b2320eb85f",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1661,7 +1661,7 @@
     {
       "path": "tests/maps-hours-address-first-v9171.test.js",
       "sha256": "d7630ecfbbf50a45fa6029564f185c3c7e5938bbbcbeb0e3e16d2d35a8182fc9",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1670,7 +1670,7 @@
     {
       "path": "tests/maps-live-hours-v9183.test.js",
       "sha256": "3619a06d7ddb6635b0d00ae38370f4dd750d6477b0235fa83f5654da5c1f3a57",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1679,7 +1679,7 @@
     {
       "path": "tests/maps-phone-source-exclusion-v9174.test.js",
       "sha256": "71139b18cf2b51d2c0c0306d31d8d2c476769bffdee14d4a5b8be94a724bef77",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1688,7 +1688,7 @@
     {
       "path": "tests/maximize-workspace-v11.test.js",
       "sha256": "a5b38544563b5d2f3d12fa06a39cfab627b5458c66fd78d4bd8cd231c7924a7c",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1697,7 +1697,7 @@
     {
       "path": "tests/measurement-feedback-and-control-routing-v9568.test.js",
       "sha256": "357a59c1e73a7ac469b31ac5761b9f29f1f02c65269a748df9deb8fa19b95ea1",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1706,7 +1706,7 @@
     {
       "path": "tests/memory-contract-conformance.test.mjs",
       "sha256": "f804dd87877993a67af91f5b6e42844ef7d54dd95d7326736da3479bf7764aa2",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1715,7 +1715,7 @@
     {
       "path": "tests/memory-revoke.test.mjs",
       "sha256": "3492d2483c2a5a6f90ac4fd0b210f0fefc2cd78dffa6e52961a2fde828c47e5b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1724,7 +1724,7 @@
     {
       "path": "tests/metric-truth-layer-v9558.test.js",
       "sha256": "3f6ca1f73be15e1d764b8b3367c71a99f0785eb6fb7050940e579c3386a23a8a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1733,7 +1733,7 @@
     {
       "path": "tests/migration-harness.test.mjs",
       "sha256": "f993e2ac217d0a45623150f967e03cb553ac33b96e5ca76bdba5e6a87a42a195",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1742,7 +1742,7 @@
     {
       "path": "tests/missing-pieces-single-pass-v9172.test.js",
       "sha256": "6c3fa2237dc3df2d9317c22352be75b7870b1d8a2fabb5792b58bd43f41891d4",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1751,7 +1751,7 @@
     {
       "path": "tests/mobile-maps-dom-v9680.test.js",
       "sha256": "5899f8daf9bba828272dde730df6ee4e1ba1f44d5a1acce9f7e489f28c068a22",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1760,7 +1760,7 @@
     {
       "path": "tests/mobile-page-zoom-v9140.test.js",
       "sha256": "44cf6b652b3b56edc4680a714680170f255bc979a9681a406e41b6fea8beec4f",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1769,7 +1769,7 @@
     {
       "path": "tests/mobile-proposal-close-v050.test.mjs",
       "sha256": "f7f01020fc0b3ae3f1787caa2a32e0305ba59ffbf187c07fb3c5df347fb9ab77",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1778,7 +1778,7 @@
     {
       "path": "tests/module-audit.test.mjs",
       "sha256": "731f1cbc7ee8beb99e121af3b80c4c8d73c6b8b0b07112fb55a89a0f0a0f6ff3",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1787,7 +1787,7 @@
     {
       "path": "tests/module-presentation.test.mjs",
       "sha256": "9103b52ce3ccdb1ede31aa53a5ed0624125bf57d2a52328d278d3f676763b81f",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1796,7 +1796,7 @@
     {
       "path": "tests/module-refactor.test.mjs",
       "sha256": "59cec7b8e752a480cc2c957181de9d86c12f2bacd03841b4a5b0059aa5bfa4b0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -1805,7 +1805,7 @@
     {
       "path": "tests/pairs/build-plan/behavior.test.mjs",
       "sha256": "068a0ee4df5bed924ccfc153a572b031d0b97c3b1abd2d3e3fd4e25abde24f61",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "build-plan",
@@ -1817,7 +1817,7 @@
     {
       "path": "tests/pairs/build-plan/boundaries.test.mjs",
       "sha256": "179c453897ed620d9dfe2ce0915677230c8b612abcc65ac7168ca521825f4423",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "build-plan",
@@ -1829,7 +1829,7 @@
     {
       "path": "tests/pairs/business-schema/behavior.test.mjs",
       "sha256": "7c4ee34160fd25048c446446b457b0acd3550da5984817764f2d4097ba3a732b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "business-schema",
@@ -1841,7 +1841,7 @@
     {
       "path": "tests/pairs/business-schema/boundaries.test.mjs",
       "sha256": "add83b4ff6dc72211ca098ab201433fc4f84fb2230177e2557b223d4014000ff",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "business-schema",
@@ -1853,7 +1853,7 @@
     {
       "path": "tests/pairs/delivery-language/behavior.test.mjs",
       "sha256": "43b4c17e83abf7aa58387b27d08cf50938d82d17b7151aaa10a2aace8958656a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "delivery-language",
@@ -1865,7 +1865,7 @@
     {
       "path": "tests/pairs/delivery-language/boundaries.test.mjs",
       "sha256": "ae24ae54e84f7ce114d1f19ff26a241d8e0976c3c8f73c1cd47a25874e310af7",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "delivery-language",
@@ -1877,7 +1877,7 @@
     {
       "path": "tests/pairs/engagement-blueprints/behavior.test.mjs",
       "sha256": "4f97c6788160efc3f6fda69a18c806a644bab25bc8ee7254ae77820026cb08e0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "engagement-blueprints",
@@ -1889,7 +1889,7 @@
     {
       "path": "tests/pairs/engagement-blueprints/boundaries.test.mjs",
       "sha256": "9895f89919bd152814352403c26deab97f46e193a9984996d58704e3a07adbf0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "engagement-blueprints",
@@ -1901,7 +1901,7 @@
     {
       "path": "tests/pairs/engagement-ledger/behavior.test.mjs",
       "sha256": "0c53eee863d8f87f1fb9eba85e6b60b2bf4b119c374e50a32503747a8570c924",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "engagement-ledger",
@@ -1913,7 +1913,7 @@
     {
       "path": "tests/pairs/engagement-ledger/boundaries.test.mjs",
       "sha256": "ddcbb55468e76508a1dc2d9d888db1131d7f4930334cd3ae78acfeca86eff916",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "engagement-ledger",
@@ -1925,7 +1925,7 @@
     {
       "path": "tests/pairs/engagement-php/behavior.test.mjs",
       "sha256": "c633ec2cc495dbb008c5541df8be24186bf65b6f2d9b8aded4ad824af56b30b0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "engagement-php",
@@ -1937,7 +1937,7 @@
     {
       "path": "tests/pairs/engagement-php/boundaries.test.mjs",
       "sha256": "2d8ac201008907fd897ed9e2896abd2a59df63589bc42a9dac3073779ff7578a",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "engagement-php",
@@ -1949,7 +1949,7 @@
     {
       "path": "tests/pairs/kit-consent-retention/behavior.test.mjs",
       "sha256": "86f789883e35926f514ab2c1c7e8df558690b49f34297c858aa24a1f09951ed3",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "kit-consent-retention",
@@ -1961,7 +1961,7 @@
     {
       "path": "tests/pairs/kit-consent-retention/boundaries.test.mjs",
       "sha256": "d4af59a70e1a811ea77d7a9fb9035c031ac6c07fa2791c8fca16513069bb34cd",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "kit-consent-retention",
@@ -1973,7 +1973,7 @@
     {
       "path": "tests/pairs/kit-contacts/behavior.test.mjs",
       "sha256": "b87b103d26d74e3fe2c32baa6f50efca8bf6587000fde4eef87d13b75f2ac6ba",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "kit-contacts",
@@ -1985,7 +1985,7 @@
     {
       "path": "tests/pairs/kit-contacts/boundaries.test.mjs",
       "sha256": "cf3c3daba861bfd14b74c79d101b519ad6c96172464b23cd2b9ed92f5034be20",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "kit-contacts",
@@ -1997,7 +1997,7 @@
     {
       "path": "tests/pairs/module-lab/behavior.test.mjs",
       "sha256": "240954c119aa13a0245358290bd5e5cfd43e2fe53178949e5cd1472c304b7ea8",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "module-lab",
@@ -2009,7 +2009,7 @@
     {
       "path": "tests/pairs/module-lab/boundaries.test.mjs",
       "sha256": "c55719d20e0319243f0e621e1ab9385045fe19a2445d93351c077c0191c482f2",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "module-lab",
@@ -2021,7 +2021,7 @@
     {
       "path": "tests/pairs/module-overview/behavior.test.mjs",
       "sha256": "efb388061d5f6fafdc15bc8ec758b7ff78714f49ff1a48ea924f47e65f57ed92",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "module-overview",
@@ -2033,7 +2033,7 @@
     {
       "path": "tests/pairs/module-overview/boundaries.test.mjs",
       "sha256": "a44c133d860e73d855703cace56f9cbab7bdcd09a25b567fb7ef401a32ff9e3e",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "module-overview",
@@ -2045,7 +2045,7 @@
     {
       "path": "tests/pairs/preset-qualification/behavior.test.mjs",
       "sha256": "4293adec4cc50d9b5408a666162cf857998234a93fb4bbca4c69876354ef507d",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "preset-qualification",
@@ -2057,7 +2057,7 @@
     {
       "path": "tests/pairs/preset-qualification/boundaries.test.mjs",
       "sha256": "459124f4ac6e76c365fdb20fac03ca234d344c1bdb8c667825e624308b8793cc",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "preset-qualification",
@@ -2069,7 +2069,7 @@
     {
       "path": "tests/pairs/project-archive/behavior.test.mjs",
       "sha256": "749121eeecb927944af119d92613e1079aa015064387239c988a56d5af6b3a7c",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "project-archive",
@@ -2081,7 +2081,7 @@
     {
       "path": "tests/pairs/project-archive/boundaries.test.mjs",
       "sha256": "6e734d5554d1e6611f573fe3321ee3303855bc177f05e977072f31b442cb7480",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "project-archive",
@@ -2093,7 +2093,7 @@
     {
       "path": "tests/pairs/project-map/behavior.test.mjs",
       "sha256": "3229063271ce122e47cd4169a81c96025ef2673689438b629d88aaa968b67a86",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "project-map",
@@ -2105,7 +2105,7 @@
     {
       "path": "tests/pairs/project-map/boundaries.test.mjs",
       "sha256": "cbbd6a9fdc2f97607b70955cb0559784551fe95e5dec3e57175c6954d43d42e7",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "project-map",
@@ -2117,7 +2117,7 @@
     {
       "path": "tests/pairs/proposal-handoff/behavior.test.mjs",
       "sha256": "91f3a1dd9247be6b33f5e42a303b26ae86d25f426ccca67f80e1cb5cb58e016f",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "proposal-handoff",
@@ -2129,7 +2129,7 @@
     {
       "path": "tests/pairs/proposal-handoff/boundaries.test.mjs",
       "sha256": "d9d87a620f59f194d1a90ea23b49603b3e0c40f439e4e2b9f1651eb14ff5084d",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "proposal-handoff",
@@ -2141,33 +2141,33 @@
     {
       "path": "tests/pairs/test-workflow/behavior.test.cjs",
       "sha256": "5df00a9e473e693fe22f43154cc866f5e108fb726fffe05ea5e8e14ca081fe9f",
-      "state": "retired",
-      "why": "Checks the single-baseline workflow (220 files, 797 passes) that test stages replaced on 28 October 2026.",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "test-workflow",
         "role": "behavior",
         "purpose": "Separate completed regression evidence from new paired work and preserve full-suite release coverage.",
         "receipt": "tests/completed/test-workflow-20261027121415847.json"
-      }
+      },
+      "why_retired": "Checks the single-baseline workflow (220 files, 797 passes) that test stages replaced on 28 October 2026."
     },
     {
       "path": "tests/pairs/test-workflow/boundaries.test.cjs",
       "sha256": "e84a1e13fa5912ad1adcd7c2d1d8e59e9b5ce425fad85bc08780dbfb36cb7111",
-      "state": "retired",
-      "why": "Checks the single-baseline inventory rules that test stages replaced on 28 October 2026.",
+      "state": "deleted",
       "origin": {
         "kind": "pair",
         "pair": "test-workflow",
         "role": "boundaries",
         "purpose": "Separate completed regression evidence from new paired work and preserve full-suite release coverage.",
         "receipt": "tests/completed/test-workflow-20261027121415847.json"
-      }
+      },
+      "why_retired": "Checks the single-baseline inventory rules that test stages replaced on 28 October 2026."
     },
     {
       "path": "tests/project-operations.test.mjs",
       "sha256": "8e4cd3111f0b7b256d5a17f20bc73b85d70d001a395c53c2b97b245e32c788e6",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2176,7 +2176,7 @@
     {
       "path": "tests/provider-budget-reservation.test.mjs",
       "sha256": "446d253fe96266c928cc3db4ea017868fab1853ed57036ce7c0f29a46557b5b0",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2185,7 +2185,7 @@
     {
       "path": "tests/release-identity-v1.test.mjs",
       "sha256": "9831629a52acf3264e3754d02fb688fa69813d542539c9f4b06388443a245df8",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2194,7 +2194,7 @@
     {
       "path": "tests/request-auth-policy.test.mjs",
       "sha256": "41c1498de9c9ac381f3b3c9b7a512cf5edc8df9f2198a6372da59ad0bf985451",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2203,7 +2203,7 @@
     {
       "path": "tests/research-cockpit.test.mjs",
       "sha256": "2220756855b3ace02834e7925f95e88e1189d96735eecab70b44a2bc02fb32d8",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2212,7 +2212,7 @@
     {
       "path": "tests/research-policy-and-intent.test.mjs",
       "sha256": "9cbb8457e8e1744c53b8521b67bc31d99bf580d35f59229a359d63b345d246b3",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2221,7 +2221,7 @@
     {
       "path": "tests/research-request-api.test.mjs",
       "sha256": "dd0fcbe67531c088b6acd52dfe2ef8439b9b6f4f02abd2a2f116442aee87598f",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2230,7 +2230,7 @@
     {
       "path": "tests/research-requests.test.mjs",
       "sha256": "b489f69acb0915c8bd39468894670f6e16342b81f99d19b742ca5bd7eab51dd9",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2239,7 +2239,7 @@
     {
       "path": "tests/scout-standalone-extension-sync.test.mjs",
       "sha256": "db884b54692107936f440b8327b713e3e253544d560f2f40847c492ef834d0db",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2248,7 +2248,7 @@
     {
       "path": "tests/scrapling-security-f06.test.mjs",
       "sha256": "3e3e78142fc71bfd2056747206fd29495845818c11b70ada7c804871dabc05d4",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2257,7 +2257,7 @@
     {
       "path": "tests/service-experience.test.mjs",
       "sha256": "6d6cf576e9e05273a260873673be66e55993fd52bde69e7ce66e7eb5d05e9975",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2266,7 +2266,7 @@
     {
       "path": "tests/solution-catalog.test.mjs",
       "sha256": "64f03697208beceea86138b24b17a5057d3467d31696d1235d17d7a9bb3e3c04",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2275,7 +2275,7 @@
     {
       "path": "tests/standalone-collector.test.mjs",
       "sha256": "7f1ba3f9aa4beb4544c2d5c06ce952eaee95af5482b2fd8f02fd973a1154711b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2284,7 +2284,7 @@
     {
       "path": "tests/standalone-connected-flow.test.mjs",
       "sha256": "77d3c525076bd245d4af3ed21eaa0081af01cdbad6ec46c81f6345648d59516d",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2293,7 +2293,7 @@
     {
       "path": "tests/standalone-discovery.test.mjs",
       "sha256": "2a393e05a0b71d1b1d01898a4306cca575a6cbf81592328324f92b3310564419",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2302,7 +2302,7 @@
     {
       "path": "tests/system-readiness-api.test.mjs",
       "sha256": "b7a4f10d4a2920c3e61ff0cd149e6b4b10cb3294a08e84104ce49d3bf18f7565",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2311,7 +2311,7 @@
     {
       "path": "tests/unified-dossier-api.test.mjs",
       "sha256": "c99b8745c61d0503116d3be804a3e67f4dd795ed020c4227abd49cadb2806cb9",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2320,7 +2320,7 @@
     {
       "path": "tests/welcome-journey.test.mjs",
       "sha256": "7d22b1d4c5108ad31e593a2316cc6d3dad30fc5e301843154b8be0f481100d6f",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2329,7 +2329,7 @@
     {
       "path": "tests/welcome-presentation.test.mjs",
       "sha256": "b3ba2a9ab086c4756b84568c084c0a4704d2b1a1a1fb64a713da848f0854030d",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2338,7 +2338,7 @@
     {
       "path": "tests/worker-request-boundary.test.mjs",
       "sha256": "d1fb87c845d232deae1d3921483e68d83f61ebc7856327b6c272728892c23223",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2347,7 +2347,7 @@
     {
       "path": "tests/workerd-scan-atomicity.test.mjs",
       "sha256": "1c3741801714b81f1968229c938e2097ffdb950d08f65ee85fd7458c4cfd336b",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2356,7 +2356,7 @@
     {
       "path": "tests/workspace-scope-repairs.test.mjs",
       "sha256": "d8f09cc4a0cec3acd66d5183cb9b837439a268dd8e9058b09eefb69291fbc62c",
-      "state": "run",
+      "state": "deleted",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
@@ -2391,5 +2391,10 @@
       "sha256": "4f97c6788160efc3f6fda69a18c806a644bab25bc8ee7254ae77820026cb08e0",
       "reason": "KIT-CRM-2 was built, so its fit for a restaurant is now fits instead of blocked. Nothing else in the test changed."
     }
-  ]
+  ],
+  "deletion": {
+    "date": "2026-10-28",
+    "by": "owner decision",
+    "rule": "These tests passed in lastRun and are done. Their files were deleted and must never be written or run again: the runner refuses any test with the same path or the same content (sha256). New behaviour gets new tests in the current stage."
+  }
 }

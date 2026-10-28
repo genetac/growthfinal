@@ -127,6 +127,28 @@ final class CustomerApi
         Http::ok(['ok' => true, 'forfeited' => $r['forfeited']]);
     }
 
+    /** The member's own newsletter switch. Every change is a new consent record; a newer "yes" lifts an earlier unsubscribe. */
+    public static function newsletterGet(): void
+    {
+        $u = self::user();
+        $c = Loyalty::contactForUser($u['id']);
+        Http::ok(['subscribed' => \Alma\Engagement\Runtime::contacts()->canContact($c['id'], 'marketing_email'), 'email' => $c['emailNorm']]);
+    }
+
+    public static function newsletterPost(): void
+    {
+        $u = self::user();
+        $b = Http::json(true);
+        if (!is_bool($b['subscribe'] ?? null)) throw new HttpError(400, 'subscribe must be true or false');
+        $contacts = \Alma\Engagement\Runtime::contacts();
+        $c = Loyalty::contactForUser($u['id']);
+        if ($b['subscribe'] && !$c['emailNorm']) throw new HttpError(400, 'Paskyroje nėra el. pašto adreso.');
+        if ($contacts->canContact($c['id'], 'marketing_email') !== $b['subscribe']) {
+            $contacts->recordConsent($c['id'], 'marketing_email', $b['subscribe'] ? 'granted' : 'withdrawn', ['version' => 'member-page-v1', 'source' => 'member-page', 'at' => \Alma\Engagement\Units::now()]);
+        }
+        Http::ok(['ok' => true, 'subscribed' => $contacts->canContact($c['id'], 'marketing_email')]);
+    }
+
     public static function redeem(): void
     {
         $u = self::user();
