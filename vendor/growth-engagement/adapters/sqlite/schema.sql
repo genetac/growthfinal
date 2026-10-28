@@ -172,3 +172,80 @@ CREATE TABLE IF NOT EXISTS eng_outbox (
   attempts INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS eng_outbox_pending ON eng_outbox(delivered_at, created_at);
+
+-- ---------------------------------------------------------------------------
+-- Canonical contacts (E1). One row per real person. They live in this file, not in
+-- the kit's Prisma database, for the same reason as the ledger (ADR 014): Prisma's
+-- tooling can drop tables it does not know. The PHP kit uses the same tables in its
+-- single SQLite file.
+
+CREATE TABLE IF NOT EXISTS eng_contacts (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  name TEXT NOT NULL DEFAULT '',
+  email_norm TEXT,
+  phone_norm TEXT,
+  user_id TEXT,                      -- the kit's User id when the person has an account
+  created_from TEXT NOT NULL CHECK (created_from IN ('user','order','staff','import')),
+  created_at TEXT NOT NULL,
+  merged_into TEXT REFERENCES eng_contacts(id),
+  pseudonymized_at TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS eng_contacts_email ON eng_contacts(tenant_id, email_norm) WHERE email_norm IS NOT NULL AND merged_into IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS eng_contacts_user ON eng_contacts(tenant_id, user_id) WHERE user_id IS NOT NULL AND merged_into IS NULL;
+CREATE INDEX IF NOT EXISTS eng_contacts_phone ON eng_contacts(tenant_id, phone_norm);
+
+-- Which kit record belongs to which contact (orders, bookings, check-ins…).
+CREATE TABLE IF NOT EXISTS eng_contact_links (
+  tenant_id TEXT NOT NULL,
+  source_type TEXT NOT NULL,
+  source_id TEXT NOT NULL,
+  contact_id TEXT NOT NULL REFERENCES eng_contacts(id),
+  PRIMARY KEY (tenant_id, source_type, source_id)
+);
+CREATE INDEX IF NOT EXISTS eng_contact_links_contact ON eng_contact_links(contact_id);
+
+-- Matches nobody may decide automatically. A person resolves them in admin.
+CREATE TABLE IF NOT EXISTS eng_contact_review (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  source TEXT NOT NULL,              -- e.g. order:abc
+  candidates TEXT NOT NULL,          -- JSON contact ids
+  reason TEXT NOT NULL,
+  state TEXT NOT NULL CHECK (state IN ('open','linked','dismissed')),
+  resolved_contact_id TEXT, resolved_by TEXT, resolved_at TEXT,
+  created_at TEXT NOT NULL,
+  UNIQUE (tenant_id, source)
+);
+
+CREATE TABLE IF NOT EXISTS eng_consents (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  contact_id TEXT NOT NULL REFERENCES eng_contacts(id),
+  purpose TEXT NOT NULL CHECK (purpose IN ('loyalty','push','marketing_email')),
+  state TEXT NOT NULL CHECK (state IN ('granted','withdrawn')),
+  version TEXT NOT NULL,
+  source TEXT NOT NULL,
+  at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS eng_consents_contact ON eng_consents(contact_id, purpose, at);
+CREATE TRIGGER IF NOT EXISTS eng_consents_no_update BEFORE UPDATE ON eng_consents
+BEGIN SELECT RAISE(ABORT, 'eng_consents is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS eng_consents_no_delete BEFORE DELETE ON eng_consents
+BEGIN SELECT RAISE(ABORT, 'eng_consents is append-only'); END;
+
+-- Audit of every merge. Never edited.
+CREATE TABLE IF NOT EXISTS eng_merges (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  survivor_id TEXT NOT NULL REFERENCES eng_contacts(id),
+  merged_id TEXT NOT NULL REFERENCES eng_contacts(id),
+  plan TEXT NOT NULL,                -- JSON: planMerge steps and what was done
+  approval_id TEXT,
+  by TEXT NOT NULL,
+  at TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS eng_merges_no_update BEFORE UPDATE ON eng_merges
+BEGIN SELECT RAISE(ABORT, 'eng_merges is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS eng_merges_no_delete BEFORE DELETE ON eng_merges
+BEGIN SELECT RAISE(ABORT, 'eng_merges is append-only'); END;

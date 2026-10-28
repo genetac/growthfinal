@@ -14,3 +14,6 @@ export * from './memory.ts';
 export * from './events.ts';
 export * from './retention.ts';
 export * from './liability.ts';
+export * from './contacts.ts';
+export * from './consent.ts';
+export * from './segments.ts';

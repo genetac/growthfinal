@@ -49,8 +49,13 @@ export class SqliteEngagement {
 
   migrate() { this.db.exec(schemaSql()); }
 
-  private tx<T>(fn: () => T): T {
+  private depth = 0;
+
+  /** One BEGIN IMMEDIATE transaction. Calls made inside another transaction join it, so a failure anywhere rolls back everything. */
+  tx<T>(fn: () => T): T {
+    if (this.depth > 0) return fn();
     this.db.exec('BEGIN IMMEDIATE');
+    this.depth = 1;
     try {
       const out = fn();
       this.db.exec('COMMIT');
@@ -58,6 +63,8 @@ export class SqliteEngagement {
     } catch (e) {
       this.db.exec('ROLLBACK');
       throw e;
+    } finally {
+      this.depth = 0;
     }
   }
 
@@ -117,7 +124,7 @@ export class SqliteEngagement {
     });
   }
 
-  private runInside(accountId: string, command: Command, now: string): Decision {
+  runInside(accountId: string, command: Command, now: string): Decision {
     const row = this.db.prepare('SELECT * FROM eng_accounts WHERE id = ? AND tenant_id = ?').get(accountId, this.tenant) as Row | undefined;
     if (!row) throw new Error(`no account ${accountId}`);
     const account = toAccount(row);
@@ -178,7 +185,7 @@ export class SqliteEngagement {
     return r ? this.toApproval(r) : undefined;
   }
 
-  private saveApproval(a: ApprovalRequest, direct = false) {
+  saveApproval(a: ApprovalRequest, direct = false) {
     this.db.prepare(`INSERT INTO eng_approvals (id, tenant_id, subject, account_id, amount, reason, requested_by, requested_at, state, decided_by, decided_at, lapses_at, mode, cool_off_until, needs, grants, direct)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET state = excluded.state, decided_by = excluded.decided_by, decided_at = excluded.decided_at, grants = excluded.grants`)

@@ -1146,6 +1146,510 @@
       }
     }
   ],
+  "identifiers": [
+    {
+      "input": "  Ana.B@Example.COM ",
+      "email": "ana.b@example.com",
+      "phone": null
+    },
+    {
+      "input": "x",
+      "email": null,
+      "phone": null
+    },
+    {
+      "input": "a+b@gmail.com",
+      "email": "a+b@gmail.com",
+      "phone": null
+    },
+    {
+      "input": "861234567",
+      "email": null,
+      "phone": "37061234567"
+    },
+    {
+      "input": "+370 612 34567",
+      "email": null,
+      "phone": "37061234567"
+    },
+    {
+      "input": "0037061234567",
+      "email": null,
+      "phone": "37061234567"
+    },
+    {
+      "input": "61234567",
+      "email": null,
+      "phone": "37061234567"
+    },
+    {
+      "input": "12345",
+      "email": null,
+      "phone": null
+    },
+    {
+      "input": "",
+      "email": null,
+      "phone": null
+    }
+  ],
+  "matching": {
+    "pool": [
+      {
+        "id": "a",
+        "emailNorm": "ana@x.lt",
+        "phoneNorm": "37061111111",
+        "userId": "u1"
+      },
+      {
+        "id": "b",
+        "emailNorm": null,
+        "phoneNorm": "37062222222",
+        "userId": null
+      },
+      {
+        "id": "c",
+        "emailNorm": "carl@x.lt",
+        "phoneNorm": "37063333333",
+        "userId": null
+      },
+      {
+        "id": "d",
+        "emailNorm": "dora@x.lt",
+        "phoneNorm": "37063333333",
+        "userId": null
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "userId": "u1"
+        },
+        "result": {
+          "kind": "match",
+          "contactId": "a",
+          "by": "user"
+        }
+      },
+      {
+        "input": {
+          "email": "ANA@x.lt"
+        },
+        "result": {
+          "kind": "match",
+          "contactId": "a",
+          "by": "email"
+        }
+      },
+      {
+        "input": {
+          "phone": "862222222"
+        },
+        "result": {
+          "kind": "match",
+          "contactId": "b",
+          "by": "phone"
+        }
+      },
+      {
+        "input": {
+          "email": "new@x.lt",
+          "phone": "869999999"
+        },
+        "result": {
+          "kind": "none"
+        }
+      },
+      {
+        "input": {
+          "phone": "863333333"
+        },
+        "result": {
+          "kind": "ambiguous",
+          "contactIds": [
+            "c",
+            "d"
+          ],
+          "reason": "phone_shared"
+        }
+      },
+      {
+        "input": {
+          "email": "other@x.lt",
+          "phone": "861111111"
+        },
+        "result": {
+          "kind": "ambiguous",
+          "contactIds": [
+            "a"
+          ],
+          "reason": "phone_belongs_to_other_email"
+        }
+      },
+      {
+        "input": {
+          "email": "ana@x.lt",
+          "phone": "862222222"
+        },
+        "result": {
+          "kind": "ambiguous",
+          "contactIds": [
+            "a",
+            "b"
+          ],
+          "reason": "email_and_phone_disagree"
+        }
+      },
+      {
+        "input": {
+          "email": "bea@x.lt",
+          "phone": "862222222"
+        },
+        "result": {
+          "kind": "match",
+          "contactId": "b",
+          "by": "phone"
+        }
+      }
+    ]
+  },
+  "backfill": {
+    "input": {
+      "users": [
+        {
+          "id": "u1",
+          "email": "Ana@X.lt",
+          "name": "Ana",
+          "phone": "861111111",
+          "createdAt": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "orders": [
+        {
+          "id": "o1",
+          "customerName": "Ana",
+          "email": "ana@x.lt",
+          "phone": "",
+          "userId": "u1",
+          "createdAt": "2026-01-02T00:00:00Z"
+        },
+        {
+          "id": "o2",
+          "customerName": "Ana (phone)",
+          "email": "",
+          "phone": "+370 611 11111",
+          "createdAt": "2026-01-03T00:00:00Z"
+        },
+        {
+          "id": "o3",
+          "customerName": "Jonas",
+          "email": "",
+          "phone": "868888888",
+          "createdAt": "2026-01-04T00:00:00Z"
+        },
+        {
+          "id": "o4",
+          "customerName": "Jonas",
+          "email": "jonas@x.lt",
+          "phone": "868888888",
+          "createdAt": "2026-01-05T00:00:00Z"
+        },
+        {
+          "id": "o5",
+          "customerName": "Jonas wife",
+          "email": "ruta@x.lt",
+          "phone": "868888888",
+          "createdAt": "2026-01-06T00:00:00Z"
+        },
+        {
+          "id": "o6",
+          "customerName": "Nobody",
+          "email": "",
+          "phone": "",
+          "createdAt": "2026-01-07T00:00:00Z"
+        }
+      ]
+    },
+    "result": {
+      "contacts": [
+        {
+          "ref": "new:1",
+          "name": "Ana",
+          "emailNorm": "ana@x.lt",
+          "phoneNorm": "37061111111",
+          "userId": "u1",
+          "createdFrom": "user",
+          "createdAt": "2026-01-01T00:00:00Z"
+        },
+        {
+          "ref": "new:2",
+          "name": "Jonas",
+          "emailNorm": "jonas@x.lt",
+          "phoneNorm": "37068888888",
+          "userId": null,
+          "createdFrom": "order",
+          "createdAt": "2026-01-04T00:00:00Z"
+        }
+      ],
+      "userLinks": {
+        "u1": "new:1"
+      },
+      "orderLinks": {
+        "o1": "new:1",
+        "o2": "new:1",
+        "o3": "new:2",
+        "o4": "new:2"
+      },
+      "enrich": {},
+      "review": [
+        {
+          "source": "order:o5",
+          "candidates": [
+            "new:2"
+          ],
+          "reason": "phone_belongs_to_other_email"
+        }
+      ],
+      "skipped": [
+        {
+          "source": "order:o6",
+          "reason": "no_identifier"
+        }
+      ]
+    }
+  },
+  "segments": [
+    {
+      "stats": {
+        "count": 1,
+        "lastAt": "2026-05-25T00:00:00Z"
+      },
+      "t": {
+        "regularCount": 5,
+        "atRiskDays": 30,
+        "lapsedDays": 60
+      },
+      "now": "2026-06-01T00:00:00Z",
+      "segment": {
+        "frequency": "new",
+        "recency": "active",
+        "daysSince": 7
+      }
+    },
+    {
+      "stats": {
+        "count": 3,
+        "lastAt": "2026-04-20T00:00:00Z"
+      },
+      "t": {
+        "regularCount": 5,
+        "atRiskDays": 30,
+        "lapsedDays": 60
+      },
+      "now": "2026-06-01T00:00:00Z",
+      "segment": {
+        "frequency": "returning",
+        "recency": "at_risk",
+        "daysSince": 42
+      }
+    },
+    {
+      "stats": {
+        "count": 9,
+        "lastAt": "2026-03-01T00:00:00Z"
+      },
+      "t": {
+        "regularCount": 5,
+        "atRiskDays": 30,
+        "lapsedDays": 60
+      },
+      "now": "2026-06-01T00:00:00Z",
+      "segment": {
+        "frequency": "regular",
+        "recency": "lapsed",
+        "daysSince": 92
+      }
+    },
+    {
+      "stats": {
+        "count": 0,
+        "lastAt": null
+      },
+      "t": {
+        "regularCount": 5,
+        "atRiskDays": 30,
+        "lapsedDays": 60
+      },
+      "now": "2026-06-01T00:00:00Z",
+      "segment": {
+        "frequency": "new",
+        "recency": "lapsed",
+        "daysSince": null
+      }
+    },
+    {
+      "stats": {
+        "count": 3,
+        "lastAt": "2026-04-20T00:00:00Z"
+      },
+      "t": {
+        "regularCount": 2,
+        "atRiskDays": 90,
+        "lapsedDays": 180
+      },
+      "now": "2026-06-01T00:00:00Z",
+      "segment": {
+        "frequency": "regular",
+        "recency": "active",
+        "daysSince": 42
+      }
+    }
+  ],
+  "consent": {
+    "sets": [
+      {
+        "records": [
+          {
+            "contactId": "k",
+            "purpose": "push",
+            "state": "granted",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-01-01T00:00:00Z"
+          },
+          {
+            "contactId": "k",
+            "purpose": "push",
+            "state": "withdrawn",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-02-01T00:00:00Z"
+          },
+          {
+            "contactId": "k",
+            "purpose": "marketing_email",
+            "state": "granted",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-01-01T00:00:00Z"
+          },
+          {
+            "contactId": "k",
+            "purpose": "marketing_email",
+            "state": "withdrawn",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "current": {
+          "push": {
+            "contactId": "k",
+            "purpose": "push",
+            "state": "withdrawn",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-02-01T00:00:00Z"
+          },
+          "marketing_email": {
+            "contactId": "k",
+            "purpose": "marketing_email",
+            "state": "withdrawn",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-01-01T00:00:00Z"
+          }
+        }
+      },
+      {
+        "records": [
+          {
+            "contactId": "k",
+            "purpose": "push",
+            "state": "withdrawn",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-02-01T00:00:00Z"
+          },
+          {
+            "contactId": "k",
+            "purpose": "marketing_email",
+            "state": "granted",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-02-01T00:00:00Z"
+          }
+        ],
+        "current": {
+          "push": {
+            "contactId": "k",
+            "purpose": "push",
+            "state": "withdrawn",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-02-01T00:00:00Z"
+          },
+          "marketing_email": {
+            "contactId": "k",
+            "purpose": "marketing_email",
+            "state": "granted",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-02-01T00:00:00Z"
+          }
+        }
+      },
+      {
+        "records": [
+          {
+            "contactId": "k",
+            "purpose": "push",
+            "state": "granted",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-01-01T00:00:00Z"
+          },
+          {
+            "contactId": "k",
+            "purpose": "loyalty",
+            "state": "granted",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "current": {
+          "push": {
+            "contactId": "k",
+            "purpose": "push",
+            "state": "granted",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-01-01T00:00:00Z"
+          },
+          "loyalty": {
+            "contactId": "k",
+            "purpose": "loyalty",
+            "state": "granted",
+            "version": "v1",
+            "source": "test",
+            "at": "2026-01-01T00:00:00Z"
+          }
+        }
+      }
+    ],
+    "merges": [
+      {
+        "a": 0,
+        "b": 1,
+        "result": {
+          "loyalty": "granted",
+          "push": "withdrawn",
+          "marketing_email": "granted"
+        }
+      }
+    ]
+  },
   "retention": [
     {
       "now": "2026-07-14T00:00:00.000Z",

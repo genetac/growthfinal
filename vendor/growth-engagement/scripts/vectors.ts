@@ -6,7 +6,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
-  MemoryStore, blueprintFor, decide, evaluate, requestApproval, requirementFor, retentionPlan, validateProgram, BUSINESS_TYPES,
+  MemoryStore, backfillContacts, blueprintFor, currentConsent, decide, evaluate, matchContact, mergeConsent, normalizeEmail, normalizePhone, segmentOf, requestApproval, requirementFor, retentionPlan, validateProgram, BUSINESS_TYPES,
   type Activity, type ApprovalRole, type ApprovalSettings, type ApprovalSubject, type Command, type EarnRule, type ProgramPolicy,
 } from '../packages/engagement-core/src/index.ts';
 
@@ -140,6 +140,40 @@ const retentionCases = [
   ] as Parameters<typeof retentionPlan>[0],
 }));
 
+const idPool = [
+  { id: 'a', emailNorm: 'ana@x.lt', phoneNorm: '37061111111', userId: 'u1' },
+  { id: 'b', emailNorm: null, phoneNorm: '37062222222', userId: null },
+  { id: 'c', emailNorm: 'carl@x.lt', phoneNorm: '37063333333', userId: null },
+  { id: 'd', emailNorm: 'dora@x.lt', phoneNorm: '37063333333', userId: null },
+];
+const identifierInputs = ['  Ana.B@Example.COM ', 'x', 'a+b@gmail.com', '861234567', '+370 612 34567', '0037061234567', '61234567', '12345', ''];
+const matchInputs = [{ userId: 'u1' }, { email: 'ANA@x.lt' }, { phone: '862222222' }, { email: 'new@x.lt', phone: '869999999' }, { phone: '863333333' }, { email: 'other@x.lt', phone: '861111111' }, { email: 'ana@x.lt', phone: '862222222' }, { email: 'bea@x.lt', phone: '862222222' }];
+const T1 = '2026-06-01T00:00:00Z';
+const segInputs = [
+  { stats: { count: 1, lastAt: '2026-05-25T00:00:00Z' }, t: { regularCount: 5, atRiskDays: 30, lapsedDays: 60 } },
+  { stats: { count: 3, lastAt: '2026-04-20T00:00:00Z' }, t: { regularCount: 5, atRiskDays: 30, lapsedDays: 60 } },
+  { stats: { count: 9, lastAt: '2026-03-01T00:00:00Z' }, t: { regularCount: 5, atRiskDays: 30, lapsedDays: 60 } },
+  { stats: { count: 0, lastAt: null }, t: { regularCount: 5, atRiskDays: 30, lapsedDays: 60 } },
+  { stats: { count: 3, lastAt: '2026-04-20T00:00:00Z' }, t: { regularCount: 2, atRiskDays: 90, lapsedDays: 180 } },
+];
+const cr = (purpose: 'loyalty' | 'push' | 'marketing_email', state: 'granted' | 'withdrawn', at: string) => ({ contactId: 'k', purpose, state, version: 'v1', source: 'test', at });
+const consentSets = [
+  [cr('push', 'granted', '2026-01-01T00:00:00Z'), cr('push', 'withdrawn', '2026-02-01T00:00:00Z'), cr('marketing_email', 'granted', '2026-01-01T00:00:00Z'), cr('marketing_email', 'withdrawn', '2026-01-01T00:00:00Z')],
+  [cr('push', 'withdrawn', '2026-02-01T00:00:00Z'), cr('marketing_email', 'granted', '2026-02-01T00:00:00Z')],
+  [cr('push', 'granted', '2026-01-01T00:00:00Z'), cr('loyalty', 'granted', '2026-01-01T00:00:00Z')],
+];
+const backfillInput = {
+  users: [{ id: 'u1', email: 'Ana@X.lt', name: 'Ana', phone: '861111111', createdAt: '2026-01-01T00:00:00Z' }],
+  orders: [
+    { id: 'o1', customerName: 'Ana', email: 'ana@x.lt', phone: '', userId: 'u1', createdAt: '2026-01-02T00:00:00Z' },
+    { id: 'o2', customerName: 'Ana (phone)', email: '', phone: '+370 611 11111', createdAt: '2026-01-03T00:00:00Z' },
+    { id: 'o3', customerName: 'Jonas', email: '', phone: '868888888', createdAt: '2026-01-04T00:00:00Z' },
+    { id: 'o4', customerName: 'Jonas', email: 'jonas@x.lt', phone: '868888888', createdAt: '2026-01-05T00:00:00Z' },
+    { id: 'o5', customerName: 'Jonas wife', email: 'ruta@x.lt', phone: '868888888', createdAt: '2026-01-06T00:00:00Z' },
+    { id: 'o6', customerName: 'Nobody', email: '', phone: '', createdAt: '2026-01-07T00:00:00Z' },
+  ],
+};
+
 function runPolicy() {
   return {
     version: 1,
@@ -155,6 +189,11 @@ function runPolicy() {
       return { ...c, request: req, results };
     }),
     requirements: requirementCases,
+    identifiers: identifierInputs.map((input) => ({ input, email: normalizeEmail(input), phone: normalizePhone(input) })),
+    matching: { pool: idPool, cases: matchInputs.map((input) => ({ input, result: matchContact(idPool, input) })) },
+    backfill: { input: backfillInput, result: backfillContacts(backfillInput) },
+    segments: segInputs.map((c) => ({ ...c, now: T1, segment: segmentOf(c.stats, c.t, T1) })),
+    consent: { sets: consentSets.map((records) => ({ records, current: currentConsent(records) })), merges: [{ a: 0, b: 1, result: mergeConsent(consentSets[2], consentSets[1]) }] },
     retention: retentionCases.map((c) => ({ ...c, plan: retentionPlan(c.candidates, c.now) })),
     blueprints: BUSINESS_TYPES.map((t) => ({ type: t, programs: blueprintFor(t).programs.map((p) => ({ key: p.key, status: p.status, approvals: p.approvals, rules: p.rules.map((r) => r.id), errors: validateProgram(p) })) })),
   };
