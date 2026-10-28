@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-28T23:04:59.645Z",
-  "fileCount": 1604,
+  "generatedAt": "2026-10-28T23:05:57.254Z",
+  "fileCount": 1605,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "review-languages",
-    "reason": "Review page Lithuanian option; decisions D9-D12"
+    "operation": "release-handover",
+    "reason": "Handover section 9 records the answers"
   },
   "files": [
     {
@@ -7521,6 +7521,11 @@
       "sha256": "8ed91677344f060b3fa56eebea6fea8cbc274e073e108bb0b62cabde4c992bd7"
     },
     {
+      "path": "tests/completed/release-handover-20261028230556748.json",
+      "size": 1062,
+      "sha256": "57394c67bce87b940d216d79462fea1d6832d3be96bc5e391aa2236835463687"
+    },
+    {
       "path": "tests/completed/review-languages-20261028230458412.json",
       "size": 1062,
       "sha256": "20ded93a73bb4744b1255c3ba069367470f676113828c764c34f86de6e691e82"
@@ -7863,12 +7868,12 @@
     {
       "path": "tests/pairs/registry.json",
       "size": 9657,
-      "sha256": "bc935457b71afc2acf4c70168c63d3ea351c092bddea207bdb87ca700359d078"
+      "sha256": "8d220b7198295e40e8a29ae9471210bd861d25579fd6163e0792793c2ffad844"
     },
     {
       "path": "tests/pairs/release-handover/behavior.test.mjs",
-      "size": 1637,
-      "sha256": "51532bf8e83c88ff6b9ba6ff068a6fb65e0cfc1a02e5e099886e1dd82381a3f2"
+      "size": 1612,
+      "sha256": "173acd76d1309ca78d60ad6307ca7f781d52091af88f4393aa9b1b79a297a2ad"
     },
     {
       "path": "tests/pairs/release-handover/boundaries.test.mjs",

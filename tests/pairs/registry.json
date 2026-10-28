@@ -179,7 +179,7 @@
           "path": "tests/pairs/release-handover/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/release-handover-20261028223645274.json"
+      "receipt": "tests/completed/release-handover-20261028230556748.json"
     },
     {
       "id": "review-languages",

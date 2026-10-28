@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 
 test('the handover has the release checklist and all ten parts the plan asks for', () => {
   const doc = read('docs/current/CRM-LOYALTY-HANDOVER.md');
-  for (const h of ['## Release checklist', '## 1. Branch and commits', '## 2. Changed components and migrations', '## 3. Test commands and results', '## 4. Browser and real-provider verification', '## 5. Capability matrix', '## 6. Provider tasks that stay open', '## 7. Known limitations and skipped checks', '## 8. Setup, upgrade, backup and recovery', '## 9. Decisions still needing your input', '## 10. What can be offered to a client today']) assert.ok(doc.includes(h), h);
+  for (const h of ['## Release checklist', '## 1. Branch and commits', '## 2. Changed components and migrations', '## 3. Test commands and results', '## 4. Browser and real-provider verification', '## 5. Capability matrix', '## 6. Provider tasks that stay open', '## 7. Known limitations and skipped checks', '## 8. Setup, upgrade, backup and recovery', '## 9. Decisions', '## 10. What can be offered to a client today']) assert.ok(doc.includes(h), h);
   assert.match(doc, /GitHub Actions \| \*\*not run\*\*/, 'CI is reported as not run, never as green');
 });
 
