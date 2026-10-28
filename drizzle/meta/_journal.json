@@ -533,6 +533,13 @@
       "when": 1793151691306,
       "tag": "0077_engagement_blueprints",
       "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "6",
+      "when": 1793239200000,
+      "tag": "0078_market_observations",
+      "breakpoints": true
     }
   ]
 }

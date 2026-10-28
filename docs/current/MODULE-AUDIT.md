@@ -633,7 +633,7 @@ ID: `keyword-research` · Delivery service · Completion requires the selected s
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
 - `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
-- `lib/provider-orchestration.ts` · SHA-256 `5bf749b2d3c5962e0c59fbf91599d3c528fb93363f2dc5c3fa7e2707fe37807b`
+- `lib/provider-orchestration.ts` · SHA-256 `ad9ec6490745544eaf739f86a644b869c6da7433cce0d01c1111ff30e8c33650`
 
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.

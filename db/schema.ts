@@ -3764,3 +3764,20 @@ export const engagementBlueprints = sqliteTable('engagement_blueprints', {
   approvedBy:text('approved_by'),approvedAt:text('approved_at'),
   exportedAt:text('exported_at'),exportHash:text('export_hash'),
 },t=>[uniqueIndex('engagement_blueprint_version_idx').on(t.workspaceId,t.intakeId,t.version),index('engagement_blueprint_status_idx').on(t.workspaceId,t.intakeId,t.status)]);
+
+// Scan archive (0078): every provider answer as a dated row; append-only. See lib/market-observations.ts.
+export const marketObservations = sqliteTable('market_observations', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),scope:text('scope').notNull(),businessId:text('business_id'),
+  requestHash:text('request_hash').notNull(),provider:text('provider').notNull(),endpoint:text('endpoint').notNull(),capability:text('capability').notNull(),
+  adapterVersion:text('adapter_version').notNull(),subjectKind:text('subject_kind').notNull(),subjectKey:text('subject_key').notNull(),
+  locationCode:text('location_code').notNull().default(''),language:text('language').notNull().default(''),device:text('device').notNull().default(''),
+  requestJson:text('request_json').notNull(),status:text('status').notNull(),itemCount:integer('item_count').notNull().default(0),costUsd:real('cost_usd').notNull().default(0),
+  taskId:text('task_id').notNull().default(''),rowsJson:text('rows_json').notNull().default('[]'),rawKey:text('raw_key'),rawSha256:text('raw_sha256'),
+  source:text('source').notNull(),capturedAt:text('captured_at').notNull(),freshUntil:text('fresh_until').notNull(),createdAt:text('created_at').notNull(),
+},t=>[index('market_observation_request_idx').on(t.workspaceId,t.requestHash,t.capturedAt),index('market_observation_subject_idx').on(t.workspaceId,t.subjectKind,t.subjectKey,t.capturedAt),
+  index('market_observation_market_idx').on(t.workspaceId,t.locationCode,t.language,t.capability,t.capturedAt),index('market_observation_business_idx').on(t.workspaceId,t.businessId,t.capturedAt),
+  uniqueIndex('market_observation_source_idx').on(t.workspaceId,t.source,t.requestHash)]);
+export const observationUses = sqliteTable('observation_uses', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),runId:text('run_id').notNull(),observationId:text('observation_id').notNull(),
+  provider:text('provider').notNull(),capability:text('capability').notNull(),mode:text('mode').notNull(),costUsd:real('cost_usd').notNull().default(0),usedAt:text('used_at').notNull(),
+},t=>[index('observation_use_run_idx').on(t.workspaceId,t.runId),index('observation_use_spend_idx').on(t.workspaceId,t.provider,t.usedAt),uniqueIndex('observation_use_once_idx').on(t.runId,t.observationId)]);

@@ -83,6 +83,10 @@ export type ProviderEvidenceDataset = {
     costUsd?: number;
   }>;
   note: string;
+  /** Scan-archive observation id, when the run had an archive. */
+  observationId?: string;
+  /** Set when the answer was reused from the archive instead of requested: its original capture time. */
+  reusedFrom?: string;
 };
 
 export type ProviderEvidenceBundle = {

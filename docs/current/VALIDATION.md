@@ -18,6 +18,16 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Scan archive (Growth Decisions A–B) and review page languages — 29 October 2026
+
+Same container. Nothing below is CI, a deployment or a live provider call.
+
+- Migration `0078_market_observations` (also in the runtime bootstrap and Drizzle schemas). The migration chain and upgrade-transition tests (kept stage-1 suites) were revised with recorded revisions: 77 files, 41 marked by the bootstrap fixture, 202 tables.
+- Pair `scan-archive`: recorded DataForSEO answers through the real orchestrator, real SQL on the D1 stand-in and an in-memory R2. Covers archive with raw answer, reuse at no cost for another business, forced fresh and expired answers, runs without an archive unchanged, blueprint reuse without counting requests, backfill once without changing scans, prior knowledge without other businesses' private data, credentials kept out, archive failure not losing a paid answer.
+- Pair `review-languages`: every fixed text has a Lithuanian translation; the browser walk switches the PHP owner page to Lithuanian on phone and desktop.
+- Stage 3: 73 tests pass. Regression: 161 pass, 2 historical skips. Full release set (`--all`): 236 tests, 234 pass, 2 skips.
+- Not run: a live DataForSEO call (no credentials here; it costs money), the Scan archive panel in a browser.
+
 ## Phases 8–11: PHP member page, newsletter gate, onboarding, owner controls, operations — 29 October 2026
 
 Same container (Node 24.22.1, PHP 8.3.6, headless Chromium). Nothing below is CI, a real host or a real mail provider.

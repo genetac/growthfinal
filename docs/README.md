@@ -23,6 +23,7 @@ Read [project context](current/PROJECT-CONTEXT.md) first, then select the releva
 - [Newsletter launch checklist and manual bounce handling (both client kits)](current/NEWSLETTER-LAUNCH.md)
 - [Running a client installation: privacy, backups, restore, updates, investigations](current/CLIENT-OPERATIONS.md)
 - [CRM and loyalty: release check and handover (Phase 12)](current/CRM-LOYALTY-HANDOVER.md)
+- [Growth Decisions, the scan archive and the learning loop: plan and decisions](current/GROWTH-DECISIONS-PLAN.md)
 - [Latest backend/visual alignment review and open launch gates](current/BACKEND-VISUAL-ALIGNMENT.md)
 - [Engine operations, security and migration reference](current/ENGINE-INTEGRITY-RELEASE.md)
 - [Current commands, cleanup verification and limitations](current/VALIDATION.md), [welcome/audit verification](current/WELCOME-JOURNEY-VERIFICATION.json), [module/demo/template verification](current/MODULE-EXPLORER-VERIFICATION.json)

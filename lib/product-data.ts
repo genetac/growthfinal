@@ -1,3 +1,4 @@
+import { d1ObservationArchive } from "./market-observations";
 import {copyLegacyScanEvidence} from "./scan-storage-compatibility";
 import {fetchPublicWebsite} from "./public-web-fetch";
 import { reserveOperation, releaseOperation } from "./operation-reservations";
@@ -2652,6 +2653,8 @@ export async function syncProviderEvidenceBlueprint(
     businessId: string;
     profile?: ProviderEvidenceBundle["profile"];
     budgetLimitUsd?: number;
+    /** Ask the providers again even when the scan archive holds a fresh answer. */
+    forceFresh?: boolean;
   },
 ) {
   const { workspace, business } = await businessFor(
@@ -2688,6 +2691,7 @@ export async function syncProviderEvidenceBlueprint(
     profile: input.profile,
     budgetLimitUsd: input.budgetLimitUsd,
     credentials: resolveResearchProviderCredentials(await resolveWorkspaceIntegrationValues(workspace.id)),
+    archive: d1ObservationArchive({ workspaceId: workspace.id, businessId: business.id, runId: `blueprint:${business.id}:${crypto.randomUUID()}`, forceFresh: input.forceFresh === true }),
   });
   const canonicalProviderClaims = providerEvidenceClaims(result.bundle);
   const persistedProviderClaims = await persistEvidenceClaims({

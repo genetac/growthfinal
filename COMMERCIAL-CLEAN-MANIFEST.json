@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-28T23:05:57.254Z",
-  "fileCount": 1605,
+  "generatedAt": "2026-10-28T23:31:22.503Z",
+  "fileCount": 1613,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "release-handover",
-    "reason": "Handover section 9 records the answers"
+    "operation": "scan-archive",
+    "reason": "Growth Decisions phase A-B: scan archive, reuse, backfill, prior knowledge"
   },
   "files": [
     {
@@ -319,6 +319,11 @@
       "path": "app/admin/project-workspace.tsx",
       "size": 39025,
       "sha256": "11b98e35b6987caa15b03a64113bd442bee0c7511ee5575d57b9046369f04195"
+    },
+    {
+      "path": "app/admin/scan-archive-panel.tsx",
+      "size": 4350,
+      "sha256": "b2511b8677455519d6de8bc62558cdfcd7ed855c602c22a3f631221cff0bf39b"
     },
     {
       "path": "app/admin/system-console.tsx",
@@ -862,8 +867,8 @@
     },
     {
       "path": "app/api/provider-evidence/route.ts",
-      "size": 1708,
-      "sha256": "464ae54a94d3665ae787b409da9abf38d27317c522b765ae984c5229c04dc2e4"
+      "size": 1783,
+      "sha256": "2abb20c5efe828807d1b697c97b1b49da5a1c38eb7048672706038150be9f032"
     },
     {
       "path": "app/api/public-api/route.ts",
@@ -899,6 +904,11 @@
       "path": "app/api/resource-allocation/route.ts",
       "size": 1696,
       "sha256": "85df7bfcca203ea369f51ad996305889fb6eb2d4c259731e817981866e3cab99"
+    },
+    {
+      "path": "app/api/scan-archive/route.ts",
+      "size": 2526,
+      "sha256": "627117cb96e27cf001f30efba5b70b267c2d054a3830501a49336049ece483c8"
     },
     {
       "path": "app/api/scan/intake/route.ts",
@@ -1152,8 +1162,8 @@
     },
     {
       "path": "app/commercial-workspace.tsx",
-      "size": 10327,
-      "sha256": "0f9b1a96b1040bd9991ae8f7aebe648db4c1298d3683e33f0c59534b767ffd05"
+      "size": 10480,
+      "sha256": "f984d46d18eb86a4d85c7afde838a8a7fb51f40e27c35d23c5859aaca46f5b72"
     },
     {
       "path": "app/dossier/[token]/client-dossier-review.tsx",
@@ -2272,13 +2282,13 @@
     },
     {
       "path": "db/runtime-schema.ts",
-      "size": 111808,
-      "sha256": "9b908fb685269831932de4085e936ff17cdab682bbe9dd9f01a5e970267c5427"
+      "size": 113866,
+      "sha256": "f9d91faf336252cf766f050a2c8f11db0fb64d4b81c58338dcff5d26e895f80a"
     },
     {
       "path": "db/schema.ts",
-      "size": 160259,
-      "sha256": "7bfa9980a12333af5f3a1d18054ccea393dc2949a223530ab6f74bc0cc98d761"
+      "size": 162622,
+      "sha256": "f872739a64c8c6261432137173ad55a2d27524fb69ab1507ee9194b3a7e9e9e6"
     },
     {
       "path": "db/standalone-discovery-schema.ts",
@@ -2312,8 +2322,8 @@
     },
     {
       "path": "docs/README.md",
-      "size": 5005,
-      "sha256": "912a5c15f1b8ad58000ecf6581522142090f6c6dfc4385541e399e301ca647f8"
+      "size": 5120,
+      "sha256": "1a148c75bd6bb93aa00b5e25d7905cb0a28b8ab7b3eec471f34097e317f07f32"
     },
     {
       "path": "docs/RESEARCH_DATASET_CATALOG.md",
@@ -2436,6 +2446,11 @@
       "sha256": "52e64c45bf289eea899636dc5c6b3a3779cdc7b4728cb8cfdaa89a335023696d"
     },
     {
+      "path": "docs/current/GROWTH-DECISIONS-PLAN.md",
+      "size": 16544,
+      "sha256": "1ff1815b4ce79a9b95b733ed2f543793531d653a2c77acc714676c1c3d7d8e76"
+    },
+    {
       "path": "docs/current/GROWTH-OS-AUDIT-TEST-INVENTORY-2026-10-20.json",
       "size": 7803,
       "sha256": "33454d5f5d018579e5fcf8f68ddd2edca660572d18a38580a9dbc3c319169a5d"
@@ -2473,12 +2488,12 @@
     {
       "path": "docs/current/MODULE-AUDIT.json",
       "size": 1642251,
-      "sha256": "5d03d9f108ed899bcad956d43f852e7ced5f4201586a250375395c3650bcb12d"
+      "sha256": "367f866258fd932dd42eb5b7b125c2a555711f5ac76e90ad0ff52745159a28ad"
     },
     {
       "path": "docs/current/MODULE-AUDIT.md",
       "size": 655399,
-      "sha256": "d7081f84eea82a2655e8839d0f76688f75dabcc2e5baa23741ad470508756ade"
+      "sha256": "29b5ef79ef03558e3ede4f7570900df9c881a1e6b0257bcf4bc666bb533d413a"
     },
     {
       "path": "docs/current/MODULE-BUILD-PLAN.json",
@@ -2522,8 +2537,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 45912,
-      "sha256": "20d60f203eb133ab4a71a6f3a3ec3b4089e5672a85fe907c1345579079b3c86d"
+      "size": 47199,
+      "sha256": "8132a86c57fbeab2ee7a14d12283416917e9db0d75926024e6606a098431e953"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -3001,6 +3016,11 @@
       "sha256": "4ff54eb95399e52227bdbe842299a091e27f15c76ebe9682ddbfca80e926e142"
     },
     {
+      "path": "drizzle/0078_market_observations.sql",
+      "size": 2862,
+      "sha256": "ca475e9fae3adcd505aa904d50ade389ab2c3ef93ca6129766592e7375059b98"
+    },
+    {
       "path": "drizzle/meta/0000_snapshot.json",
       "size": 24485,
       "sha256": "866fa1e80ab4ebf54d9051b7ea47ba5eadd0f5c9bcaa77c95dd7cf33b35716d8"
@@ -3127,8 +3147,8 @@
     },
     {
       "path": "drizzle/meta/_journal.json",
-      "size": 11618,
-      "sha256": "7abcba371fdc84916606060f116a600c4280999adc84877aca9c9b5183e822ee"
+      "size": 11766,
+      "sha256": "e8f27260c7f4a678091a21956c20e01880cfcad40f79eff2fa9c558abb13ca0d"
     },
     {
       "path": "engagement/README.md",
@@ -4736,6 +4756,11 @@
       "sha256": "f824b61a05ff2d3660deb3c5848ec9c8357f2781e604e81bcbaf50cd6f3cb3bd"
     },
     {
+      "path": "lib/market-observations.ts",
+      "size": 20240,
+      "sha256": "edb2d5da9bbd7e512deb46a3ca7f0bce719689d6ed2eec54fb8247afbeec2772"
+    },
+    {
       "path": "lib/mobile-ai-evidence.ts",
       "size": 11258,
       "sha256": "27dfa5c020cad4ed0616ea10dea645ae2f842acbd18530a921e5c9830b7c49f8"
@@ -4862,8 +4887,8 @@
     },
     {
       "path": "lib/product-data.ts",
-      "size": 609331,
-      "sha256": "9750ed8e5e4813068d5995c772264fe62dc9a9bac33bf88a8aa5ce7ed488ed7c"
+      "size": 609691,
+      "sha256": "430dd4a99efd958cc425e3fd2e9ef683216a5dbcee35e5672ecfd41dee4999f3"
     },
     {
       "path": "lib/production-certification-contract.ts",
@@ -4947,13 +4972,13 @@
     },
     {
       "path": "lib/provider-orchestration.ts",
-      "size": 47773,
-      "sha256": "5bf749b2d3c5962e0c59fbf91599d3c528fb93363f2dc5c3fa7e2707fe37807b"
+      "size": 53795,
+      "sha256": "ad9ec6490745544eaf739f86a644b869c6da7433cce0d01c1111ff30e8c33650"
     },
     {
       "path": "lib/providers.ts",
-      "size": 97904,
-      "sha256": "18d0f80446806f6688bfc91443024bf4ced885e12adb77465b4a44453cae961e"
+      "size": 98211,
+      "sha256": "586315e966f63dc145986727df1f361f7745e6867a9da90d84ad43928ab7d58e"
     },
     {
       "path": "lib/public-api-contract.ts",
@@ -5172,8 +5197,8 @@
     },
     {
       "path": "lib/types.ts",
-      "size": 99054,
-      "sha256": "b2f8209134e7b4dbe333f4d6112e15a0a49eea82384a91bbbdcdb515a7b2c0f6"
+      "size": 99276,
+      "sha256": "c65b1bb2740fa70ba8de768a709588ad7fddb25e6e7a64f05358f63e13963e69"
     },
     {
       "path": "lib/unified-dossier.ts",
@@ -7127,8 +7152,8 @@
     },
     {
       "path": "tests/archive/stage-1.json",
-      "size": 91492,
-      "sha256": "f1b264491f5dcdbe86105b06b0d5a70f628859eaa6592f00cd42c56bf6504012"
+      "size": 92343,
+      "sha256": "8d89eba3592b110c3b1a5b84471bba01b0d28dc7d64859ee1c94e99ce9fd28d1"
     },
     {
       "path": "tests/archive/stage-2.json",
@@ -7541,6 +7566,11 @@
       "sha256": "e8d61886f2cb9d4b3840ff969e9fbaa4f34147f277fa8de9ab23a6e1210ccb2e"
     },
     {
+      "path": "tests/completed/scan-archive-20261028233121264.json",
+      "size": 1044,
+      "sha256": "3d9a3814a9a11f754193fd8348f2dab073bf93ee0685d4b6e63c2275942de43c"
+    },
+    {
       "path": "tests/completed/test-stages-20261028122210807.json",
       "size": 1037,
       "sha256": "975ee064f0a3da4a0548223f3c2ed724e9e6f2eb4b002208c2c9c02a70e4e990"
@@ -7577,8 +7607,8 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "size": 10492,
-      "sha256": "e24e91d962ac8091817c7e4181d653d07cfe0cd3d1aabe33d26ee36fdcb5eeb1"
+      "size": 10508,
+      "sha256": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a"
     },
     {
       "path": "tests/d1-runtime-bootstrap.test.mjs",
@@ -7587,8 +7617,8 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "size": 15409,
-      "sha256": "9195f9a01c4df79f0192a15831c5f376999f4691580fc7c6ce52c5e3570701c6"
+      "size": 15473,
+      "sha256": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54"
     },
     {
       "path": "tests/fail-closed-auth-f02.test.mjs",
@@ -7867,8 +7897,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 9657,
-      "sha256": "8d220b7198295e40e8a29ae9471210bd861d25579fd6163e0792793c2ffad844"
+      "size": 10522,
+      "sha256": "f83de006bc1fea6c145bac0401754d9ca10e4825654d875dfa5c400b8c92ee31"
     },
     {
       "path": "tests/pairs/release-handover/behavior.test.mjs",
@@ -7899,6 +7929,16 @@
       "path": "tests/pairs/reward-wording/boundaries.test.mjs",
       "size": 3813,
       "sha256": "961ce478ab2e6e8cb8b12718177462a2114a0e7d4ba56a24e4813223ce81dc4f"
+    },
+    {
+      "path": "tests/pairs/scan-archive/behavior.test.mjs",
+      "size": 10920,
+      "sha256": "05d4df49d37d2ed072e526d1cced273cc6bd39f9ec773ef3ebdf7aceb1716368"
+    },
+    {
+      "path": "tests/pairs/scan-archive/boundaries.test.mjs",
+      "size": 5028,
+      "sha256": "5047ecb67eae0933ba0f9c76ce3c1c7b1e5dfa82e65690e68cac8943f36e2e8c"
     },
     {
       "path": "tests/pairs/test-stages/behavior.test.mjs",

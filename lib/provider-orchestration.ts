@@ -1,4 +1,6 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { runtimeValue } from "./runtime";
+import { requestHash, type ObservationArchive, type ObservationRequest } from "./market-observations";
 import {
   resolveResearchProviderCredentials,
   researchProviderConfigured,
@@ -106,7 +108,43 @@ type DataForSeoCall = {
   taskId: string;
   costUsd: number;
   result: Array<Record<string, unknown>>;
+  /** The scan-archive observation this answer is (reused: taken from the archive, no request made). */
+  observation?: { id: string; capturedAt: string; reused: boolean };
 };
+
+// ---- scan archive (Growth Decisions phase A) -----------------------------------------------------------------------
+// A run started with an archive writes every DataForSEO answer to it and reuses a fresh market answer to the exact same
+// request instead of paying again. Runs without an archive behave as before.
+const archiveContext = new AsyncLocalStorage<ObservationArchive>();
+export const DATAFORSEO_ADAPTER_VERSION = "dataforseo-live-1";
+const PATH_DATASET: Array<[RegExp, ProviderDatasetId]> = [
+  [/^serp\/google\/organic\//, "serp"], [/^dataforseo_labs\/google\/ranked_keywords/, "keywords"], [/^backlinks\/summary/, "backlink-summary"],
+  [/^backlinks\/anchors/, "anchors"], [/^backlinks\/referring_domains/, "referring-domains"], [/^backlinks\/competitors/, "backlink-competitors"],
+  [/^backlinks\/domain_pages_summary/, "top-linked-pages"], [/^backlinks\/domain_intersection/, "link-gap"], [/^backlinks\/(history|timeseries|bulk_new_lost)/, "new-lost-backlinks"],
+  [/^on_page\//, "on-page"],
+];
+/** What an archived DataForSEO request is about, for search and reuse. Public market data only. */
+export function dataForSeoObservationRequest(path: string, task: Record<string, unknown>): ObservationRequest {
+  const clean = path.replace(/^\/+/, "");
+  const datasetId = PATH_DATASET.find(([re]) => re.test(clean))?.[1];
+  const def = datasetId ? DATASET_DEFINITIONS[datasetId] : null;
+  const str = (v: unknown) => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
+  const excluded = Array.isArray(task.exclude_targets) ? str(task.exclude_targets[0]) : "";
+  const [subjectKind, subjectKey]: [ObservationRequest["subjectKind"], string] =
+    task.keyword !== undefined ? ["query", str(task.keyword)]
+      : task.url !== undefined ? ["url", str(task.url)]
+        : task.target !== undefined ? ["domain", str(task.target)]
+          : excluded ? ["domain", excluded] : ["area", clean];
+  return {
+    provider: "dataforseo", endpoint: clean, capability: datasetId ?? clean, adapterVersion: DATAFORSEO_ADAPTER_VERSION, scope: "market",
+    subjectKind, subjectKey, locationCode: str(task.location_code ?? task.location_name), language: str(task.language_code ?? task.language_name), device: str(task.device),
+    request: task, freshnessDays: def?.freshnessDays ?? 7,
+  };
+}
+/** Run provider work with the scan archive attached. */
+export function withObservationArchive<T>(archive: ObservationArchive | undefined, fn: () => Promise<T>): Promise<T> {
+  return archive ? archiveContext.run(archive, fn) : fn();
+}
 
 class DataForSeoRequestError extends Error {
   endpoint: string;
@@ -294,9 +332,11 @@ function measuredDataset(
     rows?: Array<Record<string, ProviderEvidenceScalar>>;
     attempts?: ProviderEvidenceDataset["attempts"];
     note: string;
+    observation?: DataForSeoCall["observation"];
   },
 ): ProviderEvidenceDataset {
-  const capturedAt = new Date().toISOString();
+  const reused = input.observation?.reused === true;
+  const capturedAt = reused ? input.observation!.capturedAt : new Date().toISOString();
   const definition = DATASET_DEFINITIONS[id];
   const rows = input.rows || [];
   return {
@@ -326,10 +366,11 @@ function measuredDataset(
       {
         providerId: input.providerId,
         status: "completed",
-        detail: "Provider returned a valid live response.",
+        detail: reused ? `Reused from the scan archive (captured ${capturedAt}); no provider request was made.` : "Provider returned a valid live response.",
       },
     ],
-    note: input.note,
+    note: reused ? `${input.note} Reused from the scan archive; captured ${capturedAt}.` : input.note,
+    ...(input.observation ? { observationId: input.observation.id, reusedFrom: reused ? capturedAt : undefined } : {}),
   };
 }
 
@@ -347,6 +388,18 @@ async function dataForSeoLive(
     throw new Error("DataForSEO Live requests must contain exactly one task.");
   }
   const endpoint = `${DATAFORSEO_ORIGIN}/${path.replace(/^\/+/, "")}`;
+  const archive = archiveContext.getStore();
+  const observed = archive ? dataForSeoObservationRequest(path, task) : null;
+  const hash = observed ? await requestHash(observed) : "";
+  if (archive && observed) {
+    const now = new Date().toISOString();
+    const hit = await archive.reusable(hash, now).catch(() => null);
+    const raw = hit?.raw as DataForSeoTask | undefined;
+    if (hit && raw && Array.isArray(raw.result)) {
+      await archive.reused(hit.observation, now).catch(() => undefined);
+      return { endpoint, taskId: hit.observation.taskId, costUsd: 0, result: raw.result, observation: { id: hit.observation.id, capturedAt: hit.observation.capturedAt, reused: true } };
+    }
+  }
   const login = credentials.dataforseo.login;
   const password = credentials.dataforseo.password;
   if (!login || !password) throw new Error("DataForSEO credentials are not configured.");
@@ -384,12 +437,24 @@ async function dataForSeoLive(
       `DataForSEO task failed${completed?.status_code ? ` (${completed.status_code})` : ""}: ${completed?.status_message || "missing task result"}`,
     );
   }
-  return {
+  const call: DataForSeoCall = {
     endpoint,
     taskId: completed.id || "",
     costUsd: reportedCost,
     result: completed.result || [],
   };
+  if (archive && observed) {
+    // A paid answer is returned even if archiving fails; the dataset then says it was not archived.
+    try {
+      const first = call.result[0] as Record<string, unknown> | undefined;
+      const items = Array.isArray(first?.items) ? (first!.items as unknown[]) : call.result;
+      const o = await archive.record(observed, { hash, raw: completed, rows: items.slice(0, 500), itemCount: Number(first?.items_count ?? first?.total_count ?? items.length) || items.length, costUsd: reportedCost, taskId: call.taskId, capturedAt: new Date().toISOString() });
+      call.observation = { id: o.id, capturedAt: o.capturedAt, reused: false };
+    } catch {
+      call.observation = undefined;
+    }
+  }
+  return call;
 }
 
 function serpRows(items: Array<Record<string, unknown>>) {
@@ -481,6 +546,7 @@ async function dataForSeoSerp(
       device: "desktop",
       taskId: response.taskId,
       costUsd: response.costUsd,
+      observation: response.observation,
       rows,
       metrics: {
         returnedOrganicResults: rows.length,
@@ -609,7 +675,7 @@ async function runSerpRouter(
   business: Business,
   domain: string,
   credentials: ResearchProviderCredentials,
-  budget?: {reserve:()=>boolean;settle:(cost:number)=>void},
+  budget?: {reserve:()=>boolean;settle:(cost:number)=>void;release?:()=>void},
 ): Promise<SerpRun> {
   const attempts: ProviderEvidenceDataset["attempts"] = [];
   const runners = {
@@ -639,6 +705,7 @@ async function runSerpRouter(
     try {
       const result = await runners[key]();
       budget?.settle(result.dataset.costUsd);
+      if (result.dataset.reusedFrom) budget?.release?.(); // taken from the scan archive: not a provider request
       const completedCost = result.dataset.costUsd;
       result.dataset.costUsd = completedCost + attempts.reduce(
         (total, attempt) => total + (attempt.costUsd || 0),
@@ -649,7 +716,9 @@ async function runSerpRouter(
         {
           providerId: key,
           status: "completed",
-          detail: "This provider supplied the canonical SERP snapshot.",
+          detail: result.dataset.reusedFrom
+            ? `Reused from the scan archive (captured ${result.dataset.reusedFrom}); no provider request was made.`
+            : "This provider supplied the canonical SERP snapshot.",
           taskId: result.dataset.taskId,
           costUsd: completedCost,
         },
@@ -705,6 +774,7 @@ function baseDataForSeoInput(
     language: market.language,
     taskId: call.taskId,
     costUsd: call.costUsd,
+    observation: call.observation,
   };
 }
 
@@ -1103,7 +1173,20 @@ export async function runProviderEvidenceBlueprint(
     profile?: BlueprintProfile;
     budgetLimitUsd?: number;
     credentials?: ResearchProviderCredentials;
+    /** Scan archive for this run: answers are stored and fresh market answers reused (Growth Decisions phase A). */
+    archive?: ObservationArchive;
   } = {},
+): Promise<ProviderBlueprintResult> {
+  return withObservationArchive(input.archive, () => providerEvidenceBlueprint(business, input));
+}
+
+async function providerEvidenceBlueprint(
+  business: Business,
+  input: {
+    profile?: BlueprintProfile;
+    budgetLimitUsd?: number;
+    credentials?: ResearchProviderCredentials;
+  },
 ): Promise<ProviderBlueprintResult> {
   const credentials = input.credentials || resolveResearchProviderCredentials();
   const profile: BlueprintProfile =
@@ -1131,6 +1214,7 @@ export async function runProviderEvidenceBlueprint(
   const budget={
     reserve:()=>{if(requestCount>=maxRequests||totalCostUsd+reservedCost+reservePerRequest>budgetLimitUsd)return false;requestCount++;reservedCost+=reservePerRequest;return true;},
     settle:(cost:number)=>{reservedCost=Math.max(0,reservedCost-reservePerRequest);totalCostUsd+=Math.max(0,cost);},
+    release:()=>{requestCount=Math.max(0,requestCount-1);},
   };
   const serp=await runSerpRouter(business,domain,credentials,budget);
   const datasets=new Map<ProviderDatasetId,ProviderEvidenceDataset>([["serp",serp.dataset]]);
@@ -1186,7 +1270,7 @@ export async function runProviderEvidenceBlueprint(
     }
     try {
       const dataset = await operation();
-      if (!dataset.endpoint) requestCount -= 1;
+      if (!dataset.endpoint || dataset.reusedFrom) requestCount -= 1;
       datasets.set(id, dataset);
       budget.settle(dataset.costUsd);
     } catch (error) {
@@ -1340,12 +1424,20 @@ export function providerEvidenceDigest(bundle?: ProviderEvidenceBundle | null) {
 export async function runProviderSerpSnapshot(
   business: Business,
   credentials: ResearchProviderCredentials = resolveResearchProviderCredentials(),
+  archive?: ObservationArchive,
+): Promise<ProviderBlueprintResult> {
+  return withObservationArchive(archive, () => providerSerpSnapshot(business, credentials));
+}
+
+async function providerSerpSnapshot(
+  business: Business,
+  credentials: ResearchProviderCredentials,
 ): Promise<ProviderBlueprintResult> {
   const domain = targetDomain(business);
   const market = marketSettings(business);
   const budgetLimit=clamp(number(runtimeValue('GROWTH_OS_PROVIDER_BUDGET_USD'))??0.2,0,5),reserve=clamp(number(runtimeValue('DATAFORSEO_REQUEST_RESERVE_USD'))??0.025,0.001,1);
   let requests=0,spent=0,reserved=0;const maxRequests=clamp(integer(runtimeValue('DATAFORSEO_MAX_REQUESTS_PER_SCAN'))??3,1,30);
-  const serp=await runSerpRouter(business,domain,credentials,{reserve:()=>{if(requests>=maxRequests||spent+reserved+reserve>budgetLimit)return false;requests++;reserved+=reserve;return true;},settle:cost=>{reserved=Math.max(0,reserved-reserve);spent+=Math.max(0,cost);}});
+  const serp=await runSerpRouter(business,domain,credentials,{reserve:()=>{if(requests>=maxRequests||spent+reserved+reserve>budgetLimit)return false;requests++;reserved+=reserve;return true;},settle:cost=>{reserved=Math.max(0,reserved-reserve);spent+=Math.max(0,cost);},release:()=>{requests=Math.max(0,requests-1);}});
   const datasets = DATASET_ORDER.map((id) =>
     id === "serp"
       ? serp.dataset

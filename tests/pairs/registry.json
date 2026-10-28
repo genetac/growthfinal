@@ -196,6 +196,22 @@
         }
       ],
       "receipt": "tests/completed/review-languages-20261028230458412.json"
+    },
+    {
+      "id": "scan-archive",
+      "purpose": "Every DataForSEO answer is archived with its raw response (R2) and indexed by what was asked; a fresh market answer to the exact same request is reused at no cost by any business in the workspace, private data never; history keeps every dated answer; past scans are backfilled once without being changed; a business sees prior knowledge (earlier searches in its market, competitors, neighbours) and the spend ledger shows paid and reused answers.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/scan-archive/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/scan-archive/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/scan-archive-20261028233121264.json"
     }
   ]
 }

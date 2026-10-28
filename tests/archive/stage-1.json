@@ -4,7 +4,7 @@
   "status": "archived",
   "archivedAt": "2026-10-28T11:55:03.401Z",
   "sourceCommit": "a8fff76a0bb762b0e176ff2108db71c4d10327a0",
-  "meaning": "Record of finished tests. The files were deleted on 28 October 2026 at the owner’s request; path, hash, origin and the last passing run are kept here as proof of what was tested.",
+  "meaning": "Record of finished tests. The files were deleted on 28 October 2026 at the owner\u2019s request; path, hash, origin and the last passing run are kept here as proof of what was tested.",
   "lastRun": {
     "total": 883,
     "passed": 881,
@@ -15,8 +15,8 @@
     "command": "node scripts/archive-test-stage.mjs",
     "runLogSha256": "f1a7ce6a2f6ba0a0694c6c3f3aec8c9908bb60a89c10430a8ed3e22e9ba7d21d",
     "skippedTests": [
-      "historical pre-refactor byte identity (external fixture) — Historical capture is not in the source repository; current migration, retry and upgrade contracts run separately.",
-      "historical pre-refactor schema census (external fixture) — Historical capture unavailable; do not fabricate it from current code."
+      "historical pre-refactor byte identity (external fixture) \u2014 Historical capture is not in the source repository; current migration, retry and upgrade contracts run separately.",
+      "historical pre-refactor schema census (external fixture) \u2014 Historical capture unavailable; do not fabricate it from current code."
     ]
   },
   "files": [
@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "e24e91d962ac8091817c7e4181d653d07cfe0cd3d1aabe33d26ee36fdcb5eeb1",
+      "sha256": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "9195f9a01c4df79f0192a15831c5f376999f4691580fc7c6ce52c5e3570701c6",
+      "sha256": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2126,7 +2126,7 @@
         "kind": "pair",
         "pair": "module-overview",
         "role": "behavior",
-        "purpose": "Show each selected module’s workflow, kit relationship and truthful sample type.",
+        "purpose": "Show each selected module\u2019s workflow, kit relationship and truthful sample type.",
         "receipt": "tests/completed/module-overview-20261027121418305.json"
       }
     },
@@ -2138,7 +2138,7 @@
         "kind": "pair",
         "pair": "module-overview",
         "role": "boundaries",
-        "purpose": "Show each selected module’s workflow, kit relationship and truthful sample type.",
+        "purpose": "Show each selected module\u2019s workflow, kit relationship and truthful sample type.",
         "receipt": "tests/completed/module-overview-20261027121418305.json"
       }
     },
@@ -2523,6 +2523,20 @@
       "to": "a20c1dda073aac92bf25e70db31c35c64017630a91180d87dec5ea3315a6947a",
       "at": "2026-10-28",
       "why": "Kept tests may outlive the registry they were written against: the KIT-CRM-2 pair is found in the current registry or in a kept finished stage."
+    },
+    {
+      "path": "tests/d1-migration-chain.test.mjs",
+      "from": "e24e91d962ac8091817c7e4181d653d07cfe0cd3d1aabe33d26ee36fdcb5eeb1",
+      "to": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
+      "at": "2026-10-29",
+      "why": "Migration 0078_market_observations (scan archive, Growth Decisions phase A) extends the chain; the count and last file follow it."
+    },
+    {
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "from": "9195f9a01c4df79f0192a15831c5f376999f4691580fc7c6ce52c5e3570701c6",
+      "to": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
+      "at": "2026-10-29",
+      "why": "Migration 0078 adds the two scan-archive tables (market_observations, observation_uses), also in the runtime bootstrap schema: one more marked file and two more tables."
     }
   ],
   "deletion": {
