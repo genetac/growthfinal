@@ -212,6 +212,22 @@
         }
       ],
       "receipt": "tests/completed/scan-archive-20261028233121264.json"
+    },
+    {
+      "id": "keyword-discovery",
+      "purpose": "Seed phrases get DataForSEO Labs metrics (overview) or related ideas, archive first: phrases with fresh metrics for the market are not bought again, phrases without data stay unknown, ad competition and organic difficulty stay separate, every phrase gets its own index row; Google Places is the default discovery source with its answers archived and reused, and the browser collector can be preferred.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/keyword-discovery/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/keyword-discovery/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/keyword-discovery-20261028235010847.json"
     }
   ]
 }

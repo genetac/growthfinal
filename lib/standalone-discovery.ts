@@ -2,6 +2,7 @@ import { runtimeValue } from './runtime';
 import { normalizeDiscoveryObservation, type DiscoveryObservation } from './discovery-identity';
 import { fetchWithoutRedirect } from './fetch-without-redirect';
 import { observeWebsiteCandidate } from './providers';
+import { archivedRequest, type ObservationArchive } from './market-observations';
 
 export type StandaloneQuery = { mode?: string; business?: string; category?: string; city?: string; country?: string; website?: string };
 export type StandaloneResult = { status: 'candidates' | 'no-matches' | 'action-required' | 'failed'; provider: string; detail: string; candidates: Array<DiscoveryObservation & { acquisitionProvider: string }>; truncated?: boolean };
@@ -9,8 +10,12 @@ export function standaloneDiscoveryReadiness(overrides:Record<string,string> = {
   const value=(name:string)=>overrides[name] ?? runtimeValue(name);
   const browser = Boolean(value('GROWTH_OS_COLLECTOR_URL') && value('GROWTH_OS_COLLECTOR_TOKEN'));
   const places = value('GROWTH_OS_PLACES_ENABLED') === 'true' && Boolean(value('GOOGLE_PLACES_API_KEY'));
-  return { extensionRequired: false, provider: browser ? 'growth-os-browser' : places ? 'google-places' : 'unconfigured', configured: browser || places, workspaceView: browser && value('GROWTH_OS_LOCAL') === 'true',
-    detail: browser ? 'Standalone browser collector configured. Live availability is checked when discovery runs.' : places ? 'Google Places enabled. One bounded, billable Text Search call per discovery attempt.' : 'Start the local app with node scripts/start-local.mjs, or configure a hosted collector / Google Places in server settings.' };
+  // G4: Google Places is the default source when it is configured; GROWTH_OS_DISCOVERY_SOURCE=browser keeps the
+  // browser collector (search links) first. Archived Places answers for the same search are reused while fresh.
+  const preferBrowser = value('GROWTH_OS_DISCOVERY_SOURCE') === 'browser';
+  const provider = places && !(preferBrowser && browser) ? 'google-places' : browser ? 'growth-os-browser' : 'unconfigured';
+  return { extensionRequired: false, provider, configured: browser || places, workspaceView: browser && value('GROWTH_OS_LOCAL') === 'true',
+    detail: provider === 'google-places' ? 'Google Places enabled. One bounded, billable Text Search call per discovery attempt; a fresh archived answer to the same search is reused instead.' : browser ? 'Standalone browser collector configured. Live availability is checked when discovery runs.' : 'Start the local app with node scripts/start-local.mjs, or configure a hosted collector / Google Places in server settings.' };
 }
 export function collectorUrl() {
   const url = new URL(runtimeValue('GROWTH_OS_COLLECTOR_URL'));
@@ -42,8 +47,10 @@ export async function cancelStandaloneDiscovery(runId: string,workspaceId='') {
     return (await response.json() as {cancelled?:boolean}).cancelled===true;
   } catch { return false; }
 }
-export async function discoverStandalone(query: StandaloneQuery, runId = '', sourceMode: 'search' | 'current-view' = 'search', overrides:Record<string,string> = {}, workspaceId=''): Promise<StandaloneResult> {
-  if (sourceMode === 'current-view' && (runtimeValue('GROWTH_OS_LOCAL') !== 'true' || standaloneDiscoveryReadiness().provider !== 'growth-os-browser' || query.mode === 'website')) throw Error('Reading the open Maps view requires the local standalone browser.');
+export async function discoverStandalone(query: StandaloneQuery, runId = '', sourceMode: 'search' | 'current-view' = 'search', overrides:Record<string,string> = {}, workspaceId='', archive?: ObservationArchive): Promise<StandaloneResult> {
+  // Reading the open Maps view always uses the local browser collector, whatever the default source is.
+  const browserReady = Boolean(runtimeValue('GROWTH_OS_COLLECTOR_URL') && runtimeValue('GROWTH_OS_COLLECTOR_TOKEN'));
+  if (sourceMode === 'current-view' && (runtimeValue('GROWTH_OS_LOCAL') !== 'true' || !browserReady || query.mode === 'website')) throw Error('Reading the open Maps view requires the local standalone browser.');
   if (query.mode === 'website') {
     try {
       const candidate = await observeWebsiteCandidate(query.website || '');
@@ -52,12 +59,13 @@ export async function discoverStandalone(query: StandaloneQuery, runId = '', sou
       return { status: 'failed', provider: 'public-website', detail: error instanceof Error ? error.message.slice(0, 500) : 'Website discovery failed.', candidates: [] };
     }
   }
-  const readiness = standaloneDiscoveryReadiness(overrides);
+  const ready = standaloneDiscoveryReadiness(overrides);
+  const readiness = sourceMode === 'current-view' ? { ...ready, provider: 'growth-os-browser' } : ready;
   if (!readiness.configured) return { status: 'action-required', provider: readiness.provider, detail: readiness.detail, candidates: [] };
   const textQuery = [query.mode === 'market' ? query.category : query.business, query.city, query.country].filter(Boolean).join(', ').slice(0, 500);
   if (!textQuery) throw Error('A business or market query is required.');
   try {
-    let raw: Record<string, unknown>[], emptyObserved = false, truncated = false;
+    let raw: Record<string, unknown>[], emptyObserved = false, truncated = false, reusedFrom = '';
     if (readiness.provider === 'growth-os-browser') {
       const assigned=runtimeValue('GROWTH_OS_COLLECTOR_WORKSPACE_ID');
       if(runtimeValue('GROWTH_OS_LOCAL')!=='true'&&(!assigned||assigned!==workspaceId))return {status:'action-required',provider:readiness.provider,detail:'This hosted collector needs an isolated workspace assignment. A shared browser profile cannot collect for multiple workspaces.',candidates:[]};
@@ -70,10 +78,21 @@ export async function discoverStandalone(query: StandaloneQuery, runId = '', sou
       if (result.status !== 'complete' || !Array.isArray(result.candidates)) throw Error(String(result.detail || 'Collector did not return a completed observation batch.').slice(0, 500));
       raw = result.candidates; emptyObserved = result.emptyObserved === true; truncated = result.truncated === true;
     } else {
-      const response = await fetchWithoutRedirect('https://places.googleapis.com/v1/places:searchText', { method: 'POST', headers: { 'content-type': 'application/json', 'X-Goog-Api-Key': overrides.GOOGLE_PLACES_API_KEY ?? runtimeValue('GOOGLE_PLACES_API_KEY'), 'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.addressComponents,places.primaryTypeDisplayName,places.nationalPhoneNumber,places.websiteUri,places.rating,places.userRatingCount,places.googleMapsUri,nextPageToken' }, body: JSON.stringify({ textQuery, pageSize: query.mode === 'market' ? 10 : 5 }), signal: AbortSignal.timeout(20000) }, 'Google Places');
-      if (!response.ok) throw Error(`Google Places returned HTTP ${response.status}. Check API enablement, key restrictions and billing.`);
-      const payload = await response.json() as { places?: Array<Record<string, unknown>>; nextPageToken?: string; error?: unknown };
-      if (payload.error || (payload.places !== undefined && !Array.isArray(payload.places))) throw Error('Google Places returned an invalid observation batch.');
+      const fieldMask = 'places.id,places.displayName,places.formattedAddress,places.addressComponents,places.primaryTypeDisplayName,places.nationalPhoneNumber,places.websiteUri,places.rating,places.userRatingCount,places.googleMapsUri,nextPageToken';
+      const request = { textQuery, pageSize: query.mode === 'market' ? 10 : 5, fieldMask };
+      const answer = await archivedRequest<{ places?: Array<Record<string, unknown>>; nextPageToken?: string; error?: unknown }>(archive, {
+        provider: 'google-places', endpoint: 'places:searchText', capability: 'places-text-search', adapterVersion: 'places-text-1', scope: 'market',
+        subjectKind: 'area', subjectKey: textQuery, locationCode: [query.city, query.country].filter(Boolean).join(','), language: '', device: '', request, freshnessDays: 30,
+      }, async () => {
+        const response = await fetchWithoutRedirect('https://places.googleapis.com/v1/places:searchText', { method: 'POST', headers: { 'content-type': 'application/json', 'X-Goog-Api-Key': overrides.GOOGLE_PLACES_API_KEY ?? runtimeValue('GOOGLE_PLACES_API_KEY'), 'X-Goog-FieldMask': fieldMask }, body: JSON.stringify({ textQuery, pageSize: request.pageSize }), signal: AbortSignal.timeout(20000) }, 'Google Places');
+        if (!response.ok) throw Error(`Google Places returned HTTP ${response.status}. Check API enablement, key restrictions and billing.`);
+        const body = await response.json() as { places?: Array<Record<string, unknown>>; nextPageToken?: string; error?: unknown };
+        if (body.error || (body.places !== undefined && !Array.isArray(body.places))) throw Error('Google Places returned an invalid observation batch.');
+        // Places does not report a price per call; the cost of a Text Search (Enterprise fields) is set on the Google account.
+        return { raw: body, rows: (body.places || []).map(p => ({ id: p.id, name: (p.displayName as { text?: string })?.text, website: p.websiteUri, rating: p.rating, ratings: p.userRatingCount, category: (p.primaryTypeDisplayName as { text?: string })?.text })), itemCount: (body.places || []).length, costUsd: 0 };
+      });
+      const payload = answer.raw;
+      reusedFrom = answer.observation?.reused ? answer.observation.capturedAt : '';
       raw = (payload.places || []).map(place => {
         const components = Array.isArray(place.addressComponents) ? place.addressComponents as Array<{ longText?: string; types?: string[] }> : [];
         const component = (type: string) => components.find(row => row.types?.includes(type))?.longText || '';
@@ -88,7 +107,8 @@ export async function discoverStandalone(query: StandaloneQuery, runId = '', sou
       seen.add(key); return true;
     });
     if (!candidates.length && !emptyObserved) throw Error('No anchored candidates and no observed completed empty search.');
-    return { status: candidates.length ? 'candidates' : 'no-matches', provider: readiness.provider, detail: truncated ? 'Bounded batch captured; more source results may exist.' : 'Completed bounded source observation.', candidates, truncated };
+    const detail = (truncated ? 'Bounded batch captured; more source results may exist.' : 'Completed bounded source observation.') + (reusedFrom ? ` Reused from the scan archive (captured ${reusedFrom}); no Places request was made.` : '');
+    return { status: candidates.length ? 'candidates' : 'no-matches', provider: readiness.provider, detail, candidates, truncated };
   } catch (error) {
     return { status: 'failed', provider: readiness.provider, detail: error instanceof Error ? error.message.slice(0, 500) : 'Standalone discovery failed.', candidates: [] };
   }

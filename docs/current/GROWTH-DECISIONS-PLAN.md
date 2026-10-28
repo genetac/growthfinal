@@ -140,7 +140,7 @@ Before any feature is promised to a client, check each provider against the actu
 |---|---|---|
 | A. Archive — **done 29 Oct (on recorded responses)** | `market_observations` table and R2 raw storage; adapters write observations; reuse before paying; spend ledger per provider and run; backfill from existing scans | A run on recorded provider responses stores observations; a second run with the same request reuses them at zero cost; backfill turns every stored scan dataset into observations without changing the scans; private rows never show for another business |
 | B. Prior knowledge — **done 29 Oct (API and panel; panel not opened in a browser)** | `/admin` panel for a new or existing business: earlier SERPs, keywords, competitors, decisions and outcomes, with dates and freshness | A second business in the same city and category sees the first one's market observations, never its private data |
-| C. Keyword discovery | Labs Keyword Overview and Ideas adapters for seed phrases; missing data kept as unknown | Seeds produce sourced keyword observations with cost; no-data keywords are unknown, not zero |
+| C. Keyword discovery — **done 29 Oct (recorded answers)** | Labs Keyword Overview and Ideas adapters for seed phrases; missing data kept as unknown | Seeds produce sourced keyword observations with cost; no-data keywords are unknown, not zero |
 | D. Decisions | `growth_decisions`, versioned scoring with input snapshots, confidence and risk, state machine, approval per version, execution receipt | An operator creates a decision from a saved business revision, sees its evidence and score breakdown, approves or rejects it, and reopens it later unchanged; an edit after approval returns it to review |
 | E. Clusters and briefs | Explainable clusters; structured brief; QA checks | A reviewer sees why each opportunity was proposed, what is missing, and how a changed assumption changes the score |
 | F. Outcomes and calibration | Measurement periods from Search Console and the archive; calibration report per scoring version; new scoring versions only by approval | A completed decision gets an outcome record; the report compares predicted with observed; changing weights creates a new version and leaves old decisions explainable |
@@ -156,6 +156,22 @@ Every phase ships with tests on recorded provider responses. No live provider ca
 - `GET/POST /api/scan-archive` (workspace read / operate), and a "Scan archive" panel under the business dossier (`/admin?view=analysis&businessId=…`).
 - Not yet archived: SerpApi and ValueSERP answers (DataForSEO is the default SERP provider), Search Console and Business Profile syncs (they will be written as `private`).
 - Tested on recorded DataForSEO answers with real SQL (D1 stand-in) and an in-memory R2; no live provider call was made.
+
+### Phase C as built (29 October 2026)
+
+- `lib/keyword-discovery.ts`, `POST /api/keyword-discovery` (operate), "Find keywords" in the Scan archive panel.
+  - Overview: up to 700 phrases; ideas: up to 200 seeds and 1,000 ideas.
+  - Country market from the business (Lithuania → "Lithuania" / `lt`). Labs coverage for a market must be confirmed on the account.
+- **Archive first, per phrase.**
+  - Overview requests only phrases without fresh metrics (30 days) for that market.
+  - Every phrase gets its own index row (`keyword-metrics`), including phrases without data: they are recorded as unknown, never zero, and not bought again while fresh.
+  - Ideas answers are reused whole.
+- Ad competition (paid search) and organic keyword difficulty (provider scale) are separate fields.
+- Budget cap; nothing is requested below the per-request reserve or without credentials (known phrases are still shown).
+- **Google Places is the default discovery source (G4)** when configured.
+  - `GROWTH_OS_DISCOVERY_SOURCE=browser` puts the browser collector (search links) first; reading the open Maps view always uses the browser.
+  - Places answers are archived (market, 30 days) and a fresh answer to the same search is reused instead of paid.
+  - Places reports no price per call; its cost is set on the Google account.
 
 ## 7. Decisions (answered by the owner, 29 October 2026)
 

@@ -4,6 +4,20 @@ import {useCallback,useEffect,useState} from 'react';
 type Obs={id:string;provider:string;capability:string;subject:string;location:string;language:string;capturedAt:string;fresh:boolean;reusable:boolean;items:number;source:string;topDomains?:string[]};
 type Prior={business:{name:string;city:string;category:string;domain:string};ownDomain:Obs[];marketSearches:Obs[];competitors:Obs[];sameCityAndCategory:{businessId:string;name:string;observations:number}[];boundary:string};
 type Spend={provider:string;mode:'paid'|'reused';count:number;costUsd:number};
+type Kw={keyword:string;status:'measured'|'no-data';searchVolume:number|null;cpcUsd:number|null;adCompetitionLevel:string|null;keywordDifficulty:number|null;mainIntent:string|null;observedAt:string;from:'provider'|'archive'};
+type Discovery={status:string;detail:string;costUsd:number;fromArchive:number;keywords:Kw[];market:{locationName:string;languageCode:string}};
+const show=(v:number|string|null)=>v===null||v===undefined?'no data':String(v);
+/** Seeds in, metrics out: archive first, paid only for phrases without fresh data (phase C). */
+function KeywordDiscovery({businessId,onDone}:{businessId:string;onDone:()=>void}){
+ const [seeds,setSeeds]=useState(''),[mode,setMode]=useState<'overview'|'ideas'>('overview'),[budget,setBudget]=useState('0.20'),[busy,setBusy]=useState(false),[out,setOut]=useState<Discovery|null>(null),[err,setErr]=useState('');
+ async function run(){setBusy(true);setErr('');try{const r=await fetch('/api/keyword-discovery',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({businessId,mode,seeds:seeds.split(/\n|,/),budgetLimitUsd:Number(budget)})}),j=await r.json() as {result?:Discovery;error?:string};if(!r.ok){setErr(j.error||'Failed');return;}setOut(j.result||null);onDone();}finally{setBusy(false);}}
+ return <div><h4>Find keywords</h4><p className="am-note">One phrase per line. Phrases already measured for this market in the last 30 days come from the archive at no cost. A phrase without data is unknown, not zero.</p>
+  <p><label>Phrases<textarea rows={4} cols={50} value={seeds} onChange={e=>setSeeds(e.target.value)}/></label> <label>Mode<select value={mode} onChange={e=>setMode(e.target.value as 'overview'|'ideas')}><option value="overview">Metrics for these phrases</option><option value="ideas">Related phrase ideas</option></select></label> <label>Budget cap $<input size={5} value={budget} onChange={e=>setBudget(e.target.value)}/></label> <button type="button" className="cui-secondary" disabled={busy||!seeds.trim()} onClick={()=>void run()}>Look up</button></p>
+  {err&&<p role="alert">{err}</p>}
+  {out&&<><p><small>{out.market.locationName} / {out.market.languageCode} · {out.detail} · paid ${out.costUsd.toFixed(4)} · from archive {out.fromArchive}</small></p>
+   <table><thead><tr><th>Phrase</th><th>Monthly searches</th><th>Organic difficulty (provider scale)</th><th>Ad competition</th><th>CPC $</th><th>Intent</th><th>Observed</th></tr></thead><tbody>{out.keywords.map(k=><tr key={k.keyword}><td>{k.keyword}</td><td>{show(k.searchVolume)}</td><td>{show(k.keywordDifficulty)}</td><td>{show(k.adCompetitionLevel)}</td><td>{show(k.cpcUsd)}</td><td>{show(k.mainIntent)}</td><td>{k.observedAt.slice(0,10)}{k.from==='archive'?' · archive':''}</td></tr>)}</tbody></table></>}
+ </div>;
+}
 
 const day=(iso:string)=>iso.slice(0,10);
 function Rows({items,empty}:{items:Obs[];empty:string}){
@@ -27,6 +41,7 @@ export function ScanArchivePanel({businessId}:{businessId:string}){
    <h4>Searches in {prior.business.city} ({prior.business.category})</h4><Rows items={prior.marketSearches} empty="No earlier searches in this market."/>
    <h4>This business&apos;s domain{prior.business.domain?` (${prior.business.domain})`:''}</h4><Rows items={prior.ownDomain} empty="Nothing recorded about this domain yet."/>
    <h4>Competitors seen in those searches</h4><Rows items={prior.competitors} empty="No competitor data yet."/>
+   <KeywordDiscovery businessId={businessId} onDone={()=>void load()}/>
    <h4>Other clients here</h4>{prior.sameCityAndCategory.length?<ul>{prior.sameCityAndCategory.map(n=><li key={n.businessId}>{n.name} · {n.observations} observations</li>)}</ul>:<p className="am-note">No other client in the same city and category.</p>}
    <p className="am-note">{prior.boundary}</p></>}
   <p><button type="button" className="cui-secondary" disabled={busy} onClick={()=>void backfill()}>Archive data from earlier scans</button> {msg&&<span role="status">{msg}</span>}</p>
