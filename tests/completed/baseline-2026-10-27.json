@@ -419,7 +419,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "6d91c3b2d31c1faed3a4fdc827ffccba48ad2298134aecad6bd806bbe22f6c30"
+      "sha256": "e24e91d962ac8091817c7e4181d653d07cfe0cd3d1aabe33d26ee36fdcb5eeb1"
     },
     {
       "path": "tests/d1-runtime-bootstrap.test.mjs",
@@ -427,7 +427,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "b167da29e084728634c8f9f91471ed30eea1a8552b7ae1d3e92d468a91a1460c"
+      "sha256": "9195f9a01c4df79f0192a15831c5f376999f4691580fc7c6ce52c5e3570701c6"
     },
     {
       "path": "tests/deterministic-maps-and-final-review-v9602.test.js",
@@ -904,6 +904,24 @@
     {
       "path": "tests/workspace-scope-repairs.test.mjs",
       "sha256": "d8f09cc4a0cec3acd66d5183cb9b837439a268dd8e9058b09eefb69291fbc62c"
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-10-28",
+      "reason": "Migration 0077_engagement_blueprints adds one table and one migration file. The invariants (the whole chain applies; the upgrade reaches the full schema; nothing is blocked) are unchanged. Only the expected counts moved: 75\u219276 files, 39\u219240 marked and 199\u2192200 tables.",
+      "files": [
+        {
+          "path": "tests/d1-migration-chain.test.mjs",
+          "previousSha256": "6d91c3b2d31c1faed3a4fdc827ffccba48ad2298134aecad6bd806bbe22f6c30",
+          "sha256": "e24e91d962ac8091817c7e4181d653d07cfe0cd3d1aabe33d26ee36fdcb5eeb1"
+        },
+        {
+          "path": "tests/d1-upgrade-transition.test.mjs",
+          "previousSha256": "b167da29e084728634c8f9f91471ed30eea1a8552b7ae1d3e92d468a91a1460c",
+          "sha256": "9195f9a01c4df79f0192a15831c5f376999f4691580fc7c6ce52c5e3570701c6"
+        }
+      ]
     }
   ]
 }

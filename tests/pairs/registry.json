@@ -35,7 +35,7 @@
     },
     {
       "id": "module-overview",
-      "purpose": "Show each selected module’s workflow, kit relationship and truthful sample type.",
+      "purpose": "Show each selected module\u2019s workflow, kit relationship and truthful sample type.",
       "status": "completed",
       "tests": [
         {
@@ -160,6 +160,66 @@
         }
       ],
       "receipt": "tests/completed/proposal-handoff-20261027140627365.json"
+    },
+    {
+      "id": "engagement-ledger",
+      "purpose": "Engine and Node kit store: points and stamps, vouchers, refunds, approvals, and the vendored-copy lock (VALUE-CORE-1, VALUE-CARD-2, VALUE-CONNECT-5).",
+      "status": "active",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engagement-ledger/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engagement-ledger/boundaries.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "engagement-blueprints",
+      "purpose": "Growth OS drafts, approves and signs program configurations per client intake; the kit verifies them offline.",
+      "status": "active",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engagement-blueprints/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engagement-blueprints/boundaries.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "kit-contacts",
+      "purpose": "One canonical contact per real person with a review list, safe merge and approvals (KIT-CRM-1).",
+      "status": "active",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/kit-contacts/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/kit-contacts/boundaries.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "kit-consent-retention",
+      "purpose": "Consent records, segments from blueprint thresholds, retention and erasure (KIT-CRM-1).",
+      "status": "active",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/kit-consent-retention/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/kit-consent-retention/boundaries.test.mjs"
+        }
+      ]
     }
   ]
 }
