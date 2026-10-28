@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "engagement-ledger",
+  "status": "completed",
+  "completedAt": "2026-10-28T07:20:38.429Z",
+  "sourceBaseCommit": "600b1658deb3e09185becd5a2ac6f83833742b35",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/engagement-ledger/behavior.test.mjs tests/pairs/engagement-ledger/boundaries.test.mjs",
+  "result": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "7599ee1e45d6434911878083a307fec6d94ae0040c2f5dc8a9091ad413cd7541",
+  "testFiles": [
+    {
+      "path": "tests/pairs/engagement-ledger/behavior.test.mjs",
+      "sha256": "3fb91fffb7aaff16d0f0b2e68f4c5264d289da3df57866676cd95873d6bc3c07"
+    },
+    {
+      "path": "tests/pairs/engagement-ledger/boundaries.test.mjs",
+      "sha256": "81a4c785ba46e8efd7b68d3288ddd0521d33c9397153682cdc4195a754e92da8"
+    }
+  ]
+}

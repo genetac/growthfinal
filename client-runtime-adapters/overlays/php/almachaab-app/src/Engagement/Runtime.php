@@ -1,0 +1,278 @@
+<?php
+declare(strict_types=1);
+
+namespace Alma\Engagement;
+
+use Alma\{Config, Db, Settings};
+
+/**
+ * The customer value engine inside the PHP kit. Same tables, same decisions as the Node kit; unlike the Node kit it lives in the kit's
+ * own SQLite file (PHP has no Prisma to drop its tables). Port of src/lib/engagement-runtime.ts and engagement-config.ts.
+ */
+final class Runtime
+{
+    public const POINTS_PROGRAM = 'prog-points';
+    public const STAMPS_PROGRAM = 'prog-stamps';
+    public const TERMS_VERSION = 'terms-1';
+    public const CODE_PREFIX = 'ALMA';
+    public const VOUCHER_MINUTES = 30 * 24 * 60;
+    public const LOYALTY_DEFAULTS = ['enabled' => false, 'pointsPerEuro' => 1, 'stampGoal' => 8, 'welcomeBonus' => 0];
+    private const DEFAULT_KEYWORDS = [
+        'alus', 'alaus', 'alų', 'vynas', 'vyno', 'vyną', 'degtinė', 'degtinės', 'viskis', 'viskio', 'konjakas', 'likeris', 'romas', 'džinas', 'tekila', 'šampanas', 'prosecco', 'cava', 'sidras',
+        'alkoholis', 'alkoholinis', 'alkoholiniai', 'cigaretės', 'cigaras', 'tabakas', 'šiša', 'arakas',
+        'wine', 'beer', 'whisky', 'whiskey', 'vodka', 'rum', 'gin', 'tequila', 'cider', 'champagne', 'liqueur', 'spirits', 'tobacco', 'cigarette', 'cigar', 'hookah', 'shisha', 'arak', 'arrack', 'lager',
+    ];
+
+    private static ?Store $engine = null;
+    private static ?ContactStore $contacts = null;
+    private static bool $booting = false;
+    private static bool $ready = false;
+
+    public static function reset(): void { self::$engine = null; self::$contacts = null; self::$ready = false; self::$booting = false; }
+
+    public static function engine(): Store { self::boot(); return self::$engine; }
+    public static function contacts(): ContactStore { self::boot(); return self::$contacts; }
+
+    private static function open(): void
+    {
+        if (self::$engine) return;
+        self::$engine = new Store((string) Config::get('business_id', 'kit'));
+        self::$engine->migrate();
+        self::$contacts = new ContactStore(self::$engine);
+    }
+
+    private static function boot(): void
+    {
+        self::open();
+        if (self::$ready || self::$booting) return;
+        self::$booting = true;
+        try {
+            self::bootConfigFile();
+            self::syncPrograms();
+            self::bootMigration();
+            self::$ready = true;
+        } finally { self::$booting = false; }
+    }
+
+    public static function loyaltySettings(): array
+    {
+        $saved = Settings::get('loyalty');
+        return array_merge(self::LOYALTY_DEFAULTS, is_array($saved) ? $saved : []);
+    }
+
+    public static function importedConfig(): ?array
+    {
+        $c = Settings::get('engagement:config');
+        return is_array($c) && $c ? $c : null;
+    }
+
+    /** Programs as the owner configured them: a signed imported blueprint if there is one, otherwise the loyalty settings. */
+    public static function desiredPrograms(): array
+    {
+        $imported = self::importedConfig();
+        $find = function (string $key) use ($imported) { foreach ($imported['programs'] ?? [] as $p) if (($p['key'] ?? null) === $key) return $p; return null; };
+        $cfg = self::loyaltySettings();
+        $bp = Program::blueprintFor('restaurant', ['mode' => 'solo']);
+        $points = $find('points') ?? $bp['programs'][0];
+        $stamps = $find('stamps') ?? $bp['programs'][1];
+        if (!$find('points')) {
+            $r = Units::rateFromDecimal((float) $cfg['pointsPerEuro']);
+            $points['rules'] = $cfg['pointsPerEuro'] > 0 ? [['id' => 'purchase-spend', 'version' => 1, 'status' => 'active', 'kind' => 'purchase', 'when' => [], 'award' => ['type' => 'rate', 'amount' => $r['points'], 'perMinor' => $r['perMinor']], 'maxPerActivity' => 100000]] : [];
+            $points['approvals'] = Program::approvalsFromEuro($points, ['mode' => $points['approvals']['mode']]);
+            $points['enrolment']['termsVersion'] = self::TERMS_VERSION;
+        }
+        if (!$find('stamps')) {
+            $stamps['rewards'] = [['key' => 'full-card', 'name' => 'Full stamp card', 'cost' => max(1, (int) $cfg['stampGoal']), 'stock' => null, 'perMemberLimit' => null, 'fulfilment' => 'counter', 'approvalAbove' => null]];
+            $stamps['approvals'] = Program::approvalsFromEuro($stamps, ['mode' => $stamps['approvals']['mode']]);
+            $stamps['enrolment']['termsVersion'] = self::TERMS_VERSION;
+        }
+        return ['points' => $points, 'stamps' => $stamps];
+    }
+
+    public static function segmentThresholds(): array
+    {
+        return self::importedConfig()['segments'] ?? Program::blueprintFor('restaurant')['segments'];
+    }
+
+    public static function syncPrograms(): void
+    {
+        $engine = self::$engine;
+        $now = Units::now();
+        $want = self::desiredPrograms();
+        foreach ([[self::POINTS_PROGRAM, $want['points']], [self::STAMPS_PROGRAM, $want['stamps']]] as [$id, $cfg]) {
+            $bad = Program::validate($cfg);
+            if ($bad) throw new EngagementError('invalid_program', 'Lojalumo programos nustatymai netinkami: ' . implode('; ', $bad));
+            try { $engine->config($id); $engine->updateProgram($id, $cfg, $now); } catch (EngagementError $e) { if ($e->errorCode !== 'unknown_program') throw $e; $engine->addProgram($id, $cfg, $now); }
+            foreach ($cfg['rewards'] as $r) $engine->upsertReward($id, ['key' => $r['key'], 'name' => $r['name'], 'cost' => $r['cost'], 'status' => $cfg['status'] === 'active' ? 'active' : 'draft', 'stock' => $r['stock'], 'perMemberLimit' => $r['perMemberLimit'], 'approvalAbove' => $r['approvalAbove'], 'fulfilment' => $r['fulfilment']]);
+        }
+    }
+
+    public static function refreshPrograms(): void { self::open(); self::syncPrograms(); }
+
+    /** What the member page shows as the earning rate and the stamp goal: read from the running programs. */
+    public static function displayRates(): array
+    {
+        $engine = self::engine();
+        $rate = null;
+        foreach ($engine->config(self::POINTS_PROGRAM)['rules'] as $r) if ($r['status'] === 'active' && $r['award']['type'] === 'rate') { $rate = $r; break; }
+        $card = null;
+        foreach ($engine->config(self::STAMPS_PROGRAM)['rewards'] as $r) if ($r['key'] === 'full-card') $card = $r;
+        $ppe = $rate ? $rate['award']['amount'] * 100 / $rate['award']['perMinor'] : 0;
+        return ['pointsPerEuro' => floor($ppe) == $ppe ? (int) $ppe : $ppe, 'stampGoal' => $card['cost'] ?? 8];
+    }
+
+    // ---- signed configuration (the kit stays offline; the file is carried in) ----------------------
+
+    public static function publicKey(): string { return trim((string) (Config::get('engagement_config_public_key') ?: getenv('ENGAGEMENT_CONFIG_PUBLIC_KEY') ?: '')); }
+
+    /** → ['replay' => bool, 'config' => array]. Throws EngagementError('config_refused', message) with the reasons in getPrevious-free form. */
+    public static function importConfig(string $envelopeJson, string $by, bool $refresh = true): array
+    {
+        self::open();
+        $key = self::publicKey();
+        if ($key === '') throw new EngagementError('config_refused', 'This site has no verification key configured (engagement_config_public_key), so it cannot accept a configuration file.');
+        try { $raw = ConfigEnvelope::b64urlDecode($key); } catch (\Throwable) { $raw = ''; }
+        if (strlen($raw) !== 32) throw new EngagementError('config_refused', 'The verification key is not a valid Ed25519 public key.');
+        $v = ConfigEnvelope::verify($envelopeJson, $raw);
+        if (!$v['ok']) throw new EngagementError('config_refused', $v['failure'] === 'invalid_config' ? 'The configuration file is signed but not valid: ' . implode('; ', $v['errors']) : 'The configuration file could not be verified. It was not imported.');
+        $p = $v['payload'];
+        $current = self::importedConfig();
+        if ($current) {
+            if ($current['payloadSha256'] === $v['sha256']) return ['replay' => true, 'config' => $current];
+            if ($current['source']['blueprintId'] !== $p['source']['blueprintId']) throw new EngagementError('config_refused', 'This file belongs to a different business than the configuration already in use.');
+            if ($p['source']['version'] <= $current['source']['version']) throw new EngagementError('config_refused', "Version {$p['source']['version']} is not newer than the version in use ({$current['source']['version']}).");
+        }
+        $config = ['programs' => $p['programs'], 'segments' => $p['segments'], 'restrictedKeywords' => $p['restrictedKeywords'] ?? [], 'regulatedConfirmation' => $p['regulatedConfirmation'] ?? null, 'businessType' => $p['businessType'], 'source' => $p['source'], 'payloadSha256' => $v['sha256'], 'importedAt' => Units::now(), 'importedBy' => $by];
+        Settings::set('engagement:config', $config);
+        Settings::reset();
+        if ($refresh) self::syncPrograms();
+        return ['replay' => false, 'config' => $config];
+    }
+
+    private static function bootConfigFile(): void
+    {
+        foreach ([dirname(Config::get('db_path')) . '/engagement-config.json', ALMA_APP_DIR . '/engagement-config.json'] as $file) {
+            if (!is_file($file)) continue;
+            try { self::importConfig((string) file_get_contents($file), 'kit-file', false); }
+            catch (EngagementError $e) { self::$engine->attention('config_file_refused', 'file:' . basename($file), ['reason' => mb_substr($e->getMessage(), 0, 200)], Units::now()); }
+            return;
+        }
+    }
+
+    // ---- first boot: contacts from users and orders, then the old loyalty tables onto the ledger ----
+
+    public static function backfillContactsFromKit(?int $sinceMs = null): array
+    {
+        self::open();
+        $engine = self::$engine; $contacts = self::$contacts;
+        $users = array_map(fn($u) => ['id' => $u['id'], 'email' => $u['email'], 'name' => $u['name'], 'phone' => $u['phone'], 'createdAt' => Db::iso($u['createdAt'])], Db::all('SELECT id, email, name, phone, createdAt FROM "User"'));
+        $rows = Db::all('SELECT id, customerName, email, phone, userId, createdAt, marketingConsent FROM "Order"' . ($sinceMs ? ' WHERE createdAt >= ' . (int) $sinceMs : '') . ' ORDER BY createdAt ASC');
+        $orders = array_map(fn($o) => ['id' => $o['id'], 'customerName' => $o['customerName'], 'email' => $o['email'], 'phone' => $o['phone'], 'userId' => $o['userId'], 'createdAt' => Db::iso($o['createdAt'])], $rows);
+        $res = $contacts->backfill(['users' => $users, 'orders' => $orders], Units::now());
+        // Consent that already existed: the checkout box and marketing-push subscriptions.
+        $seeded = $engine->tx(function () use ($rows, $contacts) {
+            $n = 0;
+            foreach ($rows as $o) {
+                if (!$o['email']) continue;
+                $c = $contacts->forLink('order', $o['id']);
+                if (!$c) continue;
+                $at = Db::iso($o['createdAt']);
+                $all = array_values(array_filter($contacts->consents($c['id']), fn($r) => $r['purpose'] === 'marketing_email'));
+                $current = $all ? $all[count($all) - 1] : null;
+                $want = Db::bool($o['marketingConsent']) ? 'granted' : 'withdrawn';
+                if (!$current && $want === 'granted') { $contacts->recordConsent($c['id'], 'marketing_email', 'granted', ['version' => 'order-checkbox', 'source' => 'checkout', 'at' => $at]); $n++; }
+                elseif ($current && $current['state'] !== $want && Units::ms($current['at']) < Units::ms($at)) { $contacts->recordConsent($c['id'], 'marketing_email', $want, ['version' => 'order-checkbox', 'source' => 'checkout', 'at' => $at]); $n++; }
+            }
+            return $n;
+        });
+        $push = 0;
+        foreach (Db::all("SELECT userId, createdAt FROM PushSubscription WHERE audience = 'customer' AND userId IS NOT NULL") as $s) {
+            $c = $contacts->forUser((string) $s['userId']);
+            if ($c && !array_filter($contacts->consents($c['id']), fn($r) => $r['purpose'] === 'push')) { $contacts->recordConsent($c['id'], 'push', 'granted', ['version' => 'legacy-subscription', 'source' => 'push-subscription', 'at' => Db::iso($s['createdAt'])]); $push++; }
+        }
+        return $res + ['consentRecordsFromOrders' => $seeded, 'consentRecordsFromPush' => $push];
+    }
+
+    private static function bootMigration(): void
+    {
+        $engine = self::$engine; $contacts = self::$contacts;
+        if ($engine->getMeta('boot-migration')) return;
+        $now = Units::now();
+        $contactReport = self::backfillContactsFromKit();
+        $migration = null;
+        if (Db::one("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'LoyaltyProfile'")) {
+            $subjectOf = function (string $userId) use ($contacts, $now) {
+                $known = $contacts->forUser($userId);
+                if ($known) return $known['id'];
+                $made = $contacts->ensure(['name' => '', 'userId' => $userId, 'createdFrom' => 'user', 'now' => $now]);
+                return $made['contact']['id'] ?? $userId;
+            };
+            $migration = LegacyMigration::run($engine, ['pointsProgramId' => self::POINTS_PROGRAM, 'stampsProgramId' => self::STAMPS_PROGRAM, 'now' => $now, 'subjectOf' => $subjectOf]);
+            foreach ($migration['mismatches'] as $m) $engine->attention('migration_mismatch', "profile:{$m['profileId']}", ['stored' => $m['storedPoints'], 'logSum' => $m['logSum']], $now);
+        }
+        $engine->setMeta('boot-migration', Units::json(['at' => $now, 'contacts' => $contactReport, 'migration' => $migration]), $now);
+    }
+
+    public static function bootReport(): ?array
+    {
+        $raw = self::engine()->getMeta('boot-migration');
+        return $raw ? json_decode($raw, true) : null;
+    }
+
+    // ---- what may earn: alcohol and tobacco never do, so the kit hands the engine an eligible amount ----
+
+    public static function restrictedSettings(): array
+    {
+        $saved = Settings::get('engagement:restricted');
+        $saved = is_array($saved) ? $saved : [];
+        $imported = self::importedConfig();
+        return [
+            'itemIds' => $saved['itemIds'] ?? [], 'categoryIds' => $saved['categoryIds'] ?? [], 'allowItemIds' => $saved['allowItemIds'] ?? [],
+            'keywords' => array_values(array_unique([...self::DEFAULT_KEYWORDS, ...($saved['keywords'] ?? []), ...($imported['restrictedKeywords'] ?? [])])),
+        ];
+    }
+
+    private static function words(string $s): array
+    {
+        return array_values(array_filter(preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower(class_exists('Normalizer') ? (\Normalizer::normalize($s) ?: $s) : $s)) ?: []));
+    }
+
+    public static function looksRestricted(string $name, string $category, array $s): bool
+    {
+        $w = array_flip([...self::words($name), ...self::words($category)]);
+        foreach ($s['keywords'] as $k) if (isset($w[mb_strtolower($k)])) return true;
+        return false;
+    }
+
+    /** The part of an order that may earn, in minor units. Unreadable items earn nothing. */
+    public static function eligibleFor(array $order): array
+    {
+        $total = max(0, (int) round(((float) ($order['total'] ?? 0)) * 100));
+        $items = json_decode((string) ($order['itemsJson'] ?? '[]'), true);
+        if (!is_array($items)) return ['eligibleMinor' => 0, 'totalMinor' => $total, 'restrictedSeen' => false, 'readable' => false];
+        if (!$items) return ['eligibleMinor' => $total, 'totalMinor' => $total, 'restrictedSeen' => false, 'readable' => true];
+        $rs = self::restrictedSettings();
+        $ids = array_values(array_filter(array_map(fn($i) => (string) ($i['id'] ?? ''), $items)));
+        $menu = [];
+        if ($ids) foreach (Db::all('SELECT m.id, m.name, m.categoryId, c.name AS cat FROM MenuItem m LEFT JOIN Category c ON c.id = m.categoryId WHERE m.id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')', $ids) as $m) $menu[$m['id']] = $m;
+        $eligible = 0; $seen = false;
+        foreach ($items as $it) {
+            $line = max(0, (int) round(((float) ($it['price'] ?? 0)) * 100)) * max(0, (int) floor((float) ($it['qty'] ?? 0)));
+            $m = isset($it['id']) ? ($menu[(string) $it['id']] ?? null) : null;
+            $name = $m['name'] ?? (string) ($it['name'] ?? '');
+            $cat = $m['cat'] ?? '';
+            $allowed = $m ? in_array($m['id'], $rs['allowItemIds'], true) : false;
+            $restricted = !$allowed && (($m && (in_array($m['id'], $rs['itemIds'], true) || in_array($m['categoryId'], $rs['categoryIds'], true))) || self::looksRestricted($name, $cat, $rs));
+            if ($restricted) $seen = true; else $eligible += $line;
+        }
+        return ['eligibleMinor' => min($eligible, $total), 'totalMinor' => $total, 'restrictedSeen' => $seen, 'readable' => true];
+    }
+
+    public static function activityFromOrder(array $order): array
+    {
+        $e = self::eligibleFor($order);
+        $atMs = Db::ms($order['paidAt'] ?? null) ?? Db::ms($order['createdAt'] ?? null) ?? Db::now();
+        return ['id' => $order['id'], 'kind' => ($order['type'] ?? '') === 'reservation' ? 'booking' : 'purchase', 'source' => 'orders', 'at' => Db::iso($atMs),
+            'amountMinor' => $e['totalMinor'], 'eligibleAmountMinor' => $e['eligibleMinor'], 'currency' => 'EUR', 'channel' => 'online'] + ($e['restrictedSeen'] ? ['tags' => ['restricted']] : []);
+    }
+}

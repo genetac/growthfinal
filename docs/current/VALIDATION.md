@@ -18,6 +18,17 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Customer value engine — 28 October 2026
+
+Run in a Linux container with Node 24.22.1 (fetched from the npm registry for this run), PHP 8.3.6 and no network access to Prisma engines or any provider. Nothing below is CI, a browser check, a deployment or a live provider test.
+
+- Engine suites (`vendor/growth-engagement`): 107 tests pass. Golden vectors: PHP reproduces all 143 comparisons (5 ledger scenarios plus rules, approvals, thresholds, identifiers, matching, backfill, segments, consent, retention, blueprints).
+- Active pairs `engagement-ledger`, `engagement-blueprints`, `kit-contacts`, `kit-consent-retention`, `engagement-php`: 40 tests pass. The PHP pair includes a five-process race that produced exactly one voucher.
+- `tests/client-runtime/node-engagement.mts` (Prisma replaced by a SQLite stand-in) and `php-engagement.php` (native PDO SQLite): PASS, 14 and 15 checks.
+- `python3 scripts/verify-client-kits.py`: PASS for the three adapter 4 archives. `npx tsc --noEmit`: PASS. ESLint: no errors in files added or changed for this work; the repository still has 8 existing `react-hooks` errors in other files (`crm-workspace`, `project-architecture` (line 13, present before this work), `project-workspace`, `project-status`, `research-workspace`, `module-explorer`) that were not touched.
+- Full recursive runner (`node tests/run-all-tests.cjs`): **887 total, 885 passed, 0 failed, 2 existing historical-fixture skips**. The first run of the day had one failure, the generated module audit, whose recorded hashes pointed at files this change edited; it was regenerated with `scripts/audit-module-journey.mjs` and passes. Release manifests were re-frozen for this intentional change.
+- Not run: PHP 8.1 itself (the floor is guarded by a syntax and function check), real Prisma, Docker, a browser, shared hosting, GitHub Actions, any D1 remote migration.
+
 ## Module journey audit and navigation — 27 October 2026
 
 Baseline: Site source `9bc53ea9c4156cfb2e4812a1b1aa96a7489f8c7d`, matching GitHub draft PR source `87e42a49321da3068aec30ce3566b53d2baff6f0`, tree `d79961b76604c0e64a2dff45c5aee33892c80536`. An isolated checkout recovered the published source after the local workspace resumed at an older checkpoint; the prior checkout was preserved.

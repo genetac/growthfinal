@@ -35,7 +35,7 @@
     },
     {
       "id": "module-overview",
-      "purpose": "Show each selected module\u2019s workflow, kit relationship and truthful sample type.",
+      "purpose": "Show each selected module’s workflow, kit relationship and truthful sample type.",
       "status": "completed",
       "tests": [
         {
@@ -164,7 +164,7 @@
     {
       "id": "engagement-ledger",
       "purpose": "Engine and Node kit store: points and stamps, vouchers, refunds, approvals, and the vendored-copy lock (VALUE-CORE-1, VALUE-CARD-2, VALUE-CONNECT-5).",
-      "status": "active",
+      "status": "completed",
       "tests": [
         {
           "role": "behavior",
@@ -174,12 +174,13 @@
           "role": "boundaries",
           "path": "tests/pairs/engagement-ledger/boundaries.test.mjs"
         }
-      ]
+      ],
+      "receipt": "tests/completed/engagement-ledger-20261028072038429.json"
     },
     {
       "id": "engagement-blueprints",
       "purpose": "Growth OS drafts, approves and signs program configurations per client intake; the kit verifies them offline.",
-      "status": "active",
+      "status": "completed",
       "tests": [
         {
           "role": "behavior",
@@ -189,12 +190,13 @@
           "role": "boundaries",
           "path": "tests/pairs/engagement-blueprints/boundaries.test.mjs"
         }
-      ]
+      ],
+      "receipt": "tests/completed/engagement-blueprints-20261028072040449.json"
     },
     {
       "id": "kit-contacts",
       "purpose": "One canonical contact per real person with a review list, safe merge and approvals (KIT-CRM-1).",
-      "status": "active",
+      "status": "completed",
       "tests": [
         {
           "role": "behavior",
@@ -204,12 +206,13 @@
           "role": "boundaries",
           "path": "tests/pairs/kit-contacts/boundaries.test.mjs"
         }
-      ]
+      ],
+      "receipt": "tests/completed/kit-contacts-20261028072045370.json"
     },
     {
       "id": "kit-consent-retention",
       "purpose": "Consent records, segments from blueprint thresholds, retention and erasure (KIT-CRM-1).",
-      "status": "active",
+      "status": "completed",
       "tests": [
         {
           "role": "behavior",
@@ -219,7 +222,24 @@
           "role": "boundaries",
           "path": "tests/pairs/kit-consent-retention/boundaries.test.mjs"
         }
-      ]
+      ],
+      "receipt": "tests/completed/kit-consent-retention-20261028072051314.json"
+    },
+    {
+      "id": "engagement-php",
+      "purpose": "The PHP 8.1 port of the customer value engine reproduces the reference results, runs the whole flow on the kit's SQLite file and holds under concurrent redemption.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engagement-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engagement-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/engagement-php-20261028072052787.json"
     }
   ]
 }

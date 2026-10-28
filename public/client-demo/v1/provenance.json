@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceArchive": "Alma-Chaab-Node-v1.12.0-rc.15-growth3.zip",
-  "sourceSha256": "2964d686a2e8d7f59585628358cff00b47bef76c75f8683cfcdecfcdaab78c5d",
+  "sourceArchive": "Alma-Chaab-Node-v1.12.0-rc.15-growth4.zip",
+  "sourceSha256": "599ec2a2c5ef0fceb7277801a43f823cbb9b78b99a4fe2d20ae422a58db5a882",
   "scope": "Actual client React components; synthetic in-memory data; no backend, real login, payment, notification or campaign calls.",
   "networkPolicy": "connect-src none; sandbox allow-scripts without same-origin",
   "presentationAdaptations": [
@@ -49,7 +49,7 @@
     "src/components/cms/DocumentBlocks.tsx": "63523be18c844fc980d3a8d177b429e568231c258906e908b176829fb582e725",
     "src/components/cms/EditText.tsx": "3c6df7f061cd5a8642f9ee98d23b233929a7393419c746a40572f007ca6aef29",
     "src/components/cms/cms-page.css": "7ff4461ae6d0b81fe04a84bb04426e275a26d184933f56b89b122c7311064935",
-    "src/components/site/AccountClient.tsx": "4d63f841a27fe529cf9175f09563106c5c65eda55c55349857858abd7dd50670",
+    "src/components/site/AccountClient.tsx": "1075c15d1713c23e00ce522db86e1df44c6f99322632edca3edef416518da7ee",
     "src/components/site/AlmaSite.tsx": "e438e3ad9b7bd3058324f6fec8a64b68b9e7b9ac5736ba49867f949133285eab",
     "src/components/site/Checkout.tsx": "20931d0c049c7d3087ba760267488c7e721cd85c6848cceefaf9837c30a579e3",
     "src/components/site/CookieConsent.css": "c734d6c9d605ce0d361301fd47227d1d95420d2c961a0f22e87694efdcbb165e",
@@ -80,6 +80,6 @@
     "src/lib/theme-css.ts": "bf0d81ee2677ba3a54c0b25f9b464f3f0297eec8964576db85aa298e07d4af03",
     "src/lib/visitor.ts": "4a12fd6245a3d82ae4a093582881fb6c751f87964e774d8a8e464a66e124cac7"
   },
-  "scriptSha256": "qVdtwKPw3yo9WWYFCjbBd2I8JaxWjuZwtO7076JpYR4=",
-  "htmlSha256": "71b2fe014be04a732928d949c24dd9c0082a66499a503bbb74008fa41ca0184c"
+  "scriptSha256": "8W8kqw//OvW1IyYxBGKezOroKDRkTILqepf3yMGcmcA=",
+  "htmlSha256": "caf13b01e475edef7d1a146de51c6effd99057e1ba63164b4d49a447efa20f4b"
 }

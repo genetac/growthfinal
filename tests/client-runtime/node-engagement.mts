@@ -20,7 +20,7 @@ process.env.DATABASE_URL = 'file:' + join(scratch, 'custom.db');
 process.env.CLIENT_DATA_DIR = scratch;
 process.env.APP_SECRET_KEY = randomBytes(32).toString('hex');
 const { db: shim, sql } = createShim(join(scratch, 'custom.db'), new URL('./db/seed.sql', import.meta.url));
-(globalThis as any).__shimDb = shim;
+(globalThis as unknown as { __shimDb: unknown }).__shimDb = shim;
 registerHooks({
   resolve(specifier, context, next) {
     if (/^\.\/db(\.ts)?$/.test(specifier) && /\/src\/lib\//.test(context.parentURL ?? '')) return { url: new URL('./shim-db.mjs', import.meta.url).href, shortCircuit: true };
@@ -198,10 +198,10 @@ await assert.rejects(importEngagementConfig(await signEnvelope(makePayload(1), s
 process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY = b64url(pair.publicKeyRaw);
 const env1 = await signEnvelope(makePayload(1), seed);
 const tampered = JSON.parse(JSON.stringify(env1)); tampered.payload.programs[0].approvals.adjustFreeUpTo = 99999;
-await assert.rejects(importEngagementConfig(tampered, 'owner'), (e: any) => e instanceof ConfigImportError && /could not be verified/.test(e.message));
+await assert.rejects(importEngagementConfig(tampered, 'owner'), (e: unknown) => e instanceof ConfigImportError && /could not be verified/.test(e.message));
 const stranger = await signEnvelope(makePayload(1), Uint8Array.from({ length: 32 }, (_, i) => 90 - i));
 await assert.rejects(importEngagementConfig(stranger, 'owner'), ConfigImportError);
-const award0 = engine.config(POINTS_PROGRAM).rules[0].award as any;
+const award0 = engine.config(POINTS_PROGRAM).rules[0].award as { amount: number; perMinor: number };
 assert.equal((award0.amount * 100) / award0.perMinor, 1, 'nothing changed by the refused files: still 1 point per euro');
 const imp = await importEngagementConfig(env1, 'owner');
 assert.equal(imp.replay, false);

@@ -1,0 +1,105 @@
+<?php
+declare(strict_types=1);
+
+namespace Alma\Engagement;
+
+/** Replays the golden vectors. Kept in the kit so a host can run `php local-test/vectors.php` as a readiness check. */
+final class Vectors
+{
+    /** Order-independent, type-strict comparison of two decoded JSON values. */
+    public static function same(mixed $a, mixed $b): bool
+    {
+        if (is_array($a) && is_array($b)) {
+            if (count($a) !== count($b)) return false;
+            foreach ($a as $k => $v) {
+                if (!array_key_exists($k, $b) || !self::same($v, $b[$k])) return false;
+            }
+            return true;
+        }
+        return $a === $b;
+    }
+
+    /** Normalise any PHP structure the way JSON would carry it. */
+    public static function norm(mixed $v): mixed
+    {
+        return json_decode(json_encode($v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
+    }
+
+    public static function ledgerScenario(array $sc, int &$checked): array
+    {
+        $problems = [];
+        $s = new MemoryStore($sc['policy']);
+        $acct = $s->open('program')['id'];
+        $refs = [];
+        foreach ($sc['steps'] as $i => $st) {
+            $c = $st['command'];
+            if ($c['type'] === 'capture' && isset($st['holdRef'])) $c['holdId'] = $refs[$st['holdRef']];
+            if ($c['type'] === 'undo' && isset($st['targetRef'])) $c['targetId'] = $refs[$st['targetRef']];
+            $d = $s->run($acct, $c, $st['at']);
+            if (isset($st['ref'])) $refs[$st['ref']] = $d['entries'][0]['id'] ?? $d['holds'][0]['id'];
+            $a = $s->accounts[$acct];
+            $got = [
+                'outcome' => $d['outcome'], 'refusal' => $d['refusal'], 'unrecovered' => $d['unrecovered'],
+                'entries' => array_map(fn($e) => ['kind' => $e['kind'], 'delta' => $e['delta'], 'balanceAfter' => $e['balanceAfter'], 'key' => $e['key']], $d['entries']),
+                'account' => ['balance' => $a['balance'], 'held' => $a['held'], 'debt' => $a['debt'], 'totals' => $a['totals']],
+            ];
+            $want = $sc['results'][$i];
+            $checked++;
+            if (!self::same(self::norm($got), $want)) $problems[] = "ledger {$sc['name']} step $i: expected " . Units::json($want) . ' got ' . Units::json($got);
+        }
+        $broken = Invariants::checkAccount($s->history($acct) + ['shortfall' => $sc['policy']['shortfall']]);
+        if ($broken) $problems[] = "ledger {$sc['name']}: invariants broken " . Units::json($broken);
+        return $problems;
+    }
+
+    private static function check(array &$problems, int &$checked, string $label, mixed $got, mixed $want): void
+    {
+        $checked++;
+        if (!self::same(self::norm($got), $want)) $problems[] = "policy $label: expected " . Units::json($want) . ' got ' . Units::json(self::norm($got));
+    }
+
+    public static function policy(array $p, int &$checked): array
+    {
+        $problems = [];
+        $team = ['mode' => 'team', 'adjustFreeUpTo' => 20, 'redemptionApprovalAbove' => 100, 'coolOffHours' => 0];
+        $solo = ['mode' => 'solo', 'adjustFreeUpTo' => 20, 'redemptionApprovalAbove' => 100, 'coolOffHours' => 24];
+
+        foreach ($p['rules'] as $c) self::check($problems, $checked, "rules {$c['name']}", Rules::evaluate($c['rules'], $c['activity']), $c['matches']);
+
+        foreach ($p['approvals'] as $c) {
+            $req = Approvals::request(['id' => 'ap', 'subject' => $c['subject'], 'accountId' => 'a', 'amount' => $c['amount'], 'reason' => 'reason', 'requestedBy' => $c['by'], 'now' => '2026-03-01T12:00:00.000Z', 'settings' => $c['settings']]);
+            self::check($problems, $checked, "approvals {$c['name']} request", $req, $c['request']);
+            $cur = $req;
+            foreach ($c['steps'] as $i => $st) {
+                $r = Approvals::decide($cur, ['by' => $st['by'], 'approve' => $st['approve'], 'now' => $st['at']] + (isset($st['role']) ? ['role' => $st['role']] : []));
+                if ($r['ok']) $cur = $r['request'];
+                $got = $r['ok'] ? ['ok' => true, 'state' => $r['request']['state'], 'grants' => array_map(fn($g) => [$g['by'], $g['role']], $r['request']['grants'])] : ['ok' => false, 'refusal' => $r['refusal']];
+                self::check($problems, $checked, "approvals {$c['name']} step $i", $got, $c['results'][$i]);
+            }
+        }
+
+        foreach ($p['requirements'] as $c) self::check($problems, $checked, "requirement {$c['mode']} {$c['subject']} {$c['amount']}", Approvals::requirementFor($c['mode'] === 'solo' ? $solo : $team, $c['subject'], $c['amount']), $c['requirement']);
+
+        foreach ($p['identifiers'] as $c) {
+            self::check($problems, $checked, "email '{$c['input']}'", Contacts::normalizeEmail($c['input']), $c['email']);
+            self::check($problems, $checked, "phone '{$c['input']}'", Contacts::normalizePhone($c['input']), $c['phone']);
+        }
+
+        foreach ($p['matching']['cases'] as $i => $c) self::check($problems, $checked, "match $i", Contacts::match($p['matching']['pool'], $c['input']), $c['result']);
+
+        self::check($problems, $checked, 'backfill', Contacts::backfill($p['backfill']['input']), $p['backfill']['result']);
+
+        foreach ($p['segments'] as $i => $c) self::check($problems, $checked, "segment $i", Segments::of($c['stats'], $c['t'], $c['now']), $c['segment']);
+
+        foreach ($p['consent']['sets'] as $i => $c) self::check($problems, $checked, "consent current $i", Consent::current($c['records']), $c['current']);
+        foreach ($p['consent']['merges'] as $i => $m) self::check($problems, $checked, "consent merge $i", Consent::merge($p['consent']['sets'][2]['records'], $p['consent']['sets'][1]['records']), $m['result']);
+
+        foreach ($p['retention'] as $i => $c) self::check($problems, $checked, "retention $i", Retention::plan($c['candidates'], $c['now']), $c['plan']);
+
+        foreach ($p['blueprints'] as $b) {
+            $got = array_map(fn($pr) => ['key' => $pr['key'], 'status' => $pr['status'], 'approvals' => $pr['approvals'], 'rules' => array_map(fn($r) => $r['id'], $pr['rules']), 'errors' => Program::validate($pr)], Program::blueprintFor($b['type'])['programs']);
+            self::check($problems, $checked, "blueprint {$b['type']}", $got, $b['programs']);
+        }
+        return $problems;
+    }
+}

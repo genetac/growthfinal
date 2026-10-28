@@ -60,6 +60,14 @@ jobs:
           node scripts/check-schema-conformance.mjs
           python3 scripts/verify-client-kits.py
 
+      # The PHP kit is verified on its own: golden vectors, the full customer-value flow on SQLite and a five-process race.
+      # The runner's preinstalled PHP is used (8.3 at the time of writing); the 8.1 floor is guarded by a syntax/function check, not by running 8.1.
+      - name: Gate 5b — PHP engagement port (vectors, kit flow, concurrency)
+        run: |
+          php -v
+          php -r 'foreach (["pdo_sqlite","sodium","mbstring"] as $e) { if (!extension_loaded($e)) { fwrite(STDERR, "missing PHP extension $e\n"); exit(1); } }'
+          node --test tests/pairs/engagement-php/behavior.test.mjs tests/pairs/engagement-php/boundaries.test.mjs
+
       - name: Gate 6 — typecheck, lint, verified production build
         run: |
           npm run typecheck

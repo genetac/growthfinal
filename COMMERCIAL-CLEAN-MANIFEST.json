@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-27T14:08:04.940Z",
-  "fileCount": 1558,
+  "generatedAt": "2026-10-28T07:20:59.562Z",
+  "fileCount": 1709,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "business-centred-module-map",
-    "reason": "Add project-scoped architecture planning, private source review and evidence-aware proposal handoff; preserve client data and accepted scope."
+    "operation": "customer value engine (adapter 4 kits, PHP port)",
+    "reason": "Intentional change: engine vendored, Node and PHP kits rebuilt as adapter 4, Growth OS blueprint flow, tests and docs. Checked by the focused and full suites recorded in docs/current/VALIDATION.md."
   },
   "files": [
     {
@@ -27,8 +27,8 @@
     },
     {
       "path": ".github/workflows/growth-os-validation.yml",
-      "size": 3574,
-      "sha256": "eb5d2ec637f380ffaa673282d0b86ec3357ccc82ae51916dc28494f90dee5b09"
+      "size": 4233,
+      "sha256": "dc13b0b3a7eec0a371ee6d4afc1296f6ce7f5f8b8126769c5ed8ee05b972bd77"
     },
     {
       "path": ".gitignore",
@@ -256,6 +256,11 @@
       "sha256": "8daedbd7b3e75c1012e5e1fb688d537bd19a32619e59ecf149da6d7eb8262bd0"
     },
     {
+      "path": "app/admin/engagement-panel.tsx",
+      "size": 9904,
+      "sha256": "6a12c2e32dacb244f9f2b371e260cd65953eb22e23a7b91a308ad44fde6ca283"
+    },
+    {
       "path": "app/admin/module-audit-panel.tsx",
       "size": 5162,
       "sha256": "e3008cd33a6c4a4b9413732fbbaf711598a5c46abe037097c2c8e0140f9868fc"
@@ -297,8 +302,8 @@
     },
     {
       "path": "app/admin/project-architecture.tsx",
-      "size": 5588,
-      "sha256": "40de8285746c7fb4ceab1527940862499ab828a0b445e76223ea0d5abf1f56e5"
+      "size": 5848,
+      "sha256": "f1cd11eaf49ef94e8cbbd7bfa475c98bcce4370fcd5a3f0896d2cae960082a62"
     },
     {
       "path": "app/admin/project-archive.tsx",
@@ -307,8 +312,8 @@
     },
     {
       "path": "app/admin/project-workspace.css",
-      "size": 14550,
-      "sha256": "3efcb2ca3eadc7a19fd83f8beefbf7f2cca7eedc19d7a99507453ee189eb1397"
+      "size": 15428,
+      "sha256": "abfbd7dd838812187203fd88c9a73acf217a6f6426ef125be3f212d670e7fd29"
     },
     {
       "path": "app/admin/project-workspace.tsx",
@@ -649,6 +654,11 @@
       "path": "app/api/economics/route.ts",
       "size": 1165,
       "sha256": "4aaa499918f14e6ded28ba1b638af34ad1870dbdd3971541547fb06f87f308f1"
+    },
+    {
+      "path": "app/api/engagement-blueprint/route.ts",
+      "size": 2839,
+      "sha256": "ad9aa01d3a1c92dfc508ad77f50fad53df3f9b491110035ca2a1ed85fc7e15af"
     },
     {
       "path": "app/api/entity-evidence/route.ts",
@@ -1586,6 +1596,11 @@
       "sha256": "9e65c7864d71c89bcffcdb9e4b6c078f0d7fcea78c73c8f410dc789348be735e"
     },
     {
+      "path": "client-runtime-adapters/overlays/node/.gitignore",
+      "size": 118,
+      "sha256": "f525356595a93215a79ff66f54667ef67c84681e4cb99b86eb11a1eb9a401914"
+    },
+    {
       "path": "client-runtime-adapters/overlays/node/package-lock.json",
       "size": 575139,
       "sha256": "eb467ea42b3f0666486073e8f6f789e2a9750b3d3b52b31c3e56675ffc03be91"
@@ -1606,14 +1621,64 @@
       "sha256": "93e6946372776b94988852d8a2651b377170c2b1cd3963490160c41f801b400f"
     },
     {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/admin/customers/route.ts",
+      "size": 4150,
+      "sha256": "9b3ad11fb0574bab0fd701528dd24ba21738102d3542a690f40d6079c942039e"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/admin/engagement/route.ts",
+      "size": 7098,
+      "sha256": "49885efdda7a9b59130c4c29128f093b8ea1bc8ec5a645c865a36be31eb024c3"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/admin/loyalty/route.ts",
+      "size": 5970,
+      "sha256": "b35b8bb1dc313b599d4f6b12d3a4decec9b6ef9c0c4e0d3ccab7638e8d300c5d"
+    },
+    {
       "path": "client-runtime-adapters/overlays/node/src/app/api/admin/orders/[id]/route.ts",
-      "size": 5248,
-      "sha256": "0255f1ee2008f1871f745b37b2a2df259ec69ce8da293d59699fde02b1a5189e"
+      "size": 5453,
+      "sha256": "1d1b77f1401868d0ad5a6addf7f074e3603cda02344f2df2bf2c74e9f1ca5dc6"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/app/api/admin/outbox/route.ts",
       "size": 1175,
       "sha256": "4fd035e92429a71b843134b49c7711fe21ffe4448147f0accc9ae9d087d0a181"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/cron/engagement-reconcile/route.ts",
+      "size": 3271,
+      "sha256": "8dec1d4a4517f4c469a303efc599d9116985857d74cbf50a9d849b1a63529984"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/cron/retention/route.ts",
+      "size": 2001,
+      "sha256": "39bc79268139180cb09c8d6510dd1f8dd5f4a612b9ef2e0222bb8ffbc1675a31"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/me/erase/route.ts",
+      "size": 917,
+      "sha256": "aa95542968fa8fa381bd88a49ba40f3e0512f047923c86857af540f2f411afcc"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/me/loyalty/enrol/route.ts",
+      "size": 877,
+      "sha256": "b907dc23161e0baacf79a5dd0b07f70e5912ed2e1c49270474a58f4c259c7388"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/me/loyalty/route.ts",
+      "size": 511,
+      "sha256": "3da831274e12dedb1bffbde7dea088d5b0df37c618e8035d7841690b3ab07a05"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/me/push/route.ts",
+      "size": 3514,
+      "sha256": "3072049b10250203a920dc7f400c0e21e2ee29249272c73c89c47185fec36d10"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/app/api/me/redeem/route.ts",
+      "size": 1557,
+      "sha256": "8b8904badceeb38d4d575ee85eed62b82727bc2f85f3ce1e7d0ca4c6fc5746c5"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/app/api/orders/route.ts",
@@ -1626,6 +1691,11 @@
       "sha256": "446d0b86eb43cff2d9eb981f81e435a399023f1e803046a3dbee193b6a4ef8aa"
     },
     {
+      "path": "client-runtime-adapters/overlays/node/src/components/site/AccountClient.tsx",
+      "size": 42677,
+      "sha256": "1075c15d1713c23e00ce522db86e1df44c6f99322632edca3edef416518da7ee"
+    },
+    {
       "path": "client-runtime-adapters/overlays/node/src/lib/checkout.ts",
       "size": 5820,
       "sha256": "dbb9c82f1a68931836cf4921c0fc6272dcd4a85aea9ecfab246870f9d946558f"
@@ -1634,6 +1704,11 @@
       "path": "client-runtime-adapters/overlays/node/src/lib/client-outbox.ts",
       "size": 13909,
       "sha256": "b712d1733b0910d28a63e9085c47cf85cbd0bce8b727178125d38ce80109789e"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/lib/crm.ts",
+      "size": 7578,
+      "sha256": "996bc4fdf33cd640408b08d9b6f546a51d55adfdde0f5c18a0eb25e7c46f36b2"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/delivery-command.ts",
@@ -1646,9 +1721,19 @@
       "sha256": "a81e7e78ddaed03c1cea38563ca1ba35999100c9cf511c1921f73e54aaacab0f"
     },
     {
+      "path": "client-runtime-adapters/overlays/node/src/lib/engagement-config.ts",
+      "size": 4086,
+      "sha256": "7d1abfb3eedc490d7e564dc1efffd6925e062aa7804d7fc0641ddb3496d4e7d0"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/node/src/lib/engagement-runtime.ts",
+      "size": 16170,
+      "sha256": "0873ad9c370eebf57adb8e58e589b19f7a58dfc0774e2b24ebbd49c7d1c9a867"
+    },
+    {
       "path": "client-runtime-adapters/overlays/node/src/lib/fulfill.ts",
-      "size": 3113,
-      "sha256": "5248432e42230b139648af97e7c3facecac8dc5f396065dac5c3292d22ff3802"
+      "size": 3218,
+      "sha256": "8045db6fe146ab67ed7b8da02af11895c781cc521236675fb0800588fec28709"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/growth-outcomes.ts",
@@ -1657,8 +1742,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/loyalty.ts",
-      "size": 6563,
-      "sha256": "1081b196c7a8e9dc19b9e17af0f24a9da5ac8b414c10eba537909a56d3d06133"
+      "size": 15125,
+      "sha256": "be12a11d5b3e072b9d92bb51ce61d0b09afc991895480807b7d294591fe98205"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/mail.ts",
@@ -1681,6 +1766,11 @@
       "sha256": "5d1ae697fe3557569475f4298da9adc8f43f8cbdf45ffc98bb41c3bc227b6355"
     },
     {
+      "path": "client-runtime-adapters/overlays/node/src/lib/retention.ts",
+      "size": 653,
+      "sha256": "4a67ce2df35f8cdbfda9bca5fee0da605f483251934805aab1dc4b4667881337"
+    },
+    {
       "path": "client-runtime-adapters/overlays/node/src/lib/settings.ts",
       "size": 14020,
       "sha256": "f25a8927a758d3f076a003dce21c875e1a1df9e1ee9155601cb9ac41b4988e28"
@@ -1692,18 +1782,33 @@
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/cron.php",
-      "size": 2249,
-      "sha256": "cd085f1782831e8f44decf1574806c98c7a155387c428a8eb17967aac0dd1fbf"
+      "size": 2699,
+      "sha256": "f4bf52478bf21a1694d3bcfc81daf8c96f942e8ecbc887b0134eebcbf8d5f6d4"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/routes.php",
-      "size": 5088,
-      "sha256": "9333dbae10545e403239449022393fb64f02233c0376aa5c9e52a8696ec7262c"
+      "size": 5503,
+      "sha256": "8a306a5bcfbbc24ebf0b5cdaf574090561e62648f478dd714cdfc73d23306be8"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Api/CustomerApi.php",
+      "size": 9529,
+      "sha256": "f3b29768974b7ba929cf252f5372b5d4a50422e180949fe8c969f5fe4406ea7c"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Api/EngagementApi.php",
+      "size": 7442,
+      "sha256": "4882a49d6fdf59431fcbeddeb5c7438eea43091751fe307fb42c848b1805a0be"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Api/LoyaltyApi.php",
+      "size": 10844,
+      "sha256": "a0f4981d885a70d3b8eddb80cfbd7dd213bc06b1e64e4e3e5d3a3abe2c7cfd93"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Api/OrdersApi.php",
-      "size": 19991,
-      "sha256": "42af4fa66f04e9bfcbddb2c85b79fa02af954a93c8ce1f61bb150dec2de81111"
+      "size": 20061,
+      "sha256": "d7f99a389babf8600b7e376104ac1d395b75de8ff91104e78ab971c639037954"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Api/OutboxApi.php",
@@ -1716,14 +1821,124 @@
       "sha256": "2d3313d9855437f39c6209f34f237ed9aca1b84a3185d46f57aa9f1c423f70fb"
     },
     {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Approvals.php",
+      "size": 5225,
+      "sha256": "43d75ee0c46b8ca5e93994807daeff8a413807bf60188dcfa6424237a84e1ba5"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Commands.php",
+      "size": 2508,
+      "sha256": "96824c1da72135b59a16d7aacfd31758600f1f39aae2ba26517b4636d21c2052"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/ConfigEnvelope.php",
+      "size": 5589,
+      "sha256": "096239545fd62a2b3395479547d66d5a0f5fe19c43977bb0ba0719741510271d"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Consent.php",
+      "size": 1500,
+      "sha256": "59fa4fb5aae15ead90ca376b781625c41ccd17d4949e2aad04c2356c147b4cf4"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/ContactStore.php",
+      "size": 21680,
+      "sha256": "1bdb125cd4d3e89574f7cf60bf1886277611f5a319f50036b6040bade077d759"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Contacts.php",
+      "size": 9585,
+      "sha256": "92a6f5e71111405be075d13e3f54b411cea42b668155d5e197920ba9dbf0a696"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/EngagementError.php",
+      "size": 415,
+      "sha256": "3256d4c8d52e03a79d133c32f7fe26ba34ae2f2ce60694f48d58486a82e59b35"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Events.php",
+      "size": 2490,
+      "sha256": "eba7bc795ab908cf83b945e107c87bfa5cb3d64ab2fc0c3c575d5161a8f3f138"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Invariants.php",
+      "size": 4205,
+      "sha256": "3daa61c1e75739283b3b4b3d3a6ef7de11a95182c8f77dbfd831d417769459a3"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Ledger.php",
+      "size": 20748,
+      "sha256": "6d5bb497bc4ee675f3e2c9ceed3d76cff2835ba22233bfefd55645370469ccca"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/LegacyMigration.php",
+      "size": 6593,
+      "sha256": "6876792613d75046c39e53a7c3f55343a31a26b0e9ac56ce70cf60be2d715db1"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Liability.php",
+      "size": 1612,
+      "sha256": "485299d0d8a9ff6835d8da3a96069662dea473744538c5b825667c203076a57e"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/MemoryStore.php",
+      "size": 4112,
+      "sha256": "006d6b98c11c8c4ac668774a3a52d7106cf566c5e9f9fe30912c4b82b502a1cf"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Program.php",
+      "size": 17318,
+      "sha256": "8bc07a78d7f9ca303ade06ec23e0496d04c08c713945f8fd161412bd162bdc31"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Retention.php",
+      "size": 2072,
+      "sha256": "1819094dffb2ed829025f310d6e71f38c1a4ee27108b275ef3ee4b5650936559"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Rewards.php",
+      "size": 3046,
+      "sha256": "bb7a7f2269092956b99d1f7ce2f2fe60435c2cac03081484ee24a955fe5e29f2"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Rules.php",
+      "size": 3900,
+      "sha256": "74aaa5cf11ce31f459c3fe4f7b3c05d767b962f0b5b8ff58df743cfd2a8d74cc"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Runtime.php",
+      "size": 17428,
+      "sha256": "5397eb55bd7ba2ffdee89391d092a11b2556b16fc9c81d5727929083f15e3a67"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Segments.php",
+      "size": 1711,
+      "sha256": "03fa3233e2080a1ccb345a8a4cd2715153807a7bec26b1c6e7e800d8db5e7548"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Store.php",
+      "size": 40509,
+      "sha256": "679ce80dcf255b1747b6ce387d9fbdf5af6e50b2a02c0c011e65f6c56c9be537"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Units.php",
+      "size": 4172,
+      "sha256": "40dd064ed254d4f0bf992c4b99cb1f284413bef8157585d4411ed8b7b3e24e91"
+    },
+    {
+      "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Vectors.php",
+      "size": 6337,
+      "sha256": "8f6bc454e7ac63137ca48c7f4fc933277a56539726c391996dda3cb50fb3fe83"
+    },
+    {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/GrowthOutcomes.php",
       "size": 2669,
       "sha256": "b5d8b64b3d00b8b2951d415c3e3edab325b2cf049fa6dc81c83cd3f981062436"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Loyalty.php",
-      "size": 11539,
-      "sha256": "01aaa7a713bf2dbf2046236c18e09a0c7dc14cd7157bde2a5affd6d95faf3baa"
+      "size": 22247,
+      "sha256": "1a3b8b988d4d361104d7cf5ee845449f633817ef8ef4a4f75d77adc2dc637e14"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Mail.php",
@@ -1756,6 +1971,11 @@
       "sha256": "6be6c91f2a943e2762ba05262fe6cd2c3888725b7c6cada52cae070fa8079b03"
     },
     {
+      "path": "client-runtime-adapters/overlays/php/local-test/vectors.php",
+      "size": 1669,
+      "sha256": "da28fb3970148a389e94a3e402b27fd7b27158fe5bcdbed46e1563415f2a58d4"
+    },
+    {
       "path": "client-runtime-adapters/runtime-build.mjs",
       "size": 647,
       "sha256": "b0191aa31ce0ce7f4476222b39d0c2abf4ffba732c58c0cb34c7111a8e53dc54"
@@ -1781,9 +2001,14 @@
       "sha256": "70e6c6aa58cb61231975e53e34f88dc500c01b5ac018fb0b35cc9e7230bda0ce"
     },
     {
+      "path": "client-runtime-adapters/shared/engagement-review.html",
+      "size": 8487,
+      "sha256": "dc840c2aa799d3bdb0807bfd86b1e3043cbea9586ef19a109ee478edfed871ca"
+    },
+    {
       "path": "client-runtime-adapters/shared/growth-delivery-launcher.js",
-      "size": 1046,
-      "sha256": "aa2546e6ff773394347ca13a665a4aff2a3de5b58f0d19f75e229286234de4c8"
+      "size": 1268,
+      "sha256": "be4c8f643ff38780012a5531850917af1a97ead180bbbc3a182cee2271f1ec78"
     },
     {
       "path": "cloudflare-env.d.ts",
@@ -1907,13 +2132,13 @@
     },
     {
       "path": "db/runtime-schema.ts",
-      "size": 111000,
-      "sha256": "ccd236bdd802c1389bc5d62e5aab3177188fbbb7fd829febcfcd2f70dd1e434d"
+      "size": 111808,
+      "sha256": "9b908fb685269831932de4085e936ff17cdab682bbe9dd9f01a5e970267c5427"
     },
     {
       "path": "db/schema.ts",
-      "size": 159153,
-      "sha256": "9d54cf56b7bf4ac10b1f82a63a3c6b3b17b32634ad3d94fb07417aa9ff34ee9f"
+      "size": 160259,
+      "sha256": "7bfa9980a12333af5f3a1d18054ccea393dc2949a223530ab6f74bc0cc98d761"
     },
     {
       "path": "db/standalone-discovery-schema.ts",
@@ -1947,8 +2172,8 @@
     },
     {
       "path": "docs/README.md",
-      "size": 4470,
-      "sha256": "dc0ea5e4b740307122835a7633da83d0e3f65cc5d77969580eb779a501817385"
+      "size": 4651,
+      "sha256": "85c7c741cf1968d419935b748ff18ebf7a7e006c88b4640a2885887f82880201"
     },
     {
       "path": "docs/RESEARCH_DATASET_CATALOG.md",
@@ -2041,6 +2266,16 @@
       "sha256": "396328e1d5fbc3993468fa63cbaca06c7de46fa984146dbf0050e0b4564e71b3"
     },
     {
+      "path": "docs/current/ENGAGEMENT-ENGINE.md",
+      "size": 11111,
+      "sha256": "4a45047bc86cae41e369c31a77f62501a991a1d7773029f57dc988baf25c7e5d"
+    },
+    {
+      "path": "docs/current/ENGAGEMENT-FACT-SHEETS.md",
+      "size": 4929,
+      "sha256": "cff965354fa67f14815470f5da2e01f23bd25b47e1021ec08b47557a779c9883"
+    },
+    {
       "path": "docs/current/ENGINE-INTEGRITY-RELEASE.md",
       "size": 9751,
       "sha256": "069a40026172ddd5f67544e8509d8b1de4bbed0070f746e0253449c7b707f816"
@@ -2088,12 +2323,12 @@
     {
       "path": "docs/current/MODULE-AUDIT.json",
       "size": 1634664,
-      "sha256": "cbadec9ae0588628d5334901cb1ce058f29b596cd5350fd36f4ecd69130c54c5"
+      "sha256": "8d74bc5610eacb2673037c5d30502cb7e6c55cb8fcdfd21d92cc0c6971c943a5"
     },
     {
       "path": "docs/current/MODULE-AUDIT.md",
       "size": 654791,
-      "sha256": "4bc598c57213d4dba29764c882538dad7363e5159c7025041712488077054cf5"
+      "sha256": "74235fe00d524094ccb9d580c40d34b816bd3d506372f80ff16652d4bba76b3c"
     },
     {
       "path": "docs/current/MODULE-BUILD-PLAN.json",
@@ -2112,8 +2347,8 @@
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 30887,
-      "sha256": "5992cb996630f22a6e7f12b046f0b4873b08a124b09eee79fc66c8fe365ead62"
+      "size": 31591,
+      "sha256": "e558b20666e4b82786e031b501ca857625516de19e8f2224a93a27ae53bed9a3"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -2132,8 +2367,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 37382,
-      "sha256": "72b80e7af84e0843dabfe2e15f03f7bb00951927ab0ec0c4018d1efb89bf0b30"
+      "size": 39256,
+      "sha256": "b1d5c25e2614bdd196aed89ac2f1c69b2c485260e469a8bbe235dc35c1432d1f"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -2606,6 +2841,11 @@
       "sha256": "d4c5a9511a5f86b430cfe8235249f246034bb29831e96248826788dba993c1b6"
     },
     {
+      "path": "drizzle/0077_engagement_blueprints.sql",
+      "size": 871,
+      "sha256": "4ff54eb95399e52227bdbe842299a091e27f15c76ebe9682ddbfca80e926e142"
+    },
+    {
       "path": "drizzle/meta/0000_snapshot.json",
       "size": 24485,
       "sha256": "866fa1e80ab4ebf54d9051b7ea47ba5eadd0f5c9bcaa77c95dd7cf33b35716d8"
@@ -2726,14 +2966,19 @@
       "sha256": "46685fb889aab028d40f94f5843eacc4739b0fbea1e7043956af0f7ec34b15fa"
     },
     {
+      "path": "drizzle/meta/0077_snapshot.json",
+      "size": 544858,
+      "sha256": "bd03b5056561cc95a5e12888a0f4bccdd2e4077ea0d853fa04eb137a646f24a6"
+    },
+    {
       "path": "drizzle/meta/_journal.json",
-      "size": 11468,
-      "sha256": "dae63de1412cd57f4e5431095d5a7d1f299c218eacf9306b537edea3fb299265"
+      "size": 11618,
+      "sha256": "7abcba371fdc84916606060f116a600c4280999adc84877aca9c9b5183e822ee"
     },
     {
       "path": "eslint.config.mjs",
-      "size": 1357,
-      "sha256": "76a9f0cd5ca0d887c51f264d5e5a2fa31106cdba58121b36ca9ec797107437cd"
+      "size": 1498,
+      "sha256": "68235e8aece9fedfb3aaeb3967aadc9adf79136707590aa562abad88a6831271"
     },
     {
       "path": "event-bus.js",
@@ -3373,7 +3618,7 @@
     {
       "path": "lib/client-runtime-packages.ts",
       "size": 3725,
-      "sha256": "cfe5fbc41609c02ee208bff04cc7384e7eefff96bdeadf2461681eb98168c5b9"
+      "sha256": "75954654616f74d7bc7c31fb8295e92029ec621da089a6added820e236d2ff97"
     },
     {
       "path": "lib/client-service-catalog.ts",
@@ -3664,6 +3909,16 @@
       "path": "lib/dossier-workspace-model.ts",
       "size": 8587,
       "sha256": "1358a677a48d585415dcd1148e2a7b787396d839b5b2d34639126d516c3d59f3"
+    },
+    {
+      "path": "lib/engagement-blueprints.ts",
+      "size": 26124,
+      "sha256": "20a60c5ea7e206d5ee8d9f70a65d7d3d7d477d3510bbeb270f69d287128ad1f0"
+    },
+    {
+      "path": "lib/engagement-units.ts",
+      "size": 10028,
+      "sha256": "5d95767ec8e1998d55bc74135967bfb5e9f6f6640af4c10dd85e178663f2843a"
     },
     {
       "path": "lib/engine-capabilities.ts",
@@ -4468,7 +4723,7 @@
     {
       "path": "presentation-demos/build.mjs",
       "size": 6778,
-      "sha256": "77c627ae1f2d56a0b77b41bf3255bfbfded788d89e96ad4d8f3e31a00a925045"
+      "sha256": "13646953740b616d3aa204f2ec165228abfc732e126afe677f335b5d12b4cf45"
     },
     {
       "path": "presentation-demos/entry.jsx",
@@ -4547,13 +4802,13 @@
     },
     {
       "path": "public/client-demo/v1/frame.html",
-      "size": 3008928,
-      "sha256": "71b2fe014be04a732928d949c24dd9c0082a66499a503bbb74008fa41ca0184c"
+      "size": 3011184,
+      "sha256": "caf13b01e475edef7d1a146de51c6effd99057e1ba63164b4d49a447efa20f4b"
     },
     {
       "path": "public/client-demo/v1/provenance.json",
       "size": 8459,
-      "sha256": "1358b674763942de06c4b9eacfc54c36c450904e3bbb60b12fd5a605623aa645"
+      "sha256": "8d2d9f590d30c8d41eadd2533586d63ade3e4a73e93ae8643243ed88c331d7e4"
     },
     {
       "path": "public/client-kits/Alma-Chaab-Getspace-v1.12.0-rc.15-growth1.zip",
@@ -4571,6 +4826,11 @@
       "sha256": "2a64e586fa2f83d5db98d6c687aa6dcc5835fece569de8ffc501ee66738acd12"
     },
     {
+      "path": "public/client-kits/Alma-Chaab-Getspace-v1.12.0-rc.15-growth4.zip",
+      "size": 8160277,
+      "sha256": "6a183ae3a6febb3e87b7c322667beffcdf0024502f33c25ecb3346a14d6ee6e3"
+    },
+    {
       "path": "public/client-kits/Alma-Chaab-Node-v1.12.0-rc.15-growth1.zip",
       "size": 7412312,
       "sha256": "37d7031c8c25380b19f0dc2bccb7612bbf465c85a1d8d506d0f097b46c9b98ce"
@@ -4584,6 +4844,11 @@
       "path": "public/client-kits/Alma-Chaab-Node-v1.12.0-rc.15-growth3.zip",
       "size": 7437285,
       "sha256": "2964d686a2e8d7f59585628358cff00b47bef76c75f8683cfcdecfcdaab78c5d"
+    },
+    {
+      "path": "public/client-kits/Alma-Chaab-Node-v1.12.0-rc.15-growth4.zip",
+      "size": 7527063,
+      "sha256": "599ec2a2c5ef0fceb7277801a43f823cbb9b78b99a4fe2d20ae422a58db5a882"
     },
     {
       "path": "public/client-kits/Alma-Chaab-Render-Docker-v1.12.0-rc.15-growth1.zip",
@@ -4601,9 +4866,14 @@
       "sha256": "307224d89621c3bf1e8a383e833d8b56d55d8396f010a02184bd9797482d3703"
     },
     {
+      "path": "public/client-kits/Alma-Chaab-Render-Docker-v1.12.0-rc.15-growth4.zip",
+      "size": 8161634,
+      "sha256": "4241fa4ce5c95bd00ae52ebaf163fb1b32dd3b716abc0f52734b7c92c26216bb"
+    },
+    {
       "path": "public/client-kits/registry.json",
-      "size": 12695,
-      "sha256": "a5d9c39443788ad99b6e9f471a0b6f5ba2c18203429850d3861feca262c80d7f"
+      "size": 31277,
+      "sha256": "7fe8d5fa52430a84094e387163ceb990b2fd352e977a2543d5a8e0e05ac49a51"
     },
     {
       "path": "public/client-reference/rc15/_next/static/chunks/034xs_u96f9o4.css",
@@ -6082,8 +6352,8 @@
     },
     {
       "path": "scripts/upgrade-client-kits.py",
-      "size": 4835,
-      "sha256": "7b7ab6890c6a0ca5fc318a8e685dec9f6385ff60830ede55ed0698b8477574b3"
+      "size": 9250,
+      "sha256": "a63ed8507280d28684686b57f18320cfd995de4b5312c667cfe05190bce64068"
     },
     {
       "path": "scripts/validate-artifact.sh",
@@ -6119,6 +6389,11 @@
       "path": "scripts/verify-runtime-checksums.mjs",
       "size": 1711,
       "sha256": "ed4240f54fa538d232ef696ac5e7d3814dcb7e22169a8d04b2eab6d95420d06e"
+    },
+    {
+      "path": "scripts/verify-vendored.mjs",
+      "size": 3941,
+      "sha256": "1d22cd1bd0f54df0b46f98c4793c616d9dfcefb50b43d299d8b3da81155859a1"
     },
     {
       "path": "scripts/wrangler-structured-output.mjs",
@@ -6207,8 +6482,8 @@
     },
     {
       "path": "tests/README.md",
-      "size": 2292,
-      "sha256": "dc83de1ddb54c4bbed844704e6ab177eb3729f8692665adb065947a47efc8cf3"
+      "size": 2693,
+      "sha256": "b8de124032fd354bfe545d457cbf1be764e07996283d77a2e8dfba89ee15357e"
     },
     {
       "path": "tests/active-scan-card-v11.test.js",
@@ -6597,8 +6872,8 @@
     },
     {
       "path": "tests/client-runtime/README.md",
-      "size": 1808,
-      "sha256": "17d9cdefd60920ea7ae59910f7e28ed5e22b5d363a8835f3c362fdb43afbdcba"
+      "size": 2211,
+      "sha256": "b57a6e27dae3450eb18ff23cb1bbc1727a0c37b931c310c2bbd6aa1e73a5061c"
     },
     {
       "path": "tests/client-runtime/delivery-ports.mjs",
@@ -6621,9 +6896,14 @@
       "sha256": "51d90afed4e4ea46e2fa8bc81cdad7e4485627c4be9f003c71abd291e8a50684"
     },
     {
+      "path": "tests/client-runtime/node-engagement.mts",
+      "size": 22024,
+      "sha256": "6e2d6fb5c89708b1a4ebfe54e76618f0f3f47b337c1fec666e45e9c1ce41f810"
+    },
+    {
       "path": "tests/client-runtime/node-integrity.mts",
-      "size": 3829,
-      "sha256": "55868c0c87536d07c95e30771bba5b3f6977dd03e00d6cd89829355c597255fc"
+      "size": 2121,
+      "sha256": "e37828fa15f21a48a6da6143c096f5cf6bbc98e804fab84b7c39edb837661253"
     },
     {
       "path": "tests/client-runtime/node-smtp.mts",
@@ -6636,14 +6916,29 @@
       "sha256": "89183fdc1a3cc3bcd5f444cb9d6323cbd6eb450bf2f177a811a78c857159881f"
     },
     {
+      "path": "tests/client-runtime/php-engagement.php",
+      "size": 22567,
+      "sha256": "f14f53c4233f4f19d92d77d53874e9d4f1e1cddaa3b852ce3958250d5593cd77"
+    },
+    {
       "path": "tests/client-runtime/php-integrity.php",
-      "size": 3559,
-      "sha256": "f970d7d5a8b0fc6988c7d4e1cf6865730b668aad79d374b3e127d86f9800b773"
+      "size": 1624,
+      "sha256": "6cd2b5a318b37ab4de5764b85c169d4bb23354dc0c5942c4feff00063cdf2e05"
     },
     {
       "path": "tests/client-runtime/php-smtp.php",
       "size": 3220,
       "sha256": "e339fa42ffa42616539dad579cb96729838ce3cc30e65724833ed40014dd5e08"
+    },
+    {
+      "path": "tests/client-runtime/prisma-shim.mjs",
+      "size": 6716,
+      "sha256": "1af2b41d4c9b8b550e80a86b610431048ab80a7f820e7140c57a3b4702bcc24f"
+    },
+    {
+      "path": "tests/client-runtime/shim-db.mjs",
+      "size": 111,
+      "sha256": "ccec886f69cea53aefe5b6c7700ddab8c962aaac89e5ee76f62eaa7abc8b4a4c"
     },
     {
       "path": "tests/closed-loop-growth-action-v9340.test.mjs",
@@ -6707,8 +7002,8 @@
     },
     {
       "path": "tests/completed/baseline-2026-10-27.json",
-      "size": 35779,
-      "sha256": "949d43a06a6a6af1a49bd4b13fefefdeabe7914eb2229bb748afba0311ee2535"
+      "size": 36687,
+      "sha256": "4f21901c3e262bc1b15b9f7218110b6327dbca32610703591d993dae00976f93"
     },
     {
       "path": "tests/completed/build-plan-20261027121418661.json",
@@ -6724,6 +7019,31 @@
       "path": "tests/completed/delivery-language-20261027131206289.json",
       "size": 1067,
       "sha256": "eaefe4c7ff5e76d4c98782113cc81a2d43d5e84cfcafdef3ce0b01016b60909f"
+    },
+    {
+      "path": "tests/completed/engagement-blueprints-20261028072040449.json",
+      "size": 1089,
+      "sha256": "0f0ec0f9dca0d0148b5379bf13413f078517b163ce05bb29476addd56743d131"
+    },
+    {
+      "path": "tests/completed/engagement-ledger-20261028072038429.json",
+      "size": 1069,
+      "sha256": "88d571fbc9e0be997035222a907e9b54ee45f5558e192372ea147d0a8406247b"
+    },
+    {
+      "path": "tests/completed/engagement-php-20261028072052787.json",
+      "size": 1052,
+      "sha256": "87e26e1e4fe982938d0791d4172d4e7852114eaf671c64ba12968923d709fa97"
+    },
+    {
+      "path": "tests/completed/kit-consent-retention-20261028072051314.json",
+      "size": 1087,
+      "sha256": "a46602ae7a9cc102146a4ecac8983be61770b7da0b17439a6114129ce71b82be"
+    },
+    {
+      "path": "tests/completed/kit-contacts-20261028072045370.json",
+      "size": 1042,
+      "sha256": "dbd9945bd7a5321b030c2f1c4b3ec4af77eab26ee81c6b0cd9ada5193db1c50e"
     },
     {
       "path": "tests/completed/module-lab-20261027131204866.json",
@@ -6882,8 +7202,8 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "size": 10467,
-      "sha256": "6d91c3b2d31c1faed3a4fdc827ffccba48ad2298134aecad6bd806bbe22f6c30"
+      "size": 10492,
+      "sha256": "e24e91d962ac8091817c7e4181d653d07cfe0cd3d1aabe33d26ee36fdcb5eeb1"
     },
     {
       "path": "tests/d1-runtime-bootstrap.test.mjs",
@@ -6897,8 +7217,8 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "size": 15278,
-      "sha256": "b167da29e084728634c8f9f91471ed30eea1a8552b7ae1d3e92d468a91a1460c"
+      "size": 15409,
+      "sha256": "9195f9a01c4df79f0192a15831c5f376999f4691580fc7c6ce52c5e3570701c6"
     },
     {
       "path": "tests/deterministic-maps-and-final-review-v9602.test.js",
@@ -7236,6 +7556,11 @@
       "sha256": "fe8ea5787ee728cfd9fcc8647cd2a06bfa4fc1e7331eee4ff7a4168bf1ffb53f"
     },
     {
+      "path": "tests/helpers/php-kit.mjs",
+      "size": 1995,
+      "sha256": "2b0bc012245f1353664e067a9820e5e024cd1d2659c9929bf8ac58c38ab6c428"
+    },
+    {
       "path": "tests/helpers/project-map-fixture.mjs",
       "size": 2687,
       "sha256": "86b89f3cc8d3066ac4acaedb9c375d20d89fb2e0c97a8295fd6cc18b3b622089"
@@ -7249,6 +7574,11 @@
       "path": "tests/helpers/stub-workers-env.mjs",
       "size": 1705,
       "sha256": "4ba3f806eb9121d6f4c3570eeeb89ebedd5011ff870785f5cc98bc1b2faecc6b"
+    },
+    {
+      "path": "tests/helpers/vendor-engine.mjs",
+      "size": 3058,
+      "sha256": "1e3e337275acac474997ee221d24cae873b895898206502fa403fc433e3e09eb"
     },
     {
       "path": "tests/helpers/version.js",
@@ -7501,6 +7831,61 @@
       "sha256": "701fcd3eefeb52737aa4fb8c962838592e489ec27be64930ca30f74869b3c179"
     },
     {
+      "path": "tests/pairs/engagement-blueprints/behavior.test.mjs",
+      "size": 6007,
+      "sha256": "78a4c6d09751a3c31aac34f9147b880c878168e63cb17c8874b9b9e5b7702fbc"
+    },
+    {
+      "path": "tests/pairs/engagement-blueprints/boundaries.test.mjs",
+      "size": 10276,
+      "sha256": "9895f89919bd152814352403c26deab97f46e193a9984996d58704e3a07adbf0"
+    },
+    {
+      "path": "tests/pairs/engagement-blueprints/fixture.mjs",
+      "size": 1976,
+      "sha256": "34ddd1eea29fa63ae9a131419230e7e4373235495600616149085800ebc49ff4"
+    },
+    {
+      "path": "tests/pairs/engagement-ledger/behavior.test.mjs",
+      "size": 2619,
+      "sha256": "3fb91fffb7aaff16d0f0b2e68f4c5264d289da3df57866676cd95873d6bc3c07"
+    },
+    {
+      "path": "tests/pairs/engagement-ledger/boundaries.test.mjs",
+      "size": 3720,
+      "sha256": "81a4c785ba46e8efd7b68d3288ddd0521d33c9397153682cdc4195a754e92da8"
+    },
+    {
+      "path": "tests/pairs/engagement-php/behavior.test.mjs",
+      "size": 1805,
+      "sha256": "c633ec2cc495dbb008c5541df8be24186bf65b6f2d9b8aded4ad824af56b30b0"
+    },
+    {
+      "path": "tests/pairs/engagement-php/boundaries.test.mjs",
+      "size": 5575,
+      "sha256": "074fd77789b4ea178c29265d93d4cfaa8d51b9e857f6de24f224c64c36d404b2"
+    },
+    {
+      "path": "tests/pairs/kit-consent-retention/behavior.test.mjs",
+      "size": 672,
+      "sha256": "f1afa981c801cf580ade6b8a6f537d947f12f9d779a85a5406e28e34a6e53a96"
+    },
+    {
+      "path": "tests/pairs/kit-consent-retention/boundaries.test.mjs",
+      "size": 1859,
+      "sha256": "795ec97b08bebb9dbfb11a5caac5c46372426156bb78e9f7235ca8a1d819d202"
+    },
+    {
+      "path": "tests/pairs/kit-contacts/behavior.test.mjs",
+      "size": 1379,
+      "sha256": "67189eb59aa5ebf159096a089d88c9baf2fddb619d1f241b9ec05047d4f016e1"
+    },
+    {
+      "path": "tests/pairs/kit-contacts/boundaries.test.mjs",
+      "size": 1615,
+      "sha256": "737bf3c180cdcceb18cfc203a184fcbdb048ca9132f13f11544d5f25f53feec1"
+    },
+    {
       "path": "tests/pairs/module-lab/behavior.test.mjs",
       "size": 1157,
       "sha256": "240954c119aa13a0245358290bd5e5cfd43e2fe53178949e5cd1472c304b7ea8"
@@ -7582,8 +7967,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 5238,
-      "sha256": "9f3557c062f3082533b2ec34be6f7c5a526c07543b469ccf1d094fbd9405c183"
+      "size": 8036,
+      "sha256": "6d214a6201ff1cf4b6534d28616896436ffe7852032a56ef58b8b982657d5a79"
     },
     {
       "path": "tests/pairs/test-workflow/behavior.test.cjs",
@@ -7727,8 +8112,8 @@
     },
     {
       "path": "tsconfig.json",
-      "size": 876,
-      "sha256": "604a927c048ac9e5142420e2df480f01fc2be5e5e0068acd04ca4ef0b055e0c3"
+      "size": 997,
+      "sha256": "3c4302e70f723f48e5d0fbdc8ef5c40b17cf258c33e348da9195a7cfe3934758"
     },
     {
       "path": "ui-projection-v1.js",
@@ -7739,6 +8124,376 @@
       "path": "utils/uuid.js",
       "size": 872,
       "sha256": "64833457a3b7e4329498088fc1abdb1f2dda68841b128ce5da1eaaa214e7e056"
+    },
+    {
+      "path": "vendor/growth-engagement.lock.json",
+      "size": 8676,
+      "sha256": "052c20dc640e08a8094b64726acf92b4decd70a0e8d58e4593c0b0e54c7f410c"
+    },
+    {
+      "path": "vendor/growth-engagement/HUMAN-REWRITE.md",
+      "size": 1200,
+      "sha256": "785e59684cebfdd77e04261f0992ebb5d8218c48699612f4c8fd14f033282800"
+    },
+    {
+      "path": "vendor/growth-engagement/README.md",
+      "size": 2469,
+      "sha256": "f0e9d06eee6caf718c843aaed56136d7d6d52533f0c8ca0d5d6a2938f53a40bd"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/postgres/roles.sql",
+      "size": 481,
+      "sha256": "c2ace4b6bb63063170de625a0307f67572d8494ca6985c726531913ac0f99c55"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/postgres/schema.sql",
+      "size": 5902,
+      "sha256": "51133c12a3b6e043cd8bf09e8ca3072c4c22be6bf0f0a14b149d8f1c62e52172"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/postgres/store.ts",
+      "size": 8955,
+      "sha256": "a381c97ba2aa10ff39e76b2ac92342c0d8266a8d1ab1e4204b698465adc74e2c"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/postgres/test/postgres.test.ts",
+      "size": 5220,
+      "sha256": "33da6851a0f17c33028a6f16b39549b25ed54d549aae3d8a6997c5cb342645cb"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/contacts.ts",
+      "size": 21660,
+      "sha256": "afa153d783a243ed3917e1faa8a1340d42311754c2f486831371e4d3a01f154b"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/legacy-migration.ts",
+      "size": 6952,
+      "sha256": "c13d9f07924238fba41b6542d72953befbde4cdea4df9a9a0dd428d79bc50f2b"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/schema-sql.ts",
+      "size": 12835,
+      "sha256": "aef5697b1a5392af8d32ac6262143332518e2fa68e57786443b88d825a4dc2e7"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/schema.sql",
+      "size": 12453,
+      "sha256": "c5f4f47150ba2725a0dff749004e9370c9f9fc575538a7a203b8375592e2e3dd"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/store.ts",
+      "size": 40517,
+      "sha256": "ab1ff5cd6f3eec0e6a6f694d863ca2d2dfe2d21e65fedf91e95c08ab18002272"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/test/contacts.test.ts",
+      "size": 12571,
+      "sha256": "6517fb9872baed0d11b263f6aa03672b410618c2f366434fa94941ebed9f53a8"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/test/redemptions.test.ts",
+      "size": 11711,
+      "sha256": "fecc1b04b570e02deeefad38d7dd70d830581f4f3be7209e24d774a2adfa5b4a"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/test/sqlite-v02.test.ts",
+      "size": 10205,
+      "sha256": "efd409d5e7873b756b8abb739a1b337c011f9c6c0bc46c987186a5a87dee4832"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/test/sqlite.test.ts",
+      "size": 7438,
+      "sha256": "76b109d479dc13c9c9cdbfb6cbfb4845fb13d5524785ab46fd41f57949aaa586"
+    },
+    {
+      "path": "vendor/growth-engagement/adapters/sqlite/test/store-support.test.ts",
+      "size": 2801,
+      "sha256": "d050c110d9b6b7bee244f697e717569331a1d86e8f7e43202f03b3ac9dbb42f2"
+    },
+    {
+      "path": "vendor/growth-engagement/diagrams/system-map.mmd",
+      "size": 1069,
+      "sha256": "150e2992ad2e3e85ea413cdf4d4c8f97d543a1befb1ac7b0220f1e0ca5aba2e1"
+    },
+    {
+      "path": "vendor/growth-engagement/diagrams/system-map.svg",
+      "size": 28468,
+      "sha256": "6dbf4015e07618700a34dedccae3bffbe2cea6874212573e1de3de38e08bfa15"
+    },
+    {
+      "path": "vendor/growth-engagement/diagrams/value-lifecycle.mmd",
+      "size": 523,
+      "sha256": "9621964d8aa9cd38fbab0b2e29a644a38ec51542a9554458dfd8a4de78c275e2"
+    },
+    {
+      "path": "vendor/growth-engagement/diagrams/value-lifecycle.svg",
+      "size": 19818,
+      "sha256": "794888810d5c2942eafcfb2b4ee2a1590c2b79b11584d2d42a9690c193c9a77b"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/architecture.md",
+      "size": 3101,
+      "sha256": "727b32d7b191f6909b1f4dbceb2216a67ac59af9ba9a4a9af21c1472a77e6562"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-001-one-engine-several-stores.md",
+      "size": 592,
+      "sha256": "1f2ea37d3531ad84f6f9055c745979307aedd8d111c8abfbb91265e7a69bfe73"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-002-decide-purely-persist-once.md",
+      "size": 554,
+      "sha256": "ef8cd5ec5bd5bc184afa13982fd65ee18bba5cbaf9e0a6b48978f5c7cb347466"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-003-programs-and-accounts-not-layers.md",
+      "size": 593,
+      "sha256": "736ef036befbc1cc2d852ac4f2fca49ba054d13cd24c1235d9a0f5c57108b8d8"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-004-one-unit-per-program.md",
+      "size": 383,
+      "sha256": "3b198b5b636aff1ff4efecf428a9cdc1bf6de5b870004649b6bb80203e844233"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-005-award-keys-ignore-the-rule-version.md",
+      "size": 396,
+      "sha256": "eb8a8216dd4aebff85e677b172eeef250ee7eb34ba77d11ca0d53aef608ef8b7"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-006-shortfall-policy.md",
+      "size": 476,
+      "sha256": "8cf29f9a14aae138791a51bd343707fb31454aa398f976cc6ec98aeed2e8c503"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-007-holds-shield-value-from-expiry.md",
+      "size": 464,
+      "sha256": "a64a37d825b23e8bdb082f45caf3bc432555abc9ccda6990794144ce13e9bdce"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-008-lots-and-the-second-balance-identity.md",
+      "size": 439,
+      "sha256": "cd47c1274183704c5b31ec04ab0928695f2dc28e3a788a4f7c9b44b80106ce16"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-009-append-only-by-trigger.md",
+      "size": 407,
+      "sha256": "b076e4e847e8483e529909db54067516acf33ac448d36d96a966c0872e9d2f24"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-010-one-approval-table.md",
+      "size": 483,
+      "sha256": "4a962a9b17e57d9bfdd685516aa8a403f404b55aee4ed58920492263af5b8dd0"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-011-events.md",
+      "size": 466,
+      "sha256": "2d0ba3d64c77021e88446202f35938f5ddac5b6ad7b4a879984629e7a58f3ba1"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-012-blueprints-are-validated-data.md",
+      "size": 555,
+      "sha256": "22fb7b5093080b11cb4685d543cb6ac6f4f22b0085ed6638357b1c07526f9a10"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-013-golden-vectors-for-ports.md",
+      "size": 404,
+      "sha256": "a56a449ed917a36a178fc6a47903fd529b89b135cbe4f204275aacf449461464"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-014-separate-sqlite-file-in-client-kits.md",
+      "size": 515,
+      "sha256": "b048ed120e0da921d2b05209cc7ee3375bcf365ca6ea61105244325904e0a112"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/decisions/ADR-015-d1-needs-conditional-batches.md",
+      "size": 471,
+      "sha256": "5c67fffa0e307ed3d12601bb86fe5134fc5bfd3f48bfda5957996e250518cb53"
+    },
+    {
+      "path": "vendor/growth-engagement/docs/integration-growth-os.md",
+      "size": 2557,
+      "sha256": "8c8a9977b304c40cb3f914d99109d5390de2fa745641dd103e88b2a60f4b25dd"
+    },
+    {
+      "path": "vendor/growth-engagement/package-lock.json",
+      "size": 688,
+      "sha256": "7ea52dcc4d88a6faa9e942731f59e004b1f8356f752cbe0b4d11c1479aaf091b"
+    },
+    {
+      "path": "vendor/growth-engagement/package.json",
+      "size": 892,
+      "sha256": "71a5bb00dfbcfa2788f5e0c88ba9545dc6c79cba398591fae5a198d13aa8b0fd"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/contracts/events/envelope.schema.json",
+      "size": 1558,
+      "sha256": "864a75cc300c2389db8bad47cd42e1a08097bd833f3425a716f56e403fa4eb16"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/contracts/events/inbound-activity.schema.json",
+      "size": 1931,
+      "sha256": "74e78f7697d0a6ffff581ec527c2812493703f397861c14c8aaf9f3caa670439"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/contracts/test/contracts.test.ts",
+      "size": 3547,
+      "sha256": "5d81c9b533a2921e220f93cf6b6ac9334152916cd2481e1912bbd85c628d3034"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/package.json",
+      "size": 476,
+      "sha256": "f9cb50463ab2f03252f220ff88d6eb169609aac0490e0355f1d56c486ccf66c6"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/approvals.ts",
+      "size": 7425,
+      "sha256": "999846f21e834f2031c3f2d200f013bee2a566dad7f9b3757bab5b9effe77545"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/commands.ts",
+      "size": 3101,
+      "sha256": "89843b3de4083cdd56f45880d90510ece103bda6479822540ec880cec25f9334"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/config-envelope.ts",
+      "size": 7560,
+      "sha256": "edc3c37ce85720d5a7d42619a7542b77f8da83bbe8d609b1219f93d3b483e42a"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/consent.ts",
+      "size": 1932,
+      "sha256": "5491ac5d24797ec5342bbb600aa540b212f3aee058867de80a96b023d65b9e94"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/contacts.ts",
+      "size": 9083,
+      "sha256": "fef83834e93016c77d012b2de5b285ec8ebceaf7750213bdf4615b9f6b7380a2"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/events.ts",
+      "size": 2931,
+      "sha256": "efb1e9733227728c98c672a7671cf1d23b333a8daf1aeb09344862087a34dabf"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/index.ts",
+      "size": 609,
+      "sha256": "5374561764345ed516a8fa347e300d20afae85b402d5ce08926a2bce040bb508"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/invariants.ts",
+      "size": 4160,
+      "sha256": "d895de1702b65980ade3cf9672b66f604170ac5f34f364fb31c626ef64b59dd5"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/ledger.ts",
+      "size": 19330,
+      "sha256": "c11e17b1e2b2986cf8384c3a061d34f9b44014cf2b26ea29b825419468b314d0"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/liability.ts",
+      "size": 2023,
+      "sha256": "1469188f7b2d1267254f8264c77bb66d7b8e903a974705063fa85a9a793b76cb"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/memory.ts",
+      "size": 3353,
+      "sha256": "738175a1f449a946ea6eb378c1df7daac57b82cae7181d0d249c230a4037fbb3"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/merge.ts",
+      "size": 1516,
+      "sha256": "fc847259203cf1d001ca6ee9c6129d39d6b9cbd4cb3edd729bcfe6e5cf838ef5"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/program.ts",
+      "size": 16847,
+      "sha256": "95ddd82cccfed0809d9562df631b0878bfcab484273a11122937e87441c38db0"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/referrals.ts",
+      "size": 3571,
+      "sha256": "a8a538665a7a03b456f031550cf646f79a3ae4a01d0c027f21f2c7b063b6638a"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/retention.ts",
+      "size": 2121,
+      "sha256": "4fd8146ddc5de80eac29f3a86f14889e03fda93a09bfe97e8320767008002f9e"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/rewards.ts",
+      "size": 4492,
+      "sha256": "8ec6d2409e5eeb8658392090420574e41cd400b3c191bfbe99ebae0c73e491f8"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/rules.ts",
+      "size": 5372,
+      "sha256": "f2523467e5e18f0ad8e59832ec0d36ecac251665c6ae4d14784e410d82078bc8"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/segments.ts",
+      "size": 1981,
+      "sha256": "d34611e421ceba28bc936f8ac9c8f2ee7d99a64d5881e12d21c7f57af70b949a"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/tiers.ts",
+      "size": 3248,
+      "sha256": "985548c6f7806e0ce5e6af5ffcccc8195026845eebcfbedf796bcee8ec62b356"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/types.ts",
+      "size": 3640,
+      "sha256": "3ccda05200a3bf30df639d0426059af27fb0318f85de9456b4d43460beeec2ef"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/src/units.ts",
+      "size": 1856,
+      "sha256": "1fe91bdebb2a1292dd82481dcdc579265f1c59ee41f019d0032a89cc1feeb523"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/test/config-envelope.test.ts",
+      "size": 3872,
+      "sha256": "1f6690dde31d74c2e153a8a2b49933f5d298d19e45585d7c069d5aee3a3b4953"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/test/contacts-consent-segments.test.ts",
+      "size": 8041,
+      "sha256": "28de4813d48e8e34608fe83676aeca30f11e84732902b5e07bece8c92cf923a4"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/test/ledger.test.ts",
+      "size": 11253,
+      "sha256": "566e6fc38576a00efb6beed3b02dd00123255fbddace6cd293b84903d1bf6f3a"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/test/rules-and-policy.test.ts",
+      "size": 7540,
+      "sha256": "2ccf495a7ff43f6b41e8eaa434c1b2e312d2195ed17dab4433b35e48b271d9dd"
+    },
+    {
+      "path": "vendor/growth-engagement/packages/engagement-core/test/v02-decisions.test.ts",
+      "size": 17214,
+      "sha256": "f564ac115288e45d495ee2370ecbd09896792131140a0b43e9bd0163387e5b55"
+    },
+    {
+      "path": "vendor/growth-engagement/scripts/gen-schema-module.mjs",
+      "size": 1010,
+      "sha256": "5b2ecf01c0ca5ab2d8c523b32fffefb276ce361d4c993aa1e447d0b6c4a710b0"
+    },
+    {
+      "path": "vendor/growth-engagement/scripts/vectors.ts",
+      "size": 15863,
+      "sha256": "d2b776d5373b3f778bfd5843ec527763f0bacdbbbad17792f0cd86f676e4497b"
+    },
+    {
+      "path": "vendor/growth-engagement/vectors/ledger-v1.json",
+      "size": 22397,
+      "sha256": "00c20082a18dd59c4a03e6496462a3e0d144f7a9571c634e080bef9fb495c91c"
+    },
+    {
+      "path": "vendor/growth-engagement/vectors/policy-v1.json",
+      "size": 47319,
+      "sha256": "e7c2b7dc76ee369e88c11c66266afa1535a9a6d450b141890927c02a7008dec0"
     },
     {
       "path": "visibility-source-control-v120.js",
