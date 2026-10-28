@@ -71,7 +71,8 @@
     "test:complete": "node scripts/complete-test-pair.mjs",
     "test:completed": "node tests/run-all-tests.cjs --completed",
     "test:close-stage": "node scripts/archive-test-stage.mjs",
-    "test:regression": "node tests/run-all-tests.cjs --all"
+    "test:regression": "node tests/run-all-tests.cjs --regression",
+    "test:release": "node tests/run-all-tests.cjs --all"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

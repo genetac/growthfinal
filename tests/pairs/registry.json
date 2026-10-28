@@ -5,7 +5,7 @@
   "pairs": [
     {
       "id": "test-stages",
-      "purpose": "Everyday runs cover only the current stage and count from 1; finished stages are archived with hashes and their last result and stay runnable on request.",
+      "purpose": "Everyday runs cover only the current stage and count from 1; finished stages are recorded with hashes and their tests are kept and rerun as regression tests (decision D2).",
       "status": "completed",
       "tests": [
         {
@@ -17,8 +17,8 @@
           "path": "tests/pairs/test-stages/boundaries.test.mjs"
         }
       ],
-      "reopened": "2026-10-28: finished stages are now deleted, not kept runnable",
-      "receipt": "tests/completed/test-stages-20261028123933579.json"
+      "reopened": "2026-10-28: finished stages are kept and rerun (D2), after a period when they were deleted",
+      "receipt": "tests/completed/test-stages-20261028155402261.json"
     },
     {
       "id": "reward-wording",

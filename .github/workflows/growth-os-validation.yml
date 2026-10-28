@@ -45,12 +45,16 @@ jobs:
           sha256sum -c --strict SHA256SUMS-COMMERCIAL.txt
           cmp SHA256SUMS.txt SHA256SUMS-COMMERCIAL.txt
 
-      # The stage-1 tests these gates used to run (release safety/identity, F-02 authentication) were finished and
-      # deleted on 28 October 2026 (tests/archive/stage-1.json). Finished tests are not run again.
-      - name: Gate 3 — runtime checksums
+      # Release identity and F-02 authentication were restored on 28 October 2026 (decision D2) and run here again.
+      # (The release-safety test this gate once named, tests/release-safety-gate-v9584.test.js, is not in Git history.)
+      - name: Gate 3 — runtime checksums + release identity
         run: |
           sha256sum -c --strict runtime-file-checksums-v9660.sha256
           node scripts/verify-runtime-checksums.mjs
+          node tests/release-identity-v1.test.mjs
+
+      - name: Gate 4 — targeted authentication regression tests (F-02 forged-header matrix)
+        run: node --experimental-strip-types --test tests/request-auth-policy.test.mjs tests/fail-closed-auth-f02.test.mjs
 
       - name: Gate 5 — schema and sanitized client packages
         run: |
@@ -71,10 +75,11 @@ jobs:
           npm run lint
           npm run build
 
-      # Everyday runs cover the current test stage; tests of finished stages run in release certification (--all).
-      - name: Gate 7 — current-stage tests + release artifact + archive pair
+      # The current test stage and every kept test of finished stages (regression, decision D2).
+      - name: Gate 7 — current-stage and regression tests + release artifact + archive pair
         run: |
           node tests/run-all-tests.cjs
+          node tests/run-all-tests.cjs --regression
           npm run validate:artifact
           npm run package:all
           node scripts/validate-release-archive.mjs --kind unified "public/downloads/Growth-OS-Unified-v$(node -p "require('./product.config.json').unifiedVersion").zip"

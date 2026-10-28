@@ -12,7 +12,7 @@ npm run verify:schema
 npm run verify:client-kits
 ```
 
-`node tests/run-all-tests.cjs` runs the current test stage. Finished stages are recorded in `tests/archive/` and their test files are deleted; they are never run again. `node tests/run-all-tests.cjs --list` enumerates every runnable test without running it. `npm run test:pair -- <pair-id>` runs one pair and `npm run test:complete -- <pair-id>` records a passing pair. The [test workflow](../../tests/README.md) explains stages, receipts and revisions.
+`node tests/run-all-tests.cjs` runs the current test stage. Finished stages are recorded in `tests/archive/`; their test files are kept and run with `node tests/run-all-tests.cjs --regression` (decision D2). CI runs both. `node tests/run-all-tests.cjs --list` enumerates every runnable test without running it. `npm run test:pair -- <pair-id>` runs one pair and `npm run test:complete -- <pair-id>` records a passing pair. The [test workflow](../../tests/README.md) explains stages, receipts and revisions.
 
 For controlled browser/extension checks use [the browser guide](../../tests/browser/README.md). For extracted Node/PHP runtime acceptance use [client-runtime contracts](../../tests/client-runtime/README.md); run them only against isolated client data and instrumented providers. Public-source/provider, Windows, actual host, restore and production-load acceptance remain separate.
 

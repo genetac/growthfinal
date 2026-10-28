@@ -149,10 +149,14 @@
     {
       "path": "tests/alma-kit-capabilities.test.mjs",
       "sha256": "4bd45043d5c95858cc81c2dbe4ca9af77a8d63addb2f5171e6cac04c55ac6216",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -275,10 +279,14 @@
     {
       "path": "tests/audit-recovery-security.test.mjs",
       "sha256": "9db4601053318bb796f583c2c8ba1de847e914264bffd97a61a1f37e956ee263",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -293,10 +301,14 @@
     {
       "path": "tests/b0-security-hardening-migration.test.mjs",
       "sha256": "1eddd38a825056569fce292911f02644d5b36e519c53f3d8ec8ad042573c0065",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -401,10 +413,14 @@
     {
       "path": "tests/campaign-blueprint.test.mjs",
       "sha256": "f7dcb8c3d4529a19c3efdf0bc7769ff30eeabca2fbbc333e4d3b3a5a7770d700",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -500,10 +516,14 @@
     {
       "path": "tests/client-backbone.test.mjs",
       "sha256": "6e7852d8ca891c9b26c82e325d861d24cc4f2344cfa96de8080be75b3da8fd60",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -896,37 +916,53 @@
     {
       "path": "tests/d1-0056-0060-rewrite.test.mjs",
       "sha256": "b1ca6ae979c7c15f609c6bf75e529346d36ab6e8b14e3c7bf99660570830282f",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
       "sha256": "e24e91d962ac8091817c7e4181d653d07cfe0cd3d1aabe33d26ee36fdcb5eeb1",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/d1-runtime-bootstrap.test.mjs",
       "sha256": "f99d8b03bf0b027035ca9157c42a2cd8f17d2edc1c8184783f36ec3ece43fae5",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
       "sha256": "9195f9a01c4df79f0192a15831c5f376999f4691580fc7c6ce52c5e3570701c6",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -1211,10 +1247,14 @@
     {
       "path": "tests/fail-closed-auth-f02.test.mjs",
       "sha256": "f38231aa0f08123c36aa866786d666dcfda1e3744248e8424ecb42bd4b5bc4f8",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -1535,10 +1575,14 @@
     {
       "path": "tests/local-session-worker-startup.test.mjs",
       "sha256": "84bc33cd04e01c4ae20be8c58c6824681587708df09344732066e1c22a8d9f72",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -1571,10 +1615,14 @@
     {
       "path": "tests/managed-site-releases.test.mjs",
       "sha256": "f2f7ff913a589dd4567fc780f9f8974a6d734d4f2bd76b42c4f4a826ab0c57fb",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -1589,10 +1637,14 @@
     {
       "path": "tests/manual-blueprint-control-v10e.test.mjs",
       "sha256": "ae187939d4fe9ebee8a6017b8dd0b4ce1dda3fb2c972781d142439a5a2eb22ad",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -1643,10 +1695,14 @@
     {
       "path": "tests/maps-consent-state.test.mjs",
       "sha256": "412be5dacf6cc603e4463cabd6e03f54c280b1016128adbbd8ad222b3852d693",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -1733,10 +1789,14 @@
     {
       "path": "tests/migration-harness.test.mjs",
       "sha256": "f993e2ac217d0a45623150f967e03cb553ac33b96e5ca76bdba5e6a87a42a195",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -1876,122 +1936,162 @@
     },
     {
       "path": "tests/pairs/engagement-blueprints/behavior.test.mjs",
-      "sha256": "4f97c6788160efc3f6fda69a18c806a644bab25bc8ee7254ae77820026cb08e0",
-      "state": "deleted",
+      "sha256": "5f052cd1f35aaec15689cbca4290d225997bc0c18de7a890fdb81ac9ad962d8a",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "engagement-blueprints",
         "role": "behavior",
         "purpose": "Growth OS drafts, approves and signs program configurations per client intake; the kit verifies them offline.",
         "receipt": "tests/completed/engagement-blueprints-20261028072040449.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/pairs/engagement-blueprints/boundaries.test.mjs",
-      "sha256": "9895f89919bd152814352403c26deab97f46e193a9984996d58704e3a07adbf0",
-      "state": "deleted",
+      "sha256": "988cc2d8c623ab473f389105ed7d8bd7db152119715d3002c776daf43582985a",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "engagement-blueprints",
         "role": "boundaries",
         "purpose": "Growth OS drafts, approves and signs program configurations per client intake; the kit verifies them offline.",
         "receipt": "tests/completed/engagement-blueprints-20261028072040449.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/pairs/engagement-ledger/behavior.test.mjs",
       "sha256": "0c53eee863d8f87f1fb9eba85e6b60b2bf4b119c374e50a32503747a8570c924",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "engagement-ledger",
         "role": "behavior",
         "purpose": "Engine and Node kit store: points and stamps, vouchers, refunds, approvals, and the kits' copy of engagement/ (VALUE-CORE-1, VALUE-CARD-2, VALUE-CONNECT-5).",
         "receipt": "tests/completed/engagement-ledger-20261028072038429.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/pairs/engagement-ledger/boundaries.test.mjs",
       "sha256": "ddcbb55468e76508a1dc2d9d888db1131d7f4930334cd3ae78acfeca86eff916",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "engagement-ledger",
         "role": "boundaries",
         "purpose": "Engine and Node kit store: points and stamps, vouchers, refunds, approvals, and the kits' copy of engagement/ (VALUE-CORE-1, VALUE-CARD-2, VALUE-CONNECT-5).",
         "receipt": "tests/completed/engagement-ledger-20261028072038429.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/pairs/engagement-php/behavior.test.mjs",
       "sha256": "c633ec2cc495dbb008c5541df8be24186bf65b6f2d9b8aded4ad824af56b30b0",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "engagement-php",
         "role": "behavior",
         "purpose": "The PHP 8.1 port of the customer value engine reproduces the reference results, runs the whole flow on the kit's SQLite file and holds under concurrent redemption.",
         "receipt": "tests/completed/engagement-php-20261028072052787.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/pairs/engagement-php/boundaries.test.mjs",
       "sha256": "2d8ac201008907fd897ed9e2896abd2a59df63589bc42a9dac3073779ff7578a",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "engagement-php",
         "role": "boundaries",
         "purpose": "The PHP 8.1 port of the customer value engine reproduces the reference results, runs the whole flow on the kit's SQLite file and holds under concurrent redemption.",
         "receipt": "tests/completed/engagement-php-20261028072052787.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/pairs/kit-consent-retention/behavior.test.mjs",
       "sha256": "86f789883e35926f514ab2c1c7e8df558690b49f34297c858aa24a1f09951ed3",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "kit-consent-retention",
         "role": "behavior",
         "purpose": "Consent records, segments from blueprint thresholds, retention and erasure (KIT-CRM-1).",
         "receipt": "tests/completed/kit-consent-retention-20261028072051314.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/pairs/kit-consent-retention/boundaries.test.mjs",
       "sha256": "d4af59a70e1a811ea77d7a9fb9035c031ac6c07fa2791c8fca16513069bb34cd",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "kit-consent-retention",
         "role": "boundaries",
         "purpose": "Consent records, segments from blueprint thresholds, retention and erasure (KIT-CRM-1).",
         "receipt": "tests/completed/kit-consent-retention-20261028072051314.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/pairs/kit-contacts/behavior.test.mjs",
       "sha256": "b87b103d26d74e3fe2c32baa6f50efca8bf6587000fde4eef87d13b75f2ac6ba",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "kit-contacts",
         "role": "behavior",
         "purpose": "One canonical contact per real person with a review list, safe merge and approvals (KIT-CRM-1).",
         "receipt": "tests/completed/kit-contacts-20261028072045370.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/pairs/kit-contacts/boundaries.test.mjs",
       "sha256": "cf3c3daba861bfd14b74c79d101b519ad6c96172464b23cd2b9ed92f5034be20",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "pair",
         "pair": "kit-contacts",
         "role": "boundaries",
         "purpose": "One canonical contact per real person with a review list, safe merge and approvals (KIT-CRM-1).",
         "receipt": "tests/completed/kit-contacts-20261028072045370.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -2185,19 +2285,27 @@
     {
       "path": "tests/release-identity-v1.test.mjs",
       "sha256": "9831629a52acf3264e3754d02fb688fa69813d542539c9f4b06388443a245df8",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
       "path": "tests/request-auth-policy.test.mjs",
       "sha256": "41c1498de9c9ac381f3b3c9b7a512cf5edc8df9f2198a6372da59ad0bf985451",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -2248,10 +2356,14 @@
     {
       "path": "tests/scrapling-security-f06.test.mjs",
       "sha256": "3e3e78142fc71bfd2056747206fd29495845818c11b70ada7c804871dabc05d4",
-      "state": "deleted",
+      "state": "run",
       "origin": {
         "kind": "baseline",
         "record": "tests/completed/baseline-2026-10-27.json"
+      },
+      "restored": {
+        "at": "2026-10-28",
+        "why": "Decision D2 (docs/current/CRM-LOYALTY-IMPLEMENTATION.md): critical regression coverage restored from Git history (commit 24c3cb5^)."
       }
     },
     {
@@ -2390,11 +2502,29 @@
       "previousSha256": "78a4c6d09751a3c31aac34f9147b880c878168e63cb17c8874b9b9e5b7702fbc",
       "sha256": "4f97c6788160efc3f6fda69a18c806a644bab25bc8ee7254ae77820026cb08e0",
       "reason": "KIT-CRM-2 was built, so its fit for a restaurant is now fits instead of blocked. Nothing else in the test changed."
+    },
+    {
+      "path": "tests/pairs/engagement-blueprints/behavior.test.mjs",
+      "from": "4f97c6788160efc3f6fda69a18c806a644bab25bc8ee7254ae77820026cb08e0",
+      "to": "5f052cd1f35aaec15689cbca4290d225997bc0c18de7a890fdb81ac9ad962d8a",
+      "at": "2026-10-28",
+      "why": "Restored under decision D2; the fixture import now points at tests/helpers/engagement-blueprints-fixture.mjs, where the fixture moved on 28 October."
+    },
+    {
+      "path": "tests/pairs/engagement-blueprints/boundaries.test.mjs",
+      "from": "9895f89919bd152814352403c26deab97f46e193a9984996d58704e3a07adbf0",
+      "to": "988cc2d8c623ab473f389105ed7d8bd7db152119715d3002c776daf43582985a",
+      "at": "2026-10-28",
+      "why": "Restored under decision D2; the fixture import now points at tests/helpers/engagement-blueprints-fixture.mjs, where the fixture moved on 28 October."
     }
   ],
   "deletion": {
     "date": "2026-10-28",
     "by": "owner decision",
     "rule": "These tests passed in lastRun and are done. Their files were deleted and must never be written or run again: the runner refuses any test with the same path or the same content (sha256). New behaviour gets new tests in the current stage."
+  },
+  "policy": {
+    "since": "2026-10-28",
+    "rule": "Finished stages are recorded here and their tests are kept and rerun as regression tests (decision D2). Rows with state \"deleted\" were removed on 28 October 2026 before that decision; they can be restored from Git history (commit 24c3cb5^) and marked \"run\"."
   }
 }

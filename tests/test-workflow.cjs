@@ -1,9 +1,10 @@
 // Test stages.
 //
-// Every stage of implementation starts counting from 1. When a stage is finished, all of its tests are run once, recorded in
-// an archive ledger (tests/archive/stage-N.json) with their hashes and that last result, and their files are DELETED.
-// Rule: a finished test is never written or run again. The runner refuses any test file whose path or content (sha256)
-// matches a deleted test of an earlier stage. New behaviour gets new tests in the current stage.
+// Every stage of implementation starts counting from 1. When a stage is finished, its tests are run (with the kept tests of
+// earlier stages) and recorded in an archive ledger (tests/archive/stage-N.json) with their hashes and that result. The
+// files are KEPT and rerun as regression tests (decision D2, 28 October 2026). Rows marked "deleted" were removed on
+// 28 October 2026 before D2; the runner refuses a new file at such a path or with such content: restore the original
+// from Git history and mark it "run" instead. A kept test that changes needs a recorded revision in its ledger.
 // The current stage lives in tests/pairs/registry.json: one behavior + one boundaries file per change.
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const ARCHIVE_DIR='tests/archive',REGISTRY='tests/pairs/registry.json';
@@ -24,7 +25,7 @@ function validateInventory(archives,registry,discovered){
  const used=new Set(),ids=new Set();const add=file=>{testPath(file);if(used.has(file))throw Error('Test registered twice: '+file);used.add(file);};
  const gone=new Map(),goneHash=new Map();
  for(const stage of archives){validateArchive(stage);if(stage.stage>=registry.stage)throw Error('The current stage must come after every archived stage.');for(const row of stage.files){if(row.state==='deleted'){gone.set(row.path,stage.stage);goneHash.set(row.sha256,row.path);}else add(row.path);}}
- for(const file of discovered)if(gone.has(file))throw Error('Test '+file+' was finished in stage '+gone.get(file)+' and deleted. Finished tests are never run again; write a new test for new behaviour in the current stage.');
+ for(const file of discovered)if(gone.has(file))throw Error('Test '+file+' was finished in stage '+gone.get(file)+' and deleted. It can be restored from Git history (commit 24c3cb5^) and marked "run" in the stage ledger, or new behaviour gets a new test in the current stage.');
  for(const pair of registry.pairs){
   if(typeof pair.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pair.id)||pair.id.length>70||ids.has(pair.id))throw Error('Use unique stable pair identifiers.');ids.add(pair.id);
   if(!['active','completed'].includes(pair.status)||typeof pair.purpose!=='string'||!pair.purpose.trim())throw Error('A pair needs a purpose and active/completed state.');
@@ -43,7 +44,7 @@ function readArchives(root){
 function loadTestPlan(root){
  root=path.resolve(root);const archives=readArchives(root),registry=JSON.parse(readRegular(root,REGISTRY)),discovered=discoverTests(root),plan=validateInventory(archives,registry,discovered);
  const deletedHashes=new Map(archives.flatMap(s=>s.files.filter(f=>f.state==='deleted').map(f=>[f.sha256,f.path])));
- for(const file of discovered){const h=digest(readRegular(root,file));if(deletedHashes.has(h))throw Error('Test '+file+' is a copy of '+deletedHashes.get(h)+', which was finished and deleted. Finished tests are never run again.');}
+ for(const file of discovered){const h=digest(readRegular(root,file));if(deletedHashes.has(h))throw Error('Test '+file+' is a copy of '+deletedHashes.get(h)+', which was deleted on 28 October 2026. Restore the original and mark it "run" in the stage ledger instead of copying it.');}
  for(const stage of archives)for(const row of stage.files)if(row.state!=='deleted'&&digest(readRegular(root,row.path))!==row.sha256)throw Error('Archived test changed: '+row.path+' (stage '+stage.stage+'). Archived tests are records; put new behavior in a current-stage pair, or record an explicit revision in the stage ledger.');
  for(const pair of plan.pairs)if(pair.status==='completed'){
   const receipt=JSON.parse(readRegular(root,pair.receipt));if(receipt.pairId!==pair.id||receipt.status!=='completed'||!resultIsCompleted(receipt.result)||!Array.isArray(receipt.testFiles)||receipt.testFiles.length!==2)throw Error('Invalid completed-pair evidence: '+pair.id);

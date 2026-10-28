@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-28T13:56:32.827Z",
-  "fileCount": 1489,
+  "generatedAt": "2026-10-28T15:54:10.547Z",
+  "fileCount": 1519,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "engagement-tiers-referrals",
-    "reason": "Member tiers and refer-a-friend in both kits; engine 0.3.0"
+    "operation": "test-policy-d2",
+    "reason": "Keep finished tests; restore critical regression suites"
   },
   "files": [
     {
@@ -27,8 +27,8 @@
     },
     {
       "path": ".github/workflows/growth-os-validation.yml",
-      "size": 4169,
-      "sha256": "c6ca29280f61050bfd48e9e5b4483b556fe28b5282a0424e690d234e4749f6fe"
+      "size": 4527,
+      "sha256": "37f3c850eec26110eb9444696dd35f7444f23619d7fbc431ba40c986ef1e1caa"
     },
     {
       "path": ".gitignore",
@@ -47,8 +47,8 @@
     },
     {
       "path": "AGENTS.md",
-      "size": 3258,
-      "sha256": "898cb44837eb3b825c5ad866f052359116545a59ec22fe61adcffc69f0b2c0e3"
+      "size": 3630,
+      "sha256": "5cf7f544048eb7f7c9eea9801c688b16071f79d0a90cbe323d0e8fe126e125f3"
     },
     {
       "path": "ALMA-CHAAB-PHASE10-GO-LIVE-PLAN-v1.json",
@@ -2242,8 +2242,8 @@
     },
     {
       "path": "docs/README.md",
-      "size": 4573,
-      "sha256": "bb0a622915bd173d33ab9a2eb0ca30fd50c76e8a6a22604348511b115c67be67"
+      "size": 4689,
+      "sha256": "93eb4d1a85b7b4bd13f5af5f71c4d5dfdc286ebb92ede98adfae4b85b559256b"
     },
     {
       "path": "docs/RESEARCH_DATASET_CATALOG.md",
@@ -2336,6 +2336,11 @@
       "sha256": "396328e1d5fbc3993468fa63cbaca06c7de46fa984146dbf0050e0b4564e71b3"
     },
     {
+      "path": "docs/current/CRM-LOYALTY-IMPLEMENTATION.md",
+      "size": 8096,
+      "sha256": "2570bda2a8b03e62b977f67e5e70b2cc030745cb211f44fe3e9500d58f88c2a1"
+    },
+    {
       "path": "docs/current/ENGAGEMENT-ENGINE.md",
       "size": 14943,
       "sha256": "6bddf4bfa80754991e4ea5909dcabf7736b479f0ea7133bdcd55a1f8173a7425"
@@ -2412,8 +2417,8 @@
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 32103,
-      "sha256": "f87e557f8f882a2cf0855c6debab2160b9acd49def5c940de07cc2e5e072b0b7"
+      "size": 32360,
+      "sha256": "73a0a847bbaf0ac55e6468a1ff2e300a23a9e91666057df3785157c0a246e116"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -2432,8 +2437,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 40199,
-      "sha256": "daeb19f4c585310404f16c3545106ad383c4c789d73afae182b60606f4317eb2"
+      "size": 40252,
+      "sha256": "801a620a2f7c97282c12a56b6891c435deb5564bad410a3fa35c66649405393b"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -5152,8 +5157,8 @@
     },
     {
       "path": "package.json",
-      "size": 6342,
-      "sha256": "c5107930045f6495a3302fb3c3da2480eaae655c563a6ac573e2419ad158091e"
+      "size": 6407,
+      "sha256": "dac880f62168d5f24982f41a34edeaddfb9b718caaac42b3b2120425a795574f"
     },
     {
       "path": "phase-a1-runtime.js",
@@ -6492,8 +6497,8 @@
     },
     {
       "path": "scripts/archive-test-stage.mjs",
-      "size": 5804,
-      "sha256": "20374cab66a4b07df4b51953c50f870d316830e73e3b22c8ba97e21d709dad71"
+      "size": 6131,
+      "sha256": "89d447db6e642d2fe4d05bb08181d57534fdfe3f63cac8130818f2c502b5f003"
     },
     {
       "path": "scripts/audit-finding-policy.json",
@@ -6507,8 +6512,8 @@
     },
     {
       "path": "scripts/audit-readonly.mjs",
-      "size": 18116,
-      "sha256": "3ea0a3ac9599676ba3ea7077a758e6ed6721e76f0af9d5071033f60dc9fe28c2"
+      "size": 18047,
+      "sha256": "3fc7a7b3613019ab0545873c77b303d5ad426de8b31864b7683b6b892fe61ad8"
     },
     {
       "path": "scripts/backup-d1-production.mjs",
@@ -6942,13 +6947,28 @@
     },
     {
       "path": "tests/README.md",
-      "size": 2362,
-      "sha256": "c6088b10f9f9e56ca0cd548ba6d39bec476a3c95f46390b490dba9315955f1e5"
+      "size": 2821,
+      "sha256": "33f9d41963c167a7b06397de60d460637c6c52d0ae092b72df9867b042e0ab6c"
+    },
+    {
+      "path": "tests/alma-kit-capabilities.test.mjs",
+      "size": 3988,
+      "sha256": "4bd45043d5c95858cc81c2dbe4ca9af77a8d63addb2f5171e6cac04c55ac6216"
     },
     {
       "path": "tests/archive/stage-1.json",
-      "size": 84213,
-      "sha256": "cb11f070fbb5f396026fd6b6807bf81688f646d743f059668dc9c3ac4af264b1"
+      "size": 91061,
+      "sha256": "3d55509c1b258399541365d45f6511bc1766bc3e0277568652f0e0ff4e5ddbb4"
+    },
+    {
+      "path": "tests/audit-recovery-security.test.mjs",
+      "size": 14878,
+      "sha256": "9db4601053318bb796f583c2c8ba1de847e914264bffd97a61a1f37e956ee263"
+    },
+    {
+      "path": "tests/b0-security-hardening-migration.test.mjs",
+      "size": 4314,
+      "sha256": "1eddd38a825056569fce292911f02644d5b36e519c53f3d8ec8ad042573c0065"
     },
     {
       "path": "tests/browser/README.md",
@@ -7024,6 +7044,16 @@
       "path": "tests/browser/smoke.spec.mjs",
       "size": 6019,
       "sha256": "1feabf3ebf6c241b77e1e8e2e05189bb05092aa1a82bdf81293e11749cacb02b"
+    },
+    {
+      "path": "tests/campaign-blueprint.test.mjs",
+      "size": 6103,
+      "sha256": "f7dcb8c3d4529a19c3efdf0bc7769ff30eeabca2fbbc333e4d3b3a5a7770d700"
+    },
+    {
+      "path": "tests/client-backbone.test.mjs",
+      "size": 7216,
+      "sha256": "6e7852d8ca891c9b26c82e325d861d24cc4f2344cfa96de8080be75b3da8fd60"
     },
     {
       "path": "tests/client-runtime/README.md",
@@ -7216,6 +7246,11 @@
       "sha256": "007996820677e799cac0512928ed5357796ffbacbee6e56182e49e5667daf69f"
     },
     {
+      "path": "tests/completed/test-stages-20261028155402261.json",
+      "size": 1037,
+      "sha256": "2718cc9374d5679b196c29d80072f4dd4609cb7cdeca2fd170c42182b742059c"
+    },
+    {
       "path": "tests/completed/test-workflow-20261027121415847.json",
       "size": 1047,
       "sha256": "836368d70dbfedfb1c8a929ecf11c2f9595b4cfda4e2471d9ab51467a7cc62ac"
@@ -7224,6 +7259,31 @@
       "path": "tests/completed/tiers-referrals-20261028135614971.json",
       "size": 1057,
       "sha256": "8c7078401fc862f444be17f6f31d1ad8245d5a3e359fb135c5243ee4e3fe145c"
+    },
+    {
+      "path": "tests/d1-0056-0060-rewrite.test.mjs",
+      "size": 16397,
+      "sha256": "b1ca6ae979c7c15f609c6bf75e529346d36ab6e8b14e3c7bf99660570830282f"
+    },
+    {
+      "path": "tests/d1-migration-chain.test.mjs",
+      "size": 10492,
+      "sha256": "e24e91d962ac8091817c7e4181d653d07cfe0cd3d1aabe33d26ee36fdcb5eeb1"
+    },
+    {
+      "path": "tests/d1-runtime-bootstrap.test.mjs",
+      "size": 11112,
+      "sha256": "f99d8b03bf0b027035ca9157c42a2cd8f17d2edc1c8184783f36ec3ece43fae5"
+    },
+    {
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "size": 15409,
+      "sha256": "9195f9a01c4df79f0192a15831c5f376999f4691580fc7c6ce52c5e3570701c6"
+    },
+    {
+      "path": "tests/fail-closed-auth-f02.test.mjs",
+      "size": 20429,
+      "sha256": "f38231aa0f08123c36aa866786d666dcfda1e3744248e8424ecb42bd4b5bc4f8"
     },
     {
       "path": "tests/fixtures/google-maps-mobile-results.html",
@@ -7296,9 +7356,84 @@
       "sha256": "4ba3f806eb9121d6f4c3570eeeb89ebedd5011ff870785f5cc98bc1b2faecc6b"
     },
     {
+      "path": "tests/local-session-worker-startup.test.mjs",
+      "size": 1239,
+      "sha256": "84bc33cd04e01c4ae20be8c58c6824681587708df09344732066e1c22a8d9f72"
+    },
+    {
+      "path": "tests/managed-site-releases.test.mjs",
+      "size": 3680,
+      "sha256": "f2f7ff913a589dd4567fc780f9f8974a6d734d4f2bd76b42c4f4a826ab0c57fb"
+    },
+    {
+      "path": "tests/manual-blueprint-control-v10e.test.mjs",
+      "size": 6395,
+      "sha256": "ae187939d4fe9ebee8a6017b8dd0b4ce1dda3fb2c972781d142439a5a2eb22ad"
+    },
+    {
+      "path": "tests/maps-consent-state.test.mjs",
+      "size": 3608,
+      "sha256": "412be5dacf6cc603e4463cabd6e03f54c280b1016128adbbd8ad222b3852d693"
+    },
+    {
+      "path": "tests/migration-harness.test.mjs",
+      "size": 4330,
+      "sha256": "f993e2ac217d0a45623150f967e03cb553ac33b96e5ca76bdba5e6a87a42a195"
+    },
+    {
       "path": "tests/package.json",
       "size": 20,
       "sha256": "dbf8353f77358bc12169b7bb7301e1978d5b503e002ee927229a8993672818fc"
+    },
+    {
+      "path": "tests/pairs/engagement-blueprints/behavior.test.mjs",
+      "size": 6076,
+      "sha256": "5f052cd1f35aaec15689cbca4290d225997bc0c18de7a890fdb81ac9ad962d8a"
+    },
+    {
+      "path": "tests/pairs/engagement-blueprints/boundaries.test.mjs",
+      "size": 10310,
+      "sha256": "988cc2d8c623ab473f389105ed7d8bd7db152119715d3002c776daf43582985a"
+    },
+    {
+      "path": "tests/pairs/engagement-ledger/behavior.test.mjs",
+      "size": 2612,
+      "sha256": "0c53eee863d8f87f1fb9eba85e6b60b2bf4b119c374e50a32503747a8570c924"
+    },
+    {
+      "path": "tests/pairs/engagement-ledger/boundaries.test.mjs",
+      "size": 3526,
+      "sha256": "ddcbb55468e76508a1dc2d9d888db1131d7f4930334cd3ae78acfeca86eff916"
+    },
+    {
+      "path": "tests/pairs/engagement-php/behavior.test.mjs",
+      "size": 1805,
+      "sha256": "c633ec2cc495dbb008c5541df8be24186bf65b6f2d9b8aded4ad824af56b30b0"
+    },
+    {
+      "path": "tests/pairs/engagement-php/boundaries.test.mjs",
+      "size": 5573,
+      "sha256": "2d8ac201008907fd897ed9e2896abd2a59df63589bc42a9dac3073779ff7578a"
+    },
+    {
+      "path": "tests/pairs/kit-consent-retention/behavior.test.mjs",
+      "size": 665,
+      "sha256": "86f789883e35926f514ab2c1c7e8df558690b49f34297c858aa24a1f09951ed3"
+    },
+    {
+      "path": "tests/pairs/kit-consent-retention/boundaries.test.mjs",
+      "size": 2185,
+      "sha256": "d4af59a70e1a811ea77d7a9fb9035c031ac6c07fa2791c8fca16513069bb34cd"
+    },
+    {
+      "path": "tests/pairs/kit-contacts/behavior.test.mjs",
+      "size": 1372,
+      "sha256": "b87b103d26d74e3fe2c32baa6f50efca8bf6587000fde4eef87d13b75f2ac6ba"
+    },
+    {
+      "path": "tests/pairs/kit-contacts/boundaries.test.mjs",
+      "size": 1608,
+      "sha256": "cf3c3daba861bfd14b74c79d101b519ad6c96172464b23cd2b9ed92f5034be20"
     },
     {
       "path": "tests/pairs/mail-services/behavior.test.mjs",
@@ -7332,8 +7467,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 4042,
-      "sha256": "85ea7584598c736b22b0828400428927420e0a9b5a89f316c787ce7f0af17999"
+      "size": 4088,
+      "sha256": "e044dca59221e290e41c304ea4d45d7b9ac0b13cef718a0976fa9a1e344876e6"
     },
     {
       "path": "tests/pairs/reward-wording/behavior.test.mjs",
@@ -7347,13 +7482,13 @@
     },
     {
       "path": "tests/pairs/test-stages/behavior.test.mjs",
-      "size": 2432,
-      "sha256": "10599c0609803355bd08c5a5d5e17f4be3e6e99eb9e4b43e977fd62a52d8838d"
+      "size": 3046,
+      "sha256": "204f7b0c7bb620a20a52efd75c3cd518354bfdcc20d53a6704601820a6f371ea"
     },
     {
       "path": "tests/pairs/test-stages/boundaries.test.mjs",
-      "size": 3521,
-      "sha256": "08a124a3f4ed45dd6be3757c564d0af514fa7f1e99d214b23f05b10eeae4ffac"
+      "size": 2979,
+      "sha256": "98f4b9e080acede7757f56352f270f70b525b60d9dcea3bb09149107e7921e92"
     },
     {
       "path": "tests/pairs/tiers-referrals/behavior.test.mjs",
@@ -7366,9 +7501,19 @@
       "sha256": "66e451b0784ef50793d52e28ab3f8e4853c2780959e7c36f223f834d1e048933"
     },
     {
+      "path": "tests/release-identity-v1.test.mjs",
+      "size": 763,
+      "sha256": "9831629a52acf3264e3754d02fb688fa69813d542539c9f4b06388443a245df8"
+    },
+    {
+      "path": "tests/request-auth-policy.test.mjs",
+      "size": 2216,
+      "sha256": "41c1498de9c9ac381f3b3c9b7a512cf5edc8df9f2198a6372da59ad0bf985451"
+    },
+    {
       "path": "tests/run-all-tests.cjs",
-      "size": 2219,
-      "sha256": "5335ff6044a62f3e7564aaffee7c29865eff6d9472f599724c5375e769c871d6"
+      "size": 2496,
+      "sha256": "ced007b2d95d9b641024cb3b2617a4782fbe19680d2aa420d888db7aa7d8928c"
     },
     {
       "path": "tests/run-platform-tests.mjs",
@@ -7376,9 +7521,14 @@
       "sha256": "6b86a074707c4905a238df8ed49e0fb497ce759f760605e7548ef86bf1c1383d"
     },
     {
+      "path": "tests/scrapling-security-f06.test.mjs",
+      "size": 623,
+      "sha256": "3e3e78142fc71bfd2056747206fd29495845818c11b70ada7c804871dabc05d4"
+    },
+    {
       "path": "tests/test-workflow.cjs",
-      "size": 7816,
-      "sha256": "8b8bd644d7de523c5fbea5c09443329a6d54f30af9de23dc4454aaffc362bc6f"
+      "size": 8054,
+      "sha256": "344cd81616ef4f628c0fdbf9a5e960f6dd51be51e50fc8c1b8e4f3bd14265558"
     },
     {
       "path": "tsconfig.json",

@@ -19,6 +19,7 @@ Read [project context](current/PROJECT-CONTEXT.md) first, then select the releva
 - [Client plans, service requests and export behavior](current/CLIENT-PLAN-RELEASE.md)
 - [Current Node/PHP client baseline and delivery choices](current/CLIENT-RUNTIME-RC15-2026-10-23.md)
 - [Customer value engine: loyalty, CRM, retention, signed program files](current/ENGAGEMENT-ENGINE.md)
+- [CRM and loyalty implementation plan: decisions, baseline and phase gates](current/CRM-LOYALTY-IMPLEMENTATION.md)
 - [Latest backend/visual alignment review and open launch gates](current/BACKEND-VISUAL-ALIGNMENT.md)
 - [Engine operations, security and migration reference](current/ENGINE-INTEGRITY-RELEASE.md)
 - [Current commands, cleanup verification and limitations](current/VALIDATION.md), [welcome/audit verification](current/WELCOME-JOURNEY-VERIFICATION.json), [module/demo/template verification](current/MODULE-EXPLORER-VERIFICATION.json)

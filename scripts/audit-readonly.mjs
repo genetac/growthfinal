@@ -111,8 +111,8 @@ const leakedSupport = discovered.filter((p) => /^tests\/(fixtures|helpers|suppor
 const expectedTests=[];
 function inventoryTests(dir){for(const entry of readdirSync(join(root,dir),{withFileTypes:true})){const file=dir+'/'+entry.name;if(entry.isDirectory()){if(!['helpers','fixtures','support','browser','artifacts','node_modules'].includes(entry.name))inventoryTests(file);}else if(/\.test\.(?:js|mjs|cjs)$/.test(file))expectedTests.push(file);}}
 inventoryTests('tests');
-// Test stages: finished stages are deleted, so the runner must list exactly the test files that exist now (nested pairs),
-// and every deleted test must be recorded with its hash in a stage ledger.
+// Test stages: the runner must list exactly the test files that exist now (current stage and kept regression tests), and
+// every test deleted on 28 October 2026 (before decision D2) must be recorded with its hash and stay absent.
 const stageLedgers = existsSync(join(root, 'tests/archive')) ? readdirSync(join(root, 'tests/archive')).filter((n) => /^stage-\d+\.json$/.test(n)).map((n) => JSON.parse(read('tests/archive/' + n) || '{}')) : [];
 const deletedRecorded = stageLedgers.flatMap((l) => (l.files || []).filter((f) => f.state === 'deleted'));
 invariant('TEST-001-RUNNER-RECURSIVE', listResult.status === 0 && (hasNested || discovered.length === 0) && leakedSupport.length === 0 && discovered.length === expectedTests.length && discovered.every(file=>expectedTests.includes(file)) && deletedRecorded.every((f) => /^[0-9a-f]{64}$/.test(f.sha256) && !existsSync(join(root, f.path))),
@@ -121,15 +121,15 @@ invariant('TEST-001-RUNNER-RECURSIVE', listResult.status === 0 && (hasNested || 
 // 3. AUTH-001 regression net (F-02): fail-closed identity boundary must stay in place.
 const runtime = read('lib/runtime.ts');
 const workerIndex = read('worker/index.ts');
-// The F-02 suites were finished in test stage 1 and deleted; the canary now checks they are on record with their hash.
-const recordedTest = (p) => deletedRecorded.some((f) => f.path === p) || !!read(p);
+// The F-02 suites were restored on 28 October 2026 (decision D2) and must exist again as kept regression tests.
+const recordedTest = (p) => !!read(p);
 const authPolicyTest = recordedTest('tests/request-auth-policy.test.mjs');
 const f02RouteTest = recordedTest('tests/fail-closed-auth-f02.test.mjs');
 invariant('AUTH-001-FAIL-CLOSED-CANARIES',
   !!runtime && runtime.includes('verifiedIdentityEmailFromHeaders') && runtime.includes('behindVerifiedIdentityBoundary')
   && !!workerIndex && workerIndex.includes('Cloudflare Access is not configured')
   && !!authPolicyTest && !!f02RouteTest,
-  'lib/runtime.ts verified-identity projection, worker fail-closed branch, and both F-02 regression suites must exist or be recorded as finished in a test-stage ledger');
+  'lib/runtime.ts verified-identity projection, worker fail-closed branch, and both F-02 regression suites must exist');
 
 // 4. Lint-scope guard: rules must not be weakened beyond the documented CJS scope.
 const eslintConfig = read('eslint.config.mjs');
