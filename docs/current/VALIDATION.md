@@ -18,6 +18,15 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Staff-recorded activities — 28 October 2026
+
+Same container. Nothing below is CI, a browser check or a deployment.
+
+- Engine 0.5.0: **133 tests pass**; PHP reproduces every golden-vector comparison (approval subjects `manual_activity` and `referral_release` added).
+- Kit contracts: `php-manual.php` (restaurant till sale; fitness club pilot with visits, an approved membership payment and a correction) PASS; all other PHP contracts PASS; `node-engagement.mts` PASS on the stand-in and on the real Prisma Client (22 checks).
+- Stage 3: pairs `coverage-map` (reopened: both kits now declare staff recording), `ledger-refunds`, `manual-activities`: all pass.
+- Not run: a browser, PHP 8.1, GitHub Actions, the kit's production Prisma engine.
+
 ## Refunds, explanations and real Prisma — 28 October 2026
 
 Same container (Node 24.22.1, PHP 8.3.6). Nothing below is CI, a browser check or a deployment.

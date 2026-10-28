@@ -391,3 +391,23 @@ CREATE TABLE IF NOT EXISTS eng_campaign_sends (
   PRIMARY KEY (campaign_id, contact_id)
 );
 CREATE INDEX IF NOT EXISTS eng_campaign_sends_day ON eng_campaign_sends(tenant_id, at);
+
+-- Activities staff record by hand (visits, completed bookings, jobs, membership payments, till sales). One row per kind and
+-- reference: the same reference cannot earn twice, and a purchase that was already recorded from the kit's own orders is refused.
+CREATE TABLE IF NOT EXISTS eng_manual_activities (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  contact_id TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('purchase','booking','visit','job','membership')),
+  reference TEXT NOT NULL,           -- receipt, booking or job number, normalised
+  occurred_at TEXT NOT NULL,
+  amount_minor INTEGER,              -- amount that may earn; alcohol and tobacco are left out by the person entering it
+  expected TEXT NOT NULL,            -- JSON: what the preview said each program would award
+  state TEXT NOT NULL CHECK (state IN ('awaiting_approval','recorded','declined','corrected')),
+  approval_id TEXT,
+  note TEXT,
+  by TEXT NOT NULL,
+  at TEXT NOT NULL,
+  corrected_by TEXT, corrected_at TEXT, correction TEXT,
+  UNIQUE (tenant_id, kind, reference)
+);

@@ -37,6 +37,7 @@ final class EngagementApi
             'marketing' => ['settings' => MarketingEmail::settings(), 'campaigns' => Runtime::campaigns()->list()],
             'mail' => MailServices::view(),
             'coverage' => Runtime::kitCoverage(),
+            'manual' => Runtime::manual()->list(50),
             'tiers' => ['settings' => Runtime::tierSettings(), 'suggested' => Runtime::importedSuggestions()['tiers'], 'ladder' => $engine->config(Runtime::POINTS_PROGRAM)['ladder'] ?? null, 'members' => Runtime::tiers()->counts()],
             'referrals' => ['settings' => Runtime::referralSettings(), 'suggested' => Runtime::importedSuggestions()['referral'], 'policy' => $engine->config(Runtime::POINTS_PROGRAM)['referral'] ?? null, 'list' => Runtime::referrals()->list(100)],
             'wording' => self::wording(),
@@ -88,6 +89,7 @@ final class EngagementApi
                 case 'decide':
                     $r = $engine->decideRequest(self::str($b, 'approvalId'), ['by' => $actor, 'approve' => ($b['approve'] ?? false) === true, 'now' => $now, 'role' => $role]);
                     if (!$r['ok']) $bad($r['refusal'], 409);
+                    if ($r['approval']['subject'] === 'manual_activity' && ($m = Runtime::manual()->byApproval($r['approval']['id']))) Loyalty::afterManual($m['id']);
                     Http::ok(['ok' => true, 'approval' => $r['approval'], 'applied' => ($r['decision']['outcome'] ?? null) === 'applied']);
                 case 'use-voucher':
                     Http::ok(['ok' => true, 'redemption' => Loyalty::useVoucher(self::str($b, 'code'), $actor)]);
@@ -159,6 +161,14 @@ final class EngagementApi
                     if (!Db::one('SELECT id FROM Reward WHERE id = ?', [$id])) $bad('Prizas nerastas.', 404);
                     Db::exec('UPDATE Reward SET name = ?' . ($desc !== null ? ', description = ?' : '') . ' WHERE id = ?', $desc !== null ? [$name, $desc, $id] : [$name, $id]);
                     Http::ok(['ok' => true, 'reward' => ['id' => $id, 'name' => $name, 'description' => $desc], 'by' => $actor]);
+                case 'contact-search':
+                    Http::ok(['ok' => true, 'contacts' => Loyalty::findContacts(mb_substr(self::str($b, 'q'), 0, 80))]);
+                case 'activity-preview':
+                    Http::ok(['ok' => true, 'preview' => Loyalty::previewActivity(is_array($b['value'] ?? null) ? $b['value'] : [], $actor)]);
+                case 'activity-record':
+                    Http::ok(['ok' => true] + Loyalty::recordActivity(is_array($b['value'] ?? null) ? $b['value'] : [], $actor));
+                case 'activity-correct':
+                    Http::ok(['ok' => true] + Loyalty::correctActivity(self::str($b, 'id'), self::str($b, 'reason'), $actor));
                 case 'order-refund':
                     Http::ok(['ok' => true, 'refund' => Loyalty::refundOrder(self::str($b, 'orderId'), (float) ($b['amountEuro'] ?? 0), mb_substr(self::str($b, 'reference'), 0, 120), $actor)]);
                 case 'order-explain':

@@ -28,16 +28,19 @@ final class Runtime
     private static ?CampaignStore $campaigns = null;
     private static ?TierStore $tiers = null;
     private static ?ReferralStore $referrals = null;
+    private static ?ManualActivityStore $manual = null;
     private static bool $booting = false;
     private static bool $ready = false;
 
-    public static function reset(): void { self::$engine = null; self::$contacts = null; self::$campaigns = null; self::$tiers = null; self::$referrals = null; self::$ready = false; self::$booting = false; }
+    public static function reset(): void { self::$engine = null; self::$contacts = null; self::$campaigns = null; self::$tiers = null; self::$referrals = null; self::$manual = null; self::$ready = false; self::$booting = false; }
 
-    public static function engine(): Store { self::boot(); return self::$engine; }
+    /** The store. Stores that settle their own approval subjects (manual activities) are attached first, so a decision always reaches them. */
+    public static function engine(): Store { self::boot(); self::$manual ??= new ManualActivityStore(self::$engine); return self::$engine; }
     public static function contacts(): ContactStore { self::boot(); return self::$contacts; }
     public static function campaigns(): CampaignStore { self::boot(); return self::$campaigns ??= new CampaignStore(self::$engine, self::$contacts); }
     public static function tiers(): TierStore { self::boot(); return self::$tiers ??= new TierStore(self::$engine); }
     public static function referrals(): ReferralStore { self::boot(); return self::$referrals ??= new ReferralStore(self::$engine); }
+    public static function manual(): ManualActivityStore { self::boot(); return self::$manual ??= new ManualActivityStore(self::$engine); }
 
     private static function open(): void
     {

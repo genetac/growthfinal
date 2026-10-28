@@ -10,7 +10,8 @@
 
 import type { Id, Iso } from './types.ts';
 
-export type ApprovalSubject = 'adjustment' | 'tier_override' | 'balance_transfer' | 'redemption' | 'bulk_import';
+/** manual_activity: staff recording a visit, booking, job or payment by hand that would award more than the free limit. referral_release: letting a blocked referral pay. */
+export type ApprovalSubject = 'adjustment' | 'tier_override' | 'balance_transfer' | 'redemption' | 'bulk_import' | 'manual_activity' | 'referral_release';
 export type ApprovalMode = 'team' | 'solo';
 /** Who is acting. `operator` is the Growth OS agency side, not the client's staff. */
 export type ApprovalRole = 'owner' | 'staff' | 'operator';
@@ -65,7 +66,10 @@ export function requirementFor(settings: ApprovalSettings, subject: ApprovalSubj
   const base = { required: true as const, mode: settings.mode, coolOffHours: solo ? settings.coolOffHours : 0 };
   switch (subject) {
     case 'adjustment':
+    case 'manual_activity':
       return abs <= settings.adjustFreeUpTo ? { required: false } : { ...base, needs: [], selfApprovalAllowed: solo };
+    case 'referral_release':
+      return { ...base, needs: [], selfApprovalAllowed: solo };
     case 'redemption':
       return settings.redemptionApprovalAbove !== null && abs > settings.redemptionApprovalAbove
         ? { ...base, coolOffHours: 0, needs: [], selfApprovalAllowed: solo } : { required: false };

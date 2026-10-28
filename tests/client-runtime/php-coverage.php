@@ -33,7 +33,7 @@ Settings::reset();
 $checks = [];
 
 // ---- this kit's own view ----------------------------------------------------------------------------------------------
-same(Runtime::kitCapabilities(), ['orders'], 'the kit builder copied the PHP capabilities');
+same(Runtime::kitCapabilities(), ['orders', 'manual_activity'], 'the kit builder copied the PHP capabilities');
 $c = Runtime::kitCoverage();
 same([$c['businessType'], Coverage::statusOf($c, 'points'), Coverage::statusOf($c, 'activity:purchase:automatic')], ['restaurant', 'owner_setup', 'owner_setup'], 'a restaurant kit earns from its orders');
 same(Coverage::statusOf($c, 'member_page'), 'provider_work', 'the PHP member page is provider work until it is rebuilt');
@@ -64,7 +64,7 @@ $sug = Runtime::importedSuggestions();
 same([$sug['tiers']['tiers'][0], $sug['referral']['referrerAward']], [['name' => 'VIP', 'threshold' => 200], 50], 'the file\'s settings are offered as suggestions in euros');
 $c = Runtime::kitCoverage();
 check(in_array('Connect the salon booking system', array_column($c['providerTasks'], 'task'), true), 'the operator\'s provider task from the file is listed');
-check((bool) array_filter($c['providerTasks'], fn($t) => str_contains($t['task'], 'booking-flat')), 'a booking rule the kit cannot record is reported, not dropped');
+same([Coverage::statusOf($c, 'activity:booking:manual'), Coverage::statusOf($c, 'activity:booking:automatic')], ['owner_setup', 'provider_work'], 'bookings: staff can record them here; an automatic connection is provider work');
 $checks[] = 'D7: imported tiers and referrals are suggestions until the owner switches them on; file provider tasks and unrecordable rules are listed';
 
 // ---- health without an adviser: not offered --------------------------------------------------------------------------

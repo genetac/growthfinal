@@ -21,10 +21,12 @@ final class Approvals
         $base = ['required' => true, 'mode' => $s['mode'], 'coolOffHours' => $solo ? $s['coolOffHours'] : 0];
         switch ($subject) {
             case 'adjustment':
+            case 'manual_activity':
                 return $abs <= $s['adjustFreeUpTo'] ? ['required' => false] : $base + ['needs' => [], 'selfApprovalAllowed' => $solo];
             case 'redemption':
                 return $s['redemptionApprovalAbove'] !== null && $abs > $s['redemptionApprovalAbove'] ? ['coolOffHours' => 0, 'needs' => [], 'selfApprovalAllowed' => $solo] + $base : ['required' => false];
             case 'tier_override':
+            case 'referral_release':
                 return $base + ['needs' => [], 'selfApprovalAllowed' => $solo];
             case 'balance_transfer':
                 return ['coolOffHours' => 0, 'needs' => $solo ? ['operator'] : [], 'selfApprovalAllowed' => false] + $base;

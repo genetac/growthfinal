@@ -128,7 +128,7 @@ const approvalCases: { name: string; settings: ApprovalSettings; subject: Approv
   { name: 'bulk import owner and operator', settings: team, subject: 'bulk_import', amount: 500, by: 'a1', steps: [{ by: 'o1', approve: true, at: hrs(1), role: 'owner' }, { by: 'o2', approve: true, at: hrs(2), role: 'owner' }, { by: 'a1', approve: true, at: hrs(3), role: 'operator' }] },
   { name: 'lapsed', settings: team, subject: 'adjustment', amount: 50, by: 'u1', steps: [{ by: 'u2', approve: true, at: hrs(24 * 15) }] },
 ];
-const requirementCases = [['team', team], ['solo', solo]].flatMap(([m, st]) => (['adjustment', 'redemption', 'tier_override', 'balance_transfer', 'bulk_import'] as ApprovalSubject[]).flatMap((subject) =>
+const requirementCases = [['team', team], ['solo', solo]].flatMap(([m, st]) => (['adjustment', 'redemption', 'tier_override', 'balance_transfer', 'bulk_import', 'manual_activity', 'referral_release'] as ApprovalSubject[]).flatMap((subject) =>
   [20, 21, 100, 101].map((amount) => ({ mode: m, subject, amount, requirement: requirementFor(st as ApprovalSettings, subject, amount) }))));
 
 const retentionCases = [

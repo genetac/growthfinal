@@ -198,6 +198,75 @@ final class Loyalty
         return ['orderId' => $orderId, 'number' => $o['number'], 'totalMinor' => (int) round((float) $o['total'] * 100), 'eligibleMinor' => $el['eligibleMinor'], 'contactId' => $contact['id'] ?? null, 'enrolled' => $enrolled, 'reasons' => $reasons] + $engine->explainSource('orders', $orderId);
     }
 
+    // ---------- activities staff record by hand ----------
+
+    private const MANUAL_REFUSALS = [
+        'unknown_kind' => 'Nežinoma veikla.', 'reference_required' => 'Įveskite kvito, rezervacijos ar darbo numerį.', 'bad_date' => 'Netinkama data.', 'future_date' => 'Data negali būti ateityje.',
+        'too_old' => 'Galima įrašyti tik paskutinių 90 dienų veiklą.', 'bad_amount' => 'Įveskite sumą, už kurią galima kaupti (be alkoholio ir tabako).', 'not_member' => 'Klientas nedalyvauja lojalumo programoje.',
+        'duplicate_reference' => 'Ši veikla su tuo pačiu numeriu jau įrašyta.', 'already_recorded_automatically' => 'Šis užsakymas jau įrašytas automatiškai.', 'nothing_to_earn' => 'Pagal programos taisykles ši veikla nieko neuždirba.',
+    ];
+
+    private static function manualInput(array $i, string $by): array
+    {
+        $kind = (string) ($i['kind'] ?? '');
+        if (!\Alma\Engagement\Coverage::offered(Runtime::kitCoverage(), "activity:$kind:manual")) throw new HttpError(400, 'Šios veiklos rankiniu būdu įrašyti negalima: žr. „Ko reikia iš paslaugų teikėjo“.');
+        $ref = trim((string) ($i['reference'] ?? ''));
+        if ($kind === 'purchase' && $ref !== '' && Db::value('SELECT 1 FROM "Order" WHERE number = ?', [$ref])) throw new HttpError(400, self::MANUAL_REFUSALS['already_recorded_automatically']);
+        $amt = $i['amountEuro'] ?? null;
+        return ['contactId' => (string) ($i['contactId'] ?? ''), 'kind' => $kind, 'reference' => $ref, 'occurredAt' => (string) ($i['occurredAt'] ?? ''), 'amountMinor' => $amt === null || $amt === '' ? null : (int) round((float) $amt * 100),
+            'note' => isset($i['note']) ? (string) $i['note'] : null, 'by' => $by, 'now' => self::now()];
+    }
+
+    public static function previewActivity(array $i, string $by): array
+    {
+        $r = Runtime::manual()->preview(self::manualInput($i, $by));
+        if (!$r['ok']) throw new HttpError(400, self::MANUAL_REFUSALS[$r['refusal']] ?? $r['refusal']);
+        return $r;
+    }
+
+    public static function recordActivity(array $i, string $by): array
+    {
+        $r = Runtime::manual()->record(self::manualInput($i, $by));
+        if (!$r['ok']) throw new HttpError(400, self::MANUAL_REFUSALS[$r['refusal']] ?? $r['refusal']);
+        if ($r['row']['state'] === 'recorded') self::afterManual($r['row']['id']);
+        return ['row' => $r['row'], 'approval' => $r['approval'], 'earned' => $r['earned']];
+    }
+
+    public static function afterManual(string $id): void
+    {
+        $row = Runtime::manual()->get($id);
+        if (!$row || $row['state'] !== 'recorded') return;
+        $now = self::now();
+        $act = ['id' => $row['reference'], 'kind' => $row['kind'], 'source' => 'staff-' . $row['kind'], 'eligibleAmountMinor' => $row['amountMinor'], 'amountMinor' => $row['amountMinor']];
+        $points = self::accountsOf($row['contactId'])['points'];
+        if ($points && $points['status'] === 'active') Runtime::tiers()->evaluate($points['id'], $now);
+        foreach (Runtime::referrals()->onActivity($row['contactId'], $act, $now) as $paid) Runtime::tiers()->evaluate($paid['referrerAccountId'], $now);
+    }
+
+    public static function correctActivity(string $id, string $reason, string $by): array
+    {
+        try { $r = Runtime::manual()->correct($id, $by, $reason, self::now()); } catch (EngagementError $e) { throw new HttpError(400, $e->getMessage()); }
+        $row = Runtime::manual()->get($id);
+        $points = $row ? self::accountsOf($row['contactId'])['points'] : null;
+        if ($points && $points['status'] === 'active') Runtime::tiers()->evaluate($points['id'], self::now());
+        return $r;
+    }
+
+    public static function findContacts(string $q): array
+    {
+        $needle = mb_strtolower(trim($q)); $digits = preg_replace('/\D/', '', $needle);
+        if (mb_strlen($needle) < 2) return [];
+        $out = [];
+        foreach (Runtime::contacts()->list() as $c) {
+            $hit = str_contains(mb_strtolower($c['name']), $needle) || str_contains((string) $c['emailNorm'], $needle) || (strlen($digits) >= 4 && str_contains((string) $c['phoneNorm'], $digits));
+            if (!$hit) continue;
+            $out[] = ['id' => $c['id'], 'name' => $c['name'], 'email' => $c['emailNorm'] ? preg_replace('/^(.{2}).*(@.*)$/', '$1***$2', $c['emailNorm']) : null, 'phoneEnd' => $c['phoneNorm'] ? substr($c['phoneNorm'], -3) : null,
+                'member' => (bool) array_filter(Runtime::engine()->accountsOfSubject($c['id']), fn($a) => $a['status'] === 'active')];
+            if (count($out) >= 20) break;
+        }
+        return $out;
+    }
+
     // ---------- rewards ----------
 
     private static function mirrorReward(string $rewardId): string

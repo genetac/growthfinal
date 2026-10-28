@@ -17,7 +17,8 @@
           "path": "tests/pairs/coverage-map/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/coverage-map-20261028173307401.json"
+      "reopened": "2026-10-28: both kits now declare manual_activity (Phase 5)",
+      "receipt": "tests/completed/coverage-map-20261028175130456.json"
     },
     {
       "id": "ledger-refunds",
@@ -34,6 +35,22 @@
         }
       ],
       "receipt": "tests/completed/ledger-refunds-20261028174314281.json"
+    },
+    {
+      "id": "manual-activities",
+      "purpose": "Staff record completed visits, bookings, jobs, membership payments and till sales by hand in both kits: found by name, e-mail or phone; previewed; earned once per reference through the program rules; approved by a second person above the free limit; corrected by reversal; never twice for an order the kit already recorded.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/manual-activities/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/manual-activities/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/manual-activities-20261028175134947.json"
     }
   ]
 }

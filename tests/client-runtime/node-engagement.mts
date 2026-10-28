@@ -398,7 +398,7 @@ ok('tiers and referrals: owner-only settings in euros; tier shown with what is m
   assert.deepEqual([sug.tiers?.tiers[0], sug.referral?.referrerAward], [{ name: 'VIP', threshold: 200 }, 50]);
   const c2 = await rt.kitCoverage();
   assert.ok(c2.providerTasks.some((t) => t.task === 'Connect the salon booking system'));
-  assert.ok(c2.providerTasks.some((t) => /booking-flat/.test(t.task)), 'a booking rule the kit cannot record is reported');
+  assert.deepEqual(['activity:booking:manual', 'activity:booking:automatic'].map((f) => st(c2, f)), ['owner_setup', 'provider_work'], 'bookings: staff record them; an automatic connection is provider work');
   const h = blueprintFor('health');
   await setSetting('engagement:config', { programs: h.programs.length ? h.programs : blueprintFor('restaurant').programs, segments: h.segments, restrictedKeywords: [], regulatedConfirmation: null, businessType: 'health', source: { intakeId: 'i', blueprintId: 'b', version: 10 }, payloadSha256: 'e'.repeat(64), importedAt: new Date().toISOString(), importedBy: 'owner' });
   await assert.rejects(rt.saveReferralSettings({ enabled: true, referrerAward: 10, refereeAward: 0 }, 'owner', 'owner'), /neprieinamos/);
@@ -429,6 +429,35 @@ ok('tiers and referrals: owner-only settings in euros; tier shown with what is m
   assert.deepEqual([x.refunds.length, x.eligibleMinor, x.enrolled], [2, 1250, true]);
   assert.ok(x.reasons.some((r) => /Alkoholis/.test(r)));
   ok('refunds: partial refunds take back the eligible share, replays change nothing, a full refund takes points and stamp back; explanations say why');
+}
+
+// ---- activities staff record by hand (Phase 5) ------------------------------------------------------------------------
+{
+  user('u41', 'ona@example.lt', 'Ona Onaitė', '+37060012345');
+  await loyalty.enrolMember('u41', { consent: true, adultConfirmed: true });
+  const ona = (await loyalty.contactForUser('u41')).id;
+  const when = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
+  const pts = async () => (await loyalty.memberView('u41')).profile!.points;
+  const found = await loyalty.findContacts('6001');
+  assert.deepEqual(found.map((c) => [c.name, c.email, c.member]), [['Ona Onaitė', 'on***@example.lt', true]]);
+  const p0 = await pts();
+  const pv = await loyalty.previewActivity({ contactId: ona, kind: 'purchase', reference: 'Kasa 77', occurredAt: when(10), amountEuro: 15.5 }, 'staff1');
+  assert.ok(pv.expected.length >= 1 && pv.total > 0);
+  assert.equal(await pts(), p0, 'a preview changes nothing');
+  const r = await loyalty.recordActivity({ contactId: ona, kind: 'purchase', reference: 'Kasa 77', occurredAt: when(10), amountEuro: 15.5 }, 'staff1');
+  assert.equal(r.row.state, pv.needsApproval ? 'awaiting_approval' : 'recorded', 'it waits for approval exactly when the preview said so');
+  if (r.approval) {
+    assert.equal(await pts(), p0, 'nothing is earned before approval');
+    const { engine } = await runtime();
+    assert.equal(engine.decideRequest(r.approval.id, { by: 'staff1', approve: true, now: new Date().toISOString(), role: 'staff' }).ok, false, 'not by the person who asked');
+    assert.ok(engine.decideRequest(r.approval.id, { by: 'owner', approve: true, now: new Date().toISOString(), role: 'owner' }).ok);
+    await loyalty.afterManual(r.row.id);
+  }
+  assert.ok((await pts()) > p0);
+  await assert.rejects(loyalty.recordActivity({ contactId: ona, kind: 'purchase', reference: 'kasa-77', occurredAt: when(5), amountEuro: 15.5 }, 'staff2'), /jau įrašyta/);
+  await assert.rejects(loyalty.recordActivity({ contactId: ona, kind: 'purchase', reference: 'AC-o1', occurredAt: when(5), amountEuro: 12.5 }, 'staff1'), /automatiškai/, 'an online order number cannot be typed in again');
+  await assert.rejects(loyalty.recordActivity({ contactId: ona, kind: 'visit', reference: 'Check-in 300', occurredAt: when(-60) }, 'staff1'), /ateityje|nieko neuždirba/);
+  ok('activities by hand: staff find the member, preview and record a till sale; the same receipt or an online order cannot earn twice');
 }
 
 // ---- erasure and retention -------------------------------------------------------------------------------------------

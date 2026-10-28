@@ -14,6 +14,9 @@ final class Store
 {
     public string $tenant;
 
+    /** Stores that own an approval subject settle their request here, in the same transaction. */
+    public array $approvalHandlers = [];
+
     public function __construct(string $tenant = 'kit') { $this->tenant = $tenant; }
 
     public static function schemaSql(): string
@@ -359,6 +362,7 @@ final class Store
             $this->saveApproval($r['request']);
             $decision = null;
             if ($r['request']['subject'] === 'redemption' && $r['request']['state'] !== 'pending') $this->settleRedemptionApproval($r['request'], $in['now']);
+            if ($r['request']['state'] !== 'pending' && isset($this->approvalHandlers[$r['request']['subject']])) ($this->approvalHandlers[$r['request']['subject']])($r['request'], $in['now']);
             if ($r['request']['state'] === 'approved' && $r['request']['subject'] === 'adjustment' && $r['request']['accountId']) {
                 $decision = $this->runInside($r['request']['accountId'], ['type' => 'adjust', 'key' => Approvals::adjustmentKey($r['request']), 'amount' => $r['request']['amount'], 'approvalId' => $r['request']['id'], 'note' => $r['request']['reason'], 'actor' => $r['request']['requestedBy']], $in['now']);
             }

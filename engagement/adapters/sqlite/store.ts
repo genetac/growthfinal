@@ -60,6 +60,8 @@ export class SqliteEngagement {
   }
 
   private depth = 0;
+  /** Stores that own an approval subject (manual activities, referral releases…) settle their request here, in the same transaction. */
+  approvalHandlers = new Map<string, (req: ApprovalRequest, now: string) => void>();
 
   /** One BEGIN IMMEDIATE transaction. Calls made inside another transaction join it, so a failure anywhere rolls back everything. */
   tx<T>(fn: () => T): T {
@@ -351,6 +353,7 @@ export class SqliteEngagement {
       this.saveApproval(r.request);
       let decision: Decision | null = null;
       if (r.request.subject === 'redemption' && r.request.state !== 'pending') this.settleRedemptionApproval(r.request, input.now);
+      if (r.request.state !== 'pending') this.approvalHandlers.get(r.request.subject)?.(r.request, input.now);
       if (r.request.state === 'approved' && r.request.subject === 'adjustment' && r.request.accountId) {
         decision = this.runInside(r.request.accountId, { type: 'adjust', key: adjustmentKey(r.request), amount: r.request.amount, approvalId: r.request.id, note: r.request.reason, actor: r.request.requestedBy }, input.now);
       }

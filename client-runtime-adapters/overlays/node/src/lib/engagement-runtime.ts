@@ -16,6 +16,7 @@ import { ContactStore } from "./engagement/adapters/sqlite/contacts";
 import { CampaignStore } from "./engagement/adapters/sqlite/campaigns";
 import { TierStore } from "./engagement/adapters/sqlite/tiers";
 import { ReferralStore } from "./engagement/adapters/sqlite/referrals";
+import { ManualActivityStore } from "./engagement/adapters/sqlite/manual";
 import kitCapabilities from "./kit-capabilities.json";
 import { migrateLegacyLoyalty, type MigrationReport } from "./engagement/adapters/sqlite/legacy-migration";
 import {
@@ -253,7 +254,7 @@ export async function segmentThresholds() {
   return imported?.segments ?? blueprintFor("restaurant").segments;
 }
 
-type Runtime = { engine: SqliteEngagement; contacts: ContactStore; campaigns: CampaignStore; tiers: TierStore; referrals: ReferralStore; ready: Promise<void> };
+type Runtime = { engine: SqliteEngagement; contacts: ContactStore; campaigns: CampaignStore; tiers: TierStore; referrals: ReferralStore; manual: ManualActivityStore; ready: Promise<void> };
 const g = globalThis as unknown as { __engagement?: Runtime };
 
 /** The open store, before first-boot work has finished. Only the boot itself may use this. */
@@ -262,7 +263,7 @@ function open(): Runtime {
     const engine = new SqliteEngagement(openSqlite(engagementDbFile()), process.env.GROWTH_OS_BUSINESS_ID || "kit");
     engine.migrate();
     const contacts = new ContactStore(engine);
-    g.__engagement = { engine, contacts, campaigns: new CampaignStore(engine, contacts), tiers: new TierStore(engine), referrals: new ReferralStore(engine), ready: Promise.resolve() };
+    g.__engagement = { engine, contacts, campaigns: new CampaignStore(engine, contacts), tiers: new TierStore(engine), referrals: new ReferralStore(engine), manual: new ManualActivityStore(engine), ready: Promise.resolve() };
     g.__engagement.ready = bootConfigFile(engine).then(() => syncPrograms(engine)).then(() => bootMigration(engine, contacts));
   }
   return g.__engagement;

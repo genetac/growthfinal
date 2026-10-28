@@ -902,6 +902,98 @@
       }
     },
     {
+      "mode": "team",
+      "subject": "manual_activity",
+      "amount": 20,
+      "requirement": {
+        "required": false
+      }
+    },
+    {
+      "mode": "team",
+      "subject": "manual_activity",
+      "amount": 21,
+      "requirement": {
+        "required": true,
+        "mode": "team",
+        "coolOffHours": 0,
+        "needs": [],
+        "selfApprovalAllowed": false
+      }
+    },
+    {
+      "mode": "team",
+      "subject": "manual_activity",
+      "amount": 100,
+      "requirement": {
+        "required": true,
+        "mode": "team",
+        "coolOffHours": 0,
+        "needs": [],
+        "selfApprovalAllowed": false
+      }
+    },
+    {
+      "mode": "team",
+      "subject": "manual_activity",
+      "amount": 101,
+      "requirement": {
+        "required": true,
+        "mode": "team",
+        "coolOffHours": 0,
+        "needs": [],
+        "selfApprovalAllowed": false
+      }
+    },
+    {
+      "mode": "team",
+      "subject": "referral_release",
+      "amount": 20,
+      "requirement": {
+        "required": true,
+        "mode": "team",
+        "coolOffHours": 0,
+        "needs": [],
+        "selfApprovalAllowed": false
+      }
+    },
+    {
+      "mode": "team",
+      "subject": "referral_release",
+      "amount": 21,
+      "requirement": {
+        "required": true,
+        "mode": "team",
+        "coolOffHours": 0,
+        "needs": [],
+        "selfApprovalAllowed": false
+      }
+    },
+    {
+      "mode": "team",
+      "subject": "referral_release",
+      "amount": 100,
+      "requirement": {
+        "required": true,
+        "mode": "team",
+        "coolOffHours": 0,
+        "needs": [],
+        "selfApprovalAllowed": false
+      }
+    },
+    {
+      "mode": "team",
+      "subject": "referral_release",
+      "amount": 101,
+      "requirement": {
+        "required": true,
+        "mode": "team",
+        "coolOffHours": 0,
+        "needs": [],
+        "selfApprovalAllowed": false
+      }
+    },
+    {
       "mode": "solo",
       "subject": "adjustment",
       "amount": 20,
@@ -1143,6 +1235,98 @@
           "operator"
         ],
         "selfApprovalAllowed": false
+      }
+    },
+    {
+      "mode": "solo",
+      "subject": "manual_activity",
+      "amount": 20,
+      "requirement": {
+        "required": false
+      }
+    },
+    {
+      "mode": "solo",
+      "subject": "manual_activity",
+      "amount": 21,
+      "requirement": {
+        "required": true,
+        "mode": "solo",
+        "coolOffHours": 24,
+        "needs": [],
+        "selfApprovalAllowed": true
+      }
+    },
+    {
+      "mode": "solo",
+      "subject": "manual_activity",
+      "amount": 100,
+      "requirement": {
+        "required": true,
+        "mode": "solo",
+        "coolOffHours": 24,
+        "needs": [],
+        "selfApprovalAllowed": true
+      }
+    },
+    {
+      "mode": "solo",
+      "subject": "manual_activity",
+      "amount": 101,
+      "requirement": {
+        "required": true,
+        "mode": "solo",
+        "coolOffHours": 24,
+        "needs": [],
+        "selfApprovalAllowed": true
+      }
+    },
+    {
+      "mode": "solo",
+      "subject": "referral_release",
+      "amount": 20,
+      "requirement": {
+        "required": true,
+        "mode": "solo",
+        "coolOffHours": 24,
+        "needs": [],
+        "selfApprovalAllowed": true
+      }
+    },
+    {
+      "mode": "solo",
+      "subject": "referral_release",
+      "amount": 21,
+      "requirement": {
+        "required": true,
+        "mode": "solo",
+        "coolOffHours": 24,
+        "needs": [],
+        "selfApprovalAllowed": true
+      }
+    },
+    {
+      "mode": "solo",
+      "subject": "referral_release",
+      "amount": 100,
+      "requirement": {
+        "required": true,
+        "mode": "solo",
+        "coolOffHours": 24,
+        "needs": [],
+        "selfApprovalAllowed": true
+      }
+    },
+    {
+      "mode": "solo",
+      "subject": "referral_release",
+      "amount": 101,
+      "requirement": {
+        "required": true,
+        "mode": "solo",
+        "coolOffHours": 24,
+        "needs": [],
+        "selfApprovalAllowed": true
       }
     }
   ],

@@ -200,6 +200,76 @@ export async function explainOrder(orderId: string) {
 }
 
 // ----------------------------------------------------------------------------------------
+// Activities staff record by hand (visits, completed bookings, jobs, membership payments, till or phone sales)
+
+export type ManualKind = "purchase" | "booking" | "visit" | "job" | "membership";
+export interface ManualActivityInput { contactId: string; kind: ManualKind; reference: string; occurredAt: string; amountEuro?: number | null; note?: string }
+const MANUAL_REFUSALS: Record<string, string> = {
+  unknown_kind: "Nežinoma veikla.", reference_required: "Įveskite kvito, rezervacijos ar darbo numerį.", bad_date: "Netinkama data.", future_date: "Data negali būti ateityje.",
+  too_old: "Galima įrašyti tik paskutinių 90 dienų veiklą.", bad_amount: "Įveskite sumą, už kurią galima kaupti (be alkoholio ir tabako).", not_member: "Klientas nedalyvauja lojalumo programoje.",
+  duplicate_reference: "Ši veikla su tuo pačiu numeriu jau įrašyta.", already_recorded_automatically: "Šis užsakymas jau įrašytas automatiškai.", nothing_to_earn: "Pagal programos taisykles ši veikla nieko neuždirba.",
+};
+async function manualInput(i: ManualActivityInput, by: string) {
+  const { offered } = await import("./engagement/packages/engagement-core/src/index");
+  const { kitCoverage } = await import("./engagement-runtime");
+  if (!offered(await kitCoverage(), `activity:${i.kind}:manual`)) throw new Error("Šios veiklos rankiniu būdu įrašyti negalima: žr. „Ko reikia iš paslaugų teikėjo“.");
+  // A till sale typed with the order number of an online order the kit already has would earn twice.
+  if (i.kind === "purchase" && i.reference.trim() && (await db.order.findFirst({ where: { number: i.reference.trim() }, select: { id: true } }))) throw new Error(MANUAL_REFUSALS.already_recorded_automatically);
+  const amountMinor = i.amountEuro === undefined || i.amountEuro === null || (i.amountEuro as unknown) === "" ? null : Math.round(Number(i.amountEuro) * 100);
+  return { contactId: i.contactId, kind: i.kind, reference: String(i.reference || ""), occurredAt: i.occurredAt, amountMinor, note: i.note, by, now: new Date().toISOString() };
+}
+
+/** What recording this would award, per program, and whether a second person must approve it first. Changes nothing. */
+export async function previewActivity(i: ManualActivityInput, by: string) {
+  const { manual } = await runtime();
+  const r = manual.preview(await manualInput(i, by));
+  if (!r.ok) throw new Error(MANUAL_REFUSALS[r.refusal] ?? r.refusal);
+  return r;
+}
+
+/** Record it. Within the free limit it earns now (and counts for tiers and referrals); above it, it waits for approval. */
+export async function recordActivity(i: ManualActivityInput, by: string) {
+  const { manual } = await runtime();
+  const input = await manualInput(i, by);
+  const r = manual.record(input);
+  if (!r.ok) throw new Error(MANUAL_REFUSALS[r.refusal] ?? r.refusal);
+  if (r.row.state === "recorded") await afterManual(r.row.id);
+  return { row: r.row, approval: r.approval, earned: r.earned };
+}
+
+/** After a manual activity earned (directly or once approved): tiers and a referral waiting for a first activity. */
+export async function afterManual(id: string) {
+  const { manual, tiers, referrals, engine } = await runtime();
+  const row = manual.get(id);
+  if (!row || row.state !== "recorded") return;
+  const now = new Date().toISOString();
+  const activity = { id: row.reference, kind: row.kind, source: `staff-${row.kind}`, eligibleAmountMinor: row.amountMinor ?? undefined, amountMinor: row.amountMinor ?? undefined };
+  const points = engine.accountsOfSubject(row.contactId).find((a) => a.programKey === "points");
+  if (points?.status === "active") tiers.evaluate(points.id, now);
+  for (const r of referrals.onActivity(row.contactId, activity, now)) tiers.evaluate(r.referrerAccountId, now);
+}
+
+export async function correctActivity(id: string, reason: string, by: string) {
+  const { manual, tiers, engine } = await runtime();
+  const r = manual.correct(id, { by, reason, now: new Date().toISOString() });
+  const row = manual.get(id);
+  const points = row ? engine.accountsOfSubject(row.contactId).find((a) => a.programKey === "points") : undefined;
+  if (points?.status === "active") tiers.evaluate(points.id, new Date().toISOString());
+  return r;
+}
+
+/** Find a customer for staff: name, e-mail or phone; shows only enough to tell people apart. */
+export async function findContacts(q: string) {
+  const { contacts, engine } = await runtime();
+  const needle = q.trim().toLowerCase();
+  const digits = needle.replace(/\D/g, "");
+  if (needle.length < 2) return [];
+  const mask = (e: string | null) => (e ? e.replace(/^(.{2}).*(@.*)$/, "$1***$2") : null);
+  return contacts.list().filter((c) => c.name.toLowerCase().includes(needle) || (c.emailNorm ?? "").includes(needle) || (digits.length >= 4 && (c.phoneNorm ?? "").includes(digits)))
+    .slice(0, 20).map((c) => ({ id: c.id, name: c.name, email: mask(c.emailNorm), phoneEnd: c.phoneNorm ? c.phoneNorm.slice(-3) : null, member: engine.accountsOfSubject(c.id).some((a) => a.status === "active") }));
+}
+
+// ----------------------------------------------------------------------------------------
 // Rewards
 
 async function mirrorReward(rewardId: string) {

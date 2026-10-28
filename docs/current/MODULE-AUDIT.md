@@ -1960,7 +1960,7 @@ ID: `crm` · Partly in Broader kit · Completion requires the selected scope and
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
 - php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `21a83cdf04fc2b35626a79699b796b42e11e955107b99fd4c28e63ac8822f0a9`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `84482017f833c391f8dabe7db7f3c6e290617d632c18e15bbeb11d672f2fb669`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `7322a07ff7f0e83a00b9a28c845023d3496478e2c4837cbf1d1d4bbb0a9b4427`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -2672,7 +2672,7 @@ ID: `email-marketing` · Partly in Broader kit · Completion requires the select
 - node kit `src/lib/customers.ts` · SHA-256 `31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb`
 - node kit `src/app/api/admin/crm/winback/route.ts` · SHA-256 `05d2b9937bef52cb6c0176d22f0f8eaee2d5f18db891b357d8675f283df97fd7`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `84482017f833c391f8dabe7db7f3c6e290617d632c18e15bbeb11d672f2fb669`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `7322a07ff7f0e83a00b9a28c845023d3496478e2c4837cbf1d1d4bbb0a9b4427`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -5389,8 +5389,8 @@ ID: `loyalty` · In Broader kit · Completion requires the selected scope and ev
 - `lib/module-review-blueprints.ts` · SHA-256 `2d91144d0563532db7dc2cb7cc251b76fc6f13df4408491d9a8e08cc848a8900`
 - `lib/module-contract.ts` · SHA-256 `4ed147591977a0a61615aa6759129a8090a7fdea0b70bfa5c2dc3c35059fe12b`
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
-- node kit `src/lib/loyalty.ts` · SHA-256 `050e8c4c377e81a58dd26a3328e825a9a3268b3a52a5d5bd38e89911a83202ed`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `84482017f833c391f8dabe7db7f3c6e290617d632c18e15bbeb11d672f2fb669`
+- node kit `src/lib/loyalty.ts` · SHA-256 `2354dc4b6092cc5a45204f28bfbe9a2788db17fafe07fb0de246df61d81f0d16`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `7322a07ff7f0e83a00b9a28c845023d3496478e2c4837cbf1d1d4bbb0a9b4427`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -6447,15 +6447,15 @@ ID: `customer-retention` · Partly in Broader kit · Completion requires the sel
 - `lib/module-delivery-evidence.ts` · SHA-256 `285a77d7f54987957d0bef8e3dcf25f37fd6bc8f38eded72600a73e1daba8846`
 - node kit `src/lib/push.ts` · SHA-256 `5d1ae697fe3557569475f4298da9adc8f43f8cbdf45ffc98bb41c3bc227b6355`
 - node kit `src/lib/client-outbox.ts` · SHA-256 `b712d1733b0910d28a63e9085c47cf85cbd0bce8b727178125d38ce80109789e`
-- node kit `src/lib/loyalty.ts` · SHA-256 `050e8c4c377e81a58dd26a3328e825a9a3268b3a52a5d5bd38e89911a83202ed`
+- node kit `src/lib/loyalty.ts` · SHA-256 `2354dc4b6092cc5a45204f28bfbe9a2788db17fafe07fb0de246df61d81f0d16`
 - node kit `src/lib/crm.ts` · SHA-256 `996bc4fdf33cd640408b08d9b6f546a51d55adfdde0f5c18a0eb25e7c46f36b2`
 - node kit `src/lib/customers.ts` · SHA-256 `31fb18bd06d440c2da5a73ef955c6c98c5f8eeac7c7e6e497756d18aa5dc27bb`
 - node kit `src/app/api/admin/crm/winback/route.ts` · SHA-256 `05d2b9937bef52cb6c0176d22f0f8eaee2d5f18db891b357d8675f283df97fd7`
 - php kit `almachaab-app/src/Push.php` · SHA-256 `34b1f15bd847c60be50b4551406bf9c8e448b7ccdd9c40ab0f566c929c59cec1`
 - php kit `almachaab-app/src/Outbox.php` · SHA-256 `320e8b313ad91eb7d5cd65baf708ab3426abec9c6adc229a99b5f7ffe1807168`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `84482017f833c391f8dabe7db7f3c6e290617d632c18e15bbeb11d672f2fb669`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `7322a07ff7f0e83a00b9a28c845023d3496478e2c4837cbf1d1d4bbb0a9b4427`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `84482017f833c391f8dabe7db7f3c6e290617d632c18e15bbeb11d672f2fb669`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `7322a07ff7f0e83a00b9a28c845023d3496478e2c4837cbf1d1d4bbb0a9b4427`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 
@@ -7173,7 +7173,7 @@ ID: `consent` · Partly in Broader kit · Completion requires the selected scope
 - php kit `almachaab-app/src/UserAuth.php` · SHA-256 `407c9d96466a213f84e66a2944e97148d90461d155b92638cf1912206b090d32`
 - php kit `almachaab-app/src/Api/CustomerApi.php` · SHA-256 `21a83cdf04fc2b35626a79699b796b42e11e955107b99fd4c28e63ac8822f0a9`
 - php kit `almachaab-app/src/Customers.php` · SHA-256 `ce80ef8a8f3b8f00ac4a05b2b2b9e9efc1c505b0227bc4959f1aaa64fb11aa73`
-- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `84482017f833c391f8dabe7db7f3c6e290617d632c18e15bbeb11d672f2fb669`
+- php kit `almachaab-app/src/Loyalty.php` · SHA-256 `7322a07ff7f0e83a00b9a28c845023d3496478e2c4837cbf1d1d4bbb0a9b4427`
 
 Shared regression references (not a full-module coverage claim): `tests/module-audit.test.mjs`, `tests/module-refactor.test.mjs`, `tests/welcome-presentation.test.mjs`, `tests/module-presentation.test.mjs`, `tests/client-backbone.test.mjs`, `tests/pairs/module-overview/behavior.test.mjs`, `tests/pairs/module-overview/boundaries.test.mjs`.
 

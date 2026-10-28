@@ -24,7 +24,7 @@ test('PHP kit: reproduces every coverage case and applies D7 and the health gate
 });
 
 test('Growth OS shows the same map per kit and writes only provider tasks every kit shares into the program file', () => {
-  assert.deepEqual(kitCapabilitiesOf('php'), ['orders']);
+  assert.deepEqual(kitCapabilitiesOf('php'), ['orders', 'manual_activity']);
   const beauty = blueprintFor('beauty');
   const c = coverageByKit({ businessType: 'beauty', programs: beauty.programs, regulatedConfirmation: null });
   const st = (set, f) => set.entries.find((e) => e.feature === f).status;
