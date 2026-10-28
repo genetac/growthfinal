@@ -31,9 +31,9 @@ export const VOUCHER_MINUTES = Number(process.env.ENGAGEMENT_VOUCHER_MINUTES) > 
 export const TERMS_VERSION = "terms-1";
 export const CODE_PREFIX = "ALMA";
 
-type Sqlite = ConstructorParameters<typeof SqliteEngagement>[0];
+export type Sqlite = ConstructorParameters<typeof SqliteEngagement>[0];
 
-function openSqlite(file: string, readOnly = false): Sqlite {
+export function openSqlite(file: string, readOnly = false): Sqlite {
   // node:sqlite has no bundler-visible import: read it from the running Node.
   const mod = (process as unknown as { getBuiltinModule(id: string): { DatabaseSync: new (f: string, o?: object) => Sqlite & { exec(sql: string): void } } }).getBuiltinModule("node:sqlite");
   const handle = new mod.DatabaseSync(file, readOnly ? { readOnly: true } : {});

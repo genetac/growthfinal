@@ -123,7 +123,9 @@ final class CustomerApi
         $u = self::user();
         $b = Http::json(true);
         if (($b['confirm'] ?? false) !== true) throw new HttpError(400, 'Patvirtinkite ištrynimą.');
+        $cid = Loyalty::contactForUser($u['id'])['id']; // looked up first: erasure unlinks the person
         $r = Loyalty::eraseMember($u['id'], 'member:' . $u['id']);
+        \Alma\Engagement\Operations::log('erase', $cid, 'member:' . $u['id']);
         Http::ok(['ok' => true, 'forfeited' => $r['forfeited']]);
     }
 

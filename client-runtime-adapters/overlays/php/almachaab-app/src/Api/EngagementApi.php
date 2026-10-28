@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Alma\Api;
 
-use Alma\Engagement\{EngagementError, Launch, Runtime, Units};
+use Alma\Engagement\{EngagementError, Launch, Operations, Runtime, Units};
 use Alma\{Auth, Db, Http, HttpError, Loyalty, MailServices, MarketingEmail};
 
 /**
@@ -14,6 +14,7 @@ use Alma\{Auth, Db, Http, HttpError, Loyalty, MailServices, MarketingEmail};
  *                           · tier-settings · referral-settings (owner: tiers by spend, visits or points; referral awards for both sides)
  *                           · mail-service-save · mail-service-test (owner: provider, login, password/API key, test message)
  *                           · consent-record (staff record a customer's yes/no to newsletters) · suppress-address
+ *                           · member-export (owner: a person's data for an access request) · integrity (read-only ledger check)
  *                           · simulate (what an activity would earn, nothing recorded) · owner-estimates (owner: cost of one point/stamp)
  *                           · marketing-settings (owner) · campaign-create · campaign-dry-run · campaign-approve · campaign-send · campaign-cancel
  *                           · stamp-reward-name · reward-wording (owner or staff rename rewards; alcohol, tobacco, cash and draws are refused)
@@ -31,7 +32,7 @@ final class EngagementApi
         Http::ok([
             'termsVersion' => Runtime::TERMS_VERSION, 'programs' => $programs, 'boot' => Runtime::bootReport(),
             'attention' => $engine->openAttention(), 'approvals' => $engine->pendingApprovals(), 'vouchers' => $engine->openRedemptions(), 'review' => $contacts->reviewList(),
-            'liability' => Launch::liability($now), 'estimates' => Launch::ownerEstimates(), 'launch' => Launch::checklist(),
+            'liability' => Launch::liability($now), 'estimates' => Launch::ownerEstimates(), 'launch' => Launch::checklist(), 'privacyLog' => Operations::privacyLog(),
             'restricted' => Runtime::restrictedSettings(), 'contacts' => count($contacts->list()),
             'config' => $imp ? ['source' => 'imported', 'version' => $imp['source']['version'], 'businessType' => $imp['businessType'], 'payloadSha256' => $imp['payloadSha256'], 'importedAt' => $imp['importedAt'], 'importedBy' => $imp['importedBy']] : ['source' => 'settings'],
             'verificationKeyConfigured' => Runtime::publicKey() !== '',
@@ -105,7 +106,13 @@ final class EngagementApi
                     Http::ok(['ok' => true] + Loyalty::enrolMember(null, ['contactId' => self::str($b, 'contactId'), 'consent' => ($b['consent'] ?? false) === true, 'adultConfirmed' => ($b['adult'] ?? false) === true, 'by' => $actor]));
                 case 'erase':
                     $c = $contacts->get(self::str($b, 'contactId')) ?? $bad('Klientas nerastas.', 404);
-                    Http::ok(['ok' => true] + $contacts->erase($c['id'], ['now' => $now, 'actor' => $actor]));
+                    $r = $contacts->erase($c['id'], ['now' => $now, 'actor' => $actor]);
+                    Operations::log('erase', $c['id'], $actor);
+                    Http::ok(['ok' => true] + $r);
+                case 'member-export':
+                    Http::ok(['ok' => true, 'export' => Operations::exportMember(['contactId' => self::str($b, 'contactId'), 'email' => self::str($b, 'email')], $actor, $role)]);
+                case 'integrity':
+                    Http::ok(['ok' => true, 'integrity' => Operations::integrity()]);
                 case 'resolve-attention':
                     Http::ok(['ok' => $engine->resolveAttention(self::str($b, 'id'), $actor, self::str($b, 'resolution') ?: 'handled', $now)]);
                 case 'review-resolve':

@@ -148,6 +148,22 @@
         }
       ],
       "receipt": "tests/completed/owner-controls-20261028185749813.json"
+    },
+    {
+      "id": "client-operations",
+      "purpose": "A client installation can be backed up (both kits, consistent SQLite copies readable only by the owner of the files), a backup checked and restored (restore drill in a separate process; a tampered backup refused), investigated with a read-only ledger integrity check, and a person's data exported for an access request (owner only) with exports and erasures logged as hashes; the operations guide documents responsibilities, retention, restore, update, rollback, monitoring, roles and versions.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/client-operations/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/client-operations/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/client-operations-20261028223013290.json"
     }
   ]
 }

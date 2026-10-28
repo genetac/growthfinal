@@ -12,7 +12,8 @@
 //   - after a completed order the page shows the tier and its boost;
 //   - a second customer joins with the first one's code; after their first order the first customer sees the
 //     invitation as rewarded;
-//   - the owner signs in and sees the launch checklist, the health view and the simulator on the review page.
+//   - the owner signs in and sees the launch checklist, the health view and the simulator on the review page, and runs
+//     the ledger check.
 // It fails on any page error, any failed request other than the expected "not signed in" answers, or any check.
 import { execFileSync, spawn } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -135,6 +136,9 @@ try {
     await page.locator('#sim-out').filter({ hasText: 'Points:' }).waitFor();
     check((await page.locator('#sim-out').innerText()).startsWith('Points: 24'), `${label}: the simulator shows 24 points for €30 with €5.50 not earning`);
     await page.screenshot({ path: join(shots, `${label}-4-owner-review.png`), fullPage: false });
+    await page.locator('#px-check').click();
+    await page.locator('#px-out').filter({ hasText: 'The ledger is consistent.' }).waitFor();
+    checks.push(`${label}: the ledger check on the review page says the ledger is consistent`);
     await page.locator('#h-launch').screenshot({ path: join(shots, `${label}-5-launch-heading.png`) });
     check(errors.length === 0, `${label}: no page errors or server errors on the review page (${errors.join('; ')})`);
     await ctx.close();

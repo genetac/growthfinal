@@ -577,6 +577,38 @@ ok('tiers and referrals: owner-only settings in euros; tier shown with what is m
   ok('owner controls: launch checklist and health (refused file shown), simulator on the eligible part with the tier boost and nothing recorded, owner-only liability estimate');
 }
 
+// ---- operations (Phase 11): integrity, backup and restore drill, access-request export, privacy log -------------------
+{
+  const ops = await import('./src/lib/engagement-operations');
+  const { mkdtempSync, copyFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { DatabaseSync } = await import('node:sqlite');
+  assert.equal((await ops.integrity()).ok, true, 'a healthy ledger passes');
+  const pick = engine.db.prepare("SELECT a.id, a.balance, c.email_norm AS email FROM eng_accounts a JOIN eng_contacts c ON c.id = a.subject_id JOIN eng_programs p ON p.id = a.program_id WHERE p.key = 'points' AND a.status = 'active' AND a.balance > 0 AND c.email_norm IS NOT NULL ORDER BY a.id LIMIT 1").get() as { id: string; balance: number; email: string };
+  const dir = mkdtempSync(join(tmpdir(), 'node-ops-'));
+  const b = await ops.backup(join(dir, 'backups'));
+  assert.ok(b.check.ok && b.restorable, 'both backup files are written and checked');
+  engine.record(pick.id, { id: 'after-backup', kind: 'purchase', source: 'orders', at: new Date().toISOString(), amountMinor: 1000, eligibleAmountMinor: 1000 }, new Date().toISOString());
+  const restored = join(dir, 'restored-engagement.db');
+  copyFileSync(b.paths.engagement, restored);
+  const r = new DatabaseSync(restored, { readOnly: true });
+  assert.equal(Number((r.prepare('SELECT balance FROM eng_accounts WHERE id = ?').get(pick.id) as { balance: number }).balance), pick.balance, 'the restored copy has the balance at backup time');
+  r.close();
+  const bad = join(dir, 'tampered.db');
+  copyFileSync(b.paths.engagement, bad);
+  const t = new DatabaseSync(bad); t.exec('UPDATE eng_accounts SET balance = balance + 7'); t.close();
+  assert.equal(ops.restoreCheck(b.paths.app, bad).ok, false, 'a backup whose balances do not match its ledger is refused');
+  await assert.rejects(ops.exportMember({ email: pick.email }, 'staff1', 'staff'), /tik savininkas/);
+  const x = await ops.exportMember({ email: ' ' + pick.email.toUpperCase() + ' ' }, 'owner', 'owner');
+  assert.equal(x.data.contact.email, pick.email);
+  assert.ok(x.data.accounts.some((a) => a.id === pick.id) && x.data.entries.length > 0 && x.data.consents.length > 0);
+  const log = await ops.privacyLog();
+  assert.equal(log[0].action, 'export');
+  assert.ok(!JSON.stringify(log).includes(pick.email) && log[0].contact.length === 64, 'the log holds a hash, not the person');
+  ok('operations: integrity check, backup of both databases with a restore drill, a tampered backup refused, owner-only access-request export logged as a hash');
+}
+
 // ---- erasure and retention -------------------------------------------------------------------------------------------
 const erased = await eraseMember('u4', 'member:u4');
 assert.equal(erased.forfeited, 36);
