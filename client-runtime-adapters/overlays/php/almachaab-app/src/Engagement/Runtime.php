@@ -92,11 +92,13 @@ final class Runtime
             $stamps['approvals'] = Program::approvalsFromEuro($stamps, ['mode' => $stamps['approvals']['mode']]);
             $stamps['enrolment']['termsVersion'] = self::TERMS_VERSION;
         }
-        // Tiers and referrals as the owner set them in the admin panel win over the imported file.
+        // Decision D7: tiers and referrals run only as the owner switched them on here; an imported ladder or referral policy is a
+        // suggestion in the admin panel. A feature the coverage map does not offer for this business stays off.
+        $cov = Coverage::forInput(self::coverageBase());
         $tierSet = self::tierSettings();
-        if ($tierSet['setAt']) $points['ladder'] = $tierSet['enabled'] ? self::ladderFrom($tierSet) : null;
+        $points['ladder'] = $tierSet['enabled'] && Coverage::offered($cov, 'tiers') ? self::ladderFrom($tierSet) : null;
         $refSet = self::referralSettings();
-        if ($refSet['setAt']) $points['referral'] = $refSet['enabled'] ? self::referralPolicyFrom($refSet) : null;
+        $points['referral'] = $refSet['enabled'] && Coverage::offered($cov, 'referrals') ? self::referralPolicyFrom($refSet) : null;
         // The business's own wording for the full-card reward wins over the imported or default name; the price does not change.
         $own = self::rewardWording()['stampRewardName'];
         if ($own) $stamps['rewards'] = array_map(fn($r) => $r['key'] === 'full-card' ? ['name' => $own] + $r : $r, $stamps['rewards']);
@@ -150,6 +152,7 @@ final class Runtime
             'setBy' => $by, 'setAt' => Units::now(),
         ];
         if ($bad = self::tierSettingsProblems($next)) throw new EngagementError('invalid_tiers', implode(' ', $bad));
+        if ($next['enabled'] && !Coverage::offered(self::kitCoverage(), 'tiers')) throw new EngagementError('not_offered', 'Lygiai šiam verslui dar neprieinami: žr. „Ko reikia iš paslaugų teikėjo“.');
         Settings::set('engagement:tiers', $next);
         Settings::reset();
         self::refreshPrograms();
@@ -184,10 +187,51 @@ final class Runtime
             'setBy' => $by, 'setAt' => Units::now(),
         ];
         if ($bad = self::referralSettingsProblems($next)) throw new EngagementError('invalid_referral', implode(' ', $bad));
+        if ($next['enabled'] && !Coverage::offered(self::kitCoverage(), 'referrals')) throw new EngagementError('not_offered', 'Rekomendacijos šiam verslui neprieinamos: žr. „Ko reikia iš paslaugų teikėjo“.');
         Settings::set('engagement:referral', $next);
         Settings::reset();
         self::refreshPrograms();
         return $next;
+    }
+
+    /** What this kit build can do (copied in by the kit builder from client-runtime-adapters/kit-capabilities.json). */
+    public static function kitCapabilities(): array
+    {
+        $f = __DIR__ . '/kit-capabilities.json';
+        $j = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
+        return is_array($j['capabilities'] ?? null) ? $j['capabilities'] : [];
+    }
+
+    private static function coverageBase(): array
+    {
+        $imp = self::importedConfig();
+        return ['businessType' => $imp['businessType'] ?? 'restaurant', 'capabilities' => self::kitCapabilities(), 'regulatedConfirmation' => $imp['regulatedConfirmation'] ?? null,
+            'fileCoverageVersion' => $imp['coverage']['version'] ?? null, 'providerTasks' => $imp['coverage']['providerTasks'] ?? []];
+    }
+
+    /** Coverage for this kit: what the business can use here, what the owner sets up, and what needs the service provider. */
+    public static function kitCoverage(): array
+    {
+        $e = self::engine();
+        return Coverage::forInput(self::coverageBase() + ['programs' => [$e->config(self::POINTS_PROGRAM), $e->config(self::STAMPS_PROGRAM)], 'newsletterVerified' => \Alma\MailServices::newsletterVerified()['verified']]);
+    }
+
+    /** The imported program file's ladder and referral policy, as settings the owner can review and switch on (D7). */
+    public static function importedSuggestions(): array
+    {
+        $p = null;
+        foreach (self::importedConfig()['programs'] ?? [] as $x) if (($x['key'] ?? '') === 'points') $p = $x;
+        $l = $p['ladder'] ?? null;
+        $tiers = null;
+        if ($l && $l['tiers']) {
+            $ts = $l['tiers']; usort($ts, fn($a, $b) => $a['rank'] <=> $b['rank']);
+            $back = ['spend_minor' => 'spend', 'visits' => 'visits', 'value_earned' => 'points'];
+            $tiers = ['enabled' => true, 'basis' => $back[$l['basis']], 'windowDays' => $l['windowDays'], 'downgrade' => $l['downgrade'], 'periodMonths' => $l['periodMonths'],
+                'tiers' => array_map(fn($t) => ['name' => $t['name'], 'threshold' => $l['basis'] === 'spend_minor' ? $t['threshold'] / 100 : $t['threshold']], array_slice($ts, 0, Tiers::KIT_MAX_TIERS))];
+        }
+        $r = $p['referral'] ?? null;
+        $referral = $r ? ['enabled' => true, 'referrerAward' => $r['referrerAward'], 'refereeAward' => $r['refereeAward'], 'minEuro' => $r['minAmountMinor'] / 100, 'lapseDays' => $r['lapseDays']] : null;
+        return ['tiers' => $tiers, 'referral' => $referral];
     }
 
     // ---- reward wording: names from the program file or the defaults; the owner or staff can rename them ----
@@ -295,7 +339,7 @@ final class Runtime
             if ($current['source']['blueprintId'] !== $p['source']['blueprintId']) throw new EngagementError('config_refused', 'This file belongs to a different business than the configuration already in use.');
             if ($p['source']['version'] <= $current['source']['version']) throw new EngagementError('config_refused', "Version {$p['source']['version']} is not newer than the version in use ({$current['source']['version']}).");
         }
-        $config = ['programs' => $p['programs'], 'segments' => $p['segments'], 'restrictedKeywords' => $p['restrictedKeywords'] ?? [], 'regulatedConfirmation' => $p['regulatedConfirmation'] ?? null, 'businessType' => $p['businessType'], 'source' => $p['source'], 'payloadSha256' => $v['sha256'], 'importedAt' => Units::now(), 'importedBy' => $by];
+        $config = ['programs' => $p['programs'], 'segments' => $p['segments'], 'restrictedKeywords' => $p['restrictedKeywords'] ?? [], 'regulatedConfirmation' => $p['regulatedConfirmation'] ?? null, 'businessType' => $p['businessType'], 'source' => $p['source'], 'coverage' => $p['coverage'] ?? null, 'payloadSha256' => $v['sha256'], 'importedAt' => Units::now(), 'importedBy' => $by];
         Settings::set('engagement:config', $config);
         Settings::reset();
         if ($refresh) self::syncPrograms();

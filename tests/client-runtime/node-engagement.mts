@@ -366,6 +366,36 @@ assert.deepEqual((await loyalty.enrolMember('u19', { consent: true, adultConfirm
 assert.equal((await loyalty.memberView('u19')).profile !== null, true, 'a wrong code does not stop the joining');
 ok('tiers and referrals: owner-only settings in euros; tier shown with what is missing; a referral pays each side once and is taken back on refund');
 
+// ---- coverage map and decision D7 ---------------------------------------------------------------------------------------
+{
+  const cov = await rt.kitCoverage();
+  const st = (c: typeof cov, f: string) => c.entries.find((e) => e.feature === f)?.status;
+  assert.deepEqual([cov.businessType, st(cov, 'points'), st(cov, 'member_page'), st(cov, 'activity:visit:automatic')], ['restaurant', 'owner_setup', 'owner_setup', 'provider_work']);
+  assert.equal(st(cov, 'newsletters'), 'owner_setup', 'newsletters are never ready before a real test send');
+  const { setSetting, getSetting } = await import('./src/lib/settings');
+  const saved = await getSetting('engagement:config');
+  const bp = blueprintFor('beauty');
+  bp.programs[0].ladder = { basis: 'spend_minor', windowDays: 365, downgrade: 'period_end', periodMonths: 12, tiers: [{ key: 'vip', name: 'VIP', rank: 1, threshold: 20000 }] };
+  const tiersBefore = await rt.tierSettings(), refBefore = await rt.referralSettings();
+  await setSetting('engagement:tiers', { ...tiersBefore, enabled: false }); await setSetting('engagement:referral', { ...refBefore, enabled: false });
+  await setSetting('engagement:config', { programs: bp.programs, segments: bp.segments, restrictedKeywords: [], regulatedConfirmation: null, businessType: 'beauty', source: { intakeId: 'i', blueprintId: 'b', version: 9 }, coverage: { version: 1, providerTasks: [{ feature: 'activity:booking', task: 'Connect the salon booking system', price: 'custom quote' }] }, payloadSha256: 'f'.repeat(64), importedAt: new Date().toISOString(), importedBy: 'owner' });
+  await rt.refreshPrograms();
+  const pts = (await runtime()).engine.config(POINTS_PROGRAM);
+  assert.deepEqual([pts.ladder, pts.referral], [null, null], 'D7: nothing from the file runs before the owner switches it on');
+  const sug = await rt.importedSuggestions();
+  assert.deepEqual([sug.tiers?.tiers[0], sug.referral?.referrerAward], [{ name: 'VIP', threshold: 200 }, 50]);
+  const c2 = await rt.kitCoverage();
+  assert.ok(c2.providerTasks.some((t) => t.task === 'Connect the salon booking system'));
+  assert.ok(c2.providerTasks.some((t) => /booking-flat/.test(t.task)), 'a booking rule the kit cannot record is reported');
+  const h = blueprintFor('health');
+  await setSetting('engagement:config', { programs: h.programs.length ? h.programs : blueprintFor('restaurant').programs, segments: h.segments, restrictedKeywords: [], regulatedConfirmation: null, businessType: 'health', source: { intakeId: 'i', blueprintId: 'b', version: 10 }, payloadSha256: 'e'.repeat(64), importedAt: new Date().toISOString(), importedBy: 'owner' });
+  await assert.rejects(rt.saveReferralSettings({ enabled: true, referrerAward: 10, refereeAward: 0 }, 'owner', 'owner'), /neprieinamos/);
+  await setSetting('engagement:config', saved);
+  await setSetting('engagement:tiers', tiersBefore); await setSetting('engagement:referral', refBefore);
+  await rt.refreshPrograms();
+  ok('coverage: restaurant kit view; newsletters not ready without a real test; imported tiers and referrals are suggestions (D7); unrecordable rules and file tasks listed; health referrals refused');
+}
+
 // ---- erasure and retention -------------------------------------------------------------------------------------------
 const erased = await eraseMember('u4', 'member:u4');
 assert.equal(erased.forfeited, 36);

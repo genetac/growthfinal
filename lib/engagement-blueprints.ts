@@ -12,9 +12,10 @@ import { ensureWorkspaceIdentity } from './product-data';
 import { actorFromRequest, runtimeValue } from './runtime';
 import { suggestedIndustry } from './solution-catalog';
 import { engagementUnits, restrictionsFor, unitFit } from './engagement-units';
+import { coverageByKit, fileCoverage } from './engagement-coverage';
 import { WORDING_LOCALES, rewardWordingErrors, suggestRewards, type RewardWording, type WordingLocale } from './engagement-rewards';
 import {
-  BUSINESS_TYPES, NO_BLUEPRINT_SECTORS, approvalsFromEuro, blueprintFor, keypairFromSeed, signEnvelope, validateConfigPayload, validateProgram, validateThresholds, FIXED_TERMS,
+  BUSINESS_TYPES, NO_BLUEPRINT_SECTORS, approvalsFromEuro, blueprintFor, canonicalJson, keypairFromSeed, signEnvelope, validateConfigPayload, validateProgram, validateThresholds, FIXED_TERMS,
   type ApprovalSettings, type BusinessType, type EngagementConfigPayload, type ProgramConfig, type RegulatedConfirmation, type SegmentThresholds, type SignedEnvelope,
 } from '../engagement/packages/engagement-core/src/index.ts';
 
@@ -166,6 +167,8 @@ export async function engagementState(request: Request, intakeId: string) {
     restrictions: restrictionsFor(sector ?? suggested),
     units: engagementUnits.map((u) => ({ ...u, fit: unitFit(u.id, sector ?? suggested) })),
     blueprints: rows.map(view),
+    // What the client can use per kit for the latest blueprint's type (or the detected type): ready, owner setup, provider work, not offered.
+    coverage: coverageByKit({ businessType: rows[0]?.config.businessType ?? sector ?? suggested, programs: rows[0]?.config.programs ?? [], regulatedConfirmation: rows[0]?.regulated ?? null }),
     boundary: 'Drafts, approvals and exports are configuration records. Nothing here installs software, starts a program for a client or proves live acceptance.',
   };
 }
@@ -311,11 +314,23 @@ export async function kitVerificationKey(request: Request) {
   return { keyId, publicKey: btoa(s).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/g, ''), algorithm: 'Ed25519', use: 'Set ENGAGEMENT_CONFIG_PUBLIC_KEY in the client kit. It verifies configurations; it cannot create them.' };
 }
 
-export function payloadFor(b: Saved, issuedAt: string): EngagementConfigPayload {
-  return {
+/**
+ * The file a version signs. New exports carry the coverage map version and provider tasks; a version exported before
+ * coverage existed (or under an older map) is re-exported byte for byte as it was first signed: exportBlueprint picks the
+ * variant whose hash matches the recorded export hash, so an old decision is never silently rewritten.
+ */
+export function payloadFor(b: Saved, issuedAt: string, withCoverage = true): EngagementConfigPayload {
+  const p: EngagementConfigPayload = {
     schema: 1, kind: 'engagement-config', issuedAt, source: { intakeId: b.intakeId, blueprintId: b.id, version: b.version }, businessType: b.config.businessType,
     programs: b.config.programs, segments: b.config.segments, restrictedKeywords: b.config.restrictedKeywords, regulatedConfirmation: b.regulated,
   };
+  if (withCoverage) p.coverage = fileCoverage({ businessType: b.config.businessType, programs: b.config.programs, regulatedConfirmation: b.regulated });
+  return p;
+}
+
+async function sha256Hex(text: string) {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+  return [...d].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
 /** Sign an approved blueprint. The payload carries ids and configuration only, never a customer or contact. */
@@ -324,10 +339,18 @@ export async function exportBlueprint(request: Request, input: { id: string }): 
   const cur = await blueprintRow(workspace.id, input.id);
   const intake = await intakeFor(workspace.id, access, cur.intakeId);
   if (cur.status === 'draft') throw new BlueprintError('Only an approved blueprint can be exported.', 409);
-  const errors = validateConfigPayload(payloadFor(cur, cur.approvedAt ?? now()));
-  if (errors.length) throw new BlueprintError('The approved configuration no longer passes validation.', 422, errors);
   // issuedAt is the approval time, so exporting the same version again yields the same signed file.
-  const envelope = await signEnvelope(payloadFor(cur, cur.approvedAt!), await signingSeed(workspace.id));
+  let payload = payloadFor(cur, cur.approvedAt ?? now());
+  if (cur.exportHash) {
+    const candidates = [payload, payloadFor(cur, cur.approvedAt ?? now(), false)];
+    const hashes = await Promise.all(candidates.map((c) => sha256Hex(canonicalJson(c))));
+    const i = hashes.indexOf(cur.exportHash);
+    if (i < 0) throw new BlueprintError('This version\'s signed file can no longer be reproduced exactly. Start a new version instead of re-exporting it.', 409);
+    payload = candidates[i];
+  }
+  const errors = validateConfigPayload(payload);
+  if (errors.length) throw new BlueprintError('The approved configuration no longer passes validation.', 422, errors);
+  const envelope = await signEnvelope(payload, await signingSeed(workspace.id));
   if (cur.status === 'approved') {
     const res = await sql(`UPDATE engagement_blueprints SET status='exported', exported_at=?, export_hash=? WHERE workspace_id=? AND id=? AND status='approved'`).bind(now(), envelope.payloadSha256, workspace.id, cur.id).run();
     if (!res.meta.changes) throw new BlueprintError('The blueprint changed while exporting. Try again.', 409);

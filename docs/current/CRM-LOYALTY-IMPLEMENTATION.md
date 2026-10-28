@@ -44,13 +44,17 @@ Living record of the unified CRM and loyalty implementation plan (supplied by th
 2. Imported referral policies (beauty, retail, fitness…) pay as soon as an imported program is active — conflicts with D7; fixed in Phase 2.
 3. The earlier recommendation for the PHP member page (a standalone page) differs from the master plan — D6 (option B) applies.
 
+## Next track: Growth Decision framework (supplied 28 October 2026)
+
+The owner also supplied a plan for a durable decision trail in Growth OS (opportunity → evidence → score → approval → execution → measured outcome, with DataForSEO as the first provider). It is queued after the CRM and loyalty phases. Its principles already apply to this work: a new version never overwrites an old decision (re-exports reproduce the signed file; coverage files carry their map version), unknown stays unknown, and an approval covers one exact version. Before building it, the existing modules it overlaps (`lib/opportunity-compiler.ts`, `program-opportunity-state.ts`, `proposal-opportunities.ts`, `research-pipeline.ts`, `provider-orchestration.ts`, `search-evidence.ts`, `keyword-page-map.ts`, `canonical-evidence*.ts`, `search-console-evidence.ts`, the dossier projection) get the same baseline treatment as Phase 0 above, so existing functions are improved rather than duplicated.
+
 ## Phase gates
 
 | Phase | Exit gate | State | Evidence |
 |---|---|---|---|
 | 0 Baseline | Branch and commit named, contradictions explained | Done | this file |
 | 1 Tests | Stage close keeps tests; critical suites restored and running | Done (28 Oct) | 28 stage-1 files restored from `24c3cb5^` (authentication F-02/F-06, session, audit recovery, release identity, managed releases, D1 migrations, migration harness, client backbone, kit capabilities, blueprints, consent, engine ledger/PHP/contacts/consent pairs); `--regression` 127 tests, 125 pass, 2 historical skips; stage close keeps files and also runs the regression tests; CI Gates 3, 4 and 7 run them again. Remaining gaps: the other 222 stage-1 files stay deleted (recoverable); `tests/release-safety-gate-v9584.test.js`, named by the old Gate 3, does not exist in Git history; CI not yet seen running. |
-| 2 Coverage map | Same capabilities and provider tasks in Growth OS, the program file and both kits | Not started | |
+| 2 Coverage map | Same capabilities and provider tasks in Growth OS, the program file and both kits | Done (28 Oct) | Engine `coverage.ts` v1 and PHP `Coverage.php` agree on 37 vector cases; `kit-capabilities.json` is the single source copied into kits; Growth OS panel shows the map per kit; program files carry `coverage` (version, shared provider tasks); kits show it on the review page, refuse to switch on what is not offered, and treat imported tiers/referrals as suggestions (D7); D4 newsletter verification recorded only from a real provider. Contracts: `php-coverage.php`, `node-engagement.mts`; pair `coverage-map`. Not verified: a real signed export → import round trip in a browser; Growth OS screen not opened in a browser. |
 | 3 Ledger and identity | Duplicate events, concurrency, partial refunds, expiry and refund-after-redemption equal in both kits | Not started | |
 | 4 Restaurant journey | Full journey in both kits | Not started | |
 | 5 Manual activities | Non-restaurant pilot in both kits | Not started | |

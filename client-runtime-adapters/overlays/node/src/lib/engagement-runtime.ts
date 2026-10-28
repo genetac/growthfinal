@@ -16,9 +16,10 @@ import { ContactStore } from "./engagement/adapters/sqlite/contacts";
 import { CampaignStore } from "./engagement/adapters/sqlite/campaigns";
 import { TierStore } from "./engagement/adapters/sqlite/tiers";
 import { ReferralStore } from "./engagement/adapters/sqlite/referrals";
+import kitCapabilities from "./kit-capabilities.json";
 import { migrateLegacyLoyalty, type MigrationReport } from "./engagement/adapters/sqlite/legacy-migration";
 import {
-  KIT_MAX_TIERS, approvalsFromEuro, blueprintFor, rateFromDecimal, validateLadder, validateProgram,
+  KIT_MAX_TIERS, approvalsFromEuro, blueprintFor, coverageFor, offered, rateFromDecimal, validateLadder, validateProgram,
   type Activity, type Ladder, type ProgramConfig, type ReferralPolicy,
 } from "./engagement/packages/engagement-core/src/index";
 
@@ -74,11 +75,14 @@ export async function desiredPrograms(): Promise<{ points: ProgramConfig; stamps
     stamps.enrolment.termsVersion = TERMS_VERSION;
   }
   // The business's own wording for the full-card reward wins over the imported or default name; the price does not change.
-  // Tiers and referrals as the owner set them in the admin panel win over the imported file.
+  // Decision D7: tiers and referrals run only as the owner switched them on here. A ladder or referral policy in an
+  // imported program file is a suggestion shown in the admin panel ("use the program file's settings"), never live by itself.
+  // A feature the coverage map does not offer for this business (health without an adviser, a newer program file…) stays off.
+  const cov = coverageFor(await coverageBase());
   const tierSet = await tierSettings();
-  if (tierSet.setAt) points.ladder = tierSet.enabled ? ladderFrom(tierSet) : null;
+  points.ladder = tierSet.enabled && offered(cov, "tiers") ? ladderFrom(tierSet) : null;
   const refSet = await referralSettings();
-  if (refSet.setAt) points.referral = refSet.enabled ? referralPolicyFrom(refSet) : null;
+  points.referral = refSet.enabled && offered(cov, "referrals") ? referralPolicyFrom(refSet) : null;
   const own = (await rewardWording()).stampRewardName;
   if (own) stamps.rewards = stamps.rewards.map((r) => (r.key === "full-card" ? { ...r, name: own } : r));
   return { points, stamps };
@@ -175,6 +179,7 @@ export async function saveTierSettings(input: Partial<TierSettings>, by: string,
   };
   const bad = tierSettingsProblems(next);
   if (bad.length) throw new Error(bad.join(" "));
+  if (next.enabled && !offered(await kitCoverage(), "tiers")) throw new Error("Lygiai šiam verslui dar neprieinami: žr. „Ko reikia iš paslaugų teikėjo“.");
   await setSetting("engagement:tiers", next);
   await refreshPrograms();
   return next;
@@ -206,9 +211,40 @@ export async function saveReferralSettings(input: Partial<ReferralSettings>, by:
   };
   const bad = referralSettingsProblems(next);
   if (bad.length) throw new Error(bad.join(" "));
+  if (next.enabled && !offered(await kitCoverage(), "referrals")) throw new Error("Rekomendacijos šiam verslui neprieinamos: žr. „Ko reikia iš paslaugų teikėjo“.");
   await setSetting("engagement:referral", next);
   await refreshPrograms();
   return next;
+}
+
+/** The imported program file's ladder and referral policy, as settings the owner can review and switch on (D7). */
+export async function importedSuggestions(): Promise<{ tiers: Omit<TierSettings, "setBy" | "setAt"> | null; referral: Omit<ReferralSettings, "setBy" | "setAt"> | null }> {
+  const imported = await getSetting<{ programs?: ProgramConfig[] }>("engagement:config");
+  const p = imported?.programs?.find((x) => x.key === "points");
+  const l = p?.ladder;
+  const back: Record<Ladder["basis"], TierBasis> = { spend_minor: "spend", visits: "visits", value_earned: "points" };
+  const tiers = l && l.tiers.length ? { enabled: true, basis: back[l.basis], windowDays: l.windowDays, downgrade: l.downgrade, periodMonths: l.periodMonths, tiers: [...l.tiers].sort((a, b) => a.rank - b.rank).slice(0, KIT_MAX_TIERS).map((t) => ({ name: t.name, threshold: l.basis === "spend_minor" ? t.threshold / 100 : t.threshold })) } : null;
+  const r = p?.referral;
+  const referral = r ? { enabled: true, referrerAward: r.referrerAward, refereeAward: r.refereeAward, minEuro: r.minAmountMinor / 100, lapseDays: r.lapseDays } : null;
+  return { tiers, referral };
+}
+
+async function coverageBase() {
+  const imported = await getSetting<{ businessType?: string; regulatedConfirmation?: ProgramConfig["regulatedConfirmation"]; coverage?: { version: number; providerTasks: { feature: string; task: string; price: string | null }[] } | null }>("engagement:config");
+  return {
+    businessType: imported?.businessType ?? "restaurant",
+    capabilities: kitCapabilities.capabilities,
+    regulatedConfirmation: imported?.regulatedConfirmation ?? null,
+    fileCoverageVersion: imported?.coverage?.version ?? null,
+    providerTasks: imported?.coverage?.providerTasks ?? [],
+  };
+}
+
+/** Coverage for this kit: what the business can use here, what the owner sets up, and what needs the service provider. */
+export async function kitCoverage() {
+  const { engine } = await runtime();
+  const { newsletterVerified } = await import("./mail-services");
+  return coverageFor({ ...(await coverageBase()), programs: [engine.config(POINTS_PROGRAM), engine.config(STAMPS_PROGRAM)], newsletterVerified: (await newsletterVerified()).verified });
 }
 
 /** regularCount / atRiskDays / lapsedDays: from the imported blueprint when there is one, otherwise the restaurant defaults. */

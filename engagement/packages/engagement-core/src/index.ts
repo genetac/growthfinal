@@ -19,3 +19,4 @@ export * from './consent.ts';
 export * from './segments.ts';
 export * from './config-envelope.ts';
 export * from './campaigns.ts';
+export * from './coverage.ts';

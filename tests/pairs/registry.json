@@ -2,5 +2,22 @@
   "schemaVersion": 1,
   "stage": 3,
   "openedAt": "2026-10-28T15:55:34.344Z",
-  "pairs": []
+  "pairs": [
+    {
+      "id": "coverage-map",
+      "purpose": "One versioned coverage map (12 business types and 3 no-blueprint sectors × program features and manual/automatic activity intake) read by Growth OS, the Node kit and the PHP kit; unknown is provider work; imported tiers and referrals stay suggestions until the owner switches them on (D7); newsletters are never ready before a real provider test (D4).",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/coverage-map/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/coverage-map/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/coverage-map-20261028173307401.json"
+    }
+  ]
 }

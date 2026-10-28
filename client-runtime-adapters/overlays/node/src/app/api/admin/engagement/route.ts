@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { can, cmsActor, getSessionState } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { DEFAULT_STAMP_REWARD, POINTS_PROGRAM, referralSettings, saveReferralSettings, saveTierSettings, tierSettings, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, rewardNameProblem, rewardWording, runtime, setStampRewardName } from "@/lib/engagement-runtime";
+import { DEFAULT_STAMP_REWARD, POINTS_PROGRAM, importedSuggestions, kitCoverage, referralSettings, saveReferralSettings, saveTierSettings, tierSettings, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, rewardNameProblem, rewardWording, runtime, setStampRewardName } from "@/lib/engagement-runtime";
 import { contactForUser, enrolMember, markRedemptionUsed } from "@/lib/loyalty";
 import { eraseMember } from "@/lib/retention";
 import { ConfigImportError, importEngagementConfig, importedConfig } from "@/lib/engagement-config";
@@ -55,8 +55,9 @@ export async function GET() {
     verificationKeyConfigured: Boolean((process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY || "").trim()),
     marketing: { settings: await marketingSettings(), campaigns: (await runtime()).campaigns.list() },
     mail: await mailServices(),
-    tiers: { settings: await tierSettings(), ladder: engine.config(POINTS_PROGRAM).ladder, members: (await runtime()).tiers.counts() },
-    referrals: { settings: await referralSettings(), policy: engine.config(POINTS_PROGRAM).referral, list: (await runtime()).referrals.list(100) },
+    coverage: await kitCoverage(),
+    tiers: { settings: await tierSettings(), suggested: (await importedSuggestions()).tiers, ladder: engine.config(POINTS_PROGRAM).ladder, members: (await runtime()).tiers.counts() },
+    referrals: { settings: await referralSettings(), suggested: (await importedSuggestions()).referral, policy: engine.config(POINTS_PROGRAM).referral, list: (await runtime()).referrals.list(100) },
     wording: await (async () => {
       const w = await rewardWording();
       const card = engine.config(STAMPS_PROGRAM).rewards.find((r) => r.key === "full-card");

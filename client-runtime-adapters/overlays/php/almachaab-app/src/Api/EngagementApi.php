@@ -36,8 +36,9 @@ final class EngagementApi
             'verificationKeyConfigured' => Runtime::publicKey() !== '',
             'marketing' => ['settings' => MarketingEmail::settings(), 'campaigns' => Runtime::campaigns()->list()],
             'mail' => MailServices::view(),
-            'tiers' => ['settings' => Runtime::tierSettings(), 'ladder' => $engine->config(Runtime::POINTS_PROGRAM)['ladder'] ?? null, 'members' => Runtime::tiers()->counts()],
-            'referrals' => ['settings' => Runtime::referralSettings(), 'policy' => $engine->config(Runtime::POINTS_PROGRAM)['referral'] ?? null, 'list' => Runtime::referrals()->list(100)],
+            'coverage' => Runtime::kitCoverage(),
+            'tiers' => ['settings' => Runtime::tierSettings(), 'suggested' => Runtime::importedSuggestions()['tiers'], 'ladder' => $engine->config(Runtime::POINTS_PROGRAM)['ladder'] ?? null, 'members' => Runtime::tiers()->counts()],
+            'referrals' => ['settings' => Runtime::referralSettings(), 'suggested' => Runtime::importedSuggestions()['referral'], 'policy' => $engine->config(Runtime::POINTS_PROGRAM)['referral'] ?? null, 'list' => Runtime::referrals()->list(100)],
             'wording' => self::wording(),
         ]);
     }

@@ -6,6 +6,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
+  coverageFor, coverageMatrix, COVERAGE_VERSION,
   currentPeriodEnd, evaluateTier, validateLadder, fraudSignals, normEmail, normPhone, normCode, qualify, payoutKeys,
   CAMPAIGN_AUDIENCES, approveCampaign, b64url, batchSize, campaignAudience, emailHash, isSuppressed, unsubscribeKey, unsubscribeToken, validateCampaign,
   MemoryStore, backfillContacts, blueprintFor, currentConsent, decide, evaluate, matchContact, mergeConsent, normalizeEmail, normalizePhone, segmentOf, requestApproval, requirementFor, retentionPlan, validateProgram, BUSINESS_TYPES,
@@ -213,6 +214,23 @@ async function runCampaigns() {
   };
 }
 
+function runCoverage() {
+  const node = ['orders', 'member_page_tiers', 'member_page_referrals', 'member_page_newsletter'];
+  const confirmation = { confirmedBy: 'Dr A', role: 'adviser', at: '2026-10-01T00:00:00Z', scope: 'points' };
+  const inputs: Record<string, unknown>[] = [
+    ...Object.keys(coverageMatrix()).map((t) => ({ businessType: t })),
+    ...Object.keys(coverageMatrix()).map((t) => ({ businessType: t, capabilities: node, programs: (BUSINESS_TYPES as readonly string[]).includes(t) ? blueprintFor(t as never).programs : [] })),
+    { businessType: 'fitness', capabilities: [...node, 'manual_activity', 'tier_benefits'] },
+    { businessType: 'restaurant', capabilities: [] },
+    { businessType: 'restaurant', capabilities: ['orders'], newsletterVerified: true },
+    { businessType: 'health', capabilities: [...node, 'manual_activity'], regulatedConfirmation: confirmation },
+    { businessType: 'beauty', capabilities: node, providerTasks: [{ feature: 'activity:booking', task: 'Connect the booking system', price: 'custom quote' }] },
+    { businessType: 'restaurant', capabilities: node, fileCoverageVersion: COVERAGE_VERSION + 1 },
+    { businessType: 'spaceship', capabilities: node },
+  ];
+  return { version: COVERAGE_VERSION, cases: inputs.map((input) => ({ input, result: coverageFor(input as never) })) };
+}
+
 function runTiersReferrals() {
   const ladder = { basis: 'spend_minor' as const, windowDays: 365, downgrade: 'period_end' as const, periodMonths: 3, tiers: [{ key: 'silver', name: 'S', rank: 1, threshold: 10000 }, { key: 'gold', name: 'G', rank: 2, threshold: 30000 }] };
   const imm = { ...ladder, basis: 'visits' as const, downgrade: 'immediate' as const, tiers: [{ key: 'reg', name: 'R', rank: 1, threshold: 5 }] };
@@ -269,7 +287,7 @@ const file = new URL('../vectors/ledger-v1.json', import.meta.url);
 const policyFile = new URL('../vectors/policy-v1.json', import.meta.url);
 const mode = process.argv[2] ?? 'check';
 const now = JSON.stringify({ version: 1, scenarios: run() }, null, 2) + '\n';
-const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals() }, null, 2) + '\n';
+const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals(), coverage: runCoverage() }, null, 2) + '\n';
 if (mode === 'write') { writeFileSync(file, now); writeFileSync(policyFile, policyNow); console.log('vectors written'); }
 else if (readFileSync(file, 'utf8') !== now) { console.error('engine output differs from vectors/ledger-v1.json'); process.exit(1); }
 else if (readFileSync(policyFile, 'utf8') !== policyNow) { console.error('engine output differs from vectors/policy-v1.json'); process.exit(1); }

@@ -102,6 +102,7 @@ final class Vectors
         }
         if (isset($p['campaigns'])) $problems = [...$problems, ...self::campaigns($p['campaigns'], $checked)];
         if (isset($p['tiersReferrals'])) $problems = [...$problems, ...self::tiersReferrals($p['tiersReferrals'], $checked)];
+        if (isset($p['coverage'])) foreach ($p['coverage']['cases'] as $i => $c) self::check($problems, $checked, "coverage case $i ({$c['input']['businessType']})", Coverage::forInput($c['input']), $c['result']);
         return $problems;
     }
 

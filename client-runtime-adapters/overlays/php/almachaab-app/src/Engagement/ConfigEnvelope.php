@@ -59,6 +59,16 @@ final class ConfigEnvelope
         $health = false;
         foreach (is_array($programs) ? $programs : [] as $x) if (($x['businessType'] ?? '') === 'health' && ($x['status'] ?? '') === 'active') $health = true;
         if ($health && empty($p['regulatedConfirmation'])) $out[] = 'regulatedConfirmation: required for an active health program';
+        if (array_key_exists('coverage', $p)) {
+            $c = $p['coverage'];
+            if (!is_array($c) || !is_int($c['version'] ?? null) || $c['version'] < 1) $out[] = 'coverage.version: whole number ≥ 1';
+            $tasks = is_array($c) ? ($c['providerTasks'] ?? null) : null;
+            $bad = !is_array($tasks) || !array_is_list($tasks) || count($tasks) > 100;
+            if (!$bad) foreach ($tasks as $t) {
+                if (!is_array($t) || !is_string($t['feature'] ?? null) || $t['feature'] === '' || !is_string($t['task'] ?? null) || mb_strlen($t['task']) < 3 || mb_strlen($t['task']) > 500 || !array_key_exists('price', $t) || ($t['price'] !== null && !is_string($t['price']))) { $bad = true; break; }
+            }
+            if ($bad) $out[] = 'coverage.providerTasks: up to 100 tasks with a feature, a task of 3-500 characters and a price or null';
+        }
         return $out;
     }
 

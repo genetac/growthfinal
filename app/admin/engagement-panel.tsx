@@ -7,7 +7,8 @@ type Blueprint={id:string;version:number;revision:number;status:'draft'|'approve
  config:{thresholds:{mode:'team'|'solo';adjustEuro:number;redemptionEuro:number;coolOffHours:number};programs:Program[];segments:{regularCount:number;atRiskDays:number;lapsedDays:number};restrictedKeywords:string[];wording?:{source:'business-type'|'edited';businessType:string;locale:'lt'|'en';at:string;by:string}}};
 type Reward={key:string;name:string;cost:number;[k:string]:unknown};
 type Program={key:string;name:string;status:string;unit:string;approvals:{adjustFreeUpTo:number;redemptionApprovalAbove:number|null;coolOffHours:number};rules:unknown[];rewards:Reward[];[k:string]:unknown};
-type State={intake:{id:string;name:string;category:string};suggestedType:string|null;noBlueprintSector:string|null;restrictions:{fit:string;summary:string;reasons:string[]};units:Unit[];blueprints:Blueprint[];boundary:string};
+type Cov={feature:string;status:string;reason:string;providerTask:string|null;price:string|null};type CovSet={entries:Cov[];providerTasks:{feature:string;task:string;price:string|null}[]};
+type State={coverage?:{version:number;any:CovSet;kits:{node:CovSet;php:CovSet}};intake:{id:string;name:string;category:string};suggestedType:string|null;noBlueprintSector:string|null;restrictions:{fit:string;summary:string;reasons:string[]};units:Unit[];blueprints:Blueprint[];boundary:string};
 
 const TYPES=['restaurant','beauty','fitness','retail','services','trades','health','accommodation','education','events','nonprofit','general'];
 const FIT_LABEL:Record<string,string>={fits:'Fits',restricted:'Restricted',custom_quote:'Custom quote',blocked:'Blocked',internal:'Internal'};
@@ -24,6 +25,7 @@ export function EngagementPanel({intakeId,canWork,canApprove}:{intakeId:string;c
  return <section className="pa-panel ev-panel" aria-label="Customer value units"><header className="pa-intro"><div><p className="cui-eyebrow">CUSTOMER VALUE</p><h3>Loyalty and customer records for {state.intake.name}</h3><p>Finite units under the loyalty and customer modules, with what each business type may switch on. Detected type: <strong>{state.suggestedType||'none'}</strong>. {state.restrictions.summary}</p></div></header>
   {state.noBlueprintSector&&<p className="am-note" role="alert">“{state.intake.category}” is a {state.noBlueprintSector} business. No blueprint is offered; an operator reviews it first.</p>}
   <ul className="ev-units">{state.units.map(u=><li key={u.id}><details><summary><strong>{u.id}</strong> {u.title} <span className={'ev-fit ev-'+u.fit.fit}>{FIT_LABEL[u.fit.fit]||u.fit.fit}</span></summary><p>{u.state}</p><p><small>{u.fit.why}</small></p><h4>Scope</h4><ul>{u.scope.map(x=><li key={x}>{x}</li>)}</ul><h4>Not included</h4><ul>{u.excludes.map(x=><li key={x}>{x}</li>)}</ul><h4>Acceptance checks</h4><ul>{u.acceptance.map(x=><li key={x}>{x}</li>)}</ul></details></li>)}</ul>
+  {state.coverage&&<CoverageTable c={state.coverage}/>}
   <h4>Program draft</h4>
   {!latest&&<CreateDraft key={state.suggestedType||'none'} initial={state.suggestedType||'general'} disabled={!canWork||busy||!!state.noBlueprintSector} onCreate={t=>void act({action:'create-draft',intakeId,businessType:t})}/>}
   {state.blueprints.map(b=><article key={b.id} className="ev-draft"><p><strong>Version {b.version}</strong> · {b.status}{b.typeConfirmed?' · type confirmed':' · type not confirmed yet'} · last changed by {b.updatedBy}{b.approvedBy?' · approved by '+b.approvedBy:''}</p>
@@ -38,6 +40,18 @@ export function EngagementPanel({intakeId,canWork,canApprove}:{intakeId:string;c
   {canApprove&&<p><button type="button" className="cui-secondary" disabled={busy} onClick={async()=>{try{const r=await fetch('/api/engagement-blueprint?kitKey=1'),j=(await r.json()) as {publicKey?:string;keyId?:string;error?:string};setKitKey(r.ok?`ENGAGEMENT_CONFIG_PUBLIC_KEY=${j.publicKey}  (key ${j.keyId})`:String(j.error));}catch{setKitKey('Unavailable');}}}>Show the kit verification key</button> {kitKey&&<code>{kitKey}</code>}</p>}
   {error.length>0&&<ul className="am-note" role="alert">{error.map(e=><li key={e}>{e}</li>)}</ul>}
   <p className="am-note">{state.boundary}</p></section>;
+}
+
+const COV_LABEL:Record<string,string>={ready:'Ready',owner_setup:'Owner sets up',provider_work:'Provider work',not_offered:'Not offered'};
+const FEATURE_LABEL:Record<string,string>={customers:'Customer records',points:'Points',stamps:'Stamp card',tiers:'Member tiers',tier_boost:'Tier: extra points',tier_rewards:'Tier-only rewards',tier_thank_you:'Tier thank-you',referrals:'Refer a friend',newsletters:'Newsletter e-mails',member_page:'Member page'};
+const featureLabel=(f:string)=>FEATURE_LABEL[f]||f.replace(/^activity:(\w+):(\w+)$/,(_m,k:string,w:string)=>`${k} — ${w==='manual'?'staff records':'automatic'}`);
+/** Coverage for this business type in each client kit. Provider work carries the task the agency must do first. */
+function CoverageTable({c}:{c:NonNullable<State['coverage']>}){
+ const tasks=[...c.kits.node.providerTasks,...c.kits.php.providerTasks].filter((t,i,a)=>a.findIndex(x=>x.task===t.task)===i);
+ return <details className="ev-coverage"><summary><strong>What this client can use</strong> (coverage map v{c.version})</summary>
+  <table><thead><tr><th>Feature</th><th>Node kit</th><th>PHP kit</th><th>Why</th></tr></thead><tbody>{c.kits.node.entries.map((e,i)=>{const p=c.kits.php.entries[i];return <tr key={e.feature}><td>{featureLabel(e.feature)}</td><td>{COV_LABEL[e.status]||e.status}</td><td>{COV_LABEL[p?.status]||p?.status}</td><td><small>{e.reason}{p&&p.reason!==e.reason?' PHP: '+p.reason:''}</small></td></tr>;})}</tbody></table>
+  <h4>Provider work</h4>{tasks.length?<ul>{tasks.map(t=><li key={t.task}>{t.task}{t.price?` (${t.price})`:''}</li>)}</ul>:<p className="am-note">None.</p>}
+ </details>;
 }
 
 function CreateDraft({initial,disabled,onCreate}:{initial:string;disabled:boolean;onCreate:(type:string)=>void}){

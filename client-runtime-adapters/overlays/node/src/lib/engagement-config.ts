@@ -15,7 +15,7 @@ export class ConfigImportError extends Error {
   constructor(message: string, errors: string[] = []) { super(message); this.errors = errors; }
 }
 
-export interface ImportedConfig extends Pick<EngagementConfigPayload, "programs" | "segments" | "restrictedKeywords" | "regulatedConfirmation" | "businessType" | "source"> {
+export interface ImportedConfig extends Pick<EngagementConfigPayload, "programs" | "segments" | "restrictedKeywords" | "regulatedConfirmation" | "businessType" | "source" | "coverage"> {
   payloadSha256: string;
   importedAt: string;
   importedBy: string;
@@ -40,7 +40,7 @@ export async function importEngagementConfig(envelope: unknown, by: string, opts
     if (current.source.blueprintId !== p.source.blueprintId) throw new ConfigImportError("This file belongs to a different business than the configuration already in use.");
     if (p.source.version <= current.source.version) throw new ConfigImportError(`Version ${p.source.version} is not newer than the version in use (${current.source.version}).`);
   }
-  const config: ImportedConfig = { programs: p.programs, segments: p.segments, restrictedKeywords: p.restrictedKeywords, regulatedConfirmation: p.regulatedConfirmation, businessType: p.businessType, source: p.source, payloadSha256: env.payloadSha256, importedAt: new Date().toISOString(), importedBy: by };
+  const config: ImportedConfig = { programs: p.programs, segments: p.segments, restrictedKeywords: p.restrictedKeywords, regulatedConfirmation: p.regulatedConfirmation, businessType: p.businessType, source: p.source, ...(p.coverage ? { coverage: p.coverage } : {}), payloadSha256: env.payloadSha256, importedAt: new Date().toISOString(), importedBy: by };
   await setSetting("engagement:config", config);
   if (opts.refresh !== false) await refreshPrograms();
   return { replay: false, config };

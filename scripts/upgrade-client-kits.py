@@ -22,10 +22,17 @@ def engine_node_files():
    rel=path.relative_to(ENGINE_DIR).as_posix()
    header='/* eslint-disable */\n// Copied from growthfinal engagement/ %s by scripts/upgrade-client-kits.py. Edit engagement/, not this copy.\n'%engine_version()
    out['src/lib/engagement/'+rel]=(header+_specifiers(path.read_text())).encode()
+ out['src/lib/kit-capabilities.json']=kit_capabilities('node')
  return out
+def kit_capabilities(runtime):
+ """The runtime's declared capabilities (client-runtime-adapters/kit-capabilities.json), for the coverage map."""
+ caps=json.loads((ROOT/'client-runtime-adapters/kit-capabilities.json').read_text())
+ return (json.dumps({'schemaVersion':1,'runtime':runtime,'capabilities':caps['runtimes'][runtime]},indent=2)+'\n').encode()
 def engine_php_files():
- """{kit path: bytes} for the PHP kit: the store's schema and the golden vectors the port is replayed against."""
- return {name:(ENGINE_DIR/rel).read_bytes() for rel,name in [(ENGINE_PHP_SCHEMA,'almachaab-app/src/Engagement/schema.sql'),('vectors/ledger-v1.json','local-test/vectors/ledger-v1.json'),('vectors/policy-v1.json','local-test/vectors/policy-v1.json')]}
+ """{kit path: bytes} for the PHP kit: the store's schema, the golden vectors the port is replayed against and the kit's capabilities."""
+ out={name:(ENGINE_DIR/rel).read_bytes() for rel,name in [(ENGINE_PHP_SCHEMA,'almachaab-app/src/Engagement/schema.sql'),('vectors/ledger-v1.json','local-test/vectors/ledger-v1.json'),('vectors/policy-v1.json','local-test/vectors/policy-v1.json')]}
+ out['almachaab-app/src/Engagement/kit-capabilities.json']=kit_capabilities('php')
+ return out
 def engine_provenance():
  """Version plus one digest over every engine file shipped to a kit, so two kits can be compared."""
  files={**engine_node_files(),**engine_php_files()}

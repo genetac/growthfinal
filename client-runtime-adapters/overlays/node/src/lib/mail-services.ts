@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import nodemailer from "growthos-smtp";
 import { getSetting, getSettings, setSetting, type EmailSettings } from "./settings";
 import { decryptSecret, encryptSecret } from "./vault";
@@ -150,5 +151,19 @@ export async function testMailService(target: MailTarget, to: string, by: string
     : await sendVia(cfg, { to, subject: "Bandomasis laiškas", html: `<p>Pašto paslauga veikia (${target === "newsletter" ? "naujienlaiškiams" : "užsakymų laiškams"}). Siuntė: ${by.replace(/[<>&"]/g, "")}.</p>` })
       .then((r) => (r.ok ? { target, at, ok: true, to } : { target, at, ok: false, to, error: r.error }));
   await setSetting("engagement:mail-last-test", result);
+  // Decision D4: newsletters count as verified only after a real message went through the connection they use.
+  // A test transport (automated tests) never verifies anything.
+  if (result.ok && cfg && !override) await setSetting("engagement:newsletter-verified", { fingerprint: connectionFingerprint(cfg), at, to, by });
   return result;
+}
+
+const connectionFingerprint = (c: SmtpConfig) => createHash("sha256").update([c.host, c.port, c.user, c.from].join("|")).digest("hex");
+
+/** True when the connection newsletters use now is the one a real test message went through (D4). Changing the service clears it. */
+export async function newsletterVerified(): Promise<{ verified: boolean; at: string | null }> {
+  const v = await getSetting<{ fingerprint: string; at: string }>("engagement:newsletter-verified");
+  if (!v) return { verified: false, at: null };
+  const cfg = await smtpFor("newsletter").catch(() => null); // no key or no service: not verified
+  const ok = Boolean(v && cfg && v.fingerprint === connectionFingerprint(cfg));
+  return { verified: ok, at: ok ? v!.at : null };
 }

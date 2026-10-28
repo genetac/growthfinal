@@ -36,7 +36,7 @@ On `/engagement-review.html` → **Member tiers** the owner switches tiers on an
 - The tier is recomputed from what was recorded (`eng_activities`, earn entries); the stored tier and every change (`eng_tier_changes`, append-only, with an outbox event) are only a record of the result.
 - Members see their tier, what is missing for the next one and a waiting downgrade on the Node member page; the PHP kit returns the same in `/api/me/loyalty` (its prebuilt page does not show it).
 - Tiers are a status only. There is no extra earning, reward or price per tier yet, and staff cannot set a member's tier by hand.
-- A tier ladder in a signed program file from Growth OS is used until the owner saves tier settings in the kit; after that the kit's settings win.
+- A tier ladder in a signed program file from Growth OS is only a suggestion (decision D7): the admin panel offers "Use the program file's tier settings", and nothing runs until the owner switches it on.
 
 ## Refer a friend (VALUE-REFER-4)
 
@@ -45,7 +45,17 @@ On `/engagement-review.html` → **Refer a friend** the owner switches referrals
 - **Blocked for good:** using one's own code, the same e-mail (Gmail dots and `+tags` ignored) or phone as the referrer, and anyone who already bought before using the code. A person can be referred only once per program.
 - **Paid once per side** after the new customer's first qualifying order (eligible amount at least the minimum, before the deadline), as earn entries keyed by the referral. If that order is cancelled or refunded, both payouts are taken back (anything already spent is raised for a person, as with any refund).
 - The review page lists every referral with its state and why it was blocked. Staff cannot release a blocked referral yet.
-- Program files from Growth OS already carry referral policies for several business types (for example 50 points for the referrer in beauty and retail); a kit that imports such a file pays them once the program is active. Restaurants have none by default.
+- Program files from Growth OS carry referral policies for several business types (for example 50 points for the referrer in beauty and retail). Under decision D7 they are suggestions only: nothing is paid until the owner switches referrals on in the kit. Restaurants and nonprofits have none by default; health referrals are not offered without an adviser's written confirmation.
+
+## What each business can use (coverage map)
+
+One versioned map (`engagement/packages/engagement-core/src/coverage.ts`, v1; PHP port `Coverage.php`, replayed against the golden vectors) says for each business type and feature whether a client can use it: **ready** (works and verified), **owner setup** (the owner switches it on), **provider work** (the service provider must build, connect or check something first, with the task) or **not offered** (on purpose, with the reason).
+- **Features:** customer records, points, stamps, tiers, the three tier benefits, referrals, newsletters, the member page, and for purchases, bookings, visits, jobs and membership payments both automatic and staff recording.
+- **Anything unknown is provider work:** an unknown business type, feature, kit capability, or a program file written for a newer map than the kit knows.
+- **Kits:** what each kit build can do is declared once in `client-runtime-adapters/kit-capabilities.json` (a capability is listed only when built and tested); the kit builder copies it into each kit. Today the Node kit lists orders and the full member page; the PHP kit lists orders only.
+- **Where it shows:** Growth OS → the project's Customer value panel ("What this client can use", per kit); the kit's `/engagement-review.html` → "What this site offers" and "Needs your provider". Members never see a feature that is provider work or not offered: the kits refuse to switch such a feature on and keep it off if the map changes.
+- **Program files** (optional `coverage` part) carry the map version and the provider tasks that hold in every kit; the kit adds its own (for example an earning rule for bookings the kit cannot record). Older files without it stay valid. A version exported before this change is re-exported exactly as first signed.
+- **Newsletters (D4)** are never "ready" until a real test message went through the connection newsletters use; a recorded test transport never counts, and changing the service clears it.
 
 ## Mail services (set up by hand in the admin panel)
 

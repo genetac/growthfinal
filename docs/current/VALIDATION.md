@@ -18,6 +18,17 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Test policy D2 and coverage map — 28 October 2026
+
+Same container (Node 24.22.1, PHP 8.3.6, no Prisma engines, no mail provider). Nothing below is CI, a browser check or a deployment.
+
+- Decision D2: 28 stage-1 files restored from Git history and kept as regression tests. Stage 2 closed (files kept): closing run 163 tests, 161 passed, 2 historical skips. `node tests/run-all-tests.cjs --regression`: **163 tests, 161 passed, 0 failed, 2 skipped**.
+- Stage 3 (`node tests/run-all-tests.cjs`): pair `coverage-map`, **7 tests, 7 passed**.
+- Engine: **125 tests pass**. PHP reproduces all **351** golden-vector comparisons (37 coverage cases added).
+- Kit contracts: `php-coverage.php` PASS (5 check groups), `php-tiers-referrals.php`, `php-engagement.php`, `php-marketing.php` PASS; `node-engagement.mts` (Prisma replaced by a stand-in) PASS, 19 checks.
+- `python3 scripts/verify-client-kits.py`: PASS for the three rebuilt adapter 4 archives. `npx tsc --noEmit` (repository and the extracted Node kit): PASS.
+- Not run: PHP 8.1, real Prisma, a browser, GitHub Actions, any deployment, any real mail provider.
+
 ## Member tiers and refer-a-friend — 28 October 2026
 
 Same container (Node 24.22.1, PHP 8.3.6, no Prisma engines, no mail provider). Nothing below is CI, a browser check or a deployment.

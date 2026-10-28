@@ -5,6 +5,7 @@
 import { validateProgram, type ProgramConfig } from './program.ts';
 import { validateThresholds, type SegmentThresholds } from './segments.ts';
 import type { RegulatedConfirmation } from './program.ts';
+import { COVERAGE_STATUSES, type ProviderTask } from './coverage.ts';
 
 export const CONFIG_SCHEMA = 1;
 
@@ -20,6 +21,11 @@ export interface EngagementConfigPayload {
   /** Extra words, added to the built-in list, that mark a menu item or reward as alcohol or tobacco. */
   restrictedKeywords: string[];
   regulatedConfirmation: RegulatedConfirmation | null;
+  /**
+   * Optional (added with coverage map v1): the map version the file was written against and provider tasks the operator
+   * recorded for this client. Files without it stay valid; the kit then computes coverage from the business type alone.
+   */
+  coverage?: { version: number; providerTasks: ProviderTask[] };
 }
 
 export interface SignedEnvelope {
@@ -117,5 +123,12 @@ export function validateConfigPayload(p: EngagementConfigPayload): string[] {
   if (!Array.isArray(p.restrictedKeywords) || p.restrictedKeywords.length > 100 || p.restrictedKeywords.some((k) => typeof k !== 'string' || k.length < 2 || k.length > 40)) out.push('restrictedKeywords: up to 100 words of 2-40 characters');
   const health = (p.programs ?? []).some((x) => x.businessType === 'health' && x.status === 'active');
   if (health && !p.regulatedConfirmation) out.push('regulatedConfirmation: required for an active health program');
+  if (p.coverage !== undefined) {
+    const c = p.coverage;
+    if (!c || !Number.isInteger(c.version) || c.version < 1) out.push('coverage.version: whole number ≥ 1');
+    if (!c || !Array.isArray(c.providerTasks) || c.providerTasks.length > 100 || c.providerTasks.some((t) => !t || typeof t.feature !== 'string' || !t.feature || typeof t.task !== 'string' || t.task.length < 3 || t.task.length > 500 || (t.price !== null && typeof t.price !== 'string')))
+      out.push('coverage.providerTasks: up to 100 tasks with a feature, a task of 3-500 characters and a price or null');
+  }
+  void COVERAGE_STATUSES;
   return out;
 }

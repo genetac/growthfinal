@@ -155,7 +155,22 @@ final class MailServices
             $result = ['target' => $target, 'at' => $at, 'ok' => $r['ok'], 'to' => $to] + ($r['ok'] ? [] : ['error' => $r['error']]);
         }
         Settings::set('engagement:mail-last-test', $result);
+        // Decision D4: newsletters count as verified only after a real message went through the connection they use.
+        // A test transport (automated tests) never verifies anything.
+        if ($result['ok'] && $cfg && !self::$transport) Settings::set('engagement:newsletter-verified', ['fingerprint' => self::fingerprint($cfg), 'at' => $at, 'to' => $to, 'by' => $by]);
         Settings::reset();
         return $result;
+    }
+
+    private static function fingerprint(array $c): string { return hash('sha256', implode('|', [$c['host'], $c['port'], $c['user'], $c['from']])); }
+
+    /** ['verified' => bool, 'at' => ?string]: the newsletter connection now is the one a real test went through. */
+    public static function newsletterVerified(): array
+    {
+        $v = Settings::get('engagement:newsletter-verified');
+        if (!is_array($v)) return ['verified' => false, 'at' => null];
+        try { $cfg = self::smtpFor('newsletter'); } catch (\Throwable) { return ['verified' => false, 'at' => null]; } // no key or no service: not verified
+        $ok = is_array($v) && $cfg && ($v['fingerprint'] ?? '') === self::fingerprint($cfg);
+        return ['verified' => $ok, 'at' => $ok ? $v['at'] : null];
     }
 }
