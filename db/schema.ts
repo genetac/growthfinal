@@ -3781,3 +3781,27 @@ export const observationUses = sqliteTable('observation_uses', {
   id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),runId:text('run_id').notNull(),observationId:text('observation_id').notNull(),
   provider:text('provider').notNull(),capability:text('capability').notNull(),mode:text('mode').notNull(),costUsd:real('cost_usd').notNull().default(0),usedAt:text('used_at').notNull(),
 },t=>[index('observation_use_run_idx').on(t.workspaceId,t.runId),index('observation_use_spend_idx').on(t.workspaceId,t.provider,t.usedAt),uniqueIndex('observation_use_once_idx').on(t.runId,t.observationId)]);
+
+// Growth Decisions (0079). See lib/growth-decisions.ts.
+export const growthDecisions = sqliteTable('growth_decisions', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id').notNull(),state:text('state').notNull(),
+  version:integer('version').notNull().default(1),revision:integer('revision').notNull().default(1),actionType:text('action_type').notNull(),title:text('title').notNull(),
+  latestScoreId:text('latest_score_id'),approvedVersion:integer('approved_version'),opportunityIdsJson:text('opportunity_ids_json').notNull().default('[]'),clusterId:text('cluster_id'),
+  createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),updatedBy:text('updated_by').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[index('growth_decision_business_idx').on(t.workspaceId,t.businessId,t.state,t.updatedAt)]);
+export const growthDecisionVersions = sqliteTable('growth_decision_versions', {
+  id:text('id').primaryKey(),decisionId:text('decision_id').notNull(),version:integer('version').notNull(),contentJson:text('content_json').notNull(),contentHash:text('content_hash').notNull(),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[uniqueIndex('growth_decision_version_idx').on(t.decisionId,t.version)]);
+export const growthDecisionScores = sqliteTable('growth_decision_scores', {
+  id:text('id').primaryKey(),decisionId:text('decision_id').notNull(),version:integer('version').notNull(),scoringVersion:text('scoring_version').notNull(),weightsJson:text('weights_json').notNull(),
+  inputsJson:text('inputs_json').notNull(),componentsJson:text('components_json').notNull(),score:real('score'),coverage:real('coverage').notNull(),provisional:integer('provisional').notNull(),
+  confidence:text('confidence').notNull(),risk:text('risk').notNull(),riskReasonsJson:text('risk_reasons_json').notNull().default('[]'),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[index('growth_decision_score_idx').on(t.decisionId,t.createdAt)]);
+export const growthDecisionEvents = sqliteTable('growth_decision_events', {
+  id:text('id').primaryKey(),decisionId:text('decision_id').notNull(),version:integer('version').notNull(),kind:text('kind').notNull(),fromState:text('from_state').notNull(),toState:text('to_state').notNull(),
+  actor:text('actor').notNull(),reason:text('reason').notNull().default(''),detailJson:text('detail_json').notNull().default('{}'),at:text('at').notNull(),
+},t=>[index('growth_decision_event_idx').on(t.decisionId,t.at)]);
+export const growthDecisionReceipts = sqliteTable('growth_decision_receipts', {
+  id:text('id').primaryKey(),decisionId:text('decision_id').notNull(),version:integer('version').notNull(),idempotencyKey:text('idempotency_key').notNull(),action:text('action').notNull(),status:text('status').notNull(),
+  externalRef:text('external_ref').notNull().default(''),error:text('error').notNull().default(''),actor:text('actor').notNull(),at:text('at').notNull(),completedAt:text('completed_at'),
+},t=>[uniqueIndex('growth_decision_receipt_key_idx').on(t.decisionId,t.idempotencyKey)]);

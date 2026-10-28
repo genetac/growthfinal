@@ -141,7 +141,7 @@ Before any feature is promised to a client, check each provider against the actu
 | A. Archive — **done 29 Oct (on recorded responses)** | `market_observations` table and R2 raw storage; adapters write observations; reuse before paying; spend ledger per provider and run; backfill from existing scans | A run on recorded provider responses stores observations; a second run with the same request reuses them at zero cost; backfill turns every stored scan dataset into observations without changing the scans; private rows never show for another business |
 | B. Prior knowledge — **done 29 Oct (API and panel; panel not opened in a browser)** | `/admin` panel for a new or existing business: earlier SERPs, keywords, competitors, decisions and outcomes, with dates and freshness | A second business in the same city and category sees the first one's market observations, never its private data |
 | C. Keyword discovery — **done 29 Oct (recorded answers)** | Labs Keyword Overview and Ideas adapters for seed phrases; missing data kept as unknown | Seeds produce sourced keyword observations with cost; no-data keywords are unknown, not zero |
-| D. Decisions | `growth_decisions`, versioned scoring with input snapshots, confidence and risk, state machine, approval per version, execution receipt | An operator creates a decision from a saved business revision, sees its evidence and score breakdown, approves or rejects it, and reopens it later unchanged; an edit after approval returns it to review |
+| D. Decisions — **done 29 Oct** | `growth_decisions`, versioned scoring with input snapshots, confidence and risk, state machine, approval per version, execution receipt | An operator creates a decision from a saved business revision, sees its evidence and score breakdown, approves or rejects it, and reopens it later unchanged; an edit after approval returns it to review |
 | E. Clusters and briefs | Explainable clusters; structured brief; QA checks | A reviewer sees why each opportunity was proposed, what is missing, and how a changed assumption changes the score |
 | F. Outcomes and calibration | Measurement periods from Search Console and the archive; calibration report per scoring version; new scoring versions only by approval | A completed decision gets an outcome record; the report compares predicted with observed; changing weights creates a new version and leaves old decisions explainable |
 | G. Backlink outreach, Places, marketplaces | Link-gap prospects with reasons, outreach drafts needing approval; Google Places adapter; marketplace adapters via Scrapling | Every prospect has a reason; every message needs approval; each adapter writes observations like the others |
@@ -172,6 +172,22 @@ Every phase ships with tests on recorded provider responses. No live provider ca
   - `GROWTH_OS_DISCOVERY_SOURCE=browser` puts the browser collector (search links) first; reading the open Maps view always uses the browser.
   - Places answers are archived (market, 30 days) and a fresh answer to the same search is reused instead of paid.
   - Places reports no price per call; its cost is set on the Google account.
+
+### Phase D as built (29 October 2026)
+
+- Migration `0079_growth_decisions`: decisions, content versions, scores, events (append-only), execution receipts.
+- `lib/decision-scoring.ts`: `growth-score-v1` weights.
+  - Unknown inputs are never zero: the score covers the known weight and shows `coverage`, marked provisional.
+  - Confidence comes from coverage, evidence age (older than 60 days), provider disagreement and margin assumptions.
+  - Risk (clear / review required / blocked) is kept separate, and a high score never cancels it.
+  - "What if" shows how a changed assumption moves the score.
+- `lib/growth-decisions.ts`:
+  - Scores come from the archive: latest keyword metrics for the phrases, and the business's own position from archived SERPs. The input snapshot and observation ids are kept with each score.
+  - State machine as in section 3.
+  - Approval requires the approve permission, the exact current version, a reason, a permitted action and no blocking risk. The approver may be the version's author (single-operator agencies); that is recorded.
+  - A material edit after review or approval creates a new version, returns the decision to review and drops the old approval.
+  - Execution is idempotent per key, rechecks the approval and runs the approved action. Completion needs a URL or external reference.
+- `GET/POST /api/growth-decisions` and the "Opportunity Inbox" panel under the business view.
 
 ## 7. Decisions (answered by the owner, 29 October 2026)
 

@@ -540,6 +540,13 @@
       "when": 1793239200000,
       "tag": "0078_market_observations",
       "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "6",
+      "when": 1793242800000,
+      "tag": "0079_growth_decisions",
+      "breakpoints": true
     }
   ]
 }

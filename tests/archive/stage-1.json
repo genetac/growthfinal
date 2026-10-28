@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
+      "sha256": "6ab24d8d92a487a618d62b90ef4f014a1afb82c5faddfb29ce98781dea9fd3ee",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
+      "sha256": "0fe57e7f3cae3d8c1f98ba83d296bf45905c1458cecee6bd80088ee9067851b8",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2537,6 +2537,20 @@
       "to": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
       "at": "2026-10-29",
       "why": "Migration 0078 adds the two scan-archive tables (market_observations, observation_uses), also in the runtime bootstrap schema: one more marked file and two more tables."
+    },
+    {
+      "path": "tests/d1-migration-chain.test.mjs",
+      "from": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
+      "to": "6ab24d8d92a487a618d62b90ef4f014a1afb82c5faddfb29ce98781dea9fd3ee",
+      "at": "2026-10-29",
+      "why": "Migration 0079 adds the five Growth Decision tables (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "from": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
+      "to": "0fe57e7f3cae3d8c1f98ba83d296bf45905c1458cecee6bd80088ee9067851b8",
+      "at": "2026-10-29",
+      "why": "Migration 0079 adds the five Growth Decision tables (also in the runtime bootstrap schema)."
     }
   ],
   "deletion": {

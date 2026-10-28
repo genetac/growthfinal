@@ -228,6 +228,22 @@
         }
       ],
       "receipt": "tests/completed/keyword-discovery-20261028235010847.json"
+    },
+    {
+      "id": "growth-decisions",
+      "purpose": "A Growth Decision is created for a business, scored from the scan archive with a versioned, explainable score (unknown inputs stay unknown, provisional with coverage, separate confidence and risk), reviewed and approved for one exact version with a reason and permitted action; a material change makes a new version and returns it to review; execution is idempotent and rechecks approval; history is append-only.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/growth-decisions/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/growth-decisions/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/growth-decisions-20261028235808008.json"
     }
   ]
 }

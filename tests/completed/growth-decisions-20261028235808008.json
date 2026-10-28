@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "growth-decisions",
+  "status": "completed",
+  "completedAt": "2026-10-28T23:58:08.008Z",
+  "sourceBaseCommit": "0e42e443a579a045d1c2dc83755ad60f419f2df6",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/growth-decisions/behavior.test.mjs tests/pairs/growth-decisions/boundaries.test.mjs",
+  "result": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "46b6105168e42154e18b1a30ab159e52a50a28378da3ce8912bbad8bbc01dea4",
+  "testFiles": [
+    {
+      "path": "tests/pairs/growth-decisions/behavior.test.mjs",
+      "sha256": "b5a59dde94e48ef9066b16e4935c67598ea2c7f06a7676e58aaf848df248699f"
+    },
+    {
+      "path": "tests/pairs/growth-decisions/boundaries.test.mjs",
+      "sha256": "075fefdb23e381a21039924186d6167c685b9f8c707a083f7ed234c2bd1e3eab"
+    }
+  ]
+}
