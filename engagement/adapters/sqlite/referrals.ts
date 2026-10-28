@@ -4,8 +4,8 @@
 
 import { randomUUID } from 'node:crypto';
 import {
-  fraudSignals, normCode, payoutKeys, referralCode,
-  type ActivityKind, type Person, type ReferralPolicy, type ReferralState,
+  EngagementError, fraudSignals, normCode, payoutKeys, referralCode, releaseCheck, requestApproval,
+  type ActivityKind, type ApprovalRequest, type Person, type ReferralPolicy, type ReferralState,
 } from '../../packages/engagement-core/src/index.ts';
 import type { SqliteEngagement } from './store.ts';
 
@@ -15,11 +15,14 @@ const str = (v: unknown) => (v === null || v === undefined ? null : String(v));
 export interface ReferralRow {
   id: string; programId: string; code: string; referrerAccountId: string; referrerContactId: string; refereeContactId: string;
   state: ReferralState; flags: string[]; issuedAt: string; lapsesAt: string | null; qualifiedBy: { kind: string; source: string; activityId: string } | null; rewardedAt: string | null;
+  releaseApprovalId: string | null; releasedBy: string | null; releasedAt: string | null; releaseReason: string | null; cancelledBy: string | null; cancelledAt: string | null; cancelReason: string | null;
 }
 const toRow = (r: Row): ReferralRow => ({
   id: String(r.id), programId: String(r.program_id), code: String(r.code), referrerAccountId: String(r.referrer_account_id), referrerContactId: String(r.referrer_contact_id),
   refereeContactId: String(r.referee_contact_id), state: String(r.state) as ReferralState, flags: JSON.parse(String(r.flags)), issuedAt: String(r.issued_at), lapsesAt: str(r.lapses_at),
   qualifiedBy: r.qualified_by ? JSON.parse(String(r.qualified_by)) : null, rewardedAt: str(r.rewarded_at),
+  releaseApprovalId: str(r.release_approval_id), releasedBy: str(r.released_by), releasedAt: str(r.released_at), releaseReason: str(r.release_reason),
+  cancelledBy: str(r.cancelled_by), cancelledAt: str(r.cancelled_at), cancelReason: str(r.cancel_reason),
 });
 
 export type JoinRefusal = 'unknown_code' | 'referrals_off' | 'not_enrolled';
@@ -27,7 +30,10 @@ export type JoinResult = { ok: true; referral: ReferralRow; replayed: boolean } 
 
 export class ReferralStore {
   engine: SqliteEngagement;
-  constructor(engine: SqliteEngagement) { this.engine = engine; }
+  constructor(engine: SqliteEngagement) {
+    this.engine = engine;
+    engine.approvalHandlers.set('referral_release', (req, now) => this.settleRelease(req, now));
+  }
   private get db() { return this.engine.db; }
   private get tenant() { return this.engine.tenant; }
 
@@ -94,14 +100,68 @@ export class ReferralStore {
   }
 
   /**
+   * Ask to release a blocked referral (for example a couple sharing an e-mail, or a past customer the owner wants to count).
+   * Self-referral is never released; other flags only if the program's policy lists them. Another person approves; a
+   * second request while one is waiting returns the first.
+   */
+  requestRelease(id: string, input: { by: string; reason: string; now: string }): { ok: true; approval: ApprovalRequest; replayed: boolean } | { ok: false; refusal: 'unknown_referral' | 'not_blocked' | 'never_releasable' | 'not_allowed_by_policy' | 'referrals_off' } {
+    return this.engine.tx(() => {
+      const r = this.get(id);
+      if (!r) return { ok: false as const, refusal: 'unknown_referral' as const };
+      if (r.state !== 'blocked') return { ok: false as const, refusal: 'not_blocked' as const };
+      const policy = this.policy(r.programId);
+      if (!policy) return { ok: false as const, refusal: 'referrals_off' as const };
+      const check = releaseCheck(r.flags, policy);
+      if (check !== 'ok') return { ok: false as const, refusal: check };
+      if (r.releaseApprovalId) {
+        const prior = this.engine.approval(r.releaseApprovalId);
+        if (prior?.state === 'pending') return { ok: true as const, approval: prior, replayed: true };
+      }
+      if (input.reason.trim().length < 3) throw new EngagementError('reason_required', 'say why the referral should count');
+      const approval = requestApproval({ id: randomUUID(), subject: 'referral_release', accountId: r.referrerAccountId, amount: Math.max(1, policy.referrerAward + policy.refereeAward), reason: `Release referral ${r.code} (${r.flags.join(', ')}): ${input.reason.trim()}`.slice(0, 300), requestedBy: input.by, now: input.now, settings: this.engine.config(r.programId).approvals });
+      this.engine.saveApproval(approval);
+      this.db.prepare('UPDATE eng_referrals SET release_approval_id = ?, release_reason = ? WHERE id = ?').run(approval.id, input.reason.trim().slice(0, 300), id);
+      return { ok: true as const, approval, replayed: false };
+    });
+  }
+
+  private settleRelease(req: ApprovalRequest, now: string) {
+    const row = this.db.prepare("SELECT * FROM eng_referrals WHERE release_approval_id = ? AND state = 'blocked'").get(req.id) as Row | undefined;
+    if (!row) return;
+    if (req.state !== 'approved') return;
+    const r = toRow(row);
+    this.db.prepare("UPDATE eng_referrals SET state = 'joined', flags = ?, released_by = ?, released_at = ? WHERE id = ?").run(JSON.stringify([...r.flags, 'released']), req.decidedBy, now, r.id);
+    // The qualifying activity may already have happened while it was blocked: pay now if it did, before the deadline.
+    const policy = this.policy(r.programId);
+    if (!policy) return;
+    const acts = this.db.prepare(`SELECT v.source, v.activity_id, v.kind, v.amount_minor, v.eligible_minor, v.refunded_minor, v.at FROM eng_activities v JOIN eng_accounts a ON a.id = v.account_id
+      WHERE a.subject_type = 'contact' AND a.subject_id = ? AND a.program_id = ? AND v.reversed_at IS NULL AND v.at >= ? ORDER BY v.at`).all(r.refereeContactId, r.programId, r.issuedAt) as Row[];
+    for (const v of acts) {
+      if (r.lapsesAt && Date.parse(String(v.at)) >= Date.parse(r.lapsesAt)) break;
+      const eligible = (v.eligible_minor === null ? Number(v.amount_minor ?? 0) : Number(v.eligible_minor)) - Number(v.refunded_minor ?? 0);
+      if (String(v.kind) !== policy.qualifyingKind || eligible < policy.minAmountMinor) continue;
+      this.onActivity(r.refereeContactId, { id: String(v.activity_id), source: String(v.source), kind: String(v.kind) as ActivityKind, eligibleAmountMinor: eligible, at: String(v.at) }, now);
+      break;
+    }
+  }
+
+  /** Stop a referral that has not paid (joined or blocked), with a reason. */
+  cancel(id: string, input: { by: string; reason: string; now: string }): boolean {
+    if (input.reason.trim().length < 3) throw new EngagementError('reason_required', 'say why');
+    return Number(this.db.prepare("UPDATE eng_referrals SET state = 'cancelled', cancelled_by = ?, cancelled_at = ?, cancel_reason = ? WHERE id = ? AND tenant_id = ? AND state IN ('joined','blocked')")
+      .run(input.by, input.now, input.reason.trim().slice(0, 300), id, this.tenant).changes) === 1;
+  }
+
+  /**
    * The referred person did something. If it is the program's qualifying activity (kind, and at least the
    * minimum eligible amount) before the referral lapsed, both sides are paid once. Returns the referrals paid.
    */
-  onActivity(contactId: string, activity: { id: string; source: string; kind: ActivityKind; amountMinor?: number; eligibleAmountMinor?: number }, now: string): ReferralRow[] {
+  onActivity(contactId: string, activity: { id: string; source: string; kind: ActivityKind; amountMinor?: number; eligibleAmountMinor?: number; at?: string }, now: string): ReferralRow[] {
     return this.engine.tx(() => {
       const paid: ReferralRow[] = [];
       for (const r of (this.db.prepare("SELECT * FROM eng_referrals WHERE tenant_id = ? AND referee_contact_id = ? AND state = 'joined'").all(this.tenant, contactId) as Row[]).map(toRow)) {
-        if (r.lapsesAt && Date.parse(now) >= Date.parse(r.lapsesAt)) { this.setState(r.id, 'lapsed'); continue; }
+        // The deadline is checked against when the activity happened (a released referral may be paid later for an earlier order).
+        if (r.lapsesAt && Date.parse(activity.at ?? now) >= Date.parse(r.lapsesAt)) { this.setState(r.id, 'lapsed'); continue; }
         const policy = this.policy(r.programId);
         if (!policy || activity.kind !== policy.qualifyingKind) continue;
         if ((activity.eligibleAmountMinor ?? activity.amountMinor ?? 0) < policy.minAmountMinor) continue;

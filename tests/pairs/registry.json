@@ -68,6 +68,22 @@
         }
       ],
       "receipt": "tests/completed/tier-benefits-20261028180326321.json"
+    },
+    {
+      "id": "referral-release",
+      "purpose": "Staff can ask to release a blocked referral when the owner allows that kind of block (never a self-referral); another person approves, and a qualifying order made after the referral and before its deadline then pays; unpaid referrals can be cancelled with a reason; in both kits.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/referral-release/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/referral-release/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/referral-release-20261028181108664.json"
     }
   ]
 }

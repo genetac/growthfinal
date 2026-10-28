@@ -18,6 +18,12 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Referral release and cancel — 28 October 2026
+
+- Engine 0.7.0: **141 tests pass**; PHP reproduces all **705** golden-vector comparisons (release rule cases added). Referral tables from 0.6 are rebuilt with their rows (tested).
+- `php-referral-release.php` and every other PHP contract PASS; `node-engagement.mts` PASS on the stand-in and on the real Prisma Client.
+- Not run: a browser, PHP 8.1, GitHub Actions, the kit's production Prisma engine.
+
 ## Tier benefits and overrides — 28 October 2026
 
 Same container. Nothing below is CI, a browser check or a deployment.

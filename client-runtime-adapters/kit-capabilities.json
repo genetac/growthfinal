@@ -8,12 +8,14 @@
       "member_page_referrals",
       "member_page_newsletter",
       "manual_activity",
-      "tier_benefits"
+      "tier_benefits",
+      "referral_release"
     ],
     "php": [
       "orders",
       "manual_activity",
-      "tier_benefits"
+      "tier_benefits",
+      "referral_release"
     ]
   }
 }

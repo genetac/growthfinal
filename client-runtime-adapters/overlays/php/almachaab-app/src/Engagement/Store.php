@@ -33,6 +33,14 @@ final class Store
         if ($old && str_contains((string) $old['sql'], "'issued'") && (int) Db::value('SELECT COUNT(*) FROM eng_referrals') === 0) {
             Db::pdo()->exec('DROP INDEX IF EXISTS eng_referrals_one_referee; DROP TABLE eng_referrals;');
         }
+        // 0.7: eng_referrals gains release and cancel columns and the 'cancelled' state (a CHECK cannot be altered: rebuild, keeping rows).
+        $ref = Db::one("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'eng_referrals'");
+        if ($ref && !str_contains((string) $ref['sql'], "'cancelled'") && str_contains((string) $ref['sql'], 'referee_contact_id TEXT NOT NULL')) {
+            Db::pdo()->exec('ALTER TABLE eng_referrals RENAME TO eng_referrals_v06; DROP INDEX IF EXISTS eng_referrals_code; DROP INDEX IF EXISTS eng_referrals_open;');
+            Db::pdo()->exec(self::schemaSql());
+            Db::pdo()->exec('INSERT INTO eng_referrals (id, tenant_id, program_id, code, referrer_account_id, referrer_contact_id, referee_contact_id, state, flags, issued_at, lapses_at, qualified_by, rewarded_at)
+                SELECT id, tenant_id, program_id, code, referrer_account_id, referrer_contact_id, referee_contact_id, state, flags, issued_at, lapses_at, qualified_by, rewarded_at FROM eng_referrals_v06; DROP TABLE eng_referrals_v06;');
+        }
         Db::pdo()->exec(self::schemaSql());
         // 0.4: refunded_minor on eng_activities (files created by 0.3 lack it).
         $cols = array_column(Db::all('PRAGMA table_info(eng_activities)'), 'name');

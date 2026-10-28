@@ -24062,5 +24062,291 @@
         }
       }
     ]
-  }
+  },
+  "releases": [
+    {
+      "flags": [],
+      "releasable": null,
+      "result": "ok"
+    },
+    {
+      "flags": [],
+      "releasable": [],
+      "result": "ok"
+    },
+    {
+      "flags": [],
+      "releasable": [
+        "same_email"
+      ],
+      "result": "ok"
+    },
+    {
+      "flags": [],
+      "releasable": [
+        "same_email",
+        "same_phone",
+        "existing_customer",
+        "same_household",
+        "weird"
+      ],
+      "result": "ok"
+    },
+    {
+      "flags": [
+        "self_referral"
+      ],
+      "releasable": null,
+      "result": "never_releasable"
+    },
+    {
+      "flags": [
+        "self_referral"
+      ],
+      "releasable": [],
+      "result": "never_releasable"
+    },
+    {
+      "flags": [
+        "self_referral"
+      ],
+      "releasable": [
+        "same_email"
+      ],
+      "result": "never_releasable"
+    },
+    {
+      "flags": [
+        "self_referral"
+      ],
+      "releasable": [
+        "same_email",
+        "same_phone",
+        "existing_customer",
+        "same_household",
+        "weird"
+      ],
+      "result": "never_releasable"
+    },
+    {
+      "flags": [
+        "already_referred"
+      ],
+      "releasable": null,
+      "result": "never_releasable"
+    },
+    {
+      "flags": [
+        "already_referred"
+      ],
+      "releasable": [],
+      "result": "never_releasable"
+    },
+    {
+      "flags": [
+        "already_referred"
+      ],
+      "releasable": [
+        "same_email"
+      ],
+      "result": "never_releasable"
+    },
+    {
+      "flags": [
+        "already_referred"
+      ],
+      "releasable": [
+        "same_email",
+        "same_phone",
+        "existing_customer",
+        "same_household",
+        "weird"
+      ],
+      "result": "never_releasable"
+    },
+    {
+      "flags": [
+        "same_email"
+      ],
+      "releasable": null,
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_email"
+      ],
+      "releasable": [],
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_email"
+      ],
+      "releasable": [
+        "same_email"
+      ],
+      "result": "ok"
+    },
+    {
+      "flags": [
+        "same_email"
+      ],
+      "releasable": [
+        "same_email",
+        "same_phone",
+        "existing_customer",
+        "same_household",
+        "weird"
+      ],
+      "result": "ok"
+    },
+    {
+      "flags": [
+        "same_phone"
+      ],
+      "releasable": null,
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_phone"
+      ],
+      "releasable": [],
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_phone"
+      ],
+      "releasable": [
+        "same_email"
+      ],
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_phone"
+      ],
+      "releasable": [
+        "same_email",
+        "same_phone",
+        "existing_customer",
+        "same_household",
+        "weird"
+      ],
+      "result": "ok"
+    },
+    {
+      "flags": [
+        "same_email",
+        "existing_customer"
+      ],
+      "releasable": null,
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_email",
+        "existing_customer"
+      ],
+      "releasable": [],
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_email",
+        "existing_customer"
+      ],
+      "releasable": [
+        "same_email"
+      ],
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_email",
+        "existing_customer"
+      ],
+      "releasable": [
+        "same_email",
+        "same_phone",
+        "existing_customer",
+        "same_household",
+        "weird"
+      ],
+      "result": "ok"
+    },
+    {
+      "flags": [
+        "same_household"
+      ],
+      "releasable": null,
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_household"
+      ],
+      "releasable": [],
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_household"
+      ],
+      "releasable": [
+        "same_email"
+      ],
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "same_household"
+      ],
+      "releasable": [
+        "same_email",
+        "same_phone",
+        "existing_customer",
+        "same_household",
+        "weird"
+      ],
+      "result": "ok"
+    },
+    {
+      "flags": [
+        "weird"
+      ],
+      "releasable": null,
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "weird"
+      ],
+      "releasable": [],
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "weird"
+      ],
+      "releasable": [
+        "same_email"
+      ],
+      "result": "not_allowed_by_policy"
+    },
+    {
+      "flags": [
+        "weird"
+      ],
+      "releasable": [
+        "same_email",
+        "same_phone",
+        "existing_customer",
+        "same_household",
+        "weird"
+      ],
+      "result": "not_allowed_by_policy"
+    }
+  ]
 }

@@ -170,12 +170,15 @@ CREATE TABLE IF NOT EXISTS eng_referrals (
   referrer_account_id TEXT NOT NULL REFERENCES eng_accounts(id),
   referrer_contact_id TEXT NOT NULL,
   referee_contact_id TEXT NOT NULL,
-  state TEXT NOT NULL CHECK (state IN ('joined','qualified','rewarded','blocked','lapsed','reversed')),
+  state TEXT NOT NULL CHECK (state IN ('joined','qualified','rewarded','blocked','lapsed','reversed','cancelled')),
   flags TEXT NOT NULL DEFAULT '[]',
   issued_at TEXT NOT NULL,           -- when the referred person used the code
   lapses_at TEXT,                    -- the qualifying activity must happen before this
   qualified_by TEXT,                 -- JSON {kind, source, activityId}
   rewarded_at TEXT,
+  release_approval_id TEXT,          -- a blocked referral waiting for (or released by) an approval
+  released_by TEXT, released_at TEXT, release_reason TEXT,
+  cancelled_by TEXT, cancelled_at TEXT, cancel_reason TEXT,
   UNIQUE (program_id, referee_contact_id)
 );
 CREATE INDEX IF NOT EXISTS eng_referrals_code ON eng_referrals(tenant_id, code);

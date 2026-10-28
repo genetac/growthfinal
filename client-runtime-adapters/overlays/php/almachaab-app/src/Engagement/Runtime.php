@@ -35,7 +35,7 @@ final class Runtime
     public static function reset(): void { self::$engine = null; self::$contacts = null; self::$campaigns = null; self::$tiers = null; self::$referrals = null; self::$manual = null; self::$ready = false; self::$booting = false; }
 
     /** The store. Stores that settle their own approval subjects (manual activities) are attached first, so a decision always reaches them. */
-    public static function engine(): Store { self::boot(); self::$manual ??= new ManualActivityStore(self::$engine); self::$tiers ??= new TierStore(self::$engine); return self::$engine; }
+    public static function engine(): Store { self::boot(); self::$manual ??= new ManualActivityStore(self::$engine); self::$tiers ??= new TierStore(self::$engine); self::$referrals ??= new ReferralStore(self::$engine); return self::$engine; }
     public static function contacts(): ContactStore { self::boot(); return self::$contacts; }
     public static function campaigns(): CampaignStore { self::boot(); return self::$campaigns ??= new CampaignStore(self::$engine, self::$contacts); }
     public static function tiers(): TierStore { self::boot(); return self::$tiers ??= new TierStore(self::$engine); }
@@ -113,7 +113,7 @@ final class Runtime
     // ---- tiers (VALUE-TIERS-3) and referrals (VALUE-REFER-4), set by the owner; thresholds in euros, visits or points ----
 
     public const TIER_DEFAULTS = ['enabled' => false, 'basis' => 'spend', 'windowDays' => 365, 'downgrade' => 'period_end', 'periodMonths' => 12, 'tiers' => [['name' => 'Sidabrinis', 'threshold' => 100], ['name' => 'Auksinis', 'threshold' => 300]], 'benefits' => ['boost' => false, 'tierRewards' => false, 'thankYou' => false], 'setBy' => null, 'setAt' => null];
-    public const REFERRAL_DEFAULTS = ['enabled' => false, 'referrerAward' => 50, 'refereeAward' => 20, 'minEuro' => 10, 'lapseDays' => 60, 'setBy' => null, 'setAt' => null];
+    public const REFERRAL_DEFAULTS = ['enabled' => false, 'referrerAward' => 50, 'refereeAward' => 20, 'minEuro' => 10, 'lapseDays' => 60, 'releasable' => ['same_email', 'same_phone', 'same_household'], 'setBy' => null, 'setAt' => null];
     private const BASIS = ['spend' => 'spend_minor', 'visits' => 'visits', 'points' => 'value_earned'];
 
     public static function tierSettings(): array { $v = Settings::get('engagement:tiers'); return array_merge(self::TIER_DEFAULTS, is_array($v) ? $v : []); }
@@ -183,7 +183,7 @@ final class Runtime
 
     public static function referralPolicyFrom(array $s): array
     {
-        return ['qualifyingKind' => 'purchase', 'minAmountMinor' => (int) round((float) $s['minEuro'] * 100), 'referrerAward' => (int) $s['referrerAward'], 'refereeAward' => (int) $s['refereeAward'], 'lapseDays' => $s['lapseDays'] === null ? null : (int) $s['lapseDays']];
+        return ['qualifyingKind' => 'purchase', 'minAmountMinor' => (int) round((float) $s['minEuro'] * 100), 'referrerAward' => (int) $s['referrerAward'], 'refereeAward' => (int) $s['refereeAward'], 'lapseDays' => $s['lapseDays'] === null ? null : (int) $s['lapseDays'], 'releasable' => array_values($s['releasable'] ?? self::REFERRAL_DEFAULTS['releasable'])];
     }
 
     public static function referralSettingsProblems(array $s): array
@@ -206,6 +206,7 @@ final class Runtime
             'referrerAward' => $int('referrerAward'), 'refereeAward' => $int('refereeAward'),
             'minEuro' => array_key_exists('minEuro', $in) ? (is_numeric($in['minEuro']) ? $in['minEuro'] + 0 : -1) : $cur['minEuro'],
             'lapseDays' => array_key_exists('lapseDays', $in) ? ($in['lapseDays'] === null ? null : $int('lapseDays')) : $cur['lapseDays'],
+            'releasable' => is_array($in['releasable'] ?? null) ? array_values(array_unique(array_intersect(array_map('strval', $in['releasable']), Referrals::RELEASABLE_FLAGS))) : ($cur['releasable'] ?? self::REFERRAL_DEFAULTS['releasable']),
             'setBy' => $by, 'setAt' => Units::now(),
         ];
         if ($bad = self::referralSettingsProblems($next)) throw new EngagementError('invalid_referral', implode(' ', $bad));
@@ -267,7 +268,7 @@ final class Runtime
                 'benefits' => ['boost' => !empty($l['benefits']['boost']), 'tierRewards' => !empty($l['benefits']['tierRewards']), 'thankYou' => !empty($l['benefits']['thankYou'])]];
         }
         $r = $p['referral'] ?? null;
-        $referral = $r ? ['enabled' => true, 'referrerAward' => $r['referrerAward'], 'refereeAward' => $r['refereeAward'], 'minEuro' => $r['minAmountMinor'] / 100, 'lapseDays' => $r['lapseDays']] : null;
+        $referral = $r ? ['enabled' => true, 'referrerAward' => $r['referrerAward'], 'refereeAward' => $r['refereeAward'], 'minEuro' => $r['minAmountMinor'] / 100, 'lapseDays' => $r['lapseDays'], 'releasable' => $r['releasable'] ?? self::REFERRAL_DEFAULTS['releasable']] : null;
         return ['tiers' => $tiers, 'referral' => $referral];
     }
 

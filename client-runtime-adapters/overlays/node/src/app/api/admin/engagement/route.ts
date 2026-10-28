@@ -24,6 +24,7 @@ export const dynamic = "force-dynamic";
  *                           · contact-search · activity-preview · activity-record · activity-correct (staff record visits, bookings, jobs, payments, till sales)
  *                           · order-refund (a partial or full refund takes back the matching share of points) · order-explain (why an order earned what it did)
  *                           · reward-tier (owner: a reward only from a tier) · tier-override-request · tier-override-cancel (a member holds at least a tier until a date, after approval)
+ *                           · referral-release-request (a blocked referral counts after another person approves; never self-referral) · referral-cancel
  *                           · tier-settings · referral-settings (owner: tiers by spend, visits or points; referral awards for both sides)
  * Everything is recorded with who did it. Nobody approves their own request.
  */
@@ -100,6 +101,14 @@ export async function POST(req: NextRequest) {
     if (action === "decide") {
       const r = engine.decideRequest(String(b.approvalId || ""), { by: actor, approve: b.approve === true, now, role });
       if (r.ok && r.approval.subject === "manual_activity") { const m = (await runtime()).manual.byApproval(r.approval.id); if (m) await afterManual(m.id); }
+      // A released referral may have paid at once: both members' tiers follow.
+      if (r.ok && r.approval.subject === "referral_release" && r.approval.state === "approved" && r.approval.accountId) {
+        const { tiers, referrals } = await runtime();
+        const row = referrals.list(500).find((x) => x.releaseApprovalId === r.approval.id);
+        tiers.evaluate(r.approval.accountId, now);
+        const referee = row ? engine.accountsOfSubject(row.refereeContactId).find((a) => a.programKey === "points") : undefined;
+        if (referee?.status === "active") tiers.evaluate(referee.id, now);
+      }
       return r.ok ? NextResponse.json({ ok: true, approval: r.approval, applied: r.decision?.outcome === "applied" }) : bad(r.refusal, 409);
     }
     if (action === "use-voucher") {
@@ -214,6 +223,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, ...tiers.requestOverride({ accountId: acct.id, tier: String(b.tier || ""), until: String(b.until || ""), reason: String(b.reason || ""), by: actor, now }) });
     }
     if (action === "tier-override-cancel") { const { tiers } = await runtime(); return NextResponse.json({ ok: tiers.cancelOverride(String(b.id || ""), actor, now) }); }
+    if (action === "referral-release-request") {
+      const { referrals } = await runtime();
+      const r = referrals.requestRelease(String(b.id || ""), { by: actor, reason: String(b.reason || ""), now });
+      const msg: Record<string, string> = { unknown_referral: "Rekomendacija nerasta.", not_blocked: "Ši rekomendacija neužblokuota.", never_releasable: "Rekomendacijos sau pačiam atblokuoti negalima.", not_allowed_by_policy: "Programos taisyklės neleidžia atblokuoti tokios rekomendacijos.", referrals_off: "Rekomendacijos išjungtos." };
+      return r.ok ? NextResponse.json(r) : bad(msg[r.refusal] ?? r.refusal, 409);
+    }
+    if (action === "referral-cancel") { const { referrals } = await runtime(); return NextResponse.json({ ok: referrals.cancel(String(b.id || ""), { by: actor, reason: String(b.reason || ""), now }) }); }
     if (action === "tier-settings") return NextResponse.json({ ok: true, settings: await saveTierSettings((b.value || {}) as never, actor, role) });
     if (action === "referral-settings") return NextResponse.json({ ok: true, settings: await saveReferralSettings((b.value || {}) as never, actor, role) });
     if (action === "backfill-contacts") return NextResponse.json({ ok: true, ...(await backfillContactsFromKit()) });

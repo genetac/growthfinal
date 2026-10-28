@@ -57,4 +57,15 @@ final class Referrals
         for ($i = 0; $i < 5; $i++) $tail .= $alphabet[$random ? (int) floor($random() * 31) : random_int(0, 30)];
         return $head . $tail;
     }
+
+    public const RELEASABLE_FLAGS = ['same_email', 'same_phone', 'same_household', 'existing_customer'];
+
+    /** 'ok' | 'never_releasable' | 'not_allowed_by_policy' */
+    public static function releaseCheck(array $flags, array $policy): string
+    {
+        if (in_array('self_referral', $flags, true) || in_array('already_referred', $flags, true)) return 'never_releasable';
+        $allowed = array_values(array_intersect($policy['releasable'] ?? [], self::RELEASABLE_FLAGS));
+        foreach ($flags as $f) if (!in_array($f, $allowed, true)) return 'not_allowed_by_policy';
+        return 'ok';
+    }
 }

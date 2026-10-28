@@ -90,6 +90,10 @@ final class EngagementApi
                     $r = $engine->decideRequest(self::str($b, 'approvalId'), ['by' => $actor, 'approve' => ($b['approve'] ?? false) === true, 'now' => $now, 'role' => $role]);
                     if (!$r['ok']) $bad($r['refusal'], 409);
                     if ($r['approval']['subject'] === 'manual_activity' && ($m = Runtime::manual()->byApproval($r['approval']['id']))) Loyalty::afterManual($m['id']);
+                    if ($r['approval']['subject'] === 'referral_release' && $r['approval']['state'] === 'approved' && $r['approval']['accountId']) {
+                        Runtime::tiers()->evaluate($r['approval']['accountId'], $now);
+                        foreach (Runtime::referrals()->list(500) as $x) if ($x['releaseApprovalId'] === $r['approval']['id']) foreach ($engine->accountsOfSubject($x['refereeContactId']) as $a) if ($a['programKey'] === 'points' && $a['status'] === 'active') Runtime::tiers()->evaluate($a['id'], $now);
+                    }
                     Http::ok(['ok' => true, 'approval' => $r['approval'], 'applied' => ($r['decision']['outcome'] ?? null) === 'applied']);
                 case 'use-voucher':
                     Http::ok(['ok' => true, 'redemption' => Loyalty::useVoucher(self::str($b, 'code'), $actor)]);
@@ -182,6 +186,13 @@ final class EngagementApi
                     Http::ok(['ok' => true] + Runtime::tiers()->requestOverride($acct['id'], self::str($b, 'tier'), self::str($b, 'until'), self::str($b, 'reason'), $actor, $now));
                 case 'tier-override-cancel':
                     Http::ok(['ok' => Runtime::tiers()->cancelOverride(self::str($b, 'id'), $actor, $now)]);
+                case 'referral-release-request':
+                    $r = Runtime::referrals()->requestRelease(self::str($b, 'id'), $actor, self::str($b, 'reason'), $now);
+                    $msg = ['unknown_referral' => 'Rekomendacija nerasta.', 'not_blocked' => 'Ši rekomendacija neužblokuota.', 'never_releasable' => 'Rekomendacijos sau pačiam atblokuoti negalima.', 'not_allowed_by_policy' => 'Programos taisyklės neleidžia atblokuoti tokios rekomendacijos.', 'referrals_off' => 'Rekomendacijos išjungtos.'];
+                    if (!$r['ok']) $bad($msg[$r['refusal']] ?? $r['refusal'], 409);
+                    Http::ok($r);
+                case 'referral-cancel':
+                    Http::ok(['ok' => Runtime::referrals()->cancel(self::str($b, 'id'), $actor, self::str($b, 'reason'), $now)]);
                 case 'tier-settings':
                     Http::ok(['ok' => true, 'settings' => Runtime::saveTierSettings(is_array($b['value'] ?? null) ? $b['value'] : [], $actor, $role)]);
                 case 'referral-settings':

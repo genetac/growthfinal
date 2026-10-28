@@ -9,7 +9,11 @@ use Alma\Db;
 final class ReferralStore
 {
     public Store $engine;
-    public function __construct(Store $engine) { $this->engine = $engine; }
+    public function __construct(Store $engine)
+    {
+        $this->engine = $engine;
+        $engine->approvalHandlers['referral_release'] = fn(array $req, string $now) => $this->settleRelease($req, $now);
+    }
     private function tenant(): string { return $this->engine->tenant; }
 
     public static function toRow(array $r): array
@@ -17,7 +21,9 @@ final class ReferralStore
         return ['id' => (string) $r['id'], 'programId' => (string) $r['program_id'], 'code' => (string) $r['code'], 'referrerAccountId' => (string) $r['referrer_account_id'],
             'referrerContactId' => (string) $r['referrer_contact_id'], 'refereeContactId' => (string) $r['referee_contact_id'], 'state' => (string) $r['state'],
             'flags' => json_decode((string) $r['flags'], true), 'issuedAt' => (string) $r['issued_at'], 'lapsesAt' => $r['lapses_at'],
-            'qualifiedBy' => $r['qualified_by'] ? json_decode((string) $r['qualified_by'], true) : null, 'rewardedAt' => $r['rewarded_at']];
+            'qualifiedBy' => $r['qualified_by'] ? json_decode((string) $r['qualified_by'], true) : null, 'rewardedAt' => $r['rewarded_at'],
+            'releaseApprovalId' => $r['release_approval_id'] ?? null, 'releasedBy' => $r['released_by'] ?? null, 'releasedAt' => $r['released_at'] ?? null, 'releaseReason' => $r['release_reason'] ?? null,
+            'cancelledBy' => $r['cancelled_by'] ?? null, 'cancelledAt' => $r['cancelled_at'] ?? null, 'cancelReason' => $r['cancel_reason'] ?? null];
     }
 
     public function policy(string $programId): ?array
@@ -87,7 +93,7 @@ final class ReferralStore
             $paid = [];
             foreach (Db::all("SELECT * FROM eng_referrals WHERE tenant_id = ? AND referee_contact_id = ? AND state = 'joined'", [$this->tenant(), $contactId]) as $row) {
                 $r = self::toRow($row);
-                if ($r['lapsesAt'] && Units::ms($now) >= Units::ms($r['lapsesAt'])) { $this->setState($r['id'], 'lapsed'); continue; }
+                if ($r['lapsesAt'] && Units::ms($activity['at'] ?? $now) >= Units::ms($r['lapsesAt'])) { $this->setState($r['id'], 'lapsed'); continue; }
                 $policy = $this->policy($r['programId']);
                 if (!$policy || $activity['kind'] !== $policy['qualifyingKind']) continue;
                 if ((int) ($activity['eligibleAmountMinor'] ?? $activity['amountMinor'] ?? 0) < $policy['minAmountMinor']) continue;
@@ -104,6 +110,55 @@ final class ReferralStore
             }
             return $paid;
         });
+    }
+
+    /** Ask to release a blocked referral; another person approves. Port of ReferralStore.requestRelease. */
+    public function requestRelease(string $id, string $by, string $reason, string $now): array
+    {
+        return $this->engine->tx(function () use ($id, $by, $reason, $now) {
+            $r = $this->get($id);
+            if (!$r) return ['ok' => false, 'refusal' => 'unknown_referral'];
+            if ($r['state'] !== 'blocked') return ['ok' => false, 'refusal' => 'not_blocked'];
+            $policy = $this->policy($r['programId']);
+            if (!$policy) return ['ok' => false, 'refusal' => 'referrals_off'];
+            $check = Referrals::releaseCheck($r['flags'], $policy);
+            if ($check !== 'ok') return ['ok' => false, 'refusal' => $check];
+            if ($r['releaseApprovalId']) {
+                $prior = $this->engine->approval($r['releaseApprovalId']);
+                if ($prior && $prior['state'] === 'pending') return ['ok' => true, 'approval' => $prior, 'replayed' => true];
+            }
+            if (mb_strlen(trim($reason)) < 3) throw new EngagementError('reason_required', 'say why the referral should count');
+            $approval = Approvals::request(['id' => Units::uuid(), 'subject' => 'referral_release', 'accountId' => $r['referrerAccountId'], 'amount' => max(1, (int) $policy['referrerAward'] + (int) $policy['refereeAward']),
+                'reason' => mb_substr("Release referral {$r['code']} (" . implode(', ', $r['flags']) . '): ' . trim($reason), 0, 300), 'requestedBy' => $by, 'now' => $now, 'settings' => $this->engine->config($r['programId'])['approvals']]);
+            $this->engine->saveApproval($approval);
+            Db::exec('UPDATE eng_referrals SET release_approval_id = ?, release_reason = ? WHERE id = ?', [$approval['id'], mb_substr(trim($reason), 0, 300), $id]);
+            return ['ok' => true, 'approval' => $approval, 'replayed' => false];
+        });
+    }
+
+    private function settleRelease(array $req, string $now): void
+    {
+        $row = Db::one("SELECT * FROM eng_referrals WHERE release_approval_id = ? AND state = 'blocked'", [$req['id']]);
+        if (!$row || $req['state'] !== 'approved') return;
+        $r = self::toRow($row);
+        Db::exec("UPDATE eng_referrals SET state = 'joined', flags = ?, released_by = ?, released_at = ? WHERE id = ?", [Units::json([...$r['flags'], 'released']), $req['decidedBy'], $now, $r['id']]);
+        $policy = $this->policy($r['programId']);
+        if (!$policy) return;
+        $acts = Db::all("SELECT v.source, v.activity_id, v.kind, v.amount_minor, v.eligible_minor, v.refunded_minor, v.at FROM eng_activities v JOIN eng_accounts a ON a.id = v.account_id
+            WHERE a.subject_type = 'contact' AND a.subject_id = ? AND a.program_id = ? AND v.reversed_at IS NULL AND v.at >= ? ORDER BY v.at", [$r['refereeContactId'], $r['programId'], $r['issuedAt']]);
+        foreach ($acts as $v) {
+            if ($r['lapsesAt'] && Units::ms((string) $v['at']) >= Units::ms($r['lapsesAt'])) break;
+            $eligible = ($v['eligible_minor'] === null ? (int) ($v['amount_minor'] ?? 0) : (int) $v['eligible_minor']) - (int) ($v['refunded_minor'] ?? 0);
+            if ($v['kind'] !== $policy['qualifyingKind'] || $eligible < $policy['minAmountMinor']) continue;
+            $this->onActivity($r['refereeContactId'], ['id' => (string) $v['activity_id'], 'source' => (string) $v['source'], 'kind' => (string) $v['kind'], 'eligibleAmountMinor' => $eligible, 'at' => (string) $v['at']], $now);
+            break;
+        }
+    }
+
+    public function cancel(string $id, string $by, string $reason, string $now): bool
+    {
+        if (mb_strlen(trim($reason)) < 3) throw new EngagementError('reason_required', 'say why');
+        return Db::exec("UPDATE eng_referrals SET state = 'cancelled', cancelled_by = ?, cancelled_at = ?, cancel_reason = ? WHERE id = ? AND tenant_id = ? AND state IN ('joined','blocked')", [$by, $now, mb_substr(trim($reason), 0, 300), $id, $this->tenant()]) === 1;
     }
 
     public function onReversed(string $source, string $activityId, string $now, string $actor): int

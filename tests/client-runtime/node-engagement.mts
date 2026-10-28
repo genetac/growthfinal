@@ -499,6 +499,36 @@ ok('tiers and referrals: owner-only settings in euros; tier shown with what is m
   ok('tier benefits: three switches, owner only; thank-you on reaching a tier; boost on later orders; tier-only reward locked and refused; override with approval, ended early');
 }
 
+// ---- referral release and cancel (Phase 7) ---------------------------------------------------------------------------
+{
+  const refBefore = await rt.referralSettings();
+  await rt.saveReferralSettings({ enabled: true, referrerAward: 30, refereeAward: 10, minEuro: 5, lapseDays: 60, releasable: ['same_email'] }, 'owner', 'owner');
+  user('u61', 'jonaitis@example.lt', 'Jonas'); user('u62', 'Jonaitis+ona@example.lt', 'Ona');
+  await loyalty.enrolMember('u61', { consent: true, adultConfirmed: true });
+  const code = (await loyalty.memberView('u61')).referral!.code;
+  const j = await loyalty.enrolMember('u62', { consent: true, adultConfirmed: true, referralCode: code });
+  assert.equal(j.referral?.state, 'blocked');
+  order('rr1', { userId: 'u62', customerName: 'Ona', email: 'jonaitis+ona@example.lt', total: 12.5, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 2]), createdAt: Date.now(), paidAt: Date.now() });
+  await loyalty.awardForOrder(await o('rr1'));
+  const p0 = (await loyalty.memberView('u61')).profile!.points;
+  const { engine, referrals } = await runtime();
+  const row = referrals.list(500).find((x) => x.code === code && x.state === 'blocked')!;
+  const rq = referrals.requestRelease(row.id, { by: 'staff1', reason: 'Married couple', now: new Date().toISOString() });
+  assert.ok(rq.ok);
+  if (!rq.ok) throw new Error('unreachable');
+  assert.equal(engine.decideRequest(rq.approval.id, { by: 'staff1', approve: true, now: new Date().toISOString(), role: 'staff' }).ok, false);
+  assert.ok(engine.decideRequest(rq.approval.id, { by: 'owner', approve: true, now: new Date().toISOString(), role: 'owner' }).ok);
+  assert.equal(referrals.get(row.id)?.state, 'rewarded');
+  assert.equal((await loyalty.memberView('u61')).profile!.points - p0, 30);
+  const self = await loyalty.enrolMember('u61', { consent: true, adultConfirmed: true, referralCode: code });
+  assert.equal(self.referral?.state, 'blocked');
+  const selfRow = referrals.list(500).find((x) => x.flags.includes('self_referral') && x.code === code)!;
+  assert.deepEqual(referrals.requestRelease(selfRow.id, { by: 'owner', reason: 'please', now: new Date().toISOString() }), { ok: false, refusal: 'never_releasable' });
+  assert.equal(referrals.cancel(selfRow.id, { by: 'staff1', reason: 'Own code', now: new Date().toISOString() }), true);
+  await rt.saveReferralSettings(refBefore, 'owner', 'owner');
+  ok('referral release: released by another person and paid for an order made while blocked; self-referral never; unpaid ones cancelled with a reason');
+}
+
 // ---- erasure and retention -------------------------------------------------------------------------------------------
 const erased = await eraseMember('u4', 'member:u4');
 assert.equal(erased.forfeited, 36);

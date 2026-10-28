@@ -51,9 +51,9 @@ export const engagementUnits: EngagementUnit[] = [
   },
   {
     id: 'VALUE-REFER-4', module: { catalogue: 'loyalty', backbone: 'loyalty' }, title: 'Referrals',
-    scope: ['Referral codes', 'A fraud check on shared e-mail or phone', 'A reward to one or both sides after a qualifying activity'], excludes: ['Payments for referrals in money'],
+    scope: ['Referral codes', 'A fraud check on shared e-mail or phone', 'A reward to one or both sides after a qualifying activity', 'Release of a block with approval; cancellation'], excludes: ['Payments for referrals in money'],
     dependsOn: ['VALUE-CORE-1'], status: 'built',
-    state: 'Built in the Node and PHP kits: one code per member, entered by the new customer when joining; blocked for self-referral, shared e-mail or phone and existing customers; both sides paid once after the first qualifying order and taken back if it is refunded. Blocked referrals cannot be released by staff yet. Not deployed to any client.',
+    state: 'Built in the Node and PHP kits: one code per member, entered by the new customer when joining; blocked for self-referral, shared e-mail or phone and existing customers; both sides paid once after the first qualifying order and taken back if it is refunded. Staff can ask to release a block the owner allows (never a self-referral); another person approves, and an order made while it was blocked then counts. Unpaid referrals can be cancelled with a reason. Not deployed to any client.',
     acceptance: ['A person cannot refer themselves', 'Each side is paid once', 'A refunded first order takes both payouts back'],
   },
   {

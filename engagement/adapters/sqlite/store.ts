@@ -53,6 +53,14 @@ export class SqliteEngagement {
     if (old && String(old.sql).includes("'issued'") && num((this.db.prepare('SELECT COUNT(*) AS c FROM eng_referrals').get() as Row).c) === 0) {
       this.db.exec('DROP INDEX IF EXISTS eng_referrals_one_referee; DROP TABLE eng_referrals;');
     }
+    // 0.7: eng_referrals gains release and cancel columns and the 'cancelled' state (a CHECK cannot be altered: rebuild, keeping rows).
+    const ref = this.db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'eng_referrals'").get() as Row | undefined;
+    if (ref && !String(ref.sql).includes("'cancelled'") && String(ref.sql).includes('referee_contact_id TEXT NOT NULL')) {
+      this.db.exec(`ALTER TABLE eng_referrals RENAME TO eng_referrals_v06; DROP INDEX IF EXISTS eng_referrals_code; DROP INDEX IF EXISTS eng_referrals_open;`);
+      this.db.exec(schemaSql());
+      this.db.exec(`INSERT INTO eng_referrals (id, tenant_id, program_id, code, referrer_account_id, referrer_contact_id, referee_contact_id, state, flags, issued_at, lapses_at, qualified_by, rewarded_at)
+        SELECT id, tenant_id, program_id, code, referrer_account_id, referrer_contact_id, referee_contact_id, state, flags, issued_at, lapses_at, qualified_by, rewarded_at FROM eng_referrals_v06; DROP TABLE eng_referrals_v06;`);
+    }
     this.db.exec(schemaSql());
     // 0.4: refunded_minor on eng_activities (files created by 0.3 lack it).
     const cols = (this.db.prepare('PRAGMA table_info(eng_activities)').all() as Row[]).map((c) => String(c.name));

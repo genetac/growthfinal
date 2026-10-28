@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "referral-release",
+  "status": "completed",
+  "completedAt": "2026-10-28T18:11:08.664Z",
+  "sourceBaseCommit": "af990e6b2d7a133bcafd296126f0f41a4a2f08ea",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/referral-release/behavior.test.mjs tests/pairs/referral-release/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "3ab3366719cb01a05e47c52d4518b381934df8fefba4b1e4d3398c33ccac187e",
+  "testFiles": [
+    {
+      "path": "tests/pairs/referral-release/behavior.test.mjs",
+      "sha256": "86239f259b69ca33962ae74c2763928b0bb5c20805e42f7c211712f0e9e8e402"
+    },
+    {
+      "path": "tests/pairs/referral-release/boundaries.test.mjs",
+      "sha256": "5bc254f948c42e850f625c80cf0c33a3a04011ede153530a5875b115eabb7be7"
+    }
+  ]
+}

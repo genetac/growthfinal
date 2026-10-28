@@ -4,8 +4,8 @@
 import type { Id, Iso } from './types.ts';
 import type { ActivityKind } from './rules.ts';
 
-/** reversed: the qualifying activity was refunded and both payouts were taken back. */
-export type ReferralState = 'issued' | 'joined' | 'qualified' | 'rewarded' | 'blocked' | 'lapsed' | 'reversed';
+/** reversed: the qualifying activity was refunded and both payouts were taken back. cancelled: staff stopped an unpaid referral. */
+export type ReferralState = 'issued' | 'joined' | 'qualified' | 'rewarded' | 'blocked' | 'lapsed' | 'reversed' | 'cancelled';
 
 export interface Referral {
   id: Id;
@@ -27,6 +27,18 @@ export interface ReferralPolicy {
   referrerAward: number;
   refereeAward: number;
   lapseDays: number | null;
+  /** Fraud flags a blocked referral may be released from, after approval. Self-referral can never be released. Absent = none. */
+  releasable?: string[];
+}
+
+/** Flags staff may ever release; self-referral and a person referred twice never qualify. */
+export const RELEASABLE_FLAGS = ['same_email', 'same_phone', 'same_household', 'existing_customer'] as const;
+
+/** Can this blocked referral be released under the policy? */
+export function releaseCheck(flags: string[], policy: Pick<ReferralPolicy, 'releasable'>): 'ok' | 'never_releasable' | 'not_allowed_by_policy' {
+  if (flags.includes('self_referral') || flags.includes('already_referred')) return 'never_releasable';
+  const allowed = new Set((policy.releasable ?? []).filter((f) => (RELEASABLE_FLAGS as readonly string[]).includes(f)));
+  return flags.every((f) => allowed.has(f)) ? 'ok' : 'not_allowed_by_policy';
 }
 
 export interface Person { contactId: Id; email?: string | null; phone?: string | null; householdKey?: string | null }

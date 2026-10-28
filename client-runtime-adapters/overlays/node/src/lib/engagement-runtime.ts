@@ -202,12 +202,14 @@ export async function saveTierSettings(input: Partial<TierSettings>, by: string,
   return next;
 }
 
-export interface ReferralSettings { enabled: boolean; referrerAward: number; refereeAward: number; minEuro: number; lapseDays: number | null; setBy: string | null; setAt: string | null }
-const REFERRAL_DEFAULTS: ReferralSettings = { enabled: false, referrerAward: 50, refereeAward: 20, minEuro: 10, lapseDays: 60, setBy: null, setAt: null };
+export type ReleasableFlag = "same_email" | "same_phone" | "same_household" | "existing_customer";
+/** releasable: blocks staff may release after approval (self-referral never). */
+export interface ReferralSettings { enabled: boolean; referrerAward: number; refereeAward: number; minEuro: number; lapseDays: number | null; releasable: ReleasableFlag[]; setBy: string | null; setAt: string | null }
+const REFERRAL_DEFAULTS: ReferralSettings = { enabled: false, referrerAward: 50, refereeAward: 20, minEuro: 10, lapseDays: 60, releasable: ["same_email", "same_phone", "same_household"], setBy: null, setAt: null };
 export async function referralSettings(): Promise<ReferralSettings> {
   return { ...REFERRAL_DEFAULTS, ...((await getSetting<Partial<ReferralSettings>>("engagement:referral")) || {}) };
 }
-export const referralPolicyFrom = (s: ReferralSettings): ReferralPolicy => ({ qualifyingKind: "purchase", minAmountMinor: Math.round(s.minEuro * 100), referrerAward: s.referrerAward, refereeAward: s.refereeAward, lapseDays: s.lapseDays });
+export const referralPolicyFrom = (s: ReferralSettings): ReferralPolicy => ({ qualifyingKind: "purchase", minAmountMinor: Math.round(s.minEuro * 100), referrerAward: s.referrerAward, refereeAward: s.refereeAward, lapseDays: s.lapseDays, releasable: [...(s.releasable ?? REFERRAL_DEFAULTS.releasable)] });
 export function referralSettingsProblems(s: ReferralSettings): string[] {
   const out: string[] = [];
   for (const [v, label] of [[s.referrerAward, "Kviečiančiojo"], [s.refereeAward, "Pakviestojo"]] as const) if (!Number.isInteger(v) || v < 0 || v > 100_000) out.push(`${label} taškai turi būti sveikas skaičius 0–100000.`);
@@ -224,6 +226,7 @@ export async function saveReferralSettings(input: Partial<ReferralSettings>, by:
     enabled: typeof input.enabled === "boolean" ? input.enabled : cur.enabled,
     referrerAward: n(input.referrerAward, cur.referrerAward), refereeAward: n(input.refereeAward, cur.refereeAward), minEuro: n(input.minEuro, cur.minEuro),
     lapseDays: input.lapseDays === undefined ? cur.lapseDays : input.lapseDays === null ? null : Number(input.lapseDays),
+    releasable: Array.isArray(input.releasable) ? [...new Set(input.releasable.filter((f): f is ReleasableFlag => ["same_email", "same_phone", "same_household", "existing_customer"].includes(String(f))))] : cur.releasable ?? REFERRAL_DEFAULTS.releasable,
     setBy: by, setAt: new Date().toISOString(),
   };
   const bad = referralSettingsProblems(next);
@@ -254,7 +257,7 @@ export async function importedSuggestions(): Promise<{ tiers: Omit<TierSettings,
   const back: Record<Ladder["basis"], TierBasis> = { spend_minor: "spend", visits: "visits", value_earned: "points" };
   const tiers = l && l.tiers.length ? { enabled: true, basis: back[l.basis], windowDays: l.windowDays, downgrade: l.downgrade, periodMonths: l.periodMonths, tiers: [...l.tiers].sort((a, b) => a.rank - b.rank).slice(0, KIT_MAX_TIERS).map((t) => ({ name: t.name, threshold: l.basis === "spend_minor" ? t.threshold / 100 : t.threshold, ...(t.boostPct ? { boostPct: t.boostPct } : {}), ...(t.thankYou ? { thankYou: t.thankYou } : {}) })), benefits: { boost: l.benefits?.boost === true, tierRewards: l.benefits?.tierRewards === true, thankYou: l.benefits?.thankYou === true } } : null;
   const r = p?.referral;
-  const referral = r ? { enabled: true, referrerAward: r.referrerAward, refereeAward: r.refereeAward, minEuro: r.minAmountMinor / 100, lapseDays: r.lapseDays } : null;
+  const referral = r ? { enabled: true, referrerAward: r.referrerAward, refereeAward: r.refereeAward, minEuro: r.minAmountMinor / 100, lapseDays: r.lapseDays, releasable: (r.releasable ?? REFERRAL_DEFAULTS.releasable) as ReleasableFlag[] } : null;
   return { tiers, referral };
 }
 

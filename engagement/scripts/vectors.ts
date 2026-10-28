@@ -6,7 +6,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
-  coverageFor, coverageMatrix, COVERAGE_VERSION, awardToTakeBack, refundedEligible,
+  coverageFor, coverageMatrix, COVERAGE_VERSION, releaseCheck, awardToTakeBack, refundedEligible,
   currentPeriodEnd, evaluateTier, validateLadder, effectiveTier, boostFor, thankYousFor, checkRedeem, fraudSignals, normEmail, normPhone, normCode, qualify, payoutKeys,
   CAMPAIGN_AUDIENCES, approveCampaign, b64url, batchSize, campaignAudience, emailHash, isSuppressed, unsubscribeKey, unsubscribeToken, validateCampaign,
   MemoryStore, backfillContacts, blueprintFor, currentConsent, decide, evaluate, matchContact, mergeConsent, normalizeEmail, normalizePhone, segmentOf, requestApproval, requirementFor, retentionPlan, validateProgram, BUSINESS_TYPES,
@@ -310,7 +310,7 @@ const file = new URL('../vectors/ledger-v1.json', import.meta.url);
 const policyFile = new URL('../vectors/policy-v1.json', import.meta.url);
 const mode = process.argv[2] ?? 'check';
 const now = JSON.stringify({ version: 1, scenarios: run() }, null, 2) + '\n';
-const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals(), coverage: runCoverage(), refunds: runRefunds(), tierBenefits: runTierBenefits() }, null, 2) + '\n';
+const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals(), coverage: runCoverage(), refunds: runRefunds(), tierBenefits: runTierBenefits(), releases: [[], ['self_referral'], ['already_referred'], ['same_email'], ['same_phone'], ['same_email', 'existing_customer'], ['same_household'], ['weird']].flatMap((flags) => [undefined, [], ['same_email'], ['same_email', 'same_phone', 'existing_customer', 'same_household', 'weird']].map((releasable) => ({ flags, releasable: releasable ?? null, result: releaseCheck(flags, { releasable }) }))) }, null, 2) + '\n';
 if (mode === 'write') { writeFileSync(file, now); writeFileSync(policyFile, policyNow); console.log('vectors written'); }
 else if (readFileSync(file, 'utf8') !== now) { console.error('engine output differs from vectors/ledger-v1.json'); process.exit(1); }
 else if (readFileSync(policyFile, 'utf8') !== policyNow) { console.error('engine output differs from vectors/policy-v1.json'); process.exit(1); }
