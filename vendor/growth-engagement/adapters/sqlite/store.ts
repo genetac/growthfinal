@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { SCHEMA_SQL } from './schema-sql.ts';
 import {
   EngagementError, accountEvent, checkRedeem, move, voucherCode, adjustmentKey, decide as decideApproval, decideCommand, eventsFor, evaluate, liabilityReport, lookupsFor, openAccount,
-  pseudonymToken, requestApproval, requirementFor, retentionPlan, validateRewardSeed,
+  pseudonymToken, requestApproval, requirementFor, retentionPlan, validateProgram, validateRewardSeed,
   type Account, type Activity, type ApprovalRequest, type ApprovalRole, type ApprovalSettings, type ApprovalSubject, type Command, type Decision,
   type DecisionRefusal, type EarnRule, type Redemption, type RedeemRefusal, type Refusal, type Reward, type Entry, type Hold, type LiabilityReport, type Lot, type ProgramConfig, type ProgramPolicy,
 } from '../../packages/engagement-core/src/index.ts';
@@ -81,6 +81,65 @@ export class SqliteEngagement {
   addProgram(id: string, config: { key: string; status: string } & Record<string, unknown>, now: string) {
     this.db.prepare('INSERT INTO eng_programs (id, tenant_id, key, config, status, created_at) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING')
       .run(id, this.tenant, config.key, JSON.stringify(config), config.status, now);
+  }
+
+  /** Replace a program's configuration. It is validated first; the change applies to future activity only. */
+  updateProgram(id: string, config: ProgramConfig, now: string) {
+    const bad = validateProgram(config);
+    if (bad.length) throw new EngagementError('invalid_program', bad.join('; '));
+    const res = this.db.prepare('UPDATE eng_programs SET config = ?, status = ? WHERE id = ? AND tenant_id = ? AND config <> ?').run(JSON.stringify(config), config.status, id, this.tenant, JSON.stringify(config));
+    if (Number(res.changes) > 0) this.setMeta(`program-updated:${id}`, now, now);
+  }
+
+  getMeta(key: string): string | null {
+    const r = this.db.prepare('SELECT value FROM eng_meta WHERE key = ?').get(`${this.tenant}:${key}`) as Row | undefined;
+    return r ? String(r.value) : null;
+  }
+
+  setMeta(key: string, value: string, now: string) {
+    this.db.prepare('INSERT INTO eng_meta (key, value, updated_at) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at').run(`${this.tenant}:${key}`, value, now);
+  }
+
+  /** Raise something a person must look at. The same kind and ref is raised once. */
+  attention(kind: string, ref: string, detail: Record<string, string | number | null>, now: string) {
+    this.db.prepare("INSERT INTO eng_attention (id, tenant_id, kind, ref, detail, state, created_at) VALUES (?,?,?,?,?,'open',?) ON CONFLICT(tenant_id, kind, ref) DO NOTHING")
+      .run(randomUUID(), this.tenant, kind, ref, JSON.stringify(detail), now);
+  }
+
+  openAttention(): { id: string; kind: string; ref: string; detail: Record<string, unknown>; createdAt: string }[] {
+    return (this.db.prepare("SELECT * FROM eng_attention WHERE tenant_id = ? AND state = 'open' ORDER BY created_at, id").all(this.tenant) as Row[])
+      .map((r) => ({ id: String(r.id), kind: String(r.kind), ref: String(r.ref), detail: JSON.parse(String(r.detail)), createdAt: String(r.created_at) }));
+  }
+
+  resolveAttention(id: string, by: string, resolution: string, now: string): boolean {
+    return Number(this.db.prepare("UPDATE eng_attention SET state = 'resolved', resolved_at = ?, resolved_by = ?, resolution = ? WHERE id = ? AND tenant_id = ? AND state = 'open'").run(now, by, resolution.slice(0, 300), id, this.tenant).changes) === 1;
+  }
+
+  /** Accounts a subject (contact) holds, one per program. */
+  accountsOfSubject(subjectId: string): (Account & { programKey: string })[] {
+    return (this.db.prepare("SELECT a.*, p.key AS program_key FROM eng_accounts a JOIN eng_programs p ON p.id = a.program_id WHERE a.subject_type = 'contact' AND a.subject_id = ? AND a.tenant_id = ?").all(subjectId, this.tenant) as Row[])
+      .map((r) => ({ ...toAccount(r), programKey: String(r.program_key) }));
+  }
+
+  /**
+   * Take back what an activity earned (a cancelled or refunded order). Each earn entry for
+   * the source is undone once. Whatever could not be recovered is raised for a person.
+   */
+  reverseSource(sourceType: string, sourceId: string, now: string, actor: string): { reversed: number; unrecovered: number; accounts: number } {
+    return this.tx(() => {
+      const earns = this.db.prepare("SELECT id, account_id, key FROM eng_entries WHERE source_type = ? AND source_id = ? AND kind = 'earn' AND tenant_id = ?").all(sourceType, sourceId, this.tenant) as Row[];
+      let reversed = 0, unrecovered = 0;
+      const accounts = new Set<string>();
+      for (const e of earns) {
+        const d = this.runInside(String(e.account_id), { type: 'undo', key: `refund:${String(e.key)}`, targetId: String(e.id), note: `reversed: ${sourceType} ${sourceId}`, actor }, now);
+        if (d.outcome === 'applied') { reversed += Math.abs(d.entries[0]?.delta ?? 0); accounts.add(String(e.account_id)); }
+        if (d.unrecovered > 0) {
+          unrecovered += d.unrecovered;
+          this.attention('unrecovered_refund', `${sourceType}:${sourceId}:${String(e.account_id)}`, { account: String(e.account_id), order: sourceId, unrecovered: d.unrecovered }, now);
+        }
+      }
+      return { reversed, unrecovered, accounts: accounts.size };
+    });
   }
 
   config(programId: string): ProgramConfig {
@@ -232,6 +291,17 @@ export class SqliteEngagement {
       }
       return { ok: true as const, approval: r.request, decision };
     });
+  }
+
+  pendingApprovals(): ApprovalRequest[] {
+    return (this.db.prepare("SELECT * FROM eng_approvals WHERE tenant_id = ? AND state = 'pending' ORDER BY requested_at, id").all(this.tenant) as Row[]).map((r) => this.toApproval(r));
+  }
+
+  /** Vouchers still open (set aside or waiting for approval), newest first, with the reward's name. */
+  openRedemptions(): (Redemption & { rewardName: string; approvalId: string | null })[] {
+    return (this.db.prepare(`SELECT r.*, w.name AS reward_name FROM eng_redemptions r JOIN eng_rewards w ON w.id = r.reward_id
+      WHERE r.tenant_id = ? AND r.state IN ('held','awaiting_approval') ORDER BY r.at DESC, r.rowid DESC`).all(this.tenant) as Row[])
+      .map((r) => ({ ...this.toRedemption(r), rewardName: String(r.reward_name) }));
   }
 
   /** Solo-mode approvals decided by the requester in the period: the operator's weekly digest. */

@@ -1,9 +1,32 @@
 #!/usr/bin/env python3
 """Apply tracked integrity overlays to the pinned sanitized rc.15 kits.
 Never replaces the original import or rewrites its source provenance."""
-import hashlib,json,pathlib,zipfile,re
+import hashlib,json,pathlib,zipfile,re,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def digest(raw):return hashlib.sha256(raw).hexdigest()
+# --- Customer value engine (vendor/growth-engagement) -------------------------------------
+ENGINE_DIR=ROOT/'vendor/growth-engagement'
+ENGINE_LOCK=ROOT/'vendor/growth-engagement.lock.json'
+ENGINE_NODE_FILES=['packages/engagement-core/src/*.ts','adapters/sqlite/store.ts','adapters/sqlite/contacts.ts','adapters/sqlite/legacy-migration.ts','adapters/sqlite/schema-sql.ts']
+ENGINE_PHP_SCHEMA='adapters/sqlite/schema.sql'
+def _specifiers(source):
+ """Relative imports lose their .ts extension: the kit's TypeScript and bundler do not use it."""
+ return re.sub(r"((?:from|import)\s*\(?\s*['\"])(\.{1,2}/[^'\"]+?)\.ts(['\"])",r"\1\2\3",source)
+def engine_lock():
+ return json.loads(ENGINE_LOCK.read_text())
+def engine_node_files():
+ """{kit path: bytes} for the engine copy inside the Node kit, pinned by the lock file."""
+ lock=engine_lock();out={}
+ for pattern in ENGINE_NODE_FILES:
+  for path in sorted(ENGINE_DIR.glob(pattern)):
+   rel=path.relative_to(ENGINE_DIR).as_posix()
+   assert rel in lock['files'] and digest(path.read_bytes())==lock['files'][rel],'vendored engine differs from its lock: '+rel
+   header='/* eslint-disable */\n// Copied from growth-engagement %s (%s) by scripts/upgrade-client-kits.py. Do not edit here.\n'%(lock['version'],lock['sourceCommit'] or 'bootstrap import')
+   out['src/lib/engagement/'+rel]=(header+_specifiers(path.read_text())).encode()
+ return out
+def engine_provenance():
+ lock=engine_lock()
+ return {'package':lock['package'],'version':lock['version'],'sourceCommit':lock['sourceCommit'],'origin':lock['origin']}
 def build():
  registry_path=ROOT/'public/client-kits/registry.json';registry=json.loads(registry_path.read_text())
  for row in registry['packages']:
@@ -34,4 +57,10 @@ def build():
     item=zipfile.ZipInfo(name,(2026,10,24,0,0,0));item.compress_type=zipfile.ZIP_DEFLATED;item.external_attr=(0o100755 if name.endswith('.sh') else 0o100644)<<16;z.writestr(item,content)
   row.update(manifest,file=output.name,sha256=digest(output.read_bytes()),bytes=output.stat().st_size,entries=len(files))
  registry_path.write_text(json.dumps(registry,indent=2)+'\n');print(json.dumps({'status':'BUILT','adapterVersion':3,'packages':[x['file'] for x in registry['packages']]}))
-if __name__=='__main__':build()
+if __name__=='__main__':
+ if len(sys.argv)>2 and sys.argv[1]=='--emit-engine':
+  target=pathlib.Path(sys.argv[2])
+  for name,content in engine_node_files().items():
+   dest=target/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(content)
+  print(json.dumps(engine_provenance()))
+ else:build()

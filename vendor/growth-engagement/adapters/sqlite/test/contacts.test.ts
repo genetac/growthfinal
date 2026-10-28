@@ -169,3 +169,22 @@ test('a pseudonymized contact link: the erased person cannot be found again by i
   const row = engine.db.prepare('SELECT subject_id FROM eng_accounts WHERE id = ?').get(a.id) as any;
   assert.match(row.subject_id, /^erased:/);
 });
+
+test('erasing a contact writes off its accounts, withdraws consent and strips the identifiers', () => {
+  const { engine, contacts } = fresh();
+  const c = person(contacts, 'Ana Example', 'ana@x.lt', '861111111');
+  const a = fund(engine, contacts, c.id, 60);
+  contacts.recordConsent(c.id, 'push', 'granted', { version: 'v1', source: 'member-page', at: NOW });
+  const r = contacts.erase(c.id, { now: at(1), actor: 'member' });
+  assert.deepEqual(r, { forfeited: 60, accounts: 1 });
+  const after = contacts.get(c.id)!;
+  assert.deepEqual([after.name, after.emailNorm, after.phoneNorm, after.userId, after.pseudonymized], ['', null, null, null, true]);
+  assert.equal(contacts.canContact(c.id, 'push'), false);
+  assert.equal(contacts.canContact(c.id, 'loyalty'), false);
+  assert.ok(contacts.consents(c.id).length >= 4, 'history of consent is kept');
+  ok(engine, a.id);
+  // the same e-mail can start again as a new contact
+  const again = person(contacts, 'Ana Example', 'ana@x.lt', null);
+  assert.notEqual(again.id, c.id);
+  assert.deepEqual(contacts.erase(c.id, { now: at(2), actor: 'member' }), { forfeited: 0, accounts: 0 }, 'a second erasure finds nothing left to erase');
+});

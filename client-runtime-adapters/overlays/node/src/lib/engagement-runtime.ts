@@ -1,0 +1,243 @@
+/**
+ * Customer value engine inside the client kit.
+ *
+ * The decision engine and its SQLite store are copied into src/lib/engagement by the
+ * kit builder (pinned by commit, listed in SOURCE-CHECKSUMS.json). They keep their
+ * tables in db/engagement.db, a separate file from the Prisma database, so Prisma
+ * tooling can never drop them. Orders and users stay in Prisma; contacts, accounts,
+ * the ledger and consent live here.
+ */
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import { db } from "./db";
+import { getSetting, setSetting } from "./settings";
+import { SqliteEngagement } from "./engagement/adapters/sqlite/store";
+import { ContactStore } from "./engagement/adapters/sqlite/contacts";
+import { migrateLegacyLoyalty, type MigrationReport } from "./engagement/adapters/sqlite/legacy-migration";
+import {
+  approvalsFromEuro, blueprintFor, rateFromDecimal, validateProgram,
+  type Activity, type ProgramConfig,
+} from "./engagement/packages/engagement-core/src/index";
+
+export const POINTS_PROGRAM = "prog-points";
+export const STAMPS_PROGRAM = "prog-stamps";
+/** How long an unused voucher keeps its value set aside before it returns to the member. */
+export const VOUCHER_MINUTES = Number(process.env.ENGAGEMENT_VOUCHER_MINUTES) > 0 ? Number(process.env.ENGAGEMENT_VOUCHER_MINUTES) : 30 * 24 * 60;
+export const TERMS_VERSION = "terms-1";
+const CODE_PREFIX = "ALMA";
+
+type Sqlite = ConstructorParameters<typeof SqliteEngagement>[0];
+
+function openSqlite(file: string, readOnly = false): Sqlite {
+  // node:sqlite has no bundler-visible import: read it from the running Node.
+  const mod = (process as unknown as { getBuiltinModule(id: string): { DatabaseSync: new (f: string, o?: object) => Sqlite & { exec(sql: string): void } } }).getBuiltinModule("node:sqlite");
+  const handle = new mod.DatabaseSync(file, readOnly ? { readOnly: true } : {});
+  if (!readOnly) handle.exec("PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;");
+  return handle;
+}
+
+export function dataDir(): string {
+  if (process.env.CLIENT_DATA_DIR) return path.resolve(process.env.CLIENT_DATA_DIR);
+  const url = process.env.DATABASE_URL || "";
+  if (url.startsWith("file:")) return path.dirname(path.resolve(url.slice(5)));
+  return path.resolve(process.cwd(), "db");
+}
+export const legacyDbFile = () => path.join(dataDir(), "custom.db");
+export const engagementDbFile = () => process.env.ENGAGEMENT_DB || path.join(dataDir(), "engagement.db");
+
+export interface LoyaltySettings { enabled: boolean; pointsPerEuro: number; stampGoal: number; welcomeBonus: number }
+const LOYALTY_DEFAULTS: LoyaltySettings = { enabled: false, pointsPerEuro: 1, stampGoal: 8, welcomeBonus: 0 };
+export async function loyaltySettings(): Promise<LoyaltySettings> {
+  return { ...LOYALTY_DEFAULTS, ...((await getSetting<Partial<LoyaltySettings>>("loyalty")) || {}) };
+}
+
+/** Programs as the owner configured them: a signed imported blueprint if there is one, otherwise the loyalty settings. */
+export async function desiredPrograms(): Promise<{ points: ProgramConfig; stamps: ProgramConfig }> {
+  const imported = await getSetting<{ programs?: ProgramConfig[] }>("engagement:config");
+  const find = (key: string) => imported?.programs?.find((p) => p.key === key);
+  const cfg = await loyaltySettings();
+  const bp = blueprintFor("restaurant", { mode: "solo" });
+  const points = structuredClone(find("points") ?? bp.programs[0]);
+  const stamps = structuredClone(find("stamps") ?? bp.programs[1]);
+  if (!find("points")) {
+    const r = rateFromDecimal(cfg.pointsPerEuro);
+    points.rules = cfg.pointsPerEuro > 0 ? [{ id: "purchase-spend", version: 1, status: "active", kind: "purchase", when: [], award: { type: "rate", amount: r.points, perMinor: r.perMinor }, maxPerActivity: 100_000 }] : [];
+    points.approvals = approvalsFromEuro(points, { mode: points.approvals.mode });
+    points.enrolment.termsVersion = TERMS_VERSION;
+  }
+  if (!find("stamps")) {
+    stamps.rewards = [{ key: "full-card", name: "Full stamp card", cost: Math.max(1, cfg.stampGoal), stock: null, perMemberLimit: null, fulfilment: "counter", approvalAbove: null }];
+    stamps.approvals = approvalsFromEuro(stamps, { mode: stamps.approvals.mode });
+    stamps.enrolment.termsVersion = TERMS_VERSION;
+  }
+  return { points, stamps };
+}
+
+/** regularCount / atRiskDays / lapsedDays: from the imported blueprint when there is one, otherwise the restaurant defaults. */
+export async function segmentThresholds() {
+  const imported = await getSetting<{ segments?: { regularCount: number; atRiskDays: number; lapsedDays: number } }>("engagement:config");
+  return imported?.segments ?? blueprintFor("restaurant").segments;
+}
+
+type Runtime = { engine: SqliteEngagement; contacts: ContactStore; ready: Promise<void> };
+const g = globalThis as unknown as { __engagement?: Runtime };
+
+/** The open store, before first-boot work has finished. Only the boot itself may use this. */
+function open(): Runtime {
+  if (!g.__engagement) {
+    const engine = new SqliteEngagement(openSqlite(engagementDbFile()), process.env.GROWTH_OS_BUSINESS_ID || "kit");
+    engine.migrate();
+    const contacts = new ContactStore(engine);
+    g.__engagement = { engine, contacts, ready: Promise.resolve() };
+    g.__engagement.ready = syncPrograms(engine).then(() => bootMigration(engine, contacts));
+  }
+  return g.__engagement;
+}
+
+export async function runtime(): Promise<Runtime> {
+  const r = open();
+  await r.ready;
+  return r;
+}
+
+/** For tests: forget the open database so a new file can be used. */
+export function resetRuntime() { delete g.__engagement; }
+
+async function syncPrograms(engine: SqliteEngagement) {
+  const now = new Date().toISOString();
+  const want = await desiredPrograms();
+  for (const [id, cfg] of [[POINTS_PROGRAM, want.points], [STAMPS_PROGRAM, want.stamps]] as const) {
+    const bad = validateProgram(cfg);
+    if (bad.length) throw new Error(`Lojalumo programos nustatymai netinkami: ${bad.join("; ")}`);
+    try { engine.config(id); engine.updateProgram(id, cfg, now); } catch { engine.addProgram(id, cfg as never, now); }
+  }
+}
+
+/** Re-read the owner's settings after they change (loyalty admin PUT, imported blueprint). */
+export async function refreshPrograms() { const { engine } = await runtime(); await syncPrograms(engine); }
+
+// --------------------------------------------------------------------------------------
+// First boot: contacts from users and orders, then the old loyalty tables onto the ledger.
+
+export async function backfillContactsFromKit(since?: Date, booting = false) {
+  const { engine, contacts } = booting ? open() : await runtime();
+  const [users, orders] = await Promise.all([
+    db.user.findMany({ select: { id: true, email: true, name: true, phone: true, createdAt: true } }),
+    db.order.findMany({ where: since ? { createdAt: { gte: since } } : undefined, select: { id: true, customerName: true, email: true, phone: true, userId: true, createdAt: true, marketingConsent: true }, orderBy: { createdAt: "asc" } }),
+  ]);
+  const now = new Date().toISOString();
+  const res = contacts.backfill({
+    users: users.map((u) => ({ id: u.id, email: u.email, name: u.name, phone: u.phone, createdAt: u.createdAt.toISOString() })),
+    orders: orders.map((o) => ({ id: o.id, customerName: o.customerName, email: o.email, phone: o.phone, userId: o.userId, createdAt: o.createdAt.toISOString() })),
+  }, now);
+  // Consent that already existed: the checkout box and marketing-push subscriptions.
+  const seeded = engine.tx(() => {
+    let n = 0;
+    for (const o of orders) {
+      if (!o.email) continue;
+      const c = contacts.forLink("order", o.id);
+      if (!c) continue;
+      const current = contacts.consents(c.id).filter((r) => r.purpose === "marketing_email").at(-1);
+      const want = o.marketingConsent ? "granted" : "withdrawn";
+      if (!current && want === "granted") { contacts.recordConsent(c.id, "marketing_email", "granted", { version: "order-checkbox", source: "checkout", at: o.createdAt.toISOString() }); n++; }
+      else if (current && current.state !== want && current.at < o.createdAt.toISOString()) { contacts.recordConsent(c.id, "marketing_email", want, { version: "order-checkbox", source: "checkout", at: o.createdAt.toISOString() }); n++; }
+    }
+    return n;
+  });
+  const subs = await db.pushSubscription.findMany({ where: { audience: "customer", userId: { not: null } }, select: { userId: true, createdAt: true } });
+  let push = 0;
+  for (const s of subs) {
+    const c = s.userId ? contacts.forUser(s.userId) : undefined;
+    if (c && !contacts.consents(c.id).some((r) => r.purpose === "push")) { contacts.recordConsent(c.id, "push", "granted", { version: "legacy-subscription", source: "push-subscription", at: s.createdAt.toISOString() }); push++; }
+  }
+  return { ...res, consentRecordsFromOrders: seeded, consentRecordsFromPush: push };
+}
+
+export interface BootReport { at: string; contacts: Awaited<ReturnType<typeof backfillContactsFromKit>>; migration: MigrationReport | null }
+
+async function bootMigration(engine: SqliteEngagement, contacts: ContactStore) {
+  if (engine.getMeta("boot-migration")) return;
+  const now = new Date().toISOString();
+  const contactReport = await backfillContactsFromKit(undefined, true);
+  let migration: MigrationReport | null = null;
+  try {
+    const legacy = openSqlite(legacyDbFile(), true);
+    try {
+      legacy.prepare('SELECT 1 FROM "LoyaltyProfile" LIMIT 1').get(); // throws "no such table" when the kit never had loyalty
+      const subjectOf = (userId: string) => {
+        const known = contacts.forUser(userId);
+        if (known) return known.id;
+        const made = contacts.ensure({ name: "", userId, createdFrom: "user", now });
+        return "contact" in made ? made.contact.id : userId;
+      };
+      migration = migrateLegacyLoyalty(engine, legacy as never, { pointsProgramId: POINTS_PROGRAM, stampsProgramId: STAMPS_PROGRAM, now, subjectOf });
+      for (const m of migration.mismatches) engine.attention("migration_mismatch", `profile:${m.profileId}`, { stored: m.storedPoints, logSum: m.logSum }, now);
+    } finally { (legacy as unknown as { close(): void }).close(); }
+  } catch (e) {
+    // No legacy tables (a kit that never had loyalty): nothing to carry over.
+    if (!/no such table/i.test(String(e))) throw e;
+  }
+  engine.setMeta("boot-migration", JSON.stringify({ at: now, contacts: contactReport, migration } satisfies BootReport), now);
+}
+
+export async function bootReport(): Promise<BootReport | null> {
+  const { engine } = await runtime();
+  const raw = engine.getMeta("boot-migration");
+  return raw ? (JSON.parse(raw) as BootReport) : null;
+}
+
+// --------------------------------------------------------------------------------------
+// What may earn. Alcohol and tobacco never do, so the kit hands the engine an eligible amount.
+
+export interface RestrictedSettings { itemIds: string[]; categoryIds: string[]; keywords: string[]; allowItemIds: string[] }
+const DEFAULT_KEYWORDS = [
+  "alus", "alaus", "alų", "vynas", "vyno", "vyną", "degtinė", "degtinės", "viskis", "viskio", "konjakas", "likeris", "romas", "džinas", "tekila", "šampanas", "prosecco", "cava", "sidras",
+  "alkoholis", "alkoholinis", "alkoholiniai", "cigaretės", "cigaras", "tabakas", "šiša", "arakas",
+  "wine", "beer", "whisky", "whiskey", "vodka", "rum", "gin", "tequila", "cider", "champagne", "liqueur", "spirits", "tobacco", "cigarette", "cigar", "hookah", "shisha", "arak", "arrack", "lager",
+];
+export async function restrictedSettings(): Promise<RestrictedSettings> {
+  const saved = (await getSetting<Partial<RestrictedSettings>>("engagement:restricted")) || {};
+  return { itemIds: saved.itemIds ?? [], categoryIds: saved.categoryIds ?? [], keywords: [...new Set([...DEFAULT_KEYWORDS, ...(saved.keywords ?? [])])], allowItemIds: saved.allowItemIds ?? [] };
+}
+const words = (s: string) => s.toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+export function looksRestricted(name: string, categoryName: string, s: RestrictedSettings): boolean {
+  const w = new Set([...words(name), ...words(categoryName)]);
+  return s.keywords.some((k) => w.has(k.toLowerCase()));
+}
+
+type OrderRow = { id: string; userId: string | null; total: number; number: string; type?: string; itemsJson?: string; paidAt?: Date | null; createdAt?: Date; email?: string; phone?: string; customerName?: string };
+
+/** The part of an order that may earn, in minor units. Unreadable items earn nothing. */
+export async function eligibleFor(order: OrderRow): Promise<{ eligibleMinor: number; totalMinor: number; restrictedSeen: boolean; readable: boolean }> {
+  const totalMinor = Math.max(0, Math.round((Number(order.total) || 0) * 100));
+  let items: { id?: string; name?: string; price?: number; qty?: number }[] = [];
+  try { const parsed = JSON.parse(order.itemsJson || "[]"); if (Array.isArray(parsed)) items = parsed; } catch { return { eligibleMinor: 0, totalMinor, restrictedSeen: false, readable: false }; }
+  if (items.length === 0) return { eligibleMinor: totalMinor, totalMinor, restrictedSeen: false, readable: true };
+  const rs = await restrictedSettings();
+  const menu = await db.menuItem.findMany({ where: { id: { in: items.map((i) => String(i.id || "")).filter(Boolean) } }, select: { id: true, name: true, categoryId: true, category: { select: { name: true } } } });
+  const byId = new Map(menu.map((m) => [m.id, m]));
+  let eligible = 0, restrictedSeen = false;
+  for (const it of items) {
+    const line = Math.max(0, Math.round((Number(it.price) || 0) * 100)) * Math.max(0, Math.floor(Number(it.qty) || 0));
+    const m = it.id ? byId.get(String(it.id)) : undefined;
+    const name = m?.name ?? String(it.name || "");
+    const cat = m?.category?.name ?? "";
+    const allowed = m ? rs.allowItemIds.includes(m.id) : false;
+    const restricted = !allowed && (Boolean(m && (rs.itemIds.includes(m.id) || rs.categoryIds.includes(m.categoryId))) || looksRestricted(name, cat, rs));
+    if (restricted) restrictedSeen = true; else eligible += line;
+  }
+  return { eligibleMinor: Math.min(eligible, totalMinor), totalMinor, restrictedSeen, readable: true };
+}
+
+export async function activityFromOrder(order: OrderRow): Promise<Activity> {
+  const e = await eligibleFor(order);
+  const at = (order.paidAt ?? order.createdAt ?? new Date()).toISOString();
+  const kind = order.type === "reservation" ? "booking" : "purchase";
+  return {
+    id: order.id, kind, source: "orders", at, amountMinor: e.totalMinor, eligibleAmountMinor: e.eligibleMinor, currency: "EUR", channel: "online",
+    ...(e.restrictedSeen ? { tags: ["restricted"] } : {}),
+  };
+}
+
+export const newKey = () => randomUUID();
+export { setSetting };

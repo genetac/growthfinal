@@ -187,6 +187,31 @@ export class ContactStore {
   }
 
   // -------------------------------------------------------------------------
+  // Erasure (H4)
+
+  /**
+   * The person asked to be erased: write off every account, withdraw every consent, and strip
+   * the contact of name, e-mail, phone and account link. Orders keep their own retention rules.
+   * Consent rows stay as proof of what was agreed when; they no longer point at anyone.
+   */
+  erase(contactId: string, input: { now: string; actor: string }): { forfeited: number; accounts: number } {
+    return this.engine.tx(() => {
+      const c = this.get(contactId);
+      if (!c) throw new EngagementError('unknown_contact', 'unknown contact');
+      let forfeited = 0;
+      const accounts = this.accountsOf(contactId);
+      for (const a of accounts) forfeited += this.engine.erase(a.id, input.now, input.actor).forfeited;
+      for (const purpose of CONSENT_PURPOSES) {
+        if (currentConsent(this.consents(contactId))[purpose]?.state === 'granted') {
+          this.db.prepare('INSERT INTO eng_consents (id, tenant_id, contact_id, purpose, state, version, source, at) VALUES (?,?,?,?,?,?,?,?)').run(randomUUID(), this.tenant, contactId, purpose, 'withdrawn', 'erasure', 'erasure', input.now);
+        }
+      }
+      this.db.prepare("UPDATE eng_contacts SET name = '', email_norm = NULL, phone_norm = NULL, user_id = NULL, pseudonymized_at = ? WHERE id = ?").run(input.now, contactId);
+      return { forfeited, accounts: accounts.length };
+    });
+  }
+
+  // -------------------------------------------------------------------------
   // Merge
 
   private accountsOf(contactId: string): Account[] {

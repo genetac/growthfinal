@@ -8,6 +8,7 @@ import { ORDER_STATUSES, pushHistory } from "@/lib/orders";
 import { emailOrderEvent, emailReservationEvent, STATUS_LT } from "@/lib/mail";
 import { publishOrderEvent } from "@/lib/events";
 import { awardLoyaltyFor, markOrderPaid } from "@/lib/fulfill";
+import { reverseForOrder } from "@/lib/loyalty";
 
 export const dynamic = "force-dynamic";
 
@@ -45,6 +46,8 @@ export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: strin
     if(status==='cancelled'&&current.status!=='cancelled'){
       await releaseOrderInventory(id);current=await db.order.findUniqueOrThrow({where:{id}});
       if(current.paymentStatus==='paid')return NextResponse.json({error:'Reconcile payment before cancellation.'},{status:409});
+      // Anything this order earned is taken back; what cannot be recovered is raised for the owner.
+      await reverseForOrder(id,'admin').catch(()=>{});
     }
     data.status = status;
     data.isRead = true;

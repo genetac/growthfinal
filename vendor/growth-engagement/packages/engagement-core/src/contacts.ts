@@ -28,7 +28,7 @@ export function normalizePhone(raw: string | null | undefined): string | null {
   return d.length >= 8 ? d : null;
 }
 
-export type Match =
+export type ContactMatch =
   | { kind: 'none' }
   | { kind: 'match'; contactId: string; by: 'user' | 'email' | 'phone' }
   | { kind: 'ambiguous'; contactIds: string[]; reason: 'email_shared' | 'phone_shared' | 'phone_belongs_to_other_email' | 'email_and_phone_disagree' };
@@ -42,7 +42,7 @@ export interface Candidate { email?: string | null; phone?: string | null; userI
  *  - A phone-only match is accepted only when the candidate gives no e-mail, or the contact has none.
  *    A different e-mail on the same phone could be a family member sharing a number: review.
  */
-export function matchContact(existing: ContactIdentity[], c: Candidate): Match {
+export function matchContact(existing: ContactIdentity[], c: Candidate): ContactMatch {
   if (c.userId) {
     const u = existing.filter((x) => x.userId === c.userId);
     if (u.length === 1) return { kind: 'match', contactId: u[0].id, by: 'user' };
@@ -74,7 +74,7 @@ export interface BackfillUser { id: string; email: string; name: string; phone?:
 export interface BackfillOrder { id: string; customerName: string; email?: string | null; phone?: string | null; userId?: string | null; createdAt: string }
 
 export interface ContactDraft { ref: string; name: string; emailNorm: string | null; phoneNorm: string | null; userId: string | null; createdFrom: ContactSource; createdAt: string }
-export interface ReviewItem { source: string; candidates: string[]; reason: Extract<Match, { kind: 'ambiguous' }>['reason'] }
+export interface ReviewItem { source: string; candidates: string[]; reason: Extract<ContactMatch, { kind: 'ambiguous' }>['reason'] }
 export interface BackfillResult {
   /** Contacts to create. `ref` is a temporary id; links below use it or an existing contact id. */
   contacts: ContactDraft[];

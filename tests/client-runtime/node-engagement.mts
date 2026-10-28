@@ -1,0 +1,196 @@
+/**
+ * Copy to a fresh extracted Node kit (with the engagement engine in src/lib/engagement), together with
+ * prisma-shim.mjs and shim-db.mjs, and run with `node --import tsx node-engagement.mts`.
+ *
+ * It exercises the kit's real engagement modules (runtime, loyalty, retention, crm) on the kit's real SQLite
+ * schema. Prisma itself is replaced by prisma-shim.mjs: that is a stand-in for the calls these modules make,
+ * not proof that the kit runs on the real Prisma query engine.
+ */
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { registerHooks } from 'node:module';
+import { createShim } from './prisma-shim.mjs';
+
+const scratch = mkdtempSync(join(tmpdir(), 'growth-engagement-contract-'));
+process.env.DATABASE_URL = 'file:' + join(scratch, 'custom.db');
+process.env.CLIENT_DATA_DIR = scratch;
+process.env.APP_SECRET_KEY = randomBytes(32).toString('hex');
+const { db: shim, sql } = createShim(join(scratch, 'custom.db'), new URL('./db/seed.sql', import.meta.url));
+(globalThis as any).__shimDb = shim;
+registerHooks({
+  resolve(specifier, context, next) {
+    if (/^\.\/db(\.ts)?$/.test(specifier) && /\/src\/lib\//.test(context.parentURL ?? '')) return { url: new URL('./shim-db.mjs', import.meta.url).href, shortCircuit: true };
+    return next(specifier, context);
+  },
+});
+
+const { runtime, bootReport, backfillContactsFromKit, eligibleFor, POINTS_PROGRAM, STAMPS_PROGRAM } = await import('./src/lib/engagement-runtime');
+const loyalty = await import('./src/lib/loyalty');
+const { runRetention, eraseMember } = await import('./src/lib/retention');
+const { findDormantCustomers } = await import('./src/lib/crm');
+const { checkAccount } = await import('./src/lib/engagement/packages/engagement-core/src/index');
+
+const checks: string[] = [];
+const ok = (name: string) => checks.push(name);
+const at = (iso: string) => new Date(iso);
+
+// ---- a small restaurant: users, menu, legacy loyalty, orders ------------------------------------------------------------
+const cat = sql.prepare('SELECT id FROM "Category" LIMIT 1').get() as { id: string };
+const mk = (id: string, name: string, price: number) => sql.prepare('INSERT INTO "MenuItem" (id, categoryId, name, price) VALUES (?,?,?,?)').run(id, cat.id, name, price);
+mk('m-food', 'Hummus su duona', 6.25); mk('m-wine', 'Raudonasis vynas', 8.7); mk('m-beer', 'Alus Švyturys', 3.5); mk('m-juice', 'Obuolių sultys', 2.5);
+const user = (id: string, email: string, name: string, phone = '') => sql.prepare('INSERT INTO "User" (id, email, name, phone, createdAt, updatedAt) VALUES (?,?,?,?,?,?)').run(id, email, name, phone, Date.parse('2026-01-01T10:00:00Z'), Date.parse('2026-01-01T10:00:00Z'));
+user('u1', 'Ana@Example.lt', 'Ana', ''); user('u2', 'beata@example.lt', 'Beata', '861111111'); user('u3', 'child-free@example.lt', 'Carl');
+const order = (id: string, o: Record<string, unknown>) => {
+  const row = { number: 'AC-' + id, trackToken: 't' + id, type: 'pickup', status: 'completed', customerName: 'x', phone: '', email: '', itemsJson: '[]', total: 0, paymentStatus: 'paid', userId: null, marketingConsent: 0, createdAt: Date.parse('2026-02-01T12:00:00Z'), updatedAt: Date.now(), paidAt: Date.parse('2026-02-01T12:05:00Z'), ...o };
+  const keys = Object.keys(row);
+  sql.prepare(`INSERT INTO "Order" (id, ${keys.map((k) => `"${k}"`).join(',')}) VALUES (?, ${keys.map(() => '?').join(',')})`).run(id, ...Object.values(row) as never[]);
+};
+const lines = (...l: [string, string, number, number][]) => JSON.stringify(l.map(([id, name, price, qty]) => ({ id, name, price, qty })));
+order('o1', { userId: 'u1', customerName: 'Ana', email: 'ana@example.lt', total: 12.5, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 2]) });
+order('o2', { userId: 'u1', customerName: 'Ana', email: 'ana@example.lt', total: 30, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 2], ['m-wine', 'Raudonasis vynas', 8.7, 2]) });
+order('o3', { userId: 'u1', customerName: 'Ana', email: 'ana@example.lt', total: 3.5, itemsJson: lines(['m-beer', 'Alus Švyturys', 3.5, 1]) });
+order('o4', { customerName: 'Jonas', phone: '+370 688 88888', total: 8.75, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 1], ['m-juice', 'Obuolių sultys', 2.5, 1]), createdAt: Date.parse('2026-03-01T12:00:00Z'), paidAt: Date.parse('2026-03-01T12:05:00Z') });
+order('o5', { customerName: 'Jonas', phone: '868888888', email: 'jonas@example.lt', total: 6.25, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 1]), marketingConsent: 1, createdAt: Date.parse('2026-03-02T12:00:00Z'), paidAt: Date.parse('2026-03-02T12:05:00Z') });
+order('o6', { customerName: 'Ruta', phone: '868888888', email: 'ruta@example.lt', total: 5, itemsJson: lines(['m-food', 'x', 5, 1]), createdAt: Date.parse('2026-03-03T12:00:00Z') });
+// legacy loyalty for u2: 40 points, 2 stamps, a log that adds up, one unused voucher
+sql.prepare('INSERT INTO "LoyaltyProfile" (id, userId, points, lifetimePoints, stamps, totalStamps, createdAt, updatedAt) VALUES (?,?,?,?,?,?,?,?)').run('lp2', 'u2', 40, 90, 2, 5, Date.now(), Date.now());
+sql.prepare('INSERT INTO "LoyaltyTransaction" (id, profileId, type, points, orderId, note, createdAt) VALUES (?,?,?,?,?,?,?)').run('lt1', 'lp2', 'earn', 90, 'old1', 'x', Date.parse('2026-01-05T10:00:00Z'));
+sql.prepare('INSERT INTO "LoyaltyTransaction" (id, profileId, type, points, orderId, note, createdAt) VALUES (?,?,?,?,?,?,?)').run('lt2', 'lp2', 'redeem', -50, null, 'x', Date.parse('2026-01-06T10:00:00Z'));
+const drink = sql.prepare("SELECT id, pointsCost FROM \"Reward\" WHERE name = 'Nemokamas gėrimas'").get() as { id: string; pointsCost: number };
+sql.prepare('INSERT INTO "RewardRedemption" (id, profileId, rewardId, pointsSpent, code, status, createdAt) VALUES (?,?,?,?,?,?,?)').run('rr1', 'lp2', drink.id, 50, 'ALMA-OLD1-OLD2', 'issued', Date.parse('2026-01-06T10:00:00Z'));
+sql.prepare("INSERT INTO \"Setting\" (key, value, updatedAt) VALUES ('loyalty', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(JSON.stringify({ enabled: true, pointsPerEuro: 1, stampGoal: 8, welcomeBonus: 6 }), Date.now());
+
+// ---- boot: contacts, then the old tables onto the ledger --------------------------------------------------------------
+const { engine, contacts } = await runtime();
+const boot = (await bootReport())!;
+assert.ok(boot.migration, 'the legacy tables were found and carried over');
+assert.equal(boot.migration!.pointsCarried, 40);
+assert.equal(boot.migration!.stampsCarried, 2);
+assert.equal(boot.migration!.vouchersOutstanding, 1);
+assert.deepEqual(boot.migration!.mismatches.map((m) => m.profileId), [], 'the log adds up');
+assert.equal(boot.contacts.review, 1, 'the order that shares Jonas\'s phone but has another e-mail is left for a person');
+assert.equal(contacts.reviewList().length, 1);
+assert.equal(contacts.forLink('order', 'o6'), undefined, 'the ambiguous order is not linked');
+assert.equal(contacts.forLink('order', 'o4')!.id, contacts.forLink('order', 'o5')!.id, 'phone-only and e-mail orders of the same person share one contact');
+assert.equal(contacts.list().length, 4, 'Ana, Beata, Carl, Jonas');
+ok('boot: contacts built, ambiguous order held back, legacy balance carried');
+
+const u2 = await loyalty.contactForUser('u2');
+const view2 = await loyalty.memberView('u2');
+assert.deepEqual([view2.profile!.points, view2.profile!.stamps, view2.needsReconfirm, view2.enrolled], [40, 2, true, true]);
+assert.equal(view2.redemptions.find((r) => r.code === 'ALMA-OLD1-OLD2')!.status, 'issued');
+const legacyUse = await loyalty.markRedemptionUsed('alma-old1-old2', 'staff');
+assert.equal(legacyUse.status, 'used');
+assert.equal((await loyalty.memberView('u2')).profile!.points, 40, 'an old voucher is marked used without taking points twice');
+await assert.rejects(loyalty.markRedemptionUsed('ALMA-OLD1-OLD2'), /jau panaudotas/);
+ok('legacy: balance, stamps and the unused voucher survive; using it deducts nothing');
+
+// the migration is idempotent: a second boot adds nothing
+const again = await backfillContactsFromKit();
+assert.equal(again.created, 0);
+assert.equal(engine.db.prepare('SELECT COUNT(*) AS c FROM eng_entries WHERE kind = \'opening\'').get().c, 2);
+ok('rerun changes nothing');
+
+// ---- enrolment: consent and an adult --------------------------------------------------------------------------------
+const before = await loyalty.memberView('u1');
+assert.equal(before.needsEnrolment, true);
+await assert.rejects(loyalty.enrolMember('u1', { consent: false, adultConfirmed: true }), /sutikimo/);
+await assert.rejects(loyalty.enrolMember('u1', { consent: true, adultConfirmed: false }), /18/);
+assert.equal((await loyalty.awardForOrder({ id: 'o1', userId: 'u1', total: 12.5, number: 'AC-o1', itemsJson: lines(['m-food', 'x', 6.25, 2]) } as never)), null, 'no account, no points');
+const enrolled = await loyalty.enrolMember('u1', { consent: true, adultConfirmed: true });
+assert.ok(enrolled.pointsAccountId);
+assert.equal((await loyalty.memberView('u1')).profile!.points, 6, "welcome bonus");
+await loyalty.enrolMember('u1', { consent: true, adultConfirmed: true });
+assert.equal((await loyalty.memberView('u1')).profile!.points, 6, "enrolling twice grants nothing twice");
+ok('enrolment: refused without consent or the adult confirmation; welcome bonus once');
+
+// ---- earning: only the eligible part of an order --------------------------------------------------------------------
+const o = (id: string) => shim.order.findUniqueOrThrow({ where: { id } });
+const e2 = await eligibleFor(await o('o2'));
+assert.deepEqual([e2.eligibleMinor, e2.totalMinor, e2.restrictedSeen], [1250, 3000, true]);
+assert.deepEqual(await loyalty.awardForOrder(await o('o1')), { points: 12, stamps: 1 });
+assert.equal(await loyalty.awardForOrder(await o('o1')), null, 'the same order never awards twice');
+assert.deepEqual(await loyalty.awardForOrder(await o('o2')), { points: 12, stamps: 1 }, 'wine is left out: 12.50 of 30.00 earns');
+assert.equal(await loyalty.awardForOrder(await o('o3')), null, 'an order of only beer earns neither a point nor a stamp');
+assert.equal((await loyalty.memberView('u1')).profile!.points, 6 + 12 + 12);
+assert.equal((await eligibleFor({ ...(await o('o1')), itemsJson: '{not json' })).eligibleMinor, 0, 'unreadable items earn nothing');
+ok('earning: alcohol never earns; an all-alcohol order earns nothing; replays are no-ops');
+
+// ---- refunds ---------------------------------------------------------------------------------------------------------
+const u1Points = engine.accountsOfSubject((await loyalty.contactForUser('u1')).id).find((a) => a.programKey === 'points')!;
+const spent = await loyalty.redeemReward('u1', drink.id, 'k-first');
+assert.equal(spent.status, 'issued');
+assert.match(spent.code, /^ALMA-[2-9A-Z]{4}-[2-9A-Z]{4}$/);
+assert.equal((await loyalty.redeemReward('u1', drink.id, 'k-first')).id, spent.id, 'the same key returns the same voucher');
+const used = await loyalty.markRedemptionUsed(spent.code, 'staff1');
+assert.equal(used.status, 'used');
+const refund = await loyalty.reverseForOrder('o1', 'admin');
+assert.deepEqual([refund.reversed, refund.unrecovered], [1, 12], 'the stamp comes back; the 12 points were already spent on the voucher, so 12 are left for the owner to decide');
+assert.equal((await loyalty.reverseForOrder('o1', 'admin')).reversed, 0, 'repeating a refund takes nothing twice');
+assert.equal(engine.openAttention().filter((a) => a.kind === 'unrecovered_refund').length, 1, 'and the owner is asked once');
+for (const a of engine.db.prepare('SELECT id FROM eng_accounts').all() as { id: string }[]) assert.deepEqual(checkAccount({ ...engine.history(a.id), shortfall: 'block' }), [], 'books balance for ' + a.id);
+ok('redeem → voucher → used; refund after spend is applied once and the books balance');
+
+// ---- concurrency: one set of points, five taps -------------------------------------------------------------------------
+user('u4', 'dora@example.lt', 'Dora');
+await loyalty.enrolMember('u4', { consent: true, adultConfirmed: true });
+const d4 = await loyalty.contactForUser('u4');
+const a4 = engine.accountsOfSubject(d4.id).find((a) => a.programKey === 'points')!;
+engine.run(a4.id, { type: 'earn', key: 'seed', amount: 30, sourceType: 'test', sourceId: 'seed' });
+const race = await Promise.allSettled(Array.from({ length: 5 }, (_, i) => loyalty.redeemReward('u4', drink.id, 'tap-' + i)));
+assert.equal(race.filter((r) => r.status === 'fulfilled').length, 1);
+assert.equal(engine.history(a4.id).account.held, 30);
+ok('five simultaneous redemptions of the same points: exactly one voucher');
+
+// ---- vouchers nobody uses give the points back ------------------------------------------------------------------------
+assert.equal(engine.lapseRedemptions(new Date(Date.now() + 31 * 86_400_000).toISOString()), 1);
+assert.equal(engine.history(a4.id).account.held, 0);
+assert.equal((await loyalty.memberView('u4')).profile!.points, 36, 'the 30 points set aside come back, plus the 6 welcome points');
+ok('an unused voucher returns its points by itself');
+
+// ---- rewards that may not exist ----------------------------------------------------------------------------------------
+shim.reward.create({ data: { name: 'Taurė vyno', description: '', pointsCost: 10, active: true } });
+const wine = (await shim.reward.findMany({ where: { name: 'Taurė vyno' } }))[0];
+await assert.rejects(loyalty.redeemReward('u4', wine.id), /Alkoholio ir tabako/);
+ok('an alcohol reward cannot be redeemed');
+
+// ---- a phone customer enrolled by staff earns; consent and erasure -------------------------------------------------
+const jonas = contacts.forLink('order', 'o5')!;
+assert.equal((await loyalty.awardForOrder(await o('o4'))), null, 'not enrolled: nothing');
+await loyalty.enrolMember(null, { contactId: jonas.id, consent: true, adultConfirmed: true, by: 'staff1' });
+assert.deepEqual(await loyalty.awardForOrder(await o('o4')), { points: 8, stamps: 1 });
+assert.deepEqual(await loyalty.awardForOrder(await o('o5')), { points: 6, stamps: 1 });
+assert.equal(contacts.canContact(jonas.id, 'marketing_email'), true, 'his order-form tick became a consent record');
+ok('guest: staff enrol a phone customer, then phone and e-mail orders earn on one account');
+
+user('u5', 'push@example.lt', 'Pushy');
+sql.prepare('INSERT INTO "PushSubscription" (id, endpoint, p256dh, auth, audience, userId, createdAt) VALUES (?,?,?,?,?,?,?)').run('ps1', 'https://push.example/1', 'p', 'a', 'customer', 'u5', Date.now());
+sql.prepare('INSERT INTO "Order" (id, number, type, status, customerName, phone, email, itemsJson, total, userId, createdAt, updatedAt) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').run('o9', 'AC-9', 'pickup', 'completed', 'Pushy', '', 'push@example.lt', '[]', 5, 'u5', Date.parse('2025-01-01T00:00:00Z'), Date.now());
+await backfillContactsFromKit();
+const c5 = contacts.forUser('u5')!;
+assert.equal(contacts.canContact(c5.id, 'push'), true, 'an existing subscription is recorded as consent');
+let dormant = await findDormantCustomers(30);
+assert.equal(dormant.find((d) => d.userId === 'u5')!.hasPush, true);
+contacts.recordConsent(c5.id, 'push', 'withdrawn', { version: 'v', source: 'member-page', at: new Date().toISOString() });
+dormant = await findDormantCustomers(30);
+assert.equal(dormant.find((d) => d.userId === 'u5')!.hasPush, false, 'withdrawal is honoured at send time even though the subscription remains');
+ok('win-back: push consent is checked when the campaign runs');
+
+// ---- erasure and retention -------------------------------------------------------------------------------------------
+const erased = await eraseMember('u4', 'member:u4');
+assert.equal(erased.forfeited, 36);
+const row = engine.db.prepare('SELECT subject_id, status FROM eng_accounts WHERE id = ?').get(a4.id) as { subject_id: string; status: string };
+assert.match(row.subject_id, /^erased:/);
+assert.equal(row.status, 'closed');
+assert.deepEqual(checkAccount({ ...engine.history(a4.id), shortfall: 'block' }), []);
+const sweep = await runRetention(new Date('2029-01-01T00:00:00Z').toISOString());
+assert.ok(sweep.closed.length >= 3, 'every account inactive for 24 months is closed');
+assert.deepEqual((await runRetention(new Date('2029-02-01T00:00:00Z').toISOString())).closed, [], 'repeating the sweep changes nothing');
+for (const a of engine.db.prepare('SELECT id FROM eng_accounts').all() as { id: string }[]) assert.deepEqual(checkAccount({ ...engine.history(a.id), shortfall: 'block' }), []);
+ok('erasure and 24-month retention: value written off, people unlinked, books still balance');
+
+console.log(JSON.stringify({ runtime: 'kit engagement modules + SQLite from the kit schema; Prisma replaced by a stand-in', checks, status: 'PASS' }, null, 1));

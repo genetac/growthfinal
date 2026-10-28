@@ -254,3 +254,23 @@ CREATE TRIGGER IF NOT EXISTS eng_merges_no_update BEFORE UPDATE ON eng_merges
 BEGIN SELECT RAISE(ABORT, 'eng_merges is append-only'); END;
 CREATE TRIGGER IF NOT EXISTS eng_merges_no_delete BEFORE DELETE ON eng_merges
 BEGIN SELECT RAISE(ABORT, 'eng_merges is append-only'); END;
+
+-- Small key/value record for jobs (migration done, last reconcile…). Never holds personal data.
+CREATE TABLE IF NOT EXISTS eng_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+-- Things a person has to look at: a refund that could not be taken back in full, a migration mismatch…
+CREATE TABLE IF NOT EXISTS eng_attention (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  ref TEXT NOT NULL,                 -- what it is about, e.g. order:abc
+  detail TEXT NOT NULL,              -- JSON, ids and numbers only
+  state TEXT NOT NULL CHECK (state IN ('open','resolved')),
+  created_at TEXT NOT NULL,
+  resolved_at TEXT, resolved_by TEXT, resolution TEXT,
+  UNIQUE (tenant_id, kind, ref)
+);

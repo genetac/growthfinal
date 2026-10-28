@@ -36,7 +36,7 @@ const iso = (v: unknown, fallback: string) => {
 };
 const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'reward';
 
-export function migrateLegacyLoyalty(engine: SqliteEngagement, legacy: DatabaseSync, opts: { pointsProgramId: string; stampsProgramId?: string; now: string }): MigrationReport {
+export function migrateLegacyLoyalty(engine: SqliteEngagement, legacy: DatabaseSync, opts: { pointsProgramId: string; stampsProgramId?: string; now: string; /** Map a kit user id to the id accounts are keyed by (the canonical contact). Default: the user id itself. */ subjectOf?: (userId: string) => string }): MigrationReport {
   const db = engine.db;
   db.exec(`CREATE TABLE IF NOT EXISTS eng_legacy_history (
     legacy_id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, legacy_table TEXT NOT NULL, account_id TEXT, row_json TEXT NOT NULL, copied_at TEXT NOT NULL)`);
@@ -55,14 +55,15 @@ export function migrateLegacyLoyalty(engine: SqliteEngagement, legacy: DatabaseS
     report.members++;
     const pid = String(p.id), userId = String(p.userId);
     const points = Number(p.points), stamps = Number(p.stamps);
-    const acct = engine.enrol(opts.pointsProgramId, { type: 'contact', id: userId }, undefined, { migrated: true, now: opts.now });
+    const subject = opts.subjectOf ? opts.subjectOf(userId) : userId;
+    const acct = engine.enrol(opts.pointsProgramId, { type: 'contact', id: subject }, undefined, { migrated: true, now: opts.now });
     accountOfProfile.set(pid, acct.id);
     if (points > 0) {
       const d = engine.run(acct.id, { type: 'opening', key: `legacy:points:${pid}`, amount: points, expiresAt: null, note: 'Balance carried over from the previous loyalty table' }, opts.now);
       if (d.outcome === 'applied') { report.openedPoints++; report.pointsCarried += points; }
     }
     if (opts.stampsProgramId && stamps > 0) {
-      const s = engine.enrol(opts.stampsProgramId, { type: 'contact', id: userId }, undefined, { migrated: true, now: opts.now });
+      const s = engine.enrol(opts.stampsProgramId, { type: 'contact', id: subject }, undefined, { migrated: true, now: opts.now });
       const d = engine.run(s.id, { type: 'opening', key: `legacy:stamps:${pid}`, amount: stamps, expiresAt: null, note: 'Stamp card carried over' }, opts.now);
       if (d.outcome === 'applied') { report.openedStamps++; report.stampsCarried += stamps; }
     }
