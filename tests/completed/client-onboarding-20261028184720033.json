@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "client-onboarding",
+  "status": "completed",
+  "completedAt": "2026-10-28T18:47:20.033Z",
+  "sourceBaseCommit": "cc825710a64f8e45fda569069a7fbb3cef7eb823",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/client-onboarding/behavior.test.mjs tests/pairs/client-onboarding/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "05457da0183e6a82bcffae53ab312f272f14384e04dd0f8208ec4fedeaf4b38b",
+  "testFiles": [
+    {
+      "path": "tests/pairs/client-onboarding/behavior.test.mjs",
+      "sha256": "255ef92a3b8bb725ee4306c65be928529782fbf47934d12823d2b80e8807f099"
+    },
+    {
+      "path": "tests/pairs/client-onboarding/boundaries.test.mjs",
+      "sha256": "5d2b922b52aae3f6673e0da43ff4707e6e86448e049a80a1c233fb5c86ae5f3b"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import { suggestedIndustry } from './solution-catalog';
 import { engagementUnits, restrictionsFor, unitFit } from './engagement-units';
 import { coverageByKit, fileCoverage } from './engagement-coverage';
 import { WORDING_LOCALES, rewardWordingErrors, suggestRewards, type RewardWording, type WordingLocale } from './engagement-rewards';
+import { defaultOnboarding, planOnboarding, templateText, validateOnboarding, type OnboardingProfile } from './engagement-onboarding';
 import {
   BUSINESS_TYPES, NO_BLUEPRINT_SECTORS, approvalsFromEuro, blueprintFor, canonicalJson, keypairFromSeed, signEnvelope, validateConfigPayload, validateProgram, validateThresholds, FIXED_TERMS,
   type ApprovalSettings, type BusinessType, type EngagementConfigPayload, type ProgramConfig, type RegulatedConfirmation, type SegmentThresholds, type SignedEnvelope,
@@ -38,6 +39,8 @@ export interface BlueprintConfig {
   thresholds: { mode: ApprovalSettings['mode']; adjustEuro: number; redemptionEuro: number; coolOffHours: number };
   /** Where the reward names came from: the business type (entered or detected), or an operator's edit. Older drafts have none. */
   wording?: RewardWording;
+  /** How this business earns (plan Phase 10). When present, the programs were built from it; older drafts have none. */
+  onboarding?: OnboardingProfile;
 }
 
 /** Reward names and stamp-card wording for the type, in the business's language; recorded as coming from the business type. */
@@ -84,6 +87,7 @@ export function validateBlueprint(c: BlueprintConfig, regulated: RegulatedConfir
   if (!t || !['team', 'solo'].includes(t.mode) || !(t.adjustEuro >= 0) || !(t.redemptionEuro > 0)) out.push('thresholds: mode, adjustEuro ≥ 0 and redemptionEuro > 0 are required');
   for (const m of rewardWordingErrors(c.programs ?? [], c.restrictedKeywords ?? [])) out.push(m);
   if (c.restrictedKeywords.length > 100 || c.restrictedKeywords.some((k) => typeof k !== 'string' || k.trim().length < 2 || k.length > 40)) out.push('restrictedKeywords: up to 100 words of 2-40 characters');
+  if (c.onboarding) out.push(...validateOnboarding(c.onboarding).map((e) => `onboarding.${e}`));
   if (c.businessType === 'health') {
     if (!regulated || !regulated.confirmedBy?.trim() || !regulated.role?.trim() || !regulated.scope?.trim() || Number.isNaN(Date.parse(regulated.at))) out.push('regulatedConfirmation: a health program needs the adviser\'s written confirmation (who, role, when, scope)');
   }
@@ -141,6 +145,7 @@ export function diffSummary(before: BlueprintConfig | null, after: BlueprintConf
   for (const b of before.programs) if (!after.programs.some((p) => p.key === b.key)) out.push(`program ${b.key} removed`);
   if (JSON.stringify(before.segments) !== JSON.stringify(after.segments)) out.push('segment thresholds changed');
   if (JSON.stringify(before.restrictedKeywords) !== JSON.stringify(after.restrictedKeywords)) out.push('restricted words changed');
+  if (JSON.stringify(before.onboarding ?? null) !== JSON.stringify(after.onboarding ?? null)) out.push('onboarding choices changed');
   return out.length ? out : ['no change in content'];
 }
 
@@ -150,6 +155,11 @@ function view(b: Saved) {
     id: b.id, intakeId: b.intakeId, version: b.version, revision: b.revision, status: b.status, businessType: b.businessType, typeConfirmed: b.typeConfirmed,
     config: b.config, regulatedConfirmation: b.regulated, errors, createdBy: b.createdBy, updatedBy: b.updatedBy, updatedAt: b.updatedAt,
     approvedBy: b.approvedBy, approvedAt: b.approvedAt, exportedAt: b.exportedAt, exportHash: b.exportHash,
+    // The starting point for onboarding (or the recorded choices), what each activity will really be, and suggested text.
+    onboarding: b.config.onboarding ?? defaultOnboarding(b.config.businessType, b.config.wording?.locale ?? 'lt'),
+    onboardingRecorded: Boolean(b.config.onboarding),
+    onboardingPlan: b.config.onboarding ? (({ providerTasks, intake }) => ({ providerTasks, intake }))(planOnboarding(b.config.onboarding)) : null,
+    templateText: templateText(b.config.businessType, b.config.onboarding?.locale ?? b.config.wording?.locale ?? 'lt'),
   };
 }
 export type BlueprintView = ReturnType<typeof view>;
@@ -200,6 +210,8 @@ export interface SaveInput {
   regulatedConfirmation?: RegulatedConfirmation | null;
   /** Replace the reward names with the business type's suggestions (optionally in another language). */
   suggestRewards?: boolean; locale?: string;
+  /** This business's own earning choices; rebuilds the programs from the business type's template. */
+  onboarding?: OnboardingProfile;
 }
 
 /** Edit an open draft. Every save is validated; invalid input is rejected with paths and nothing is stored. */
@@ -223,6 +235,14 @@ export async function saveDraft(request: Request, input: SaveInput) {
     config.programs = input.programs.map((p) => ({ ...p, businessType: config.businessType }));
     if (JSON.stringify(config.programs.map((p) => p.rewards)) !== before) config.wording = { source: 'edited', businessType: config.businessType, locale: localeOf(input.locale ?? config.wording?.locale), at: now(), by: actor };
   }
+  if (input.onboarding) {
+    const problems = validateOnboarding(input.onboarding);
+    if (input.onboarding.businessType !== config.businessType) problems.push(`onboarding.businessType: must be ${config.businessType}`);
+    if (problems.length) throw new BlueprintError('The onboarding choices are not valid.', 422, problems.map((e) => `onboarding.${e}`));
+    config.onboarding = structuredClone(input.onboarding);
+    config.programs = planOnboarding(config.onboarding).programs;
+    config = withSuggestedRewards(config, config.onboarding.locale, actor, now());
+  }
   if (input.suggestRewards) config = withSuggestedRewards(config, localeOf(input.locale ?? config.wording?.locale), actor, now());
   if (input.segments) config.segments = input.segments;
   if (input.restrictedKeywords) config.restrictedKeywords = input.restrictedKeywords.map((k) => String(k).trim().toLowerCase());
@@ -238,7 +258,7 @@ export async function saveDraft(request: Request, input: SaveInput) {
   if (input.redemptionEuro !== undefined) t.redemptionEuro = input.redemptionEuro;
   if (input.coolOffHours !== undefined) t.coolOffHours = input.coolOffHours;
   else if (input.mode) t.coolOffHours = input.mode === 'solo' ? Math.max(24, t.coolOffHours) : 0;
-  if (input.mode || input.adjustEuro !== undefined || input.redemptionEuro !== undefined || input.coolOffHours !== undefined || input.businessType || input.programs || input.suggestRewards) {
+  if (input.mode || input.adjustEuro !== undefined || input.redemptionEuro !== undefined || input.coolOffHours !== undefined || input.businessType || input.programs || input.suggestRewards || input.onboarding) {
     // Approval limits are always derived from the euro limits and the program's earn rate.
     config.programs = config.programs.map((p) => ({ ...p, approvals: approvalsFromEuro(p, t) }));
   }
@@ -324,7 +344,7 @@ export function payloadFor(b: Saved, issuedAt: string, withCoverage = true): Eng
     schema: 1, kind: 'engagement-config', issuedAt, source: { intakeId: b.intakeId, blueprintId: b.id, version: b.version }, businessType: b.config.businessType,
     programs: b.config.programs, segments: b.config.segments, restrictedKeywords: b.config.restrictedKeywords, regulatedConfirmation: b.regulated,
   };
-  if (withCoverage) p.coverage = fileCoverage({ businessType: b.config.businessType, programs: b.config.programs, regulatedConfirmation: b.regulated });
+  if (withCoverage) p.coverage = fileCoverage({ businessType: b.config.businessType, programs: b.config.programs, regulatedConfirmation: b.regulated, extraTasks: b.config.onboarding ? planOnboarding(b.config.onboarding).providerTasks : [] });
   return p;
 }
 

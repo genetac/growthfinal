@@ -3,7 +3,10 @@ import {useCallback,useEffect,useState} from 'react';
 
 type Fit={fit:string;why:string};
 type Unit={id:string;title:string;status:string;state:string;scope:string[];excludes:string[];acceptance:string[];fit:Fit};
-type Blueprint={id:string;version:number;revision:number;status:'draft'|'approved'|'exported';businessType:string;typeConfirmed:boolean;updatedBy:string;approvedBy:string|null;exportedAt:string|null;errors:string[];regulatedConfirmation:{confirmedBy:string;role:string;at:string;scope:string}|null;
+type Activity={kind:string;intake:'automatic'|'manual';source:string;finalWhen:'paid'|'completed'|'days_after';daysAfter?:number;earn:{perEuro:number;fixed:number;stamps:number};refunds:'share'|'whole'};
+type Onboarding={version:1;businessType:string;locale:'lt'|'en';activities:Activity[];modules:{points:boolean;stamps:boolean;tiers:boolean;referrals:boolean;newsletters:boolean};notes:string};
+type Blueprint={id:string;version:number;revision:number;status:'draft'|'approved'|'exported';businessType:string;typeConfirmed:boolean;updatedBy:string;approvedBy:string|null;exportedAt:string|null;errors:string[];
+ onboarding:Onboarding;onboardingRecorded:boolean;onboardingPlan:{providerTasks:{feature:string;task:string;price:string|null}[];intake:{kind:string;how:'kit_orders'|'staff'|'staff_until_connected';source:string}[]}|null;templateText:{tierNames:string[];member:string;referral:string|null;restrictions:string[]};regulatedConfirmation:{confirmedBy:string;role:string;at:string;scope:string}|null;
  config:{thresholds:{mode:'team'|'solo';adjustEuro:number;redemptionEuro:number;coolOffHours:number};programs:Program[];segments:{regularCount:number;atRiskDays:number;lapsedDays:number};restrictedKeywords:string[];wording?:{source:'business-type'|'edited';businessType:string;locale:'lt'|'en';at:string;by:string}}};
 type Reward={key:string;name:string;cost:number;[k:string]:unknown};
 type Program={key:string;name:string;status:string;unit:string;approvals:{adjustFreeUpTo:number;redemptionApprovalAbove:number|null;coolOffHours:number};rules:unknown[];rewards:Reward[];[k:string]:unknown};
@@ -33,6 +36,8 @@ export function EngagementPanel({intakeId,canWork,canApprove}:{intakeId:string;c
    <p><small>Segments: regular from {b.config.segments.regularCount} visits · at risk after {b.config.segments.atRiskDays} days · lapsed after {b.config.segments.lapsedDays} days. Restricted words added: {b.config.restrictedKeywords.join(', ')||'none'}. Points have no cash value, cannot be transferred and are redeemed only with the business.</small></p>
    {b.errors.length>0&&<ul className="am-note" role="alert">{b.errors.map(e=><li key={e}>{e}</li>)}</ul>}
    <p><small>Reward names: {b.config.wording?(b.config.wording.source==='edited'?`edited by ${b.config.wording.by}`:`suggested for ${b.config.wording.businessType}`)+` (${b.config.wording.locale==='lt'?'Lithuanian':'English'})`:'from the engine defaults'} · {b.config.programs.flatMap(p=>p.rewards.map(r=>`${r.name} (${r.cost} ${p.unit})`)).join(' · ')||'no rewards'}</small></p>
+   <OnboardingSummary b={b}/>
+   {b.status==='draft'&&<OnboardingEditor key={'ob:'+b.id+':'+b.revision} b={b} disabled={!canWork||busy} onSave={body=>void act({action:'save-draft',id:b.id,revision:b.revision,...body})}/>}
    {b.status==='draft'&&<RewardEditor key={'rw:'+b.id+':'+b.revision} b={b} disabled={!canWork||busy} onSave={body=>void act({action:'save-draft',id:b.id,revision:b.revision,...body})}/>}
    {b.status==='draft'&&<DraftForm key={b.id+':'+b.revision} b={b} disabled={!canWork||busy} canApprove={canApprove} onSave={body=>void act({action:'save-draft',id:b.id,revision:b.revision,confirmType:true,...body})} onApprove={()=>void act({action:'approve',id:b.id,revision:b.revision})}/>}
    {b.status!=='draft'&&canApprove&&<p><button type="button" className="cui-primary" disabled={busy} onClick={()=>void act({action:'export',id:b.id},`engagement-config-v${b.version}.json`)}>Download signed file for the client kit</button> <button type="button" className="cui-secondary" disabled={busy||!!draft} onClick={()=>void act({action:'new-version',id:b.id})}>Start a new version</button></p>}
@@ -83,5 +88,40 @@ function RewardEditor({b,disabled,onSave}:{b:Blueprint;disabled:boolean;onSave:(
   <label>Language<select value={locale} onChange={e=>setLocale(e.target.value as 'lt'|'en')}><option value="lt">Lithuanian</option><option value="en">English</option></select></label>
   <button type="button" className="cui-secondary" onClick={()=>onSave({programs,locale})}>Save reward wording</button>
   <button type="button" className="cui-secondary" onClick={()=>onSave({suggestRewards:true,locale})}>Use suggestions for {b.businessType}</button>
+ </fieldset>;
+}
+
+const KINDS=['purchase','booking','visit','job','membership'];
+const HOW:Record<string,string>={kit_orders:'arrive automatically from the kit\'s own orders',staff:'recorded by staff',staff_until_connected:'recorded by staff until the provider connects'};
+/** What this business chose, how each activity really reaches the kit, and the suggested text for owners and members. */
+function OnboardingSummary({b}:{b:Blueprint}){
+ const t=b.templateText;
+ return <div><p><small><strong>How this business earns:</strong> {b.onboardingRecorded?'recorded for this business':'not recorded yet — the business type\'s starting point is shown'}.{b.onboardingPlan&&<> {b.onboardingPlan.intake.map(i=>`${i.kind} (${i.source}) ${HOW[i.how]}`).join(' · ')}.</>}</small></p>
+  {b.onboardingPlan&&b.onboardingPlan.providerTasks.length>0&&<ul className="am-note">{b.onboardingPlan.providerTasks.map(x=><li key={x.feature+x.task}>Provider work: {x.task}{x.price?` (${x.price})`:''}</li>)}</ul>}
+  <p><small>Suggested text: tiers {t.tierNames.join(' / ')} · members: “{t.member}”{t.referral?` · referral: “${t.referral}”`:''} · {t.restrictions.join(' ')}</small></p></div>;
+}
+/** The onboarding questions: what qualifies, manual or automatic, when final, how it earns, refunds, which modules. */
+function OnboardingEditor({b,disabled,onSave}:{b:Blueprint;disabled:boolean;onSave:(body:Record<string,unknown>)=>void}){
+ const [o,setO]=useState<Onboarding>(()=>structuredClone({...b.onboarding,businessType:b.businessType}));
+ const setA=(i:number,patch:Partial<Activity>)=>setO(x=>({...x,activities:x.activities.map((a,j)=>j!==i?a:{...a,...patch})}));
+ const n=(v:string)=>Number(v.replace(',','.'))||0;
+ const unused=KINDS.filter(k=>!o.activities.some(a=>a.kind===k));
+ return <fieldset disabled={disabled}><legend>Onboarding: how this business earns</legend>
+  <p className="am-note">Only the kit&apos;s own online orders reach a kit automatically. Choosing “automatic” for anything else adds provider work, and staff record it until it is connected.</p>
+  {o.activities.map((a,i)=><p key={a.kind}><strong>{a.kind}</strong>{' '}
+   <label>Reaches the kit<select value={a.intake} onChange={e=>setA(i,{intake:e.target.value as Activity['intake']})}><option value="manual">staff record it</option><option value="automatic">automatically</option></select></label>{' '}
+   <label>From<input value={a.source} maxLength={60} size={12} onChange={e=>setA(i,{source:e.target.value})}/></label>{' '}
+   <label>Counts when<select value={a.finalWhen} onChange={e=>setA(i,{finalWhen:e.target.value as Activity['finalWhen']})}><option value="paid">paid</option><option value="completed">completed</option><option value="days_after">days later</option></select></label>
+   {a.finalWhen==='days_after'&&<label> Days<input inputMode="numeric" size={3} value={String(a.daysAfter??7)} onChange={e=>setA(i,{daysAfter:Math.trunc(n(e.target.value))})}/></label>}{' '}
+   <label>Points per €<input inputMode="decimal" size={4} value={String(a.earn.perEuro)} onChange={e=>setA(i,{earn:{...a.earn,perEuro:n(e.target.value)}})}/></label>{' '}
+   <label>Points each<input inputMode="numeric" size={4} value={String(a.earn.fixed)} onChange={e=>setA(i,{earn:{...a.earn,fixed:Math.trunc(n(e.target.value))}})}/></label>{' '}
+   <label>Stamps<input inputMode="numeric" size={2} value={String(a.earn.stamps)} onChange={e=>setA(i,{earn:{...a.earn,stamps:Math.trunc(n(e.target.value))}})}/></label>{' '}
+   <label>On a refund<select value={a.refunds} onChange={e=>setA(i,{refunds:e.target.value as Activity['refunds']})}><option value="share">take back the refunded share</option><option value="whole">take back everything</option></select></label>{' '}
+   <button type="button" className="cui-secondary" onClick={()=>setO(x=>({...x,activities:x.activities.filter((_a,j)=>j!==i)}))}>Remove</button></p>)}
+  {unused.length>0&&<p><label>Add an activity<select value="" onChange={e=>{const kind=e.target.value;if(kind)setO(x=>({...x,activities:[...x.activities,{kind,intake:'manual',source:'staff',finalWhen:'completed',earn:{perEuro:0,fixed:1,stamps:0},refunds:'share'}]}));}}><option value="">—</option>{unused.map(k=><option key={k} value={k}>{k}</option>)}</select></label></p>}
+  <p>{(['points','stamps','tiers','referrals','newsletters'] as const).map(m=><label key={m}><input type="checkbox" checked={o.modules[m]} onChange={e=>setO(x=>({...x,modules:{...x.modules,[m]:e.target.checked}}))}/> {m} </label>)}</p>
+  <p><label>Language for suggested text<select value={o.locale} onChange={e=>setO(x=>({...x,locale:e.target.value as 'lt'|'en'}))}><option value="lt">Lithuanian</option><option value="en">English</option></select></label></p>
+  <p><label>Notes for the provider<textarea rows={2} cols={60} maxLength={2000} value={o.notes} onChange={e=>setO(x=>({...x,notes:e.target.value}))}/></label></p>
+  <button type="button" className="cui-secondary" onClick={()=>onSave({onboarding:o})}>Save onboarding and rebuild the programs</button>
  </fieldset>;
 }

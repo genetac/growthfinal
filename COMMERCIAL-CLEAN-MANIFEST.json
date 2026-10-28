@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-28T18:39:42.628Z",
-  "fileCount": 1571,
+  "generatedAt": "2026-10-28T18:47:20.976Z",
+  "fileCount": 1575,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "mail-readiness",
-    "reason": "Phase 9: newsletter real-test gate and owner checklist in both kits"
+    "operation": "client-onboarding",
+    "reason": "Phase 10 part 1: onboarding choices and LT/EN templates in Growth OS"
   },
   "files": [
     {
@@ -257,8 +257,8 @@
     },
     {
       "path": "app/admin/engagement-panel.tsx",
-      "size": 14270,
-      "sha256": "e48c5dd60d90fb8a4768bb5657cec108af4fa60e1b03ea2aa562e427af735944"
+      "size": 20227,
+      "sha256": "675707cb8a537e69ba97ce3929f6fdb1688d19d2b773c16fc5bcc1f1c0a83e81"
     },
     {
       "path": "app/admin/module-audit-panel.tsx",
@@ -2367,8 +2367,8 @@
     },
     {
       "path": "docs/current/CRM-LOYALTY-IMPLEMENTATION.md",
-      "size": 14319,
-      "sha256": "389066040021c7540e103ce1e1848e7d4d4e661a080f060c4cb13180399ba6de"
+      "size": 15599,
+      "sha256": "0f3820b6281902b831102ab35ce8d58f76068687584a08adeb27b37caccc257e"
     },
     {
       "path": "docs/current/ENGAGEMENT-ENGINE.md",
@@ -4447,13 +4447,18 @@
     },
     {
       "path": "lib/engagement-blueprints.ts",
-      "size": 29461,
-      "sha256": "4a90999c260369ba8a716051f1a687c1c7b62a32b1e124938ef523a6b768acf0"
+      "size": 31360,
+      "sha256": "65885d6dcdebf3edd90d5dcd4550f36a2f4ee916850aa3cbd03f9d18bb42186a"
     },
     {
       "path": "lib/engagement-coverage.ts",
       "size": 2413,
       "sha256": "03fd7c0504391ced9dd7cc22335fac5027c409b722759b3f6b882a9aa4f04c6f"
+    },
+    {
+      "path": "lib/engagement-onboarding.ts",
+      "size": 20045,
+      "sha256": "e5ea1a1851f3f4f09ce5677048bc55e0b62fa2ff06de0d9dafa8130ab703f178"
     },
     {
       "path": "lib/engagement-rewards.ts",
@@ -7286,6 +7291,11 @@
       "sha256": "07ac01f4ef3abae6ffadc268951985a03b0b8ec2c080bc180c93a93122a7eddb"
     },
     {
+      "path": "tests/completed/client-onboarding-20261028184720033.json",
+      "size": 1067,
+      "sha256": "43484cdef086481742e41d608adb982b5852d610ed4d752a6e3485986968f74e"
+    },
+    {
       "path": "tests/completed/coverage-map-20261028173307401.json",
       "size": 1042,
       "sha256": "c71ffae59e53853c9f55b6cbb5457fd13bef34e925dc935128808cb5aa98ce3e"
@@ -7576,6 +7586,16 @@
       "sha256": "dbf8353f77358bc12169b7bb7301e1978d5b503e002ee927229a8993672818fc"
     },
     {
+      "path": "tests/pairs/client-onboarding/behavior.test.mjs",
+      "size": 8970,
+      "sha256": "255ef92a3b8bb725ee4306c65be928529782fbf47934d12823d2b80e8807f099"
+    },
+    {
+      "path": "tests/pairs/client-onboarding/boundaries.test.mjs",
+      "size": 2900,
+      "sha256": "5d2b922b52aae3f6673e0da43ff4707e6e86448e049a80a1c233fb5c86ae5f3b"
+    },
+    {
       "path": "tests/pairs/coverage-map/behavior.test.mjs",
       "size": 2485,
       "sha256": "d9d6124355c5d5e6d37647e61c115a2eef0c464d5e2e5f05eb7a733d283bf18f"
@@ -7717,8 +7737,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 5548,
-      "sha256": "d3498a3e87e0dc7f640ba379d3ab42b794e5cd1630f5be9a1c1f9b7d7501e839"
+      "size": 6441,
+      "sha256": "8734364429d5d159f3defb7997eb4c964ddd5681ecd80faab6c5997f7dd9fd79"
     },
     {
       "path": "tests/pairs/reward-wording/behavior.test.mjs",

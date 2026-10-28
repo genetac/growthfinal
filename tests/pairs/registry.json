@@ -116,6 +116,22 @@
         }
       ],
       "receipt": "tests/completed/mail-readiness-20261028183941852.json"
+    },
+    {
+      "id": "client-onboarding",
+      "purpose": "Operators record per business what earns, how it reaches the kit (only the kit's own orders are automatic), when it counts, how it earns, what a refund does and which modules are on; Growth OS rebuilds the program drafts from it, adds provider tasks for anything the kits do not do, and offers Lithuanian and English suggested text per business type. Two businesses of one type configured differently, without claiming an integration that does not exist.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/client-onboarding/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/client-onboarding/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/client-onboarding-20261028184720033.json"
     }
   ]
 }
