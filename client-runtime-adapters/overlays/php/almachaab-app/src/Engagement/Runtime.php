@@ -396,8 +396,14 @@ final class Runtime
         if ($engine->getMeta('boot-migration')) return;
         $now = Units::now();
         $contactReport = self::backfillContactsFromKit();
-        $migration = null;
+        $migration = null; $backup = null;
         if (Db::one("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'LoyaltyProfile'")) {
+            // The PHP kit keeps the ledger in the same SQLite file as everything else, so the file is copied before the old
+            // loyalty rows are carried over. Restore = stop the site, put this copy back as the database file.
+            if ((int) Db::value('SELECT COUNT(*) FROM "LoyaltyProfile"') > 0) {
+                $backup = dirname((string) Config::get('db_path')) . '/backup-before-engagement-' . gmdate('Ymd-His') . '.db';
+                if (!is_file($backup)) Db::pdo()->exec('VACUUM INTO ' . Db::pdo()->quote($backup));
+            }
             $subjectOf = function (string $userId) use ($contacts, $now) {
                 $known = $contacts->forUser($userId);
                 if ($known) return $known['id'];
@@ -407,7 +413,7 @@ final class Runtime
             $migration = LegacyMigration::run($engine, ['pointsProgramId' => self::POINTS_PROGRAM, 'stampsProgramId' => self::STAMPS_PROGRAM, 'now' => $now, 'subjectOf' => $subjectOf]);
             foreach ($migration['mismatches'] as $m) $engine->attention('migration_mismatch', "profile:{$m['profileId']}", ['stored' => $m['storedPoints'], 'logSum' => $m['logSum']], $now);
         }
-        $engine->setMeta('boot-migration', Units::json(['at' => $now, 'contacts' => $contactReport, 'migration' => $migration]), $now);
+        $engine->setMeta('boot-migration', Units::json(['at' => $now, 'contacts' => $contactReport, 'migration' => $migration, 'backup' => $backup ? basename($backup) : null]), $now);
     }
 
     public static function bootReport(): ?array

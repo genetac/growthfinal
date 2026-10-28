@@ -19,7 +19,19 @@ const scratch = mkdtempSync(join(tmpdir(), 'growth-engagement-contract-'));
 process.env.DATABASE_URL = 'file:' + join(scratch, 'custom.db');
 process.env.CLIENT_DATA_DIR = scratch;
 process.env.APP_SECRET_KEY = randomBytes(32).toString('hex');
-const { db: shim, sql } = createShim(join(scratch, 'custom.db'), new URL('./db/seed.sql', import.meta.url));
+const { db: stand, sql } = createShim(join(scratch, 'custom.db'), new URL('./db/seed.sql', import.meta.url));
+// REAL_PRISMA_DIR: a folder with @prisma/client generated from the kit's schema with engineType "client" and
+// @prisma/adapter-libsql installed (see README.md). The kit's modules then run on the real Prisma Client against the same
+// SQLite file instead of the stand-in. Without it the stand-in is used and the output says so.
+let realPrisma = false, shim = stand;
+if (process.env.REAL_PRISMA_DIR) {
+  const { createRequire } = await import('node:module');
+  const req = createRequire(join(process.env.REAL_PRISMA_DIR, 'package.json'));
+  const { PrismaClient } = req('@prisma/client');
+  const { PrismaLibSQL } = req('@prisma/adapter-libsql');
+  shim = new PrismaClient({ adapter: new PrismaLibSQL({ url: 'file:' + join(scratch, 'custom.db') }) });
+  realPrisma = true;
+}
 (globalThis as unknown as { __shimDb: unknown }).__shimDb = shim;
 registerHooks({
   resolve(specifier, context, next) {
@@ -154,7 +166,7 @@ assert.equal((await loyalty.memberView('u4')).profile!.points, 36, 'the 30 point
 ok('an unused voucher returns its points by itself');
 
 // ---- rewards that may not exist ----------------------------------------------------------------------------------------
-shim.reward.create({ data: { name: 'Taurė vyno', description: '', pointsCost: 10, active: true } });
+await shim.reward.create({ data: { name: 'Taurė vyno', description: '', pointsCost: 10, active: true } });
 const wine = (await shim.reward.findMany({ where: { name: 'Taurė vyno' } }))[0];
 await assert.rejects(loyalty.redeemReward('u4', wine.id), /Alkoholio ir tabako/);
 ok('an alcohol reward cannot be redeemed');
@@ -396,6 +408,29 @@ ok('tiers and referrals: owner-only settings in euros; tier shown with what is m
   ok('coverage: restaurant kit view; newsletters not ready without a real test; imported tiers and referrals are suggestions (D7); unrecordable rules and file tasks listed; health referrals refused');
 }
 
+// ---- refunds and explanations (Phase 3) -------------------------------------------------------------------------------
+{
+  user('u31', 'refund@example.lt', 'Rasa');
+  await loyalty.enrolMember('u31', { consent: true, adultConfirmed: true });
+  order('rf1', { userId: 'u31', customerName: 'Rasa', email: 'refund@example.lt', total: 30, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 2], ['m-wine', 'Raudonasis vynas', 8.75, 2]) });
+  const earned = (await loyalty.awardForOrder(await o('rf1')))!;
+  const pts = () => loyalty.memberView('u31').then((v) => [v.profile!.points, v.profile!.stamps]);
+  const [p0] = await pts();
+  await assert.rejects(loyalty.refundOrder('rf1', { amountEuro: 31, reference: 'R-0', by: 'staff' }), /viršyti/);
+  const r1 = await loyalty.refundOrder('rf1', { amountEuro: 10, reference: 'R-1', by: 'staff' });
+  assert.equal(r1.full, false);
+  assert.equal((await loyalty.refundOrder('rf1', { amountEuro: 10, reference: 'R-1', by: 'staff' })).replay, true);
+  const [p1, s1] = await pts();
+  assert.equal(p0 - p1, Math.floor(earned.points * Math.floor(1000 * 1250 / 3000) / 1250));
+  assert.equal(s1, 1, 'the stamp stays on a partial refund');
+  assert.equal((await loyalty.refundOrder('rf1', { amountEuro: 20, reference: 'R-2', by: 'staff' })).full, true);
+  assert.deepEqual(await pts(), [p0 - earned.points, 0]);
+  const x = await loyalty.explainOrder('rf1');
+  assert.deepEqual([x.refunds.length, x.eligibleMinor, x.enrolled], [2, 1250, true]);
+  assert.ok(x.reasons.some((r) => /Alkoholis/.test(r)));
+  ok('refunds: partial refunds take back the eligible share, replays change nothing, a full refund takes points and stamp back; explanations say why');
+}
+
 // ---- erasure and retention -------------------------------------------------------------------------------------------
 const erased = await eraseMember('u4', 'member:u4');
 assert.equal(erased.forfeited, 36);
@@ -409,4 +444,5 @@ assert.deepEqual((await runRetention(new Date('2029-02-01T00:00:00Z').toISOStrin
 for (const a of engine.db.prepare('SELECT id FROM eng_accounts').all() as { id: string }[]) assert.deepEqual(checkAccount({ ...engine.history(a.id), shortfall: 'block' }), []);
 ok('erasure and 24-month retention: value written off, people unlinked, books still balance');
 
-console.log(JSON.stringify({ runtime: 'kit engagement modules + SQLite from the kit schema; Prisma replaced by a stand-in', checks, status: 'PASS' }, null, 1));
+console.log(JSON.stringify({ runtime: realPrisma ? 'kit engagement modules + SQLite from the kit schema; real Prisma Client 6 (engineType "client", libSQL driver adapter)' : 'kit engagement modules + SQLite from the kit schema; Prisma replaced by a stand-in', realPrisma, checks, status: 'PASS' }, null, 1));
+if (realPrisma) await (shim as unknown as { $disconnect(): Promise<void> }).$disconnect();

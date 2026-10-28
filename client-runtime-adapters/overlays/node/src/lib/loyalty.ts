@@ -1,7 +1,7 @@
 import { db } from "./db";
 import { setSetting } from "./settings";
 import {
-  CODE_PREFIX, POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, VOUCHER_MINUTES, activityFromOrder, displayRates, loyaltySettings, looksRestricted, newKey, refreshPrograms, restrictedSettings, runtime, type LoyaltySettings,
+  CODE_PREFIX, POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, VOUCHER_MINUTES, activityFromOrder, eligibleFor, displayRates, loyaltySettings, looksRestricted, newKey, refreshPrograms, restrictedSettings, runtime, type LoyaltySettings,
 } from "./engagement-runtime";
 import type { Order } from "@prisma/client";
 import { currentConsent } from "./engagement/packages/engagement-core/src/index";
@@ -153,6 +153,50 @@ export async function reverseForOrder(orderId: string, actor = "system") {
   const acct = c ? engine.accountsOfSubject(c.id).find((a) => a.programKey === "points") : undefined;
   if (acct?.status === "active") tiers.evaluate(acct.id, now);
   return { ...r, referralsReversed };
+}
+
+/**
+ * Staff record a refund of part or all of an order (the money itself is refunded through the payment provider or at the
+ * till). The matching share of the points is taken back: cumulative, rounded down for the member, exact on a full refund;
+ * the stamp and any referral payout are taken back only when the whole order is refunded. The same reference twice
+ * changes nothing.
+ */
+export async function refundOrder(orderId: string, input: { amountEuro: number; reference: string; by: string }) {
+  const order = await db.order.findUnique({ where: { id: orderId } });
+  if (!order) throw new Error("Užsakymas nerastas.");
+  const amountMinor = Math.round(Number(input.amountEuro) * 100);
+  const totalMinor = Math.round(order.total * 100);
+  if (!Number.isFinite(amountMinor) || amountMinor <= 0) throw new Error("Įveskite grąžinamą sumą.");
+  if (amountMinor > totalMinor) throw new Error("Grąžinama suma negali viršyti užsakymo sumos.");
+  if (!input.reference.trim()) throw new Error("Įveskite grąžinimo numerį ar pastabą.");
+  const { engine, contacts, tiers, referrals } = await runtime();
+  const now = new Date().toISOString();
+  const r = engine.refundSource({ sourceType: "orders", sourceId: orderId, refundKey: input.reference, amountMinor, totalMinor, by: input.by, now });
+  const referralsReversed = r.full ? referrals.onReversed("orders", orderId, now, input.by) : 0;
+  const c = contacts.forLink("order", orderId);
+  const acct = c ? engine.accountsOfSubject(c.id).find((a) => a.programKey === "points") : undefined;
+  if (acct?.status === "active") tiers.evaluate(acct.id, now);
+  return { ...r, referralsReversed };
+}
+
+/** What an order earned and why: the eligible amount, every entry, refunds and anything waiting for a person. */
+export async function explainOrder(orderId: string) {
+  const { engine, contacts } = await runtime();
+  const order = await db.order.findUnique({ where: { id: orderId } });
+  if (!order) throw new Error("Užsakymas nerastas.");
+  const contact = contacts.forLink("order", orderId) ?? (order.userId ? contacts.forUser(order.userId) : undefined);
+  const enrolled = contact ? engine.accountsOfSubject(contact.id).length > 0 : false;
+  const eligible = await eligibleFor(order as never);
+  const cfg = await getLoyaltyConfig();
+  const why = engine.explainSource("orders", orderId);
+  const reasons: string[] = [];
+  if (!cfg.enabled) reasons.push("Lojalumo programa išjungta.");
+  if (!contact) reasons.push("Užsakymas nesusietas su klientu (nėra paskyros, el. pašto ar telefono).");
+  else if (!enrolled) reasons.push("Klientas nedalyvauja lojalumo programoje.");
+  if (eligible.restrictedSeen) reasons.push("Alkoholis ir tabakas taškų neuždirba: skaičiuojama tik tinkama dalis.");
+  if (!eligible.readable) reasons.push("Užsakymo prekių nepavyko perskaityti, todėl niekas neuždirbta.");
+  if (order.paymentStatus !== "paid" && order.status !== "completed") reasons.push("Užsakymas dar neapmokėtas ir neįvykdytas.");
+  return { orderId, number: order.number, totalMinor: Math.round(order.total * 100), eligibleMinor: eligible.eligibleMinor, contactId: contact?.id ?? null, enrolled, reasons, ...why };
 }
 
 // ----------------------------------------------------------------------------------------

@@ -18373,5 +18373,997 @@
         }
       }
     ]
-  }
+  },
+  "refunds": [
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 0,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 0,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 1,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 1,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 7,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 7,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 12,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 12,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 1000,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 0
+      },
+      "award": 1000,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 0,
+      "already": 0,
+      "eligible": 416,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 0,
+      "already": 3,
+      "eligible": 416,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 1,
+      "already": 0,
+      "eligible": 416,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 1,
+      "already": 3,
+      "eligible": 416,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 7,
+      "already": 0,
+      "eligible": 416,
+      "takeBack": 2
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 7,
+      "already": 3,
+      "eligible": 416,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 12,
+      "already": 0,
+      "eligible": 416,
+      "takeBack": 3
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 12,
+      "already": 3,
+      "eligible": 416,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 1000,
+      "already": 0,
+      "eligible": 416,
+      "takeBack": 332
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1000
+      },
+      "award": 1000,
+      "already": 3,
+      "eligible": 416,
+      "takeBack": 329
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 0,
+      "already": 0,
+      "eligible": 625,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 0,
+      "already": 3,
+      "eligible": 625,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 1,
+      "already": 0,
+      "eligible": 625,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 1,
+      "already": 3,
+      "eligible": 625,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 7,
+      "already": 0,
+      "eligible": 625,
+      "takeBack": 3
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 7,
+      "already": 3,
+      "eligible": 625,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 12,
+      "already": 0,
+      "eligible": 625,
+      "takeBack": 6
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 12,
+      "already": 3,
+      "eligible": 625,
+      "takeBack": 3
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 1000,
+      "already": 0,
+      "eligible": 625,
+      "takeBack": 500
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 1500
+      },
+      "award": 1000,
+      "already": 3,
+      "eligible": 625,
+      "takeBack": 497
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 0,
+      "already": 0,
+      "eligible": 1249,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 0,
+      "already": 3,
+      "eligible": 1249,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 1,
+      "already": 0,
+      "eligible": 1249,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 1,
+      "already": 3,
+      "eligible": 1249,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 7,
+      "already": 0,
+      "eligible": 1249,
+      "takeBack": 6
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 7,
+      "already": 3,
+      "eligible": 1249,
+      "takeBack": 3
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 12,
+      "already": 0,
+      "eligible": 1249,
+      "takeBack": 11
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 12,
+      "already": 3,
+      "eligible": 1249,
+      "takeBack": 8
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 1000,
+      "already": 0,
+      "eligible": 1249,
+      "takeBack": 999
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 2999
+      },
+      "award": 1000,
+      "already": 3,
+      "eligible": 1249,
+      "takeBack": 996
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 0,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 0,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 1,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 1
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 1,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 7,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 7
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 7,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 4
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 12,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 12
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 12,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 9
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 1000,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 1000
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 3000
+      },
+      "award": 1000,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 997
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 0,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 0,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 1,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 1
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 1,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 7,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 7
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 7,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 4
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 12,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 12
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 12,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 9
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 1000,
+      "already": 0,
+      "eligible": 1250,
+      "takeBack": 1000
+    },
+    {
+      "i": {
+        "totalMinor": 3000,
+        "eligibleMinor": 1250,
+        "refundedMinor": 9000
+      },
+      "award": 1000,
+      "already": 3,
+      "eligible": 1250,
+      "takeBack": 997
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 0,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 0,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 1,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 1,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 7,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 7,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 12,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 12,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 1000,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 0,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 1000,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 0,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 0,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 1,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 1,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 7,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 7,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 12,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 12,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 1000,
+      "already": 0,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 1000,
+        "eligibleMinor": 0,
+        "refundedMinor": 500
+      },
+      "award": 1000,
+      "already": 3,
+      "eligible": 0,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 0,
+      "already": 0,
+      "eligible": 333,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 0,
+      "already": 3,
+      "eligible": 333,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 1,
+      "already": 0,
+      "eligible": 333,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 1,
+      "already": 3,
+      "eligible": 333,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 7,
+      "already": 0,
+      "eligible": 333,
+      "takeBack": 2
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 7,
+      "already": 3,
+      "eligible": 333,
+      "takeBack": 0
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 12,
+      "already": 0,
+      "eligible": 333,
+      "takeBack": 4
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 12,
+      "already": 3,
+      "eligible": 333,
+      "takeBack": 1
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 1000,
+      "already": 0,
+      "eligible": 333,
+      "takeBack": 333
+    },
+    {
+      "i": {
+        "totalMinor": 999,
+        "eligibleMinor": 999,
+        "refundedMinor": 333
+      },
+      "award": 1000,
+      "already": 3,
+      "eligible": 333,
+      "takeBack": 330
+    }
+  ]
 }

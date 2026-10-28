@@ -6,7 +6,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
-  coverageFor, coverageMatrix, COVERAGE_VERSION,
+  coverageFor, coverageMatrix, COVERAGE_VERSION, awardToTakeBack, refundedEligible,
   currentPeriodEnd, evaluateTier, validateLadder, fraudSignals, normEmail, normPhone, normCode, qualify, payoutKeys,
   CAMPAIGN_AUDIENCES, approveCampaign, b64url, batchSize, campaignAudience, emailHash, isSuppressed, unsubscribeKey, unsubscribeToken, validateCampaign,
   MemoryStore, backfillContacts, blueprintFor, currentConsent, decide, evaluate, matchContact, mergeConsent, normalizeEmail, normalizePhone, segmentOf, requestApproval, requirementFor, retentionPlan, validateProgram, BUSINESS_TYPES,
@@ -214,6 +214,14 @@ async function runCampaigns() {
   };
 }
 
+function runRefunds() {
+  const shares = [[3000, 1250, 0], [3000, 1250, 1000], [3000, 1250, 1500], [3000, 1250, 2999], [3000, 1250, 3000], [3000, 1250, 9000], [0, 0, 500], [1000, 0, 500], [999, 999, 333]];
+  return shares.flatMap(([totalMinor, eligibleMinor, refundedMinor]) => [0, 1, 7, 12, 1000].flatMap((award) => [0, 3].map((already) => {
+    const i = { totalMinor, eligibleMinor, refundedMinor };
+    return { i, award, already, eligible: refundedEligible(i), takeBack: awardToTakeBack(award, already, i) };
+  })));
+}
+
 function runCoverage() {
   const node = ['orders', 'member_page_tiers', 'member_page_referrals', 'member_page_newsletter'];
   const confirmation = { confirmedBy: 'Dr A', role: 'adviser', at: '2026-10-01T00:00:00Z', scope: 'points' };
@@ -287,7 +295,7 @@ const file = new URL('../vectors/ledger-v1.json', import.meta.url);
 const policyFile = new URL('../vectors/policy-v1.json', import.meta.url);
 const mode = process.argv[2] ?? 'check';
 const now = JSON.stringify({ version: 1, scenarios: run() }, null, 2) + '\n';
-const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals(), coverage: runCoverage() }, null, 2) + '\n';
+const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals(), coverage: runCoverage(), refunds: runRefunds() }, null, 2) + '\n';
 if (mode === 'write') { writeFileSync(file, now); writeFileSync(policyFile, policyNow); console.log('vectors written'); }
 else if (readFileSync(file, 'utf8') !== now) { console.error('engine output differs from vectors/ledger-v1.json'); process.exit(1); }
 else if (readFileSync(policyFile, 'utf8') !== policyNow) { console.error('engine output differs from vectors/policy-v1.json'); process.exit(1); }

@@ -160,6 +160,44 @@ final class Loyalty
         return $r;
     }
 
+    /** Staff record a refund of part or all of an order; the matching share of points is taken back (see refundOrder in the Node kit). */
+    public static function refundOrder(string $orderId, float $amountEuro, string $reference, string $by): array
+    {
+        $o = Db::one('SELECT * FROM "Order" WHERE id = ?', [$orderId]);
+        if (!$o) throw new HttpError(404, 'Užsakymas nerastas.');
+        $amount = (int) round($amountEuro * 100); $total = (int) round((float) $o['total'] * 100);
+        if ($amount <= 0) throw new HttpError(400, 'Įveskite grąžinamą sumą.');
+        if ($amount > $total) throw new HttpError(400, 'Grąžinama suma negali viršyti užsakymo sumos.');
+        if (trim($reference) === '') throw new HttpError(400, 'Įveskite grąžinimo numerį ar pastabą.');
+        $engine = Runtime::engine(); $now = self::now();
+        try { $r = $engine->refundSource(['sourceType' => 'orders', 'sourceId' => $orderId, 'refundKey' => $reference, 'amountMinor' => $amount, 'totalMinor' => $total, 'by' => $by, 'now' => $now]); }
+        catch (EngagementError $e) { throw new HttpError(400, $e->getMessage()); }
+        $r['referralsReversed'] = $r['full'] ? Runtime::referrals()->onReversed('orders', $orderId, $now, $by) : 0;
+        $c = Runtime::contacts()->forLink('order', $orderId);
+        $acct = $c ? self::accountsOf($c['id'])['points'] : null;
+        if ($acct && $acct['status'] === 'active') Runtime::tiers()->evaluate($acct['id'], $now);
+        return $r;
+    }
+
+    /** What an order earned and why. */
+    public static function explainOrder(string $orderId): array
+    {
+        $o = Db::one('SELECT * FROM "Order" WHERE id = ?', [$orderId]);
+        if (!$o) throw new HttpError(404, 'Užsakymas nerastas.');
+        $engine = Runtime::engine(); $contacts = Runtime::contacts();
+        $contact = $contacts->forLink('order', $orderId) ?? (!empty($o['userId']) ? $contacts->forUser($o['userId']) : null);
+        $enrolled = $contact ? count($engine->accountsOfSubject($contact['id'])) > 0 : false;
+        $el = Runtime::eligibleFor($o);
+        $reasons = [];
+        if (!self::config()['enabled']) $reasons[] = 'Lojalumo programa išjungta.';
+        if (!$contact) $reasons[] = 'Užsakymas nesusietas su klientu (nėra paskyros, el. pašto ar telefono).';
+        elseif (!$enrolled) $reasons[] = 'Klientas nedalyvauja lojalumo programoje.';
+        if ($el['restrictedSeen']) $reasons[] = 'Alkoholis ir tabakas taškų neuždirba: skaičiuojama tik tinkama dalis.';
+        if (!$el['readable']) $reasons[] = 'Užsakymo prekių nepavyko perskaityti, todėl niekas neuždirbta.';
+        if ($o['paymentStatus'] !== 'paid' && $o['status'] !== 'completed') $reasons[] = 'Užsakymas dar neapmokėtas ir neįvykdytas.';
+        return ['orderId' => $orderId, 'number' => $o['number'], 'totalMinor' => (int) round((float) $o['total'] * 100), 'eligibleMinor' => $el['eligibleMinor'], 'contactId' => $contact['id'] ?? null, 'enrolled' => $enrolled, 'reasons' => $reasons] + $engine->explainSource('orders', $orderId);
+    }
+
     // ---------- rewards ----------
 
     private static function mirrorReward(string $rewardId): string

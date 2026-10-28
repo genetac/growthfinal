@@ -159,6 +159,10 @@ final class EngagementApi
                     if (!Db::one('SELECT id FROM Reward WHERE id = ?', [$id])) $bad('Prizas nerastas.', 404);
                     Db::exec('UPDATE Reward SET name = ?' . ($desc !== null ? ', description = ?' : '') . ' WHERE id = ?', $desc !== null ? [$name, $desc, $id] : [$name, $id]);
                     Http::ok(['ok' => true, 'reward' => ['id' => $id, 'name' => $name, 'description' => $desc], 'by' => $actor]);
+                case 'order-refund':
+                    Http::ok(['ok' => true, 'refund' => Loyalty::refundOrder(self::str($b, 'orderId'), (float) ($b['amountEuro'] ?? 0), mb_substr(self::str($b, 'reference'), 0, 120), $actor)]);
+                case 'order-explain':
+                    Http::ok(['ok' => true, 'explanation' => Loyalty::explainOrder(self::str($b, 'orderId'))]);
                 case 'tier-settings':
                     Http::ok(['ok' => true, 'settings' => Runtime::saveTierSettings(is_array($b['value'] ?? null) ? $b['value'] : [], $actor, $role)]);
                 case 'referral-settings':

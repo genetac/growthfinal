@@ -18,6 +18,16 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Refunds, explanations and real Prisma — 28 October 2026
+
+Same container (Node 24.22.1, PHP 8.3.6). Nothing below is CI, a browser check or a deployment.
+
+- Engine 0.4.0: **129 tests pass**; PHP reproduces all **531** golden-vector comparisons (180 refund cases added).
+- **Real Prisma Client:** `node-engagement.mts` passes on Prisma Client 6.19.3 (Rust-free `engineType "client"`, libSQL driver adapter, prepared by `scripts/prepare-real-prisma.mjs`) — 21 checks, `"realPrisma": true` — and on the stand-in. The real client found one test defect the stand-in hid: a reward created without `await` (Prisma runs a query only when it is awaited); fixed. The kit's production query engine (Rust) still cannot be downloaded here and was not run.
+- PHP contracts: `php-ledger.php` (3 groups), `php-coverage.php`, `php-tiers-referrals.php`, `php-engagement.php`, `php-marketing.php`: PASS.
+- Stage 3: pairs `coverage-map` and `ledger-refunds`, 12 tests, all pass. Regression (`--regression`): 163 tests, 161 passed, 2 historical skips.
+- Not run: PHP 8.1, a browser, GitHub Actions, any deployment or real mail provider.
+
 ## Test policy D2 and coverage map — 28 October 2026
 
 Same container (Node 24.22.1, PHP 8.3.6, no Prisma engines, no mail provider). Nothing below is CI, a browser check or a deployment.

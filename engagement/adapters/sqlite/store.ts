@@ -6,7 +6,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import { SCHEMA_SQL } from './schema-sql.ts';
 import {
-  EngagementError, accountEvent, checkRedeem, move, voucherCode, adjustmentKey, decide as decideApproval, decideCommand, eventsFor, evaluate, liabilityReport, lookupsFor, openAccount,
+  EngagementError, accountEvent, awardToTakeBack, checkRedeem, refundedEligible, move, voucherCode, adjustmentKey, decide as decideApproval, decideCommand, eventsFor, evaluate, liabilityReport, lookupsFor, openAccount,
   pseudonymToken, requestApproval, requirementFor, retentionPlan, validateProgram, validateRewardSeed,
   type Account, type Activity, type ApprovalRequest, type ApprovalRole, type ApprovalSettings, type ApprovalSubject, type Command, type Decision,
   type DecisionRefusal, type EarnRule, type Redemption, type RedeemRefusal, type Refusal, type Reward, type Entry, type Hold, type LiabilityReport, type Lot, type ProgramConfig, type ProgramPolicy,
@@ -54,6 +54,9 @@ export class SqliteEngagement {
       this.db.exec('DROP INDEX IF EXISTS eng_referrals_one_referee; DROP TABLE eng_referrals;');
     }
     this.db.exec(schemaSql());
+    // 0.4: refunded_minor on eng_activities (files created by 0.3 lack it).
+    const cols = (this.db.prepare('PRAGMA table_info(eng_activities)').all() as Row[]).map((c) => String(c.name));
+    if (!cols.includes('refunded_minor')) this.db.exec('ALTER TABLE eng_activities ADD COLUMN refunded_minor INTEGER NOT NULL DEFAULT 0');
   }
 
   private depth = 0;
@@ -148,6 +151,58 @@ export class SqliteEngagement {
       }
       return { reversed, unrecovered, accounts: accounts.size };
     });
+  }
+
+  /**
+   * Record a refund of part or all of an activity and take back the matching share of what it earned (engine: refunds.ts).
+   * The same refund key twice changes nothing. When the refunds reach the total, everything it earned is taken back and the
+   * activity no longer counts for tiers. Whatever could not be recovered is raised for a person.
+   */
+  refundSource(input: { sourceType: string; sourceId: string; refundKey: string; amountMinor: number; by: string; now: string; totalMinor?: number }):
+    { refundedMinor: number; totalMinor: number; refundedEligibleMinor: number; full: boolean; tookBack: number; unrecovered: number; replay: boolean } {
+    return this.tx(() => {
+      if (!Number.isSafeInteger(input.amountMinor) || input.amountMinor <= 0) throw new EngagementError('invalid_amount', 'refund amount must be a whole number of cents above 0');
+      const key = input.refundKey.trim().slice(0, 120);
+      if (!key) throw new EngagementError('invalid_refund', 'a refund reference is required');
+      const res = this.db.prepare('INSERT INTO eng_refunds (tenant_id, source, source_id, refund_key, amount_minor, by, at) VALUES (?,?,?,?,?,?,?) ON CONFLICT DO NOTHING')
+        .run(this.tenant, input.sourceType, input.sourceId, key, input.amountMinor, input.by, input.now);
+      const replay = Number(res.changes) === 0;
+      const act = this.db.prepare('SELECT MAX(amount_minor) AS amount, MAX(eligible_minor) AS eligible FROM eng_activities WHERE tenant_id = ? AND source = ? AND activity_id = ?').get(this.tenant, input.sourceType, input.sourceId) as Row;
+      const totalMinor = act.amount === null ? (input.totalMinor ?? 0) : num(act.amount);
+      const eligibleMinor = act.eligible === null ? totalMinor : num(act.eligible);
+      const refundedMinor = Math.min(totalMinor || Infinity, num((this.db.prepare('SELECT COALESCE(SUM(amount_minor),0) AS s FROM eng_refunds WHERE tenant_id = ? AND source = ? AND source_id = ?').get(this.tenant, input.sourceType, input.sourceId) as Row).s));
+      const share = { totalMinor, eligibleMinor, refundedMinor };
+      const refEligible = refundedEligible(share);
+      const full = totalMinor > 0 && refundedMinor >= totalMinor;
+      this.db.prepare('UPDATE eng_activities SET refunded_minor = ?, reversed_at = CASE WHEN ? THEN COALESCE(reversed_at, ?) ELSE reversed_at END WHERE tenant_id = ? AND source = ? AND activity_id = ?')
+        .run(refEligible, full ? 1 : 0, input.now, this.tenant, input.sourceType, input.sourceId);
+      let tookBack = 0, unrecovered = 0;
+      for (const e of this.db.prepare("SELECT id, account_id, key, delta FROM eng_entries WHERE source_type = ? AND source_id = ? AND kind = 'earn' AND tenant_id = ?").all(input.sourceType, input.sourceId, this.tenant) as Row[]) {
+        const undone = num((this.db.prepare('SELECT COALESCE(SUM(ABS(delta)),0) AS s FROM eng_entries WHERE undoes = ?').get(String(e.id)) as Row).s);
+        const unrec = num((this.db.prepare("SELECT COALESCE(SUM(json_extract(detail, '$.unrecovered')),0) AS s FROM eng_attention WHERE tenant_id = ? AND kind = 'unrecovered_refund' AND ref LIKE ?").get(this.tenant, `${input.sourceType}:${input.sourceId}:${String(e.account_id)}%`) as Row).s);
+        const amount = awardToTakeBack(num(e.delta), undone + unrec, share);
+        if (amount <= 0) continue;
+        const d = this.runInside(String(e.account_id), { type: 'undo', key: `refund:${String(e.key)}:${key}`, targetId: String(e.id), amount, note: `refund ${key}: ${input.sourceType} ${input.sourceId}`, actor: input.by }, input.now);
+        if (d.outcome === 'applied') tookBack += amount - d.unrecovered;
+        if (d.unrecovered > 0) {
+          unrecovered += d.unrecovered;
+          this.attention('unrecovered_refund', `${input.sourceType}:${input.sourceId}:${String(e.account_id)}:${key}`, { account: String(e.account_id), order: input.sourceId, unrecovered: d.unrecovered }, input.now);
+        }
+      }
+      return { refundedMinor, totalMinor, refundedEligibleMinor: refEligible, full, tookBack, unrecovered, replay };
+    });
+  }
+
+  /** Why an activity earned what it earned: the recorded activity, every entry it caused and any refund, for staff. */
+  explainSource(sourceType: string, sourceId: string) {
+    const activities = (this.db.prepare('SELECT v.*, p.key AS program_key FROM eng_activities v JOIN eng_accounts a ON a.id = v.account_id JOIN eng_programs p ON p.id = a.program_id WHERE v.tenant_id = ? AND v.source = ? AND v.activity_id = ?').all(this.tenant, sourceType, sourceId) as Row[])
+      .map((r) => ({ program: String(r.program_key), accountId: String(r.account_id), kind: String(r.kind), amountMinor: r.amount_minor === null ? null : num(r.amount_minor), eligibleMinor: r.eligible_minor === null ? null : num(r.eligible_minor), refundedMinor: num(r.refunded_minor), at: String(r.at), reversedAt: str(r.reversed_at) }));
+    const entries = (this.db.prepare('SELECT * FROM eng_entries WHERE tenant_id = ? AND source_type = ? AND source_id = ? ORDER BY at, seq').all(this.tenant, sourceType, sourceId) as Row[]).map(toEntry)
+      .map((e) => ({ accountId: e.accountId, kind: e.kind, delta: e.delta, note: e.note, actor: e.actor, at: e.at }));
+    const refunds = (this.db.prepare('SELECT refund_key, amount_minor, by, at FROM eng_refunds WHERE tenant_id = ? AND source = ? AND source_id = ? ORDER BY at').all(this.tenant, sourceType, sourceId) as Row[])
+      .map((r) => ({ reference: String(r.refund_key), amountMinor: num(r.amount_minor), by: String(r.by), at: String(r.at) }));
+    const attention = this.openAttention().filter((a) => a.ref.startsWith(`${sourceType}:${sourceId}:`));
+    return { activities, entries, refunds, attention };
   }
 
   config(programId: string): ProgramConfig {

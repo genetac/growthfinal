@@ -31,6 +31,9 @@ final class Store
             Db::pdo()->exec('DROP INDEX IF EXISTS eng_referrals_one_referee; DROP TABLE eng_referrals;');
         }
         Db::pdo()->exec(self::schemaSql());
+        // 0.4: refunded_minor on eng_activities (files created by 0.3 lack it).
+        $cols = array_column(Db::all('PRAGMA table_info(eng_activities)'), 'name');
+        if (!in_array('refunded_minor', $cols, true)) Db::pdo()->exec('ALTER TABLE eng_activities ADD COLUMN refunded_minor INTEGER NOT NULL DEFAULT 0');
     }
 
     public function tx(callable $fn): mixed { return Db::tx($fn); }
@@ -225,6 +228,56 @@ final class Store
     }
 
     /** Take back what an activity earned (a cancelled or refunded order). Whatever cannot be recovered is raised for a person. */
+    /** Record a refund of part or all of an activity and take back the matching share of what it earned. Port of SqliteEngagement.refundSource. */
+    public function refundSource(array $in): array
+    {
+        return $this->tx(function () use ($in) {
+            $amount = $in['amountMinor'];
+            if (!is_int($amount) || $amount <= 0) throw new EngagementError('invalid_amount', 'refund amount must be a whole number of cents above 0');
+            $key = mb_substr(trim((string) $in['refundKey']), 0, 120);
+            if ($key === '') throw new EngagementError('invalid_refund', 'a refund reference is required');
+            [$st, $sid, $now, $by] = [$in['sourceType'], $in['sourceId'], $in['now'], $in['by']];
+            $replay = Db::exec('INSERT INTO eng_refunds (tenant_id, source, source_id, refund_key, amount_minor, by, at) VALUES (?,?,?,?,?,?,?) ON CONFLICT DO NOTHING', [$this->tenant, $st, $sid, $key, $amount, $by, $now]) === 0;
+            $act = Db::one('SELECT MAX(amount_minor) AS amount, MAX(eligible_minor) AS eligible FROM eng_activities WHERE tenant_id = ? AND source = ? AND activity_id = ?', [$this->tenant, $st, $sid]);
+            $total = $act['amount'] === null ? (int) ($in['totalMinor'] ?? 0) : (int) $act['amount'];
+            $eligible = $act['eligible'] === null ? $total : (int) $act['eligible'];
+            $sum = (int) Db::value('SELECT COALESCE(SUM(amount_minor),0) FROM eng_refunds WHERE tenant_id = ? AND source = ? AND source_id = ?', [$this->tenant, $st, $sid]);
+            $refunded = $total > 0 ? min($total, $sum) : $sum;
+            $share = ['totalMinor' => $total, 'eligibleMinor' => $eligible, 'refundedMinor' => $refunded];
+            $refEligible = Refunds::refundedEligible($share);
+            $full = $total > 0 && $refunded >= $total;
+            Db::exec('UPDATE eng_activities SET refunded_minor = ?, reversed_at = CASE WHEN ? THEN COALESCE(reversed_at, ?) ELSE reversed_at END WHERE tenant_id = ? AND source = ? AND activity_id = ?', [$refEligible, $full ? 1 : 0, $now, $this->tenant, $st, $sid]);
+            $took = 0; $unrecovered = 0;
+            foreach (Db::all("SELECT id, account_id, key, delta FROM eng_entries WHERE source_type = ? AND source_id = ? AND kind = 'earn' AND tenant_id = ?", [$st, $sid, $this->tenant]) as $e) {
+                $undone = (int) Db::value('SELECT COALESCE(SUM(ABS(delta)),0) FROM eng_entries WHERE undoes = ?', [$e['id']]);
+                $unrec = (int) Db::value("SELECT COALESCE(SUM(json_extract(detail, '$.unrecovered')),0) FROM eng_attention WHERE tenant_id = ? AND kind = 'unrecovered_refund' AND ref LIKE ?", [$this->tenant, "$st:$sid:{$e['account_id']}%"]);
+                $take = Refunds::awardToTakeBack((int) $e['delta'], $undone + $unrec, $share);
+                if ($take <= 0) continue;
+                $d = $this->runInside((string) $e['account_id'], ['type' => 'undo', 'key' => "refund:{$e['key']}:$key", 'targetId' => (string) $e['id'], 'amount' => $take, 'note' => "refund $key: $st $sid", 'actor' => $by], $now);
+                if ($d['outcome'] === 'applied') $took += $take - $d['unrecovered'];
+                if ($d['unrecovered'] > 0) {
+                    $unrecovered += $d['unrecovered'];
+                    $this->attention('unrecovered_refund', "$st:$sid:{$e['account_id']}:$key", ['account' => (string) $e['account_id'], 'order' => $sid, 'unrecovered' => $d['unrecovered']], $now);
+                }
+            }
+            return ['refundedMinor' => $refunded, 'totalMinor' => $total, 'refundedEligibleMinor' => $refEligible, 'full' => $full, 'tookBack' => $took, 'unrecovered' => $unrecovered, 'replay' => $replay];
+        });
+    }
+
+    /** Why an activity earned what it earned: recorded activity, entries, refunds and open attention items. */
+    public function explainSource(string $st, string $sid): array
+    {
+        $activities = array_map(fn($r) => ['program' => (string) $r['program_key'], 'accountId' => (string) $r['account_id'], 'kind' => (string) $r['kind'], 'amountMinor' => $r['amount_minor'] === null ? null : (int) $r['amount_minor'],
+            'eligibleMinor' => $r['eligible_minor'] === null ? null : (int) $r['eligible_minor'], 'refundedMinor' => (int) $r['refunded_minor'], 'at' => (string) $r['at'], 'reversedAt' => $r['reversed_at']],
+            Db::all('SELECT v.*, p.key AS program_key FROM eng_activities v JOIN eng_accounts a ON a.id = v.account_id JOIN eng_programs p ON p.id = a.program_id WHERE v.tenant_id = ? AND v.source = ? AND v.activity_id = ?', [$this->tenant, $st, $sid]));
+        $entries = array_map(fn($r) => ['accountId' => (string) $r['account_id'], 'kind' => (string) $r['kind'], 'delta' => (int) $r['delta'], 'note' => $r['note'], 'actor' => $r['actor'], 'at' => (string) $r['at']],
+            Db::all('SELECT * FROM eng_entries WHERE tenant_id = ? AND source_type = ? AND source_id = ? ORDER BY at, seq', [$this->tenant, $st, $sid]));
+        $refunds = array_map(fn($r) => ['reference' => (string) $r['refund_key'], 'amountMinor' => (int) $r['amount_minor'], 'by' => (string) $r['by'], 'at' => (string) $r['at']],
+            Db::all('SELECT * FROM eng_refunds WHERE tenant_id = ? AND source = ? AND source_id = ? ORDER BY at', [$this->tenant, $st, $sid]));
+        $attention = array_values(array_filter($this->openAttention(), fn($a) => str_starts_with($a['ref'], "$st:$sid:")));
+        return ['activities' => $activities, 'entries' => $entries, 'refunds' => $refunds, 'attention' => $attention];
+    }
+
     public function reverseSource(string $sourceType, string $sourceId, string $now, string $actor): array
     {
         return $this->tx(function () use ($sourceType, $sourceId, $now, $actor) {

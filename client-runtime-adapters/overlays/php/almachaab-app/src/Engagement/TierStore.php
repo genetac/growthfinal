@@ -17,7 +17,7 @@ final class TierStore
         $from = $ladder['windowDays'] === null ? '0000' : Units::iso(Units::ms($now) - (int) $ladder['windowDays'] * 86_400_000);
         $earned = (int) Db::value("SELECT COALESCE(SUM(e.delta),0) FROM eng_entries e WHERE e.account_id = ? AND e.at >= ? AND e.at <= ?
             AND (e.kind = 'earn' OR (e.kind = 'reverse' AND e.undoes IN (SELECT id FROM eng_entries WHERE account_id = ? AND kind = 'earn')))", [$accountId, $from, $now, $accountId]);
-        $act = Db::one('SELECT COALESCE(SUM(COALESCE(eligible_minor, amount_minor, 0)),0) AS spend, COUNT(*) AS visits FROM eng_activities WHERE account_id = ? AND at >= ? AND at <= ? AND reversed_at IS NULL', [$accountId, $from, $now]);
+        $act = Db::one('SELECT COALESCE(SUM(MAX(0, COALESCE(eligible_minor, amount_minor, 0) - refunded_minor)),0) AS spend, COUNT(*) AS visits FROM eng_activities WHERE account_id = ? AND at >= ? AND at <= ? AND reversed_at IS NULL', [$accountId, $from, $now]);
         return ['valueEarned' => max(0, $earned), 'spendMinor' => (int) $act['spend'], 'visits' => (int) $act['visits'], 'at' => $now];
     }
 

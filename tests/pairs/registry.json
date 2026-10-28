@@ -18,6 +18,22 @@
         }
       ],
       "receipt": "tests/completed/coverage-map-20261028173307401.json"
+    },
+    {
+      "id": "ledger-refunds",
+      "purpose": "Partial and full refunds take back the eligible share of what an activity earned (cumulative, rounded down for the member, exact when complete, once per reference) in both kits; staff can see why an order earned what it did; the PHP kit copies its database before the first migration.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ledger-refunds/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ledger-refunds/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ledger-refunds-20261028174314281.json"
     }
   ]
 }

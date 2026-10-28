@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { can, cmsActor, getSessionState } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { DEFAULT_STAMP_REWARD, POINTS_PROGRAM, importedSuggestions, kitCoverage, referralSettings, saveReferralSettings, saveTierSettings, tierSettings, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, rewardNameProblem, rewardWording, runtime, setStampRewardName } from "@/lib/engagement-runtime";
-import { contactForUser, enrolMember, markRedemptionUsed } from "@/lib/loyalty";
+import { contactForUser, enrolMember, explainOrder, markRedemptionUsed, refundOrder } from "@/lib/loyalty";
 import { eraseMember } from "@/lib/retention";
 import { ConfigImportError, importEngagementConfig, importedConfig } from "@/lib/engagement-config";
 import { MarketingError, contactStats, marketingSettings, sendCampaignBatch, setMarketingSettings } from "@/lib/marketing-email";
@@ -21,6 +21,7 @@ export const dynamic = "force-dynamic";
  *                           · consent-record (staff record a customer's yes/no to newsletters) · suppress-address
  *                           · marketing-settings (owner) · campaign-create · campaign-dry-run · campaign-approve · campaign-send · campaign-cancel
  *                           · stamp-reward-name · reward-wording (owner or staff: rename rewards; alcohol, tobacco, cash and draws are refused)
+ *                           · order-refund (a partial or full refund takes back the matching share of points) · order-explain (why an order earned what it did)
  *                           · tier-settings · referral-settings (owner: tiers by spend, visits or points; referral awards for both sides)
  * Everything is recorded with who did it. Nobody approves their own request.
  */
@@ -194,6 +195,8 @@ export async function POST(req: NextRequest) {
       const reward = await db.reward.update({ where: { id }, data: { name, ...(description !== undefined ? { description } : {}) } });
       return NextResponse.json({ ok: true, reward: { id: reward.id, name: reward.name, description: reward.description }, by: actor });
     }
+    if (action === "order-refund") return NextResponse.json({ ok: true, refund: await refundOrder(String(b.orderId || ""), { amountEuro: Number(b.amountEuro), reference: String(b.reference || "").slice(0, 120), by: actor }) });
+    if (action === "order-explain") return NextResponse.json({ ok: true, explanation: await explainOrder(String(b.orderId || "")) });
     if (action === "tier-settings") return NextResponse.json({ ok: true, settings: await saveTierSettings((b.value || {}) as never, actor, role) });
     if (action === "referral-settings") return NextResponse.json({ ok: true, settings: await saveReferralSettings((b.value || {}) as never, actor, role) });
     if (action === "backfill-contacts") return NextResponse.json({ ok: true, ...(await backfillContactsFromKit()) });

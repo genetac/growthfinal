@@ -30,7 +30,7 @@ export class TierStore {
     const from = ladder.windowDays === null ? '0000' : new Date(Date.parse(now) - ladder.windowDays * 86_400_000).toISOString();
     const earned = this.db.prepare(`SELECT COALESCE(SUM(e.delta),0) AS v FROM eng_entries e WHERE e.account_id = ? AND e.at >= ? AND e.at <= ?
       AND (e.kind = 'earn' OR (e.kind = 'reverse' AND e.undoes IN (SELECT id FROM eng_entries WHERE account_id = ? AND kind = 'earn')))`).get(accountId, from, now, accountId) as Row;
-    const act = this.db.prepare(`SELECT COALESCE(SUM(COALESCE(eligible_minor, amount_minor, 0)),0) AS spend, COUNT(*) AS visits FROM eng_activities
+    const act = this.db.prepare(`SELECT COALESCE(SUM(MAX(0, COALESCE(eligible_minor, amount_minor, 0) - refunded_minor)),0) AS spend, COUNT(*) AS visits FROM eng_activities
       WHERE account_id = ? AND at >= ? AND at <= ? AND reversed_at IS NULL`).get(accountId, from, now) as Row;
     return { valueEarned: Math.max(0, num(earned.v)), spendMinor: num(act.spend), visits: num(act.visits), at: now };
   }

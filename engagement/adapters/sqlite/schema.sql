@@ -192,8 +192,25 @@ CREATE TABLE IF NOT EXISTS eng_activities (
   eligible_minor INTEGER,
   at TEXT NOT NULL,
   reversed_at TEXT,
+  refunded_minor INTEGER NOT NULL DEFAULT 0,   -- eligible amount refunded so far (partial refunds); tiers by spend subtract it
   PRIMARY KEY (account_id, source, activity_id)
 );
+
+-- Refunds recorded against an activity, one row per refund reference. Append-only; the total so far decides what is taken back.
+CREATE TABLE IF NOT EXISTS eng_refunds (
+  tenant_id TEXT NOT NULL,
+  source TEXT NOT NULL,
+  source_id TEXT NOT NULL,
+  refund_key TEXT NOT NULL,
+  amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+  by TEXT NOT NULL,
+  at TEXT NOT NULL,
+  PRIMARY KEY (tenant_id, source, source_id, refund_key)
+);
+CREATE TRIGGER IF NOT EXISTS eng_refunds_no_update BEFORE UPDATE ON eng_refunds
+BEGIN SELECT RAISE(ABORT, 'eng_refunds is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS eng_refunds_no_delete BEFORE DELETE ON eng_refunds
+BEGIN SELECT RAISE(ABORT, 'eng_refunds is append-only'); END;
 CREATE INDEX IF NOT EXISTS eng_activities_at ON eng_activities(account_id, at);
 
 -- Tiers (VALUE-TIERS-3). The tier is recomputed from recorded activity; this row only remembers the result,

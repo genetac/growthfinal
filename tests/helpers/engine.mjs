@@ -11,7 +11,7 @@ export const engineDir = dir;
 const FILES = [
   'packages/engagement-core/test/ledger.test.ts', 'packages/engagement-core/test/rules-and-policy.test.ts', 'packages/engagement-core/test/v02-decisions.test.ts',
   'packages/engagement-core/test/contacts-consent-segments.test.ts', 'packages/engagement-core/test/config-envelope.test.ts', 'packages/contracts/test/contracts.test.ts',
-  'adapters/sqlite/test/sqlite.test.ts', 'adapters/sqlite/test/sqlite-v02.test.ts', 'adapters/sqlite/test/redemptions.test.ts', 'adapters/sqlite/test/contacts.test.ts', 'adapters/sqlite/test/store-support.test.ts', 'adapters/sqlite/test/campaigns.test.ts', 'adapters/sqlite/test/tiers-referrals.test.ts', 'packages/engagement-core/test/coverage.test.ts',
+  'adapters/sqlite/test/sqlite.test.ts', 'adapters/sqlite/test/sqlite-v02.test.ts', 'adapters/sqlite/test/redemptions.test.ts', 'adapters/sqlite/test/contacts.test.ts', 'adapters/sqlite/test/store-support.test.ts', 'adapters/sqlite/test/campaigns.test.ts', 'adapters/sqlite/test/tiers-referrals.test.ts', 'packages/engagement-core/test/coverage.test.ts', 'adapters/sqlite/test/refunds.test.ts',
 ];
 
 export function runEngine(pattern) {
