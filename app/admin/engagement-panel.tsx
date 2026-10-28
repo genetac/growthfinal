@@ -1,0 +1,56 @@
+'use client';
+import {useCallback,useEffect,useState} from 'react';
+
+type Fit={fit:string;why:string};
+type Unit={id:string;title:string;status:string;state:string;scope:string[];excludes:string[];acceptance:string[];fit:Fit};
+type Blueprint={id:string;version:number;revision:number;status:'draft'|'approved'|'exported';businessType:string;typeConfirmed:boolean;updatedBy:string;approvedBy:string|null;exportedAt:string|null;errors:string[];regulatedConfirmation:{confirmedBy:string;role:string;at:string;scope:string}|null;
+ config:{thresholds:{mode:'team'|'solo';adjustEuro:number;redemptionEuro:number;coolOffHours:number};programs:{key:string;name:string;status:string;unit:string;approvals:{adjustFreeUpTo:number;redemptionApprovalAbove:number|null;coolOffHours:number};rules:unknown[];rewards:unknown[]}[];segments:{regularCount:number;atRiskDays:number;lapsedDays:number};restrictedKeywords:string[]}};
+type State={intake:{id:string;name:string;category:string};suggestedType:string|null;noBlueprintSector:string|null;restrictions:{fit:string;summary:string;reasons:string[]};units:Unit[];blueprints:Blueprint[];boundary:string};
+
+const TYPES=['restaurant','beauty','fitness','retail','services','trades','health','accommodation','education','events','nonprofit','general'];
+const FIT_LABEL:Record<string,string>={fits:'Fits',restricted:'Restricted',custom_quote:'Custom quote',blocked:'Blocked',internal:'Internal'};
+
+/** Customer value units for a project's loyalty and customer modules, with the blueprint draft for its business type. */
+export function EngagementPanel({intakeId,canWork,canApprove}:{intakeId:string;canWork:boolean;canApprove:boolean}){
+ const [state,setState]=useState<State|null>(null),[error,setError]=useState<string[]>([]),[busy,setBusy]=useState(false),[kitKey,setKitKey]=useState('');
+ const fetchState=useCallback(async()=>{const r=await fetch('/api/engagement-blueprint?intakeId='+encodeURIComponent(intakeId),{cache:'no-store'}),j=(await r.json()) as State&{error?:string};if(!r.ok)throw new Error(j.error||'Unavailable');return j as State;},[intakeId]);
+ const load=useCallback(async()=>{try{setState(await fetchState());setError([]);}catch(e){setError([e instanceof Error?e.message:'Unavailable']);}},[fetchState]);
+ useEffect(()=>{let live=true;fetchState().then(j=>{if(live){setState(j);setError([]);}}).catch(e=>{if(live)setError([e instanceof Error?e.message:'Unavailable']);});return()=>{live=false;};},[fetchState]);
+ const draft=state?.blueprints.find(b=>b.status==='draft')||null,latest=state?.blueprints[0]||null;
+ async function act(body:Record<string,unknown>,download?:string){setBusy(true);setError([]);try{const r=await fetch('/api/engagement-blueprint',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),j=(await r.json()) as {error?:string;errors?:string[]};if(!r.ok){setError([j.error||'Failed',...(j.errors||[])]);return;}if(download){const url=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=download;a.click();URL.revokeObjectURL(url);}await load();}catch(e){setError([e instanceof Error?e.message:'Failed']);}finally{setBusy(false);}}
+ if(!state)return <section className="pa-panel" aria-label="Customer value"><p className="am-note">{error[0]||'Loading customer value units…'}</p></section>;
+ return <section className="pa-panel ev-panel" aria-label="Customer value units"><header className="pa-intro"><div><p className="cui-eyebrow">CUSTOMER VALUE</p><h3>Loyalty and customer records for {state.intake.name}</h3><p>Finite units under the loyalty and customer modules, with what each business type may switch on. Detected type: <strong>{state.suggestedType||'none'}</strong>. {state.restrictions.summary}</p></div></header>
+  {state.noBlueprintSector&&<p className="am-note" role="alert">“{state.intake.category}” is a {state.noBlueprintSector} business. No blueprint is offered; an operator reviews it first.</p>}
+  <ul className="ev-units">{state.units.map(u=><li key={u.id}><details><summary><strong>{u.id}</strong> {u.title} <span className={'ev-fit ev-'+u.fit.fit}>{FIT_LABEL[u.fit.fit]||u.fit.fit}</span></summary><p>{u.state}</p><p><small>{u.fit.why}</small></p><h4>Scope</h4><ul>{u.scope.map(x=><li key={x}>{x}</li>)}</ul><h4>Not included</h4><ul>{u.excludes.map(x=><li key={x}>{x}</li>)}</ul><h4>Acceptance checks</h4><ul>{u.acceptance.map(x=><li key={x}>{x}</li>)}</ul></details></li>)}</ul>
+  <h4>Program draft</h4>
+  {!latest&&<CreateDraft key={state.suggestedType||'none'} initial={state.suggestedType||'general'} disabled={!canWork||busy||!!state.noBlueprintSector} onCreate={t=>void act({action:'create-draft',intakeId,businessType:t})}/>}
+  {state.blueprints.map(b=><article key={b.id} className="ev-draft"><p><strong>Version {b.version}</strong> · {b.status}{b.typeConfirmed?' · type confirmed':' · type not confirmed yet'} · last changed by {b.updatedBy}{b.approvedBy?' · approved by '+b.approvedBy:''}</p>
+   <table><thead><tr><th>Program</th><th>Status</th><th>Adjust without approval up to</th><th>Redemptions needing approval above</th><th>Rules</th><th>Rewards</th></tr></thead><tbody>{b.config.programs.map(p=><tr key={p.key}><td>{p.name} ({p.unit})</td><td>{p.status}</td><td>{p.approvals.adjustFreeUpTo}</td><td>{p.approvals.redemptionApprovalAbove??'never'}</td><td>{p.rules.length}</td><td>{p.rewards.length}</td></tr>)}</tbody></table>
+   <p><small>Segments: regular from {b.config.segments.regularCount} visits · at risk after {b.config.segments.atRiskDays} days · lapsed after {b.config.segments.lapsedDays} days. Restricted words added: {b.config.restrictedKeywords.join(', ')||'none'}. Points have no cash value, cannot be transferred and are redeemed only with the business.</small></p>
+   {b.errors.length>0&&<ul className="am-note" role="alert">{b.errors.map(e=><li key={e}>{e}</li>)}</ul>}
+   {b.status==='draft'&&<DraftForm key={b.id+':'+b.revision} b={b} disabled={!canWork||busy} canApprove={canApprove} onSave={body=>void act({action:'save-draft',id:b.id,revision:b.revision,confirmType:true,...body})} onApprove={()=>void act({action:'approve',id:b.id,revision:b.revision})}/>}
+   {b.status!=='draft'&&canApprove&&<p><button type="button" className="cui-primary" disabled={busy} onClick={()=>void act({action:'export',id:b.id},`engagement-config-v${b.version}.json`)}>Download signed file for the client kit</button> <button type="button" className="cui-secondary" disabled={busy||!!draft} onClick={()=>void act({action:'new-version',id:b.id})}>Start a new version</button></p>}
+  </article>)}
+  {canApprove&&<p><button type="button" className="cui-secondary" disabled={busy} onClick={async()=>{try{const r=await fetch('/api/engagement-blueprint?kitKey=1'),j=(await r.json()) as {publicKey?:string;keyId?:string;error?:string};setKitKey(r.ok?`ENGAGEMENT_CONFIG_PUBLIC_KEY=${j.publicKey}  (key ${j.keyId})`:String(j.error));}catch{setKitKey('Unavailable');}}}>Show the kit verification key</button> {kitKey&&<code>{kitKey}</code>}</p>}
+  {error.length>0&&<ul className="am-note" role="alert">{error.map(e=><li key={e}>{e}</li>)}</ul>}
+  <p className="am-note">{state.boundary}</p></section>;
+}
+
+function CreateDraft({initial,disabled,onCreate}:{initial:string;disabled:boolean;onCreate:(type:string)=>void}){
+ const [type,setType]=useState(initial);
+ return <p><label>Business type<select value={type} onChange={e=>setType(e.target.value)} disabled={disabled}>{TYPES.map(t=><option key={t} value={t}>{t}</option>)}</select></label> <button type="button" className="cui-primary" disabled={disabled} onClick={()=>onCreate(type)}>Create draft from this type</button></p>;
+}
+
+function DraftForm({b,disabled,canApprove,onSave,onApprove}:{b:Blueprint;disabled:boolean;canApprove:boolean;onSave:(body:Record<string,unknown>)=>void;onApprove:()=>void}){
+ const [type,setType]=useState(b.businessType),[mode,setMode]=useState(b.config.thresholds.mode),[adjust,setAdjust]=useState(String(b.config.thresholds.adjustEuro)),[redeem,setRedeem]=useState(String(b.config.thresholds.redemptionEuro)),
+  [who,setWho]=useState(b.regulatedConfirmation?.confirmedBy||''),[role,setRole]=useState(b.regulatedConfirmation?.role||''),[scope,setScope]=useState(b.regulatedConfirmation?.scope||'');
+ return <fieldset disabled={disabled}><legend>Edit and confirm</legend>
+  <label>Business type<select value={type} onChange={e=>setType(e.target.value)}>{TYPES.map(t=><option key={t} value={t}>{t}</option>)}</select></label>
+  <label>Control<select value={mode} onChange={e=>setMode(e.target.value as 'team'|'solo')}><option value="solo">One owner (cool-off, then owner approves)</option><option value="team">Two or more staff (second person approves)</option></select></label>
+  <label>Adjust freely up to (€ of spend)<input inputMode="decimal" value={adjust} onChange={e=>setAdjust(e.target.value)}/></label>
+  <label>Second look above (€ reward)<input inputMode="decimal" value={redeem} onChange={e=>setRedeem(e.target.value)}/></label>
+  {type==='health'&&<><p className="am-note">A health program stays a draft until the client’s own adviser has confirmed in writing.</p><label>Adviser<input value={who} onChange={e=>setWho(e.target.value)}/></label><label>Role<input value={role} onChange={e=>setRole(e.target.value)}/></label><label>What was confirmed<input value={scope} onChange={e=>setScope(e.target.value)}/></label></>}
+  <button type="button" className="cui-secondary" onClick={()=>onSave({businessType:type,mode,adjustEuro:Number(adjust),redemptionEuro:Number(redeem),...(type==='health'?{regulatedConfirmation:{confirmedBy:who,role,at:b.regulatedConfirmation?.at||new Date().toISOString(),scope}}:{})})}>Save and confirm type</button>
+  {canApprove&&<button type="button" className="cui-primary" onClick={onApprove}>Approve (a second operator)</button>}
+ </fieldset>;
+}

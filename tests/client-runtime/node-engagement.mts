@@ -8,7 +8,7 @@
  */
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -33,7 +33,7 @@ const loyalty = await import('./src/lib/loyalty');
 const { runRetention, eraseMember } = await import('./src/lib/retention');
 const { findDormantCustomers } = await import('./src/lib/crm');
 const { checkAccount, blueprintFor, keypairFromSeed, signEnvelope, b64url } = await import('./src/lib/engagement/packages/engagement-core/src/index');
-const { importEngagementConfig, ConfigImportError } = await import('./src/lib/engagement-config');
+const { importEngagementConfig, importConfigFileIfPresent, ConfigImportError } = await import('./src/lib/engagement-config');
 
 const checks: string[] = [];
 const ok = (name: string) => checks.push(name);
@@ -213,6 +213,14 @@ await assert.rejects(importEngagementConfig(await signEnvelope(makePayload(2, 's
 await importEngagementConfig(await signEnvelope(makePayload(2, 'bp-1', 2), seed), 'owner');
 const rates = await (await import('./src/lib/engagement-runtime')).displayRates();
 assert.deepEqual(rates, { pointsPerEuro: 2, stampGoal: 4 });
+// a kit built for this client may carry the file itself; it is checked exactly like an upload
+const filePath = join(scratch, 'engagement-config.json');
+const fileEnv = await signEnvelope(makePayload(3, 'bp-1', 2), seed);
+writeFileSync(filePath, JSON.stringify({ ...fileEnv, payload: { ...fileEnv.payload, restrictedKeywords: ['changed'] } }));
+assert.equal((await importConfigFileIfPresent())!.outcome, 'refused', 'an edited file is refused');
+writeFileSync(filePath, JSON.stringify(fileEnv));
+assert.equal((await importConfigFileIfPresent())!.outcome, 'imported');
+assert.equal((await importConfigFileIfPresent())!.outcome, 'unchanged');
 user('u6', 'carl2@example.lt', 'Carl2');
 await loyalty.enrolMember('u6', { consent: true, adultConfirmed: true });
 order('o7', { userId: 'u6', customerName: 'Carl2', email: 'carl2@example.lt', total: 5, itemsJson: lines(['m-food', 'x', 5, 1]), createdAt: Date.parse('2026-04-01T12:00:00Z'), paidAt: Date.parse('2026-04-01T12:05:00Z') });

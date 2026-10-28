@@ -89,7 +89,7 @@ function open(): Runtime {
     engine.migrate();
     const contacts = new ContactStore(engine);
     g.__engagement = { engine, contacts, ready: Promise.resolve() };
-    g.__engagement.ready = syncPrograms(engine).then(() => bootMigration(engine, contacts));
+    g.__engagement.ready = bootConfigFile(engine).then(() => syncPrograms(engine)).then(() => bootMigration(engine, contacts));
   }
   return g.__engagement;
 }
@@ -102,6 +102,12 @@ export async function runtime(): Promise<Runtime> {
 
 /** For tests: forget the open database so a new file can be used. */
 export function resetRuntime() { delete g.__engagement; }
+
+async function bootConfigFile(engine: SqliteEngagement) {
+  const { importConfigFileIfPresent } = await import("./engagement-config");
+  const r = await importConfigFileIfPresent();
+  if (r?.outcome === "refused") engine.attention("config_file_refused", `file:${path.basename(r.file)}`, { reason: String(r.message).slice(0, 200) }, new Date().toISOString());
+}
 
 async function syncPrograms(engine: SqliteEngagement) {
   const now = new Date().toISOString();

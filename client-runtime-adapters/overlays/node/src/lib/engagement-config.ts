@@ -1,5 +1,7 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { getSetting, setSetting } from "./settings";
-import { refreshPrograms } from "./engagement-runtime";
+import { dataDir, refreshPrograms } from "./engagement-runtime";
 import { fromB64url, verifyEnvelope, type EngagementConfigPayload } from "./engagement/packages/engagement-core/src/index";
 
 /**
@@ -23,7 +25,7 @@ export async function importedConfig() {
   return getSetting<ImportedConfig>("engagement:config");
 }
 
-export async function importEngagementConfig(envelope: unknown, by: string): Promise<{ replay: boolean; config: ImportedConfig }> {
+export async function importEngagementConfig(envelope: unknown, by: string, opts: { refresh?: boolean } = {}): Promise<{ replay: boolean; config: ImportedConfig }> {
   const key = (process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY || "").trim();
   if (!key) throw new ConfigImportError("This site has no verification key configured (ENGAGEMENT_CONFIG_PUBLIC_KEY), so it cannot accept a configuration file.");
   let raw: Uint8Array;
@@ -40,6 +42,22 @@ export async function importEngagementConfig(envelope: unknown, by: string): Pro
   }
   const config: ImportedConfig = { programs: p.programs, segments: p.segments, restrictedKeywords: p.restrictedKeywords, regulatedConfirmation: p.regulatedConfirmation, businessType: p.businessType, source: p.source, payloadSha256: env.payloadSha256, importedAt: new Date().toISOString(), importedBy: by };
   await setSetting("engagement:config", config);
-  await refreshPrograms();
+  if (opts.refresh !== false) await refreshPrograms();
   return { replay: false, config };
+}
+
+/**
+ * A kit built for one client may carry its signed configuration as engagement-config.json (in the kit folder or the
+ * data folder). It goes through exactly the same checks as an upload, once; a later or different file is never
+ * applied silently. Returns what happened so the boot can record it.
+ */
+export async function importConfigFileIfPresent(): Promise<{ file: string; outcome: "imported" | "unchanged" | "refused"; message?: string } | null> {
+  const file = [path.join(dataDir(), "engagement-config.json"), path.join(process.cwd(), "engagement-config.json")].find((f) => existsSync(f));
+  if (!file) return null;
+  try {
+    const r = await importEngagementConfig(JSON.parse(readFileSync(file, "utf8")), "kit-file", { refresh: false });
+    return { file, outcome: r.replay ? "unchanged" : "imported" };
+  } catch (e) {
+    return { file, outcome: "refused", message: e instanceof Error ? e.message : "refused" };
+  }
 }

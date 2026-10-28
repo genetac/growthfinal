@@ -58,7 +58,10 @@ def build():
   row.update(manifest,file=output.name,sha256=digest(output.read_bytes()),bytes=output.stat().st_size,entries=len(files))
  registry_path.write_text(json.dumps(registry,indent=2)+'\n');print(json.dumps({'status':'BUILT','adapterVersion':3,'packages':[x['file'] for x in registry['packages']]}))
 if __name__=='__main__':
- if len(sys.argv)>2 and sys.argv[1]=='--emit-engine':
+ if len(sys.argv)>3 and sys.argv[1]=='--embed-config':
+  # Per-client kit: copy a signed engagement-config.json next to the kit's data. The kit verifies it with its own public key on first start.
+  config=pathlib.Path(sys.argv[2]);target=pathlib.Path(sys.argv[3]);envelope=json.loads(config.read_text());assert envelope.get('alg')=='Ed25519' and envelope.get('payload',{}).get('kind')=='engagement-config','not a signed engagement configuration';target.mkdir(parents=True,exist_ok=True);(target/'engagement-config.json').write_bytes(config.read_bytes());print(json.dumps({'embedded':str(target/'engagement-config.json'),'sha256':digest(config.read_bytes()),'keyId':envelope['keyId']}))
+ elif len(sys.argv)>2 and sys.argv[1]=='--emit-engine':
   target=pathlib.Path(sys.argv[2])
   for name,content in engine_node_files().items():
    dest=target/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(content)
