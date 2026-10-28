@@ -1,6 +1,6 @@
 import { db } from "./db";
 import { getSetting, setSetting } from "./settings";
-import { sendVia, smtpFor } from "./mail-services";
+import { mailTransportIsTest, newsletterVerified, sendVia, smtpFor } from "./mail-services";
 import { runtime, segmentThresholds } from "./engagement-runtime";
 import { unsubscribeKey, type Campaign } from "./engagement/packages/engagement-core/src/index";
 import type { Recipient, SendResult, Stats } from "./engagement/adapters/sqlite/campaigns";
@@ -35,10 +35,41 @@ export async function setMarketingSettings(patch: Partial<MarketingSettings>, by
     if (next.postalAddress.length < 10) throw new MarketingError("Įveskite pašto adresą: jis rodomas kiekviename laiške.");
     if (!(await smtpFor("newsletter"))) throw new MarketingError("Pirmiausia sukonfigūruokite el. pašto siuntimą (SMTP).");
     if (!process.env.APP_SECRET_KEY) throw new MarketingError("APP_SECRET_KEY nenustatytas: be jo negalima pasirašyti atsisakymo nuorodų.");
+    if (!(await realTestPassed())) throw new MarketingError(NOT_VERIFIED);
   }
   next.changedBy = by; next.changedAt = new Date().toISOString();
   await setSetting("engagement:marketing-email", next);
   return next;
+}
+
+/** D4: newsletters go out only through the newsletter service a real test message went through, with these exact settings. */
+const NOT_VERIFIED = "Pirmiausia išsiųskite bandomąjį laišką per naujienlaiškių paslaugą: be sėkmingo tikro bandymo naujienlaiškiai nesiunčiami.";
+async function realTestPassed(): Promise<boolean> {
+  if (transportOverride || mailTransportIsTest()) return true; // a recording transport in tests never reaches a provider
+  return (await newsletterVerified()).verified;
+}
+
+export type ReadinessItem = { key: string; ok: boolean; required: boolean; label: string; detail: string };
+/**
+ * The owner's launch checklist for newsletters (plan Phase 9). Ready only for the newsletter service that was really
+ * tested with its current settings; changing the host, port, user or sender address needs a new test. Bounces and spam
+ * complaints that reach the sender's mailbox later are not read automatically: the checklist says how to record them.
+ */
+export async function marketingReadiness(): Promise<{ ready: boolean; enabled: boolean; items: ReadinessItem[] }> {
+  const s = await marketingSettings();
+  const service = await smtpFor("newsletter").catch(() => null);
+  const verified = await newsletterVerified();
+  const { campaigns } = await runtime();
+  const items: ReadinessItem[] = [
+    { key: "service", ok: Boolean(service), required: true, label: "Naujienlaiškių el. pašto paslauga", detail: service ? `${service.host}:${service.port}` : "Nesukonfigūruota." },
+    { key: "real_test", ok: verified.verified, required: true, label: "Tikras bandomasis laiškas", detail: verified.verified ? `Pavyko ${verified.at}. Pakeitus serverį, prisijungimą ar siuntėją reikės naujo bandymo.` : "Dar neišsiųstas su dabartiniais nustatymais." },
+    { key: "sender", ok: s.senderName.length >= 2, required: true, label: "Siuntėjo pavadinimas", detail: s.senderName || "Neįvestas." },
+    { key: "postal_address", ok: s.postalAddress.length >= 10, required: true, label: "Pašto adresas laiškuose", detail: s.postalAddress || "Neįvestas." },
+    { key: "unsubscribe_key", ok: Boolean(process.env.APP_SECRET_KEY && process.env.APP_SECRET_KEY.length >= 32) && Boolean(siteUrl()), required: true, label: "Atsisakymo nuoroda", detail: "Pasirašyta vieno paspaudimo nuoroda ir List-Unsubscribe antraštės kiekviename laiške; reikia APP_SECRET_KEY ir SITE_URL." },
+    { key: "bounces", ok: true, required: false, label: "Grįžę laiškai ir skundai", detail: `Nuolatinis atmetimas siunčiant užblokuojamas automatiškai. Vėliau gauti grįžę laiškai ar skundai dėl šlamšto automatiškai neskaitomi: įrašykite adresą „Neberašyti šiam adresui“. Užblokuotų adresų: ${campaigns.suppressionCount()}.` },
+    { key: "enabled", ok: s.enabled, required: false, label: "Naujienlaiškiai įjungti", detail: s.enabled ? "Įjungti." : "Išjungti. Užsakymų laiškai siunčiami bet kuriuo atveju." },
+  ];
+  return { ready: items.filter((i) => i.required).every((i) => i.ok), enabled: s.enabled, items };
 }
 
 /** Visits per contact, from orders linked to contacts (cancelled orders do not count). */
@@ -94,6 +125,8 @@ async function deliver(to: string, msg: ReturnType<typeof composeMessage>, s: Ma
 export async function sendCampaignBatch(id: string, now = new Date().toISOString()) {
   const s = await marketingSettings();
   if (!s.enabled) throw new MarketingError("Naujienlaiškiai išjungti. Savininkas juos įjungia nustatymuose.");
+  // Settings changed after switching on (another server or sender): nothing goes out until a new real test passes.
+  if (!(await realTestPassed())) throw new MarketingError(NOT_VERIFIED);
   const base = siteUrl();
   if (!base) throw new MarketingError("Nustatykite SITE_URL: be jo atsisakymo nuoroda neveiktų.");
   const { campaigns } = await runtime();

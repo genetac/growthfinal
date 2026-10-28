@@ -100,6 +100,22 @@
         }
       ],
       "receipt": "tests/completed/php-member-pages-20261028183033187.json"
+    },
+    {
+      "id": "mail-readiness",
+      "purpose": "Newsletters switch on and send only after a real test message went through the newsletter service with its current settings (D4); changing the service stops sending until a new test; both kits show the owner the same launch checklist; order e-mails never depend on newsletters; later bounces and complaints have a documented manual process.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/mail-readiness/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/mail-readiness/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/mail-readiness-20261028183941852.json"
     }
   ]
 }

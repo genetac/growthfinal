@@ -52,6 +52,9 @@ throws(fn() => MarketingEmail::setSettings(['enabled' => true, 'senderName' => '
 throws(fn() => MarketingEmail::setSettings(['enabled' => true, 'senderName' => 'Alma Chaab', 'postalAddress' => 'Didžioji g. 25, Kėdainiai'], 'owner', 'owner'), '/SMTP/', 'e-mail settings are required');
 Settings::set('email', ['enabled' => true, 'host' => 'smtp.example', 'port' => 465, 'secure' => true, 'user' => 'news@client.example', 'pass' => 'controlled', 'from' => '', 'fromName' => 'Alma Chaab', 'notifyEmail' => '']);
 Settings::reset();
+// D4 (Phase 9): newsletters switch on only after a real test message went through these settings; recorded here as the kit records it.
+Settings::set('engagement:newsletter-verified', ['fingerprint' => (new ReflectionMethod(MailServices::class, 'fingerprint'))->invoke(null, MailServices::smtpFor('newsletter')), 'at' => Units::now(), 'to' => 'owner@client.example', 'by' => 'owner']);
+Settings::reset();
 $s = MarketingEmail::setSettings(['enabled' => true, 'senderName' => 'Alma Chaab', 'postalAddress' => 'Didžioji g. 25, Kėdainiai', 'perRun' => 1, 'perDay' => 2], 'owner', 'owner');
 same([$s['enabled'], $s['perRun'], $s['perDay']], [true, 1, 2], 'switched on with limits');
 $checks[] = 'switching on: owner only, with a sender, a postal address and working e-mail settings';

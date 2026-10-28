@@ -16,6 +16,40 @@ final class MarketingEmail
     /** Tests replace the SMTP transport with a recorder; production never sets this. */
     public static $transport = null;
 
+    /** D4: newsletters go out only through the newsletter service a real test message went through, with these exact settings. */
+    public const NOT_VERIFIED = 'Pirmiausia išsiųskite bandomąjį laišką per naujienlaiškių paslaugą: be sėkmingo tikro bandymo naujienlaiškiai nesiunčiami.';
+
+    private static function realTestPassed(): bool
+    {
+        if (self::$transport !== null || MailServices::$transport !== null) return true; // a recording transport in tests never reaches a provider
+        return MailServices::newsletterVerified()['verified'];
+    }
+
+    /**
+     * The owner's launch checklist for newsletters (plan Phase 9). Ready only for the newsletter service that was really
+     * tested with its current settings; changing the host, port, user or sender address needs a new test. Bounces and spam
+     * complaints that reach the sender's mailbox later are not read automatically: the checklist says how to record them.
+     */
+    public static function readiness(): array
+    {
+        $s = self::settings();
+        try { $service = MailServices::smtpFor('newsletter'); } catch (\Throwable) { $service = null; }
+        $verified = MailServices::newsletterVerified();
+        $item = fn(string $key, bool $ok, bool $required, string $label, string $detail) => compact('key', 'ok', 'required', 'label', 'detail');
+        $items = [
+            $item('service', (bool) $service, true, 'Naujienlaiškių el. pašto paslauga', $service ? $service['host'] . ':' . $service['port'] : 'Nesukonfigūruota.'),
+            $item('real_test', $verified['verified'], true, 'Tikras bandomasis laiškas', $verified['verified'] ? 'Pavyko ' . $verified['at'] . '. Pakeitus serverį, prisijungimą ar siuntėją reikės naujo bandymo.' : 'Dar neišsiųstas su dabartiniais nustatymais.'),
+            $item('sender', mb_strlen($s['senderName']) >= 2, true, 'Siuntėjo pavadinimas', $s['senderName'] !== '' ? $s['senderName'] : 'Neįvestas.'),
+            $item('postal_address', mb_strlen($s['postalAddress']) >= 10, true, 'Pašto adresas laiškuose', $s['postalAddress'] !== '' ? $s['postalAddress'] : 'Neįvestas.'),
+            $item('unsubscribe_key', strlen(trim((string) Config::get('app_secret_key', ''))) >= 32 && Config::siteUrl() !== '', true, 'Atsisakymo nuoroda', 'Pasirašyta vieno paspaudimo nuoroda ir List-Unsubscribe antraštės kiekviename laiške; reikia app_secret_key ir site_url.'),
+            $item('bounces', true, false, 'Grįžę laiškai ir skundai', 'Nuolatinis atmetimas siunčiant užblokuojamas automatiškai. Vėliau gauti grįžę laiškai ar skundai dėl šlamšto automatiškai neskaitomi: įrašykite adresą „Neberašyti šiam adresui“. Užblokuotų adresų: ' . Runtime::campaigns()->suppressionCount() . '.'),
+            $item('enabled', (bool) $s['enabled'], false, 'Naujienlaiškiai įjungti', $s['enabled'] ? 'Įjungti.' : 'Išjungti. Užsakymų laiškai siunčiami bet kuriuo atveju.'),
+        ];
+        $ready = true;
+        foreach ($items as $i) if ($i['required'] && !$i['ok']) $ready = false;
+        return ['ready' => $ready, 'enabled' => (bool) $s['enabled'], 'items' => $items];
+    }
+
     public static function settings(): array
     {
         $s = Settings::get('engagement:marketing-email');
@@ -36,6 +70,7 @@ final class MarketingEmail
             if (mb_strlen($n['postalAddress']) < 10) throw new HttpError(409, 'Įveskite pašto adresą: jis rodomas kiekviename laiške.');
             if (!MailServices::smtpFor('newsletter')) throw new HttpError(409, 'Pirmiausia sukonfigūruokite el. pašto siuntimą (SMTP).');
             if (strlen(trim((string) Config::get('app_secret_key', ''))) < 32) throw new HttpError(409, 'app_secret_key nenustatytas: be jo negalima pasirašyti atsisakymo nuorodų.');
+            if (!self::realTestPassed()) throw new HttpError(409, self::NOT_VERIFIED);
         }
         $n['changedBy'] = $by; $n['changedAt'] = Units::now();
         Settings::set('engagement:marketing-email', $n);
@@ -95,6 +130,8 @@ final class MarketingEmail
     {
         $s = self::settings();
         if (!$s['enabled']) throw new HttpError(409, 'Naujienlaiškiai išjungti. Savininkas juos įjungia nustatymuose.');
+        // Settings changed after switching on (another server or sender): nothing goes out until a new real test passes.
+        if (!self::realTestPassed()) throw new HttpError(409, self::NOT_VERIFIED);
         $base = Config::siteUrl();
         return Runtime::campaigns()->sendBatch($id, [
             'stats' => self::contactStats(), 'thresholds' => Runtime::segmentThresholds(), 'now' => $now ?? Units::now(), 'limits' => ['perRun' => $s['perRun'], 'perDay' => $s['perDay']], 'key' => self::key(),

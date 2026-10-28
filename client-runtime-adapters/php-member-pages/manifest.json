@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "purpose": "Ready-made pages for the PHP kits, built from the Node kit source (plan D6, option B). The PHP API is not included.",
-  "sourceSha256": "ccce60a43b301b4a16ef0871593322144738c9d589912dd824248cdaac4af4f6",
-  "archiveSha256": "465533655c237c2661fdab1672baabe2d081ff0350e96febb3df5d0da3375ed3",
+  "sourceSha256": "ed51b4efcb7d07b4f4fe9e6aaf8357bd986924deafbc984ef27d030ca780e550",
+  "archiveSha256": "9058ce5d4caf2b57bd60102829e8f5599b09644bd645b5d480fbdd81d8b9eb87",
   "files": 196,
   "bytes": 6858065,
   "builtWith": {

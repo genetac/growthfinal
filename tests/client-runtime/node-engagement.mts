@@ -202,6 +202,18 @@ ok('win-back: push consent is checked when the campaign runs');
   await assert.rejects(mk.setMarketingSettings({ enabled: true, senderName: 'Alma Chaab', postalAddress: 'Didžioji g. 25, Kėdainiai' }, 'staff1', 'staff'), /savininkas/);
   await assert.rejects(mk.setMarketingSettings({ enabled: true, senderName: 'Alma Chaab', postalAddress: '' }, 'owner', 'owner'), /pašto adresą/);
   await setSetting('email', { enabled: true, host: 'smtp.example', port: 465, secure: true, user: 'news@client.example', pass: 'controlled', from: '', fromName: 'Alma Chaab', notifyEmail: '' });
+  // Phase 9 / D4: configured but never really tested, so newsletters stay off and the checklist says what is missing.
+  await assert.rejects(mk.setMarketingSettings({ enabled: true, senderName: 'Alma Chaab', postalAddress: 'Didžioji g. 25, Kėdainiai' }, 'owner', 'owner'), /bandomąjį laišką/);
+  assert.deepEqual((await mk.marketingReadiness()).items.filter((i) => i.required && !i.ok).map((i) => i.key), ['real_test', 'sender', 'postal_address'], 'a refused switch-on saves nothing');
+  await mk.setMarketingSettings({ senderName: 'Alma Chaab', postalAddress: 'Didžioji g. 25, Kėdainiai' }, 'owner', 'owner');
+  const before = await mk.marketingReadiness();
+  assert.deepEqual([before.ready, before.items.filter((i) => i.required && !i.ok).map((i) => i.key)], [false, ['real_test']]);
+  assert.ok(!JSON.stringify(before).includes('controlled'), 'the checklist never shows the password');
+  // A real test message that went through these settings, recorded as the kit records it.
+  const svc = await (await import('./src/lib/mail-services')).smtpFor('newsletter');
+  const { createHash } = await import('node:crypto');
+  await setSetting('engagement:newsletter-verified', { fingerprint: createHash('sha256').update([svc!.host, svc!.port, svc!.user, svc!.from].join('|')).digest('hex'), at: new Date().toISOString(), to: 'owner@client.example', by: 'owner' });
+  assert.equal((await mk.marketingReadiness()).ready, true);
   await mk.setMarketingSettings({ enabled: true, senderName: 'Alma Chaab', postalAddress: 'Didžioji g. 25, Kėdainiai', perRun: 50, perDay: 300 }, 'owner', 'owner');
   const sentTo: { to: string; html: string; headers: Record<string, string> }[] = [];
   mk.setMarketingTransport(async (to, msg) => { sentTo.push({ to, html: msg.html, headers: msg.headers }); return { ok: true, receipt: 'r' + sentTo.length }; });

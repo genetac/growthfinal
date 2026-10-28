@@ -5,7 +5,7 @@ import { DEFAULT_STAMP_REWARD, POINTS_PROGRAM, importedSuggestions, rewardTiers,
 import { afterManual, contactForUser, correctActivity, enrolMember, explainOrder, findContacts, markRedemptionUsed, previewActivity, recordActivity, refundOrder } from "@/lib/loyalty";
 import { eraseMember } from "@/lib/retention";
 import { ConfigImportError, importEngagementConfig, importedConfig } from "@/lib/engagement-config";
-import { MarketingError, contactStats, marketingSettings, sendCampaignBatch, setMarketingSettings } from "@/lib/marketing-email";
+import { MarketingError, contactStats, marketingReadiness, marketingSettings, sendCampaignBatch, setMarketingSettings } from "@/lib/marketing-email";
 import { MailServiceError, mailServices, saveMailService, testMailService } from "@/lib/mail-services";
 import { segmentThresholds } from "@/lib/engagement-runtime";
 import type { ApprovalRole } from "@/lib/engagement/packages/engagement-core/src/index";
@@ -57,7 +57,7 @@ export async function GET() {
     contacts: contacts.list().length,
     config: await (async () => { const c = await importedConfig(); return c ? { source: "imported", version: c.source.version, businessType: c.businessType, payloadSha256: c.payloadSha256, importedAt: c.importedAt, importedBy: c.importedBy } : { source: "settings" }; })(),
     verificationKeyConfigured: Boolean((process.env.ENGAGEMENT_CONFIG_PUBLIC_KEY || "").trim()),
-    marketing: { settings: await marketingSettings(), campaigns: (await runtime()).campaigns.list() },
+    marketing: { settings: await marketingSettings(), campaigns: (await runtime()).campaigns.list(), readiness: await marketingReadiness() },
     mail: await mailServices(),
     coverage: await kitCoverage(),
     manual: (await runtime()).manual.list(50),

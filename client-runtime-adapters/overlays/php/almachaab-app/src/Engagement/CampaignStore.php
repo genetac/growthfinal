@@ -21,6 +21,12 @@ final class CampaignStore
             'dryRunCount' => $r['dry_run_count'] === null ? null : (int) $r['dry_run_count'], 'approvedBy' => $r['approved_by'] === null ? null : (string) $r['approved_by'], 'approvedAt' => $r['approved_at'] === null ? null : (string) $r['approved_at']];
     }
 
+    /** How many addresses are blocked from newsletters (for the owner's checklist; stored only as hashes). */
+    public function suppressionCount(): int
+    {
+        return (int) Db::value("SELECT COUNT(DISTINCT email_hash) FROM eng_suppressions WHERE tenant_id = ? AND purpose = 'marketing_email'", [$this->tenant()]);
+    }
+
     public function suppressedAt(string $emailNorm): ?string
     {
         $v = Db::value("SELECT MAX(at) FROM eng_suppressions WHERE tenant_id = ? AND purpose = 'marketing_email' AND email_hash = ?", [$this->tenant(), Campaigns::emailHash($emailNorm)]);

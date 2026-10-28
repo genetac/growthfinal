@@ -34,7 +34,7 @@ final class EngagementApi
             'restricted' => Runtime::restrictedSettings(), 'contacts' => count($contacts->list()),
             'config' => $imp ? ['source' => 'imported', 'version' => $imp['source']['version'], 'businessType' => $imp['businessType'], 'payloadSha256' => $imp['payloadSha256'], 'importedAt' => $imp['importedAt'], 'importedBy' => $imp['importedBy']] : ['source' => 'settings'],
             'verificationKeyConfigured' => Runtime::publicKey() !== '',
-            'marketing' => ['settings' => MarketingEmail::settings(), 'campaigns' => Runtime::campaigns()->list()],
+            'marketing' => ['settings' => MarketingEmail::settings(), 'campaigns' => Runtime::campaigns()->list(), 'readiness' => MarketingEmail::readiness()],
             'mail' => MailServices::view(),
             'coverage' => Runtime::kitCoverage(),
             'manual' => Runtime::manual()->list(50),

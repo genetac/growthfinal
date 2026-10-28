@@ -30,6 +30,10 @@ export class CampaignStore {
   private get db() { return this.engine.db; }
   private get tenant() { return this.engine.tenant; }
 
+  /** How many addresses are blocked from newsletters (for the owner's checklist; the addresses themselves are stored only as hashes). */
+  suppressionCount(): number {
+    return Number((this.db.prepare("SELECT COUNT(DISTINCT email_hash) AS n FROM eng_suppressions WHERE tenant_id = ? AND purpose = 'marketing_email'").get(this.tenant) as Row).n);
+  }
   suppressedAt(emailNorm: string): string | null {
     const r = this.db.prepare("SELECT MAX(at) AS at FROM eng_suppressions WHERE tenant_id = ? AND purpose = 'marketing_email' AND email_hash = ?").get(this.tenant, emailHashSync(emailNorm)) as Row | undefined;
     return str(r?.at);

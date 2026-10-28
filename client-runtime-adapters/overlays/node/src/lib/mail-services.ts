@@ -123,6 +123,8 @@ export type Sent = { ok: true; receipt: string } | { ok: false; state: "failed" 
 let override: ((cfg: SmtpConfig, msg: { to: string; subject: string; html: string; headers: Record<string, string>; fromName: string }) => Promise<Sent>) | null = null;
 /** Tests replace SMTP with a recorder; production never calls this. */
 export function setMailTransportForTests(fn: typeof override) { override = fn; }
+/** True only inside automated tests: mail goes to a recorder and never reaches a provider. */
+export const mailTransportIsTest = () => override !== null;
 
 export async function sendVia(cfg: SmtpConfig, msg: { to: string; subject: string; html: string; headers?: Record<string, string>; fromName?: string }): Promise<Sent> {
   const headers = { ...cfg.headers, ...(msg.headers || {}) };
