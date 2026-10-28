@@ -37,10 +37,10 @@ same(Runtime::kitCapabilities(), json_decode((string) file_get_contents(ALMA_APP
 check(in_array('orders', Runtime::kitCapabilities(), true), 'the PHP kit records its own orders');
 $c = Runtime::kitCoverage();
 same([$c['businessType'], Coverage::statusOf($c, 'points'), Coverage::statusOf($c, 'activity:purchase:automatic')], ['restaurant', 'owner_setup', 'owner_setup'], 'a restaurant kit earns from its orders');
-same(Coverage::statusOf($c, 'member_page'), 'provider_work', 'the PHP member page is provider work until it is rebuilt');
+check(Coverage::statusOf($c, 'member_page') !== 'provider_work', 'the PHP member page is built from the Node source (Phase 8), so it is no longer provider work');
 same(Coverage::statusOf($c, 'newsletters'), 'owner_setup', 'newsletters are not ready without a real test send');
 check(count($c['providerTasks']) > 0, 'provider tasks are listed');
-$checks[] = 'kit coverage: restaurant on the PHP kit; member page and booking/visit intake are provider work; newsletters not ready before a real test';
+$checks[] = 'kit coverage: restaurant on the PHP kit; the member page is offered; booking/visit intake is provider work; newsletters not ready before a real test';
 
 // ---- D4: a test transport never verifies newsletters ------------------------------------------------------------------
 Settings::set('email', ['enabled' => true, 'host' => 'smtp.example', 'port' => 465, 'secure' => true, 'user' => 'news@client.example', 'pass' => 'controlled', 'from' => '', 'fromName' => 'Alma', 'notifyEmail' => '']);

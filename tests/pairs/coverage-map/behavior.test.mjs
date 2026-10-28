@@ -24,14 +24,14 @@ test('PHP kit: reproduces every coverage case and applies D7 and the health gate
 });
 
 test('Growth OS shows the same map per kit and writes only provider tasks every kit shares into the program file', () => {
-  assert.ok(kitCapabilitiesOf('php').includes('orders') && !kitCapabilitiesOf('php').includes('member_page_tiers'), 'the PHP kit records orders; its member page is not complete yet');
+  assert.ok(kitCapabilitiesOf('php').includes('orders') && kitCapabilitiesOf('php').includes('member_page_tiers'), 'the PHP kit records orders and serves the member page rebuilt from the Node source');
   const beauty = blueprintFor('beauty');
   const c = coverageByKit({ businessType: 'beauty', programs: beauty.programs, regulatedConfirmation: null });
   const st = (set, f) => set.entries.find((e) => e.feature === f).status;
   assert.equal(st(c.kits.node, 'member_page'), 'owner_setup');
-  assert.equal(st(c.kits.php, 'member_page'), 'provider_work');
+  assert.equal(st(c.kits.php, 'member_page'), 'owner_setup', 'both kits now offer the same member page');
   const file = fileCoverage({ businessType: 'beauty', programs: beauty.programs, regulatedConfirmation: null, extraTasks: [{ feature: 'activity:booking', task: 'Connect Treatwell', price: 'custom quote' }] });
   assert.equal(file.version, 1);
   assert.ok(file.providerTasks.some((t) => t.task === 'Connect Treatwell'));
-  assert.ok(!file.providerTasks.some((t) => /member page/.test(t.task)), 'a task only the PHP kit needs is not written into the file');
+  assert.ok(!file.providerTasks.some((t) => /member page/i.test(t.task)), 'no kit needs provider work for the member page any more');
 });

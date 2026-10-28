@@ -13,6 +13,9 @@
     ],
     "php": [
       "orders",
+      "member_page_tiers",
+      "member_page_referrals",
+      "member_page_newsletter",
       "manual_activity",
       "tier_benefits",
       "referral_release"

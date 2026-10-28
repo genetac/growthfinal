@@ -37,12 +37,42 @@ def engine_provenance():
  """Version plus one digest over every engine file shipped to a kit, so two kits can be compared."""
  files={**engine_node_files(),**engine_php_files()}
  return {'package':'growth-engagement','version':engine_version(),'source':'growthfinal engagement/','contentSha256':digest(''.join(k+digest(files[k]) for k in sorted(files)).encode())}
+# --- PHP ready-made pages (plan D6, option B) -------------------------------------------
+# The PHP kits serve the pages the Node source builds (scripts/build-php-member-pages.mjs). The export is tracked
+# as one archive with a manifest; the builder swaps it in and refuses it when the Node source has moved on.
+MEMBER_PAGES=ROOT/'client-runtime-adapters/php-member-pages'
+def member_pages_source_digest():
+ """Digest of what the export is built from: the base Node kit, the Node overlay (API routes excluded, PHP serves those) and the engine copy."""
+ registry=json.loads((ROOT/'public/client-kits/registry.json').read_text())
+ node=[row for row in registry['packages'] if row['runtime']=='node'][0]
+ parts=['base:'+node.get('baseKitSha256',node['sha256'])]
+ overlay=ROOT/'client-runtime-adapters/overlays/node'
+ for path in sorted(overlay.rglob('*')):
+  name=path.relative_to(overlay).as_posix()
+  if path.is_file() and not name.startswith('src/app/api/'):parts.append(name+':'+digest(path.read_bytes()))
+ for name,content in sorted(engine_node_files().items()):parts.append(name+':'+digest(content))
+ return digest('\n'.join(parts).encode())
+def member_pages():
+ """{public_html path: bytes} from the tracked export, or None when there is none. A stale or altered export stops the build."""
+ archive=MEMBER_PAGES/'public_html.zip'
+ if not archive.exists():return None
+ manifest=json.loads((MEMBER_PAGES/'manifest.json').read_text());raw=archive.read_bytes()
+ assert digest(raw)==manifest['archiveSha256'],'php-member-pages/public_html.zip does not match its manifest'
+ assert manifest['sourceSha256']==member_pages_source_digest(),'the PHP pages export is older than the Node source; rebuild it with node scripts/build-php-member-pages.mjs'
+ with zipfile.ZipFile(archive) as z:return {'public_html/'+name:z.read(name) for name in z.namelist()}
 def build():
  registry_path=ROOT/'public/client-kits/registry.json';registry=json.loads(registry_path.read_text())
  for row in registry['packages']:
   base=ROOT/'public/client-kits'/re.sub(r'-growth[0-9]+\.zip$', '-growth1.zip', row['file']);raw=base.read_bytes();assert digest(raw)==row.get('baseKitSha256',row['sha256'])
   with zipfile.ZipFile(base) as source:files={name:source.read(name) for name in source.namelist()}
   overlay=ROOT/'client-runtime-adapters/overlays'/row['runtime'];changed={}
+  removed=[]
+  if row['runtime']=='php':
+   pages=member_pages()
+   if pages is not None:
+    # Replace the base kit's compiled pages; the PHP API (public_html/api/) and .htaccess stay the kit's own.
+    for name in [n for n in files if n.startswith('public_html/') and not n.startswith('public_html/api/') and n!='public_html/.htaccess' and n not in pages]:files.pop(name);removed.append(name)
+    for name,content in pages.items():files[name]=content;changed[name]=digest(content)
   for path in sorted(overlay.rglob('*')):
    if path.is_file():name=path.relative_to(overlay).as_posix();files[name]=path.read_bytes();changed[name]=digest(files[name])
   # The customer value engine from engagement/: source copy (Node), or its schema and golden vectors (PHP).
@@ -57,12 +87,12 @@ def build():
   if row['runtime']=='node':
    files.pop('bun.lock',None)
   checks=json.loads(files['SOURCE-CHECKSUMS.json']);checks['preservedFiles']={name:hash for name,hash in checks['preservedFiles'].items() if name not in changed and name in files}
-  checks['adapterOverrides']=sorted((set(checks['adapterOverrides'])|set(changed))&set(files));checks['integrityOverlaySha256']=changed;checks['removedAdapterFiles']=['bun.lock'] if row['runtime']=='node' else []
+  checks['adapterOverrides']=sorted((set(checks['adapterOverrides'])|set(changed))&set(files));checks['integrityOverlaySha256']=changed;checks['removedAdapterFiles']=['bun.lock'] if row['runtime']=='node' else sorted(removed)
   files['SOURCE-CHECKSUMS.json']=(json.dumps(checks,indent=2)+'\n').encode()
   manifest=json.loads(files['KIT-MANIFEST.json']);manifest.update(adapterVersion=ADAPTER,engine=engine_provenance(),baseKitSha256=digest(raw),preservedSourceFiles=len(checks['preservedFiles']),adapterOverrides=checks['adapterOverrides'],integrityOverlaySha256=changed,removedAdapterFiles=checks['removedAdapterFiles'])
   files['KIT-MANIFEST.json']=(json.dumps(manifest,indent=2)+'\n').encode()
   files['README-GROWTH-OS.md']=files['README-GROWTH-OS.md'].replace(b' (network required; pinned Bun is installer-only)',b' (network required; installs the committed npm lock)').replace(b'The repaired bun.lock matches this release; it does not make npm ci available.',b'This adapter ships package-lock.json. npm ci is supported from the extracted Node client folder.')
-  files['README-GROWTH-OS.md']+=b'\nAdapter 4 adds the customer value engine: one ledger for points and stamps (no cash value, no transfers), canonical customer contacts, consent records, retention at 18/24 months, and signed program configuration. Alcohol and tobacco never earn. Schedule engagement-reconcile every 15 minutes and retention monthly (PHP: php almachaab-app/cron.php engagement-reconcile / retention; Node: POST /api/cron/engagement-reconcile and /api/cron/retention with the x-cron-secret header). Not yet verified on a real host: native PHP hosting, Prisma on the target machine, browser use of the admin and member pages.\n\nIntegrity adapter 3: recipient-specific delivery receipts, bounded retries, explicit unknown-send review, private quarantine, and a common /delivery-review.html admin surface. Node installation uses the committed npm lock; Bun is not required. Configuration waits do not consume attempts. Schedule outbox draining on your host. Provider acceptance does not prove inbox delivery. Native PHP hosting, live SMTP/push, Windows and container execution remain separate acceptance gates.\n\nNode operators: run npm run outbox:drain from the full installed client folder; schedule it every minute using the same private environment and original encryption key. PHP operators: schedule php almachaab-app/cron.php outbox every minute. The browser review page does not run a scheduler while closed. For PHP CLI review, use php almachaab-app/cron.php outbox-resolve KEY acknowledge NOTE EFFECT_ID. Historical receipt-free sends allow acknowledgement only.\n\nPreserved integrity adapter 2: transactional numbering, aggregated inventory checks, conditional stock reservation, atomic loyalty and durable notification outbox. Review uncertain external sends before replay. Single-client SQLite deployment; schedule outbox draining and unpaid reservation expiry. Providers and Docker execution require separate certification.\n'
+  files['README-GROWTH-OS.md']+=b'\nAdapter 4 adds the customer value engine: one ledger for points and stamps (no cash value, no transfers), canonical customer contacts, consent records, retention at 18/24 months, and signed program configuration. Alcohol and tobacco never earn. Schedule engagement-reconcile every 15 minutes and retention monthly (PHP: php almachaab-app/cron.php engagement-reconcile / retention; Node: POST /api/cron/engagement-reconcile and /api/cron/retention with the x-cron-secret header). Not yet verified on a real host: native PHP hosting, Prisma on the target machine, browser use of the admin pages. The PHP kits\' ready-made pages are rebuilt from the Node source; the member page (tier, friend code, newsletter switch) was checked in Chromium on phone and desktop against php -S only.\n\nIntegrity adapter 3: recipient-specific delivery receipts, bounded retries, explicit unknown-send review, private quarantine, and a common /delivery-review.html admin surface. Node installation uses the committed npm lock; Bun is not required. Configuration waits do not consume attempts. Schedule outbox draining on your host. Provider acceptance does not prove inbox delivery. Native PHP hosting, live SMTP/push, Windows and container execution remain separate acceptance gates.\n\nNode operators: run npm run outbox:drain from the full installed client folder; schedule it every minute using the same private environment and original encryption key. PHP operators: schedule php almachaab-app/cron.php outbox every minute. The browser review page does not run a scheduler while closed. For PHP CLI review, use php almachaab-app/cron.php outbox-resolve KEY acknowledge NOTE EFFECT_ID. Historical receipt-free sends allow acknowledgement only.\n\nPreserved integrity adapter 2: transactional numbering, aggregated inventory checks, conditional stock reservation, atomic loyalty and durable notification outbox. Review uncertain external sends before replay. Single-client SQLite deployment; schedule outbox draining and unpaid reservation expiry. Providers and Docker execution require separate certification.\n'
   output=base.with_name(base.name.replace('-growth1.zip','-growth%d.zip'%ADAPTER))
   with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
    for name,content in sorted(files.items()):
@@ -73,6 +103,8 @@ if __name__=='__main__':
  if len(sys.argv)>3 and sys.argv[1]=='--embed-config':
   # Per-client kit: copy a signed engagement-config.json next to the kit's data. The kit verifies it with its own public key on first start.
   config=pathlib.Path(sys.argv[2]);target=pathlib.Path(sys.argv[3]);envelope=json.loads(config.read_text());assert envelope.get('alg')=='Ed25519' and envelope.get('payload',{}).get('kind')=='engagement-config','not a signed engagement configuration';target.mkdir(parents=True,exist_ok=True);(target/'engagement-config.json').write_bytes(config.read_bytes());print(json.dumps({'embedded':str(target/'engagement-config.json'),'sha256':digest(config.read_bytes()),'keyId':envelope['keyId']}))
+ elif len(sys.argv)>1 and sys.argv[1]=='--member-pages-digest':
+  print(json.dumps({'sha256':member_pages_source_digest()}))
  elif len(sys.argv)>2 and sys.argv[1]=='--emit-php-engine':
   target=pathlib.Path(sys.argv[2])
   for name,content in engine_php_files().items():

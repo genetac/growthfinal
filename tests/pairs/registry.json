@@ -18,7 +18,7 @@
         }
       ],
       "reopened": "2026-10-28: kit capabilities grow as phases land; the test checks what must hold, not the exact list",
-      "receipt": "tests/completed/coverage-map-20261028180316622.json"
+      "receipt": "tests/completed/coverage-map-20261028183032101.json"
     },
     {
       "id": "ledger-refunds",
@@ -84,6 +84,22 @@
         }
       ],
       "receipt": "tests/completed/referral-release-20261028181108664.json"
+    },
+    {
+      "id": "php-member-pages",
+      "purpose": "The PHP kits serve the member page rebuilt from the Node source (tier, friend code, a box for a friend's code, newsletter switch): the tracked export matches its manifest and the current source, every member call has a PHP route, the builder refuses a stale export and keeps the PHP API, and a browser check walks the page on phone and desktop.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/php-member-pages/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/php-member-pages/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/php-member-pages-20261028183033187.json"
     }
   ]
 }

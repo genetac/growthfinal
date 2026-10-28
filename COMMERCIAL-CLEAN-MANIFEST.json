@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-28T18:11:09.330Z",
-  "fileCount": 1557,
+  "generatedAt": "2026-10-28T18:30:37.272Z",
+  "fileCount": 1566,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "referral-release",
-    "reason": "Referral release and cancel in both kits"
+    "operation": "php-member-pages",
+    "reason": "Phase 8: PHP kits serve the member page rebuilt from the Node source"
   },
   "files": [
     {
@@ -1597,8 +1597,8 @@
     },
     {
       "path": "client-runtime-adapters/kit-capabilities.json",
-      "size": 665,
-      "sha256": "1ae5ed8c2f91d734bc4a110c1439ecb05b10abb0e460a6a74c90ec60f48101e3"
+      "size": 755,
+      "sha256": "8e1903245cf15b1f1eb6803c051c4db547d7d8a3863eecfe8e9cdc6c4618af98"
     },
     {
       "path": "client-runtime-adapters/overlays/node/.gitignore",
@@ -1712,8 +1712,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/components/site/AccountClient.tsx",
-      "size": 48108,
-      "sha256": "8d7918214d7ce5c8cdb239a6877cdbd1bf0fc07d1b8de7cb8753ac96bb4d6566"
+      "size": 48282,
+      "sha256": "a8e1253c40fac6438f118e912e94639cf57e2633ef522e715fb511f9f300cf45"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/checkout.ts",
@@ -2066,6 +2066,16 @@
       "sha256": "ba53153af7199b2d8bb2f87e71d643e67adcad7ef762156ee256431f34cff80c"
     },
     {
+      "path": "client-runtime-adapters/php-member-pages/manifest.json",
+      "size": 618,
+      "sha256": "36c0bf537ed0953c915c9effbfd3e9e60603bddc53e2148edd270c75528a7e53"
+    },
+    {
+      "path": "client-runtime-adapters/php-member-pages/public_html.zip",
+      "size": 2929637,
+      "sha256": "465533655c237c2661fdab1672baabe2d081ff0350e96febb3df5d0da3375ed3"
+    },
+    {
       "path": "client-runtime-adapters/runtime-build.mjs",
       "size": 647,
       "sha256": "b0191aa31ce0ce7f4476222b39d0c2abf4ffba732c58c0cb34c7111a8e53dc54"
@@ -2357,8 +2367,8 @@
     },
     {
       "path": "docs/current/CRM-LOYALTY-IMPLEMENTATION.md",
-      "size": 12007,
-      "sha256": "c5029eb11bd4fdd4c7018deb7ea67f68df078aa4111d110c9fb5d254f8cb2ff9"
+      "size": 13277,
+      "sha256": "abf231b330aff7978d15ca59daa629a02142d295e9d5b78b3d92c33d9f080ed3"
     },
     {
       "path": "docs/current/ENGAGEMENT-ENGINE.md",
@@ -2412,8 +2422,8 @@
     },
     {
       "path": "docs/current/MODULE-AUDIT.json",
-      "size": 1642250,
-      "sha256": "438dd79aa7ee9c4c66462b982ff455433189bb753422ccba067dbf9841bd6707"
+      "size": 1642251,
+      "sha256": "01543059b60e6bd8d2d94374ac63584a43a5e1de5acac23a8adc6ac5b768383e"
     },
     {
       "path": "docs/current/MODULE-AUDIT.md",
@@ -5357,8 +5367,8 @@
     },
     {
       "path": "public/client-kits/Alma-Chaab-Getspace-v1.12.0-rc.15-growth4.zip",
-      "size": 8239224,
-      "sha256": "47dc93a00282a14da6ac4e6f599954009b6e9fe5cea357378eeb633a6f5ecc3f"
+      "size": 8247333,
+      "sha256": "2112780725f1ae9b38fd6e3c365e31828c71f52593182dadac6b900b94c49ca1"
     },
     {
       "path": "public/client-kits/Alma-Chaab-Node-v1.12.0-rc.15-growth1.zip",
@@ -5377,8 +5387,8 @@
     },
     {
       "path": "public/client-kits/Alma-Chaab-Node-v1.12.0-rc.15-growth4.zip",
-      "size": 7594308,
-      "sha256": "a947130cac77b6b8668edb7ec13f79d82e9de27602797d83cf88afe96c1974ba"
+      "size": 7594422,
+      "sha256": "cef5fc2fded5b92c8fc43988ed24c18e3c87390d13d5f481c31593d4e88f8d16"
     },
     {
       "path": "public/client-kits/Alma-Chaab-Render-Docker-v1.12.0-rc.15-growth1.zip",
@@ -5397,13 +5407,13 @@
     },
     {
       "path": "public/client-kits/Alma-Chaab-Render-Docker-v1.12.0-rc.15-growth4.zip",
-      "size": 8240578,
-      "sha256": "7d5588e8a02ca2e3cecf6207e0159e8b3b0e5130a93ceed691aa047a0e792439"
+      "size": 8248693,
+      "sha256": "fc2e9a37327637fe1b441c7133e75efb764071b89419b29b335759d3c3777882"
     },
     {
       "path": "public/client-kits/registry.json",
-      "size": 38221,
-      "sha256": "6ccfe9347580396397a6aa7d1367799ea2f8c5022794de96feeecbf97b83a9e0"
+      "size": 115771,
+      "sha256": "7ca4bf468bc0353d819b96f289914ae4216567ab31669af53e565f28f15d15b8"
     },
     {
       "path": "public/client-reference/rc15/_next/static/chunks/034xs_u96f9o4.css",
@@ -6616,6 +6626,11 @@
       "sha256": "14a184a98e1f55c01c32c5365e00acc9093b2ef6a44c21ebd95e3c330b39af5a"
     },
     {
+      "path": "scripts/build-php-member-pages.mjs",
+      "size": 8192,
+      "sha256": "78b561fb9a1cec185aa275bbb6fa13295690d425580b0f92361004ace22fb699"
+    },
+    {
       "path": "scripts/build-verified.sh",
       "size": 725,
       "sha256": "0b66bd1288dc16d44f59c245cbb5cf1cfb9816093847e5eca906ef197e19b360"
@@ -6892,8 +6907,8 @@
     },
     {
       "path": "scripts/upgrade-client-kits.py",
-      "size": 9680,
-      "sha256": "1e060b27d1036658ec540bb7caf6d071d0f48e970e32517203b3df6589a907b4"
+      "size": 12325,
+      "sha256": "b0956f97f3c206fbdf92b45e599b24f3dfa489aa40eda04315e4fe7a37a11e99"
     },
     {
       "path": "scripts/validate-artifact.sh",
@@ -6917,8 +6932,8 @@
     },
     {
       "path": "scripts/verify-client-kits.py",
-      "size": 5992,
-      "sha256": "f37035b50f78177c0dff6465a0a63cb2d40794e4d7d31a8aec6f02d581f1dcd0"
+      "size": 6399,
+      "sha256": "9dd62a301c70919970e20bad395e1731ad1de975f8e715e7fee0584b67d06fd1"
     },
     {
       "path": "scripts/verify-release-pair.mjs",
@@ -7132,8 +7147,8 @@
     },
     {
       "path": "tests/client-runtime/README.md",
-      "size": 3320,
-      "sha256": "2972324e233aeba70aa1c9699b0f97c5ba72499a0832ebc3ab7162f8178fbce6"
+      "size": 4263,
+      "sha256": "da0bd313365df826de3b334bde06ffb043ba23353f4fd08c43b8c81b82f3bbba"
     },
     {
       "path": "tests/client-runtime/delivery-ports.mjs",
@@ -7172,8 +7187,8 @@
     },
     {
       "path": "tests/client-runtime/php-coverage.php",
-      "size": 7587,
-      "sha256": "35db7c903d6841f2fd9c65e23d1a86067d55d9a6aa7871c21fa39ea45dfc32bf"
+      "size": 7639,
+      "sha256": "3036b97e32a22c93f3bfac361ca0f704bb963e6476bae76885c4d7279b4df019"
     },
     {
       "path": "tests/client-runtime/php-delivery.php",
@@ -7204,6 +7219,16 @@
       "path": "tests/client-runtime/php-marketing.php",
       "size": 15344,
       "sha256": "ca720aee86237e1447e9c95f6979fe0094375c7e6fa8f2db0159021e0f3d5b45"
+    },
+    {
+      "path": "tests/client-runtime/php-member-page-browser.mjs",
+      "size": 8473,
+      "sha256": "5f573934d4cf58ae98b6e61d127e5e9637956a6c6416714c7533ccfdcdac7238"
+    },
+    {
+      "path": "tests/client-runtime/php-member-page-prep.php",
+      "size": 3205,
+      "sha256": "93c7ee7bbf5f0a0d14ff21df51f123a794db4d27d0fba542f86eece027961be2"
     },
     {
       "path": "tests/client-runtime/php-referral-release.php",
@@ -7264,6 +7289,11 @@
       "path": "tests/completed/coverage-map-20261028180316622.json",
       "size": 1042,
       "sha256": "cd9e6dbb1e1b8d8262c1d33aaa652a61665d85caea8ad227cdd1ae2087ec7e92"
+    },
+    {
+      "path": "tests/completed/coverage-map-20261028183032101.json",
+      "size": 1042,
+      "sha256": "0981610a68e593293992d99e77b96613c137f8f7eac80b90d5012f0b15f03f98"
     },
     {
       "path": "tests/completed/delivery-language-20261027131206289.json",
@@ -7334,6 +7364,11 @@
       "path": "tests/completed/newsletter-consent-20261028123940463.json",
       "size": 1072,
       "sha256": "8b6c2b7485fb0ff5f6dfe69f7873d0dce62f2de30f8b9d76e907c7259ed25d56"
+    },
+    {
+      "path": "tests/completed/php-member-pages-20261028183033187.json",
+      "size": 1062,
+      "sha256": "498764e482baf1076073c4bae5f51a35ef1b706e76286be06ffb1433b4766884"
     },
     {
       "path": "tests/completed/preset-qualification-20261027121417483.json",
@@ -7527,8 +7562,8 @@
     },
     {
       "path": "tests/pairs/coverage-map/behavior.test.mjs",
-      "size": 2427,
-      "sha256": "0acb45d9c889eb22cde194dac37d39c1843ca76c1b9ce5bacbbdc3cda3ecfc6b"
+      "size": 2485,
+      "sha256": "d9d6124355c5d5e6d37647e61c115a2eef0c464d5e2e5f05eb7a733d283bf18f"
     },
     {
       "path": "tests/pairs/coverage-map/boundaries.test.mjs",
@@ -7636,6 +7671,16 @@
       "sha256": "753f4a44336ccc63dd662ce20bbfdacf0d5f96ccba4fdce7c54544f915bb9d14"
     },
     {
+      "path": "tests/pairs/php-member-pages/behavior.test.mjs",
+      "size": 3846,
+      "sha256": "5326af1dd60f13327e757089da405d4f86758ab0c65edf6475f48c62936d3f36"
+    },
+    {
+      "path": "tests/pairs/php-member-pages/boundaries.test.mjs",
+      "size": 3137,
+      "sha256": "6326416fa38d936eca5221bcc5cf8b9ff6bc94ab0c355321e092e53d33cae090"
+    },
+    {
       "path": "tests/pairs/referral-release/behavior.test.mjs",
       "size": 1049,
       "sha256": "86239f259b69ca33962ae74c2763928b0bb5c20805e42f7c211712f0e9e8e402"
@@ -7647,8 +7692,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 4002,
-      "sha256": "06be4fc4d3014a161363aaa4fbe6ddbe5eff7a265ba766b45be444a529bf06a8"
+      "size": 4781,
+      "sha256": "2ccd78376cd92520ca547ee2b863abfa12bc60bc0f1a5d13528155e5972d6a8b"
     },
     {
       "path": "tests/pairs/reward-wording/behavior.test.mjs",

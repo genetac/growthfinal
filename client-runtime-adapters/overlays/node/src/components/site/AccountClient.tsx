@@ -661,13 +661,13 @@ export function AccountClient({
                   <div className="account-push" aria-label="Narystės lygis">
                     <div>
                       <strong>Jūsų lygis: {loyalty.tier.name ?? "dar be lygio"}</strong>
-                      <small>
+                      <small style={{ display: "block" }}>
                         {loyalty.tier.next ? `Iki lygio „${loyalty.tier.next.name}“ trūksta ${loyalty.tier.next.missing}.` : "Pasiekėte aukščiausią lygį."}
                         {loyalty.tier.pendingName && loyalty.tier.pendingAt ? ` Jei iki ${new Date(loyalty.tier.pendingAt).toLocaleDateString("lt-LT")} nieko nepasikeis, lygis bus „${loyalty.tier.pendingName}“.` : ""}
                       </small>
-                      {(loyalty.tier.boostPct ?? 0) > 0 && <small>Jūsų lygio nauda: +{loyalty.tier.boostPct}% taškų už kiekvieną užsakymą.</small>}
-                      {loyalty.tier.overrideUntil && <small>Šį lygį turite iki {new Date(loyalty.tier.overrideUntil).toLocaleDateString("lt-LT")}.</small>}
-                      <small>Lygiai: {loyalty.tier.levels.map((l) => `${l.name} — ${l.needs}${l.boostPct ? `, +${l.boostPct}% taškų` : ""}${l.thankYou ? `, ${l.thankYou} tšk. padėka` : ""}`).join(" · ")}</small>
+                      {(loyalty.tier.boostPct ?? 0) > 0 && <small style={{ display: "block" }}>Jūsų lygio nauda: +{loyalty.tier.boostPct}% taškų už kiekvieną užsakymą.</small>}
+                      {loyalty.tier.overrideUntil && <small style={{ display: "block" }}>Šį lygį turite iki {new Date(loyalty.tier.overrideUntil).toLocaleDateString("lt-LT")}.</small>}
+                      <small style={{ display: "block" }}>Lygiai: {loyalty.tier.levels.map((l) => `${l.name} — ${l.needs}${l.boostPct ? `, +${l.boostPct}% taškų` : ""}${l.thankYou ? `, ${l.thankYou} tšk. padėka` : ""}`).join(" · ")}</small>
                     </div>
                   </div>
                 )}
@@ -675,10 +675,10 @@ export function AccountClient({
                   <div className="account-push" aria-label="Pakviesk draugą">
                     <div>
                       <strong>Pakviesk draugą: <code>{loyalty.referral.code}</code></strong>
-                      <small>
+                      <small style={{ display: "block" }}>
                         Draugas įveda šį kodą prisijungdamas prie programos. Po jo pirmo užsakymo{loyalty.referral.minEuro > 0 ? ` (nuo ${loyalty.referral.minEuro} €)` : ""} jūs gausite {loyalty.referral.referrerAward} tšk.{loyalty.referral.refereeAward > 0 ? `, draugas — ${loyalty.referral.refereeAward} tšk.` : "."} Kodas skirtas naujiems klientams.
                       </small>
-                      {loyalty.referral.made.length > 0 && <small>Pakviesta: {loyalty.referral.made.length} · apdovanota: {loyalty.referral.made.filter((m) => m.state === "rewarded").length}</small>}
+                      {loyalty.referral.made.length > 0 && <small style={{ display: "block" }}>Pakviesta: {loyalty.referral.made.length} · apdovanota: {loyalty.referral.made.filter((m) => m.state === "rewarded").length}</small>}
                     </div>
                   </div>
                 )}
