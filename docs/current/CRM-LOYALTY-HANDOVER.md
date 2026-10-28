@@ -53,7 +53,7 @@ Base: `39a5ec4` (Phase 0 baseline). The final commit is the one carrying this fi
 |---|---|
 | `cd engagement && npm test` | 145 tests pass; vectors match |
 | `php client-runtime-adapters/overlays/php/local-test/vectors.php engagement/vectors` | 1,125 comparisons pass |
-| `node tests/run-all-tests.cjs` (stage 3) | 60 tests pass |
+| `node tests/run-all-tests.cjs` (stage 3) | 63 tests pass |
 | `npm run test:regression` | 163 tests: 161 pass, 2 historical skips |
 | PHP contracts (run by the pairs): engagement, marketing, tiers-referrals, coverage, ledger, manual, tier-benefits, referral-release, mail-readiness, launch, operations | all PASS |
 | `node --import tsx node-engagement.mts` in a Node kit (stand-in, and with `REAL_PRISMA_DIR`) | PASS both ways |
@@ -115,14 +115,14 @@ Both kits now give the same answer in every cell. A client's own program file an
 
 | Limitation | Owner | Status |
 |---|---|---|
-| GitHub Actions never starts in this repository (`startup_failure` on every run, all branches) | Repository owner (you) | Open: check Actions settings, billing or spending limit |
+| GitHub Actions never starts in this repository (`startup_failure` on every run, all branches) | Repository owner | Decided (D9): no billing, so no CI; the local verification routine is the release gate |
 | No real host tried (shared PHP hosting, Node host, Docker image) | Provider | Open: first client installation |
 | PHP 8.1 floor not executed (tested on 8.3) | Provider | Open: run the contracts on 8.1 before promising 8.1 |
 | Node production Prisma query engine not executed (stand-in and Rust-free client only) | Provider | Open: run `node-engagement.mts` on a machine where the engine downloads |
 | Node kit pages and the Growth OS panel not opened in a browser | Provider | Open |
 | No real mail provider, domain authentication or inbox placement | Provider, per client | Open per launch |
-| Review page labels in English while the kit's own lines are Lithuanian | Product decision | Open |
-| 222 older stage-1 test files remain deleted (recoverable from `24c3cb5^`) | Repository owner | Recorded in the plan record; restore on request |
+| Review page language | Product decision | Done (D10): English by default, Lithuanian switch; coverage-map and provider-task texts still English |
+| 222 older stage-1 test files remain deleted (recoverable from `24c3cb5^`) | Repository owner | Decided (D12): stay archived |
 | No penetration test of a deployed installation | Provider | Open before a client with sensitive data |
 | Legal review of terms, retention and incentives | Client and adviser | Not started |
 
@@ -133,14 +133,14 @@ Both kits now give the same answer in every cell. A client's own program file an
 - Backups, restore, integrity, updates and rollback, monitoring, roles, versions: [CLIENT-OPERATIONS](CLIENT-OPERATIONS.md).
 - Rebuilding the PHP pages after a Node source change: `node scripts/build-php-member-pages.mjs <installed-node-kit> [real-prisma-dir]`, then `python3 scripts/upgrade-client-kits.py`.
 
-## 9. Decisions still needing your input
+## 9. Decisions (answered 29 October 2026)
 
-1. **GitHub Actions**: fix the repository or account setting so CI runs, or name another runner. Until then nothing here has run in CI.
-2. **Pull request #3** is a draft: mark it ready for review when you are satisfied, or ask for changes.
-3. **Review page language**: keep English labels (operator-facing), or translate the page to Lithuanian for owners.
-4. **First real installation**: which client and host to use for the first live trial (it covers the real-host, PHP-version, Prisma-engine and mail items above).
-5. **Older stage-1 tests**: restore the remaining 222 files, or leave them archived.
-6. **Growth Decision framework** (your second plan): start it next, beginning with the baseline of the existing opportunity, research and evidence modules.
+1. **GitHub Actions**: not available (no billing); the local verification routine is the release gate (D9).
+2. **Pull request #3**: reviewed and merged into main.
+3. **Review page language**: English by default with a Lithuanian switch (D10).
+4. **First real installation**: the first client exists; their modules are connected step by step (D11). It covers the real-host, PHP-version, Prisma-engine and mail items in section 7.
+5. **Older stage-1 tests**: stay archived (D12).
+6. **Growth Decision framework**: next track, starting with the baseline of the existing research modules and a scan archive shared across clients.
 
 ## 10. What can be offered to a client today
 

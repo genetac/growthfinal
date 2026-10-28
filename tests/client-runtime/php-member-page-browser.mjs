@@ -140,7 +140,18 @@ try {
     await page.locator('#px-out').filter({ hasText: 'The ledger is consistent.' }).waitFor();
     checks.push(`${label}: the ledger check on the review page says the ledger is consistent`);
     await page.locator('#h-launch').screenshot({ path: join(shots, `${label}-5-launch-heading.png`) });
-    check(errors.length === 0, `${label}: no page errors or server errors on the review page (${errors.join('; ')})`);
+    // Lithuanian, chosen with the switch in the header and remembered in this browser.
+    await page.locator('#lang').selectOption('lt');
+    await page.waitForURL(/lang=lt/);
+    await page.locator('#launch li').first().waitFor();
+    check((await page.locator('#h-launch').innerText()) === 'Prieš paleidimą ir kasdien' && (await page.locator('#sim-go').innerText()) === 'Rodyti', `${label}: the review page switches to Lithuanian`);
+    await page.locator('#px-check').click();
+    await page.locator('#px-out').filter({ hasText: 'Žurnalas tvarkingas.' }).waitFor();
+    await page.goto(base + '/engagement-review.html');
+    await page.locator('#launch li').first().waitFor();
+    check((await page.locator('#h-launch').innerText()) === 'Prieš paleidimą ir kasdien', `${label}: the choice is remembered`);
+    await page.screenshot({ path: join(shots, `${label}-6-owner-review-lt.png`), fullPage: false });
+        check(errors.length === 0, `${label}: no page errors or server errors on the review page (${errors.join('; ')})`);
     await ctx.close();
   }
 } finally {

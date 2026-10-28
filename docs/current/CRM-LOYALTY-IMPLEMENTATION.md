@@ -14,6 +14,10 @@ Living record of the unified CRM and loyalty implementation plan (supplied by th
 | D6 | PHP member page: **option B** — rebuild the PHP kit's compiled pages from the shared Node source. Feasibility checked in Phase 0 (below). | owner (master plan) | 28 Oct 2026 |
 | D7 | Imported tier and referral settings stay off in a kit until the owner switches them on. | owner (master plan) | 28 Oct 2026 |
 | D8 | Automatic third-party booking/check-in integrations stay client-specific provider work; the hosted multi-business product is out of scope. | owner (master plan) | 28 Oct 2026 |
+| D9 | No GitHub Actions: the account has no billing set up, so CI is excluded. The release gate is the local verification routine (engine, PHP vectors and contracts, Node contract on the real Prisma Client, stage and regression tests, kit verification, browser walk), recorded with each commit. | owner | 29 Oct 2026 |
+| D10 | The owner's review page stays English by default and offers Lithuanian (switch in the header, remembered per browser). Lines the kit writes itself are already Lithuanian; texts from the coverage map and provider tasks are still English. | owner | 29 Oct 2026 |
+| D11 | The first client exists and much of their work was done by hand. The owner connects all modules for that client step by step; the CRM/loyalty work is merged to main for that purpose. | owner | 29 Oct 2026 |
+| D12 | The 222 stage-1 test files deleted before D2 stay archived (recoverable from `24c3cb5^`); they are not restored. | owner | 29 Oct 2026 |
 
 ## Phase 0 — baseline (branch `claude/engagement-engine-v2`, commit `39a5ec4`, 28 Oct 2026)
 

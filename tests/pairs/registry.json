@@ -180,6 +180,22 @@
         }
       ],
       "receipt": "tests/completed/release-handover-20261028223645274.json"
+    },
+    {
+      "id": "review-languages",
+      "purpose": "The owner's review page stays English by default and can switch to Lithuanian (remembered per browser); every fixed text has a Lithuanian translation, messages from the page's own script are translated by whole text or by their start, typed text is never touched, and both kits ship the dictionary.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/review-languages/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/review-languages/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/review-languages-20261028230458412.json"
     }
   ]
 }
