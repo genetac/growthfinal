@@ -18,6 +18,16 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Phases 8–11: PHP member page, newsletter gate, onboarding, owner controls, operations — 29 October 2026
+
+Same container (Node 24.22.1, PHP 8.3.6, headless Chromium). Nothing below is CI, a real host or a real mail provider.
+
+- Engine 0.8.0: **145 tests pass**; PHP reproduces all **1,125** golden-vector comparisons (420 simulator cases added). Store tests show the simulator matches what is booked and the integrity check finds a tampered balance.
+- PHP contracts all PASS, including the new `php-mail-readiness.php`, `php-launch.php` and `php-operations.php` (restore drill in a separate process). `node-engagement.mts` PASS on the stand-in and on the real Prisma Client, with the newsletter gate, owner controls and operations blocks.
+- Browser (`tests/client-runtime/php-member-page-browser.mjs`): on the PHP kit served by `php -S`, phone and desktop: join, friend code, tier and boost, newsletter switch kept after reload, a friend joining with the code, the rewarded invitation; the owner's review page with checklist, health, simulator and ledger check. No page errors or failed requests.
+- Stage 3: 55 tests pass; regression 163 tests, 161 pass, 2 historical skips. Kits rebuilt; `verify-client-kits.py` PASS for all three archives.
+- Not run: GitHub Actions (all runs in the repository end in `startup_failure`), the Node kit's pages and the Growth OS panel in a browser, PHP 8.1, a real host.
+
 ## Referral release and cancel — 28 October 2026
 
 - Engine 0.7.0: **141 tests pass**; PHP reproduces all **705** golden-vector comparisons (release rule cases added). Referral tables from 0.6 are rebuilt with their rows (tested).

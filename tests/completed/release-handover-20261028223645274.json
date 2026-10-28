@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "release-handover",
+  "status": "completed",
+  "completedAt": "2026-10-28T22:36:45.274Z",
+  "sourceBaseCommit": "9211f03e5570f158e82354549122945a7b2ce4bb",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/release-handover/behavior.test.mjs tests/pairs/release-handover/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "995d7f81833bd83ddea1c8660fc0a95b0bb600fa15b022ca0b34d891d391847f",
+  "testFiles": [
+    {
+      "path": "tests/pairs/release-handover/behavior.test.mjs",
+      "sha256": "51532bf8e83c88ff6b9ba6ff068a6fb65e0cfc1a02e5e099886e1dd82381a3f2"
+    },
+    {
+      "path": "tests/pairs/release-handover/boundaries.test.mjs",
+      "sha256": "852520952c7a1818de86676af5ca657e885705c580d86f2460c1bc6f40345fc0"
+    }
+  ]
+}

@@ -164,6 +164,22 @@
         }
       ],
       "receipt": "tests/completed/client-operations-20261028223013290.json"
+    },
+    {
+      "id": "release-handover",
+      "purpose": "Phase 12: the handover carries the release checklist and the ten parts the plan asks for, reports CI as not run, gives every limitation an owner and status, and its capability matrix is regenerated from the coverage map and checked; every phase gate in the plan record is closed or states what is left.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/release-handover/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/release-handover/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/release-handover-20261028223645274.json"
     }
   ]
 }
