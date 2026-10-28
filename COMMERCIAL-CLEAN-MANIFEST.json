@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-28T17:51:35.701Z",
-  "fileCount": 1545,
+  "generatedAt": "2026-10-28T18:03:27.210Z",
+  "fileCount": 1552,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "manual-activities",
-    "reason": "Staff-recorded activities in both kits"
+    "operation": "tier-benefits",
+    "reason": "Tier benefits and overrides in both kits"
   },
   "files": [
     {
@@ -1597,8 +1597,8 @@
     },
     {
       "path": "client-runtime-adapters/kit-capabilities.json",
-      "size": 567,
-      "sha256": "84906a36a97abf480612d90df5631c508583bf9c8076948ef2ebc3ad98608251"
+      "size": 613,
+      "sha256": "ced27a20fa90f35641b7f1e0d98c76ea823fee16420026c4c868487bffde4bad"
     },
     {
       "path": "client-runtime-adapters/overlays/node/.gitignore",
@@ -1632,8 +1632,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/app/api/admin/engagement/route.ts",
-      "size": 15999,
-      "sha256": "6329566a047352b5d3ed7c7f188e3fbd7336409e46e6abc5e1197ab1e6e20563"
+      "size": 17166,
+      "sha256": "db7e929050c97785233005ca93523d9d1b8da453f8a157fb07e441a11599b4db"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/app/api/admin/loyalty/route.ts",
@@ -1712,8 +1712,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/components/site/AccountClient.tsx",
-      "size": 47389,
-      "sha256": "566cb562e0fdeffc97d52345674e38feef5ffc6420a7083815390c0cc196b453"
+      "size": 48108,
+      "sha256": "8d7918214d7ce5c8cdb239a6877cdbd1bf0fc07d1b8de7cb8753ac96bb4d6566"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/checkout.ts",
@@ -1747,8 +1747,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/engagement-runtime.ts",
-      "size": 30021,
-      "sha256": "a0e98fae67f5d57a9dd1b9f009a6f676cce626fd6f30fde7659eba7894d5dd48"
+      "size": 33425,
+      "sha256": "6f2e251c049b7e1bda65ac875569d80b0c15d800ca5f3ba81c74961f6de61b4c"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/fulfill.ts",
@@ -1762,8 +1762,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/loyalty.ts",
-      "size": 26068,
-      "sha256": "2354dc4b6092cc5a45204f28bfbe9a2788db17fafe07fb0de246df61d81f0d16"
+      "size": 27373,
+      "sha256": "42eea451af9d45914d6262a2f6302e287855903ae0274b1e6e340a7e31ef4024"
     },
     {
       "path": "client-runtime-adapters/overlays/node/src/lib/mail-services.ts",
@@ -1827,8 +1827,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Api/EngagementApi.php",
-      "size": 15925,
-      "sha256": "94dd1e91dd3be2482d5d6c963f2c2e08172c9c0951b071696eaee132a3d666dc"
+      "size": 16886,
+      "sha256": "4896bcc53d9bcce51ff93e0a4db004e70712471971a69122c0887fa952071fbb"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Api/LoyaltyApi.php",
@@ -1942,8 +1942,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Program.php",
-      "size": 17318,
-      "sha256": "8bc07a78d7f9ca303ade06ec23e0496d04c08c713945f8fd161412bd162bdc31"
+      "size": 17680,
+      "sha256": "0772dc60c27c17b6c302e0272680956af9fe34e7fb8b149abfdf902542fcffec"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/ReferralStore.php",
@@ -1967,8 +1967,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Rewards.php",
-      "size": 3046,
-      "sha256": "bb7a7f2269092956b99d1f7ce2f2fe60435c2cac03081484ee24a955fe5e29f2"
+      "size": 3201,
+      "sha256": "8b57bbcec05ed52caed41dd4d6df5d9ea707804cc8dd597473d9442a026b9166"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Rules.php",
@@ -1977,8 +1977,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Runtime.php",
-      "size": 33051,
-      "sha256": "b5d12f61f94212a94d786190a9ef2b07ea969eaa80cfe58ae93a3de6345b5b1e"
+      "size": 36443,
+      "sha256": "49bc95d94c7573edc4a427cb41a9e30904292c6a52afa118081e5b7c37ebe906"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Segments.php",
@@ -1987,18 +1987,18 @@
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Store.php",
-      "size": 47752,
-      "sha256": "a5f6537566b18d27821501e3c7ae55a58cb0fc3bf08389aa442e0e60121fc5a3"
+      "size": 49637,
+      "sha256": "15b788621480ef4ed77d6d8eef93cd29636bede862d395bdf75534d49955198e"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/TierStore.php",
-      "size": 6979,
-      "sha256": "37dd4e05be54a64cc330934aec95568c7bdbe959cd2c9d5d58d262f72551afbb"
+      "size": 14839,
+      "sha256": "495db435ad147b644dd40e164bb1695c77fb2752768cb82cc13be26dc3e010a8"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Tiers.php",
-      "size": 2619,
-      "sha256": "9d5e1e44a2b625cd8cd5f4618e6a5d388cea3de21a85426fe45068bdfd4fffed"
+      "size": 4095,
+      "sha256": "23d59a068e8b7827a4ef966174e8a84b87811085d1a6b260abecffee7c6c9290"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Units.php",
@@ -2007,8 +2007,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Vectors.php",
-      "size": 10553,
-      "sha256": "f56d3a89e1177dd847b3975c2c54f9aae655b7e8e5d49f5c12bfcccda7051c6f"
+      "size": 12095,
+      "sha256": "4f16367f2bcc063225d09c942b3ef524e906b5ca5e425771afa3e6a309c675a6"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/GrowthOutcomes.php",
@@ -2017,8 +2017,8 @@
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Loyalty.php",
-      "size": 32916,
-      "sha256": "7322a07ff7f0e83a00b9a28c845023d3496478e2c4837cbf1d1d4bbb0a9b4427"
+      "size": 34326,
+      "sha256": "59c433cca5da174d72f1d449ac37817f999f476c2ca9105d3f87a7c5d549eb83"
     },
     {
       "path": "client-runtime-adapters/overlays/php/almachaab-app/src/Mail.php",
@@ -2092,8 +2092,8 @@
     },
     {
       "path": "client-runtime-adapters/shared/engagement-review.html",
-      "size": 30545,
-      "sha256": "dd33b91133453535ac3d879da68161f1fa1c4053c54e5c54a87b3497c2385330"
+      "size": 34022,
+      "sha256": "b4fdd4a4b6393273413554bb5be426f36bfe51a3a40c099c97359894e65c4652"
     },
     {
       "path": "client-runtime-adapters/shared/growth-delivery-launcher.js",
@@ -2357,13 +2357,13 @@
     },
     {
       "path": "docs/current/CRM-LOYALTY-IMPLEMENTATION.md",
-      "size": 11075,
-      "sha256": "5ce3e13861ebbab54275de9c9bd42a1002c5c9644a7d65a611fd784f65f6674b"
+      "size": 11582,
+      "sha256": "871074dc2eda6fbd3bedbb9330291e09ac218070a55afac6d1cccdef43f79a51"
     },
     {
       "path": "docs/current/ENGAGEMENT-ENGINE.md",
-      "size": 20095,
-      "sha256": "9a249c2ffc2783fbca9ae02f3fcaac32d7c6bb470f090229236faba9cca3c51d"
+      "size": 21349,
+      "sha256": "61cc24d15b66f4ba4062d9544d84882805210dab87dd62a4f035f0c9e74620fa"
     },
     {
       "path": "docs/current/ENGINE-INTEGRITY-RELEASE.md",
@@ -2413,12 +2413,12 @@
     {
       "path": "docs/current/MODULE-AUDIT.json",
       "size": 1642250,
-      "sha256": "29fc540f1d13eb24221c52a0a0c759d78e9c01d47535b81c574dcaac5b7ca5ce"
+      "sha256": "fa3854943642d9665868b786c68e249f3cc3bbdbd7972ecfe1ac9f0ba97a591b"
     },
     {
       "path": "docs/current/MODULE-AUDIT.md",
       "size": 655399,
-      "sha256": "71627e2ffaf83c8a873421502a152275f5a0386611beed563b0aa034303b4ba9"
+      "sha256": "85b46b8a6d5da67bd1d90d93fdcd6e9cf16a54c058c2e486a730d295a87bc30c"
     },
     {
       "path": "docs/current/MODULE-BUILD-PLAN.json",
@@ -2457,8 +2457,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 43239,
-      "sha256": "538f4910526c1515218096c7a2628c4ed9c7df124b58f25e03451ebd5cf12567"
+      "size": 44047,
+      "sha256": "d334d31d6897aef831ada6d83d6abfc1bd0f9d59ae5d3f9c2af7b15f5adcedda"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -3117,18 +3117,18 @@
     },
     {
       "path": "engagement/adapters/sqlite/schema-sql.ts",
-      "size": 19215,
-      "sha256": "386c54addfbc8394579da7072536b53f4272cf83871960f778a7fc395fb0f4bc"
+      "size": 19960,
+      "sha256": "5aa1262a32475d7d957532c3c353ceb0069741ba0a1729322add6b92097368e6"
     },
     {
       "path": "engagement/adapters/sqlite/schema.sql",
-      "size": 18696,
-      "sha256": "8d2c20977e28c1bb3594b1af6d1e4fd19fc8ef2a73bd9350065ae92afc4b3afc"
+      "size": 19424,
+      "sha256": "c2d882883b5ad59785bda735b13390c585a81a0600fa2a040bf97b5078ec6146"
     },
     {
       "path": "engagement/adapters/sqlite/store.ts",
-      "size": 48000,
-      "sha256": "fd775de5dc5c7d1410078f3ba80ee1ee93258c4d959c46328e28ac42d9c7c43c"
+      "size": 49976,
+      "sha256": "5952e76301c436dd3885997e98c806c6485137fa3f0c2fc27e67a0c78e2b680e"
     },
     {
       "path": "engagement/adapters/sqlite/test/campaigns.test.ts",
@@ -3171,14 +3171,19 @@
       "sha256": "d050c110d9b6b7bee244f697e717569331a1d86e8f7e43202f03b3ac9dbb42f2"
     },
     {
+      "path": "engagement/adapters/sqlite/test/tier-benefits.test.ts",
+      "size": 7069,
+      "sha256": "7ea9187a9643256106bf9cac3472333b249f24bf0a3dddce28c73db981946fcb"
+    },
+    {
       "path": "engagement/adapters/sqlite/test/tiers-referrals.test.ts",
       "size": 8915,
       "sha256": "34ae1f3b9bb16b4b217b90c7240dc3143e0cd5afa0ecb424584200ce19efe66f"
     },
     {
       "path": "engagement/adapters/sqlite/tiers.ts",
-      "size": 8032,
-      "sha256": "322fffba7a212d827ec5980dd492b3de347c0a6ab63f4ee2fbf5ef55ec94f932"
+      "size": 16022,
+      "sha256": "d2b7c105724698a2af63372407842084492dea0e4c574771753118c730c330bf"
     },
     {
       "path": "engagement/diagrams/system-map.mmd",
@@ -3293,7 +3298,7 @@
     {
       "path": "engagement/package.json",
       "size": 767,
-      "sha256": "e105ef80456bf38536bfbe3dc8d1ad911f7644bc1d788c10eb2a74ddfb396c51"
+      "sha256": "41e68e324e9f3428bfb4ffa373567107d7df7072abc5c1615d482054a32459de"
     },
     {
       "path": "engagement/packages/contracts/events/envelope.schema.json",
@@ -3407,8 +3412,8 @@
     },
     {
       "path": "engagement/packages/engagement-core/src/rewards.ts",
-      "size": 4492,
-      "sha256": "8ec6d2409e5eeb8658392090420574e41cd400b3c191bfbe99ebae0c73e491f8"
+      "size": 5057,
+      "sha256": "ccf1a8da49cc2e8b17b08d2fd4ee4653692c2b6bb211c981b560079c5bfeac1f"
     },
     {
       "path": "engagement/packages/engagement-core/src/rules.ts",
@@ -3422,8 +3427,8 @@
     },
     {
       "path": "engagement/packages/engagement-core/src/tiers.ts",
-      "size": 3817,
-      "sha256": "a9557b72ecd3f0760f43c62ed9d6740a1190bfd84b9736f5ee3206222171711f"
+      "size": 6509,
+      "sha256": "3b94be5659d62fa21c38abb3715a5ffa38ef0d9dabbc606bcf84f7881755f7f6"
     },
     {
       "path": "engagement/packages/engagement-core/src/types.ts",
@@ -3472,8 +3477,8 @@
     },
     {
       "path": "engagement/scripts/vectors.ts",
-      "size": 26061,
-      "sha256": "ea67b45f63d3327ba703ebc8592e1735c6cb5fbc8e712b438688e1d3410b3f0f"
+      "size": 28053,
+      "sha256": "eee03fee31b682a947545a55a1328c76b0ef1c65f2b489528e8ab8ec506bdd3f"
     },
     {
       "path": "engagement/vectors/ledger-v1.json",
@@ -3482,8 +3487,8 @@
     },
     {
       "path": "engagement/vectors/policy-v1.json",
-      "size": 653982,
-      "sha256": "75364c3dc272b0cdd3bf2beb7e2c80685be6d2f9e0500896334e54e4432288e7"
+      "size": 758886,
+      "sha256": "b74b112000b49b2881b02d3dd9250686207444db676ffd6bdcc77a910ee866aa"
     },
     {
       "path": "eslint.config.mjs",
@@ -4437,8 +4442,8 @@
     },
     {
       "path": "lib/engagement-units.ts",
-      "size": 10946,
-      "sha256": "0a5f6a30a24395831a116af7c8c94f113c87c36f6c7f5b3be8292ecb3302321e"
+      "size": 11372,
+      "sha256": "8091f4ae880360f8d05372280d20b7380a49912a4c992311096cd004c7c2c6ad"
     },
     {
       "path": "lib/engine-capabilities.ts",
@@ -5347,8 +5352,8 @@
     },
     {
       "path": "public/client-kits/Alma-Chaab-Getspace-v1.12.0-rc.15-growth4.zip",
-      "size": 8229123,
-      "sha256": "8c812e286eb14c23c70210a27a521fb4e570f807ce1f29048d3ed08383a77a25"
+      "size": 8236567,
+      "sha256": "b86fdc71775ab2d69abb8e28f4b94f232bf21dc02f2155606f14be9fb5ac3dcf"
     },
     {
       "path": "public/client-kits/Alma-Chaab-Node-v1.12.0-rc.15-growth1.zip",
@@ -5367,8 +5372,8 @@
     },
     {
       "path": "public/client-kits/Alma-Chaab-Node-v1.12.0-rc.15-growth4.zip",
-      "size": 7584841,
-      "sha256": "20b78cdb5b75fdbda120cd55e431770ec222922e2773571190dd30354cff380d"
+      "size": 7591353,
+      "sha256": "34bce2bf59fbc01597f6aeca76fde81b0adb378a5a613d438bf658257e6e32e0"
     },
     {
       "path": "public/client-kits/Alma-Chaab-Render-Docker-v1.12.0-rc.15-growth1.zip",
@@ -5387,13 +5392,13 @@
     },
     {
       "path": "public/client-kits/Alma-Chaab-Render-Docker-v1.12.0-rc.15-growth4.zip",
-      "size": 8230471,
-      "sha256": "64bd66067213e6c04dcbab6990b2c70b9088a664e3b8c24b6fbf00da3a665376"
+      "size": 8237921,
+      "sha256": "d01a28e7d05ce9dab0ba150de46d6f2161a23708405d2c7b1d12e8d02817a29f"
     },
     {
       "path": "public/client-kits/registry.json",
       "size": 38221,
-      "sha256": "a51e9ce18d55df697cdcd3444e1f400bf95aaf04ca2de70b5aee8e95a5244a3c"
+      "sha256": "5a3b6c16f0f01023a44886f20fc06b7ee248ec11db78a75be73997a9458269cc"
     },
     {
       "path": "public/client-reference/rc15/_next/static/chunks/034xs_u96f9o4.css",
@@ -7022,8 +7027,8 @@
     },
     {
       "path": "tests/archive/stage-2.json",
-      "size": 8519,
-      "sha256": "0b8ab3c8e81d65350d535c51c8da4a7a0b548dd319042a401ba61ced5f0129b6"
+      "size": 8963,
+      "sha256": "5af71018fd56938c914efc9ed5ca5f9c35885fca4c976abdfc7cd1c7a9179641"
     },
     {
       "path": "tests/audit-recovery-security.test.mjs",
@@ -7147,8 +7152,8 @@
     },
     {
       "path": "tests/client-runtime/node-engagement.mts",
-      "size": 42847,
-      "sha256": "8daad3bbb593842fcdf0e7e8c387cd3b1b134ce7f28d1fa8d0294a100f8044eb"
+      "size": 46501,
+      "sha256": "9e4f3817cb5352ed5743006a0b07b0dbfc94cc48f84912558701d0a33b811555"
     },
     {
       "path": "tests/client-runtime/node-integrity.mts",
@@ -7162,8 +7167,8 @@
     },
     {
       "path": "tests/client-runtime/php-coverage.php",
-      "size": 7394,
-      "sha256": "3f8feabfbeb2e08e072ce3cd21ed4629181e5aff22b339d28b0072b813666c35"
+      "size": 7587,
+      "sha256": "35db7c903d6841f2fd9c65e23d1a86067d55d9a6aa7871c21fa39ea45dfc32bf"
     },
     {
       "path": "tests/client-runtime/php-delivery.php",
@@ -7199,6 +7204,11 @@
       "path": "tests/client-runtime/php-smtp.php",
       "size": 3220,
       "sha256": "e339fa42ffa42616539dad579cb96729838ce3cc30e65724833ed40014dd5e08"
+    },
+    {
+      "path": "tests/client-runtime/php-tier-benefits.php",
+      "size": 8272,
+      "sha256": "4181474e6fead066fa7337f39d2de63733a4148179bb4ddcd7374ead5fb3bac3"
     },
     {
       "path": "tests/client-runtime/php-tiers-referrals.php",
@@ -7239,6 +7249,11 @@
       "path": "tests/completed/coverage-map-20261028175130456.json",
       "size": 1042,
       "sha256": "a3f59657e43f8993c9f70996b8e8e3efd27f0cbeeeb700b78c3c892cf14e2e77"
+    },
+    {
+      "path": "tests/completed/coverage-map-20261028180316622.json",
+      "size": 1042,
+      "sha256": "cd9e6dbb1e1b8d8262c1d33aaa652a61665d85caea8ad227cdd1ae2087ec7e92"
     },
     {
       "path": "tests/completed/delivery-language-20261027131206289.json",
@@ -7284,6 +7299,11 @@
       "path": "tests/completed/manual-activities-20261028175134947.json",
       "size": 1067,
       "sha256": "d11781ab7b6f03ebe6c00e4bb7f48ccb9c3df2b8c38fef905a20a1fe0e3cc510"
+    },
+    {
+      "path": "tests/completed/manual-activities-20261028180321478.json",
+      "size": 1067,
+      "sha256": "703b8ee27ec6cc58aadc0db8e59cc5c41aa5da650996447ea8db1718afcaf1a0"
     },
     {
       "path": "tests/completed/marketing-email-20261028122217890.json",
@@ -7354,6 +7374,11 @@
       "path": "tests/completed/test-workflow-20261027121415847.json",
       "size": 1047,
       "sha256": "836368d70dbfedfb1c8a929ecf11c2f9595b4cfda4e2471d9ab51467a7cc62ac"
+    },
+    {
+      "path": "tests/completed/tier-benefits-20261028180326321.json",
+      "size": 1047,
+      "sha256": "37dc33c66324d9c193adb661c185716948be93f0dd58d5de9767c2dd1d435ac8"
     },
     {
       "path": "tests/completed/tiers-referrals-20261028135614971.json",
@@ -7427,13 +7452,13 @@
     },
     {
       "path": "tests/helpers/engine.mjs",
-      "size": 3252,
-      "sha256": "1c73b37c5cc2e12fd6c814da9624669563a71df118ef01f84a0f30e7d2532c8e"
+      "size": 3298,
+      "sha256": "bd1d79b6a1bb431b06a2f012a051c6b4c689acef1e0dff8235dbfdb4409ddff8"
     },
     {
       "path": "tests/helpers/php-kit.mjs",
-      "size": 2124,
-      "sha256": "da5849a4af1955c4cb726babd12cf4355fadc4a9c47412e7ffc863d6f4f642d0"
+      "size": 2149,
+      "sha256": "d8c4a96e907de1c4fc3964c16c49e3e19035b9b789ccde3164395947501b5916"
     },
     {
       "path": "tests/helpers/project-map-fixture.mjs",
@@ -7487,13 +7512,13 @@
     },
     {
       "path": "tests/pairs/coverage-map/behavior.test.mjs",
-      "size": 2320,
-      "sha256": "1680b05943d32887df907227f7635960b2c78cc8a4e93f2e5c3f3368c107a66d"
+      "size": 2427,
+      "sha256": "0acb45d9c889eb22cde194dac37d39c1843ca76c1b9ce5bacbbdc3cda3ecfc6b"
     },
     {
       "path": "tests/pairs/coverage-map/boundaries.test.mjs",
-      "size": 3014,
-      "sha256": "4b618b56d4d7180b291caa7bd13e547fe965f68c24f2c4070f2df9dcb6990e61"
+      "size": 3036,
+      "sha256": "2d9a7429119f92f0faf91f7e85b2abb92bd6cda0a3fb061a15a4f59f5d31d831"
     },
     {
       "path": "tests/pairs/engagement-blueprints/behavior.test.mjs",
@@ -7572,8 +7597,8 @@
     },
     {
       "path": "tests/pairs/manual-activities/boundaries.test.mjs",
-      "size": 2575,
-      "sha256": "7e22fcc07a537a708e754e8b27de244c4c629f02c3a5f759d9abd11e7c0f09a9"
+      "size": 2580,
+      "sha256": "a6d82532f99609a2e6534ed03fa252d9407f9dabcc12c5eaf32ba13e2aea89f5"
     },
     {
       "path": "tests/pairs/marketing-email/behavior.test.mjs",
@@ -7597,8 +7622,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 2423,
-      "sha256": "b612fcd4d4c47ab1c471723f218df952afd8d3e5b0e436758b00565523eb06ef"
+      "size": 3288,
+      "sha256": "66bda6864d0bb70662fbf6a32adc8199c70ec751b926b3533a3a7c5b07acb8a1"
     },
     {
       "path": "tests/pairs/reward-wording/behavior.test.mjs",
@@ -7621,14 +7646,24 @@
       "sha256": "98f4b9e080acede7757f56352f270f70b525b60d9dcea3bb09149107e7921e92"
     },
     {
+      "path": "tests/pairs/tier-benefits/behavior.test.mjs",
+      "size": 1315,
+      "sha256": "4ffd772de93b747191022ca411bd5472cdb124ef5baa44df1fd4a82a32fb50cb"
+    },
+    {
+      "path": "tests/pairs/tier-benefits/boundaries.test.mjs",
+      "size": 2669,
+      "sha256": "f5f2d3cd8dc09356954877f545d5c78ab07b3e8356b47f375768020b8d46b056"
+    },
+    {
       "path": "tests/pairs/tiers-referrals/behavior.test.mjs",
       "size": 1457,
       "sha256": "e55a28ed98b842b972f805d7fd619701efd897d3b4ed2c02ecddf341271b2fd1"
     },
     {
       "path": "tests/pairs/tiers-referrals/boundaries.test.mjs",
-      "size": 3774,
-      "sha256": "66e451b0784ef50793d52e28ab3f8e4853c2780959e7c36f223f834d1e048933"
+      "size": 3967,
+      "sha256": "bd4ea5332831b60eb7eed67f2a099025e73ef99f6610835802e752b39d1d5298"
     },
     {
       "path": "tests/release-identity-v1.test.mjs",

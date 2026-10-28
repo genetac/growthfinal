@@ -28,6 +28,7 @@ final class Rewards
         if (!empty($r['availableUntil']) && Units::ms($in['now']) >= Units::ms($r['availableUntil'])) return $no('reward_ended');
         if ($r['stock'] !== null && $in['committed'] >= $r['stock']) return $no('out_of_stock');
         if ($r['perMemberLimit'] !== null && $in['memberCount'] >= $r['perMemberLimit']) return $no('member_limit_reached');
+        if (!empty($r['minTier']) && (!isset($in['tierRanks']) || $in['tierRanks']['member'] < $in['tierRanks']['required'])) return $no('tier_required');
         return ['ok' => true, 'refusal' => null] + $base;
     }
 

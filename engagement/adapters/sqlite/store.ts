@@ -6,7 +6,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import { SCHEMA_SQL } from './schema-sql.ts';
 import {
-  EngagementError, accountEvent, awardToTakeBack, checkRedeem, refundedEligible, move, voucherCode, adjustmentKey, decide as decideApproval, decideCommand, eventsFor, evaluate, liabilityReport, lookupsFor, openAccount,
+  EngagementError, accountEvent, awardToTakeBack, checkRedeem, effectiveTier, refundedEligible, move, voucherCode, adjustmentKey, decide as decideApproval, decideCommand, eventsFor, evaluate, liabilityReport, lookupsFor, openAccount,
   pseudonymToken, requestApproval, requirementFor, retentionPlan, validateProgram, validateRewardSeed,
   type Account, type Activity, type ApprovalRequest, type ApprovalRole, type ApprovalSettings, type ApprovalSubject, type Command, type Decision,
   type DecisionRefusal, type EarnRule, type Redemption, type RedeemRefusal, type Refusal, type Reward, type Entry, type Hold, type LiabilityReport, type Lot, type ProgramConfig, type ProgramPolicy,
@@ -57,6 +57,9 @@ export class SqliteEngagement {
     // 0.4: refunded_minor on eng_activities (files created by 0.3 lack it).
     const cols = (this.db.prepare('PRAGMA table_info(eng_activities)').all() as Row[]).map((c) => String(c.name));
     if (!cols.includes('refunded_minor')) this.db.exec('ALTER TABLE eng_activities ADD COLUMN refunded_minor INTEGER NOT NULL DEFAULT 0');
+    // 0.6: tier-only rewards.
+    const rcols = (this.db.prepare('PRAGMA table_info(eng_rewards)').all() as Row[]).map((c) => String(c.name));
+    if (!rcols.includes('min_tier')) this.db.exec('ALTER TABLE eng_rewards ADD COLUMN min_tier TEXT');
   }
 
   private depth = 0;
@@ -205,6 +208,18 @@ export class SqliteEngagement {
       .map((r) => ({ reference: String(r.refund_key), amountMinor: num(r.amount_minor), by: String(r.by), at: String(r.at) }));
     const attention = this.openAttention().filter((a) => a.ref.startsWith(`${sourceType}:${sourceId}:`));
     return { activities, entries, refunds, attention };
+  }
+
+  /** The member's tier now: the earned tier (eng_tier_states), raised by an active approved override. */
+  effectiveTierOf(accountId: string, now: string): { tier: string | null; earned: string | null; override: { tier: string; until: string } | null } {
+    const a = this.db.prepare('SELECT program_id FROM eng_accounts WHERE id = ?').get(accountId) as Row | undefined;
+    const ladder = a ? this.config(String(a.program_id)).ladder : null;
+    const st = this.db.prepare('SELECT tier FROM eng_tier_states WHERE account_id = ?').get(accountId) as Row | undefined;
+    const earned = st ? str(st.tier) : null;
+    const o = this.db.prepare("SELECT tier, until FROM eng_tier_overrides WHERE account_id = ? AND state = 'active' AND until > ? ORDER BY at DESC LIMIT 1").get(accountId, now) as Row | undefined;
+    const override = o ? { tier: String(o.tier), until: String(o.until) } : null;
+    if (!ladder) return { tier: null, earned: null, override: null };
+    return { ...effectiveTier(ladder, earned, override, now), earned, override };
   }
 
   config(programId: string): ProgramConfig {
@@ -383,17 +398,17 @@ export class SqliteEngagement {
   // to the member by itself if the code is never used.
 
   /** Mirror a catalogue entry (the kit keeps its own reward list) so redemptions can refer to it. */
-  upsertReward(programId: string, r: { key: string; name: string; cost: number; status: 'draft' | 'active' | 'paused' | 'retired'; stock?: number | null; perMemberLimit?: number | null; availableFrom?: string | null; availableUntil?: string | null; approvalAbove?: number | null; fulfilment?: Reward['fulfilment']; restricted?: boolean; cashValue?: boolean; luckBased?: boolean }): Reward {
+  upsertReward(programId: string, r: { key: string; name: string; cost: number; status: 'draft' | 'active' | 'paused' | 'retired'; stock?: number | null; perMemberLimit?: number | null; availableFrom?: string | null; availableUntil?: string | null; approvalAbove?: number | null; fulfilment?: Reward['fulfilment']; restricted?: boolean; cashValue?: boolean; luckBased?: boolean; minTier?: string | null }): Reward {
     return this.tx(() => {
       this.config(programId); // unknown program fails here
       const bad = validateRewardSeed(r).map((m) => `${m.path}: ${m.message}`);
       if (bad.length) throw new EngagementError('invalid_reward', bad.join('; '));
       const id = `rw:${programId}:${r.key}`;
-      this.db.prepare(`INSERT INTO eng_rewards (id, tenant_id, program_id, key, name, cost, stock, per_member_limit, available_from, available_until, status, fulfilment, approval_above)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+      this.db.prepare(`INSERT INTO eng_rewards (id, tenant_id, program_id, key, name, cost, stock, per_member_limit, available_from, available_until, status, fulfilment, approval_above, min_tier)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         ON CONFLICT(program_id, key) DO UPDATE SET name = excluded.name, cost = excluded.cost, stock = excluded.stock, per_member_limit = excluded.per_member_limit,
-          available_from = excluded.available_from, available_until = excluded.available_until, status = excluded.status, fulfilment = excluded.fulfilment, approval_above = excluded.approval_above`)
-        .run(id, this.tenant, programId, r.key, r.name, r.cost, r.stock ?? null, r.perMemberLimit ?? null, r.availableFrom ?? null, r.availableUntil ?? null, r.status, r.fulfilment ?? 'code', r.approvalAbove ?? null);
+          available_from = excluded.available_from, available_until = excluded.available_until, status = excluded.status, fulfilment = excluded.fulfilment, approval_above = excluded.approval_above, min_tier = excluded.min_tier`)
+        .run(id, this.tenant, programId, r.key, r.name, r.cost, r.stock ?? null, r.perMemberLimit ?? null, r.availableFrom ?? null, r.availableUntil ?? null, r.status, r.fulfilment ?? 'code', r.approvalAbove ?? null, r.minTier ?? null);
       return this.rewardByKey(programId, r.key)!;
     });
   }
@@ -403,7 +418,7 @@ export class SqliteEngagement {
       id: String(r.id), programId: String(r.program_id), name: String(r.name), cost: num(r.cost), stock: r.stock === null ? null : num(r.stock),
       perMemberLimit: r.per_member_limit === null ? null : num(r.per_member_limit), availableFrom: str(r.available_from), availableUntil: str(r.available_until),
       status: r.status as Reward['status'], fulfilment: r.fulfilment as Reward['fulfilment'], approvalAbove: r.approval_above === null ? null : num(r.approval_above),
-      restricted: num(r.restricted) === 1, cashValue: num(r.cash_value) === 1, luckBased: num(r.luck_based) === 1,
+      restricted: num(r.restricted) === 1, cashValue: num(r.cash_value) === 1, luckBased: num(r.luck_based) === 1, minTier: str(r.min_tier),
     };
   }
 
@@ -451,7 +466,13 @@ export class SqliteEngagement {
       const live = "('requested','awaiting_approval','held','fulfilled')";
       const memberCount = num((this.db.prepare(`SELECT COUNT(*) AS c FROM eng_redemptions WHERE account_id = ? AND reward_id = ? AND state IN ${live}`).get(input.accountId, reward.id) as Row).c);
       const committed = num((this.db.prepare(`SELECT COUNT(*) AS c FROM eng_redemptions WHERE reward_id = ? AND state IN ${live}`).get(reward.id) as Row).c);
-      const check = checkRedeem({ reward, programId, now: input.now, memberCount, committed, clientPrice: input.clientPrice, programApprovalAbove: config.approvals.redemptionApprovalAbove });
+      // Tier-only reward: the member's effective tier (earned, or an approved override) decides, here on the server.
+      let tierRanks: { required: number; member: number } | undefined;
+      if (reward.minTier && config.ladder) {
+        const rank = (k: string | null) => (k === null ? -1 : config.ladder!.tiers.find((t) => t.key === k)?.rank ?? -1);
+        tierRanks = { required: rank(reward.minTier) < 0 ? Number.MAX_SAFE_INTEGER : rank(reward.minTier), member: rank(this.effectiveTierOf(input.accountId, input.now).tier) };
+      }
+      const check = checkRedeem({ reward, programId, now: input.now, memberCount, committed, clientPrice: input.clientPrice, programApprovalAbove: config.approvals.redemptionApprovalAbove, tierRanks });
       if (!check.ok) return { ok: false as const, refusal: check.refusal! };
       const id = randomUUID();
       const base = { id, accountId: input.accountId, rewardId: reward.id, cost: check.cost, key: input.key, requestedBy: input.by, at: input.now };

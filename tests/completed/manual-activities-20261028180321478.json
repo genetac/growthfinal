@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "manual-activities",
+  "status": "completed",
+  "completedAt": "2026-10-28T18:03:21.478Z",
+  "sourceBaseCommit": "4ad0cc2bcacdfa2c1c268cdeee18c594c00f0ba2",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/manual-activities/behavior.test.mjs tests/pairs/manual-activities/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "1e66a58d2be072263366069c501905b5ab8fe0c4f8a2b04a3775c984f28080ee",
+  "testFiles": [
+    {
+      "path": "tests/pairs/manual-activities/behavior.test.mjs",
+      "sha256": "f83d9e7d1c78acc5ccbec04f90ee15d6d4793dcb0a707bbf3de8746cd94f929d"
+    },
+    {
+      "path": "tests/pairs/manual-activities/boundaries.test.mjs",
+      "sha256": "a6d82532f99609a2e6534ed03fa252d9407f9dabcc12c5eaf32ba13e2aea89f5"
+    }
+  ]
+}

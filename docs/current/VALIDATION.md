@@ -18,6 +18,15 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Tier benefits and overrides — 28 October 2026
+
+Same container. Nothing below is CI, a browser check or a deployment.
+
+- Engine 0.6.0: **138 tests pass**; PHP reproduces all **673** golden-vector comparisons (effective tier, boost, thank-you and tier-only reward cases added).
+- Kit contracts: `php-tier-benefits.php` (5 groups) and all other PHP contracts PASS; `node-engagement.mts` PASS on the stand-in and on the real Prisma Client.
+- Stage 3: 23 tests pass (pair `tier-benefits` added; `coverage-map` and `manual-activities` reopened for code that moved). Regression: 163 tests, 161 passed, 2 skips — one kept stage-2 test revised with a recorded revision because the gap it pinned (no tier benefits) was closed.
+- Not run: a browser, PHP 8.1, GitHub Actions, the kit's production Prisma engine.
+
 ## Staff-recorded activities — 28 October 2026
 
 Same container. Nothing below is CI, a browser check or a deployment.

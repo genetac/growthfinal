@@ -74,10 +74,10 @@ interface LoyaltyData {
   stampRewardName?: string;
   pointsPerEuro: number;
   profile: { points: number; lifetimePoints: number; stamps: number; totalStamps: number; held?: number; stampCardReady?: boolean } | null;
-  rewards: { id: string; name: string; description: string; pointsCost: number; affordable: boolean }[];
+  rewards: { id: string; name: string; description: string; pointsCost: number; affordable: boolean; minTierName?: string | null; lockedReason?: string | null }[];
   redemptions: { id: string; code: string; status: string; pointsSpent: number; rewardName: string; createdAt: string; usedAt: string | null }[];
   transactions: { id: string; type: string; points: number; note: string; createdAt: string }[];
-  tier?: { name: string | null; next: { name: string; missing: string } | null; pendingName: string | null; pendingAt: string | null; periodEndsAt: string; levels: { name: string; needs: string }[] } | null;
+  tier?: { name: string | null; next: { name: string; missing: string } | null; pendingName: string | null; pendingAt: string | null; periodEndsAt: string; overrideUntil?: string | null; boostPct?: number; levels: { name: string; needs: string; boostPct?: number; thankYou?: number }[] } | null;
   referral?: { code: string; referrerAward: number; refereeAward: number; minEuro: number; made: { state: string; at: string }[] } | null;
   referralOpen?: boolean;
 }
@@ -665,7 +665,9 @@ export function AccountClient({
                         {loyalty.tier.next ? `Iki lygio „${loyalty.tier.next.name}“ trūksta ${loyalty.tier.next.missing}.` : "Pasiekėte aukščiausią lygį."}
                         {loyalty.tier.pendingName && loyalty.tier.pendingAt ? ` Jei iki ${new Date(loyalty.tier.pendingAt).toLocaleDateString("lt-LT")} nieko nepasikeis, lygis bus „${loyalty.tier.pendingName}“.` : ""}
                       </small>
-                      <small>Lygiai: {loyalty.tier.levels.map((l) => `${l.name} — ${l.needs}`).join(" · ")}</small>
+                      {(loyalty.tier.boostPct ?? 0) > 0 && <small>Jūsų lygio nauda: +{loyalty.tier.boostPct}% taškų už kiekvieną užsakymą.</small>}
+                      {loyalty.tier.overrideUntil && <small>Šį lygį turite iki {new Date(loyalty.tier.overrideUntil).toLocaleDateString("lt-LT")}.</small>}
+                      <small>Lygiai: {loyalty.tier.levels.map((l) => `${l.name} — ${l.needs}${l.boostPct ? `, +${l.boostPct}% taškų` : ""}${l.thankYou ? `, ${l.thankYou} tšk. padėka` : ""}`).join(" · ")}</small>
                     </div>
                   </div>
                 )}
@@ -712,6 +714,7 @@ export function AccountClient({
                             <div>
                               <strong>{r.name}</strong>
                               {r.description && <small>{r.description}</small>}
+                              {r.lockedReason ? <small>{r.lockedReason}</small> : r.minTierName ? <small>Lygio „{r.minTierName}“ nariams</small> : null}
                             </div>
                             <button
                               className="account-redeem"

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { can, cmsActor, getSessionState } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { DEFAULT_STAMP_REWARD, POINTS_PROGRAM, importedSuggestions, kitCoverage, referralSettings, saveReferralSettings, saveTierSettings, tierSettings, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, rewardNameProblem, rewardWording, runtime, setStampRewardName } from "@/lib/engagement-runtime";
+import { DEFAULT_STAMP_REWARD, POINTS_PROGRAM, importedSuggestions, rewardTiers, setRewardTier, kitCoverage, referralSettings, saveReferralSettings, saveTierSettings, tierSettings, STAMPS_PROGRAM, TERMS_VERSION, backfillContactsFromKit, bootReport, restrictedSettings, rewardNameProblem, rewardWording, runtime, setStampRewardName } from "@/lib/engagement-runtime";
 import { afterManual, contactForUser, correctActivity, enrolMember, explainOrder, findContacts, markRedemptionUsed, previewActivity, recordActivity, refundOrder } from "@/lib/loyalty";
 import { eraseMember } from "@/lib/retention";
 import { ConfigImportError, importEngagementConfig, importedConfig } from "@/lib/engagement-config";
@@ -23,6 +23,7 @@ export const dynamic = "force-dynamic";
  *                           · stamp-reward-name · reward-wording (owner or staff: rename rewards; alcohol, tobacco, cash and draws are refused)
  *                           · contact-search · activity-preview · activity-record · activity-correct (staff record visits, bookings, jobs, payments, till sales)
  *                           · order-refund (a partial or full refund takes back the matching share of points) · order-explain (why an order earned what it did)
+ *                           · reward-tier (owner: a reward only from a tier) · tier-override-request · tier-override-cancel (a member holds at least a tier until a date, after approval)
  *                           · tier-settings · referral-settings (owner: tiers by spend, visits or points; referral awards for both sides)
  * Everything is recorded with who did it. Nobody approves their own request.
  */
@@ -59,7 +60,7 @@ export async function GET() {
     mail: await mailServices(),
     coverage: await kitCoverage(),
     manual: (await runtime()).manual.list(50),
-    tiers: { settings: await tierSettings(), suggested: (await importedSuggestions()).tiers, ladder: engine.config(POINTS_PROGRAM).ladder, members: (await runtime()).tiers.counts() },
+    tiers: { settings: await tierSettings(), suggested: (await importedSuggestions()).tiers, ladder: engine.config(POINTS_PROGRAM).ladder, members: (await runtime()).tiers.counts(), rewardTiers: await rewardTiers(), overrides: (await runtime()).tiers.overrides(50) },
     referrals: { settings: await referralSettings(), suggested: (await importedSuggestions()).referral, policy: engine.config(POINTS_PROGRAM).referral, list: (await runtime()).referrals.list(100) },
     wording: await (async () => {
       const w = await rewardWording();
@@ -204,6 +205,15 @@ export async function POST(req: NextRequest) {
     if (action === "activity-correct") return NextResponse.json({ ok: true, ...(await correctActivity(String(b.id || ""), String(b.reason || ""), actor)) });
     if (action === "order-refund") return NextResponse.json({ ok: true, refund: await refundOrder(String(b.orderId || ""), { amountEuro: Number(b.amountEuro), reference: String(b.reference || "").slice(0, 120), by: actor }) });
     if (action === "order-explain") return NextResponse.json({ ok: true, explanation: await explainOrder(String(b.orderId || "")) });
+    if (action === "reward-tier") return NextResponse.json({ ok: true, rewardTiers: await setRewardTier(String(b.rewardId || ""), b.tier ? String(b.tier) : null, role) });
+    if (action === "tier-override-request") {
+      const c = contacts.get(String(b.contactId || ""));
+      const acct = c ? engine.accountsOfSubject(c.id).find((a) => a.programKey === "points") : undefined;
+      if (!acct) return bad("Klientas nedalyvauja programoje.");
+      const { tiers } = await runtime();
+      return NextResponse.json({ ok: true, ...tiers.requestOverride({ accountId: acct.id, tier: String(b.tier || ""), until: String(b.until || ""), reason: String(b.reason || ""), by: actor, now }) });
+    }
+    if (action === "tier-override-cancel") { const { tiers } = await runtime(); return NextResponse.json({ ok: tiers.cancelOverride(String(b.id || ""), actor, now) }); }
     if (action === "tier-settings") return NextResponse.json({ ok: true, settings: await saveTierSettings((b.value || {}) as never, actor, role) });
     if (action === "referral-settings") return NextResponse.json({ ok: true, settings: await saveReferralSettings((b.value || {}) as never, actor, role) });
     if (action === "backfill-contacts") return NextResponse.json({ ok: true, ...(await backfillContactsFromKit()) });

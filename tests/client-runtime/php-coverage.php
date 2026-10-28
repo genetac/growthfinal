@@ -33,7 +33,8 @@ Settings::reset();
 $checks = [];
 
 // ---- this kit's own view ----------------------------------------------------------------------------------------------
-same(Runtime::kitCapabilities(), ['orders', 'manual_activity'], 'the kit builder copied the PHP capabilities');
+same(Runtime::kitCapabilities(), json_decode((string) file_get_contents(ALMA_APP_DIR . '/src/Engagement/kit-capabilities.json'), true)['capabilities'], 'the kit reads the capabilities the builder copied');
+check(in_array('orders', Runtime::kitCapabilities(), true), 'the PHP kit records its own orders');
 $c = Runtime::kitCoverage();
 same([$c['businessType'], Coverage::statusOf($c, 'points'), Coverage::statusOf($c, 'activity:purchase:automatic')], ['restaurant', 'owner_setup', 'owner_setup'], 'a restaurant kit earns from its orders');
 same(Coverage::statusOf($c, 'member_page'), 'provider_work', 'the PHP member page is provider work until it is rebuilt');

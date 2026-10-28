@@ -9,7 +9,11 @@ use Alma\Db;
 final class TierStore
 {
     public Store $engine;
-    public function __construct(Store $engine) { $this->engine = $engine; }
+    public function __construct(Store $engine)
+    {
+        $this->engine = $engine;
+        $engine->approvalHandlers['tier_override'] = fn(array $req, string $now) => $this->settleOverride($req, $now);
+    }
     private function tenant(): string { return $this->engine->tenant; }
 
     public function snapshot(string $accountId, array $ladder, string $now): array
@@ -46,7 +50,10 @@ final class TierStore
             $r = Tiers::evaluate($ladder, $snap, $current, $rolled ? null : $endsAt);
             $tier = $current; $pendingTier = null; $pendingAt = null;
             if ($r['change'] === 'up' || ($r['change'] === 'down' && Units::ms($r['effectiveAt']) <= Units::ms($now))) {
-                $this->change($accountId, $current, $r['tier'], $r['change'] === 'down' && $rolled ? 'period_end' : $reason, $now);
+                $why = $r['change'] === 'down' && $rolled ? 'period_end' : $reason;
+                $this->change($accountId, $current, $r['tier'], $why, $now);
+                if ($r['change'] === 'up') $this->thank($accountId, $ladder, $current, $r['tier'], $now);
+                if ($r['change'] === 'down' && $why !== 'period_end') $this->unthank($accountId, $ladder, $r['tier'], $start, $now);
                 $tier = $r['tier'];
             } elseif ($r['change'] === 'down') { $pendingTier = $r['tier']; $pendingAt = $r['effectiveAt']; }
             Db::exec('INSERT INTO eng_tier_states (account_id, tenant_id, tier, period_start, period_ends_at, pending_tier, pending_at, updated_at) VALUES (?,?,?,?,?,?,?,?)
@@ -54,23 +61,105 @@ final class TierStore
                 [$accountId, $this->tenant(), $tier, $start, $endsAt, $pendingTier, $pendingAt, $now]);
             $byKey = function (?string $k) use ($ladder): ?array { if ($k === null) return null; foreach ($ladder['tiers'] as $t) if ($t['key'] === $k) return $t; return null; };
             $measure = $ladder['basis'] === 'value_earned' ? $snap['valueEarned'] : ($ladder['basis'] === 'spend_minor' ? $snap['spendMinor'] : $snap['visits']);
-            return ['ladder' => $ladder, 'tier' => $byKey($tier), 'pending' => $pendingAt ? ['tier' => $byKey($pendingTier), 'at' => $pendingAt] : null,
+            $eff = $this->engine->effectiveTierOf($accountId, $now);
+            return ['ladder' => $ladder, 'tier' => $byKey($eff['tier']), 'earned' => $byKey($tier), 'override' => $eff['override'] && $byKey($eff['override']['tier']) ? ['tier' => $byKey($eff['override']['tier']), 'until' => $eff['override']['until']] : null, 'pending' => $pendingAt ? ['tier' => $byKey($pendingTier), 'at' => $pendingAt] : null,
                 'next' => $r['toNext'] ? ['tier' => $byKey($r['toNext']['tier']), 'missing' => $r['toNext']['missing']] : null, 'periodEndsAt' => $endsAt, 'measure' => $measure];
         });
     }
 
-    private function change(string $accountId, ?string $from, ?string $to, string $reason, string $now): void
+    private function change(string $accountId, ?string $from, ?string $to, string $reason, string $now, bool $force = false): void
     {
-        if ($from === $to) return;
+        if ($from === $to && !$force) return;
         Db::exec('INSERT INTO eng_tier_changes (id, tenant_id, account_id, from_tier, to_tier, reason, at) VALUES (?,?,?,?,?,?,?)', [Units::uuid(), $this->tenant(), $accountId, $from, $to, $reason, $now]);
         $ev = ['id' => Units::uuid(), 'type' => 'engagement.tier_changed', 'tenant' => $this->tenant(), 'accountId' => $accountId, 'from' => $from, 'to' => $to, 'reason' => $reason, 'at' => $now];
         Db::exec('INSERT INTO eng_outbox (id, tenant_id, type, payload, created_at) VALUES (?,?,?,?,?)', [$ev['id'], $this->tenant(), $ev['type'], Units::json($ev), $now]);
     }
 
+    private static function tierName(array $l, ?string $k): string { foreach ($l['tiers'] as $t) if ($t['key'] === $k) return (string) $t['name']; return (string) $k; }
+
+    private function thank(string $accountId, array $l, ?string $from, ?string $to, string $now): void
+    {
+        foreach (Tiers::thankYousFor($l, $from, $to) as $t) {
+            $d = $this->engine->runInside($accountId, ['type' => 'earn', 'key' => "thanks:$accountId:{$t['tier']}", 'amount' => $t['amount'], 'sourceType' => 'tier', 'sourceId' => "$accountId:{$t['tier']}", 'note' => 'Thank you for reaching ' . self::tierName($l, $t['tier'])], $now);
+            if ($d['outcome'] === 'refused') $this->engine->attention('tier_thank_you_refused', "$accountId:{$t['tier']}", ['account' => $accountId, 'tier' => $t['tier'], 'refusal' => (string) $d['refusal']], $now);
+        }
+    }
+
+    private function unthank(string $accountId, array $l, ?string $to, string $periodStart, string $now): void
+    {
+        $rankTo = -1; foreach ($l['tiers'] as $t) if ($t['key'] === $to) $rankTo = (int) $t['rank'];
+        foreach ($l['tiers'] as $t) {
+            if ($t['rank'] <= $rankTo) continue;
+            $e = Db::value("SELECT id FROM eng_entries WHERE account_id = ? AND key = ? AND kind = 'earn' AND at >= ?", [$accountId, "thanks:$accountId:{$t['key']}", $periodStart]);
+            if (!$e) continue;
+            $d = $this->engine->runInside($accountId, ['type' => 'undo', 'key' => "unthanks:$e", 'targetId' => (string) $e, 'note' => "Tier {$t['name']} lost after a refund", 'actor' => 'system'], $now);
+            if ($d['unrecovered'] > 0) $this->engine->attention('unrecovered_refund', "tier:$accountId:{$t['key']}", ['account' => $accountId, 'tier' => $t['key'], 'unrecovered' => $d['unrecovered']], $now);
+        }
+    }
+
+    /** Extra points for the tier held when an activity is recorded (call before evaluate). Once per activity. */
+    public function boost(string $accountId, array $activity, string $now): int
+    {
+        return $this->engine->tx(function () use ($accountId, $activity, $now) {
+            $a = Db::one('SELECT program_id, status FROM eng_accounts WHERE id = ? AND tenant_id = ?', [$accountId, $this->tenant()]);
+            if (!$a || $a['status'] !== 'active') return 0;
+            $l = $this->engine->config((string) $a['program_id'])['ladder'] ?? null;
+            if (empty($l['benefits']['boost'])) return 0;
+            $tier = $this->engine->effectiveTierOf($accountId, $now)['tier'];
+            $base = (int) Db::value("SELECT COALESCE(SUM(delta),0) FROM eng_entries WHERE account_id = ? AND source_type = ? AND source_id = ? AND kind = 'earn' AND key NOT LIKE 'boost:%'", [$accountId, $activity['source'], $activity['id']]);
+            $amount = Tiers::boostFor($l, $tier, $base);
+            if ($amount <= 0) return 0;
+            $pct = 0; foreach ($l['tiers'] as $t) if ($t['key'] === $tier) $pct = (int) ($t['boostPct'] ?? 0);
+            $d = $this->engine->runInside($accountId, ['type' => 'earn', 'key' => "boost:{$activity['source']}:{$activity['id']}", 'amount' => $amount, 'sourceType' => $activity['source'], 'sourceId' => $activity['id'], 'note' => 'Tier ' . self::tierName($l, $tier) . " +$pct%"], $now);
+            return $d['outcome'] === 'applied' ? $amount : 0;
+        });
+    }
+
+    /** Staff ask for a member to hold at least a tier until a date; applied once approved. */
+    public function requestOverride(string $accountId, string $tier, string $until, string $reason, string $by, string $now): array
+    {
+        return $this->engine->tx(function () use ($accountId, $tier, $until, $reason, $by, $now) {
+            $a = Db::one("SELECT program_id FROM eng_accounts WHERE id = ? AND tenant_id = ? AND status = 'active'", [$accountId, $this->tenant()]);
+            if (!$a) throw new EngagementError('unknown_account', 'no active account');
+            $cfg = $this->engine->config((string) $a['program_id']);
+            $t = null; foreach ($cfg['ladder']['tiers'] ?? [] as $x) if ($x['key'] === $tier) $t = $x;
+            if (!$t) throw new EngagementError('unknown_tier', 'unknown tier');
+            try { $u = Units::ms($until); } catch (\Throwable) { $u = 0; }
+            if ($u <= Units::ms($now) || $u > Units::ms($now) + 366 * 86_400_000) throw new EngagementError('bad_until', 'the end date must be within the next 12 months');
+            if (mb_strlen(trim($reason)) < 3) throw new EngagementError('reason_required', 'say why');
+            $approval = Approvals::request(['id' => Units::uuid(), 'subject' => 'tier_override', 'accountId' => $accountId, 'amount' => (int) $t['rank'], 'reason' => mb_substr("{$t['name']} until " . substr($until, 0, 10) . ': ' . trim($reason), 0, 300), 'requestedBy' => $by, 'now' => $now, 'settings' => $cfg['approvals']]);
+            $this->engine->saveApproval($approval);
+            $id = Units::uuid();
+            Db::exec("INSERT INTO eng_tier_overrides (id, tenant_id, account_id, tier, until, reason, approval_id, state, by, at) VALUES (?,?,?,?,?,?,?,'pending',?,?)", [$id, $this->tenant(), $accountId, $tier, Units::iso($u), mb_substr(trim($reason), 0, 300), $approval['id'], $by, $now]);
+            return ['override' => $this->override($id), 'approval' => $approval];
+        });
+    }
+
+    private function settleOverride(array $req, string $now): void
+    {
+        $o = Db::one("SELECT id, account_id FROM eng_tier_overrides WHERE approval_id = ? AND state = 'pending'", [$req['id']]);
+        if (!$o) return;
+        Db::exec('UPDATE eng_tier_overrides SET state = ?, decided_by = ?, decided_at = ? WHERE id = ?', [$req['state'] === 'approved' ? 'active' : 'declined', $req['decidedBy'], $now, $o['id']]);
+        if ($req['state'] === 'approved') $this->change((string) $o['account_id'], null, null, 'override', $now, true);
+    }
+
+    public function cancelOverride(string $id, string $by, string $now): bool
+    {
+        return Db::exec("UPDATE eng_tier_overrides SET state = 'cancelled', decided_by = ?, decided_at = ? WHERE id = ? AND tenant_id = ? AND state IN ('pending','active')", [$by, $now, $id, $this->tenant()]) === 1;
+    }
+
+    private static function toOverride(array $r): array
+    {
+        return ['id' => (string) $r['id'], 'accountId' => (string) $r['account_id'], 'tier' => (string) $r['tier'], 'until' => (string) $r['until'], 'reason' => (string) $r['reason'], 'approvalId' => $r['approval_id'], 'state' => (string) $r['state'], 'by' => (string) $r['by'], 'at' => (string) $r['at'], 'decidedBy' => $r['decided_by'], 'decidedAt' => $r['decided_at']];
+    }
+    public function override(string $id): ?array { $r = Db::one('SELECT * FROM eng_tier_overrides WHERE id = ?', [$id]); return $r ? self::toOverride($r) : null; }
+    public function overrides(int $limit = 100): array { return array_map([self::class, 'toOverride'], Db::all('SELECT * FROM eng_tier_overrides WHERE tenant_id = ? ORDER BY at DESC, rowid DESC LIMIT ' . max(1, min(500, $limit)), [$this->tenant()])); }
+
     /** Nightly: re-evaluate every active account of programs with a ladder. */
     public function evaluateAll(string $now): array
     {
         $before = (int) Db::value('SELECT COUNT(*) FROM eng_tier_changes WHERE tenant_id = ?', [$this->tenant()]);
+        Db::exec("UPDATE eng_tier_overrides SET state = 'ended' WHERE tenant_id = ? AND state = 'active' AND until <= ?", [$this->tenant(), $now]);
         $n = 0;
         foreach (Db::all("SELECT a.id, p.config FROM eng_accounts a JOIN eng_programs p ON p.id = a.program_id WHERE a.tenant_id = ? AND a.status = 'active'", [$this->tenant()]) as $a) {
             $l = json_decode((string) $a['config'], true)['ladder'] ?? null;

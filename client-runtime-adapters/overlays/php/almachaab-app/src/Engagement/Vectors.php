@@ -103,6 +103,19 @@ final class Vectors
         if (isset($p['campaigns'])) $problems = [...$problems, ...self::campaigns($p['campaigns'], $checked)];
         if (isset($p['tiersReferrals'])) $problems = [...$problems, ...self::tiersReferrals($p['tiersReferrals'], $checked)];
         if (isset($p['refunds'])) foreach ($p['refunds'] as $i => $r) { self::check($problems, $checked, "refund share $i", Refunds::refundedEligible($r['i']), $r['eligible']); self::check($problems, $checked, "refund take-back $i", Refunds::awardToTakeBack($r['award'], $r['already'], $r['i']), $r['takeBack']); }
+        if (isset($p['tierBenefits'])) {
+            $tb = $p['tierBenefits'];
+            foreach ($tb['ladders'] as $i => $x) self::check($problems, $checked, "benefit ladder $i", Program::validateLadder($x['ladder']), $x['errors']);
+            foreach ($tb['effective'] as $i => $x) self::check($problems, $checked, "effective tier $i", Tiers::effectiveTier($tb['ladders'][0]['ladder'], $x['earned'], $x['override'], $x['now']), $x['result']);
+            foreach ($tb['boosts'] as $i => $x) self::check($problems, $checked, "tier boost $i", Tiers::boostFor($x['ladder'], $x['tier'], $x['base']), $x['amount']);
+            foreach ($tb['thanks'] as $i => $x) self::check($problems, $checked, "tier thank-you $i", Tiers::thankYousFor($x['ladder'], $x['from'], $x['to']), $x['result']);
+            foreach ($tb['redeem'] as $i => $x) {
+                $in = ['reward' => ['id' => 'rw', 'programId' => 'p', 'name' => 'R', 'cost' => 10, 'stock' => null, 'perMemberLimit' => null, 'availableFrom' => null, 'availableUntil' => null, 'status' => 'active', 'fulfilment' => 'code', 'approvalAbove' => null, 'minTier' => 'g'], 'programId' => 'p', 'now' => '2026-06-01T00:00:00.000Z', 'memberCount' => 0, 'committed' => 0];
+                if (($x['tierRanks'] ?? null) !== null) $in['tierRanks'] = $x['tierRanks'];
+                $got = Rewards::checkRedeem($in); if (($got['refusal'] ?? null) === null) unset($got['refusal']);
+                self::check($problems, $checked, "tier-only reward $i", $got, $x['result']);
+            }
+        }
         if (isset($p['coverage'])) foreach ($p['coverage']['cases'] as $i => $c) self::check($problems, $checked, "coverage case $i ({$c['input']['businessType']})", Coverage::forInput($c['input']), $c['result']);
         return $problems;
     }

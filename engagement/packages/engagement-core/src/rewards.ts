@@ -22,6 +22,8 @@ export interface Reward {
   restricted?: boolean;
   cashValue?: boolean;
   luckBased?: boolean;
+  /** Tier-only reward: the lowest tier key that may redeem it. null/absent = everyone. */
+  minTier?: string | null;
 }
 
 export type RedemptionState = 'requested' | 'awaiting_approval' | 'held' | 'fulfilled' | 'cancelled' | 'lapsed' | 'reversed';
@@ -42,7 +44,7 @@ export interface Redemption {
   settledAt: Iso | null;
 }
 
-export type RedeemRefusal = 'reward_inactive' | 'reward_not_started' | 'reward_ended' | 'out_of_stock' | 'member_limit_reached' | 'program_mismatch' | 'reward_not_allowed';
+export type RedeemRefusal = 'reward_inactive' | 'reward_not_started' | 'reward_ended' | 'out_of_stock' | 'member_limit_reached' | 'program_mismatch' | 'reward_not_allowed' | 'tier_required';
 
 export interface RedeemCheck {
   ok: boolean;
@@ -62,6 +64,8 @@ export function checkRedeem(input: {
   clientPrice?: number;
   /** Program-wide limit (from the approval settings) used when the reward has none of its own. */
   programApprovalAbove?: number | null;
+  /** Rank of the reward's minimum tier and of the member's effective tier (-1 = none). Only used when the reward has minTier. */
+  tierRanks?: { required: number; member: number };
 }): RedeemCheck {
   const { reward: r, now } = input;
   const base = { cost: r.cost, needsApproval: (r.approvalAbove ?? input.programApprovalAbove ?? null) !== null && r.cost > (r.approvalAbove ?? input.programApprovalAbove)!, clientPriceIgnored: input.clientPrice !== undefined && input.clientPrice !== r.cost };
@@ -73,6 +77,8 @@ export function checkRedeem(input: {
   if (r.availableUntil && Date.parse(now) >= Date.parse(r.availableUntil)) return no('reward_ended');
   if (r.stock !== null && input.committed >= r.stock) return no('out_of_stock');
   if (r.perMemberLimit !== null && input.memberCount >= r.perMemberLimit) return no('member_limit_reached');
+  // A tier-only reward is checked when it is redeemed; a voucher already issued stays valid if the member's tier later falls.
+  if (r.minTier && (!input.tierRanks || input.tierRanks.member < input.tierRanks.required)) return no('tier_required');
   return { ok: true, ...base };
 }
 

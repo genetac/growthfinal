@@ -19549,5 +19549,4518 @@
       "eligible": 333,
       "takeBack": 330
     }
-  ]
+  ],
+  "tierBenefits": {
+    "ladders": [
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "errors": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 101,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": -1
+            }
+          ]
+        },
+        "errors": [
+          "tier s boostPct must be 0-100",
+          "tier g thankYou must be 0-100000"
+        ]
+      }
+    ],
+    "effective": [
+      {
+        "earned": null,
+        "override": null,
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "byOverride": false
+        }
+      },
+      {
+        "earned": null,
+        "override": {
+          "tier": "g",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "g",
+          "byOverride": true
+        }
+      },
+      {
+        "earned": null,
+        "override": {
+          "tier": "s",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "s",
+          "byOverride": true
+        }
+      },
+      {
+        "earned": null,
+        "override": {
+          "tier": "p",
+          "until": "2026-05-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "s",
+        "override": null,
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "s",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "s",
+        "override": {
+          "tier": "g",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "g",
+          "byOverride": true
+        }
+      },
+      {
+        "earned": "s",
+        "override": {
+          "tier": "s",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "s",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "s",
+        "override": {
+          "tier": "p",
+          "until": "2026-05-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "s",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "g",
+        "override": null,
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "g",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "g",
+        "override": {
+          "tier": "g",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "g",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "g",
+        "override": {
+          "tier": "s",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "g",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "g",
+        "override": {
+          "tier": "p",
+          "until": "2026-05-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "g",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "p",
+        "override": null,
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "p",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "p",
+        "override": {
+          "tier": "g",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "p",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "p",
+        "override": {
+          "tier": "s",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "p",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "p",
+        "override": {
+          "tier": "p",
+          "until": "2026-05-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "p",
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "x",
+        "override": null,
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "byOverride": false
+        }
+      },
+      {
+        "earned": "x",
+        "override": {
+          "tier": "g",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "g",
+          "byOverride": true
+        }
+      },
+      {
+        "earned": "x",
+        "override": {
+          "tier": "s",
+          "until": "2026-07-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": "s",
+          "byOverride": true
+        }
+      },
+      {
+        "earned": "x",
+        "override": {
+          "tier": "p",
+          "until": "2026-05-01T00:00:00.000Z"
+        },
+        "now": "2026-06-01T00:00:00.000Z",
+        "result": {
+          "tier": null,
+          "byOverride": false
+        }
+      }
+    ],
+    "boosts": [
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 1,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 7,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 13,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 1000,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 1,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 7,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 13,
+        "amount": 1
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 1000,
+        "amount": 100
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 1,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 7,
+        "amount": 1
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 13,
+        "amount": 3
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 1000,
+        "amount": 250
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 1,
+        "amount": 1
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 7,
+        "amount": 7
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 13,
+        "amount": 13
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 1000,
+        "amount": 1000
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 1,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 7,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 13,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 1000,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 1,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 7,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 13,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": null,
+        "base": 1000,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 1,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 7,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 13,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "s",
+        "base": 1000,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 1,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 7,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 13,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "g",
+        "base": 1000,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 1,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 7,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 13,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "p",
+        "base": 1000,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 0,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 1,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 7,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 13,
+        "amount": 0
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "tier": "x",
+        "base": 1000,
+        "amount": 0
+      }
+    ],
+    "thanks": [
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": "s",
+        "result": [
+          {
+            "tier": "s",
+            "amount": 20
+          }
+        ]
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": "g",
+        "result": [
+          {
+            "tier": "s",
+            "amount": 20
+          },
+          {
+            "tier": "g",
+            "amount": 50
+          }
+        ]
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": "p",
+        "result": [
+          {
+            "tier": "s",
+            "amount": 20
+          },
+          {
+            "tier": "g",
+            "amount": 50
+          }
+        ]
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": "x",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": "s",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": "g",
+        "result": [
+          {
+            "tier": "g",
+            "amount": 50
+          }
+        ]
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": "p",
+        "result": [
+          {
+            "tier": "g",
+            "amount": 50
+          }
+        ]
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": "x",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": "s",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": "g",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": "p",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": "x",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": "s",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": "g",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": "p",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": "x",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": "s",
+        "result": [
+          {
+            "tier": "s",
+            "amount": 20
+          }
+        ]
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": "g",
+        "result": [
+          {
+            "tier": "s",
+            "amount": 20
+          },
+          {
+            "tier": "g",
+            "amount": 50
+          }
+        ]
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": "p",
+        "result": [
+          {
+            "tier": "s",
+            "amount": 20
+          },
+          {
+            "tier": "g",
+            "amount": 50
+          }
+        ]
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": true,
+            "tierRewards": true,
+            "thankYou": true
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": "x",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": "s",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": "g",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": "p",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": null,
+        "to": "x",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": "s",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": "g",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": "p",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "s",
+        "to": "x",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": "s",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": "g",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": "p",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "g",
+        "to": "x",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": "s",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": "g",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": "p",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "p",
+        "to": "x",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": null,
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": "s",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": "g",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": "p",
+        "result": []
+      },
+      {
+        "ladder": {
+          "basis": "spend_minor",
+          "windowDays": null,
+          "downgrade": "immediate",
+          "periodMonths": 12,
+          "benefits": {
+            "boost": false,
+            "tierRewards": false,
+            "thankYou": false
+          },
+          "tiers": [
+            {
+              "key": "s",
+              "name": "S",
+              "rank": 1,
+              "threshold": 10,
+              "boostPct": 10,
+              "thankYou": 20
+            },
+            {
+              "key": "g",
+              "name": "G",
+              "rank": 2,
+              "threshold": 20,
+              "boostPct": 25,
+              "thankYou": 50
+            },
+            {
+              "key": "p",
+              "name": "P",
+              "rank": 3,
+              "threshold": 30,
+              "boostPct": 100
+            }
+          ]
+        },
+        "from": "x",
+        "to": "x",
+        "result": []
+      }
+    ],
+    "redeem": [
+      {
+        "result": {
+          "ok": false,
+          "refusal": "tier_required",
+          "cost": 10,
+          "needsApproval": false,
+          "clientPriceIgnored": false
+        }
+      },
+      {
+        "tierRanks": {
+          "required": 2,
+          "member": 1
+        },
+        "result": {
+          "ok": false,
+          "refusal": "tier_required",
+          "cost": 10,
+          "needsApproval": false,
+          "clientPriceIgnored": false
+        }
+      },
+      {
+        "tierRanks": {
+          "required": 2,
+          "member": 2
+        },
+        "result": {
+          "ok": true,
+          "cost": 10,
+          "needsApproval": false,
+          "clientPriceIgnored": false
+        }
+      },
+      {
+        "tierRanks": {
+          "required": 2,
+          "member": 3
+        },
+        "result": {
+          "ok": true,
+          "cost": 10,
+          "needsApproval": false,
+          "clientPriceIgnored": false
+        }
+      }
+    ]
+  }
 }

@@ -411,3 +411,20 @@ CREATE TABLE IF NOT EXISTS eng_manual_activities (
   corrected_by TEXT, corrected_at TEXT, correction TEXT,
   UNIQUE (tenant_id, kind, reference)
 );
+
+-- Staff override of a member's tier (approval subject tier_override): the member holds at least this tier until the end
+-- date. It can raise the earned tier, never lower it. Rows are kept; state records the outcome.
+CREATE TABLE IF NOT EXISTS eng_tier_overrides (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  account_id TEXT NOT NULL REFERENCES eng_accounts(id),
+  tier TEXT NOT NULL,
+  until TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  approval_id TEXT,
+  state TEXT NOT NULL CHECK (state IN ('pending','active','declined','ended','cancelled')),
+  by TEXT NOT NULL,
+  at TEXT NOT NULL,
+  decided_by TEXT, decided_at TEXT
+);
+CREATE INDEX IF NOT EXISTS eng_tier_overrides_account ON eng_tier_overrides(account_id, state);

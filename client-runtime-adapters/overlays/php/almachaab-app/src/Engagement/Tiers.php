@@ -55,4 +55,33 @@ final class Tiers
         while ($k < 1200 && Units::ms(Retention::addMonths($start, $k * $months)) <= Units::ms($now)) $k++;
         return Retention::addMonths($start, $k * $months);
     }
+
+    private static function rankOf(array $l, ?string $k): int
+    {
+        if ($k === null) return -1;
+        foreach ($l['tiers'] as $t) if ($t['key'] === $k) return (int) $t['rank'];
+        return -1;
+    }
+
+    /** Earned tier raised (never lowered) by an override that has not ended. */
+    public static function effectiveTier(array $l, ?string $earned, ?array $override, string $now): array
+    {
+        if ($override && Units::ms($override['until']) > Units::ms($now) && self::rankOf($l, $override['tier']) > self::rankOf($l, $earned)) return ['tier' => $override['tier'], 'byOverride' => true];
+        return ['tier' => self::rankOf($l, $earned) >= 0 ? $earned : null, 'byOverride' => false];
+    }
+
+    public static function boostFor(array $l, ?string $tier, int $base): int
+    {
+        if (empty($l['benefits']['boost']) || $tier === null || $base <= 0) return 0;
+        $pct = 0; foreach ($l['tiers'] as $t) if ($t['key'] === $tier) $pct = (int) ($t['boostPct'] ?? 0);
+        return intdiv($base * $pct, 100);
+    }
+
+    public static function thankYousFor(array $l, ?string $from, ?string $to): array
+    {
+        if (empty($l['benefits']['thankYou']) || $to === null) return [];
+        $out = [];
+        foreach (self::sorted($l['tiers']) as $t) if ($t['rank'] > self::rankOf($l, $from) && $t['rank'] <= self::rankOf($l, $to) && ($t['thankYou'] ?? 0) > 0) $out[] = ['tier' => $t['key'], 'amount' => (int) $t['thankYou']];
+        return $out;
+    }
 }

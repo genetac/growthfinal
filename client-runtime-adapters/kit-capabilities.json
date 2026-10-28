@@ -7,11 +7,13 @@
       "member_page_tiers",
       "member_page_referrals",
       "member_page_newsletter",
-      "manual_activity"
+      "manual_activity",
+      "tier_benefits"
     ],
     "php": [
       "orders",
-      "manual_activity"
+      "manual_activity",
+      "tier_benefits"
     ]
   }
 }

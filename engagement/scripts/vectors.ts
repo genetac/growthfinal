@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
   coverageFor, coverageMatrix, COVERAGE_VERSION, awardToTakeBack, refundedEligible,
-  currentPeriodEnd, evaluateTier, validateLadder, fraudSignals, normEmail, normPhone, normCode, qualify, payoutKeys,
+  currentPeriodEnd, evaluateTier, validateLadder, effectiveTier, boostFor, thankYousFor, checkRedeem, fraudSignals, normEmail, normPhone, normCode, qualify, payoutKeys,
   CAMPAIGN_AUDIENCES, approveCampaign, b64url, batchSize, campaignAudience, emailHash, isSuppressed, unsubscribeKey, unsubscribeToken, validateCampaign,
   MemoryStore, backfillContacts, blueprintFor, currentConsent, decide, evaluate, matchContact, mergeConsent, normalizeEmail, normalizePhone, segmentOf, requestApproval, requirementFor, retentionPlan, validateProgram, BUSINESS_TYPES,
   type Activity, type ApprovalRole, type ApprovalSettings, type ApprovalSubject, type Command, type EarnRule, type ProgramPolicy,
@@ -214,6 +214,21 @@ async function runCampaigns() {
   };
 }
 
+function runTierBenefits() {
+  const l = { basis: 'spend_minor' as const, windowDays: null, downgrade: 'immediate' as const, periodMonths: 12, benefits: { boost: true, tierRewards: true, thankYou: true },
+    tiers: [{ key: 's', name: 'S', rank: 1, threshold: 10, boostPct: 10, thankYou: 20 }, { key: 'g', name: 'G', rank: 2, threshold: 20, boostPct: 25, thankYou: 50 }, { key: 'p', name: 'P', rank: 3, threshold: 30, boostPct: 100 }] };
+  const off = { ...l, benefits: { boost: false, tierRewards: false, thankYou: false } };
+  const keys = [null, 's', 'g', 'p', 'x'];
+  const reward = { id: 'rw', programId: 'p', name: 'R', cost: 10, stock: null, perMemberLimit: null, availableFrom: null, availableUntil: null, status: 'active' as const, fulfilment: 'code' as const, approvalAbove: null, minTier: 'g' };
+  return {
+    ladders: [l, { ...l, tiers: [{ ...l.tiers[0], boostPct: 101 }, { ...l.tiers[1], thankYou: -1 }] }].map((x) => ({ ladder: x, errors: validateLadder(x as never) })),
+    effective: keys.flatMap((earned) => [null, { tier: 'g', until: '2026-07-01T00:00:00.000Z' }, { tier: 's', until: '2026-07-01T00:00:00.000Z' }, { tier: 'p', until: '2026-05-01T00:00:00.000Z' }].map((override) => ({ earned, override, now: '2026-06-01T00:00:00.000Z', result: effectiveTier(l, earned, override, '2026-06-01T00:00:00.000Z') }))),
+    boosts: [l, off].flatMap((x) => keys.flatMap((tier) => [0, 1, 7, 13, 1000].map((base) => ({ ladder: x, tier, base, amount: boostFor(x, tier, base) })))),
+    thanks: [l, off].flatMap((x) => keys.flatMap((from) => keys.map((to) => ({ ladder: x, from, to, result: thankYousFor(x, from, to) })))),
+    redeem: [undefined, { required: 2, member: 1 }, { required: 2, member: 2 }, { required: 2, member: 3 }].map((tierRanks) => ({ tierRanks, result: checkRedeem({ reward, programId: 'p', now: '2026-06-01T00:00:00.000Z', memberCount: 0, committed: 0, tierRanks }) })),
+  };
+}
+
 function runRefunds() {
   const shares = [[3000, 1250, 0], [3000, 1250, 1000], [3000, 1250, 1500], [3000, 1250, 2999], [3000, 1250, 3000], [3000, 1250, 9000], [0, 0, 500], [1000, 0, 500], [999, 999, 333]];
   return shares.flatMap(([totalMinor, eligibleMinor, refundedMinor]) => [0, 1, 7, 12, 1000].flatMap((award) => [0, 3].map((already) => {
@@ -295,7 +310,7 @@ const file = new URL('../vectors/ledger-v1.json', import.meta.url);
 const policyFile = new URL('../vectors/policy-v1.json', import.meta.url);
 const mode = process.argv[2] ?? 'check';
 const now = JSON.stringify({ version: 1, scenarios: run() }, null, 2) + '\n';
-const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals(), coverage: runCoverage(), refunds: runRefunds() }, null, 2) + '\n';
+const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals(), coverage: runCoverage(), refunds: runRefunds(), tierBenefits: runTierBenefits() }, null, 2) + '\n';
 if (mode === 'write') { writeFileSync(file, now); writeFileSync(policyFile, policyNow); console.log('vectors written'); }
 else if (readFileSync(file, 'utf8') !== now) { console.error('engine output differs from vectors/ledger-v1.json'); process.exit(1); }
 else if (readFileSync(policyFile, 'utf8') !== policyNow) { console.error('engine output differs from vectors/policy-v1.json'); process.exit(1); }

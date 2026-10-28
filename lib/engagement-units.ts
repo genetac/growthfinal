@@ -44,10 +44,10 @@ export const engagementUnits: EngagementUnit[] = [
   },
   {
     id: 'VALUE-TIERS-3', module: { catalogue: 'loyalty', backbone: 'loyalty' }, title: 'Tiers',
-    scope: ['Up to 4 tiers on one basis (value earned, spend or visits)', 'A downgrade rule'], excludes: ['Paid tiers'],
+    scope: ['Up to 4 tiers on one basis (value earned, spend or visits)', 'A downgrade rule', 'Extra points, tier-only rewards and a one-time thank-you, each switched separately', 'Staff tier override with approval'], excludes: ['Paid tiers', 'Price discounts per tier'],
     dependsOn: ['VALUE-CORE-1'], status: 'built',
-    state: 'Built in the Node and PHP kits: the owner sets up to 4 tiers by spend, visits or points in the admin panel; members see their tier and what is missing (Node member page; PHP through the API). A nightly job applies downgrades at the period end. Tiers are a status only: no extra earning or benefits per tier yet. Not deployed to any client.',
-    acceptance: ['Tier is a pure function of recorded activity', 'A downgrade waits for the period end'],
+    state: 'Built in the Node and PHP kits: the owner sets up to 4 tiers by spend, visits or points in the admin panel; members see their tier and what is missing (Node member page; PHP through the API). A nightly job applies downgrades at the period end. Three benefits, each switched on separately: extra points per tier, rewards only from a tier (checked by the server) and a one-time thank-you; staff can give a member a tier until a date after approval by another person. Not deployed to any client.',
+    acceptance: ['Tier is a pure function of recorded activity', 'A downgrade waits for the period end', 'A refund takes back the boost it paid', 'A thank-you is paid once per tier', 'An override never lowers the earned tier'],
   },
   {
     id: 'VALUE-REFER-4', module: { catalogue: 'loyalty', backbone: 'loyalty' }, title: 'Referrals',

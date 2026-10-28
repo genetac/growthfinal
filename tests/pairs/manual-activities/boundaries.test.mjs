@@ -5,7 +5,7 @@ const read = (p) => readFileSync(new URL('../../../' + p, import.meta.url), 'utf
 
 test('a decision on a manual activity always reaches its store, and the kit then updates tiers and referrals', () => {
   assert.match(read('engagement/adapters/sqlite/store.ts'), /if \(r\.request\.state !== 'pending'\) this\.approvalHandlers\.get\(r\.request\.subject\)\?\.\(r\.request, input\.now\);/);
-  assert.match(read('client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Runtime.php'), /self::\$manual \?\?= new ManualActivityStore\(self::\$engine\); return self::\$engine;/);
+  assert.match(read('client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Runtime.php'), /self::\$manual \?\?= new ManualActivityStore\(self::\$engine\);[^\n]*return self::\$engine;/);
   assert.match(read('client-runtime-adapters/overlays/node/src/app/api/admin/engagement/route.ts'), /r\.approval\.subject === "manual_activity"[\s\S]{0,120}afterManual/);
   assert.match(read('client-runtime-adapters/overlays/php/almachaab-app/src/Api/EngagementApi.php'), /'manual_activity' && \(\$m = Runtime::manual\(\)->byApproval/);
 });

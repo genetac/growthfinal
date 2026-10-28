@@ -37,6 +37,8 @@ final class Store
         // 0.4: refunded_minor on eng_activities (files created by 0.3 lack it).
         $cols = array_column(Db::all('PRAGMA table_info(eng_activities)'), 'name');
         if (!in_array('refunded_minor', $cols, true)) Db::pdo()->exec('ALTER TABLE eng_activities ADD COLUMN refunded_minor INTEGER NOT NULL DEFAULT 0');
+        // 0.6: tier-only rewards.
+        if (!in_array('min_tier', array_column(Db::all('PRAGMA table_info(eng_rewards)'), 'name'), true)) Db::pdo()->exec('ALTER TABLE eng_rewards ADD COLUMN min_tier TEXT');
     }
 
     public function tx(callable $fn): mixed { return Db::tx($fn); }
@@ -74,6 +76,19 @@ final class Store
     }
 
     // ---- programs, meta, attention -----------------------------------------------------------
+
+    /** The member's tier now: earned (eng_tier_states), raised by an active approved override. */
+    public function effectiveTierOf(string $accountId, string $now): array
+    {
+        $a = Db::one('SELECT program_id FROM eng_accounts WHERE id = ?', [$accountId]);
+        $ladder = $a ? ($this->config((string) $a['program_id'])['ladder'] ?? null) : null;
+        $earned = Db::value('SELECT tier FROM eng_tier_states WHERE account_id = ?', [$accountId]);
+        $earned = $earned === null || $earned === false ? null : (string) $earned;
+        $o = Db::one("SELECT tier, until FROM eng_tier_overrides WHERE account_id = ? AND state = 'active' AND until > ? ORDER BY at DESC LIMIT 1", [$accountId, $now]);
+        $override = $o ? ['tier' => (string) $o['tier'], 'until' => (string) $o['until']] : null;
+        if (!$ladder) return ['tier' => null, 'earned' => null, 'override' => null];
+        return Tiers::effectiveTier($ladder, $earned, $override, $now) + ['earned' => $earned, 'override' => $override];
+    }
 
     public function config(string $programId): array
     {
@@ -378,9 +393,9 @@ final class Store
             $this->config($programId);
             $bad = array_map(fn($m) => $m['path'] . ': ' . $m['message'], Program::validateRewardSeed($r));
             if ($bad) throw new EngagementError('invalid_reward', implode('; ', $bad));
-            Db::exec('INSERT INTO eng_rewards (id, tenant_id, program_id, key, name, cost, stock, per_member_limit, available_from, available_until, status, fulfilment, approval_above) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
-                ON CONFLICT(program_id, key) DO UPDATE SET name = excluded.name, cost = excluded.cost, stock = excluded.stock, per_member_limit = excluded.per_member_limit, available_from = excluded.available_from, available_until = excluded.available_until, status = excluded.status, fulfilment = excluded.fulfilment, approval_above = excluded.approval_above',
-                ["rw:$programId:{$r['key']}", $this->tenant, $programId, $r['key'], $r['name'], $r['cost'], $r['stock'] ?? null, $r['perMemberLimit'] ?? null, $r['availableFrom'] ?? null, $r['availableUntil'] ?? null, $r['status'], $r['fulfilment'] ?? 'code', $r['approvalAbove'] ?? null]);
+            Db::exec('INSERT INTO eng_rewards (id, tenant_id, program_id, key, name, cost, stock, per_member_limit, available_from, available_until, status, fulfilment, approval_above, min_tier) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                ON CONFLICT(program_id, key) DO UPDATE SET name = excluded.name, cost = excluded.cost, stock = excluded.stock, per_member_limit = excluded.per_member_limit, available_from = excluded.available_from, available_until = excluded.available_until, status = excluded.status, fulfilment = excluded.fulfilment, approval_above = excluded.approval_above, min_tier = excluded.min_tier',
+                ["rw:$programId:{$r['key']}", $this->tenant, $programId, $r['key'], $r['name'], $r['cost'], $r['stock'] ?? null, $r['perMemberLimit'] ?? null, $r['availableFrom'] ?? null, $r['availableUntil'] ?? null, $r['status'], $r['fulfilment'] ?? 'code', $r['approvalAbove'] ?? null, $r['minTier'] ?? null]);
             return $this->rewardByKey($programId, $r['key']);
         });
     }
@@ -390,7 +405,7 @@ final class Store
         return ['id' => (string) $r['id'], 'programId' => (string) $r['program_id'], 'name' => (string) $r['name'], 'cost' => (int) $r['cost'], 'stock' => $r['stock'] === null ? null : (int) $r['stock'],
             'perMemberLimit' => $r['per_member_limit'] === null ? null : (int) $r['per_member_limit'], 'availableFrom' => self::str($r['available_from']), 'availableUntil' => self::str($r['available_until']),
             'status' => (string) $r['status'], 'fulfilment' => (string) $r['fulfilment'], 'approvalAbove' => $r['approval_above'] === null ? null : (int) $r['approval_above'],
-            'restricted' => (int) $r['restricted'] === 1, 'cashValue' => (int) $r['cash_value'] === 1, 'luckBased' => (int) $r['luck_based'] === 1];
+            'restricted' => (int) $r['restricted'] === 1, 'cashValue' => (int) $r['cash_value'] === 1, 'luckBased' => (int) $r['luck_based'] === 1, 'minTier' => self::str($r['min_tier'] ?? null)];
     }
 
     public function rewardByKey(string $programId, string $key): ?array
@@ -441,7 +456,13 @@ final class Store
             $live = "('requested','awaiting_approval','held','fulfilled')";
             $memberCount = (int) Db::value("SELECT COUNT(*) FROM eng_redemptions WHERE account_id = ? AND reward_id = ? AND state IN $live", [$in['accountId'], $reward['id']]);
             $committed = (int) Db::value("SELECT COUNT(*) FROM eng_redemptions WHERE reward_id = ? AND state IN $live", [$reward['id']]);
-            $check = Rewards::checkRedeem(['reward' => $reward, 'programId' => $programId, 'now' => $in['now'], 'memberCount' => $memberCount, 'committed' => $committed, 'clientPrice' => $in['clientPrice'] ?? null, 'programApprovalAbove' => $config['approvals']['redemptionApprovalAbove']]);
+            $checkIn = ['reward' => $reward, 'programId' => $programId, 'now' => $in['now'], 'memberCount' => $memberCount, 'committed' => $committed, 'clientPrice' => $in['clientPrice'] ?? null, 'programApprovalAbove' => $config['approvals']['redemptionApprovalAbove']];
+            if (!empty($reward['minTier']) && !empty($config['ladder'])) {
+                $rank = function (?string $k) use ($config): int { if ($k === null) return -1; foreach ($config['ladder']['tiers'] as $t) if ($t['key'] === $k) return (int) $t['rank']; return -1; };
+                $req = $rank($reward['minTier']);
+                $checkIn['tierRanks'] = ['required' => $req < 0 ? PHP_INT_MAX : $req, 'member' => $rank($this->effectiveTierOf($in['accountId'], $in['now'])['tier'])];
+            }
+            $check = Rewards::checkRedeem($checkIn);
             if (!$check['ok']) return ['ok' => false, 'refusal' => $check['refusal']];
             $id = Units::uuid();
             $base = ['id' => $id, 'accountId' => $in['accountId'], 'rewardId' => $reward['id'], 'cost' => $check['cost'], 'key' => $in['key'], 'requestedBy' => $in['by'], 'at' => $in['now']];

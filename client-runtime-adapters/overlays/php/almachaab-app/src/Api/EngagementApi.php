@@ -38,7 +38,7 @@ final class EngagementApi
             'mail' => MailServices::view(),
             'coverage' => Runtime::kitCoverage(),
             'manual' => Runtime::manual()->list(50),
-            'tiers' => ['settings' => Runtime::tierSettings(), 'suggested' => Runtime::importedSuggestions()['tiers'], 'ladder' => $engine->config(Runtime::POINTS_PROGRAM)['ladder'] ?? null, 'members' => Runtime::tiers()->counts()],
+            'tiers' => ['rewardTiers' => Runtime::rewardTiers(), 'overrides' => Runtime::tiers()->overrides(50), 'settings' => Runtime::tierSettings(), 'suggested' => Runtime::importedSuggestions()['tiers'], 'ladder' => $engine->config(Runtime::POINTS_PROGRAM)['ladder'] ?? null, 'members' => Runtime::tiers()->counts()],
             'referrals' => ['settings' => Runtime::referralSettings(), 'suggested' => Runtime::importedSuggestions()['referral'], 'policy' => $engine->config(Runtime::POINTS_PROGRAM)['referral'] ?? null, 'list' => Runtime::referrals()->list(100)],
             'wording' => self::wording(),
         ]);
@@ -173,6 +173,15 @@ final class EngagementApi
                     Http::ok(['ok' => true, 'refund' => Loyalty::refundOrder(self::str($b, 'orderId'), (float) ($b['amountEuro'] ?? 0), mb_substr(self::str($b, 'reference'), 0, 120), $actor)]);
                 case 'order-explain':
                     Http::ok(['ok' => true, 'explanation' => Loyalty::explainOrder(self::str($b, 'orderId'))]);
+                case 'reward-tier':
+                    Http::ok(['ok' => true, 'rewardTiers' => Runtime::setRewardTier(self::str($b, 'rewardId'), !empty($b['tier']) ? (string) $b['tier'] : null, $role)]);
+                case 'tier-override-request':
+                    $c = $contacts->get(self::str($b, 'contactId'));
+                    $acct = null; if ($c) foreach ($engine->accountsOfSubject($c['id']) as $a) if ($a['programKey'] === 'points') $acct = $a;
+                    if (!$acct) $bad('Klientas nedalyvauja programoje.');
+                    Http::ok(['ok' => true] + Runtime::tiers()->requestOverride($acct['id'], self::str($b, 'tier'), self::str($b, 'until'), self::str($b, 'reason'), $actor, $now));
+                case 'tier-override-cancel':
+                    Http::ok(['ok' => Runtime::tiers()->cancelOverride(self::str($b, 'id'), $actor, $now)]);
                 case 'tier-settings':
                     Http::ok(['ok' => true, 'settings' => Runtime::saveTierSettings(is_array($b['value'] ?? null) ? $b['value'] : [], $actor, $role)]);
                 case 'referral-settings':

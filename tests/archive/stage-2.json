@@ -154,7 +154,7 @@
     },
     {
       "path": "tests/pairs/tiers-referrals/boundaries.test.mjs",
-      "sha256": "66e451b0784ef50793d52e28ab3f8e4853c2780959e7c36f223f834d1e048933",
+      "sha256": "bd4ea5332831b60eb7eed67f2a099025e73ef99f6610835802e752b39d1d5298",
       "state": "run",
       "origin": {
         "kind": "pair",
@@ -172,6 +172,13 @@
       "to": "ae6070e756b2fb273e2401a98691c8a8eeb6a5faf950f0491489c379faafaee3",
       "at": "2026-10-28",
       "why": "The regression selection covers the kept files of every finished stage, not only stage 1."
+    },
+    {
+      "path": "tests/pairs/tiers-referrals/boundaries.test.mjs",
+      "from": "66e451b0784ef50793d52e28ab3f8e4853c2780959e7c36f223f834d1e048933",
+      "to": "bd4ea5332831b60eb7eed67f2a099025e73ef99f6610835802e752b39d1d5298",
+      "at": "2026-10-28",
+      "why": "Phase 6 added tier benefits; the assertion that the unit text names the old gap was replaced by one that the unit describes its benefits and its deployment state."
     }
   ]
 }

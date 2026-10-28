@@ -1,7 +1,7 @@
 import { db } from "./db";
 import { setSetting } from "./settings";
 import {
-  CODE_PREFIX, POINTS_PROGRAM, STAMPS_PROGRAM, TERMS_VERSION, VOUCHER_MINUTES, activityFromOrder, eligibleFor, displayRates, loyaltySettings, looksRestricted, newKey, refreshPrograms, restrictedSettings, runtime, type LoyaltySettings,
+  CODE_PREFIX, POINTS_PROGRAM, STAMPS_PROGRAM, rewardTiers, TERMS_VERSION, VOUCHER_MINUTES, activityFromOrder, eligibleFor, displayRates, loyaltySettings, looksRestricted, newKey, refreshPrograms, restrictedSettings, runtime, type LoyaltySettings,
 } from "./engagement-runtime";
 import type { Order } from "@prisma/client";
 import { currentConsent } from "./engagement/packages/engagement-core/src/index";
@@ -138,7 +138,8 @@ export async function awardForOrder(
   // Tiers and referrals look at the same activity: the member's tier is recomputed, and a referral pays out on the first qualifying order.
   const { tiers, referrals } = await runtime();
   const now = new Date().toISOString();
-  if (accounts.points?.status === "active") tiers.evaluate(accounts.points.id, now);
+  // The boost follows the tier the member held when the order came in, so it is added before the tier is recomputed.
+  if (accounts.points?.status === "active") { points += tiers.boost(accounts.points.id, activity, now); tiers.evaluate(accounts.points.id, now); }
   for (const r of referrals.onActivity(contact.id, activity, now)) tiers.evaluate(r.referrerAccountId, now);
   return points > 0 || stamps > 0 ? { points, stamps } : null;
 }
@@ -245,7 +246,7 @@ export async function afterManual(id: string) {
   const now = new Date().toISOString();
   const activity = { id: row.reference, kind: row.kind, source: `staff-${row.kind}`, eligibleAmountMinor: row.amountMinor ?? undefined, amountMinor: row.amountMinor ?? undefined };
   const points = engine.accountsOfSubject(row.contactId).find((a) => a.programKey === "points");
-  if (points?.status === "active") tiers.evaluate(points.id, now);
+  if (points?.status === "active") { tiers.boost(points.id, activity, now); tiers.evaluate(points.id, now); }
   for (const r of referrals.onActivity(row.contactId, activity, now)) tiers.evaluate(r.referrerAccountId, now);
 }
 
@@ -279,7 +280,9 @@ async function mirrorReward(rewardId: string) {
   const rs = await restrictedSettings();
   if (looksRestricted(r.name, "", rs) || looksRestricted(r.description, "", rs)) throw new Error("Alkoholio ir tabako gaminiai negali būti prizais.");
   const key = `r-${r.id}`;
-  engine.upsertReward(POINTS_PROGRAM, { key: key.slice(0, 48).toLowerCase().replace(/[^a-z0-9_-]/g, "-"), name: r.name, cost: Math.max(1, r.pointsCost), status: r.active && r.pointsCost > 0 ? "active" : "paused" });
+  const ladder = engine.config(POINTS_PROGRAM).ladder;
+  const minTier = ladder?.benefits?.tierRewards ? (await rewardTiers())[r.id] ?? null : null;
+  engine.upsertReward(POINTS_PROGRAM, { key: key.slice(0, 48).toLowerCase().replace(/[^a-z0-9_-]/g, "-"), name: r.name, cost: Math.max(1, r.pointsCost), status: r.active && r.pointsCost > 0 ? "active" : "paused", minTier });
   return key.slice(0, 48).toLowerCase().replace(/[^a-z0-9_-]/g, "-");
 }
 
@@ -306,6 +309,7 @@ export async function redeemReward(userId: string, rewardId: string, key?: strin
   const r = engine.redeem({ accountId: points.id, rewardKey, key: key ?? `web:${newKey()}`, by: userId, now: new Date().toISOString(), voucherMinutes: VOUCHER_MINUTES, codePrefix: "ALMA" });
   if (!r.ok) {
     if (r.refusal === "insufficient_value") throw new Error(`Trūksta taškų — reikia ${reward.pointsCost}.`);
+    if (r.refusal === "tier_required") throw new Error("Šis prizas skirtas aukštesnio lygio nariams.");
     if (r.refusal === "out_of_stock") throw new Error("Šio prizo nebeliko.");
     if (r.refusal === "member_limit_reached") throw new Error("Šį prizą jau iškeitėte maksimalų kartų skaičių.");
     throw new Error("Šio prizo iškeisti negalima.");
@@ -359,6 +363,7 @@ export async function memberView(userId: string) {
   const nowIso = new Date().toISOString();
   const tier = points && points.status === "active" ? tiers.evaluate(points.id, nowIso) : null;
   const unitOf = (basis: string, v: number) => (basis === "spend_minor" ? `${(v / 100).toFixed(2).replace(/\.00$/, "")} €` : basis === "visits" ? `${v} apsilank.` : `${v} tšk.`);
+  const rewardTierMap = await rewardTiers();
   const refPolicy = referrals.policy(POINTS_PROGRAM);
   const refCode = points && refPolicy ? referrals.codeFor(points.id, nowIso, CODE_PREFIX) : null;
   const enrolled = Boolean(points);
@@ -377,13 +382,24 @@ export async function memberView(userId: string) {
       ? { points: spendable, held: points!.held, lifetimePoints: points!.totals.earned, stamps: stamps ? Math.min(stamps.balance, cfg.stampGoal) : 0, stampCardReady: stamps ? stamps.balance - stamps.held >= cfg.stampGoal : false, totalStamps: stamps?.totals.earned ?? 0 }
       : null,
     tier: tier
-      ? { name: tier.tier?.name ?? null, next: tier.next ? { name: tier.next.tier.name, missing: unitOf(tier.ladder.basis, tier.next.missing) } : null, pendingName: tier.pending ? tier.pending.tier?.name ?? "be lygio" : null, pendingAt: tier.pending?.at ?? null, periodEndsAt: tier.periodEndsAt, levels: tier.ladder.tiers.map((t) => ({ name: t.name, needs: unitOf(tier.ladder.basis, t.threshold) })) }
+      ? {
+        name: tier.tier?.name ?? null, next: tier.next ? { name: tier.next.tier.name, missing: unitOf(tier.ladder.basis, tier.next.missing) } : null, pendingName: tier.pending ? tier.pending.tier?.name ?? "be lygio" : null, pendingAt: tier.pending?.at ?? null, periodEndsAt: tier.periodEndsAt,
+        overrideUntil: tier.override?.until ?? null,
+        boostPct: tier.ladder.benefits?.boost ? tier.tier?.boostPct ?? 0 : 0,
+        levels: tier.ladder.tiers.map((t) => ({ name: t.name, needs: unitOf(tier.ladder.basis, t.threshold), boostPct: tier.ladder.benefits?.boost ? t.boostPct ?? 0 : 0, thankYou: tier.ladder.benefits?.thankYou ? t.thankYou ?? 0 : 0 })),
+      }
       : null,
     referral: refPolicy && refCode
       ? { code: refCode, referrerAward: refPolicy.referrerAward, refereeAward: refPolicy.refereeAward, minEuro: refPolicy.minAmountMinor / 100, made: referrals.madeBy(points!.id).map((r) => ({ state: r.state, at: r.issuedAt })) }
       : null,
     referralOpen: Boolean(refPolicy),
-    rewards: rewards.filter((r) => !looksRestricted(r.name, "", restricted) && !looksRestricted(r.description, "", restricted)).map((r) => ({ id: r.id, name: r.name, description: r.description, pointsCost: r.pointsCost, affordable: spendable >= r.pointsCost })),
+    rewards: rewards.filter((r) => !looksRestricted(r.name, "", restricted) && !looksRestricted(r.description, "", restricted)).map((r) => {
+      // Tier-only reward: shown to everyone with the tier it needs; redeemable only from that tier (checked again on the server).
+      const ladder = tier?.ladder;
+      const need = ladder?.benefits?.tierRewards ? ladder.tiers.find((t) => t.key === rewardTierMap[r.id]) : undefined;
+      const tierOk = !need || (tier?.tier?.rank ?? -1) >= need.rank;
+      return { id: r.id, name: r.name, description: r.description, pointsCost: r.pointsCost, affordable: spendable >= r.pointsCost && tierOk, minTierName: need?.name ?? null, lockedReason: tierOk ? null : `Nuo lygio „${need!.name}“` };
+    }),
     redemptions: rows.slice(0, 20).map((r) => ({ ...toVoucher(r, names), rewardName: nameOf(r.rewardId)?.name ?? "Prizas" })),
     transactions: [...(pointsHistory?.entries ?? [])].reverse().slice(0, 20).map((e) => ({ id: e.id, type: e.kind === "spend" ? "redeem" : e.kind, points: e.delta, note: e.note ?? "", createdAt: e.at })),
   };

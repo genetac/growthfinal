@@ -5,7 +5,7 @@ const read = (p) => readFileSync(new URL('../../../' + p, import.meta.url), 'utf
 
 test('D7: an imported ladder or referral policy never runs by itself in either kit', () => {
   const ts = read('client-runtime-adapters/overlays/node/src/lib/engagement-runtime.ts');
-  assert.match(ts, /points\.ladder = tierSet\.enabled && offered\(cov, "tiers"\) \? ladderFrom\(tierSet\) : null;/);
+  assert.match(ts, /points\.ladder = tierSet\.enabled && offered\(cov, "tiers"\) \? ladderFrom\(\{ \.\.\.tierSet, benefits \}\) : null;/);
   assert.match(ts, /points\.referral = refSet\.enabled && offered\(cov, "referrals"\) \? referralPolicyFrom\(refSet\) : null;/);
   const php = read('client-runtime-adapters/overlays/php/almachaab-app/src/Engagement/Runtime.php');
   assert.match(php, /\$points\['ladder'\] = \$tierSet\['enabled'\] && Coverage::offered\(\$cov, 'tiers'\) \? self::ladderFrom\(\$tierSet\) : null;/);

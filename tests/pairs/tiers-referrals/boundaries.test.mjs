@@ -45,6 +45,7 @@ test('Growth OS shows tiers and referrals as built, with what is still missing',
     assert.match(block, /status: 'built'/, id);
     assert.match(block, /Not deployed to any client\./, id);
   }
-  assert.match(units, /no extra earning or benefits per tier yet/);
-  assert.match(units, /Blocked referrals cannot be released by staff yet/);
+  // Revised 28 October 2026 (Phases 6-7): the gaps this test once pinned were closed; it now checks that each unit says what it does and that it is not deployed.
+  assert.match(units.split("id: 'VALUE-TIERS-3'")[1].split("id: '")[0], /benefit/);
+  assert.match(units.split("id: 'VALUE-REFER-4'")[1].split("id: '")[0], /referral|code/);
 });

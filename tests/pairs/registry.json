@@ -17,8 +17,8 @@
           "path": "tests/pairs/coverage-map/boundaries.test.mjs"
         }
       ],
-      "reopened": "2026-10-28: both kits now declare manual_activity (Phase 5)",
-      "receipt": "tests/completed/coverage-map-20261028175130456.json"
+      "reopened": "2026-10-28: kit capabilities grow as phases land; the test checks what must hold, not the exact list",
+      "receipt": "tests/completed/coverage-map-20261028180316622.json"
     },
     {
       "id": "ledger-refunds",
@@ -50,7 +50,24 @@
           "path": "tests/pairs/manual-activities/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/manual-activities-20261028175134947.json"
+      "reopened": "2026-10-28: the PHP runtime also attaches the tier store first (Phase 6)",
+      "receipt": "tests/completed/manual-activities-20261028180321478.json"
+    },
+    {
+      "id": "tier-benefits",
+      "purpose": "Tier benefits as three separate owner switches in both kits — extra points by the tier held when an activity is recorded, rewards only from a tier (enforced by the server), a one-time thank-you per tier — and staff tier overrides that raise a member's tier until a date after approval by another person.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/tier-benefits/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/tier-benefits/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/tier-benefits-20261028180326321.json"
     }
   ]
 }

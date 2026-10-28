@@ -78,6 +78,8 @@ final class Program
             $ranks[$t['rank']] = true; $keys[$t['key']] = true;
             if (!is_int($t['threshold']) || $t['threshold'] < 0) $errs[] = "tier {$t['key']} threshold must be a whole number";
             if ($i > 0 && $t['threshold'] <= $tiers[$i - 1]['threshold']) $errs[] = "tier {$t['key']} must need more than {$tiers[$i - 1]['key']}";
+            if (array_key_exists('boostPct', $t) && (!is_int($t['boostPct']) || $t['boostPct'] < 0 || $t['boostPct'] > 100)) $errs[] = "tier {$t['key']} boostPct must be 0-100";
+            if (array_key_exists('thankYou', $t) && (!is_int($t['thankYou']) || $t['thankYou'] < 0 || $t['thankYou'] > 100000)) $errs[] = "tier {$t['key']} thankYou must be 0-100000";
         }
         if (count($l['tiers'] ?? []) > 8) $errs[] = 'at most 8 tiers';
         if (($l['periodMonths'] ?? 0) < 1 || ($l['periodMonths'] ?? 0) > 24) $errs[] = 'periodMonths must be 1-24';

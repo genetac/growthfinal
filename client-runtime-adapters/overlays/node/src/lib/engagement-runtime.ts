@@ -81,7 +81,9 @@ export async function desiredPrograms(): Promise<{ points: ProgramConfig; stamps
   // A feature the coverage map does not offer for this business (health without an adviser, a newer program file…) stays off.
   const cov = coverageFor(await coverageBase());
   const tierSet = await tierSettings();
-  points.ladder = tierSet.enabled && offered(cov, "tiers") ? ladderFrom(tierSet) : null;
+  // Each benefit runs only while the coverage map offers it (health without an adviser, a kit without tier benefits…).
+  const benefits = { boost: tierSet.benefits?.boost === true && offered(cov, "tier_boost"), tierRewards: tierSet.benefits?.tierRewards === true && offered(cov, "tier_rewards"), thankYou: tierSet.benefits?.thankYou === true && offered(cov, "tier_thank_you") };
+  points.ladder = tierSet.enabled && offered(cov, "tiers") ? ladderFrom({ ...tierSet, benefits }) : null;
   const refSet = await referralSettings();
   points.referral = refSet.enabled && offered(cov, "referrals") ? referralPolicyFrom(refSet) : null;
   const own = (await rewardWording()).stampRewardName;
@@ -139,16 +141,25 @@ async function syncImportedRewards(points: ProgramConfig) {
 // euros (spend), visits or points; the engine stores whole numbers (spend in cents).
 
 export type TierBasis = "spend" | "visits" | "points";
-export interface TierSettings { enabled: boolean; basis: TierBasis; windowDays: number | null; downgrade: "period_end" | "immediate"; periodMonths: number; tiers: { name: string; threshold: number }[]; setBy: string | null; setAt: string | null }
-const TIER_DEFAULTS: TierSettings = { enabled: false, basis: "spend", windowDays: 365, downgrade: "period_end", periodMonths: 12, tiers: [{ name: "Sidabrinis", threshold: 100 }, { name: "Auksinis", threshold: 300 }], setBy: null, setAt: null };
+export interface TierBenefitSwitches { boost: boolean; tierRewards: boolean; thankYou: boolean }
+export interface TierSettings {
+  enabled: boolean; basis: TierBasis; windowDays: number | null; downgrade: "period_end" | "immediate"; periodMonths: number;
+  /** boostPct: extra points in percent while in the tier; thankYou: one-time points on first reaching it. */
+  tiers: { name: string; threshold: number; boostPct?: number; thankYou?: number }[];
+  /** Each benefit is switched on separately (decision D3); all off = tiers are a status only. */
+  benefits: TierBenefitSwitches;
+  setBy: string | null; setAt: string | null;
+}
+const TIER_DEFAULTS: TierSettings = { enabled: false, basis: "spend", windowDays: 365, downgrade: "period_end", periodMonths: 12, tiers: [{ name: "Sidabrinis", threshold: 100 }, { name: "Auksinis", threshold: 300 }], benefits: { boost: false, tierRewards: false, thankYou: false }, setBy: null, setAt: null };
 export async function tierSettings(): Promise<TierSettings> {
   return { ...TIER_DEFAULTS, ...((await getSetting<Partial<TierSettings>>("engagement:tiers")) || {}) };
 }
 const BASIS: Record<TierBasis, Ladder["basis"]> = { spend: "spend_minor", visits: "visits", points: "value_earned" };
-export function ladderFrom(s: Pick<TierSettings, "basis" | "windowDays" | "downgrade" | "periodMonths" | "tiers">): Ladder {
+export function ladderFrom(s: Pick<TierSettings, "basis" | "windowDays" | "downgrade" | "periodMonths" | "tiers"> & { benefits?: TierBenefitSwitches }): Ladder {
   return {
     basis: BASIS[s.basis], windowDays: s.windowDays, downgrade: s.downgrade, periodMonths: s.periodMonths,
-    tiers: s.tiers.map((t, i) => ({ key: `tier-${i + 1}`, name: t.name.trim(), rank: i + 1, threshold: s.basis === "spend" ? Math.round(t.threshold * 100) : Math.round(t.threshold) })),
+    tiers: s.tiers.map((t, i) => ({ key: `tier-${i + 1}`, name: t.name.trim(), rank: i + 1, threshold: s.basis === "spend" ? Math.round(t.threshold * 100) : Math.round(t.threshold), ...(t.boostPct ? { boostPct: Math.trunc(t.boostPct) } : {}), ...(t.thankYou ? { thankYou: Math.trunc(t.thankYou) } : {}) })),
+    ...(s.benefits && (s.benefits.boost || s.benefits.tierRewards || s.benefits.thankYou) ? { benefits: { ...s.benefits } } : {}),
   };
 }
 /** Problems with tier settings, in Lithuanian, or an empty list. */
@@ -162,6 +173,8 @@ export function tierSettingsProblems(s: TierSettings): string[] {
   s.tiers.forEach((t, i) => {
     if (typeof t.name !== "string" || t.name.trim().length < 2 || t.name.trim().length > 40) out.push(`${i + 1} lygio pavadinimas turi būti 2–40 simbolių.`);
     if (!Number.isFinite(t.threshold) || t.threshold <= 0) out.push(`${i + 1} lygio riba turi būti didesnė už 0.`);
+    if (t.boostPct !== undefined && (!Number.isInteger(t.boostPct) || t.boostPct < 0 || t.boostPct > 100)) out.push(`${i + 1} lygio papildomi taškai turi būti 0–100 %.`);
+    if (t.thankYou !== undefined && (!Number.isInteger(t.thankYou) || t.thankYou < 0 || t.thankYou > 100_000)) out.push(`${i + 1} lygio padėka turi būti 0–100000 taškų.`);
   });
   if (!out.length) for (const m of validateLadder(ladderFrom(s))) out.push(m.includes("must need more") ? "Kiekvienas kitas lygis turi reikalauti daugiau nei ankstesnis." : m);
   return out;
@@ -175,12 +188,15 @@ export async function saveTierSettings(input: Partial<TierSettings>, by: string,
     windowDays: input.windowDays === undefined ? cur.windowDays : input.windowDays === null ? null : Number(input.windowDays),
     downgrade: input.downgrade ?? cur.downgrade,
     periodMonths: input.periodMonths === undefined ? cur.periodMonths : Number(input.periodMonths),
-    tiers: Array.isArray(input.tiers) ? input.tiers.map((t) => ({ name: String(t?.name ?? ""), threshold: Number(t?.threshold) })) : cur.tiers,
+    tiers: Array.isArray(input.tiers) ? input.tiers.map((t) => ({ name: String(t?.name ?? ""), threshold: Number(t?.threshold), ...(t?.boostPct !== undefined && t?.boostPct !== null && String(t.boostPct) !== "" ? { boostPct: Number(t.boostPct) } : {}), ...(t?.thankYou !== undefined && t?.thankYou !== null && String(t.thankYou) !== "" ? { thankYou: Number(t.thankYou) } : {}) })) : cur.tiers,
+    benefits: { ...TIER_DEFAULTS.benefits, ...cur.benefits, ...(input.benefits && typeof input.benefits === "object" ? Object.fromEntries((["boost", "tierRewards", "thankYou"] as const).filter((k) => typeof input.benefits![k] === "boolean").map((k) => [k, input.benefits![k]])) : {}) },
     setBy: by, setAt: new Date().toISOString(),
   };
   const bad = tierSettingsProblems(next);
   if (bad.length) throw new Error(bad.join(" "));
-  if (next.enabled && !offered(await kitCoverage(), "tiers")) throw new Error("Lygiai šiam verslui dar neprieinami: žr. „Ko reikia iš paslaugų teikėjo“.");
+  const cov = await kitCoverage();
+  if (next.enabled && !offered(cov, "tiers")) throw new Error("Lygiai šiam verslui dar neprieinami: žr. „Ko reikia iš paslaugų teikėjo“.");
+  for (const [k, f] of [["boost", "tier_boost"], ["tierRewards", "tier_rewards"], ["thankYou", "tier_thank_you"]] as const) if (next.benefits[k] && !offered(cov, f)) throw new Error("Ši lygio nauda šiam verslui neprieinama: žr. „Ko reikia iš paslaugų teikėjo“.");
   await setSetting("engagement:tiers", next);
   await refreshPrograms();
   return next;
@@ -218,13 +234,25 @@ export async function saveReferralSettings(input: Partial<ReferralSettings>, by:
   return next;
 }
 
+/** Tier-only rewards: which catalogue reward needs which tier (key tier-N). Owner only; used while the tier-rewards benefit is on. */
+export async function rewardTiers(): Promise<Record<string, string>> { return (await getSetting<Record<string, string>>("engagement:reward-tiers")) || {}; }
+export async function setRewardTier(rewardId: string, tier: string | null, role: string) {
+  if (role !== "owner") throw new Error("Tik savininkas gali keisti, kuriems lygiams skirtas prizas.");
+  const ladder = (await runtime()).engine.config(POINTS_PROGRAM).ladder;
+  if (tier !== null && !ladder?.tiers.some((t) => t.key === tier)) throw new Error("Tokio lygio nėra.");
+  const map = { ...(await rewardTiers()) };
+  if (tier === null) delete map[rewardId]; else map[rewardId] = tier;
+  await setSetting("engagement:reward-tiers", map);
+  return map;
+}
+
 /** The imported program file's ladder and referral policy, as settings the owner can review and switch on (D7). */
 export async function importedSuggestions(): Promise<{ tiers: Omit<TierSettings, "setBy" | "setAt"> | null; referral: Omit<ReferralSettings, "setBy" | "setAt"> | null }> {
   const imported = await getSetting<{ programs?: ProgramConfig[] }>("engagement:config");
   const p = imported?.programs?.find((x) => x.key === "points");
   const l = p?.ladder;
   const back: Record<Ladder["basis"], TierBasis> = { spend_minor: "spend", visits: "visits", value_earned: "points" };
-  const tiers = l && l.tiers.length ? { enabled: true, basis: back[l.basis], windowDays: l.windowDays, downgrade: l.downgrade, periodMonths: l.periodMonths, tiers: [...l.tiers].sort((a, b) => a.rank - b.rank).slice(0, KIT_MAX_TIERS).map((t) => ({ name: t.name, threshold: l.basis === "spend_minor" ? t.threshold / 100 : t.threshold })) } : null;
+  const tiers = l && l.tiers.length ? { enabled: true, basis: back[l.basis], windowDays: l.windowDays, downgrade: l.downgrade, periodMonths: l.periodMonths, tiers: [...l.tiers].sort((a, b) => a.rank - b.rank).slice(0, KIT_MAX_TIERS).map((t) => ({ name: t.name, threshold: l.basis === "spend_minor" ? t.threshold / 100 : t.threshold, ...(t.boostPct ? { boostPct: t.boostPct } : {}), ...(t.thankYou ? { thankYou: t.thankYou } : {}) })), benefits: { boost: l.benefits?.boost === true, tierRewards: l.benefits?.tierRewards === true, thankYou: l.benefits?.thankYou === true } } : null;
   const r = p?.referral;
   const referral = r ? { enabled: true, referrerAward: r.referrerAward, refereeAward: r.refereeAward, minEuro: r.minAmountMinor / 100, lapseDays: r.lapseDays } : null;
   return { tiers, referral };

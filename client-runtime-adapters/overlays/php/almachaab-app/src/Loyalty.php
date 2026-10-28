@@ -127,7 +127,7 @@ final class Loyalty
         }
         // Tiers and referrals look at the same activity: the tier is recomputed, a referral pays on the first qualifying order.
         $now = self::now();
-        if ($accounts['points'] && $accounts['points']['status'] === 'active') Runtime::tiers()->evaluate($accounts['points']['id'], $now);
+        if ($accounts['points'] && $accounts['points']['status'] === 'active') { $points += Runtime::tiers()->boost($accounts['points']['id'], $activity, $now); Runtime::tiers()->evaluate($accounts['points']['id'], $now); }
         foreach (Runtime::referrals()->onActivity($contact['id'], $activity, $now) as $paid) Runtime::tiers()->evaluate($paid['referrerAccountId'], $now);
         return $points > 0 || $stamps > 0 ? ['points' => $points, 'stamps' => $stamps] : null;
     }
@@ -239,7 +239,7 @@ final class Loyalty
         $now = self::now();
         $act = ['id' => $row['reference'], 'kind' => $row['kind'], 'source' => 'staff-' . $row['kind'], 'eligibleAmountMinor' => $row['amountMinor'], 'amountMinor' => $row['amountMinor']];
         $points = self::accountsOf($row['contactId'])['points'];
-        if ($points && $points['status'] === 'active') Runtime::tiers()->evaluate($points['id'], $now);
+        if ($points && $points['status'] === 'active') { Runtime::tiers()->boost($points['id'], $act, $now); Runtime::tiers()->evaluate($points['id'], $now); }
         foreach (Runtime::referrals()->onActivity($row['contactId'], $act, $now) as $paid) Runtime::tiers()->evaluate($paid['referrerAccountId'], $now);
     }
 
@@ -276,7 +276,9 @@ final class Loyalty
         $rs = Runtime::restrictedSettings();
         if (Runtime::looksRestricted($r['name'], '', $rs) || Runtime::looksRestricted((string) $r['description'], '', $rs)) throw new HttpError(400, 'Alkoholio ir tabako gaminiai negali būti prizais.');
         $key = substr(preg_replace('/[^a-z0-9_-]/', '-', strtolower('r-' . $r['id'])), 0, 48);
-        Runtime::engine()->upsertReward(Runtime::POINTS_PROGRAM, ['key' => $key, 'name' => $r['name'], 'cost' => max(1, (int) $r['pointsCost']), 'status' => Db::bool($r['active']) && (int) $r['pointsCost'] > 0 ? 'active' : 'paused']);
+        $ladder = Runtime::engine()->config(Runtime::POINTS_PROGRAM)['ladder'] ?? null;
+        $minTier = !empty($ladder['benefits']['tierRewards']) ? (Runtime::rewardTiers()[$r['id']] ?? null) : null;
+        Runtime::engine()->upsertReward(Runtime::POINTS_PROGRAM, ['key' => $key, 'name' => $r['name'], 'cost' => max(1, (int) $r['pointsCost']), 'status' => Db::bool($r['active']) && (int) $r['pointsCost'] > 0 ? 'active' : 'paused', 'minTier' => $minTier]);
         return $key;
     }
 
@@ -308,6 +310,7 @@ final class Loyalty
                 'insufficient_value' => 'Trūksta taškų — reikia ' . (int) $reward['pointsCost'] . '.',
                 'out_of_stock' => 'Šio prizo nebeliko.',
                 'member_limit_reached' => 'Šį prizą jau iškeitėte maksimalų kartų skaičių.',
+                'tier_required' => 'Šis prizas skirtas aukštesnio lygio nariams.',
                 default => 'Šio prizo iškeisti negalima.',
             });
         }
@@ -355,12 +358,14 @@ final class Loyalty
         $nowIso = self::now();
         $tier = $points && $points['status'] === 'active' ? Runtime::tiers()->evaluate($points['id'], $nowIso) : null;
         $unit = fn(string $basis, int $v) => $basis === 'spend_minor' ? preg_replace('/\.00$/', '', number_format($v / 100, 2, '.', '')) . ' €' : ($basis === 'visits' ? "$v apsilank." : "$v tšk.");
+        $rewardTierMap = Runtime::rewardTiers();
         $refPolicy = Runtime::referrals()->policy(Runtime::POINTS_PROGRAM);
         $refCode = $points && $refPolicy ? Runtime::referrals()->codeFor($points['id'], $nowIso, Runtime::CODE_PREFIX) : null;
         return [
             'tier' => $tier ? ['name' => $tier['tier']['name'] ?? null, 'next' => $tier['next'] ? ['name' => $tier['next']['tier']['name'], 'missing' => $unit($tier['ladder']['basis'], (int) $tier['next']['missing'])] : null,
                 'pendingName' => $tier['pending'] ? ($tier['pending']['tier']['name'] ?? 'be lygio') : null, 'pendingAt' => $tier['pending']['at'] ?? null, 'periodEndsAt' => $tier['periodEndsAt'],
-                'levels' => array_map(fn($t) => ['name' => $t['name'], 'needs' => $unit($tier['ladder']['basis'], (int) $t['threshold'])], $tier['ladder']['tiers'])] : null,
+                'overrideUntil' => $tier['override']['until'] ?? null, 'boostPct' => !empty($tier['ladder']['benefits']['boost']) ? (int) ($tier['tier']['boostPct'] ?? 0) : 0,
+                'levels' => array_map(fn($t) => ['name' => $t['name'], 'needs' => $unit($tier['ladder']['basis'], (int) $t['threshold']), 'boostPct' => !empty($tier['ladder']['benefits']['boost']) ? (int) ($t['boostPct'] ?? 0) : 0, 'thankYou' => !empty($tier['ladder']['benefits']['thankYou']) ? (int) ($t['thankYou'] ?? 0) : 0], $tier['ladder']['tiers'])] : null,
             'referral' => $refPolicy && $refCode ? ['code' => $refCode, 'referrerAward' => (int) $refPolicy['referrerAward'], 'refereeAward' => (int) $refPolicy['refereeAward'], 'minEuro' => $refPolicy['minAmountMinor'] / 100,
                 'made' => array_map(fn($r) => ['state' => $r['state'], 'at' => $r['issuedAt']], Runtime::referrals()->madeBy($points['id']))] : null,
             'referralOpen' => (bool) $refPolicy,
@@ -370,7 +375,12 @@ final class Loyalty
             'terms' => 'Taškai neturi piniginės vertės, jų negalima perleisti kitam asmeniui ar išsimokėti pinigais; juos galima iškeisti tik šioje įmonėje. Alkoholis ir tabakas taškų neuždirba ir nėra prizai.',
             'profile' => $enrolled ? ['points' => $spendable, 'held' => $points['held'], 'lifetimePoints' => $points['totals']['earned'], 'stamps' => $stamps ? min($stamps['balance'], $stampGoal) : 0,
                 'stampCardReady' => $stamps ? $stamps['balance'] - $stamps['held'] >= $stampGoal : false, 'totalStamps' => $stamps['totals']['earned'] ?? 0] : null,
-            'rewards' => array_values(array_map(fn($r) => ['id' => $r['id'], 'name' => $r['name'], 'description' => $r['description'], 'pointsCost' => (int) $r['pointsCost'], 'affordable' => $spendable >= (int) $r['pointsCost']],
+            'rewards' => array_values(array_map(function ($r) use ($spendable, $tier, $rewardTierMap) {
+                    $need = null;
+                    if (!empty($tier['ladder']['benefits']['tierRewards']) && isset($rewardTierMap[$r['id']])) foreach ($tier['ladder']['tiers'] as $t) if ($t['key'] === $rewardTierMap[$r['id']]) $need = $t;
+                    $ok = !$need || (int) ($tier['tier']['rank'] ?? -1) >= (int) $need['rank'];
+                    return ['id' => $r['id'], 'name' => $r['name'], 'description' => $r['description'], 'pointsCost' => (int) $r['pointsCost'], 'affordable' => $spendable >= (int) $r['pointsCost'] && $ok, 'minTierName' => $need['name'] ?? null, 'lockedReason' => $ok ? null : "Nuo lygio „{$need['name']}“"];
+                },
                 array_filter($rewards, fn($r) => !Runtime::looksRestricted($r['name'], '', $restricted) && !Runtime::looksRestricted((string) $r['description'], '', $restricted)))),
             'redemptions' => array_map(fn($r) => ['id' => $r['id'], 'code' => $r['reference'], 'status' => self::statusOf($r['state']), 'pointsSpent' => $r['cost'], 'rewardName' => $nameOf($r['rewardId']), 'createdAt' => $r['at'], 'usedAt' => $r['state'] === 'fulfilled' ? $r['settledAt'] : null], array_slice($rows, 0, 20)),
             'transactions' => array_map(fn($e) => ['id' => $e['id'], 'type' => $e['kind'] === 'spend' ? 'redeem' : $e['kind'], 'points' => $e['delta'], 'note' => $e['note'] ?? '', 'createdAt' => $e['at']], array_slice(array_reverse($hist['entries'] ?? []), 0, 20)),

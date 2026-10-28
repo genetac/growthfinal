@@ -35,7 +35,7 @@ final class Runtime
     public static function reset(): void { self::$engine = null; self::$contacts = null; self::$campaigns = null; self::$tiers = null; self::$referrals = null; self::$manual = null; self::$ready = false; self::$booting = false; }
 
     /** The store. Stores that settle their own approval subjects (manual activities) are attached first, so a decision always reaches them. */
-    public static function engine(): Store { self::boot(); self::$manual ??= new ManualActivityStore(self::$engine); return self::$engine; }
+    public static function engine(): Store { self::boot(); self::$manual ??= new ManualActivityStore(self::$engine); self::$tiers ??= new TierStore(self::$engine); return self::$engine; }
     public static function contacts(): ContactStore { self::boot(); return self::$contacts; }
     public static function campaigns(): CampaignStore { self::boot(); return self::$campaigns ??= new CampaignStore(self::$engine, self::$contacts); }
     public static function tiers(): TierStore { self::boot(); return self::$tiers ??= new TierStore(self::$engine); }
@@ -99,6 +99,8 @@ final class Runtime
         // suggestion in the admin panel. A feature the coverage map does not offer for this business stays off.
         $cov = Coverage::forInput(self::coverageBase());
         $tierSet = self::tierSettings();
+        $ben = $tierSet['benefits'] ?? [];
+        $tierSet['benefits'] = ['boost' => !empty($ben['boost']) && Coverage::offered($cov, 'tier_boost'), 'tierRewards' => !empty($ben['tierRewards']) && Coverage::offered($cov, 'tier_rewards'), 'thankYou' => !empty($ben['thankYou']) && Coverage::offered($cov, 'tier_thank_you')];
         $points['ladder'] = $tierSet['enabled'] && Coverage::offered($cov, 'tiers') ? self::ladderFrom($tierSet) : null;
         $refSet = self::referralSettings();
         $points['referral'] = $refSet['enabled'] && Coverage::offered($cov, 'referrals') ? self::referralPolicyFrom($refSet) : null;
@@ -110,7 +112,7 @@ final class Runtime
 
     // ---- tiers (VALUE-TIERS-3) and referrals (VALUE-REFER-4), set by the owner; thresholds in euros, visits or points ----
 
-    public const TIER_DEFAULTS = ['enabled' => false, 'basis' => 'spend', 'windowDays' => 365, 'downgrade' => 'period_end', 'periodMonths' => 12, 'tiers' => [['name' => 'Sidabrinis', 'threshold' => 100], ['name' => 'Auksinis', 'threshold' => 300]], 'setBy' => null, 'setAt' => null];
+    public const TIER_DEFAULTS = ['enabled' => false, 'basis' => 'spend', 'windowDays' => 365, 'downgrade' => 'period_end', 'periodMonths' => 12, 'tiers' => [['name' => 'Sidabrinis', 'threshold' => 100], ['name' => 'Auksinis', 'threshold' => 300]], 'benefits' => ['boost' => false, 'tierRewards' => false, 'thankYou' => false], 'setBy' => null, 'setAt' => null];
     public const REFERRAL_DEFAULTS = ['enabled' => false, 'referrerAward' => 50, 'refereeAward' => 20, 'minEuro' => 10, 'lapseDays' => 60, 'setBy' => null, 'setAt' => null];
     private const BASIS = ['spend' => 'spend_minor', 'visits' => 'visits', 'points' => 'value_earned'];
 
@@ -120,8 +122,16 @@ final class Runtime
     public static function ladderFrom(array $s): array
     {
         $tiers = [];
-        foreach (array_values($s['tiers']) as $i => $t) $tiers[] = ['key' => 'tier-' . ($i + 1), 'name' => trim((string) $t['name']), 'rank' => $i + 1, 'threshold' => (int) round($s['basis'] === 'spend' ? (float) $t['threshold'] * 100 : (float) $t['threshold'])];
-        return ['basis' => self::BASIS[$s['basis']] ?? 'spend_minor', 'windowDays' => $s['windowDays'] === null ? null : (int) $s['windowDays'], 'downgrade' => $s['downgrade'], 'periodMonths' => (int) $s['periodMonths'], 'tiers' => $tiers];
+        foreach (array_values($s['tiers']) as $i => $t) {
+            $row = ['key' => 'tier-' . ($i + 1), 'name' => trim((string) $t['name']), 'rank' => $i + 1, 'threshold' => (int) round($s['basis'] === 'spend' ? (float) $t['threshold'] * 100 : (float) $t['threshold'])];
+            if (!empty($t['boostPct'])) $row['boostPct'] = (int) $t['boostPct'];
+            if (!empty($t['thankYou'])) $row['thankYou'] = (int) $t['thankYou'];
+            $tiers[] = $row;
+        }
+        $l = ['basis' => self::BASIS[$s['basis']] ?? 'spend_minor', 'windowDays' => $s['windowDays'] === null ? null : (int) $s['windowDays'], 'downgrade' => $s['downgrade'], 'periodMonths' => (int) $s['periodMonths'], 'tiers' => $tiers];
+        $b = $s['benefits'] ?? null;
+        if ($b && (!empty($b['boost']) || !empty($b['tierRewards']) || !empty($b['thankYou']))) $l['benefits'] = ['boost' => !empty($b['boost']), 'tierRewards' => !empty($b['tierRewards']), 'thankYou' => !empty($b['thankYou'])];
+        return $l;
     }
 
     public static function tierSettingsProblems(array $s): array
@@ -136,6 +146,8 @@ final class Runtime
             $n = trim((string) ($t['name'] ?? ''));
             if (mb_strlen($n) < 2 || mb_strlen($n) > 40) $out[] = ($i + 1) . ' lygio pavadinimas turi būti 2–40 simbolių.';
             if (!is_numeric($t['threshold'] ?? null) || (float) $t['threshold'] <= 0) $out[] = ($i + 1) . ' lygio riba turi būti didesnė už 0.';
+            if (array_key_exists('boostPct', $t) && (!is_int($t['boostPct']) || $t['boostPct'] < 0 || $t['boostPct'] > 100)) $out[] = ($i + 1) . ' lygio papildomi taškai turi būti 0–100 %.';
+            if (array_key_exists('thankYou', $t) && (!is_int($t['thankYou']) || $t['thankYou'] < 0 || $t['thankYou'] > 100000)) $out[] = ($i + 1) . ' lygio padėka turi būti 0–100000 taškų.';
         }
         if (!$out) foreach (Program::validateLadder(self::ladderFrom($s)) as $m) $out[] = str_contains($m, 'must need more') ? 'Kiekvienas kitas lygis turi reikalauti daugiau nei ankstesnis.' : $m;
         return $out;
@@ -151,11 +163,18 @@ final class Runtime
             'windowDays' => array_key_exists('windowDays', $in) ? ($in['windowDays'] === null ? null : (is_numeric($in['windowDays']) ? (int) $in['windowDays'] : -1)) : $cur['windowDays'],
             'downgrade' => (string) ($in['downgrade'] ?? $cur['downgrade']),
             'periodMonths' => array_key_exists('periodMonths', $in) ? (is_numeric($in['periodMonths']) ? (int) $in['periodMonths'] : -1) : $cur['periodMonths'],
-            'tiers' => is_array($in['tiers'] ?? null) ? array_map(fn($t) => ['name' => (string) ($t['name'] ?? ''), 'threshold' => is_numeric($t['threshold'] ?? null) ? $t['threshold'] + 0 : 0], array_values($in['tiers'])) : $cur['tiers'],
+            'tiers' => is_array($in['tiers'] ?? null) ? array_map(function ($t) {
+                $row = ['name' => (string) ($t['name'] ?? ''), 'threshold' => is_numeric($t['threshold'] ?? null) ? $t['threshold'] + 0 : 0];
+                foreach (['boostPct', 'thankYou'] as $k) if (isset($t[$k]) && $t[$k] !== '') $row[$k] = is_numeric($t[$k]) && (float) $t[$k] == (int) $t[$k] ? (int) $t[$k] : -1;
+                return $row;
+            }, array_values($in['tiers'])) : $cur['tiers'],
+            'benefits' => array_merge(self::TIER_DEFAULTS['benefits'], $cur['benefits'] ?? [], array_filter(is_array($in['benefits'] ?? null) ? array_intersect_key($in['benefits'], ['boost' => 1, 'tierRewards' => 1, 'thankYou' => 1]) : [], 'is_bool')),
             'setBy' => $by, 'setAt' => Units::now(),
         ];
         if ($bad = self::tierSettingsProblems($next)) throw new EngagementError('invalid_tiers', implode(' ', $bad));
-        if ($next['enabled'] && !Coverage::offered(self::kitCoverage(), 'tiers')) throw new EngagementError('not_offered', 'Lygiai šiam verslui dar neprieinami: žr. „Ko reikia iš paslaugų teikėjo“.');
+        $cov = self::kitCoverage();
+        if ($next['enabled'] && !Coverage::offered($cov, 'tiers')) throw new EngagementError('not_offered', 'Lygiai šiam verslui dar neprieinami: žr. „Ko reikia iš paslaugų teikėjo“.');
+        foreach (['boost' => 'tier_boost', 'tierRewards' => 'tier_rewards', 'thankYou' => 'tier_thank_you'] as $k => $f) if ($next['benefits'][$k] && !Coverage::offered($cov, $f)) throw new EngagementError('not_offered', 'Ši lygio nauda šiam verslui neprieinama: žr. „Ko reikia iš paslaugų teikėjo“.');
         Settings::set('engagement:tiers', $next);
         Settings::reset();
         self::refreshPrograms();
@@ -197,6 +216,20 @@ final class Runtime
         return $next;
     }
 
+    /** Tier-only rewards: catalogue reward id → tier key. Owner only. */
+    public static function rewardTiers(): array { $v = Settings::get('engagement:reward-tiers'); return is_array($v) ? $v : []; }
+    public static function setRewardTier(string $rewardId, ?string $tier, string $role): array
+    {
+        if ($role !== 'owner') throw new EngagementError('owner_only', 'Tik savininkas gali keisti, kuriems lygiams skirtas prizas.');
+        $keys = array_column(self::engine()->config(self::POINTS_PROGRAM)['ladder']['tiers'] ?? [], 'key');
+        if ($tier !== null && !in_array($tier, $keys, true)) throw new EngagementError('unknown_tier', 'Tokio lygio nėra.');
+        $map = self::rewardTiers();
+        if ($tier === null) unset($map[$rewardId]); else $map[$rewardId] = $tier;
+        Settings::set('engagement:reward-tiers', $map);
+        Settings::reset();
+        return $map;
+    }
+
     /** What this kit build can do (copied in by the kit builder from client-runtime-adapters/kit-capabilities.json). */
     public static function kitCapabilities(): array
     {
@@ -230,7 +263,8 @@ final class Runtime
             $ts = $l['tiers']; usort($ts, fn($a, $b) => $a['rank'] <=> $b['rank']);
             $back = ['spend_minor' => 'spend', 'visits' => 'visits', 'value_earned' => 'points'];
             $tiers = ['enabled' => true, 'basis' => $back[$l['basis']], 'windowDays' => $l['windowDays'], 'downgrade' => $l['downgrade'], 'periodMonths' => $l['periodMonths'],
-                'tiers' => array_map(fn($t) => ['name' => $t['name'], 'threshold' => $l['basis'] === 'spend_minor' ? $t['threshold'] / 100 : $t['threshold']], array_slice($ts, 0, Tiers::KIT_MAX_TIERS))];
+                'tiers' => array_map(fn($t) => ['name' => $t['name'], 'threshold' => $l['basis'] === 'spend_minor' ? $t['threshold'] / 100 : $t['threshold']] + (!empty($t['boostPct']) ? ['boostPct' => $t['boostPct']] : []) + (!empty($t['thankYou']) ? ['thankYou' => $t['thankYou']] : []), array_slice($ts, 0, Tiers::KIT_MAX_TIERS)),
+                'benefits' => ['boost' => !empty($l['benefits']['boost']), 'tierRewards' => !empty($l['benefits']['tierRewards']), 'thankYou' => !empty($l['benefits']['thankYou'])]];
         }
         $r = $p['referral'] ?? null;
         $referral = $r ? ['enabled' => true, 'referrerAward' => $r['referrerAward'], 'refereeAward' => $r['refereeAward'], 'minEuro' => $r['minAmountMinor'] / 100, 'lapseDays' => $r['lapseDays']] : null;

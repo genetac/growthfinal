@@ -460,6 +460,45 @@ ok('tiers and referrals: owner-only settings in euros; tier shown with what is m
   ok('activities by hand: staff find the member, preview and record a till sale; the same receipt or an online order cannot earn twice');
 }
 
+// ---- tier benefits and overrides (Phase 6) -----------------------------------------------------------------------------
+{
+  const tiersBefore = await rt.tierSettings();
+  const tl = [{ name: 'Sidabrinis', threshold: 20, boostPct: 10, thankYou: 10 }, { name: 'Auksinis', threshold: 100, boostPct: 25, thankYou: 50 }];
+  await assert.rejects(rt.saveTierSettings({ enabled: true, tiers: tl, benefits: { boost: true, tierRewards: false, thankYou: false } }, 'staff1', 'staff'), /savininkas/);
+  await rt.saveTierSettings({ enabled: true, basis: 'spend', downgrade: 'immediate', windowDays: null, tiers: tl, benefits: { boost: true, tierRewards: true, thankYou: true } }, 'owner', 'owner');
+  user('u51', 'tb@example.lt', 'Tadas');
+  await loyalty.enrolMember('u51', { consent: true, adultConfirmed: true });
+  const pts = async () => (await loyalty.memberView('u51')).profile!.points;
+  const p0 = await pts();
+  order('tb1', { userId: 'u51', customerName: 'Tadas', email: 'tb@example.lt', total: 25, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 4]) });
+  const a1 = (await loyalty.awardForOrder(await o('tb1')))!.points;
+  assert.equal((await loyalty.memberView('u51')).tier?.name, 'Sidabrinis');
+  assert.equal(await pts() - p0, a1 + 10, 'order points and the Silver thank-you');
+  order('tb2', { userId: 'u51', customerName: 'Tadas', email: 'tb@example.lt', total: 12.5, itemsJson: lines(['m-food', 'Hummus su duona', 6.25, 2]) });
+  const before2 = await pts();
+  const a2 = (await loyalty.awardForOrder(await o('tb2')))!.points;
+  const base2 = await (async () => { const { engine } = await runtime(); return engine.explainSource('orders', 'tb2').entries.filter((e) => e.kind === 'earn' && !/Tier/.test(e.note ?? '') && e.delta > 0).reduce((s, e) => s + e.delta, 0); })();
+  assert.ok(a2 > base2 - 1 && (await pts()) - before2 === a2, 'the boost is part of what the order earned');
+  const chef = await shim.reward.create({ data: { name: 'Šefo stalas', description: '', pointsCost: 5, active: true } });
+  await assert.rejects(rt.setRewardTier(chef.id, 'tier-2', 'staff'), /savininkas/);
+  await rt.setRewardTier(chef.id, 'tier-2', 'owner');
+  const locked = (await loyalty.memberView('u51')).rewards.find((r) => r.id === chef.id)!;
+  assert.deepEqual([locked.affordable, locked.lockedReason], [false, 'Nuo lygio „Auksinis“']);
+  await assert.rejects(loyalty.redeemReward('u51', chef.id), /aukštesnio lygio/);
+  const { engine, tiers } = await runtime();
+  const c = await loyalty.contactForUser('u51');
+  const acct = engine.accountsOfSubject(c.id).find((a) => a.programKey === 'points')!;
+  const req = tiers.requestOverride({ accountId: acct.id, tier: 'tier-2', until: new Date(Date.now() + 30 * 86_400_000).toISOString(), reason: 'Renginio vedėjas', by: 'staff1', now: new Date().toISOString() });
+  assert.equal(engine.decideRequest(req.approval.id, { by: 'staff1', approve: true, now: new Date().toISOString(), role: 'staff' }).ok, false);
+  assert.ok(engine.decideRequest(req.approval.id, { by: 'owner', approve: true, now: new Date().toISOString(), role: 'owner' }).ok);
+  assert.equal((await loyalty.memberView('u51')).tier?.name, 'Auksinis');
+  assert.match((await loyalty.redeemReward('u51', chef.id)).code, /^ALMA-/);
+  assert.ok(tiers.cancelOverride(req.override.id, 'owner', new Date().toISOString()));
+  assert.equal((await loyalty.memberView('u51')).tier?.name, 'Sidabrinis');
+  await rt.saveTierSettings(tiersBefore, 'owner', 'owner');
+  ok('tier benefits: three switches, owner only; thank-you on reaching a tier; boost on later orders; tier-only reward locked and refused; override with approval, ended early');
+}
+
 // ---- erasure and retention -------------------------------------------------------------------------------------------
 const erased = await eraseMember('u4', 'member:u4');
 assert.equal(erased.forfeited, 36);
