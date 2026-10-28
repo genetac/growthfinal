@@ -116,6 +116,7 @@ final class Vectors
                 self::check($problems, $checked, "tier-only reward $i", $got, $x['result']);
             }
         }
+        if (isset($p['simulate'])) foreach ($p['simulate'] as $i => $x) self::check($problems, $checked, "simulate $i", Simulate::activity($x['input']), $x['result']);
         if (isset($p['releases'])) foreach ($p['releases'] as $i => $x) self::check($problems, $checked, "referral release $i", Referrals::releaseCheck($x['flags'], $x['releasable'] === null ? [] : ['releasable' => $x['releasable']]), $x['result']);
         if (isset($p['coverage'])) foreach ($p['coverage']['cases'] as $i => $c) self::check($problems, $checked, "coverage case $i ({$c['input']['businessType']})", Coverage::forInput($c['input']), $c['result']);
         return $problems;

@@ -11,7 +11,8 @@
 //   - the newsletter switch is turned on and is still on after a reload (a consent record, read back from the API);
 //   - after a completed order the page shows the tier and its boost;
 //   - a second customer joins with the first one's code; after their first order the first customer sees the
-//     invitation as rewarded.
+//     invitation as rewarded;
+//   - the owner signs in and sees the launch checklist, the health view and the simulator on the review page.
 // It fails on any page error, any failed request other than the expected "not signed in" answers, or any check.
 import { execFileSync, spawn } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -110,14 +111,34 @@ try {
     if (problems.length) throw new Error('FAIL: ' + problems.join('\n'));
     checks.push(`${label}: no page errors and no failed requests`);
   }
-  // The shared review page is served by the PHP kit too (it asks the PHP API for an admin session).
-  const ctx = await browser.newContext();
-  const page = await ctx.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  const r = await page.goto(base + '/engagement-review.html');
-  check(r.status() === 200 && errors.length === 0, 'the engagement review page loads without page errors');
-  await ctx.close();
+  // The owner's review page on the PHP API: launch checklist, health and the simulator (Phase 10), phone and desktop.
+  const ownerPassword = 'local-owner-' + Math.random().toString(36).slice(2, 10);
+  php('owner', ownerPassword);
+  for (const [label, options] of [['phone', devices['Pixel 7']], ['desktop', { viewport: { width: 1280, height: 900 } }]]) {
+    const ctx = await browser.newContext({ ...options });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('response', (r) => { if (r.status() >= 500) errors.push(`${r.status()} ${r.url()}`); });
+    await page.goto(base + '/admin');
+    const login = await page.evaluate((pw) => fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw }) }).then((r) => r.status), ownerPassword);
+    check(login === 200, `${label}: the owner signs in`);
+    const r = await page.goto(base + '/engagement-review.html');
+    check(r.status() === 200, `${label}: the review page is served`);
+    await page.locator('#launch li').first().waitFor();
+    const launch = await page.locator('#launch').innerText();
+    check(launch.includes('Prizai už taškus') && launch.includes('Ko reikia iš paslaugų teikėjo'), `${label}: the launch checklist is shown`);
+    check((await page.locator('#health li').count()) === 6, `${label}: the health view has its six items`);
+    await page.locator('#sim-amount').fill('30');
+    await page.locator('#sim-excluded').fill('5,50');
+    await page.locator('#sim-go').click();
+    await page.locator('#sim-out').filter({ hasText: 'Points:' }).waitFor();
+    check((await page.locator('#sim-out').innerText()).startsWith('Points: 24'), `${label}: the simulator shows 24 points for €30 with €5.50 not earning`);
+    await page.screenshot({ path: join(shots, `${label}-4-owner-review.png`), fullPage: false });
+    await page.locator('#h-launch').screenshot({ path: join(shots, `${label}-5-launch-heading.png`) });
+    check(errors.length === 0, `${label}: no page errors or server errors on the review page (${errors.join('; ')})`);
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   server.kill();

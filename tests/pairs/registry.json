@@ -132,6 +132,22 @@
         }
       ],
       "receipt": "tests/completed/client-onboarding-20261028184720033.json"
+    },
+    {
+      "id": "owner-controls",
+      "purpose": "Owners of both kits get a launch checklist and health view (rewards, provider work, estimate, newsletters, approvals, things needing a person, refused program files, failed deliveries, last mail test, last backup), a sample transaction simulator that uses the store's own rules and records nothing, and an owner-only cost estimate that turns outstanding points into an estimated amount.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/owner-controls/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/owner-controls/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/owner-controls-20261028185749813.json"
     }
   ]
 }

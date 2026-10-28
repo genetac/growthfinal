@@ -541,6 +541,42 @@ ok('tiers and referrals: owner-only settings in euros; tier shown with what is m
   ok('referral release: released by another person and paid for an order made while blocked; self-referral never; unpaid ones cancelled with a reason');
 }
 
+// ---- owner controls (Phase 10): launch checklist, health, simulator, liability estimate --------------------------------
+{
+  const launch = await import('./src/lib/engagement-launch');
+  const item = (list: { key: string; ok: boolean; detail: string }[], key: string) => list.find((i) => i.key === key)!;
+  let c = await launch.launchChecklist();
+  assert.equal(item(c.items, 'rewards').ok, true, 'the kit has active rewards');
+  assert.equal(c.ready, true);
+  assert.match(item(c.health, 'backup').detail, /Neužregistruota/);
+  engine.attention('config_file_refused', 'file:engagement-config.json', { reason: 'signature does not match' }, new Date().toISOString());
+  c = await launch.launchChecklist();
+  assert.equal(item(c.health, 'imports').ok, false);
+  assert.match(item(c.health, 'imports').detail, /signature does not match/);
+  await rt.saveTierSettings({ enabled: true, basis: 'spend', benefits: { boost: true, tierRewards: false, thankYou: false }, tiers: [{ name: 'Sidabrinis', threshold: 20, boostPct: 10 }, { name: 'Auksinis', threshold: 100, boostPct: 50 }] }, 'owner', 'owner');
+  const entries = (engine.db.prepare('SELECT COUNT(*) AS n FROM eng_entries').get() as { n: number }).n;
+  let sim = await launch.simulate({ kind: 'purchase', amountEuro: '30', excludedEuro: '5.50', tier: '' });
+  // The program's own purchase rules decide the base (this contract's program earns more than 1 point per euro).
+  const { evaluate } = await import('./src/lib/engagement/packages/engagement-core/src/index');
+  const base = (eligible: number) => evaluate(engine.config(rt.POINTS_PROGRAM).rules, { id: 'x', kind: 'purchase', source: 'x', at: new Date().toISOString(), amountMinor: 3000, eligibleAmountMinor: eligible }).reduce((n, m) => n + m.amount, 0);
+  assert.ok(base(2450) > 0 && base(2450) < base(3000), 'the excluded part earns nothing');
+  assert.deepEqual([sim.points, sim.boost, sim.stamps], [base(2450), 0, 1], 'eligible part only');
+  sim = await launch.simulate({ kind: 'purchase', amountEuro: 30, excludedEuro: 5.5, tier: sim.tiers[1].key });
+  assert.equal(sim.boost, Math.floor(base(2450) * 50 / 100), 'top tier +50%');
+  sim = await launch.simulate({ kind: 'purchase', amountEuro: 12, excludedEuro: 12, tier: '' });
+  assert.ok(sim.points === 0 && sim.notes.join(' ').includes('alkoholis'));
+  await assert.rejects(launch.simulate({ kind: 'purchase', amountEuro: 5, excludedEuro: 6 }), /negali būti didesnė/);
+  assert.equal((engine.db.prepare('SELECT COUNT(*) AS n FROM eng_entries').get() as { n: number }).n, entries, 'the simulator recorded nothing');
+  await assert.rejects(launch.setOwnerEstimates({ costPerPointCents: 5 }, 'staff1', 'staff'), /savininkas/);
+  await assert.rejects(launch.setOwnerEstimates({ costPerPointCents: 2.5 }, 'owner', 'owner'), /sveiką centų/);
+  assert.equal((await launch.liabilityEstimate()).points.estimatedCostMinor, null);
+  await launch.setOwnerEstimates({ costPerPointCents: 5, costPerStampCents: '' }, 'owner', 'owner');
+  const l = await launch.liabilityEstimate();
+  assert.equal(l.points.estimatedCostMinor, l.points.outstanding * 5);
+  assert.equal(l.stamps.estimatedCostMinor, null);
+  ok('owner controls: launch checklist and health (refused file shown), simulator on the eligible part with the tier boost and nothing recorded, owner-only liability estimate');
+}
+
 // ---- erasure and retention -------------------------------------------------------------------------------------------
 const erased = await eraseMember('u4', 'member:u4');
 assert.equal(erased.forfeited, 36);

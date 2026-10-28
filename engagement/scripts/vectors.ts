@@ -9,7 +9,7 @@ import {
   coverageFor, coverageMatrix, COVERAGE_VERSION, releaseCheck, awardToTakeBack, refundedEligible,
   currentPeriodEnd, evaluateTier, validateLadder, effectiveTier, boostFor, thankYousFor, checkRedeem, fraudSignals, normEmail, normPhone, normCode, qualify, payoutKeys,
   CAMPAIGN_AUDIENCES, approveCampaign, b64url, batchSize, campaignAudience, emailHash, isSuppressed, unsubscribeKey, unsubscribeToken, validateCampaign,
-  MemoryStore, backfillContacts, blueprintFor, currentConsent, decide, evaluate, matchContact, mergeConsent, normalizeEmail, normalizePhone, segmentOf, requestApproval, requirementFor, retentionPlan, validateProgram, BUSINESS_TYPES,
+  simulateActivity, MemoryStore, backfillContacts, blueprintFor, currentConsent, decide, evaluate, matchContact, mergeConsent, normalizeEmail, normalizePhone, segmentOf, requestApproval, requirementFor, retentionPlan, validateProgram, BUSINESS_TYPES,
   type Activity, type ApprovalRole, type ApprovalSettings, type ApprovalSubject, type Command, type EarnRule, type ProgramPolicy,
 } from '../packages/engagement-core/src/index.ts';
 
@@ -229,6 +229,26 @@ function runTierBenefits() {
   };
 }
 
+function runSimulate() {
+  const boostOn = { basis: 'spend_minor' as const, windowDays: null, downgrade: 'immediate' as const, periodMonths: 12, benefits: { boost: true, tierRewards: false, thankYou: false },
+    tiers: [{ key: 's', name: 'S', rank: 1, threshold: 10, boostPct: 10 }, { key: 'g', name: 'G', rank: 2, threshold: 20, boostPct: 25 }] };
+  const boostOff = { ...boostOn, benefits: { boost: false, tierRewards: false, thankYou: false } };
+  const activities = [
+    { kind: 'purchase', eligibleAmountMinor: 0, amountMinor: 1500 }, { kind: 'purchase', eligibleAmountMinor: 1250, amountMinor: 3000 }, { kind: 'purchase', eligibleAmountMinor: 4999, amountMinor: 4999 },
+    { kind: 'booking', amountMinor: 6000 }, { kind: 'visit' }, { kind: 'job', amountMinor: 25000 }, { kind: 'membership', amountMinor: 3900 },
+  ].map((a, i) => ({ id: `sim-${i}`, source: 'simulator', at: '2026-06-01T12:00:00.000Z', ...a }));
+  const out: unknown[] = [];
+  for (const type of ['restaurant', 'beauty', 'fitness', 'services', 'nonprofit'] as const) {
+    const progs = blueprintFor(type).programs;
+    const pts = progs.find((p) => p.key === 'points'), st = progs.find((p) => p.key === 'stamps');
+    for (const ladder of [null, boostOn, boostOff]) for (const tier of [null, 's', 'g', 'x']) for (const activity of activities) {
+      const input = { points: pts ? { rules: pts.rules, ladder } : null, stamps: st ? { rules: st.rules } : null, activity, tier };
+      out.push({ input, result: simulateActivity(input as never) });
+    }
+  }
+  return out;
+}
+
 function runRefunds() {
   const shares = [[3000, 1250, 0], [3000, 1250, 1000], [3000, 1250, 1500], [3000, 1250, 2999], [3000, 1250, 3000], [3000, 1250, 9000], [0, 0, 500], [1000, 0, 500], [999, 999, 333]];
   return shares.flatMap(([totalMinor, eligibleMinor, refundedMinor]) => [0, 1, 7, 12, 1000].flatMap((award) => [0, 3].map((already) => {
@@ -310,7 +330,7 @@ const file = new URL('../vectors/ledger-v1.json', import.meta.url);
 const policyFile = new URL('../vectors/policy-v1.json', import.meta.url);
 const mode = process.argv[2] ?? 'check';
 const now = JSON.stringify({ version: 1, scenarios: run() }, null, 2) + '\n';
-const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals(), coverage: runCoverage(), refunds: runRefunds(), tierBenefits: runTierBenefits(), releases: [[], ['self_referral'], ['already_referred'], ['same_email'], ['same_phone'], ['same_email', 'existing_customer'], ['same_household'], ['weird']].flatMap((flags) => [undefined, [], ['same_email'], ['same_email', 'same_phone', 'existing_customer', 'same_household', 'weird']].map((releasable) => ({ flags, releasable: releasable ?? null, result: releaseCheck(flags, { releasable }) }))) }, null, 2) + '\n';
+const policyNow = JSON.stringify({ ...runPolicy(), campaigns: await runCampaigns(), tiersReferrals: runTiersReferrals(), coverage: runCoverage(), refunds: runRefunds(), tierBenefits: runTierBenefits(), simulate: runSimulate(), releases: [[], ['self_referral'], ['already_referred'], ['same_email'], ['same_phone'], ['same_email', 'existing_customer'], ['same_household'], ['weird']].flatMap((flags) => [undefined, [], ['same_email'], ['same_email', 'same_phone', 'existing_customer', 'same_household', 'weird']].map((releasable) => ({ flags, releasable: releasable ?? null, result: releaseCheck(flags, { releasable }) }))) }, null, 2) + '\n';
 if (mode === 'write') { writeFileSync(file, now); writeFileSync(policyFile, policyNow); console.log('vectors written'); }
 else if (readFileSync(file, 'utf8') !== now) { console.error('engine output differs from vectors/ledger-v1.json'); process.exit(1); }
 else if (readFileSync(policyFile, 'utf8') !== policyNow) { console.error('engine output differs from vectors/policy-v1.json'); process.exit(1); }

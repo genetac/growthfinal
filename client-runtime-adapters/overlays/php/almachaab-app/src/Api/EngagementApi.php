@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Alma\Api;
 
-use Alma\Engagement\{EngagementError, Runtime, Units};
+use Alma\Engagement\{EngagementError, Launch, Runtime, Units};
 use Alma\{Auth, Db, Http, HttpError, Loyalty, MailServices, MarketingEmail};
 
 /**
@@ -14,6 +14,7 @@ use Alma\{Auth, Db, Http, HttpError, Loyalty, MailServices, MarketingEmail};
  *                           · tier-settings · referral-settings (owner: tiers by spend, visits or points; referral awards for both sides)
  *                           · mail-service-save · mail-service-test (owner: provider, login, password/API key, test message)
  *                           · consent-record (staff record a customer's yes/no to newsletters) · suppress-address
+ *                           · simulate (what an activity would earn, nothing recorded) · owner-estimates (owner: cost of one point/stamp)
  *                           · marketing-settings (owner) · campaign-create · campaign-dry-run · campaign-approve · campaign-send · campaign-cancel
  *                           · stamp-reward-name · reward-wording (owner or staff rename rewards; alcohol, tobacco, cash and draws are refused)
  * Everything is recorded with who did it. Nobody approves their own request.
@@ -30,7 +31,7 @@ final class EngagementApi
         Http::ok([
             'termsVersion' => Runtime::TERMS_VERSION, 'programs' => $programs, 'boot' => Runtime::bootReport(),
             'attention' => $engine->openAttention(), 'approvals' => $engine->pendingApprovals(), 'vouchers' => $engine->openRedemptions(), 'review' => $contacts->reviewList(),
-            'liability' => ['points' => $engine->liabilityReport(Runtime::POINTS_PROGRAM, $now), 'stamps' => $engine->liabilityReport(Runtime::STAMPS_PROGRAM, $now)],
+            'liability' => Launch::liability($now), 'estimates' => Launch::ownerEstimates(), 'launch' => Launch::checklist(),
             'restricted' => Runtime::restrictedSettings(), 'contacts' => count($contacts->list()),
             'config' => $imp ? ['source' => 'imported', 'version' => $imp['source']['version'], 'businessType' => $imp['businessType'], 'payloadSha256' => $imp['payloadSha256'], 'importedAt' => $imp['importedAt'], 'importedBy' => $imp['importedBy']] : ['source' => 'settings'],
             'verificationKeyConfigured' => Runtime::publicKey() !== '',
@@ -136,6 +137,10 @@ final class EngagementApi
                     if (!preg_match('/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/', $email)) $bad('Įveskite tikrą el. pašto adresą.');
                     Runtime::campaigns()->suppress($email, mb_substr(self::str($b, 'reason') ?: 'staff', 0, 40), 'staff:' . $actor, $now);
                     Http::ok(['ok' => true]);
+                case 'simulate':
+                    Http::ok(['ok' => true, 'simulation' => Launch::simulate(is_array($b['value'] ?? null) ? $b['value'] : [])]);
+                case 'owner-estimates':
+                    Http::ok(['ok' => true, 'estimates' => Launch::setOwnerEstimates(is_array($b['value'] ?? null) ? $b['value'] : [], $actor, $role)]);
                 case 'marketing-settings':
                     $v = is_array($b['value'] ?? null) ? $b['value'] : [];
                     Http::ok(['ok' => true, 'settings' => MarketingEmail::setSettings($v, $actor, $role)]);

@@ -5,6 +5,7 @@
  *
  *   php php-member-page-prep.php <kit> setup            fresh sample database, loyalty on, two tiers with a boost, referrals on
  *   php php-member-page-prep.php <kit> order <email> <euros>   a paid, completed order for that customer, with its points
+ *   php php-member-page-prep.php <kit> owner <password>   sets a local owner password for the review page check
  */
 declare(strict_types=1);
 
@@ -46,4 +47,12 @@ if (($argv[2] ?? '') === 'order') {
     echo json_encode(['ok' => true, 'order' => $id, 'award' => $r]), "\n";
     exit(0);
 }
-exit("usage: php php-member-page-prep.php <kit> setup | order <email> <euros>\n");
+if (($argv[2] ?? '') === 'owner') {
+    $pw = (string) ($argv[3] ?? '');
+    if (strlen($pw) < 12) exit("owner password: at least 12 characters\n");
+    $admin = Settings::get('admin');
+    Settings::set('admin', array_merge(is_array($admin) ? $admin : [], ['passwordHash' => \Alma\Password::hash($pw)]));
+    echo json_encode(['ok' => true]), "\n";
+    exit(0);
+}
+exit("usage: php php-member-page-prep.php <kit> setup | order <email> <euros> | owner <password>\n");

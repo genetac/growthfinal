@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "owner-controls",
+  "status": "completed",
+  "completedAt": "2026-10-28T18:57:49.813Z",
+  "sourceBaseCommit": "15d58ec46c0e5077ce7856867ceae749288f9e8b",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/owner-controls/behavior.test.mjs tests/pairs/owner-controls/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "94a842e87878b1cd93681d08d203fc817abc8e89f3013549887ce1216b04ba3f",
+  "testFiles": [
+    {
+      "path": "tests/pairs/owner-controls/behavior.test.mjs",
+      "sha256": "f5e7d6a750c5d7db838c5725a8e4a105aff4e8da97ef1e57381c9df5f2ff06fd"
+    },
+    {
+      "path": "tests/pairs/owner-controls/boundaries.test.mjs",
+      "sha256": "84b9e2dddec104ae6e973b7364e04bf1ab13775d64dbc16fb7b1d0ebd17e1833"
+    }
+  ]
+}

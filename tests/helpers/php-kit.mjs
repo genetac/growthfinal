@@ -26,7 +26,7 @@ export function buildPhpKit() {
   cpSync(join(root, 'client-runtime-adapters/overlays/php'), dir, { recursive: true });
   const e = run('python3', [join(root, 'scripts/upgrade-client-kits.py'), '--emit-php-engine', dir]);
   if (e.status !== 0) throw new Error('could not copy the engine files from engagement/: ' + e.stderr);
-  for (const f of ['php-engagement.php', 'php-marketing.php', 'php-tiers-referrals.php', 'php-coverage.php', 'php-ledger.php', 'php-manual.php', 'php-tier-benefits.php', 'php-referral-release.php', 'php-mail-readiness.php']) copyFileSync(join(root, 'tests/client-runtime', f), join(dir, f));
+  for (const f of ['php-engagement.php', 'php-marketing.php', 'php-tiers-referrals.php', 'php-coverage.php', 'php-ledger.php', 'php-manual.php', 'php-tier-benefits.php', 'php-referral-release.php', 'php-mail-readiness.php', 'php-launch.php']) copyFileSync(join(root, 'tests/client-runtime', f), join(dir, f));
   return dir;
 }
 
