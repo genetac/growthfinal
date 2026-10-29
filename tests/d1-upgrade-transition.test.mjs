@@ -81,7 +81,7 @@ test("baseline plan over a bootstrap-built database: no blocker post-F-04, every
   // F-03 measured 34 marked / 20 applied across 0000-0053; with 0056-0066 now
   // reachable the plan extends: 0062/0063 are fully redundant in the fixture
   // (drift-recorded), the remaining 9 files carry new work.
-  assert.equal(plan.markedCount, 41); // +1 each: 0077 engagement_blueprints and 0078 market_observations are already part of the runtime schema the fixture is built from
+  assert.equal(plan.markedCount, 45); // +1 each: 0077 engagement_blueprints and 0078 market_observations are already part of the runtime schema the fixture is built from
   assert.equal(plan.appliedNewCount, 36);
   assert.equal(plan.decisions.filter((d) => d.status === "blocked" || d.status === "unreachable").length, 0);
 
@@ -176,7 +176,7 @@ test("after full-set marking, the real chain completes end-to-end (0056/0060 inc
   assert.equal(sentinel.entity_json, '{"kind":"sentinel"}', "existing records must survive the whole upgrade");
   // The upgrade preserves the old schema and adds the research workflow and five integrity tables.
   const tableCount = db.prepare("SELECT COUNT(*) AS count FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name != 'd1_migrations'").get().count;
-  assert.equal(tableCount, 202, "the upgrade must reach the full schema including the recovery outbox, three delivery operations tables, the engagement blueprints table and the two scan-archive tables");
+  assert.equal(tableCount, 212, "the upgrade must reach the full schema including the recovery outbox, three delivery operations tables, the engagement blueprints table and the two scan-archive tables");
   const triggers = db.prepare("SELECT name FROM sqlite_master WHERE type='trigger' ORDER BY name").all().map((r) => r.name);
   assert.deepEqual(triggers, ["canonical_scan_delete","canonical_scan_insert","canonical_scan_update","rc36_ledger_no_delete", "rc36_ledger_no_update"]);
   const views = db.prepare("SELECT name FROM sqlite_master WHERE type='view' ORDER BY name").all().map((r) => r.name);

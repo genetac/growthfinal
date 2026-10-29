@@ -283,3 +283,54 @@ export async function priorKnowledge(workspaceId: string, businessId: string, no
     boundary: "Market observations are shared within this workspace. Another business's private data is never shown. Dates show how old each observation is; a stale one is history, not a current fact.",
   };
 }
+
+// ---- any provider: reuse a fresh archived answer or call and archive ---------------------------------------------
+
+export interface ArchivedAnswer<T> { raw: T; costUsd: number; observation: { id: string; capturedAt: string; reused: boolean } | null }
+
+/**
+ * The archive step for adapters other than the DataForSEO orchestrator. `call` runs only when no fresh market answer to
+ * the same request exists (or the run forces fresh answers). A failure to archive never loses a paid answer.
+ */
+export async function archivedRequest<T>(archive: ObservationArchive | undefined, req: ObservationRequest, call: () => Promise<{ raw: T; rows: unknown[]; itemCount: number; costUsd: number; taskId?: string }>): Promise<ArchivedAnswer<T>> {
+  const hash = archive ? await requestHash(req) : "";
+  const now = new Date().toISOString();
+  if (archive && req.scope === "market") {
+    const hit = await archive.reusable(hash, now).catch(() => null);
+    if (hit) {
+      await archive.reused(hit.observation, now).catch(() => undefined);
+      return { raw: hit.raw as T, costUsd: 0, observation: { id: hit.observation.id, capturedAt: hit.observation.capturedAt, reused: true } };
+    }
+  }
+  const answer = await call();
+  if (!archive) return { raw: answer.raw, costUsd: answer.costUsd, observation: null };
+  try {
+    const o = await archive.record(req, { hash, raw: answer.raw, rows: answer.rows.slice(0, 500), itemCount: answer.itemCount, costUsd: answer.costUsd, taskId: answer.taskId ?? "", capturedAt: now });
+    return { raw: answer.raw, costUsd: answer.costUsd, observation: { id: o.id, capturedAt: o.capturedAt, reused: false } };
+  } catch {
+    return { raw: answer.raw, costUsd: answer.costUsd, observation: null };
+  }
+}
+
+/**
+ * Derived, per-subject index rows (for example one row per keyword from a batch answer), so later runs find each item by
+ * itself. They carry no raw answer: history and lookup only, never reused as a provider answer.
+ */
+export async function storeDerived(workspaceId: string, businessId: string | null, parent: { id: string }, items: Array<{ req: ObservationRequest; rows: unknown[]; itemCount: number; capturedAt: string }>) {
+  const out: StoredObservation[] = [];
+  for (const it of items) out.push(await storeObservation(workspaceId, businessId, it.req, { hash: await requestHash(it.req), raw: null, rows: it.rows, itemCount: it.itemCount, costUsd: 0, taskId: "", capturedAt: it.capturedAt, source: `derived:${parent.id}` }));
+  return out;
+}
+
+/** Fresh derived rows for these subjects (newest per subject), e.g. keyword metrics already bought for this market. */
+export async function freshDerived(workspaceId: string, capability: string, subjectKind: SubjectKind, keys: string[], locationCode: string, language: string, now: string) {
+  const norm = [...new Set(keys.map((k) => subjectKey(subjectKind, k)).filter(Boolean))];
+  const found = new Map<string, StoredObservation>();
+  for (let i = 0; i < norm.length; i += 80) {
+    const chunk = norm.slice(i, i + 80);
+    const rows = (await sql(`SELECT * FROM market_observations WHERE workspace_id=? AND scope='market' AND capability=? AND subject_kind=? AND location_code=? AND language=? AND fresh_until>? AND subject_key IN (${chunk.map(() => "?").join(",")}) ORDER BY captured_at DESC`,
+      workspaceId, capability, subjectKind, locationCode, language, now, ...chunk).all<Row>()).results.map(toObservation);
+    for (const o of rows) if (!found.has(o.subjectKey)) found.set(o.subjectKey, o);
+  }
+  return found;
+}

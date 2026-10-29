@@ -121,8 +121,8 @@ Learning stays explainable and reversible because nothing overwrites the past.
 | Google Search Console | Real clicks, impressions and positions for the client's own site | Outcomes, the learning loop | Free; needs the client's OAuth consent | Exists (sync) |
 | Google Business Profile | Reviews, posts, profile state | Local actions, outcomes | Free; needs the client's access | Exists |
 | PageSpeed Insights / CrUX | Speed and Core Web Vitals | Website score | Free key, quotas | Exists |
-| Google Places API (New) | Business details, categories, rating counts for the client and nearby competitors | Local competitor set, category facts | Pay per request | Not connected (only search links); recommended |
-| Scrapling (browser) | Pages without an API: ordering platforms (Wolt, Bolt Food), social pages, menus | Channel evidence | Own hosting; respect site terms | Exists as a local service; marketplace adapters to add one at a time |
+| Google Places API (New) | Business details, categories, rating counts for the client and nearby competitors | Local competitor set, category facts | Pay per request | Default discovery source when a key is configured; answers archived (phase C) |
+| Scrapling (browser) | Pages without an API: ordering platforms (Wolt, Bolt Food), social pages, menus | Channel evidence | Own hosting; respect site terms | Exists as a local service; marketplace listing adapter added (off until a host is allow-listed) |
 | SerpApi / ValueSERP | Second SERP opinion, other engines | Disagreement checks | Pay per request | Exists as alternatives |
 | Ahrefs / Semrush | Second difficulty and backlink opinion | Later, when cost is justified | Subscription | Not connected (later) |
 | AI models | Clustering, briefs, QA checks — always on stored evidence, never as a source of facts | Clusters, briefs | Per token | Exists (providers configured per workspace) |
@@ -140,11 +140,11 @@ Before any feature is promised to a client, check each provider against the actu
 |---|---|---|
 | A. Archive — **done 29 Oct (on recorded responses)** | `market_observations` table and R2 raw storage; adapters write observations; reuse before paying; spend ledger per provider and run; backfill from existing scans | A run on recorded provider responses stores observations; a second run with the same request reuses them at zero cost; backfill turns every stored scan dataset into observations without changing the scans; private rows never show for another business |
 | B. Prior knowledge — **done 29 Oct (API and panel; panel not opened in a browser)** | `/admin` panel for a new or existing business: earlier SERPs, keywords, competitors, decisions and outcomes, with dates and freshness | A second business in the same city and category sees the first one's market observations, never its private data |
-| C. Keyword discovery | Labs Keyword Overview and Ideas adapters for seed phrases; missing data kept as unknown | Seeds produce sourced keyword observations with cost; no-data keywords are unknown, not zero |
-| D. Decisions | `growth_decisions`, versioned scoring with input snapshots, confidence and risk, state machine, approval per version, execution receipt | An operator creates a decision from a saved business revision, sees its evidence and score breakdown, approves or rejects it, and reopens it later unchanged; an edit after approval returns it to review |
-| E. Clusters and briefs | Explainable clusters; structured brief; QA checks | A reviewer sees why each opportunity was proposed, what is missing, and how a changed assumption changes the score |
-| F. Outcomes and calibration | Measurement periods from Search Console and the archive; calibration report per scoring version; new scoring versions only by approval | A completed decision gets an outcome record; the report compares predicted with observed; changing weights creates a new version and leaves old decisions explainable |
-| G. Backlink outreach, Places, marketplaces | Link-gap prospects with reasons, outreach drafts needing approval; Google Places adapter; marketplace adapters via Scrapling | Every prospect has a reason; every message needs approval; each adapter writes observations like the others |
+| C. Keyword discovery — **done 29 Oct (recorded answers)** | Labs Keyword Overview and Ideas adapters for seed phrases; missing data kept as unknown | Seeds produce sourced keyword observations with cost; no-data keywords are unknown, not zero |
+| D. Decisions — **done 29 Oct** | `growth_decisions`, versioned scoring with input snapshots, confidence and risk, state machine, approval per version, execution receipt | An operator creates a decision from a saved business revision, sees its evidence and score breakdown, approves or rejects it, and reopens it later unchanged; an edit after approval returns it to review |
+| E. Clusters and briefs — **done 29 Oct** | Explainable clusters; structured brief; QA checks | A reviewer sees why each opportunity was proposed, what is missing, and how a changed assumption changes the score |
+| F. Outcomes and calibration — **done 29 Oct (recorded data; panel not opened in a browser)** | Measurement periods from Search Console and the archive; calibration report per scoring version; new scoring versions only by approval | A completed decision gets an outcome record; the report compares predicted with observed; changing weights creates a new version and leaves old decisions explainable |
+| G. Backlink outreach, Places, marketplaces — **done 29 Oct (recorded answers; panels not opened in a browser)** | Link-gap prospects with reasons, outreach drafts needing approval; Google Places adapter; marketplace adapters via Scrapling | Every prospect has a reason; every message needs approval; each adapter writes observations like the others |
 
 Every phase ships with tests on recorded provider responses. No live provider calls run from this workspace: they cost money and there are no credentials here. The owner runs the first live call with a budget cap.
 
@@ -157,6 +157,86 @@ Every phase ships with tests on recorded provider responses. No live provider ca
 - Not yet archived: SerpApi and ValueSERP answers (DataForSEO is the default SERP provider), Search Console and Business Profile syncs (they will be written as `private`).
 - Tested on recorded DataForSEO answers with real SQL (D1 stand-in) and an in-memory R2; no live provider call was made.
 
+### Phase C as built (29 October 2026)
+
+- `lib/keyword-discovery.ts`, `POST /api/keyword-discovery` (operate), "Find keywords" in the Scan archive panel.
+  - Overview: up to 700 phrases; ideas: up to 200 seeds and 1,000 ideas.
+  - Country market from the business (Lithuania → "Lithuania" / `lt`). Labs coverage for a market must be confirmed on the account.
+- **Archive first, per phrase.**
+  - Overview requests only phrases without fresh metrics (30 days) for that market.
+  - Every phrase gets its own index row (`keyword-metrics`), including phrases without data: they are recorded as unknown, never zero, and not bought again while fresh.
+  - Ideas answers are reused whole.
+- Ad competition (paid search) and organic keyword difficulty (provider scale) are separate fields.
+- Budget cap; nothing is requested below the per-request reserve or without credentials (known phrases are still shown).
+- **Google Places is the default discovery source (G4)** when configured.
+  - `GROWTH_OS_DISCOVERY_SOURCE=browser` puts the browser collector (search links) first; reading the open Maps view always uses the browser.
+  - Places answers are archived (market, 30 days) and a fresh answer to the same search is reused instead of paid.
+  - Places reports no price per call; its cost is set on the Google account.
+
+### Phase D as built (29 October 2026)
+
+- Migration `0079_growth_decisions`: decisions, content versions, scores, events (append-only), execution receipts.
+- `lib/decision-scoring.ts`: `growth-score-v1` weights.
+  - Unknown inputs are never zero: the score covers the known weight and shows `coverage`, marked provisional.
+  - Confidence comes from coverage, evidence age (older than 60 days), provider disagreement and margin assumptions.
+  - Risk (clear / review required / blocked) is kept separate, and a high score never cancels it.
+  - "What if" shows how a changed assumption moves the score.
+- `lib/growth-decisions.ts`:
+  - Scores come from the archive: latest keyword metrics for the phrases, and the business's own position from archived SERPs. The input snapshot and observation ids are kept with each score.
+  - State machine as in section 3.
+  - Approval requires the approve permission, the exact current version, a reason, a permitted action and no blocking risk. The approver may be the version's author (single-operator agencies); that is recorded.
+  - A material edit after review or approval creates a new version, returns the decision to review and drops the old approval.
+  - Execution is idempotent per key, rechecks the approval and runs the approved action. Completion needs a URL or external reference.
+- `GET/POST /api/growth-decisions` and the "Opportunity Inbox" panel under the business view.
+
+### Phase E as built (29 October 2026)
+
+- Migration `0080_clusters_briefs`: cluster sets and decision briefs, both kept (never overwritten).
+- `lib/keyword-clusters.ts` (`clusters-v1`): deterministic grouping of the market's archived phrases.
+  - Lithuanian letters are folded, stop words dropped, and words cut to five letters. City names are matched on their first four letters, so "Kėdainiai", "Kėdainiuose" and "Kaune" are removed as places.
+  - Groups sharing at least half their head words and the same intent are merged.
+  - Each cluster states why its phrases belong together. It is flagged when intents are mixed, when it is very broad, when demand is unknown, or when it names only the place.
+  - Operator edits (move, rename, merge, exclude) need a reason and create a new set derived from the previous one.
+- `lib/decision-briefs.ts`: a structured brief per action type (page, listing, content, design, outreach). It carries:
+  - the primary and secondary phrases, intent and language;
+  - the structure guidance;
+  - evidence (archive observations with dates) and competitors seen;
+  - assumptions and claims to verify (prices, hours, area, availability, and any superlative or "free" claim);
+  - limitations.
+- **Brief versions.** Generating or editing a brief creates a new decision version carrying the brief version, so approval covers one exact brief and a brief made during review sends the decision back. The previous score is carried to the new version as a new row naming its source.
+- **QA** checks evidence, freshness, risk, the offer conflict, focus, duplicates against open decisions and claims. It reports pass, needs revision or blocked, and never approves.
+- **Handoff.** `GET /api/growth-decisions?handoff=…` gives markdown for implementation, only for an approved version with its brief.
+- `/api/keyword-clusters` and the clusters, brief, what-if and handoff parts of the Opportunity Inbox.
+
+### Phase F as built (29 October 2026)
+
+- Migration `0081_outcomes_calibration`: `decision_outcomes` (append-only) and `scoring_versions` (workspace versions: proposed, active, retired or rejected).
+- `lib/decision-outcomes.ts`:
+  - **Measurement window.** `startMeasurement` moves a completed decision to measuring with a baseline period before the finished execution and an equally long period after it, after a wait (default 56 days each, 14 days wait). A decision moved to measuring by a plain transition gets the default window.
+  - **Outcome.** `recordOutcome` reads only stored data: Search Console measurements already synced (whole-site totals and the top queries kept with each sync) and archived result pages for the decision's phrases. It calls no provider. The verdict (improved, no change, worse, insufficient data, too early) comes from phrase clicks first, then phrase position, then the archived position, then whole-site clicks, and states its basis. Every outcome says it is observed, not attributed, and keeps the score and scoring version it was predicted with.
+  - **Calibration report** per scoring version: improvement rate overall, by score band (70+, 40–69, below 40), action type, confidence, category and city, and per component (average value among improved vs not improved). Groups below 5 conclusive outcomes are shown as not enough.
+  - **Scoring versions.** A proposal is either suggested from the report (each weight moves at most 5 points, total 100; refused below 5 outcomes) or given explicitly, always with a note. It does nothing until approved with a reason by someone with the approve permission. The previous workspace version is then retired, and the built-in version stays for other workspaces. New scores use the active version. Earlier scores keep their version, weights and inputs.
+- `/api/decision-outcomes` and the outcome and calibration parts of the Opportunity Inbox.
+- **Not done:** Search Console only keeps the top 10 queries per sync in the measurement metadata, so phrases outside them are not counted (the outcome says so). Business results the client gives (orders, calls) are not part of the outcome yet. Outcomes are not yet fed to the cross-workspace `outcome_learning_records`.
+
+### Phase G as built (29 October 2026)
+
+- **Link-gap prospects** (`lib/link-prospects.ts`, migration `0082_link_prospects_outreach`, `/api/link-prospects`).
+  - Read from the latest archived backlink intersection for the business's domain (capability `link-gap`). Nothing is fetched.
+  - Each prospect states why it is there: which compared competitors it links to, how many links, provider rank and the scan date.
+  - Flags: large platforms, low provider rank, only one competitor, foreign country domain.
+  - Skipped: the business itself, the compared competitors, and domains already linking to the business (latest archived referring domains).
+  - The operator shortlists or rejects (rejecting needs a reason). Reading the archive again refreshes only undecided prospects.
+- **Outreach** reuses the existing authority pipeline instead of a second one. A shortlisted prospect is handed over as an unqualified authority target, with its reason as the evidence note. Qualification, the outreach draft, approval and the manual "sent" record happen there. Growth OS sends nothing.
+- **Google Places** was connected in phase C (default discovery source, archived answers).
+- **Marketplace listings.**
+  - The Scrapling service has a new `POST /v1/marketplace/listing` (`scrapling-service/marketplace.py`). It reads one public listing page and extracts only what the page publishes as structured data. It is off until a host is listed in `SCRAPLING_MARKETPLACE_HOSTS`, and it honours robots.txt.
+  - The answer is posted to `/api/marketplace-observations`. It is stored as a market observation (provider `scrapling`, cost 0, one per URL per day), so repeated captures show change over time.
+- **Not done:**
+  - The Scout extension does not yet call the listing endpoint itself; the operator pastes the service answer.
+  - No platform's terms have been checked here. The owner allow-lists a host after checking.
+  - Ordering platforms that render without structured data return only the page title.
+
 ## 7. Decisions (answered by the owner, 29 October 2026)
 
 | # | Decision |
@@ -166,3 +246,21 @@ Every phase ships with tests on recorded provider responses. No live provider ca
 | G3 | Build order: archive first (A → B → C → D → E → F → G). |
 | G4 | Google Places API is the default source for local business facts, with search links still selectable. Once the archive holds fresh enough data for an area, Places becomes *recommended*, not required: the archive is checked first, and a Places call is offered only when it adds something. |
 | G5 | GitHub Actions is not available (no billing; D9). Each phase is verified with the local routine. |
+
+## 8. Handover (29 October 2026)
+
+All seven phases are built and tested on recorded answers. Before relying on them with the first client:
+
+1. **Live provider check.** Run one DataForSEO SERP, one Labs keyword request and one backlink intersection with a budget cap, and confirm that the archive stores them and a repeat reuses them. Do the same for Google Places once a key is set. Nothing here has made a live call.
+2. **Search Console.** Connect the client's property and run the sync at least once before a decision is completed, so that outcomes have a baseline.
+3. **Marketplaces.** Read each platform's terms before adding its host to `SCRAPLING_MARKETPLACE_HOSTS`.
+4. **Scoring.** `growth-score-v1` weights are a starting proposal. Propose a new version only after at least 5 conclusive outcomes, and approve it with a reason.
+5. **Open the panels.** Open the Opportunity Inbox, Calibration, Link prospects and Marketplace listings once in a browser. They have not been opened in one here.
+
+Known gaps:
+
+- Outcomes compare only the top 10 Search Console queries kept per sync.
+- Business results the client gives (orders, calls) are not part of outcomes.
+- Outcomes are not fed to the cross-workspace learning records.
+- The Scout extension does not call the listing endpoint itself.
+

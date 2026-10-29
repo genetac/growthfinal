@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "clusters-briefs",
+  "status": "completed",
+  "completedAt": "2026-10-29T00:05:53.973Z",
+  "sourceBaseCommit": "291462237ebe4dc94c107b6556adacd4d2220b74",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/clusters-briefs/behavior.test.mjs tests/pairs/clusters-briefs/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "1294223050216e1d53e7e5ffe4b387ff3b4bafb4f1709a9cab85d49e5fd50ac4",
+  "testFiles": [
+    {
+      "path": "tests/pairs/clusters-briefs/behavior.test.mjs",
+      "sha256": "5b951f6aedb53f5fa4d87a1fce088c35720e0a7907ca9dbc8236f909a23790d2"
+    },
+    {
+      "path": "tests/pairs/clusters-briefs/boundaries.test.mjs",
+      "sha256": "c160efdcb4a0df06a5da6f5d957140285dc1ea9787e4885f639ba8230a5b1e46"
+    }
+  ]
+}

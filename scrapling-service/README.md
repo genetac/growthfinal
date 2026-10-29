@@ -59,6 +59,7 @@ The integration deliberately does not crawl Google or Maps through Scrapling.
 ```bash
 python3 scrapling-service/tests/test_security_f06.py   # 63 behavioral tests
 node --test tests/scrapling-security-f06.test.mjs      # runs the suite + client tests
+python3 scrapling-service/tests/test_marketplace.py    # marketplace listing adapter (7 tests)
 ```
 
 The suite exercises the real request-to-network decision path with a stub
@@ -80,12 +81,14 @@ origin and injected DNS; no external network access is needed.
 | `SCRAPLING_QUEUE_WAIT_SECONDS` | `2` | Bounded queueing window before HTTP 429 (ceiling 30). |
 | `SCRAPLING_DELAY` | `0.35` | Politeness delay between page fetches. |
 | `SCRAPLING_USER_AGENT` | `GrowthOS-Scout-PublicResearch/1.0` | Outbound user agent. |
+| `SCRAPLING_MARKETPLACE_HOSTS` | unset (off) | Comma-separated marketplace hosts the listing adapter may read (e.g. `wolt.com,food.bolt.eu`). Add a host only after checking that platform's terms. |
 
 ## Endpoint contract (documented behavior preserved)
 
 - `POST /v1/crawl/business` `{url, businessName?, address?, phone?, mode?, maxPages?, useStealth?, includeMarkdown?}`
 - `POST /v1/crawl/competitors` `{urls[<=8], mode?, maxPages?, useStealth?}`
 - `POST /v1/analyze/language` `{urls[<=8], maxPages?, useStealth?}`
+- `POST /v1/marketplace/listing` `{url}` — one public listing page from an allow-listed marketplace host; robots.txt honoured; no login, pagination or browser. Returns `{status: "observed", platform, finalUrl, listing, capturedAt}` with what the page publishes as schema.org JSON-LD and Open Graph (name, cuisine, price range, rating and count, address, menu items with prices); unknown fields stay `null`. Otherwise `not_enabled`, `blocked` or `failed`. Post the answer to Growth OS `POST /api/marketplace-observations` to archive it.
 - `GET /health` — public, minimal.
 
 Unknown fields, wrong types, oversized bodies/URLs, and prohibited

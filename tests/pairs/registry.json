@@ -212,6 +212,86 @@
         }
       ],
       "receipt": "tests/completed/scan-archive-20261028233121264.json"
+    },
+    {
+      "id": "keyword-discovery",
+      "purpose": "Seed phrases get DataForSEO Labs metrics (overview) or related ideas, archive first: phrases with fresh metrics for the market are not bought again, phrases without data stay unknown, ad competition and organic difficulty stay separate, every phrase gets its own index row; Google Places is the default discovery source with its answers archived and reused, and the browser collector can be preferred.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/keyword-discovery/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/keyword-discovery/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/keyword-discovery-20261028235010847.json"
+    },
+    {
+      "id": "growth-decisions",
+      "purpose": "A Growth Decision is created for a business, scored from the scan archive with a versioned, explainable score (unknown inputs stay unknown, provisional with coverage, separate confidence and risk), reviewed and approved for one exact version with a reason and permitted action; a material change makes a new version and returns it to review; execution is idempotent and rechecks approval; history is append-only.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/growth-decisions/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/growth-decisions/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/growth-decisions-20261028235808008.json"
+    },
+    {
+      "id": "clusters-briefs",
+      "purpose": "Keyword phrases are clustered deterministically by head words and intent (Lithuanian forms meet, the city is not a topic), with flags and a stated reason, and operator edits kept as new sets; a brief built from a decision carries its evidence, competitors, claims to verify and limitations, QA flags missing evidence, duplicates, conflicts and claims without approving, a new brief during review returns the decision to review, and only an approved version is handed to implementation.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/clusters-briefs/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/clusters-briefs/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/clusters-briefs-20261029000553973.json"
+    },
+    {
+      "id": "decision-outcomes",
+      "purpose": "A completed decision is measured over a window before and after completion from synced Search Console data and archived result pages only (no provider calls); outcomes are append-only, say they are observed and not attributed, fall back from phrase clicks to positions to site clicks and report missing data; calibration is grouped per scoring version with a minimum sample; suggested weights move at most 5 points and total 100; a proposed scoring version does nothing until approved with a reason, then new scores use it while earlier scores keep theirs.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/decision-outcomes/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/decision-outcomes/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/decision-outcomes-20261029001303957.json"
+    },
+    {
+      "id": "link-prospects-marketplace",
+      "purpose": "Link-gap prospects are read from the archived backlink intersection only, each with a stated reason and flags (platforms, low rank, one competitor, foreign domain); the business, compared competitors and domains already linking are skipped; rejecting needs a reason; decided prospects keep their status on refresh; only a shortlisted prospect is handed to the existing authority pipeline (where messages need approval and are sent by a person). Marketplace listings from the off-by-default, robots-honouring Scrapling adapter are stored as zero-cost market observations, once per URL per day, with history and change; only an observed answer from the current adapter is accepted.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/link-prospects-marketplace/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/link-prospects-marketplace/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/link-prospects-marketplace-20261029002441944.json"
     }
   ]
 }

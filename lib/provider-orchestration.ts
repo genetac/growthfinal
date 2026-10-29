@@ -127,7 +127,8 @@ const PATH_DATASET: Array<[RegExp, ProviderDatasetId]> = [
 export function dataForSeoObservationRequest(path: string, task: Record<string, unknown>): ObservationRequest {
   const clean = path.replace(/^\/+/, "");
   const datasetId = PATH_DATASET.find(([re]) => re.test(clean))?.[1];
-  const def = datasetId ? DATASET_DEFINITIONS[datasetId] : null;
+  const labs = /^dataforseo_labs\/google\/keyword_(overview|ideas)/.exec(clean);
+  const def = datasetId ? DATASET_DEFINITIONS[datasetId] : labs ? { freshnessDays: 30 } : null;
   const str = (v: unknown) => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
   const excluded = Array.isArray(task.exclude_targets) ? str(task.exclude_targets[0]) : "";
   const [subjectKind, subjectKey]: [ObservationRequest["subjectKind"], string] =
@@ -136,7 +137,7 @@ export function dataForSeoObservationRequest(path: string, task: Record<string, 
         : task.target !== undefined ? ["domain", str(task.target)]
           : excluded ? ["domain", excluded] : ["area", clean];
   return {
-    provider: "dataforseo", endpoint: clean, capability: datasetId ?? clean, adapterVersion: DATAFORSEO_ADAPTER_VERSION, scope: "market",
+    provider: "dataforseo", endpoint: clean, capability: datasetId ?? (labs ? `keyword-${labs[1]}` : clean), adapterVersion: DATAFORSEO_ADAPTER_VERSION, scope: "market",
     subjectKind, subjectKey, locationCode: str(task.location_code ?? task.location_name), language: str(task.language_code ?? task.language_name), device: str(task.device),
     request: task, freshnessDays: def?.freshnessDays ?? 7,
   };
@@ -456,6 +457,12 @@ async function dataForSeoLive(
   }
   return call;
 }
+
+/** One DataForSEO Live request for other adapters (keyword discovery); archived when run inside withObservationArchive. */
+export async function dataForSeoRequest(path: string, task: Record<string, unknown>, credentials: ResearchProviderCredentials) {
+  return dataForSeoLive(path, task, credentials);
+}
+export { DataForSeoRequestError };
 
 function serpRows(items: Array<Record<string, unknown>>) {
   return items

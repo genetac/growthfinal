@@ -540,6 +540,34 @@
       "when": 1793239200000,
       "tag": "0078_market_observations",
       "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "6",
+      "when": 1793242800000,
+      "tag": "0079_growth_decisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "6",
+      "when": 1793246400000,
+      "tag": "0080_clusters_briefs",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "6",
+      "when": 1793250000000,
+      "tag": "0081_outcomes_calibration",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "6",
+      "when": 1793253600000,
+      "tag": "0082_link_prospects_outreach",
+      "breakpoints": true
     }
   ]
 }

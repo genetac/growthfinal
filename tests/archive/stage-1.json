@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
+      "sha256": "50b97e46473c130888998ca5076abca61dcc3b8ac32e71a4ba34ea63b7722bfc",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
+      "sha256": "887cc55efa4742b5e124fc18afbe00686845b4b675e04f06478d8850fd73f301",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2537,6 +2537,62 @@
       "to": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
       "at": "2026-10-29",
       "why": "Migration 0078 adds the two scan-archive tables (market_observations, observation_uses), also in the runtime bootstrap schema: one more marked file and two more tables."
+    },
+    {
+      "path": "tests/d1-migration-chain.test.mjs",
+      "from": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
+      "to": "6ab24d8d92a487a618d62b90ef4f014a1afb82c5faddfb29ce98781dea9fd3ee",
+      "at": "2026-10-29",
+      "why": "Migration 0079 adds the five Growth Decision tables (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "from": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
+      "to": "0fe57e7f3cae3d8c1f98ba83d296bf45905c1458cecee6bd80088ee9067851b8",
+      "at": "2026-10-29",
+      "why": "Migration 0079 adds the five Growth Decision tables (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-migration-chain.test.mjs",
+      "from": "6ab24d8d92a487a618d62b90ef4f014a1afb82c5faddfb29ce98781dea9fd3ee",
+      "to": "1f2f3dbddb9ec7647406fa8298e10e7c781dd164fdc95f584270137a11fde38f",
+      "at": "2026-10-29",
+      "why": "Migration 0080 adds keyword cluster sets and decision briefs (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "from": "0fe57e7f3cae3d8c1f98ba83d296bf45905c1458cecee6bd80088ee9067851b8",
+      "to": "e648561fffc12565f6740f2da59512c181a53af29adc2869ccd01ae12a79f780",
+      "at": "2026-10-29",
+      "why": "Migration 0080 adds keyword cluster sets and decision briefs (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-migration-chain.test.mjs",
+      "from": "1f2f3dbddb9ec7647406fa8298e10e7c781dd164fdc95f584270137a11fde38f",
+      "to": "2c4a882bd569e2cf0cdf3efb49b74ce0f422352d40a9063023796c68dea213a8",
+      "at": "2026-10-29",
+      "why": "Migration 0081 adds decision outcomes and scoring versions (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "from": "e648561fffc12565f6740f2da59512c181a53af29adc2869ccd01ae12a79f780",
+      "to": "6db79f4aae3b264642ffae60d84088d95aa7244fe66d492ee1629ecf92de6991",
+      "at": "2026-10-29",
+      "why": "Migration 0081 adds decision outcomes and scoring versions (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-migration-chain.test.mjs",
+      "from": "2c4a882bd569e2cf0cdf3efb49b74ce0f422352d40a9063023796c68dea213a8",
+      "to": "50b97e46473c130888998ca5076abca61dcc3b8ac32e71a4ba34ea63b7722bfc",
+      "at": "2026-10-29",
+      "why": "Migration 0082 adds link prospects (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "from": "6db79f4aae3b264642ffae60d84088d95aa7244fe66d492ee1629ecf92de6991",
+      "to": "887cc55efa4742b5e124fc18afbe00686845b4b675e04f06478d8850fd73f301",
+      "at": "2026-10-29",
+      "why": "Migration 0082 adds link prospects (also in the runtime bootstrap schema)."
     }
   ],
   "deletion": {

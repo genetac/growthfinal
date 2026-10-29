@@ -1,6 +1,7 @@
 "use client";
 
 import {ScanArchivePanel} from './admin/scan-archive-panel';
+import {DecisionInbox} from './admin/decision-inbox';
 import { WorkspaceFrame } from "./ui/workspace-frame";
 import { UnifiedDossier } from "./unified-dossier";
 import { WorkspaceIcon as Icon } from "./ui/workspace-icon";
@@ -122,6 +123,6 @@ export function CommercialWorkspace() {
       {(view==='projects'||view==='requests')&&<ProjectWorkspace/>}
       {view==='modules'&&<ModuleLab/>}
       {view==='crm'&&<CRMWorkspace businessId={crmBusinessId}/>}
-      {view==='analysis'&&(selectedBusinessId?<><UnifiedDossier key={selectedBusinessId} businessId={selectedBusinessId}/><ScanArchivePanel key={'archive:'+selectedBusinessId} businessId={selectedBusinessId}/></>:<section className="cui-view"><div className="cui-empty"><Icon name="folder" size={32}/><strong>Choose a business dossier</strong><p>Each business has one place for its research, sources and plans.</p>{leads.length?<div className="gw-dossier-picker">{leads.map(lead=><button key={lead.businessId} className="cui-secondary" onClick={()=>loadDossier(lead.businessId)}>{lead.name}<Icon name="arrow" size={14}/></button>)}</div>:<button className="cui-primary" onClick={()=>navigate('scan')}>Start your first research</button>}</div></section>)}
+      {view==='analysis'&&(selectedBusinessId?<><UnifiedDossier key={selectedBusinessId} businessId={selectedBusinessId}/><ScanArchivePanel key={'archive:'+selectedBusinessId} businessId={selectedBusinessId}/><DecisionInbox key={'decisions:'+selectedBusinessId} businessId={selectedBusinessId}/></>:<section className="cui-view"><div className="cui-empty"><Icon name="folder" size={32}/><strong>Choose a business dossier</strong><p>Each business has one place for its research, sources and plans.</p>{leads.length?<div className="gw-dossier-picker">{leads.map(lead=><button key={lead.businessId} className="cui-secondary" onClick={()=>loadDossier(lead.businessId)}>{lead.name}<Icon name="arrow" size={14}/></button>)}</div>:<button className="cui-primary" onClick={()=>navigate('scan')}>Start your first research</button>}</div></section>)}
   </WorkspaceFrame>;
 }

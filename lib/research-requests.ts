@@ -1,3 +1,4 @@
+import { d1ObservationArchive } from './market-observations';
 import { resolveWorkspaceIntegrationValues } from './integration-settings';
 import { env } from 'cloudflare:workers';
 import { getDb } from '@/db';
@@ -325,7 +326,7 @@ export async function refreshMapsResearch(owner:string,actor:string,id:string,re
  if(request.identity_state!=='confirmed'||request.revision!==revision)throw Error('Refresh the confirmed dossier before recollecting Maps.');
  const captured=await statement('SELECT observation_json FROM research_candidates WHERE request_id=? AND business_id=?',id,String(request.selected_business_id)).first<Row>();
  const previous=normalizeDiscoveryObservation(parse(captured?.observation_json));
- const result=await discoverStandalone(parse(request.query_json),crypto.randomUUID(),'search',await resolveWorkspaceIntegrationValues(workspaceId),workspaceId);
+ const result=await discoverStandalone(parse(request.query_json),crypto.randomUUID(),'search',await resolveWorkspaceIntegrationValues(workspaceId),workspaceId,d1ObservationArchive({workspaceId,businessId:null,runId:`discovery:${crypto.randomUUID()}`}));
  if(result.status!=='candidates')throw Error(result.detail||'Maps source is unavailable.');
  const matches=result.candidates.filter(row=>sameBusinessLocation(previous,row));
  if(matches.length!==1)throw Error('The exact listing could not be matched once. Open Research and confirm the identity again.');
@@ -395,7 +396,7 @@ export async function discoverResearchRequest(owner: string, actor: string, id: 
   await statement("UPDATE research_discovery_runs SET status='running',lease_token=?,lease_until=?,attempts=attempts+1,updated_at=? WHERE request_id=? AND revision=? AND (status='ready' OR (status='running' AND lease_until<?) OR (?=1 AND status IN ('failed','action-required','no-matches'))) AND EXISTS(SELECT 1 FROM research_requests WHERE id=? AND revision=? AND identity_state<>'confirmed')", token, new Date(Date.now()+120000).toISOString(), at, id, revision, at, retry ? 1 : 0, id, revision).run();
   if (!await statement('SELECT request_id FROM research_discovery_runs WHERE request_id=? AND revision=? AND lease_token=?', id, revision, token).first()) return (await researchSnapshot(owner, id))[0];
   await setResearchDiscoveryState(owner, actor, id, 'discovering', '', revision);
-  let result = await discoverStandalone(parse(request.query_json), token, sourceMode, await resolveWorkspaceIntegrationValues(workspaceId),workspaceId).catch(error => ({ status: 'failed' as const, provider: 'discovery', detail: clean(error instanceof Error ? error.message : 'Discovery failed.'), candidates: [] }));
+  let result = await discoverStandalone(parse(request.query_json), token, sourceMode, await resolveWorkspaceIntegrationValues(workspaceId),workspaceId,d1ObservationArchive({workspaceId,businessId:null,runId:`discovery:${token}`})).catch(error => ({ status: 'failed' as const, provider: 'discovery', detail: clean(error instanceof Error ? error.message : 'Discovery failed.'), candidates: [] }));
   const latest = await requestFor(workspaceId, id);
   const lease = await statement('SELECT lease_token FROM research_discovery_runs WHERE request_id=? AND revision=?', id, revision).first<{ lease_token: string }>();
   if (Number(latest.revision) !== revision || lease?.lease_token !== token || latest.identity_state === 'confirmed') return (await researchSnapshot(owner, id))[0];

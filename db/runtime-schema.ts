@@ -1894,6 +1894,161 @@ CREATE TABLE IF NOT EXISTS observation_uses (
 CREATE INDEX IF NOT EXISTS observation_use_run_idx ON observation_uses (workspace_id,run_id);
 CREATE INDEX IF NOT EXISTS observation_use_spend_idx ON observation_uses (workspace_id,provider,used_at);
 CREATE UNIQUE INDEX IF NOT EXISTS observation_use_once_idx ON observation_uses (run_id,observation_id);
+CREATE TABLE IF NOT EXISTS growth_decisions (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	business_id text NOT NULL,
+	state text NOT NULL,
+	version integer NOT NULL DEFAULT 1,
+	revision integer NOT NULL DEFAULT 1,
+	action_type text NOT NULL,
+	title text NOT NULL,
+	latest_score_id text,
+	approved_version integer,
+	opportunity_ids_json text NOT NULL DEFAULT '[]',
+	cluster_id text,
+	created_by text NOT NULL,
+	created_at text NOT NULL,
+	updated_by text NOT NULL,
+	updated_at text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS growth_decision_business_idx ON growth_decisions (workspace_id,business_id,state,updated_at);
+CREATE TABLE IF NOT EXISTS growth_decision_versions (
+	id text PRIMARY KEY NOT NULL,
+	decision_id text NOT NULL,
+	version integer NOT NULL,
+	content_json text NOT NULL,
+	content_hash text NOT NULL,
+	created_by text NOT NULL,
+	created_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS growth_decision_version_idx ON growth_decision_versions (decision_id,version);
+CREATE TABLE IF NOT EXISTS growth_decision_scores (
+	id text PRIMARY KEY NOT NULL,
+	decision_id text NOT NULL,
+	version integer NOT NULL,
+	scoring_version text NOT NULL,
+	weights_json text NOT NULL,
+	inputs_json text NOT NULL,
+	components_json text NOT NULL,
+	score real,
+	coverage real NOT NULL,
+	provisional integer NOT NULL,
+	confidence text NOT NULL,
+	risk text NOT NULL,
+	risk_reasons_json text NOT NULL DEFAULT '[]',
+	created_by text NOT NULL,
+	created_at text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS growth_decision_score_idx ON growth_decision_scores (decision_id,created_at);
+CREATE TABLE IF NOT EXISTS growth_decision_events (
+	id text PRIMARY KEY NOT NULL,
+	decision_id text NOT NULL,
+	version integer NOT NULL,
+	kind text NOT NULL,
+	from_state text NOT NULL,
+	to_state text NOT NULL,
+	actor text NOT NULL,
+	reason text NOT NULL DEFAULT '',
+	detail_json text NOT NULL DEFAULT '{}',
+	at text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS growth_decision_event_idx ON growth_decision_events (decision_id,at);
+CREATE TABLE IF NOT EXISTS growth_decision_receipts (
+	id text PRIMARY KEY NOT NULL,
+	decision_id text NOT NULL,
+	version integer NOT NULL,
+	idempotency_key text NOT NULL,
+	action text NOT NULL,
+	status text NOT NULL,
+	external_ref text NOT NULL DEFAULT '',
+	error text NOT NULL DEFAULT '',
+	actor text NOT NULL,
+	at text NOT NULL,
+	completed_at text
+);
+CREATE UNIQUE INDEX IF NOT EXISTS growth_decision_receipt_key_idx ON growth_decision_receipts (decision_id,idempotency_key);
+CREATE TABLE IF NOT EXISTS keyword_cluster_sets (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	business_id text NOT NULL,
+	algorithm_version text NOT NULL,
+	market_json text NOT NULL,
+	clusters_json text NOT NULL,
+	derived_from text,
+	edit_json text,
+	reason text NOT NULL DEFAULT '',
+	created_by text NOT NULL,
+	created_at text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS keyword_cluster_set_business_idx ON keyword_cluster_sets (workspace_id,business_id,created_at);
+CREATE TABLE IF NOT EXISTS decision_briefs (
+	id text PRIMARY KEY NOT NULL,
+	decision_id text NOT NULL,
+	decision_version integer NOT NULL,
+	brief_version integer NOT NULL,
+	content_json text NOT NULL,
+	qa_json text NOT NULL,
+	qa_status text NOT NULL,
+	source text NOT NULL,
+	created_by text NOT NULL,
+	created_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS decision_brief_version_idx ON decision_briefs (decision_id,brief_version);
+CREATE TABLE IF NOT EXISTS decision_outcomes (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	decision_id text NOT NULL,
+	decision_version integer NOT NULL,
+	score_id text,
+	scoring_version text NOT NULL,
+	predicted_score real,
+	confidence text NOT NULL,
+	action_type text NOT NULL,
+	window_json text NOT NULL,
+	metrics_json text NOT NULL,
+	verdict text NOT NULL,
+	observation_ids_json text NOT NULL DEFAULT '[]',
+	note text NOT NULL,
+	created_by text NOT NULL,
+	created_at text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS decision_outcome_idx ON decision_outcomes (workspace_id,decision_id,created_at);
+CREATE INDEX IF NOT EXISTS decision_outcome_version_idx ON decision_outcomes (workspace_id,scoring_version);
+CREATE TABLE IF NOT EXISTS scoring_versions (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	status text NOT NULL,
+	weights_json text NOT NULL,
+	based_on text NOT NULL,
+	report_json text NOT NULL,
+	note text NOT NULL,
+	proposed_by text NOT NULL,
+	proposed_at text NOT NULL,
+	decided_by text,
+	decided_at text,
+	decision_reason text
+);
+CREATE INDEX IF NOT EXISTS scoring_version_status_idx ON scoring_versions (workspace_id,status);
+CREATE TABLE IF NOT EXISTS link_prospects (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	business_id text NOT NULL,
+	domain text NOT NULL,
+	reason text NOT NULL,
+	evidence_json text NOT NULL,
+	flags_json text NOT NULL DEFAULT '[]',
+	observation_id text NOT NULL,
+	status text NOT NULL,
+	status_reason text NOT NULL DEFAULT '',
+	authority_target_id text,
+	revision integer NOT NULL DEFAULT 1,
+	created_at text NOT NULL,
+	updated_by text NOT NULL,
+	updated_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS link_prospect_domain_idx ON link_prospects (business_id,domain);
+CREATE INDEX IF NOT EXISTS link_prospect_status_idx ON link_prospects (workspace_id,business_id,status);
 
 `
   .replace(/\s+/g, " ")
