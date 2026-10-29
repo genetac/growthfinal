@@ -44,6 +44,8 @@ export interface DecisionContent {
   /** Things believed but not verified; shown with the decision. */
   assumptions: string[];
   channel: string;
+  /** The brief this version carries (phase E); approving the version approves this brief. */
+  briefVersion?: number;
 }
 
 export class DecisionError extends Error { status: number; constructor(m: string, status = 400) { super(m); this.status = status; } }
@@ -56,7 +58,8 @@ async function hash(text: string) { const d = new Uint8Array(await crypto.subtle
 function cleanContent(c: Partial<DecisionContent>): DecisionContent {
   const str = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
   const list = (v: unknown, n: number, each: number) => (Array.isArray(v) ? v : []).map((x) => str(x, each)).filter(Boolean).slice(0, n);
-  const out = { target: str(c.target, 300), phrases: [...new Set(list(c.phrases, 50, 80).map((p) => p.toLowerCase().replace(/\s+/g, " ")))], proposal: str(c.proposal, 4000), assumptions: list(c.assumptions, 20, 300), channel: str(c.channel, 80) };
+  const out: DecisionContent = { target: str(c.target, 300), phrases: [...new Set(list(c.phrases, 50, 80).map((p) => p.toLowerCase().replace(/\s+/g, " ")))], proposal: str(c.proposal, 4000), assumptions: list(c.assumptions, 20, 300), channel: str(c.channel, 80) };
+  if (Number.isInteger(c.briefVersion) && Number(c.briefVersion) > 0) out.briefVersion = Number(c.briefVersion);
   if (!out.target) throw new DecisionError("Describe the opportunity (target).");
   return out;
 }
@@ -73,7 +76,7 @@ function guard(r: Row, revision: number) {
   if (Number(r.revision) !== Number(revision)) throw new DecisionError("The decision changed since you opened it. Reload and try again.", 409);
 }
 
-export async function createDecision(ctx: { workspaceId: string; actor: string }, input: { businessId: string; actionType: string; title: string; content: Partial<DecisionContent>; opportunityIds?: string[] }) {
+export async function createDecision(ctx: { workspaceId: string; actor: string }, input: { businessId: string; actionType: string; title: string; content: Partial<DecisionContent>; opportunityIds?: string[]; clusterId?: string }) {
   const b = await sql("SELECT id FROM businesses WHERE id=? AND workspace_id=?", input.businessId, ctx.workspaceId).first<Row>();
   if (!b) throw new DecisionError("Business not found in this workspace.", 404);
   if (!(ACTION_TYPES as readonly string[]).includes(input.actionType)) throw new DecisionError(`Action type is one of ${ACTION_TYPES.join(", ")}.`);
@@ -82,8 +85,8 @@ export async function createDecision(ctx: { workspaceId: string; actor: string }
   const content = cleanContent(input.content);
   const id = uid(), at = now(), text = canonicalJson(content);
   await env.DB.batch([
-    sql("INSERT INTO growth_decisions (id,workspace_id,business_id,state,version,revision,action_type,title,opportunity_ids_json,created_by,created_at,updated_by,updated_at) VALUES (?,?,?,'draft',1,1,?,?,?,?,?,?,?)",
-      id, ctx.workspaceId, input.businessId, input.actionType, title, JSON.stringify((input.opportunityIds ?? []).map(String).slice(0, 20)), ctx.actor, at, ctx.actor, at),
+    sql("INSERT INTO growth_decisions (id,workspace_id,business_id,state,version,revision,action_type,title,opportunity_ids_json,cluster_id,created_by,created_at,updated_by,updated_at) VALUES (?,?,?,'draft',1,1,?,?,?,?,?,?,?,?)",
+      id, ctx.workspaceId, input.businessId, input.actionType, title, JSON.stringify((input.opportunityIds ?? []).map(String).slice(0, 20)), input.clusterId ? String(input.clusterId).slice(0, 200) : null, ctx.actor, at, ctx.actor, at),
     sql("INSERT INTO growth_decision_versions (id,decision_id,version,content_json,content_hash,created_by,created_at) VALUES (?,?,1,?,?,?,?)", uid(), id, text, await hash(text), ctx.actor, at),
     event(id, 1, "created", "", "draft", ctx.actor),
   ]);

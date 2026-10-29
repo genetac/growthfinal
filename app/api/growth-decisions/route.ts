@@ -5,12 +5,14 @@ import {
   DecisionError, approveDecision, completeExecution, createDecision, decisionInbox, editDecision, executeDecision, getDecision, scoreDecisionRecord, transitionDecision,
 } from "@/lib/growth-decisions";
 import { scoreWhatIf } from "@/lib/decision-scoring";
+import { briefHandoff, editBrief, generateBrief, latestBrief } from "@/lib/decision-briefs";
 
 /**
  * Growth Decisions (phase D).
  *   GET ?businessId=…       the Opportunity Inbox for a business (or the workspace without businessId)
  *   GET ?id=…               one decision: versions, scores with inputs, events, receipts
- *   POST { action, … }      create · edit · score · what-if · transition (operate) · approve (approve) · execute · complete (operate)
+ *   GET ?handoff=…          the approved brief as markdown for implementation, with evidence, limitations and QA
+ *   POST { action, … }      create · edit · score · what-if · brief-generate · brief-edit · transition (operate) · approve (approve) · execute · complete (operate)
  * A rejection or revision request is a transition with a reason; approving needs the approve permission.
  */
 export async function GET(request: Request) {
@@ -19,7 +21,9 @@ export async function GET(request: Request) {
     const ws = await ensureWorkspaceIdentity(owner);
     const url = new URL(request.url);
     const id = url.searchParams.get("id");
-    if (id) return NextResponse.json({ decision: await getDecision(ws.id, id) });
+    const handoff = url.searchParams.get("handoff");
+    if (handoff) return NextResponse.json({ handoff: await briefHandoff(ws.id, handoff) });
+    if (id) { const decision = await getDecision(ws.id, id); return NextResponse.json({ decision, brief: await latestBrief(decision.id) }); }
     return NextResponse.json({ inbox: await decisionInbox(ws.id, url.searchParams.get("businessId") || undefined) });
   } catch (e) { return fail(e); }
 }
@@ -33,7 +37,9 @@ export async function POST(request: Request) {
     const ctx = { workspaceId: ws.id, actor: actorFromRequest(request) };
     const id = String(b.id || ""), revision = Number(b.revision);
     switch (action) {
-      case "create": return NextResponse.json({ decision: await createDecision(ctx, { businessId: String(b.businessId || ""), actionType: String(b.actionType || ""), title: String(b.title || ""), content: (b.content || {}) as never, opportunityIds: Array.isArray(b.opportunityIds) ? b.opportunityIds.map(String) : [] }) });
+      case "create": return NextResponse.json({ decision: await createDecision(ctx, { businessId: String(b.businessId || ""), actionType: String(b.actionType || ""), title: String(b.title || ""), content: (b.content || {}) as never, opportunityIds: Array.isArray(b.opportunityIds) ? b.opportunityIds.map(String) : [], clusterId: b.clusterId ? String(b.clusterId) : undefined }) });
+      case "brief-generate": return NextResponse.json(await generateBrief(ctx, { id, revision }));
+      case "brief-edit": return NextResponse.json(await editBrief(ctx, { id, revision, changes: (b.changes || {}) as never }));
       case "edit": return NextResponse.json({ decision: await editDecision(ctx, { id, revision, content: (b.content || {}) as never, title: b.title === undefined ? undefined : String(b.title) }) });
       case "score": return NextResponse.json({ decision: await scoreDecisionRecord(ctx, { id, revision, operator: (b.operator || {}) as never }) });
       case "what-if": {

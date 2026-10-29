@@ -244,6 +244,22 @@
         }
       ],
       "receipt": "tests/completed/growth-decisions-20261028235808008.json"
+    },
+    {
+      "id": "clusters-briefs",
+      "purpose": "Keyword phrases are clustered deterministically by head words and intent (Lithuanian forms meet, the city is not a topic), with flags and a stated reason, and operator edits kept as new sets; a brief built from a decision carries its evidence, competitors, claims to verify and limitations, QA flags missing evidence, duplicates, conflicts and claims without approving, a new brief during review returns the decision to review, and only an approved version is handed to implementation.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/clusters-briefs/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/clusters-briefs/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/clusters-briefs-20261029000553973.json"
     }
   ]
 }

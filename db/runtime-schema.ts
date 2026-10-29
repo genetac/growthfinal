@@ -1968,6 +1968,33 @@ CREATE TABLE IF NOT EXISTS growth_decision_receipts (
 	completed_at text
 );
 CREATE UNIQUE INDEX IF NOT EXISTS growth_decision_receipt_key_idx ON growth_decision_receipts (decision_id,idempotency_key);
+CREATE TABLE IF NOT EXISTS keyword_cluster_sets (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	business_id text NOT NULL,
+	algorithm_version text NOT NULL,
+	market_json text NOT NULL,
+	clusters_json text NOT NULL,
+	derived_from text,
+	edit_json text,
+	reason text NOT NULL DEFAULT '',
+	created_by text NOT NULL,
+	created_at text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS keyword_cluster_set_business_idx ON keyword_cluster_sets (workspace_id,business_id,created_at);
+CREATE TABLE IF NOT EXISTS decision_briefs (
+	id text PRIMARY KEY NOT NULL,
+	decision_id text NOT NULL,
+	decision_version integer NOT NULL,
+	brief_version integer NOT NULL,
+	content_json text NOT NULL,
+	qa_json text NOT NULL,
+	qa_status text NOT NULL,
+	source text NOT NULL,
+	created_by text NOT NULL,
+	created_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS decision_brief_version_idx ON decision_briefs (decision_id,brief_version);
 
 `
   .replace(/\s+/g, " ")

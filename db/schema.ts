@@ -3805,3 +3805,14 @@ export const growthDecisionReceipts = sqliteTable('growth_decision_receipts', {
   id:text('id').primaryKey(),decisionId:text('decision_id').notNull(),version:integer('version').notNull(),idempotencyKey:text('idempotency_key').notNull(),action:text('action').notNull(),status:text('status').notNull(),
   externalRef:text('external_ref').notNull().default(''),error:text('error').notNull().default(''),actor:text('actor').notNull(),at:text('at').notNull(),completedAt:text('completed_at'),
 },t=>[uniqueIndex('growth_decision_receipt_key_idx').on(t.decisionId,t.idempotencyKey)]);
+
+// Keyword clusters and decision briefs (0080). See lib/keyword-clusters.ts and lib/decision-briefs.ts.
+export const keywordClusterSets = sqliteTable('keyword_cluster_sets', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id').notNull(),algorithmVersion:text('algorithm_version').notNull(),
+  marketJson:text('market_json').notNull(),clustersJson:text('clusters_json').notNull(),derivedFrom:text('derived_from'),editJson:text('edit_json'),reason:text('reason').notNull().default(''),
+  createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[index('keyword_cluster_set_business_idx').on(t.workspaceId,t.businessId,t.createdAt)]);
+export const decisionBriefs = sqliteTable('decision_briefs', {
+  id:text('id').primaryKey(),decisionId:text('decision_id').notNull(),decisionVersion:integer('decision_version').notNull(),briefVersion:integer('brief_version').notNull(),
+  contentJson:text('content_json').notNull(),qaJson:text('qa_json').notNull(),qaStatus:text('qa_status').notNull(),source:text('source').notNull(),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[uniqueIndex('decision_brief_version_idx').on(t.decisionId,t.briefVersion)]);

@@ -142,7 +142,7 @@ Before any feature is promised to a client, check each provider against the actu
 | B. Prior knowledge — **done 29 Oct (API and panel; panel not opened in a browser)** | `/admin` panel for a new or existing business: earlier SERPs, keywords, competitors, decisions and outcomes, with dates and freshness | A second business in the same city and category sees the first one's market observations, never its private data |
 | C. Keyword discovery — **done 29 Oct (recorded answers)** | Labs Keyword Overview and Ideas adapters for seed phrases; missing data kept as unknown | Seeds produce sourced keyword observations with cost; no-data keywords are unknown, not zero |
 | D. Decisions — **done 29 Oct** | `growth_decisions`, versioned scoring with input snapshots, confidence and risk, state machine, approval per version, execution receipt | An operator creates a decision from a saved business revision, sees its evidence and score breakdown, approves or rejects it, and reopens it later unchanged; an edit after approval returns it to review |
-| E. Clusters and briefs | Explainable clusters; structured brief; QA checks | A reviewer sees why each opportunity was proposed, what is missing, and how a changed assumption changes the score |
+| E. Clusters and briefs — **done 29 Oct** | Explainable clusters; structured brief; QA checks | A reviewer sees why each opportunity was proposed, what is missing, and how a changed assumption changes the score |
 | F. Outcomes and calibration | Measurement periods from Search Console and the archive; calibration report per scoring version; new scoring versions only by approval | A completed decision gets an outcome record; the report compares predicted with observed; changing weights creates a new version and leaves old decisions explainable |
 | G. Backlink outreach, Places, marketplaces | Link-gap prospects with reasons, outreach drafts needing approval; Google Places adapter; marketplace adapters via Scrapling | Every prospect has a reason; every message needs approval; each adapter writes observations like the others |
 
@@ -188,6 +188,25 @@ Every phase ships with tests on recorded provider responses. No live provider ca
   - A material edit after review or approval creates a new version, returns the decision to review and drops the old approval.
   - Execution is idempotent per key, rechecks the approval and runs the approved action. Completion needs a URL or external reference.
 - `GET/POST /api/growth-decisions` and the "Opportunity Inbox" panel under the business view.
+
+### Phase E as built (29 October 2026)
+
+- Migration `0080_clusters_briefs`: cluster sets and decision briefs, both kept (never overwritten).
+- `lib/keyword-clusters.ts` (`clusters-v1`): deterministic grouping of the market's archived phrases.
+  - Lithuanian letters are folded, stop words dropped, and words cut to five letters. City names are matched on their first four letters, so "Kėdainiai", "Kėdainiuose" and "Kaune" are removed as places.
+  - Groups sharing at least half their head words and the same intent are merged.
+  - Each cluster states why its phrases belong together. It is flagged when intents are mixed, when it is very broad, when demand is unknown, or when it names only the place.
+  - Operator edits (move, rename, merge, exclude) need a reason and create a new set derived from the previous one.
+- `lib/decision-briefs.ts`: a structured brief per action type (page, listing, content, design, outreach). It carries:
+  - the primary and secondary phrases, intent and language;
+  - the structure guidance;
+  - evidence (archive observations with dates) and competitors seen;
+  - assumptions and claims to verify (prices, hours, area, availability, and any superlative or "free" claim);
+  - limitations.
+- **Brief versions.** Generating or editing a brief creates a new decision version carrying the brief version, so approval covers one exact brief and a brief made during review sends the decision back. The previous score is carried to the new version as a new row naming its source.
+- **QA** checks evidence, freshness, risk, the offer conflict, focus, duplicates against open decisions and claims. It reports pass, needs revision or blocked, and never approves.
+- **Handoff.** `GET /api/growth-decisions?handoff=…` gives markdown for implementation, only for an approved version with its brief.
+- `/api/keyword-clusters` and the clusters, brief, what-if and handoff parts of the Opportunity Inbox.
 
 ## 7. Decisions (answered by the owner, 29 October 2026)
 
