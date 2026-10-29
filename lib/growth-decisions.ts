@@ -10,7 +10,7 @@
 import { env } from "cloudflare:workers";
 import { canonicalJson, subjectKey, toObservation, type StoredObservation } from "./market-observations";
 import { labsMarket, KEYWORD_METRICS, type KeywordMetric } from "./keyword-discovery";
-import { scoreDecision, type ScoreInputs, type ScoreResult } from "./decision-scoring";
+import { scoreDecision, SCORING_VERSIONS, type ScoreInputs, type ScoreResult, type ScoringVersion } from "./decision-scoring";
 
 export const DECISION_STATES = ["draft", "researching", "proposed", "in_review", "approved", "rejected", "needs_revision", "executing", "completed", "measuring", "blocked", "failed", "cancelled"] as const;
 export type DecisionState = (typeof DECISION_STATES)[number];
@@ -146,6 +146,13 @@ export async function archiveInputs(workspaceId: string, business: { country: st
   return { keywords, ownPosition, observationIds: [...new Set(used)], market };
 }
 
+/** The version new scores use: a workspace version approved from the calibration report (phase F), otherwise the built-in active one. */
+export async function activeVersionFor(workspaceId: string): Promise<ScoringVersion> {
+  const r = await sql("SELECT * FROM scoring_versions WHERE workspace_id=? AND status='active' LIMIT 1", workspaceId).first<Row>();
+  if (!r) return SCORING_VERSIONS.find((v) => v.status === "active")!;
+  return { id: String(r.id), weights: JSON.parse(String(r.weights_json)), status: "active", note: String(r.note) };
+}
+
 export type OperatorInputs = Pick<ScoreInputs, "offers" | "margin" | "marginIsAssumption" | "strategicFit" | "riskFlags" | "providerDifficulty">;
 
 /** Score the current version from the archive plus the operator's inputs. Stores the full input snapshot. */
@@ -167,7 +174,7 @@ export async function scoreDecisionRecord(ctx: { workspaceId: string; actor: str
     providerDifficulty: op.providerDifficulty && typeof op.providerDifficulty === "object" ? Object.fromEntries(Object.entries(op.providerDifficulty).filter(([, x]) => Number.isFinite(Number(x))).map(([k, x]) => [k.slice(0, 40), Number(x)])) : undefined,
     now: now(),
   };
-  const result: ScoreResult = scoreDecision(inputs);
+  const result: ScoreResult = scoreDecision(inputs, await activeVersionFor(ctx.workspaceId));
   const id = uid(), at = now();
   const blockNow = result.risk === "blocked" && ["proposed", "in_review", "researching"].includes(String(r.state));
   await env.DB.batch([

@@ -3816,3 +3816,16 @@ export const decisionBriefs = sqliteTable('decision_briefs', {
   id:text('id').primaryKey(),decisionId:text('decision_id').notNull(),decisionVersion:integer('decision_version').notNull(),briefVersion:integer('brief_version').notNull(),
   contentJson:text('content_json').notNull(),qaJson:text('qa_json').notNull(),qaStatus:text('qa_status').notNull(),source:text('source').notNull(),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
 },t=>[uniqueIndex('decision_brief_version_idx').on(t.decisionId,t.briefVersion)]);
+
+// Decision outcomes and scoring versions (0081). See lib/decision-outcomes.ts.
+export const decisionOutcomes = sqliteTable('decision_outcomes', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),decisionId:text('decision_id').notNull(),decisionVersion:integer('decision_version').notNull(),scoreId:text('score_id'),
+  scoringVersion:text('scoring_version').notNull(),predictedScore:real('predicted_score'),confidence:text('confidence').notNull(),actionType:text('action_type').notNull(),
+  windowJson:text('window_json').notNull(),metricsJson:text('metrics_json').notNull(),verdict:text('verdict').notNull(),observationIdsJson:text('observation_ids_json').notNull().default('[]'),
+  note:text('note').notNull(),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[index('decision_outcome_idx').on(t.workspaceId,t.decisionId,t.createdAt),index('decision_outcome_version_idx').on(t.workspaceId,t.scoringVersion)]);
+export const scoringVersions = sqliteTable('scoring_versions', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),status:text('status').notNull(),weightsJson:text('weights_json').notNull(),basedOn:text('based_on').notNull(),
+  reportJson:text('report_json').notNull(),note:text('note').notNull(),proposedBy:text('proposed_by').notNull(),proposedAt:text('proposed_at').notNull(),
+  decidedBy:text('decided_by'),decidedAt:text('decided_at'),decisionReason:text('decision_reason'),
+},t=>[index('scoring_version_status_idx').on(t.workspaceId,t.status)]);

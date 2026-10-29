@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "decision-outcomes",
+  "status": "completed",
+  "completedAt": "2026-10-29T00:13:03.957Z",
+  "sourceBaseCommit": "5be0fbbf25927833c0bc50c8bcc2f06cbfe31d6a",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/decision-outcomes/behavior.test.mjs tests/pairs/decision-outcomes/boundaries.test.mjs",
+  "result": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "c7dbe32f9a735ed0489a0a3de9e669a5231817522d6a76faee8e034153c4963d",
+  "testFiles": [
+    {
+      "path": "tests/pairs/decision-outcomes/behavior.test.mjs",
+      "sha256": "e8afee0d8540c6169c4ba267f9b97047a14f371062da3709e3e58fe6454f342d"
+    },
+    {
+      "path": "tests/pairs/decision-outcomes/boundaries.test.mjs",
+      "sha256": "fba9f0244806d1390e502e69a0a87b2586650c6929a26f94a8950ad06a11ac07"
+    }
+  ]
+}

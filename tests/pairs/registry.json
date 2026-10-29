@@ -260,6 +260,22 @@
         }
       ],
       "receipt": "tests/completed/clusters-briefs-20261029000553973.json"
+    },
+    {
+      "id": "decision-outcomes",
+      "purpose": "A completed decision is measured over a window before and after completion from synced Search Console data and archived result pages only (no provider calls); outcomes are append-only, say they are observed and not attributed, fall back from phrase clicks to positions to site clicks and report missing data; calibration is grouped per scoring version with a minimum sample; suggested weights move at most 5 points and total 100; a proposed scoring version does nothing until approved with a reason, then new scores use it while earlier scores keep theirs.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/decision-outcomes/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/decision-outcomes/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/decision-outcomes-20261029001303957.json"
     }
   ]
 }

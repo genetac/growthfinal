@@ -143,7 +143,7 @@ Before any feature is promised to a client, check each provider against the actu
 | C. Keyword discovery — **done 29 Oct (recorded answers)** | Labs Keyword Overview and Ideas adapters for seed phrases; missing data kept as unknown | Seeds produce sourced keyword observations with cost; no-data keywords are unknown, not zero |
 | D. Decisions — **done 29 Oct** | `growth_decisions`, versioned scoring with input snapshots, confidence and risk, state machine, approval per version, execution receipt | An operator creates a decision from a saved business revision, sees its evidence and score breakdown, approves or rejects it, and reopens it later unchanged; an edit after approval returns it to review |
 | E. Clusters and briefs — **done 29 Oct** | Explainable clusters; structured brief; QA checks | A reviewer sees why each opportunity was proposed, what is missing, and how a changed assumption changes the score |
-| F. Outcomes and calibration | Measurement periods from Search Console and the archive; calibration report per scoring version; new scoring versions only by approval | A completed decision gets an outcome record; the report compares predicted with observed; changing weights creates a new version and leaves old decisions explainable |
+| F. Outcomes and calibration — **done 29 Oct (recorded data; panel not opened in a browser)** | Measurement periods from Search Console and the archive; calibration report per scoring version; new scoring versions only by approval | A completed decision gets an outcome record; the report compares predicted with observed; changing weights creates a new version and leaves old decisions explainable |
 | G. Backlink outreach, Places, marketplaces | Link-gap prospects with reasons, outreach drafts needing approval; Google Places adapter; marketplace adapters via Scrapling | Every prospect has a reason; every message needs approval; each adapter writes observations like the others |
 
 Every phase ships with tests on recorded provider responses. No live provider calls run from this workspace: they cost money and there are no credentials here. The owner runs the first live call with a budget cap.
@@ -207,6 +207,17 @@ Every phase ships with tests on recorded provider responses. No live provider ca
 - **QA** checks evidence, freshness, risk, the offer conflict, focus, duplicates against open decisions and claims. It reports pass, needs revision or blocked, and never approves.
 - **Handoff.** `GET /api/growth-decisions?handoff=…` gives markdown for implementation, only for an approved version with its brief.
 - `/api/keyword-clusters` and the clusters, brief, what-if and handoff parts of the Opportunity Inbox.
+
+### Phase F as built (29 October 2026)
+
+- Migration `0081_outcomes_calibration`: `decision_outcomes` (append-only) and `scoring_versions` (workspace versions: proposed, active, retired or rejected).
+- `lib/decision-outcomes.ts`:
+  - **Measurement window.** `startMeasurement` moves a completed decision to measuring with a baseline period before the finished execution and an equally long period after it, after a wait (default 56 days each, 14 days wait). A decision moved to measuring by a plain transition gets the default window.
+  - **Outcome.** `recordOutcome` reads only stored data: Search Console measurements already synced (whole-site totals and the top queries kept with each sync) and archived result pages for the decision's phrases. It calls no provider. The verdict (improved, no change, worse, insufficient data, too early) comes from phrase clicks first, then phrase position, then the archived position, then whole-site clicks, and states its basis. Every outcome says it is observed, not attributed, and keeps the score and scoring version it was predicted with.
+  - **Calibration report** per scoring version: improvement rate overall, by score band (70+, 40–69, below 40), action type, confidence, category and city, and per component (average value among improved vs not improved). Groups below 5 conclusive outcomes are shown as not enough.
+  - **Scoring versions.** A proposal is either suggested from the report (each weight moves at most 5 points, total 100; refused below 5 outcomes) or given explicitly, always with a note. It does nothing until approved with a reason by someone with the approve permission. The previous workspace version is then retired, and the built-in version stays for other workspaces. New scores use the active version. Earlier scores keep their version, weights and inputs.
+- `/api/decision-outcomes` and the outcome and calibration parts of the Opportunity Inbox.
+- **Not done:** Search Console only keeps the top 10 queries per sync in the measurement metadata, so phrases outside them are not counted (the outcome says so). Business results the client gives (orders, calls) are not part of the outcome yet. Outcomes are not yet fed to the cross-workspace `outcome_learning_records`.
 
 ## 7. Decisions (answered by the owner, 29 October 2026)
 

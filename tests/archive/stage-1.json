@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "1f2f3dbddb9ec7647406fa8298e10e7c781dd164fdc95f584270137a11fde38f",
+      "sha256": "2c4a882bd569e2cf0cdf3efb49b74ce0f422352d40a9063023796c68dea213a8",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "e648561fffc12565f6740f2da59512c181a53af29adc2869ccd01ae12a79f780",
+      "sha256": "6db79f4aae3b264642ffae60d84088d95aa7244fe66d492ee1629ecf92de6991",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2565,6 +2565,20 @@
       "to": "e648561fffc12565f6740f2da59512c181a53af29adc2869ccd01ae12a79f780",
       "at": "2026-10-29",
       "why": "Migration 0080 adds keyword cluster sets and decision briefs (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-migration-chain.test.mjs",
+      "from": "1f2f3dbddb9ec7647406fa8298e10e7c781dd164fdc95f584270137a11fde38f",
+      "to": "2c4a882bd569e2cf0cdf3efb49b74ce0f422352d40a9063023796c68dea213a8",
+      "at": "2026-10-29",
+      "why": "Migration 0081 adds decision outcomes and scoring versions (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "from": "e648561fffc12565f6740f2da59512c181a53af29adc2869ccd01ae12a79f780",
+      "to": "6db79f4aae3b264642ffae60d84088d95aa7244fe66d492ee1629ecf92de6991",
+      "at": "2026-10-29",
+      "why": "Migration 0081 adds decision outcomes and scoring versions (also in the runtime bootstrap schema)."
     }
   ],
   "deletion": {

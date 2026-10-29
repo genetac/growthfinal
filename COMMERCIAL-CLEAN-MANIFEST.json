@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-29T00:05:54.855Z",
-  "fileCount": 1633,
+  "generatedAt": "2026-10-29T00:16:47.942Z",
+  "fileCount": 1640,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "clusters-briefs",
-    "reason": "Growth Decisions phase E: clusters, briefs, QA, handoff"
+    "operation": "growth-decisions-phase-f",
+    "reason": "Outcomes and calibration: decision_outcomes, scoring_versions, measurement window, calibration report, approved scoring versions."
   },
   "files": [
     {
@@ -257,8 +257,13 @@
     },
     {
       "path": "app/admin/decision-inbox.tsx",
-      "size": 15050,
-      "sha256": "00640bf3f2ff76e1c8c2fc70d7f940051c7061b8fffc1f73870b1597d6b35be8"
+      "size": 15301,
+      "sha256": "79077c92aa6920746ac8963e5cf4f3a54ce77427861daeaf53f890b9b8acd1a8"
+    },
+    {
+      "path": "app/admin/decision-outcomes-panel.tsx",
+      "size": 7634,
+      "sha256": "47beea1bc0c155252b1e1c485b39d605c61b73a1c075d1cf0468fce5876f4701"
     },
     {
       "path": "app/admin/engagement-panel.tsx",
@@ -609,6 +614,11 @@
       "path": "app/api/content/revisions/route.ts",
       "size": 2159,
       "sha256": "7497c4b9e1447b22ebb8792306ce5d3be9c49a140ff899813e1c198a0478c49a"
+    },
+    {
+      "path": "app/api/decision-outcomes/route.ts",
+      "size": 2948,
+      "sha256": "60920ec1a5a57ea7c9922fe51053669780192b3468c81c0226314f1f8a9bb2c3"
     },
     {
       "path": "app/api/delivery/actions/route.ts",
@@ -2302,13 +2312,13 @@
     },
     {
       "path": "db/runtime-schema.ts",
-      "size": 117272,
-      "sha256": "85188533e75bf51a579cf51f9ffd428585cc78b8a3993ad1e68456bcedebd052"
+      "size": 118440,
+      "sha256": "fa86c1dd6ed8a067a9f54f21f0736248331264dfa957ed135edaffd088e4109b"
     },
     {
       "path": "db/schema.ts",
-      "size": 167036,
-      "sha256": "f16cc0e29e55a2318c51eedae549478cf6bf9089261268fd25f1de7486d1a831"
+      "size": 168580,
+      "sha256": "b4342f59aa500f349a513ed8cc1b0423ce8c96b747c002461b1684c3c4a805ea"
     },
     {
       "path": "db/standalone-discovery-schema.ts",
@@ -2467,8 +2477,8 @@
     },
     {
       "path": "docs/current/GROWTH-DECISIONS-PLAN.md",
-      "size": 21287,
-      "sha256": "2f61621cc6819073ed86fcc3a821659c1b5421b43b98f47354c42ef23fdf27ef"
+      "size": 23598,
+      "sha256": "fa3a436856b448308dc09d49a9cdbd70c1e7f88f88db9c363825a6ff9e2fe22e"
     },
     {
       "path": "docs/current/GROWTH-OS-AUDIT-TEST-INVENTORY-2026-10-20.json",
@@ -3051,6 +3061,11 @@
       "sha256": "7ea427b631fe3a3c8db86db7263470a2ca155b8ea9e25635161c7e2b3b6223e5"
     },
     {
+      "path": "drizzle/0081_outcomes_calibration.sql",
+      "size": 1597,
+      "sha256": "ba8f7af25dff5bd23cea60ca13a8c1edeae8989bf3c28a602060c2477e0ab4c2"
+    },
+    {
       "path": "drizzle/meta/0000_snapshot.json",
       "size": 24485,
       "sha256": "866fa1e80ab4ebf54d9051b7ea47ba5eadd0f5c9bcaa77c95dd7cf33b35716d8"
@@ -3177,8 +3192,8 @@
     },
     {
       "path": "drizzle/meta/_journal.json",
-      "size": 12055,
-      "sha256": "1593ed180ec999e10205b11fbfeb333584cd6f0c8a4a77625c37d1f088be4b6c"
+      "size": 12204,
+      "sha256": "d3b40f8d5189813bd2566b3f341dad2b74f9c29fb470e19f617440d85e0d20fd"
     },
     {
       "path": "engagement/README.md",
@@ -4511,6 +4526,11 @@
       "sha256": "4fa788bbf04de6c70e8f18cd75f7c3f9ae507682dbe93e41d64bb6d898a20f22"
     },
     {
+      "path": "lib/decision-outcomes.ts",
+      "size": 25560,
+      "sha256": "70a67362878e9eb83108e1ff271e1f49fab0f772d33a198539d06d6e3b1fa112"
+    },
+    {
       "path": "lib/decision-scoring.ts",
       "size": 9657,
       "sha256": "2a46225577fcf59a59ae5694eb3e2e73093e2ce9a21c45ce4e98b226ac182693"
@@ -4682,8 +4702,8 @@
     },
     {
       "path": "lib/growth-decisions.ts",
-      "size": 25599,
-      "sha256": "0d8753c46fac74aafb4b2122a9063a3fb567eadca1790cba73ee5706e7885290"
+      "size": 26226,
+      "sha256": "eac2d90e741b0bb1682743e371fc742e454793d495709e321babe2a95d377e4b"
     },
     {
       "path": "lib/growth-kernel-persistence.ts",
@@ -7207,8 +7227,8 @@
     },
     {
       "path": "tests/archive/stage-1.json",
-      "size": 93803,
-      "sha256": "896eb3c09662638409bee4bbea64af803e98954eb4678530d879e568fa3a8e75"
+      "size": 94538,
+      "sha256": "57480a0875fee9355d09562d42f7638c2399e24c547cda1e9ab417912d4f4cff"
     },
     {
       "path": "tests/archive/stage-2.json",
@@ -7491,6 +7511,11 @@
       "sha256": "0981610a68e593293992d99e77b96613c137f8f7eac80b90d5012f0b15f03f98"
     },
     {
+      "path": "tests/completed/decision-outcomes-20261029001303957.json",
+      "size": 1067,
+      "sha256": "28d597b1de3653b24f39f1d402d47c377b6dc0e2112c99337740050756e0a4ff"
+    },
+    {
       "path": "tests/completed/delivery-language-20261027131206289.json",
       "size": 1067,
       "sha256": "eaefe4c7ff5e76d4c98782113cc81a2d43d5e84cfcafdef3ce0b01016b60909f"
@@ -7677,8 +7702,8 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "size": 10504,
-      "sha256": "1f2f3dbddb9ec7647406fa8298e10e7c781dd164fdc95f584270137a11fde38f"
+      "size": 10509,
+      "sha256": "2c4a882bd569e2cf0cdf3efb49b74ce0f422352d40a9063023796c68dea213a8"
     },
     {
       "path": "tests/d1-runtime-bootstrap.test.mjs",
@@ -7688,7 +7713,7 @@
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
       "size": 15473,
-      "sha256": "e648561fffc12565f6740f2da59512c181a53af29adc2869ccd01ae12a79f780"
+      "sha256": "6db79f4aae3b264642ffae60d84088d95aa7244fe66d492ee1629ecf92de6991"
     },
     {
       "path": "tests/fail-closed-auth-f02.test.mjs",
@@ -7834,6 +7859,16 @@
       "path": "tests/pairs/coverage-map/boundaries.test.mjs",
       "size": 3036,
       "sha256": "2d9a7429119f92f0faf91f7e85b2abb92bd6cda0a3fb061a15a4f59f5d31d831"
+    },
+    {
+      "path": "tests/pairs/decision-outcomes/behavior.test.mjs",
+      "size": 11177,
+      "sha256": "e8afee0d8540c6169c4ba267f9b97047a14f371062da3709e3e58fe6454f342d"
+    },
+    {
+      "path": "tests/pairs/decision-outcomes/boundaries.test.mjs",
+      "size": 1216,
+      "sha256": "fba9f0244806d1390e502e69a0a87b2586650c6929a26f94a8950ad06a11ac07"
     },
     {
       "path": "tests/pairs/engagement-blueprints/behavior.test.mjs",
@@ -7997,8 +8032,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 13125,
-      "sha256": "d278ec3f4f1599b2b826aa6f56c555df67eafdabdb0733ad53c369d7286441f6"
+      "size": 14120,
+      "sha256": "d56f16b80f639c5386da7ebc8f0b32ab0a82adaa110d208608f53dccece9505c"
     },
     {
       "path": "tests/pairs/release-handover/behavior.test.mjs",

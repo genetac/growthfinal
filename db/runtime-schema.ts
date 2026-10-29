@@ -1995,6 +1995,41 @@ CREATE TABLE IF NOT EXISTS decision_briefs (
 	created_at text NOT NULL
 );
 CREATE UNIQUE INDEX IF NOT EXISTS decision_brief_version_idx ON decision_briefs (decision_id,brief_version);
+CREATE TABLE IF NOT EXISTS decision_outcomes (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	decision_id text NOT NULL,
+	decision_version integer NOT NULL,
+	score_id text,
+	scoring_version text NOT NULL,
+	predicted_score real,
+	confidence text NOT NULL,
+	action_type text NOT NULL,
+	window_json text NOT NULL,
+	metrics_json text NOT NULL,
+	verdict text NOT NULL,
+	observation_ids_json text NOT NULL DEFAULT '[]',
+	note text NOT NULL,
+	created_by text NOT NULL,
+	created_at text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS decision_outcome_idx ON decision_outcomes (workspace_id,decision_id,created_at);
+CREATE INDEX IF NOT EXISTS decision_outcome_version_idx ON decision_outcomes (workspace_id,scoring_version);
+CREATE TABLE IF NOT EXISTS scoring_versions (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	status text NOT NULL,
+	weights_json text NOT NULL,
+	based_on text NOT NULL,
+	report_json text NOT NULL,
+	note text NOT NULL,
+	proposed_by text NOT NULL,
+	proposed_at text NOT NULL,
+	decided_by text,
+	decided_at text,
+	decision_reason text
+);
+CREATE INDEX IF NOT EXISTS scoring_version_status_idx ON scoring_versions (workspace_id,status);
 
 `
   .replace(/\s+/g, " ")
