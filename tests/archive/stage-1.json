@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "2c4a882bd569e2cf0cdf3efb49b74ce0f422352d40a9063023796c68dea213a8",
+      "sha256": "50b97e46473c130888998ca5076abca61dcc3b8ac32e71a4ba34ea63b7722bfc",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "6db79f4aae3b264642ffae60d84088d95aa7244fe66d492ee1629ecf92de6991",
+      "sha256": "887cc55efa4742b5e124fc18afbe00686845b4b675e04f06478d8850fd73f301",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2579,6 +2579,20 @@
       "to": "6db79f4aae3b264642ffae60d84088d95aa7244fe66d492ee1629ecf92de6991",
       "at": "2026-10-29",
       "why": "Migration 0081 adds decision outcomes and scoring versions (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-migration-chain.test.mjs",
+      "from": "2c4a882bd569e2cf0cdf3efb49b74ce0f422352d40a9063023796c68dea213a8",
+      "to": "50b97e46473c130888998ca5076abca61dcc3b8ac32e71a4ba34ea63b7722bfc",
+      "at": "2026-10-29",
+      "why": "Migration 0082 adds link prospects (also in the runtime bootstrap schema)."
+    },
+    {
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "from": "6db79f4aae3b264642ffae60d84088d95aa7244fe66d492ee1629ecf92de6991",
+      "to": "887cc55efa4742b5e124fc18afbe00686845b4b675e04f06478d8850fd73f301",
+      "at": "2026-10-29",
+      "why": "Migration 0082 adds link prospects (also in the runtime bootstrap schema)."
     }
   ],
   "deletion": {

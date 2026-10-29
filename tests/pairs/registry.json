@@ -276,6 +276,22 @@
         }
       ],
       "receipt": "tests/completed/decision-outcomes-20261029001303957.json"
+    },
+    {
+      "id": "link-prospects-marketplace",
+      "purpose": "Link-gap prospects are read from the archived backlink intersection only, each with a stated reason and flags (platforms, low rank, one competitor, foreign domain); the business, compared competitors and domains already linking are skipped; rejecting needs a reason; decided prospects keep their status on refresh; only a shortlisted prospect is handed to the existing authority pipeline (where messages need approval and are sent by a person). Marketplace listings from the off-by-default, robots-honouring Scrapling adapter are stored as zero-cost market observations, once per URL per day, with history and change; only an observed answer from the current adapter is accepted.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/link-prospects-marketplace/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/link-prospects-marketplace/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/link-prospects-marketplace-20261029002441944.json"
     }
   ]
 }

@@ -25,6 +25,7 @@ from urllib.parse import urljoin, urlparse
 from urllib.robotparser import RobotFileParser
 
 import guard
+import marketplace
 from guard import RequestValidationError
 
 # The crawler backend is optional at import time so the service still boots
@@ -597,6 +598,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._run_crawl_route(lambda: self._competitors_crawl(payload))
             if self.path == "/v1/analyze/language":
                 return self._run_crawl_route(lambda: self._language_crawl(payload))
+            if self.path == "/v1/marketplace/listing":
+                return self._run_crawl_route(lambda: marketplace_listing(payload))
             return self._send(404, {"error": "not found"})
         except RequestValidationError as exc:
             return self._send(400, {"error": str(exc)})
@@ -683,6 +686,36 @@ def _pages_field(payload: dict, key: str, cap: int) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         _reject(f"{key} must be an integer")
     return max(1, min(value, cap))
+
+
+def marketplace_listing(payload, environ=None) -> dict:
+    """One public listing page from an allow-listed marketplace host (phase G). Off until the owner lists a host."""
+    if not isinstance(payload, dict):
+        _reject("body must be a JSON object")
+    unknown = sorted(set(payload) - {"url"})
+    if unknown:
+        _reject("unknown fields: " + ", ".join(unknown))
+    url = _string_field(payload, "url", guard.MAX_URL_LENGTH)
+    if not url:
+        _reject("url is required")
+    plan = guard.validate_public_http_url(url)
+    url = plan.canonical_url
+    hosts = marketplace.allowed_hosts(environ)
+    host = marketplace.host_allowed(url, hosts)
+    captured = int(time.time() * 1000)
+    if not host:
+        return {"status": "not_enabled", "reason": "This host is not in SCRAPLING_MARKETPLACE_HOSTS. Add it only after checking the platform's terms.", "requestedUrl": url, "capturedAt": captured}
+    deadline = time.monotonic() + CONFIG.crawl_deadline_seconds
+    if not robots_allowed(url, deadline=deadline):
+        return {"status": "blocked", "reason": "robots.txt disallowed the requested URL", "requestedUrl": url, "capturedAt": captured}
+    try:
+        outcome = guard.guarded_urlopen(url, timeout_s=15.0, max_bytes=min(CONFIG.max_body_bytes * 2, 2_097_152))
+    except guard.GuardError as exc:
+        return {"status": "failed", "requestedUrl": url, "error": str(exc), "capturedAt": captured}
+    if int(outcome.status) >= 400:
+        return {"status": "failed", "requestedUrl": url, "error": f"HTTP {outcome.status}", "capturedAt": captured}
+    listing = marketplace.extract_listing(outcome.body.decode("utf-8", errors="ignore"), outcome.url)
+    return {"status": "observed", "platform": host, "requestedUrl": url, "finalUrl": outcome.url, "truncated": bool(getattr(outcome, "truncated", False)), "listing": listing, "capturedAt": captured}
 
 
 def validate_business_payload(payload) -> dict:

@@ -1,6 +1,7 @@
 'use client';
 import {useCallback,useEffect,useState} from 'react';
 import {CalibrationPanel,DecisionOutcomes} from './decision-outcomes-panel';
+import {LinkProspects,MarketplaceListings} from './link-prospects-panel';
 
 type Item={id:string;title:string;actionType:string;state:string;version:number;approvedVersion:number|null;score:number|null;confidence:string|null;risk:string|null;provisional:boolean;coverage:number|null;evidenceObservedAt:string|null;updatedAt:string};
 type Comp={value:number|null;reason:string};
@@ -40,6 +41,8 @@ export function DecisionInbox({businessId}:{businessId:string}){
   {open&&<DecisionDetail d={open} brief={brief} busy={busy} act={act}/>}
   {open&&<DecisionOutcomes key={open.id+':'+open.revision} id={open.id} state={open.state} revision={open.revision} onChange={()=>void reload(open)}/>}
   <CalibrationPanel/>
+  <LinkProspects businessId={businessId}/>
+  <MarketplaceListings businessId={businessId}/>
   {err&&<p role="alert">{err}</p>}
  </section>;
 }

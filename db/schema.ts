@@ -3829,3 +3829,10 @@ export const scoringVersions = sqliteTable('scoring_versions', {
   reportJson:text('report_json').notNull(),note:text('note').notNull(),proposedBy:text('proposed_by').notNull(),proposedAt:text('proposed_at').notNull(),
   decidedBy:text('decided_by'),decidedAt:text('decided_at'),decisionReason:text('decision_reason'),
 },t=>[index('scoring_version_status_idx').on(t.workspaceId,t.status)]);
+
+// Link prospects (0082). See lib/link-prospects.ts.
+export const linkProspects = sqliteTable('link_prospects', {
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id').notNull(),domain:text('domain').notNull(),reason:text('reason').notNull(),
+  evidenceJson:text('evidence_json').notNull(),flagsJson:text('flags_json').notNull().default('[]'),observationId:text('observation_id').notNull(),status:text('status').notNull(),
+  statusReason:text('status_reason').notNull().default(''),authorityTargetId:text('authority_target_id'),revision:integer('revision').notNull().default(1),createdAt:text('created_at').notNull(),updatedBy:text('updated_by').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[uniqueIndex('link_prospect_domain_idx').on(t.businessId,t.domain),index('link_prospect_status_idx').on(t.workspaceId,t.businessId,t.status)]);

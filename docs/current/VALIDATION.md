@@ -18,6 +18,18 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Growth Decisions C–G: keyword discovery, decisions, clusters and briefs, outcomes, link prospects and marketplaces — 29 October 2026
+
+Same container (Node 24, PHP 8.3.6, Python 3). Nothing below is CI, a deployment or a live provider call; every provider answer in the tests is recorded.
+
+- Migrations `0079`–`0082` (also in the runtime bootstrap and Drizzle schemas). The kept migration chain and upgrade-transition tests were revised with recorded revisions: 81 files, 45 marked by the bootstrap fixture, 212 tables.
+- Pairs `keyword-discovery`, `growth-decisions`, `clusters-briefs`, `decision-outcomes` and `link-prospects-marketplace` run real SQL on the D1 stand-in.
+  - `decision-outcomes`: measurement window, outcome from synced Search Console rows and archived result pages, fallbacks and missing data, calibration with the minimum sample, suggested weights, approval of a scoring version and earlier scores kept.
+  - `link-prospects-marketplace`: prospects with reasons and flags from an archived intersection built by the adapter's own request function; review, refresh and hand-over; a marketplace listing produced by the Python adapter's own extraction and stored once per day with history.
+- Python: `scrapling-service/tests/test_marketplace.py` 7 tests OK; `test_security_f06.py` 63 tests OK.
+- Stage 3: 114 tests pass. Regression: 163 tests, 161 pass, 2 historical skips. Full release set (`--all`): 277 tests, 275 pass, 2 skips. `tsc --noEmit` clean; `audit-readonly` PASS; docs check PASS.
+- Not run: any live DataForSEO, Google Places, Search Console or marketplace request; the new panels in a browser; the Scout extension against the new listing endpoint; GitHub Actions (every run ends in `startup_failure`, decision D9). The engagement engine and client kits were not changed in these phases and were not re-run.
+
 ## Scan archive (Growth Decisions A–B) and review page languages — 29 October 2026
 
 Same container. Nothing below is CI, a deployment or a live provider call.

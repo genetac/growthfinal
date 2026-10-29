@@ -2030,6 +2030,25 @@ CREATE TABLE IF NOT EXISTS scoring_versions (
 	decision_reason text
 );
 CREATE INDEX IF NOT EXISTS scoring_version_status_idx ON scoring_versions (workspace_id,status);
+CREATE TABLE IF NOT EXISTS link_prospects (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	business_id text NOT NULL,
+	domain text NOT NULL,
+	reason text NOT NULL,
+	evidence_json text NOT NULL,
+	flags_json text NOT NULL DEFAULT '[]',
+	observation_id text NOT NULL,
+	status text NOT NULL,
+	status_reason text NOT NULL DEFAULT '',
+	authority_target_id text,
+	revision integer NOT NULL DEFAULT 1,
+	created_at text NOT NULL,
+	updated_by text NOT NULL,
+	updated_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS link_prospect_domain_idx ON link_prospects (business_id,domain);
+CREATE INDEX IF NOT EXISTS link_prospect_status_idx ON link_prospects (workspace_id,business_id,status);
 
 `
   .replace(/\s+/g, " ")
