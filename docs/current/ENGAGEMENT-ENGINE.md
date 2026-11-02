@@ -22,6 +22,14 @@ Status date: 29 October 2026. Engine version **0.8.0**, in [`engagement/`](../..
 - Retention: amounts stay; the link to the person is removed after 24 months without activity (reminder at 18 months to people who consented to push) or on an erasure request.
 - The kit holds only a public key and verifies a signed program file offline.
 
+## Generated client module selection (2 November 2026)
+
+- Selecting CRM in the client-project builder includes a staff-only customer directory at `/customer-directory.html` and `/api/admin/crm/contacts`. Staff can add or search canonical contacts without an order, member account, loyalty, or push. Matching identifiers reuse the existing contact; ambiguous matches are sent to the existing review queue. Adding a contact does not record consent or enrol them in loyalty.
+- Loyalty selects the customer-account foundation but no longer automatically selects restaurant pickup, menu or CRM. Staff-recorded activities remain subject to the signed program and coverage map; automatic order awards require the separately selected order module.
+- The shared engagement endpoint checks the enabled module for each action and approval subject, and filters its response. Customer, newsletter, push and cron routes have corresponding generated-kit guards. These are staging-source controls: existing staff permission, consent, approval and provider checks continue to apply.
+- For a generic client, the generated runtime reports the business type as `general` until an imported program states otherwise. It refuses loyalty activation and enrolment until an approved signed program containing both points and stamps has been imported. This prevents the restaurant defaults from silently becoming the client's active program.
+- The Node directory was exercised with the actual SQLite contact store, and Node/PHP source assemblies were generated from the kit sources. PHP execution, a full generated Node application run, live providers and host acceptance have not been verified for this change. The kit still contains shared and unselected source files; module switches do not yet produce physically separate minimal backends. The legacy customer list still derives from orders; use the new directory for contacts without orders.
+
 ## Reward wording
 
 - **Automatic.** When an operator creates a program draft, the rewards and the stamp-card prize get names that fit the business type in Lithuanian or English (`lib/engagement-rewards.ts`). The type comes from the business details, entered by hand or found by the scan (the intake category). Prices are given in euros of spend and converted through the program's own earn rate. Health gets no suggestions.

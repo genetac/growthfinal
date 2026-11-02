@@ -18,6 +18,14 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Standalone CRM and loyalty selection — 2 November 2026
+
+- The `standalone-crm` pair exercises a generated CRM-only Node route against the real in-memory SQLite contact store, including search, matching, absent consent, unauthorized and invalid requests, ambiguous matches, module guards and generic-program gating. The PHP assertions inspect generated source; they do not execute PHP.
+- CRM-only, loyalty-only, combined and neither-module staging packages were generated from locally reassembled Node and PHP kit sources. This checks source assembly and guard insertion, not installation, production startup or provider delivery. The PHP source assembly did not include the unavailable prebuilt member-page archive. The directory's add/search interaction was also checked in a browser with an in-memory mock; it did not exercise an authenticated kit server.
+- The pure Node engine/SQLite/contracts suites passed **139 tests** and the engine vectors matched. The retained backbone suite passed **8 tests**; the retained contact and consent suites passed **12 tests**. These are new local runs, not CI or hosted results.
+- The current environment lacks PHP and the PostgreSQL test dependency. Offline dependency installation was attempted but required packages were not in the cache, so the PHP runtime/8.1 checks, PostgreSQL tests, full project build, real Prisma runtime, real provider and actual-host checks remain open. No deployment or customer message was made.
+- The source inventories retain the previously recorded hashes for four unchanged binary archives unavailable in this checkout; changed and added source was hashed locally. A complete checkout must verify the whole inventory before a release.
+
 ## Scan archive (Growth Decisions A–B) and review page languages — 29 October 2026
 
 Same container. Nothing below is CI, a deployment or a live provider call.

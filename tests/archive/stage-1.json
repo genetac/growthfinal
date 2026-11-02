@@ -515,7 +515,7 @@
     },
     {
       "path": "tests/client-backbone.test.mjs",
-      "sha256": "6e7852d8ca891c9b26c82e325d861d24cc4f2344cfa96de8080be75b3da8fd60",
+      "sha256": "01564d44939cd14026a2227232217b6168715bab56657a991b6e5cf47cec925e",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2537,6 +2537,13 @@
       "to": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
       "at": "2026-10-29",
       "why": "Migration 0078 adds the two scan-archive tables (market_observations, observation_uses), also in the runtime bootstrap schema: one more marked file and two more tables."
+    },
+    {
+      "date": "2026-11-02",
+      "path": "tests/client-backbone.test.mjs",
+      "previousSha256": "6e7852d8ca891c9b26c82e325d861d24cc4f2344cfa96de8080be75b3da8fd60",
+      "sha256": "01564d44939cd14026a2227232217b6168715bab56657a991b6e5cf47cec925e",
+      "reason": "CRM and loyalty no longer require restaurant ordering or one another; retain the original dependency, permission and boundary assertions with the new independent selection."
     }
   ],
   "deletion": {

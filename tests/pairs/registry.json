@@ -212,6 +212,23 @@
         }
       ],
       "receipt": "tests/completed/scan-archive-20261028233121264.json"
+    },
+    {
+      "id": "standalone-crm",
+      "purpose": "Generate a CRM contact directory without orders, loyalty or push; select loyalty without restaurant orders; restrict shared customer-value actions and approvals to enabled modules.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/standalone-crm/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/standalone-crm/boundaries.test.mjs"
+        }
+      ],
+      "reopened": "2026-11-02: add a malformed imported-program boundary",
+      "receipt": "tests/completed/standalone-crm-20261102185018438.json"
     }
   ]
 }

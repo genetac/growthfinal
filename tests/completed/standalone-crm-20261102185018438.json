@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "pairId": "standalone-crm",
+  "status": "completed",
+  "completedAt": "2026-11-02T18:50:18.438Z",
+  "sourceBaseCommit": "d5f586394236dbb67d1bc81d5697517c31bf67bb",
+  "scope": "Controlled run on a locally reconstructed checkout based on the sourceOriginCommit; four large binary archives were unavailable. The test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/standalone-crm/behavior.test.mjs tests/pairs/standalone-crm/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "9d76885850acc614e9b7ac1731642027ff19ecff096843505b540a8f2bf2321b",
+  "testFiles": [
+    {
+      "path": "tests/pairs/standalone-crm/behavior.test.mjs",
+      "sha256": "2c861e3085815817869e4bfe24093581865f5f7833c9158b7eb0eed3df4889f8"
+    },
+    {
+      "path": "tests/pairs/standalone-crm/boundaries.test.mjs",
+      "sha256": "ee53f629465c6e75498e55f0c61c6a783d528739f599856010b21e3aa166e7a5"
+    }
+  ],
+  "sourceOriginCommit": "178b840de378cf0f4ada636834e250a86b00dbc8"
+}

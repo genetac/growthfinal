@@ -11,7 +11,8 @@ const restaurant=JSON.parse(readFileSync(new URL('../examples/client-backbone/re
 const general=JSON.parse(readFileSync(new URL('../examples/client-backbone/general.json',import.meta.url)));
 test('restaurant selection closes dependencies and keeps every connection and execution unverified',()=>{
   const plan=compileClientBackbone({...restaurant,modules:['loyalty','email']});
-  for(const id of ['business','admin','content','media','seo','accounts','menu','pickup','locations','loyalty','email'])assert.ok(plan.modules.some(row=>row.id===id),id);
+  for(const id of ['business','admin','content','media','seo','accounts','loyalty','email'])assert.ok(plan.modules.some(row=>row.id===id),id);
+  for(const id of ['menu','pickup','locations'])assert.ok(!plan.modules.some(row=>row.id===id),id);
   assert.deepEqual(plan.blockers,[]);assert.equal(plan.status,'ready-for-adapter-implementation');
   assert.deepEqual(plan.verification,{basis:'static-source-inspection',runtimeExecuted:false,providersVerified:false,deployed:false});
   assert.ok(plan.connections.every(row=>row.state==='not-verified'&&row.scope===restaurant.clientId));
@@ -53,7 +54,8 @@ test('invalid or credential-bearing origins, locale and time zone cannot enter a
 test('automation contract does not present proposed durable events or disabled marketing email as running features',()=>{
   const plan=compileClientBackbone({...restaurant,modules:['crm','payments']});assert.equal(plan.automation.state,'durable-client-outbox');assert.match(plan.automation.delivery,/durable notification and signed-outcome jobs/);
   assert.match(plan.modules.find(row=>row.id==='crm').support.note,/email is off until the owner switches it on/);assert.ok(plan.automation.proposedEvents.includes('payment.verified'));
-  assert.equal(plan.adminSections.find(row=>row.moduleId==='loyalty').permission,'owner');assert.equal(plan.adminSections.find(row=>row.moduleId==='accounts').permission,'customers');
+  const loyaltyPlan=compileClientBackbone({...restaurant,modules:['loyalty']});
+  assert.equal(loyaltyPlan.adminSections.find(row=>row.moduleId==='loyalty').permission,'owner');assert.equal(loyaltyPlan.adminSections.find(row=>row.moduleId==='accounts').permission,'customers');
   assert.equal(plan.contracts.contentWrite.conflictStatus,409);assert.ok(plan.contracts.documents.blockTypes.includes('business'));
 });
 test('CLI compiles a profile without launching dependencies and refuses to overwrite an existing file',()=>{

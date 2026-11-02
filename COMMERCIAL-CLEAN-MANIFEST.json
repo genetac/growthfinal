@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-10-28T23:31:22.503Z",
-  "fileCount": 1613,
+  "generatedAt": "2026-11-02T18:50:54.524Z",
+  "fileCount": 1620,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "scan-archive",
-    "reason": "Growth Decisions phase A-B: scan archive, reuse, backfill, prior knowledge"
+    "operation": "standalone-crm-loyalty-selection",
+    "reason": "Hash changed source locally and retain the existing inventory hashes for four unchanged archives unavailable in this checkout; verify the complete checkout before release."
   },
   "files": [
     {
@@ -2432,8 +2432,8 @@
     },
     {
       "path": "docs/current/ENGAGEMENT-ENGINE.md",
-      "size": 23344,
-      "sha256": "bc67e09ac88b7eeef7aaca905abeaed294459210102e8e72b3322812f071e053"
+      "size": 25265,
+      "sha256": "616b3aa753a32d19be03c3b041790aa18f022acb3406362d674eb01727302ef2"
     },
     {
       "path": "docs/current/ENGINE-INTEGRITY-RELEASE.md",
@@ -2517,8 +2517,8 @@
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 32503,
-      "sha256": "9bb1812e5f610f2a3b8967ffabed15c7576e19f0896be5670ae6cf7837fdd9e6"
+      "size": 32870,
+      "sha256": "00d0eb41e6f55e1467d0755cd2776320f769a8ea05dc46ef40bb734f5b482a76"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -2537,8 +2537,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 47199,
-      "sha256": "8132a86c57fbeab2ee7a14d12283416917e9db0d75926024e6606a098431e953"
+      "size": 48914,
+      "sha256": "7ea06e9db275045fc06391554b7c6a7d0ae4a42e1ad4bbf6a30f5427df18b4f3"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -4187,13 +4187,18 @@
     },
     {
       "path": "lib/client-backbone.ts",
-      "size": 23407,
-      "sha256": "385303d9fd85133e7886114a72a061a0f4eb744637e57aa4abb6521af53294c4"
+      "size": 23854,
+      "sha256": "454eebe3775f48861425871d759199608a787e57df36763a92582fbbc51db203"
     },
     {
       "path": "lib/client-designs.ts",
       "size": 278,
       "sha256": "47ab764b9d8114f650017c1c89338327ec19a2a0779932ec5e61814c8c4464f2"
+    },
+    {
+      "path": "lib/client-engagement-guards.ts",
+      "size": 13002,
+      "sha256": "01a5c0f871aa0ce72585b6483d4635de247caf7f4dcb7c8523b49f90e5673872"
     },
     {
       "path": "lib/client-module-guards.ts",
@@ -4232,8 +4237,13 @@
     },
     {
       "path": "lib/client-project-builder.ts",
-      "size": 13931,
-      "sha256": "65059611dd003091148a7eff00d1be047550fb4b57d270a0b96407ab566d0cf9"
+      "size": 18530,
+      "sha256": "875e3c0ce521538d221c4bd8e14ee14ab139da64e1d4a240566b3c09faacf3b0"
+    },
+    {
+      "path": "lib/client-project-crm.ts",
+      "size": 7835,
+      "sha256": "286748335c94df8e1f721029372f6b1fe30964d7922b00892b0f26118f1c352c"
     },
     {
       "path": "lib/client-project-zip.ts",
@@ -7152,8 +7162,8 @@
     },
     {
       "path": "tests/archive/stage-1.json",
-      "size": 92343,
-      "sha256": "8d89eba3592b110c3b1a5b84471bba01b0d28dc7d64859ee1c94e99ce9fd28d1"
+      "size": 92799,
+      "sha256": "b146dc88d6d5865efe29522e71ecb8f972d8e72305dc063199e091ef75447b8d"
     },
     {
       "path": "tests/archive/stage-2.json",
@@ -7252,8 +7262,8 @@
     },
     {
       "path": "tests/client-backbone.test.mjs",
-      "size": 7216,
-      "sha256": "6e7852d8ca891c9b26c82e325d861d24cc4f2344cfa96de8080be75b3da8fd60"
+      "size": 7382,
+      "sha256": "01564d44939cd14026a2227232217b6168715bab56657a991b6e5cf47cec925e"
     },
     {
       "path": "tests/client-runtime/README.md",
@@ -7571,6 +7581,16 @@
       "sha256": "3d9a3814a9a11f754193fd8348f2dab073bf93ee0685d4b6e63c2275942de43c"
     },
     {
+      "path": "tests/completed/standalone-crm-20261102184831625.json",
+      "size": 1212,
+      "sha256": "d16b8ebd7f16607543d528dcdd89db912e3e9f29a0cd0d211780805b9233d6f7"
+    },
+    {
+      "path": "tests/completed/standalone-crm-20261102185018438.json",
+      "size": 1212,
+      "sha256": "dc6babfd55644ae4f27960af781fc009d4755d750247d4a0e389d94e719fe36a"
+    },
+    {
       "path": "tests/completed/test-stages-20261028122210807.json",
       "size": 1037,
       "sha256": "975ee064f0a3da4a0548223f3c2ed724e9e6f2eb4b002208c2c9c02a70e4e990"
@@ -7684,6 +7704,11 @@
       "path": "tests/helpers/stage-fixture.mjs",
       "size": 1420,
       "sha256": "077315b62aec261e93c5d15bb6be3f71fa4b64a7bdbac393c26a5a6f42894b87"
+    },
+    {
+      "path": "tests/helpers/standalone-crm.mjs",
+      "size": 3022,
+      "sha256": "115dcf469b75b629219dd4e3e312a6e40bfc937e0ddede605e78f1571e8b4cf8"
     },
     {
       "path": "tests/helpers/stub-db.mjs",
@@ -7897,8 +7922,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 10522,
-      "sha256": "f83de006bc1fea6c145bac0401754d9ca10e4825654d875dfa5c400b8c92ee31"
+      "size": 11204,
+      "sha256": "3a66e8ab997d61477a3860019bcfa4bf72c09a86d5cf46f9917b762d20e9cb6e"
     },
     {
       "path": "tests/pairs/release-handover/behavior.test.mjs",
@@ -7939,6 +7964,16 @@
       "path": "tests/pairs/scan-archive/boundaries.test.mjs",
       "size": 5028,
       "sha256": "5047ecb67eae0933ba0f9c76ce3c1c7b1e5dfa82e65690e68cac8943f36e2e8c"
+    },
+    {
+      "path": "tests/pairs/standalone-crm/behavior.test.mjs",
+      "size": 2956,
+      "sha256": "2c861e3085815817869e4bfe24093581865f5f7833c9158b7eb0eed3df4889f8"
+    },
+    {
+      "path": "tests/pairs/standalone-crm/boundaries.test.mjs",
+      "size": 6500,
+      "sha256": "ee53f629465c6e75498e55f0c61c6a783d528739f599856010b21e3aa166e7a5"
     },
     {
       "path": "tests/pairs/test-stages/behavior.test.mjs",
