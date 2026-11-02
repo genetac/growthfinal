@@ -5,6 +5,7 @@ import {readClientZip,writeClientZip} from './client-project-zip.ts';
 import {clientDesigns} from './client-designs.ts';
 import {guardNodeEngagement,guardPhpEngagement,guardGeneralNodeRuntime,guardGeneralNodeLoyalty,guardGeneralPhpRuntime,guardGeneralPhpLoyalty,nodeModuleGuardSource,phpEngagementMethods} from './client-engagement-guards.ts';
 import {customerDirectoryPage,nodeContactsRoute,phpContactsApi} from './client-project-crm.ts';
+import {nodePipelineStore,nodePipelineRoute,pipelinePage} from './client-project-pipeline.ts';
 
 const encode=new TextEncoder(),decode=new TextDecoder(),escape=(value:string)=>value.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]!));
 const literal=(value:unknown)=>JSON.stringify(value).replace(/</g,'\\u003c');
@@ -58,7 +59,20 @@ INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('orders','{"prefix":"
    if(!files.has(runtimePath)||!files.has(loyaltyPath))throw Error('This client kit does not include the customer value runtime.');
    set(runtimePath,guardGeneralNodeRuntime(decode.decode(files.get(runtimePath))));set(loyaltyPath,guardGeneralNodeLoyalty(decode.decode(files.get(loyaltyPath))));
   }
-  if(enabled.includes('crm')){set('src/app/api/admin/crm/contacts/route.ts',nodeContactsRoute);set('public/customer-directory.html',customerDirectoryPage);}
+  if(enabled.includes('crm')){
+   set('src/app/api/admin/crm/contacts/route.ts',nodeContactsRoute);
+   set('src/lib/growth-crm-pipeline.ts',nodePipelineStore);
+   set('src/app/api/admin/crm/pipeline/route.ts',nodePipelineRoute);
+   set('public/crm-pipeline.html',pipelinePage);
+   const link='</main><script>',directory=customerDirectoryPage.replace(link,'<p><a href="/crm-pipeline.html">Sales pipeline</a></p>'+link);
+   if(directory===customerDirectoryPage)throw Error('Review the changed customer directory before adding the pipeline link.');
+   set('public/customer-directory.html',directory);
+   const operationsPath='src/lib/engagement-operations.ts',operations=files.get(operationsPath);
+   if(!operations)throw Error('The customer pipeline requires the owner access-request export.');
+   const source=decode.decode(operations),marker='    generatedAt: new Date().toISOString(), generatedBy: by, business: process.env.SITE_URL || "", data, orders,';
+   if(!source.includes(marker))throw Error('Review the changed access-request export before adding the customer pipeline.');
+   set(operationsPath,"import {CrmPipeline} from './growth-crm-pipeline';\n"+source.replace(marker,'    crmPipeline: new CrmPipeline(engine).exportContact(survivor),\n'+marker));
+  }
   if((enabled.includes('crm')||enabled.includes('loyalty'))&&files.has('public/engagement-review.html'))set('public/engagement-review.html',scopeEngagementReview(decode.decode(files.get('public/engagement-review.html')),enabled));
   const engagementPath='src/app/api/admin/engagement/route.ts';
   if((enabled.includes('crm')||enabled.includes('loyalty'))&&!files.has(engagementPath))throw Error('This client kit does not include the customer value runtime.');

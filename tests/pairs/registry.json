@@ -229,6 +229,22 @@
       ],
       "reopened": "2026-11-02: add a malformed imported-program boundary",
       "receipt": "tests/completed/standalone-crm-20261102185018438.json"
+    },
+    {
+      "id": "crm-pipeline",
+      "purpose": "Generated Node CRM-only clients support customer-linked sales opportunities, safe retries, stage revisions, privacy export and erasure, with staff permission and tenant boundaries; PHP parity remains open.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/crm-pipeline/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/crm-pipeline/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/crm-pipeline-20261102191053654.json"
     }
   ]
 }

@@ -9,7 +9,7 @@ export function build(runtime,modules,omit=[]){
  const review=read('client-runtime-adapters/shared/engagement-review.html');
  if(runtime==='node'){
   set('db/seed.sql','-- empty fixture\n');set('src/lib/settings.ts','// ---------- Reader ----------');set('src/app/api/site/route.ts','settings: publicSettings(s), categories: activeCats');
-  for(const path of ['engagement-runtime.ts','loyalty.ts'])set('src/lib/'+path,read('client-runtime-adapters/overlays/node/src/lib/'+path));
+  for(const path of ['engagement-runtime.ts','loyalty.ts','engagement-operations.ts'])set('src/lib/'+path,read('client-runtime-adapters/overlays/node/src/lib/'+path));
   for(const path of ['src/lib/engagement/adapters/sqlite/store.ts','src/lib/engagement/adapters/sqlite/contacts.ts','src/lib/kit-capabilities.json'])set(path,'fixture');
   set('public/engagement-review.html',review);
   for(const route of ['admin/engagement','admin/loyalty','admin/customers','cron/campaigns','cron/retention','cron/engagement-reconcile','me/newsletter','me/loyalty','me/push'])set('src/app/api/'+route+'/route.ts',read('client-runtime-adapters/overlays/node/src/app/api/'+route+'/route.ts'));
