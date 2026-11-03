@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "module-layer-review",
+  "status": "completed",
+  "completedAt": "2026-11-03T16:58:10.003Z",
+  "sourceBaseCommit": "117e16a2b9f427236b817eef8d3c51882a0e8830",
+  "scope": "Controlled working-tree run; test-file hashes pin this pair. Source began from local source equivalent to GitHub main f8ed4ee plus checkpoint 117e16a; fixture ZIP, stubbed authorization and D1 where applicable. This is not a locked full build, native PHP, browser, actual host or provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/module-layer-review/behavior.test.mjs tests/pairs/module-layer-review/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "18e2576bbfc9ffcba6677d4f7187fd10673885c53eb2414d6b312ccc314341a0",
+  "testFiles": [
+    {
+      "path": "tests/pairs/module-layer-review/behavior.test.mjs",
+      "sha256": "261961e5570aa077428549639b58ea3a97ed7431f594e94409ec3295c0880309"
+    },
+    {
+      "path": "tests/pairs/module-layer-review/boundaries.test.mjs",
+      "sha256": "1e2f303e2510fca009be0a3038cbb2f04b8c719edba5e6d3dd3808aceaddc41b"
+    }
+  ]
+}

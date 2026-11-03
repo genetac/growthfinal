@@ -14,6 +14,8 @@ command -v timeout >/dev/null || {
 
 node "${SITES_PROJECT_ROOT}/scripts/generate-client-engagement-overlay.mjs" --check
 node "${SITES_PROJECT_ROOT}/scripts/generate-client-intake-source.mjs" --check
+node "${SITES_PROJECT_ROOT}/scripts/generate-client-catalog-source.mjs" --check
+node "${SITES_PROJECT_ROOT}/scripts/generate-module-runbook-plan.mjs" --check
 
 vinext="${SITES_PROJECT_ROOT}/node_modules/.bin/vinext"
 if [[ ! -x "${vinext}" ]]; then

@@ -8,9 +8,11 @@ The current draft repairs Node merged-contact privacy across complete contact fa
 
 ## Review framework and restored checkpoint
 
-The original 61 cards are kept in the [historical runbook](MODULE-IMPLEMENTATION-RUNBOOK.md). The administration library presents ten distinct layers per area and can retain versioned project observations; these are outlines and recorded evidence, not proof of completion. Resolve each card's standalone behavior, data, authorization, actual Node and PHP adapters, website bindings, integrations, tests and operations for the selected client. The current checkpoint contains controlled Node CRM slices and a generated standalone Node intake slice; the later local appointment and catalogue drafts were lost in a workspace restore. The intake source was copied from the separate dirty checkout and verified using fixtures; the original checkout is preserved.
+The original 61 cards are kept in the [historical runbook](MODULE-IMPLEMENTATION-RUNBOOK.md). The administration library presents ten distinct layers per area and can retain versioned project observations; these are outlines and recorded evidence, not proof of completion. Resolve each card's standalone behavior, data, authorization, actual Node and PHP adapters, website bindings, integrations, tests and operations for the selected client. This checkpoint contains controlled Node CRM, intake and new independent catalog slices. The earlier local appointment and catalog drafts were lost in a workspace restore; the catalog slice was rebuilt. The intake source was copied from the separate dirty checkout and verified using fixtures; the original checkout is preserved.
 
 The runbook's independent modes conflict with current selector or acceptance assumptions for electronic signatures, invoices, payments, ecommerce, inventory, classes, memberships, check-in, access, mobile and point of sale. Review new scope without rewriting historic agreements. In particular, manual payment/invoicing/POS must not bypass the current fail-closed provider acceptance gate until mode-specific evidence checks and tests exist.
+
+The project evidence view now distinguishes individual checks and provider operations; acceptance requires separate intended-runtime evidence and every operator-declared provider result. This does not establish that the declared list matches the active configuration, and it does not implement the missing business modules. A mode-aware dependency resolver, provider-to-selected-configuration binding, project-history pagination and actual runtime/host checks remain next. Business-scoped module evidence is filtered at the project API after identity changes; review the remaining unscoped project events and other surfaces separately.
 
 ## Partly present in the audited kit: 16
 
@@ -23,7 +25,7 @@ The runbook's independent modes conflict with current selector or acceptance ass
 | Payments | Node checkout source | PHP payment/webhook adapters, merchant onboarding, refunds and settlement reconciliation. |
 | Email campaigns and automation | Newsletter consent, unsubscribe, suppression, review and sending controls | Client provider test and acceptance; provider-specific bounce/complaint automation. Campaigns stay off until the owner enables them after a real test. |
 | Support inbox and human handoff | Internal staff help tools | Customer inbox, assignment, escalation and channel connections. |
-| Product and service catalog | Restaurant menu items and availability | General variants, stock ownership and cross-system synchronization. |
+| Product and service catalog | Independent Node draft/publish, variants, prices, owner and public endpoints with controlled SQLite tests | Categories, images, import/export, availability, PHP adapter, retention, actual client build/browser/host and optional stock or price synchronization. |
 | Online store and ecommerce | Restaurant checkout | General catalog, fulfilment, returns and stock reconciliation. |
 | Pickup and delivery | Pickup workflow | Delivery/courier dispatch and a real provider integration if selected. |
 | Staff onboarding | Staff accounts and roles | Onboarding tasks, appropriate employee records, retention and offboarding. |
@@ -84,7 +86,7 @@ Business/competitor research, keyword research, content and articles, citations,
 
 1. Finish the CRM foundation: PHP pipeline parity, assignment/follow-up and live-host/privacy checks. Keep the CRM-only selection independent of loyalty, orders and marketing.
 2. General intake and appointment booking: a contact-to-request workflow, resource availability and double-booking protection, independently selectable with clearly declared shared foundations.
-3. Generic catalog and inventory, followed by ecommerce and payment adapters.
+3. Complete the generic catalog (including PHP and the missing management fields), then inventory, ecommerce and payment adapters.
 4. Quotes, invoices and accounting integrations, with explicit human/provider acceptance.
 5. Memberships, classes and check-in; then staff scheduling, finance and specialist hardware/mobile integrations.
 6. Messaging and automation channels only with their own permissions, consent, budget and provider tests. AI and advertising need separately approved operational boundaries.

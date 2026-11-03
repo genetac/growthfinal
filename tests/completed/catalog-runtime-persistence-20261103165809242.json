@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "catalog-runtime-persistence",
+  "status": "completed",
+  "completedAt": "2026-11-03T16:58:09.242Z",
+  "sourceBaseCommit": "117e16a2b9f427236b817eef8d3c51882a0e8830",
+  "scope": "Controlled working-tree run; test-file hashes pin this pair. Source began from local source equivalent to GitHub main f8ed4ee plus checkpoint 117e16a; fixture ZIP, stubbed authorization and D1 where applicable. This is not a locked full build, native PHP, browser, actual host or provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/catalog-runtime-persistence/behavior.test.mjs tests/pairs/catalog-runtime-persistence/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "68fdd924f1d38948861c9e49a17c37c57ec2a10c774a94aa79dd8b4fc7539b20",
+  "testFiles": [
+    {
+      "path": "tests/pairs/catalog-runtime-persistence/behavior.test.mjs",
+      "sha256": "834848c6fc198fc969ad49a4b4a426b55f860b84b9350a2c1d43e239d240784b"
+    },
+    {
+      "path": "tests/pairs/catalog-runtime-persistence/boundaries.test.mjs",
+      "sha256": "1972aa72e7e25224b2a6b7b42b3c1bc3598a62a94c7d7b73301484b3c9563ee8"
+    }
+  ]
+}

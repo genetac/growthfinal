@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "pairId": "module-runbook-build-gate",
+  "status": "completed",
+  "completedAt": "2026-11-03T16:49:32.995Z",
+  "sourceBaseCommit": "9df0707ed641dbd16a1ffd8c6f1b91b8e8b304ce",
+  "scope": "Controlled Node run against the reconstructed local working tree. Project persistence and identity use fixtures, UI uses server-rendered React, and the build gate stubs unrelated compilation. This is not native PHP, a full locked build, a live provider, actual host or client acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/module-runbook-build-gate/behavior.test.mjs tests/pairs/module-runbook-build-gate/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "865e0fcb92fcc1e11d733ed62370ce23c8d32beb5f7f6a800e38b85a1b47378b",
+  "testFiles": [
+    {
+      "path": "tests/pairs/module-runbook-build-gate/behavior.test.mjs",
+      "sha256": "3f97d99860d87a92a905f8a5531d93c44e107853ab069f7a273c160bdd3cc10a"
+    },
+    {
+      "path": "tests/pairs/module-runbook-build-gate/boundaries.test.mjs",
+      "sha256": "2c112aa2eab05441d866655adc5afef61facbf7eff8abfab998aec58f4e2ae08"
+    }
+  ],
+  "githubSourceBaseline": "f8ed4ee2224123b2f5485c8980b867048ca4f12a"
+}
