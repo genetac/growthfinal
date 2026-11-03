@@ -1,8 +1,16 @@
 # Module implementation backlog
 
-**Updated 2 November 2026.** This is a working inventory of the 61 solution areas, based on the 27 October Broader kit audit and reconciled with the later engagement handover and the current draft CRM changes. The labels describe the kit/source evidence, not a current production audit: code in the repository or a generated kit does not establish that a feature is independently packaged, configured for a client, tested on its host, connected to a real provider, or accepted. The historical [audit](MODULE-AUDIT.md) and [build plan](MODULE-BUILD-PLAN.md) retain their original date and broader journey detail.
+**Updated 3 November 2026.** This is a working inventory of the 61 solution areas, based on the 27 October Broader kit audit and reconciled with the later engagement handover and the current draft CRM changes. The labels describe the kit/source evidence, not a current production audit: code in the repository or a generated kit does not establish that a feature is independently packaged, configured for a client, tested on its host, connected to a real provider, or accepted. The historical [audit](MODULE-AUDIT.md) and [build plan](MODULE-BUILD-PLAN.md) retain their original date and broader journey detail.
 
 The objective is that a client selects the desired modules and receives a functioning backend for those selections. At present this is **not established for all modules**. Generated CRM-only Node source has customer contacts and a basic pipeline; PHP has the standalone directory but no pipeline yet. These use shared kit infrastructure, and source and controlled SQLite tests do not prove an actual deployment. Neither selection grants marketing consent or enables loyalty. External dependencies should be explicit, and an unbuilt module must not silently be represented as working.
+
+The current draft repairs Node merged-contact privacy across complete contact families and makes the repaired sources part of generated CRM/loyalty packages. The equivalent PHP source still needs native execution; wider downstream data, provider propagation and backup retention remain separate privacy work. Package provenance and artifact hashes improve traceability but do not complete a module or establish a working host.
+
+## Review framework and restored checkpoint
+
+The original 61 cards are kept in the [historical runbook](MODULE-IMPLEMENTATION-RUNBOOK.md). The administration library presents ten distinct layers per area and can retain versioned project observations; these are outlines and recorded evidence, not proof of completion. Resolve each card's standalone behavior, data, authorization, actual Node and PHP adapters, website bindings, integrations, tests and operations for the selected client. The current checkpoint contains controlled Node CRM slices and a generated standalone Node intake slice; the later local appointment and catalogue drafts were lost in a workspace restore. The intake source was copied from the separate dirty checkout and verified using fixtures; the original checkout is preserved.
+
+The runbook's independent modes conflict with current selector or acceptance assumptions for electronic signatures, invoices, payments, ecommerce, inventory, classes, memberships, check-in, access, mobile and point of sale. Review new scope without rewriting historic agreements. In particular, manual payment/invoicing/POS must not bypass the current fail-closed provider acceptance gate until mode-specific evidence checks and tests exist.
 
 ## Partly present in the audited kit: 16
 
@@ -10,7 +18,7 @@ The objective is that a client selects the desired modules and receives a functi
 | --- | --- | --- |
 | Local SEO and business profiles | Site metadata and business information | Provider-specific profile edits, citations and measured outcomes. |
 | Reviews and reputation | Rating display | Eligible review requests, suppression, delivery and staff response queue. |
-| Online forms and intake | Restaurant requests | General forms, validation, duplicate/spam controls and staff handoff. |
+| Online forms and intake | Restaurant requests; independently selected Node source for forms, submission and staff inbox with controlled tests | Intended-host auth and edge abuse controls, full client build/browser, PHP parity, retention and real-host acceptance. Optional CRM handoff. |
 | CRM and sales pipeline | Contacts in Node/PHP; basic Node pipeline in the draft | PHP pipeline, assignment and follow-up, external sync, intended-host verification. |
 | Payments | Node checkout source | PHP payment/webhook adapters, merchant onboarding, refunds and settlement reconciliation. |
 | Email campaigns and automation | Newsletter consent, unsubscribe, suppression, review and sending controls | Client provider test and acceptance; provider-specific bounce/complaint automation. Campaigns stay off until the owner enables them after a real test. |

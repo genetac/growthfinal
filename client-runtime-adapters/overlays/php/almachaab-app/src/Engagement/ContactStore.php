@@ -8,6 +8,8 @@ use Alma\Db;
 /** Canonical contacts, consent, merging and segments on the kit's SQLite file. Port of ContactStore in the Node adapter. */
 final class ContactStore
 {
+    /** Start from a verified survivor and find every merged ancestor in this business. */
+    public const FAMILY_SQL = 'WITH RECURSIVE contact_family(id) AS (SELECT ? UNION SELECT c.id FROM eng_contacts c JOIN contact_family f ON c.merged_into = f.id WHERE c.tenant_id = ?)';
     public Store $engine;
     private array $refs = [];
 
@@ -32,8 +34,22 @@ final class ContactStore
     public function resolve(string $id): ?array
     {
         $c = $this->get($id);
-        for ($i = 0; $c && $c['mergedInto'] && $i < 20; $i++) $c = $this->get($c['mergedInto']);
+        $seen = [];
+        while ($c && $c['mergedInto']) {
+            if (isset($seen[$c['id']]) || count($seen) >= 10000) return null;
+            $seen[$c['id']] = true;
+            $c = $this->get($c['mergedInto']);
+        }
         return $c;
+    }
+
+    /** The survivor and its complete merge family, limited to the current business. */
+    public function family(string $contactId): array
+    {
+        $root = $this->resolve($contactId);
+        if (!$root) throw new EngagementError('unknown_contact', 'unknown contact or invalid merge chain');
+        $rows = Db::all(self::FAMILY_SQL . ' SELECT id FROM contact_family ORDER BY id', [$root['id'], $this->tenant()]);
+        return ['survivor' => $root['id'], 'ids' => array_map(fn($r) => (string) $r['id'], $rows)];
     }
 
     public function forLink(string $sourceType, string $sourceId): ?array
@@ -177,21 +193,24 @@ final class ContactStore
 
     // ---- erasure (H4) --------------------------------------------------------------------------
 
-    /** Write off every account, withdraw every consent, strip the contact of name, e-mail, phone and links. Consent rows stay as proof, no longer pointing at anyone. in = now, actor */
+    /** Remove direct identifiers and write off accounts for the contact family. Consent history and contact IDs remain pseudonymous; legacy links, free-text notes, orders, provider data and backups need separate privacy handling. in = now, actor */
     public function erase(string $contactId, array $in): array
     {
         return $this->engine->tx(function () use ($contactId, $in) {
-            if (!$this->get($contactId)) throw new EngagementError('unknown_contact', 'unknown contact');
+            $family = $this->family($contactId);
             $forfeited = 0;
-            $accounts = $this->accountIds($contactId);
+            $accounts = [];
+            foreach ($family['ids'] as $id) foreach ($this->accountIds($id) as $account) $accounts[] = $account;
             foreach ($accounts as $a) $forfeited += $this->engine->erase($a, $in['now'], $in['actor'])['forfeited'];
-            $current = Consent::current($this->consents($contactId));
-            foreach (Consent::PURPOSES as $purpose) {
-                if (($current[$purpose]['state'] ?? null) === 'granted') {
-                    Db::exec('INSERT INTO eng_consents (id, tenant_id, contact_id, purpose, state, version, source, at) VALUES (?,?,?,?,?,?,?,?)', [Units::uuid(), $this->tenant(), $contactId, $purpose, 'withdrawn', 'erasure', 'erasure', $in['now']]);
+            foreach ($family['ids'] as $id) {
+                $current = Consent::current($this->consents($id));
+                foreach (Consent::PURPOSES as $purpose) {
+                    if (($current[$purpose]['state'] ?? null) === 'granted') {
+                        Db::exec('INSERT INTO eng_consents (id, tenant_id, contact_id, purpose, state, version, source, at) VALUES (?,?,?,?,?,?,?,?)', [Units::uuid(), $this->tenant(), $id, $purpose, 'withdrawn', 'erasure', 'erasure', $in['now']]);
+                    }
                 }
+                Db::exec("UPDATE eng_contacts SET name = '', email_norm = NULL, phone_norm = NULL, user_id = NULL, pseudonymized_at = ? WHERE id = ? AND tenant_id = ? AND pseudonymized_at IS NULL", [$in['now'], $id, $this->tenant()]);
             }
-            Db::exec("UPDATE eng_contacts SET name = '', email_norm = NULL, phone_norm = NULL, user_id = NULL, pseudonymized_at = ? WHERE id = ?", [$in['now'], $contactId]);
             return ['forfeited' => $forfeited, 'accounts' => count($accounts)];
         });
     }
@@ -200,7 +219,7 @@ final class ContactStore
 
     private function accountIds(string $contactId): array
     {
-        return array_map(fn($r) => (string) $r['id'], Db::all("SELECT id FROM eng_accounts WHERE subject_type = 'contact' AND subject_id = ?", [$contactId]));
+        return array_map(fn($r) => (string) $r['id'], Db::all("SELECT id FROM eng_accounts WHERE tenant_id = ? AND subject_type = 'contact' AND subject_id = ?", [$this->tenant(), $contactId]));
     }
 
     private function accountsOf(string $contactId): array

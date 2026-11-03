@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "pairId": "client-source-provenance",
+  "status": "completed",
+  "completedAt": "2026-11-02T22:06:39.819Z",
+  "sourceBaseCommit": "f7456b747598fb62f5634e4c03140e3ad0f74893",
+  "scope": "Controlled Node/SQLite run on a reconstructed checkout based on sourceOriginCommit; sourceBaseCommit is a local synthetic checkpoint, and four archives and native PHP were unavailable. Test-file hashes pin this pair. This is not host or provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/client-source-provenance/behavior.test.mjs tests/pairs/client-source-provenance/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "199def038b087e21f065267a954b349c717171b9ca04f062d22bb0510381f472",
+  "testFiles": [
+    {
+      "path": "tests/pairs/client-source-provenance/behavior.test.mjs",
+      "sha256": "dc18eb5663eaa416865f68c92f2a0da261546d79a2eb66aa8340d661cbf7372a"
+    },
+    {
+      "path": "tests/pairs/client-source-provenance/boundaries.test.mjs",
+      "sha256": "ff6e29230c9a9c69849b46382ae699ab80d2fceb18b565d86007b2e835d33ad2"
+    }
+  ],
+  "sourceOriginCommit": "06104557c6a88512765a6f231889808cd80b0d74"
+}

@@ -277,6 +277,7 @@ CREATE TABLE IF NOT EXISTS eng_contacts (
 CREATE UNIQUE INDEX IF NOT EXISTS eng_contacts_email ON eng_contacts(tenant_id, email_norm) WHERE email_norm IS NOT NULL AND merged_into IS NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS eng_contacts_user ON eng_contacts(tenant_id, user_id) WHERE user_id IS NOT NULL AND merged_into IS NULL;
 CREATE INDEX IF NOT EXISTS eng_contacts_phone ON eng_contacts(tenant_id, phone_norm);
+CREATE INDEX IF NOT EXISTS eng_contacts_merged ON eng_contacts(tenant_id, merged_into);
 
 -- Which kit record belongs to which contact (orders, bookings, check-ins…).
 CREATE TABLE IF NOT EXISTS eng_contact_links (

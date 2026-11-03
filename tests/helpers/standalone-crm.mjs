@@ -1,10 +1,11 @@
 import {readFileSync} from 'node:fs';
 import {buildClientProject} from '../../lib/client-project-builder.ts';
 import {readClientZip,writeClientZip} from '../../lib/client-project-zip.ts';
+import {clientEngagementOverlay} from '../../lib/client-engagement-overlay.generated.ts';
 
 const root=new URL('../../',import.meta.url),enc=new TextEncoder(),dec=new TextDecoder();
 const read=p=>readFileSync(new URL(p,root),'utf8');
-export function build(runtime,modules,omit=[]){
+export function build(runtime,modules,omit=[],overrides={}){
  const files=new Map(),set=(p,s)=>files.set(p,enc.encode(s));
  const review=read('client-runtime-adapters/shared/engagement-review.html');
  if(runtime==='node'){
@@ -23,6 +24,8 @@ export function build(runtime,modules,omit=[]){
   set('almachaab-app/src/Api/EngagementApi.php',read('client-runtime-adapters/overlays/php/almachaab-app/src/Api/EngagementApi.php'));
   set('public_html/engagement-review.html',review);
  }
+ for(const [path,row] of Object.entries(clientEngagementOverlay[runtime]))set(path,row.source);
+ for(const [path,content] of Object.entries(overrides))set(path,content);
  for(const path of omit)files.delete(path);
  const profile={schemaVersion:1,clientId:'fixture',displayName:'Sample Studio',runtime,vertical:'general',origin:'https://example.test',designId:'calm-local',market:{city:'Kaunas',country:'LT',locale:'lt-LT',timeZone:'Europe/Vilnius',currency:'EUR'},modules};
  const result=buildClientProject(writeClientZip(files),{profile,identity:{phone:'',address:''},evidenceHash:'fixture',pageBriefs:[]});

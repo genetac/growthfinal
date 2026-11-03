@@ -10,6 +10,7 @@ import {loadUnifiedDossier} from '@/lib/unified-dossier';
 import {loadClientPresentationSelection} from '@/lib/client-presentation-storage';
 import {siteBackboneProfile,sitePageBriefs} from '@/lib/site-delivery-plan';
 import {buildClientProject} from '@/lib/client-project-builder';
+import {clientArtifactIdentity} from '@/lib/client-artifact-identity';
 import {fetchPublicWebsite} from '@/lib/public-web-fetch';
 import registry from '@/public/client-kits/registry.json';
 import {readBoundedText} from '@/lib/request-boundary';
@@ -25,7 +26,7 @@ export async function POST(request:Request){try{
   const details=JSON.parse(receipt.detailsJson),origin=details.manifest.profile.previewOrigin||details.manifest.profile.origin;
   const response=await fetchPublicWebsite(origin+'/api/health');if(!response.ok)throw Error('Staging health check did not succeed.');
   const health=await response.json() as {ok?:boolean;manifestHash?:string};if(health.ok!==true||health.manifestHash!==receipt.manifestHash)throw Error('The running site does not attest to this exact client manifest. Rebuild and redeploy it.');
-  await getDb().insert(clientDeliveryReceipts).values({id:'delivery_'+crypto.randomUUID(),workspaceId:snapshot.workspace.id,businessId,manifestHash:receipt.manifestHash,stage:'staging-health',state:'observed',detailsJson:JSON.stringify({origin,sourceReceiptId:receipt.id,scope:'Health and manifest match only; payments, restore and production readiness remain separate.'}),actor:actorFromRequest(request)});
+  await getDb().insert(clientDeliveryReceipts).values({id:'delivery_'+crypto.randomUUID(),workspaceId:snapshot.workspace.id,businessId,manifestHash:receipt.manifestHash,stage:'staging-health',state:'observed',detailsJson:JSON.stringify({origin,sourceReceiptId:receipt.id,scope:'Health and manifest match only; this does not attest the generated archive bytes. Payments, restore and production readiness remain separate.'}),actor:actorFromRequest(request)});
   return NextResponse.json({ok:true,detail:'Staging health and exact manifest observed. Provider and restore tests remain required.'},{headers});
  }
  const saved=await loadClientPresentationSelection(snapshot.workspace.id,businessId);if(!saved||saved.revision!==input.revision)throw Error('Save the module choices, then reload the current selection before generating source.');
@@ -37,9 +38,9 @@ export async function POST(request:Request){try{
  const templateResponse=await assets.fetch(new Request(new URL('/client-kits/'+template.file,request.url)));if(!templateResponse.ok)throw Error('Client template could not be loaded.');
  const templateBytes=new Uint8Array(await templateResponse.arrayBuffer());if(await hash(templateBytes)!==template.sha256)throw Error('Client template checksum mismatch.');
  const built=buildClientProject(templateBytes,{profile,identity:{phone:dossier.presentation.identity.phone,address:dossier.presentation.identity.address,mapsUrl:dossier.presentation.identity.mapsUrl},evidenceHash:dossier.evidenceHash,pageBriefs:sitePageBriefs(dossier)});
- const manifestHash=await hash(new TextEncoder().encode(JSON.stringify(built.manifest))),artifactKey=`client-projects/${snapshot.workspace.id}/${businessId}/${manifestHash}.zip`;
+ const manifestHash=await hash(new TextEncoder().encode(JSON.stringify(built.manifest))),{artifactKey,artifactSha256}=clientArtifactIdentity(snapshot.workspace.id,businessId,manifestHash,built.bytes);
  if(!env.BUCKET)throw Error('Project storage is not configured.');
  await env.BUCKET.put(artifactKey,built.bytes,{httpMetadata:{contentType:'application/zip'}});
- await getDb().insert(clientDeliveryReceipts).values({id:'delivery_'+crypto.randomUUID(),workspaceId:snapshot.workspace.id,businessId,manifestHash,stage:'source',state:'generated',artifactKey,detailsJson:JSON.stringify({manifest:built.manifest,templateSha256:template.sha256,files:built.files,selectionRevision:saved.revision}),actor:actorFromRequest(request)});
- return new Response(built.bytes,{headers:{...headers,'Content-Type':'application/zip','Content-Disposition':`attachment; filename="${profile.clientId}-source.zip"`,'X-Manifest-Hash':manifestHash}});
+ await getDb().insert(clientDeliveryReceipts).values({id:'delivery_'+crypto.randomUUID(),workspaceId:snapshot.workspace.id,businessId,manifestHash,stage:'source',state:'generated',artifactKey,detailsJson:JSON.stringify({manifest:built.manifest,artifactSha256,templateSha256:template.sha256,files:built.files,selectionRevision:saved.revision}),actor:actorFromRequest(request)});
+ return new Response(built.bytes,{headers:{...headers,'Content-Type':'application/zip','Content-Disposition':`attachment; filename="${profile.clientId}-source.zip"`,'X-Manifest-Hash':manifestHash,'X-Artifact-SHA256':artifactSha256}});
 }catch(error){return NextResponse.json({error:error instanceof Error?error.message:'Project generation failed.'},{status:400,headers});}}

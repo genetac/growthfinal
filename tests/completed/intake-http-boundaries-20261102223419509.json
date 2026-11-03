@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "intake-http-boundaries",
+  "status": "completed",
+  "completedAt": "2026-11-02T22:34:19.509Z",
+  "sourceBaseCommit": "e5c072726af656cf4530b9085f339f0b9fdee843",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/intake-http-boundaries/behavior.test.mjs tests/pairs/intake-http-boundaries/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "7e5af3bb03c27bf7a1061f7555cc9bf1a0571dd6563c6312ec103d96b0568011",
+  "testFiles": [
+    {
+      "path": "tests/pairs/intake-http-boundaries/behavior.test.mjs",
+      "sha256": "801bbdf5309ae46574f8504ff2db3646b61a5b1b1a134c7e102cb91c601d135a"
+    },
+    {
+      "path": "tests/pairs/intake-http-boundaries/boundaries.test.mjs",
+      "sha256": "c6343a6eb3d157d66e10efc70eb6800e1d48bea0ccfe5dd4dbfe8d4293d07b81"
+    }
+  ]
+}

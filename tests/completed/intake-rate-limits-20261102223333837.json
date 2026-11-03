@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "intake-rate-limits",
+  "status": "completed",
+  "completedAt": "2026-11-02T22:33:33.837Z",
+  "sourceBaseCommit": "e5c072726af656cf4530b9085f339f0b9fdee843",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/intake-rate-limits/behavior.test.mjs tests/pairs/intake-rate-limits/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "3317a4800cb4f323d3a5bcce1cd1128af706ed0165a7c3897d2ffd42ea15f019",
+  "testFiles": [
+    {
+      "path": "tests/pairs/intake-rate-limits/behavior.test.mjs",
+      "sha256": "2861d940d85734818fbce3d80cbf1337e5631dd9154c2c9dbf1761325e8fe770"
+    },
+    {
+      "path": "tests/pairs/intake-rate-limits/boundaries.test.mjs",
+      "sha256": "838cbd029ea7cae14748c90c839b39a558b43375fe0e1a7494458cef3c4bee8a"
+    }
+  ]
+}

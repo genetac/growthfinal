@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "intake-inbox-pagination",
+  "status": "completed",
+  "completedAt": "2026-11-02T22:36:14.410Z",
+  "sourceBaseCommit": "e5c072726af656cf4530b9085f339f0b9fdee843",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/intake-inbox-pagination/behavior.test.mjs tests/pairs/intake-inbox-pagination/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "c86aef66be3968a9010196d877643cd7b62e3ed89f4312c9da83158aedb8f427",
+  "testFiles": [
+    {
+      "path": "tests/pairs/intake-inbox-pagination/behavior.test.mjs",
+      "sha256": "bc7f92ac1bef1980d2e87e307a57016960d3bb508c0c03ad3d3903c70da1693a"
+    },
+    {
+      "path": "tests/pairs/intake-inbox-pagination/boundaries.test.mjs",
+      "sha256": "9c81a89f76ee088e3dbf06ee46f2fdabe616d04c102d8429534a893d95f4c388"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "standalone-intake-node",
+  "status": "completed",
+  "completedAt": "2026-11-02T22:37:33.655Z",
+  "sourceBaseCommit": "e5c072726af656cf4530b9085f339f0b9fdee843",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/standalone-intake-node/behavior.test.mjs tests/pairs/standalone-intake-node/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "ceabcd8ced58e32dec0968b7a48d13b888d6c9ab429b731cc89459e098161f2d",
+  "testFiles": [
+    {
+      "path": "tests/pairs/standalone-intake-node/behavior.test.mjs",
+      "sha256": "d6005d81e8a4ffeecb0ded5ce0445a626addee261ec5940f60a4185e3a01125c"
+    },
+    {
+      "path": "tests/pairs/standalone-intake-node/boundaries.test.mjs",
+      "sha256": "50672daf9e3944fae404e57e8ce09f2a98d6570ac0f10c3073602d1896f59cc7"
+    }
+  ]
+}

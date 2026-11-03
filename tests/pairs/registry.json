@@ -245,6 +245,294 @@
         }
       ],
       "receipt": "tests/completed/crm-pipeline-20261102191053654.json"
+    },
+    {
+      "id": "merged-contact-privacy",
+      "purpose": "Node SQLite exports and erases complete merged-contact families without losing consent history, ledger integrity, tenant isolation or all-or-nothing behavior.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/merged-contact-privacy/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/merged-contact-privacy/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/merged-contact-privacy-20261102215948918.json"
+    },
+    {
+      "id": "merged-contact-privacy-php",
+      "purpose": "Native PHP/PDO SQLite contract for complete merged-contact exports and erasure, including funded accounts, long chains and fail-closed boundaries.",
+      "status": "active",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/merged-contact-privacy-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/merged-contact-privacy-php/boundaries.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "engagement-source-overlay",
+      "purpose": "Generated CRM/loyalty source packages carry the current tenant-scoped privacy repair, record its digest, and refuse stale or unexpected engine files.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engagement-source-overlay/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engagement-source-overlay/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/engagement-source-overlay-20261102220432573.json"
+    },
+    {
+      "id": "merged-contact-identifiers",
+      "purpose": "An authorized access export includes the identifying fields stored on all merged aliases while retaining business and customer isolation.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/merged-contact-identifiers/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/merged-contact-identifiers/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/merged-contact-identifiers-20261102220534806.json"
+    },
+    {
+      "id": "client-source-provenance",
+      "purpose": "Generated client packages identify their exact input template and record added, modified and removed source files with verifiable hashes.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/client-source-provenance/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/client-source-provenance/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/client-source-provenance-20261102220639819.json"
+    },
+    {
+      "id": "client-artifact-identity",
+      "purpose": "Generated source archives use storage keys and receipts bound to their actual bytes as well as the client manifest, avoiding overwrite when builder output changes.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/client-artifact-identity/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/client-artifact-identity/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/client-artifact-identity-20261102220938170.json"
+    },
+    {
+      "id": "contact-export-snapshot",
+      "purpose": "Access exports read a consistent contact family while concurrent writes are excluded and release their transaction on failure.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/contact-export-snapshot/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/contact-export-snapshot/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/contact-export-snapshot-20261102221141739.json"
+    },
+    {
+      "id": "standalone-intake-store",
+      "purpose": "Standalone Node SQLite forms and inbox preserve submissions, safe retries, business isolation, privacy removal and concurrent deduplication without CRM or external providers.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/standalone-intake-store/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/standalone-intake-store/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/standalone-intake-store-20261102222408322.json"
+    },
+    {
+      "id": "intake-answer-keys",
+      "purpose": "Intake answers use only explicitly submitted fields and reject prototype keys.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/intake-answer-keys/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/intake-answer-keys/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/intake-answer-keys-20261102222732562.json"
+    },
+    {
+      "id": "module-layer-review",
+      "purpose": "Map each original runbook card to independently reviewable layers with source and runtime limits made explicit.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-layer-review/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-layer-review/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-layer-review-20261103152321872.json",
+      "reopened": "2026-11-03: intake source recovered; replace the historical no-binding boundary with the generated-route source boundary. Earlier receipt retained."
+    },
+    {
+      "id": "module-layer-evidence",
+      "purpose": "Scope observations by module, layer, runtime, build, plan and business without inferring client acceptance.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-layer-evidence/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-layer-evidence/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-layer-evidence-20261103152022859.json"
+    },
+    {
+      "id": "module-layer-project",
+      "purpose": "Persist authorized layer observations with revision, retry, identity and read-only boundaries.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-layer-project/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-layer-project/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-layer-project-20261103152025073.json"
+    },
+    {
+      "id": "module-layer-ui",
+      "purpose": "Render per-module layer plans and project evidence with honest scope and permission boundaries.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-layer-ui/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-layer-ui/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-layer-ui-20261103152026138.json"
+    },
+    {
+      "id": "intake-rate-limits",
+      "purpose": "Public intake uses a durable business-wide request limit with atomic concurrent enforcement and no trust in client IP headers.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/intake-rate-limits/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/intake-rate-limits/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/intake-rate-limits-20261102223333837.json"
+    },
+    {
+      "id": "intake-http-boundaries",
+      "purpose": "Intake HTTP input enforces bounded JSON, staff origin checks and safe error responses.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/intake-http-boundaries/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/intake-http-boundaries/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/intake-http-boundaries-20261102223419509.json"
+    },
+    {
+      "id": "intake-inbox-pagination",
+      "purpose": "Intake staff can page through all requests without losing same-time entries or crossing business boundaries.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/intake-inbox-pagination/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/intake-inbox-pagination/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/intake-inbox-pagination-20261102223614410.json"
+    },
+    {
+      "id": "standalone-intake-node",
+      "purpose": "Generated Node intake-only clients expose owner-managed forms, a staff inbox and a public duplicate-safe submission flow with permissions and abuse bounds.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/standalone-intake-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/standalone-intake-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/standalone-intake-node-20261102223733655.json"
+    },
+    {
+      "id": "intake-runtime-persistence",
+      "purpose": "Standalone Node intake persists in the client SQLite file and is isolated between client data directories, including a consistent backup copy.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/intake-runtime-persistence/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/intake-runtime-persistence/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/intake-runtime-persistence-20261102223800428.json"
     }
   ]
 }

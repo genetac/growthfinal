@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "pairId": "merged-contact-privacy",
+  "status": "completed",
+  "completedAt": "2026-11-02T21:59:48.918Z",
+  "sourceBaseCommit": "f7456b747598fb62f5634e4c03140e3ad0f74893",
+  "scope": "Controlled Node/SQLite run on a reconstructed checkout based on sourceOriginCommit; sourceBaseCommit is a local synthetic checkpoint, and four archives and native PHP were unavailable. Test-file hashes pin this pair. This is not host or provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/merged-contact-privacy/behavior.test.mjs tests/pairs/merged-contact-privacy/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "8dcf7c27febe168d153ab0d6c31275b9e76d3a78a92f604d68b1f50ee6077e5f",
+  "testFiles": [
+    {
+      "path": "tests/pairs/merged-contact-privacy/behavior.test.mjs",
+      "sha256": "7c7fcf9b42399037681f9ae12251c52cc27027881b5000df74510e6ae785e5a4"
+    },
+    {
+      "path": "tests/pairs/merged-contact-privacy/boundaries.test.mjs",
+      "sha256": "b915c18e3a6342e0154196c42194ba0e50a9917948c09b5d2142f668faa9edd8"
+    }
+  ],
+  "sourceOriginCommit": "06104557c6a88512765a6f231889808cd80b0d74"
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Send a request</title><style>
+body{margin:0;background:#f5f8f5;color:#20332c;font:16px/1.5 system-ui}main{max-width:680px;margin:auto;padding:32px 18px}form{display:grid;gap:16px;padding:22px;background:white;border:1px solid #d8e4dc;border-radius:12px}label{display:grid;gap:5px}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #aabdb1;border-radius:7px}input[type=checkbox]{width:20px;height:20px}.check{display:flex;align-items:center;gap:9px}button{background:#165c47;color:white;border:0;cursor:pointer}button:disabled{opacity:.6}.trap{position:absolute;left:-10000px}#status{min-height:1.5em}
+</style></head><body><main><a href="/">← Home</a><h1 id="title">Send a request</h1><p id="status" role="status" aria-live="polite">Loading the form…</p><form id="form" hidden><div id="fields"></div><p id="notice"></p><label class="trap" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label><button type="submit">Send request</button></form></main><script>
+(()=>{'use strict';
+ const $=id=>document.getElementById(id),form=$('form'),status=$('status'),fields=$('fields');
+ const formId=new URL(location.href).searchParams.get('form')||'contact';
+ let schema=null,token=crypto.randomUUID(),pending=null;
+ async function getForm(){try{const r=await fetch('/api/intake/form?id='+encodeURIComponent(formId),{cache:'no-store'}),v=await r.json();if(!r.ok)throw Error(v.error||'Form unavailable.');schema=v.form;$('title').textContent=schema.title;$('notice').textContent=schema.notice;fields.replaceChildren();
+  for(const f of schema.fields){const label=document.createElement('label'),caption=document.createElement('span');caption.textContent=f.label+(f.required?' *':'');let input;
+   if(f.kind==='select'){input=document.createElement('select');const empty=document.createElement('option');empty.value='';empty.textContent='Choose an option';input.append(empty);for(const value of f.options||[]){const option=document.createElement('option');option.value=value;option.textContent=value;input.append(option);}}
+   else if(f.kind==='textarea'){input=document.createElement('textarea');input.rows=5;}
+   else{input=document.createElement('input');input.type=f.kind==='checkbox'?'checkbox':f.kind==='email'?'email':'text';}
+   input.name=f.key;input.required=f.required;if(f.maxLength)input.maxLength=f.maxLength;if(f.kind==='checkbox')label.className='check';
+   label.append(input,caption);if(f.kind!=='checkbox')label.prepend(caption);fields.append(label);
+  }form.hidden=false;status.textContent='';
+ }catch(e){status.textContent=e.message||'Form unavailable.';}}
+ form.onsubmit=async event=>{event.preventDefault();const button=form.querySelector('button');button.disabled=true;
+  try{if(!pending){const answers={};for(const f of schema.fields){const input=form.elements.namedItem(f.key);if(f.kind==='checkbox')answers[f.key]=input.checked;else if(input.value!=='')answers[f.key]=input.value;}pending=JSON.stringify({formId,requestKey:token,answers,website:$('website').value});}
+   const r=await fetch('/api/intake/submit',{method:'POST',headers:{'content-type':'application/json'},body:pending}),body=await r.json().catch(()=>({}));if(!r.ok){if(r.status<500&&r.status!==429)pending=null;throw Error(body.error||'Request was not accepted.');}
+   if(typeof body.id!=='string')throw Error('The request receipt is not confirmed.');form.hidden=true;status.textContent='Your request was recorded. Reference: '+body.id;
+  }catch(e){for(const input of form.querySelectorAll('input,select,textarea'))input.disabled=!!pending;status.textContent=(e.message||'Request not confirmed.')+(pending?' Retry to send the same request.':'');}finally{button.disabled=false;}
+ };getForm();
+})();
+</script></body></html>

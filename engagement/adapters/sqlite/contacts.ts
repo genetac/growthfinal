@@ -13,6 +13,12 @@ import type { SqliteEngagement } from './store.ts';
 type Row = Record<string, unknown>;
 const str = (v: unknown) => (v === null || v === undefined ? null : String(v));
 
+/** Given a verified survivor, include every contact that eventually merged into it.
+ * UNION prevents a corrupt cycle from making the recursive query run forever. */
+export const CONTACT_FAMILY_SQL = `WITH RECURSIVE contact_family(id) AS (
+  SELECT ? UNION SELECT c.id FROM eng_contacts c JOIN contact_family f ON c.merged_into = f.id WHERE c.tenant_id = ?
+)`;
+
 export interface Contact {
   id: string; name: string; emailNorm: string | null; phoneNorm: string | null; userId: string | null;
   createdFrom: string; createdAt: string; mergedInto: string | null; pseudonymized: boolean;
@@ -40,8 +46,21 @@ export class ContactStore {
   /** Follow merges to the contact that now stands for this person. */
   resolve(id: string): Contact | undefined {
     let c = this.get(id);
-    for (let i = 0; c?.mergedInto && i < 20; i++) c = this.get(c.mergedInto);
+    const seen = new Set<string>();
+    while (c?.mergedInto) {
+      if (seen.has(c.id) || seen.size >= 10_000) return undefined;
+      seen.add(c.id);
+      c = this.get(c.mergedInto);
+    }
     return c;
+  }
+
+  /** The survivor and all merged ancestors, within the current business. */
+  family(contactId: string): { survivor: string; ids: string[] } {
+    const root = this.resolve(contactId);
+    if (!root) throw new EngagementError('unknown_contact', 'unknown contact or invalid merge chain');
+    const ids = (this.db.prepare(`${CONTACT_FAMILY_SQL} SELECT id FROM contact_family ORDER BY id`).all(root.id, this.tenant) as Row[]).map((r) => String(r.id));
+    return { survivor: root.id, ids };
   }
 
   forLink(sourceType: string, sourceId: string): Contact | undefined {
@@ -190,23 +209,25 @@ export class ContactStore {
   // Erasure (H4)
 
   /**
-   * The person asked to be erased: write off every account, withdraw every consent, and strip
-   * the contact of name, e-mail, phone and account link. Orders keep their own retention rules.
-   * Consent rows stay as proof of what was agreed when; they no longer point at anyone.
+   * Write off accounts, withdraw consent, and remove direct identifiers from the contact family.
+   * Consent history and contact IDs remain pseudonymous; legacy links, free-text notes, orders,
+   * provider data, and backups require their own privacy and retention handling.
    */
   erase(contactId: string, input: { now: string; actor: string }): { forfeited: number; accounts: number } {
     return this.engine.tx(() => {
-      const c = this.get(contactId);
-      if (!c) throw new EngagementError('unknown_contact', 'unknown contact');
+      const { ids } = this.family(contactId);
       let forfeited = 0;
-      const accounts = this.accountsOf(contactId);
+      const accounts = ids.flatMap((id) => this.accountsOf(id));
       for (const a of accounts) forfeited += this.engine.erase(a.id, input.now, input.actor).forfeited;
-      for (const purpose of CONSENT_PURPOSES) {
-        if (currentConsent(this.consents(contactId))[purpose]?.state === 'granted') {
-          this.db.prepare('INSERT INTO eng_consents (id, tenant_id, contact_id, purpose, state, version, source, at) VALUES (?,?,?,?,?,?,?,?)').run(randomUUID(), this.tenant, contactId, purpose, 'withdrawn', 'erasure', 'erasure', input.now);
+      for (const id of ids) {
+        const current = currentConsent(this.consents(id));
+        for (const purpose of CONSENT_PURPOSES) {
+          if (current[purpose]?.state === 'granted') {
+            this.db.prepare('INSERT INTO eng_consents (id, tenant_id, contact_id, purpose, state, version, source, at) VALUES (?,?,?,?,?,?,?,?)').run(randomUUID(), this.tenant, id, purpose, 'withdrawn', 'erasure', 'erasure', input.now);
+          }
         }
+        this.db.prepare("UPDATE eng_contacts SET name = '', email_norm = NULL, phone_norm = NULL, user_id = NULL, pseudonymized_at = ? WHERE id = ? AND tenant_id = ? AND pseudonymized_at IS NULL").run(input.now, id, this.tenant);
       }
-      this.db.prepare("UPDATE eng_contacts SET name = '', email_norm = NULL, phone_norm = NULL, user_id = NULL, pseudonymized_at = ? WHERE id = ?").run(input.now, contactId);
       return { forfeited, accounts: accounts.length };
     });
   }
@@ -215,7 +236,7 @@ export class ContactStore {
   // Merge
 
   private accountsOf(contactId: string): Account[] {
-    return (this.db.prepare("SELECT id FROM eng_accounts WHERE subject_type = 'contact' AND subject_id = ?").all(contactId) as Row[]).map((r) => this.engine.history(String(r.id)).account);
+    return (this.db.prepare("SELECT id FROM eng_accounts WHERE tenant_id = ? AND subject_type = 'contact' AND subject_id = ?").all(this.tenant, contactId) as Row[]).map((r) => this.engine.history(String(r.id)).account);
   }
 
   /** What merging would do, without doing it. */

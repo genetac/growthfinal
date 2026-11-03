@@ -12,6 +12,9 @@ command -v timeout >/dev/null || {
   exit 69
 }
 
+node "${SITES_PROJECT_ROOT}/scripts/generate-client-engagement-overlay.mjs" --check
+node "${SITES_PROJECT_ROOT}/scripts/generate-client-intake-source.mjs" --check
+
 vinext="${SITES_PROJECT_ROOT}/node_modules/.bin/vinext"
 if [[ ! -x "${vinext}" ]]; then
   echo "vinext is unavailable. Run npm run install:ci and wait for it to finish before building." >&2

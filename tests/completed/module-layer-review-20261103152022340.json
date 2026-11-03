@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "pairId": "module-layer-review",
+  "status": "completed",
+  "completedAt": "2026-11-03T15:20:22.340Z",
+  "sourceBaseCommit": "e5c072726af656cf4530b9085f339f0b9fdee843",
+  "scope": "Controlled Node run on a reconstructed local checkout; test files are hashed. D1 and authentication use fixtures; UI checks use server-rendered React, not an actual browser. This is not native PHP, a real provider, an actual host or client acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/module-layer-review/behavior.test.mjs tests/pairs/module-layer-review/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "ea10ea53397efd169c45d182a673486aa8cb83f834d3e0dfdc9156d44b25fc0b",
+  "testFiles": [
+    {
+      "path": "tests/pairs/module-layer-review/behavior.test.mjs",
+      "sha256": "261961e5570aa077428549639b58ea3a97ed7431f594e94409ec3295c0880309"
+    },
+    {
+      "path": "tests/pairs/module-layer-review/boundaries.test.mjs",
+      "sha256": "fc0d21c920953e597065c19fb36d9f27093d79db9e3fcd621b166c898abbd29d"
+    }
+  ],
+  "githubSourceBaseline": "06104557c6a88512765a6f231889808cd80b0d74"
+}

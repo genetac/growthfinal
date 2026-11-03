@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "pairId": "intake-answer-keys",
+  "status": "completed",
+  "completedAt": "2026-11-02T22:27:32.562Z",
+  "sourceBaseCommit": "f7456b747598fb62f5634e4c03140e3ad0f74893",
+  "scope": "Controlled Node/SQLite run on a reconstructed checkout based on sourceOriginCommit; sourceBaseCommit is a local synthetic checkpoint. Tests cover storage only, not HTTP authorization, browser, PHP, generated kits, or host acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/intake-answer-keys/behavior.test.mjs tests/pairs/intake-answer-keys/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "58109f452160b06947b8935d11e4890faecc7af14e370ea2458e60704ec87e10",
+  "testFiles": [
+    {
+      "path": "tests/pairs/intake-answer-keys/behavior.test.mjs",
+      "sha256": "fb7dc1c1650a0566a32c76658021d0e9b9787a2c619e2d73846d2113bb0dc034"
+    },
+    {
+      "path": "tests/pairs/intake-answer-keys/boundaries.test.mjs",
+      "sha256": "0ce78a03ab85af5ac9a953191529e8c12fcb627402629ad952b1ecae61a67673"
+    }
+  ],
+  "sourceOriginCommit": "06104557c6a88512765a6f231889808cd80b0d74"
+}

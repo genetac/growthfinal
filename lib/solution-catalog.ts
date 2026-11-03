@@ -1,6 +1,6 @@
 import {backboneModules,type BackboneModuleId,type BackboneRuntime} from './client-backbone.ts';
 
-export const solutionCatalogVersion='2026-11-02.1';
+export const solutionCatalogVersion='2026-11-03.1';
 export const solutionGroups=[
  ['visibility','Discovery & growth'],['website','Websites & customer experience'],['sales','Sales & customer relationships'],['messaging','Messaging & AI assistance'],['commerce','Orders, stock & bookings'],['members','Memberships & access'],['team','People & finance'],['automation','Data & automation'],['care','Security & ongoing care'],
 ] as const;
@@ -32,7 +32,7 @@ export const solutions:Solution[]=[
  s('visual-editor','Visual editor & owner admin','website','Let staff update approved text, photos and page layouts.','Test role permissions, draft previews, responsive layouts and separate publish approval.',{modules:['visual-editor','admin']}),
  s('multilingual','Multilingual website','website','Help customers read important pages in their preferred language.','Review translations, localized URLs and search metadata with the owner.',{requires:['website'],needs:['Approved languages','Human translation review']}),
  s('accessibility','Accessibility & usability improvements','website','Make core tasks easier to complete on phones and assistive technology.','Test keyboard, labels, contrast and representative customer journeys; record remaining issues.',{delivery:'managed-service'}),
- s('online-intake','Online forms, joining & intake','website','Turn an enquiry or joining request into a trackable handoff.','Test validation, consent, duplicate submissions, spam controls and staff acknowledgement.',{needs:['Required intake fields','Retention policy and staff recipient']}),
+ s('online-intake','Online forms, joining & intake','website','Turn an enquiry or joining request into a trackable handoff.','Test validation, consent, duplicate submissions, spam controls and staff acknowledgement.',{modules:['intake'],needs:['Required intake fields','Retention policy and staff recipient']}),
  s('customer-portal','Customer accounts & portal','website','Give customers an authenticated place for their history and enabled services.','Verify recovery and that one customer cannot read another customer’s records.',{modules:['accounts']}),
  s('crm','Unified CRM & sales pipeline','sales','Keep leads, customers, follow-ups and ownership in one reviewed process.','Verify field mapping, deduplication, consent, assignments and permitted two-way updates.',{modules:['crm'],delivery:'integration-project',providers:['hubspot','odoo'],needs:['Current CRM/data export','Agreed customer record ownership']}),
  s('quotes','Quotes, proposals & approval','sales','Present scope, exclusions, estimates and approvals clearly.','Verify quote revision, currency, expiration, acceptance and the exact approved scope.',{sourcePaths:['lib/agency-sales-pipeline.ts'],needs:['Service catalog and terms','Client adaptation of the agency proposal workflow']}),

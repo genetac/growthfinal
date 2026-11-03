@@ -1,5 +1,7 @@
 # CRM and loyalty: release check and handover
 
+> **Current draft update, 2 November 2026:** the historical 29 October release assessment below predates the merged-contact privacy repair and standalone CRM work. The Node repair has new local regression evidence; the changed PHP code has not run in the current environment. Existing kits and installations do not automatically receive the repair. Broader erasure/retention across legacy links, free-text records, other databases, providers and backups, plus real host and runtime acceptance, remain open. Do not treat the historical "ready to offer" statement or older test totals as acceptance of the current draft; use [current validation](VALIDATION.md) and the [module backlog](MODULE-IMPLEMENTATION-BACKLOG.md).
+
 Status date: 29 October 2026. Branch `claude/engagement-engine-v2`, draft pull request #3. Plan record: [CRM-LOYALTY-IMPLEMENTATION](CRM-LOYALTY-IMPLEMENTATION.md) (decisions D1–D8 and every phase gate). This document is the Phase 12 handover. It states what was verified and where; it does not claim CI, a deployment or a real provider.
 
 ## Release checklist

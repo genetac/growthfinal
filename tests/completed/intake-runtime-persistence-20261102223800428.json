@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "intake-runtime-persistence",
+  "status": "completed",
+  "completedAt": "2026-11-02T22:38:00.428Z",
+  "sourceBaseCommit": "e5c072726af656cf4530b9085f339f0b9fdee843",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/intake-runtime-persistence/behavior.test.mjs tests/pairs/intake-runtime-persistence/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "2ba24ec2786521c9e409320cd4b746666a608dbf149a4cbb0950f7d2bee11f99",
+  "testFiles": [
+    {
+      "path": "tests/pairs/intake-runtime-persistence/behavior.test.mjs",
+      "sha256": "37540367be5f1fd267872b0531a7b956f14aa9a5cc797f37df87f927cae3bf31"
+    },
+    {
+      "path": "tests/pairs/intake-runtime-persistence/boundaries.test.mjs",
+      "sha256": "b1e963fda005c5cd8dbdee0b22143ff4fa2b5b2db573fb0f2a2bfae87a2a6c6a"
+    }
+  ]
+}
