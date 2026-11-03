@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "content-signing-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T21:15:05.810Z",
+  "sourceBaseCommit": "ce50b43ce4028bc0c66fcc9afc89f35162f592db",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/content-signing-node/behavior.test.mjs tests/pairs/content-signing-node/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "615f1b1207a715a3395b320155779a0801c442df0e384b14ffb9e7dacfcf7cea",
+  "testFiles": [
+    {
+      "path": "tests/pairs/content-signing-node/behavior.test.mjs",
+      "sha256": "e03688f4f1e3d8fcb945d7db56a8fb2bde0a0dd57835b3c6c89e565fe47017c8"
+    },
+    {
+      "path": "tests/pairs/content-signing-node/boundaries.test.mjs",
+      "sha256": "bb80a0c9153fdc675b4a7206a670e4ed4bab621b14db97477121d158de55e788"
+    }
+  ]
+}

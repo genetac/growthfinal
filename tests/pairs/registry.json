@@ -870,6 +870,22 @@
         }
       ],
       "receipt": "tests/completed/growth-measurement-node-20261103211041944.json"
+    },
+    {
+      "id": "content-signing-node",
+      "purpose": "Translations publish only reviewed text, flag fallbacks and outdated translations after source edits, and list hreflang only for fully reviewed pages; simple e-signatures freeze the text hash, require the invited name, consent and the seen hash, expire, and keep a self-verifying hash chain that detects tampering; draft review requires checked claims, campaign audience permission, owner approval and a recorded hand-off.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/content-signing-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/content-signing-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/content-signing-node-20261103211505810.json"
     }
   ]
 }

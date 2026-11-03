@@ -1,0 +1,14 @@
+{
+  "id": "translations",
+  "version": "1.0.0",
+  "title": "Multilingual content",
+  "solutions": ["multilingual"],
+  "permission": "content",
+  "node": "Generated Node source provides enabled locales with a default, draft and reviewed texts per key, stale detection when the default text changes after a translation, published bundles with explicit fallback flags, localized page paths, hreflang alternates (only for fully reviewed pages, with x-default) and an XML sitemap with alternates. Rendering the bundle in the client's pages and machine translation are not included. Actual build and host acceptance remain open.",
+  "php": "Multilingual content is not yet implemented or verified in the PHP client.",
+  "story": {"group": "visibility", "icon": "content", "headline": "Speak to customers in their language.", "plain": "Publish reviewed translations of your pages with proper language links for search engines.", "benefit": "Visitors never see half-translated pages without knowing it, and outdated translations are caught.", "example": "The English services page goes live after review", "steps": ["Write the default text", "Translate and review", "Publish pages with language links"], "question": "Which languages do your customers use?"},
+  "adminLabel": "Languages",
+  "acceptance": "Languages: configure locales at /growth-console.html?module=translations, write and review one page in two languages, and check the hreflang links and sitemap. Translations must be reviewed by a fluent person.",
+  "dataClasses": ["business-content"],
+  "optional": ["website", "content-program"]
+}
