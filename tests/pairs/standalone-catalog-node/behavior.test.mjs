@@ -33,3 +33,12 @@ test('the public design renders currency minor units and untrusted text as text'
  const article=nodes.get('items').children[0];assert.equal(article.children[0].textContent,'<img src=x>');assert.equal(article.children[1].textContent,'<b>text</b>');
  const labels=article.children[2].children.map(li=>li.textContent);assert.match(labels[0],/1,299/);assert.match(labels[1],/1\.299/);
 });
+test('the owner page refuses to publish unsaved edits',async t=>{
+ const {generated}=fixture(t),{runInNewContext}=await import('node:vm'),nodes=new Map(),calls=[];
+ const element=()=>({children:[],value:'',textContent:'',hidden:false,disabled:false,append(...x){this.children.push(...x);},appendChild(x){this.children.push(x);},replaceChildren(){this.children=[];},addEventListener(){}});
+ for(const id of ['status','products','more','id','title','description','variants','revision','save','publish','unpublish','archive','restore','new'])nodes.set(id,element());
+ const saved={id:'service',revision:1,draft,publishedRevision:null,archived:false};
+ const context={document:{getElementById:id=>nodes.get(id),createElement:element},crypto:{randomUUID:()=> 'catalog-ui-command-01'},encodeURIComponent,Error,fetch:async(url,options={})=>{calls.push({url,method:options.method||'GET'});return {ok:true,json:async()=>url.includes('?id=')?{item:saved}:{items:[],nextAfter:null}};}};
+ const script=generated.text('public/catalog-admin.html').match(/<script>([\s\S]*)<\/script>/)[1];await runInNewContext(script,context);await context.open('service');nodes.get('title').value='Unsaved new price description';await context.perform('publish');
+ assert.equal(nodes.get('status').textContent,'Save your changes before publishing.');assert.equal(calls.filter(c=>c.method==='POST').length,0);
+});

@@ -597,7 +597,8 @@
           "path": "tests/pairs/standalone-catalog-store/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/standalone-catalog-store-20261103165807344.json"
+      "receipt": "tests/completed/standalone-catalog-store-20261103170559986.json",
+      "reopened": "2026-11-03: reserve published SKUs and reject publishing unsaved editor changes; previous receipt retained."
     },
     {
       "id": "standalone-catalog-node",
@@ -613,7 +614,8 @@
           "path": "tests/pairs/standalone-catalog-node/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/standalone-catalog-node-20261103165808621.json"
+      "receipt": "tests/completed/standalone-catalog-node-20261103170601245.json",
+      "reopened": "2026-11-03: reserve published SKUs and reject publishing unsaved editor changes; previous receipt retained."
     },
     {
       "id": "catalog-runtime-persistence",

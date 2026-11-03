@@ -57,9 +57,12 @@ export class SqliteCatalog {
   });
  }
  private record(id:string,revision:number,action:string,draft:string,published:string|null,archived:boolean,at:string,by:string){this.db.prepare('INSERT INTO catalog_history(tenant_id,product_id,revision,action,draft_json,published_json,archived,at,actor) VALUES(?,?,?,?,?,?,?,?,?)').run(this.tenant,id,revision,action,draft,published,archived?1:0,at,by);}
- private reserveSkus(id:string,draft:CatalogDraft){
+ private reserveSkus(id:string,draft:CatalogDraft,published:CatalogDraft|null=null){
   this.db.prepare('DELETE FROM catalog_skus WHERE tenant_id=? AND product_id=?').run(this.tenant,id);
-  for(const variant of draft.variants){const existing=this.db.prepare('SELECT product_id FROM catalog_skus WHERE tenant_id=? AND sku=?').get(this.tenant,variant.sku) as Row|undefined;if(existing&&existing.product_id!==id)bad('sku_conflict','A SKU is already in use.');this.db.prepare('INSERT INTO catalog_skus(tenant_id,sku,product_id) VALUES(?,?,?)').run(this.tenant,variant.sku,id);}
+  // A published snapshot remains authoritative while the next draft is edited.
+  // Reserve the union until the old snapshot is replaced or unpublished.
+  const skus=new Set([...draft.variants,...(published?.variants||[])].map(variant=>variant.sku));
+  for(const sku of skus){const existing=this.db.prepare('SELECT product_id FROM catalog_skus WHERE tenant_id=? AND sku=?').get(this.tenant,sku) as Row|undefined;if(existing&&existing.product_id!==id)bad('sku_conflict','A SKU is already in use.');this.db.prepare('INSERT INTO catalog_skus(tenant_id,sku,product_id) VALUES(?,?,?)').run(this.tenant,sku,id);}
  }
  save(id:string,input:unknown,expectedRevision:number,token:string,by:string,now:string){
   if(!idValid(id)||!Number.isSafeInteger(expectedRevision)||expectedRevision<0)bad('invalid_request','A valid product identifier and revision are required.');
@@ -70,7 +73,7 @@ export class SqliteCatalog {
    const revision=expectedRevision+1,published=previous?.published_json?String(previous.published_json):null;
    if(previous)this.db.prepare('UPDATE catalog_products SET revision=?,draft_json=?,updated_at=?,updated_by=? WHERE tenant_id=? AND id=?').run(revision,serialized,at,who,this.tenant,id);
    else this.db.prepare('INSERT INTO catalog_products(tenant_id,id,revision,draft_json,published_json,published_revision,archived,created_at,updated_at,updated_by) VALUES(?,?,?,?,NULL,NULL,0,?,?,?)').run(this.tenant,id,revision,serialized,at,at,who);
-   this.reserveSkus(id,draft);this.record(id,revision,'save',serialized,published,false,at,who);return {id,revision};
+   this.reserveSkus(id,draft,published?draftOf(JSON.parse(published)):null);this.record(id,revision,'save',serialized,published,false,at,who);return {id,revision};
   });
  }
  change(id:string,action:'publish'|'unpublish'|'archive'|'restore',expectedRevision:number,token:string,by:string,now:string){
@@ -84,7 +87,7 @@ export class SqliteCatalog {
    const published=action==='publish'?draft:action==='unpublish'||action==='archive'||action==='restore'?null:oldPublished;
    const nextArchived=action==='archive';
    if(action==='archive')this.db.prepare('DELETE FROM catalog_skus WHERE tenant_id=? AND product_id=?').run(this.tenant,id);
-   if(action==='restore')this.reserveSkus(id,draftOf(JSON.parse(draft)));
+   if(action==='restore'||action==='publish'||action==='unpublish')this.reserveSkus(id,draftOf(JSON.parse(draft)));
    this.db.prepare('UPDATE catalog_products SET revision=?,published_json=?,published_revision=?,archived=?,updated_at=?,updated_by=? WHERE tenant_id=? AND id=?').run(revision,published,published?revision:null,nextArchived?1:0,at,who,this.tenant,id);
    this.record(id,revision,action,draft,published,nextArchived,at,who);return {id,revision};
   });

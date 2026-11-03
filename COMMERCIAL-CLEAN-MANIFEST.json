@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-11-03T17:00:36.809Z",
-  "fileCount": 1745,
+  "generatedAt": "2026-11-03T17:06:05.987Z",
+  "fileCount": 1747,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
     "operation": "module-layer-review-and-evidence",
@@ -2172,8 +2172,8 @@
     },
     {
       "path": "client-runtime-adapters/standalone/catalog-admin.html",
-      "size": 4862,
-      "sha256": "52691a6b28025d5c8bb43b7980a7cf37136a40b9ab51b04ea157e14a0bb23154"
+      "size": 5394,
+      "sha256": "239ef0e1dbfeaff2a2f5866f60874d91be1dcc6689de2f81ac5d57d7a27b4aab"
     },
     {
       "path": "client-runtime-adapters/standalone/catalog-http.ts",
@@ -2182,8 +2182,8 @@
     },
     {
       "path": "client-runtime-adapters/standalone/catalog-node.ts",
-      "size": 12939,
-      "sha256": "2d27e8c59187d3d6c42cee380425b6b6232afb1b52650991e3b323c3a568d2ec"
+      "size": 13282,
+      "sha256": "a5f253c24a69b7a9232cee41281ec24506c3a1557f86b1b68ed135e5fd2f6956"
     },
     {
       "path": "client-runtime-adapters/standalone/catalog-public-route.ts",
@@ -2607,8 +2607,8 @@
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 38926,
-      "sha256": "401e385f64781ff3d7848142d82f88e09e1f2112f61db9e07b42d56c47429be0"
+      "size": 39059,
+      "sha256": "32ac5b4f4773f678d56e2ca6101f29321326f290941b2e520ce9c565a4b9338e"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -2627,8 +2627,8 @@
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 61227,
-      "sha256": "d89e891408a450d6d1605dc6cb398bbb9527f44f81d34ee24aa4cf19b870881e"
+      "size": 61282,
+      "sha256": "da73986e28f038b6edb91c638fa195c741a6c96ed9e18334bfaf87e39399ec89"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -4287,8 +4287,8 @@
     },
     {
       "path": "lib/client-catalog-source.generated.ts",
-      "size": 27751,
-      "sha256": "456927de6ad611c869977e5d21a8a6fefada66d80652e3445ba1220b3ca040d8"
+      "size": 28629,
+      "sha256": "c24043f725bb7048d34332c9c86fe148ba8ac7b62f16225a5fa01b996fcb4c3b"
     },
     {
       "path": "lib/client-designs.ts",
@@ -7866,9 +7866,19 @@
       "sha256": "24e9d17f4315d89ccbad26a141d62c57f36accdf2984d88cc8579a8104bfa0b4"
     },
     {
+      "path": "tests/completed/standalone-catalog-node-20261103170601245.json",
+      "size": 1210,
+      "sha256": "c3e953afc6116c04965ed1a121452734e8b6327c694b08df2f32f4da6e053aa8"
+    },
+    {
       "path": "tests/completed/standalone-catalog-store-20261103165807344.json",
       "size": 1292,
       "sha256": "8252f115621d9eb28e8d69ecc67ce631571212ea7bd4377e8453a3eaccaf8ae6"
+    },
+    {
+      "path": "tests/completed/standalone-catalog-store-20261103170559986.json",
+      "size": 1215,
+      "sha256": "c49e354db67228c056baff178cc6eb86d07bad5952a2992b0bf1d01699ce0b20"
     },
     {
       "path": "tests/completed/standalone-crm-20261102184831625.json",
@@ -8487,8 +8497,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 26766,
-      "sha256": "abb8c0e8c7a1947e2dec9ce65c6e3c71e19879a5a4b396c7263faed23eabf9ef"
+      "size": 27024,
+      "sha256": "d2ec49a2cd892367229a1012b7fde049f8229d18a8782a5912ce38c7c1da758b"
     },
     {
       "path": "tests/pairs/release-handover/behavior.test.mjs",
@@ -8532,8 +8542,8 @@
     },
     {
       "path": "tests/pairs/standalone-catalog-node/behavior.test.mjs",
-      "size": 4820,
-      "sha256": "135ca7c5a90e7ec174d2c4e3766125a5e27ce2c8d18714f21f6511f685dca5a6"
+      "size": 6202,
+      "sha256": "0942fc1b33e4cecc08311ca1be27a538ea69a1953032d218e43ef7b2c361c874"
     },
     {
       "path": "tests/pairs/standalone-catalog-node/boundaries.test.mjs",
@@ -8552,8 +8562,8 @@
     },
     {
       "path": "tests/pairs/standalone-catalog-store/boundaries.test.mjs",
-      "size": 5877,
-      "sha256": "7321704549b1bf04a9c5d3ec630c5ae6aa961ad0bb1ac9755284cd473eca0dd7"
+      "size": 7004,
+      "sha256": "41bed58c94c927851b0c29d3e3cefe57fd67b217412529d3d2720da76d35013c"
     },
     {
       "path": "tests/pairs/standalone-catalog-store/helpers.mjs",

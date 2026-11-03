@@ -31,3 +31,13 @@ test('two different writes against the same revision cannot both win',async t=>{
  const run=(price,token)=>new Promise((resolve,reject)=>{const worker=new Worker(code,{eval:true,workerData:{path,draft:draft(price),token,now}});let value;worker.once('message',x=>value=x);worker.once('error',reject);worker.once('exit',c=>c===0?resolve(value):reject(Error('Worker exited '+c)));});
  const results=await Promise.all([run(1000,'catalog-update-0001'),run(2000,'catalog-update-0002')]);assert.equal(results.filter(x=>x.result).length,1,JSON.stringify(results));assert.equal(results.filter(x=>x.error==='stale_revision').length,1);const check=new DatabaseSync(path);assert.equal(check.prepare('SELECT COUNT(*) n FROM catalog_history').get().n,2);check.close();
 });
+test('published SKUs stay reserved across draft edits until that snapshot is replaced or unpublished',t=>{
+ const {store}=fixture(t);store.save('one',draft(1000,'OLD-SKU'),0,'catalog-create-old1','owner',now);store.change('one','publish',1,'catalog-publish-01','owner',now);
+ store.save('one',draft(1200,'NEW-SKU'),2,'catalog-edit-0001','owner',now);
+ assert.throws(()=>store.save('two',draft(1300,'OLD-SKU'),0,'catalog-create-two1','owner',now),{code:'sku_conflict'});
+ assert.equal(store.getPublic('one').variants[0].priceMinor,1000);assert.equal(store.getAdmin('two'),null);
+ store.change('one','publish',3,'catalog-publish-02','owner',now);assert.equal(store.getPublic('one').variants[0].priceMinor,1200);
+ assert.deepEqual(store.save('two',draft(1300,'OLD-SKU'),0,'catalog-create-two1','owner',now),{id:'two',revision:1,replayed:false});
+ store.save('one',draft(1400,'THIRD-SKU'),4,'catalog-edit-0002','owner',now);store.change('one','unpublish',5,'catalog-unpub-001','owner',now);
+ assert.deepEqual(store.save('three',draft(1500,'NEW-SKU'),0,'catalog-create-003','owner',now),{id:'three',revision:1,replayed:false});
+});
