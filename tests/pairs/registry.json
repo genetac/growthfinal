@@ -886,6 +886,22 @@
         }
       ],
       "receipt": "tests/completed/content-signing-node-20261103211505810.json"
+    },
+    {
+      "id": "operations-node",
+      "purpose": "Operations: consistent VACUUM INTO backups with hash and row-count manifests kept by count, restore drills on a copy returned through the real async handler, detection of tampered or missing copies, health failing on stale backups and warning on failed drills or items needing a person, an ok/warn/fail-only public status, and owner-only actions.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/operations-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/operations-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/operations-node-20261103211815992.json"
     }
   ]
 }

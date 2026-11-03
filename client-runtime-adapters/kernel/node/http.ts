@@ -52,7 +52,7 @@ export function adminHandlers<S>(api:ModuleApi<S>,deps:Deps<S>){
    if(name==='ui'){const g=await gate();if(g instanceof Response)return g;return json({ui:api.ui??null,owner:g.owner});}
    if(!query)return json({error:'Unknown query.'},400);
    const g=await gate(query.owner);if(g instanceof Response)return g;
-   try{return json(query.run({store:deps.store(),actor:await deps.cmsActor!(),now:now(),owner:g.owner},params));}catch(e){return moduleFailure(e);}
+   try{return json(await query.run({store:deps.store(),actor:await deps.cmsActor!(),now:now(),owner:g.owner},params));}catch(e){return moduleFailure(e);}
   },
   async POST(req:Request){
    const disabled=deps.requireClientModule(api.module);if(disabled)return disabled;
@@ -62,7 +62,7 @@ export function adminHandlers<S>(api:ModuleApi<S>,deps:Deps<S>){
     if(!command)return json({error:'Unknown action.'},400);
     if(Object.keys(body).some(k=>k!=='action'&&!command.fields.includes(k)))return json({error:'Unexpected fields were supplied.'},400);
     const g=await gate(command.owner);if(g instanceof Response)return g;
-    return json(command.run({store:deps.store(),actor:await deps.cmsActor!(),now:now(),owner:g.owner},body));
+    return json(await command.run({store:deps.store(),actor:await deps.cmsActor!(),now:now(),owner:g.owner},body));
    }catch(e){return moduleFailure(e);}
   },
  };
@@ -77,7 +77,7 @@ export function publicHandlers<S>(api:ModuleApi<S>,deps:Deps<S>){
    const params=new URL(req.url).searchParams;if(params.get('query')==='ui')return json({ui:api.publicUi??null});
    const query=api.publicQueries?.[params.get('query')||''];
    if(!query)return json({error:'Unknown query.'},400);
-   try{return json(query.run({store:deps.store(),actor:'public',now:now(),owner:false},params));}catch(e){return moduleFailure(e);}
+   try{return json(await query.run({store:deps.store(),actor:'public',now:now(),owner:false},params));}catch(e){return moduleFailure(e);}
   },
   async POST(req:Request){
    const disabled=deps.requireClientModule(api.module);if(disabled)return disabled;
@@ -89,7 +89,7 @@ export function publicHandlers<S>(api:ModuleApi<S>,deps:Deps<S>){
     if(body.website!==undefined&&body.website!=='')return json({error:'Invalid request.'},400);
     if(Object.keys(body).some(k=>k!=='action'&&k!=='website'&&!command.fields.includes(k)))return json({error:'Unexpected fields were supplied.'},400);
     const {website:_trap,...rest}=body;
-    return json(command.run({store,actor:'public',now:at,owner:false},rest));
+    return json(await command.run({store,actor:'public',now:at,owner:false},rest));
    }catch(e){return moduleFailure(e);}
   },
  };
