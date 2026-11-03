@@ -1,9 +1,10 @@
 /** Work-queue primitive: typed items, a declared state machine, assignment, due dates, append-only notes and history, erasure.
  * A module supplies its kind, states, transitions and field schema; the invariants live here once. */
 import type {DatabaseSync} from 'node:sqlite';
+import type {ModuleApi,UiField} from './http.ts';
 import {ScopedStore,bad,text,whole,iso,actor,isDate,isEmail,isBounded,plain,onlyKeys,minor,newId,type Row} from './kernel.ts';
 
-export type QueueField={key:string;kind:'text'|'textarea'|'email'|'phone'|'number'|'date'|'select'|'money'|'checkbox'|'url';required?:boolean;max?:number;options?:string[];personal?:boolean;publicInput?:boolean};
+export type QueueField={key:string;kind:'text'|'textarea'|'email'|'phone'|'number'|'date'|'select'|'money'|'checkbox'|'url';required?:boolean;max?:number;min?:number;options?:string[];personal?:boolean;publicInput?:boolean;label?:string;column?:boolean;hint?:string};
 export type QueueConfig={kind:string;states:string[];initial:string;transitions:Record<string,string[]>;closed:string[];fields:QueueField[];titleMax?:number;publicCreate?:boolean;requireAssigneeFor?:string[];approvalRoles?:Record<string,'owner'>;separateApprover?:boolean};
 export type QueueItemInput={title:string;data?:Record<string,unknown>;assignee?:string|null;dueDate?:string|null;priority?:number};
 
@@ -15,7 +16,7 @@ function validateData(fields:QueueField[],value:unknown,publicOnly=false):Record
   const v=raw[f.key];
   if(v===undefined||v===null||v===''){if(f.required)bad('required_field',`${f.key} is required.`);continue;}
   if(f.kind==='checkbox'){if(typeof v!=='boolean')bad('invalid_item',`${f.key} must be true or false.`);out[f.key]=v;continue;}
-  if(f.kind==='number'){out[f.key]=whole(v,-1e9,1e9,'invalid_item',f.key);continue;}
+  if(f.kind==='number'){out[f.key]=whole(v,f.min??-1e9,f.max??1e9,'invalid_item',f.label??f.key);continue;}
   if(f.kind==='money'){out[f.key]=minor(v,f.key);continue;}
   const s=text(v,f.max??(f.kind==='textarea'?4000:300),'invalid_item',f.key);
   if(f.kind==='email'&&!isEmail(s))bad('invalid_item',`${f.key} must be an email address.`);
@@ -60,8 +61,11 @@ export class QueueStore extends ScopedStore {
   const titleMax=this.config.titleMax??200;
   return {title:text(input.title,titleMax,'invalid_item','A title'),assignee:input.assignee?text(input.assignee,120,'invalid_item','An assignee'):null,dueDate:input.dueDate?(isDate(input.dueDate)?input.dueDate:bad('invalid_item','The due date is invalid.')):null,priority:input.priority===undefined?0:whole(input.priority,0,3,'invalid_item','Priority')};
  }
+ /** Module rules: refuse or annotate data before it is stored, and check a state change against the item's data. */
+ protected beforeSave(_data:Record<string,unknown>,_existing:Row|null,_input:QueueItemInput):void {}
+ protected beforeMove(_item:Row,_to:string,_data:Record<string,unknown>):void {}
  private insert(input:QueueItemInput,data:Record<string,unknown>,by:string,now:string){
-  const c=this.common(input),itemId=newId(),at=iso(now);
+  this.beforeSave(data,null,input);const c=this.common(input),itemId=newId(),at=iso(now);
   this.run('INSERT INTO work_items(tenant_id,kind,id,state,title,data_json,assignee,due_date,priority,revision,created_at,created_by,updated_at,updated_by) VALUES(?,?,?,?,?,?,?,?,?,1,?,?,?,?)',this.tenant,this.config.kind,itemId,this.config.initial,c.title,JSON.stringify(data),c.assignee,c.dueDate,c.priority,at,by,at,by);
   this.history(itemId,by,at,'created',this.config.initial);
   return {id:itemId,state:this.config.initial,revision:1};
@@ -82,6 +86,7 @@ export class QueueStore extends ScopedStore {
   return this.tx(()=>{
    const r=this.live(itemId);this.checkRevision(r,expectedRevision);
    if(this.config.closed.includes(String(r.state)))bad('invalid_state','A closed item cannot be edited.');
+   this.beforeSave(data,r,input);
    this.run('UPDATE work_items SET title=?,data_json=?,assignee=?,due_date=?,priority=?,revision=revision+1,updated_at=?,updated_by=? WHERE tenant_id=? AND kind=? AND id=?',c.title,JSON.stringify(data),c.assignee,c.dueDate,c.priority,at,who,this.tenant,this.config.kind,itemId);
    this.history(itemId,who,at,'updated');return {revision:expectedRevision+1};
   });
@@ -94,6 +99,7 @@ export class QueueStore extends ScopedStore {
    if(!(this.config.transitions[from]??[]).includes(state))bad('invalid_state',`An item cannot move from ${from} to ${state}.`);
    if(this.config.approvalRoles?.[state]==='owner'&&!owner)bad('forbidden','Owner approval is required for this step.');
    if(this.config.requireAssigneeFor?.includes(state)&&!r.assignee)bad('invalid_state','Assign the item before this step.');
+   this.beforeMove(r,state,JSON.parse(String(r.data_json)));
    if(this.config.separateApprover&&this.config.approvalRoles?.[state]&&String(r.created_by)===who)bad('forbidden','Another person must approve an item they did not create.');
    this.run('UPDATE work_items SET state=?,revision=revision+1,updated_at=?,updated_by=? WHERE tenant_id=? AND kind=? AND id=?',state,at,who,this.tenant,this.config.kind,itemId);
    this.history(itemId,who,at,'moved',from+'→'+state);return {revision:expectedRevision+1,changed:true};
@@ -116,7 +122,7 @@ export class QueueStore extends ScopedStore {
   return {id:String(r.id),state:String(r.state),title:String(r.title),data:JSON.parse(String(r.data_json)) as Record<string,unknown>,assignee:r.assignee?String(r.assignee):null,dueDate:r.due_date?String(r.due_date):null,priority:Number(r.priority),revision:Number(r.revision),createdAt:String(r.created_at),createdBy:String(r.created_by),updatedAt:String(r.updated_at),
    closed,overdue:!!(today&&!closed&&r.due_date&&String(r.due_date)<today),unassigned:!closed&&!r.assignee};
  }
- get(itemId:string,now?:string){
+ read(itemId:string,now?:string){
   const r=this.item(itemId);if(!r||Number(r.erased))return null;
   const history=this.all('SELECT seq,at,by_actor,event,detail FROM work_history WHERE tenant_id=? AND kind=? AND item_id=? ORDER BY seq',this.tenant,this.config.kind,itemId).map(h=>({seq:Number(h.seq),at:String(h.at),by:String(h.by_actor),event:String(h.event),detail:h.detail===null?null:String(h.detail)}));
   return {...this.present(r,now?iso(now).slice(0,10):undefined),history};
@@ -141,7 +147,7 @@ export class QueueStore extends ScopedStore {
  exportFor(email:string){
   if(!isBounded(email,254))bad('invalid_request','An email address is required.');
   const target=email.trim().toLowerCase(),keys=this.config.fields.filter(f=>f.kind==='email').map(f=>f.key);
-  return this.all('SELECT * FROM work_items WHERE tenant_id=? AND kind=? AND erased=0 ORDER BY created_at,id',this.tenant,this.config.kind).map(r=>this.present(r)).filter(i=>keys.some(k=>String(i.data[k]??'').toLowerCase()===target)).map(i=>({...i,history:this.get(i.id)!.history}));
+  return this.all('SELECT * FROM work_items WHERE tenant_id=? AND kind=? AND erased=0 ORDER BY created_at,id',this.tenant,this.config.kind).map(r=>this.present(r)).filter(i=>keys.some(k=>String(i.data[k]??'').toLowerCase()===target)).map(i=>({...i,history:this.read(i.id)!.history}));
  }
  /** Erasure clears the title, all data and note text; the state history skeleton stays for audit. */
  erase(itemId:string,by:string,now:string){
@@ -160,7 +166,7 @@ export function queueApi(extra:{publicTitle?:(data:Record<string,unknown>)=>stri
  return {
   queries:{
    list:{run:(ctx:{store:QueueStore;now:string},p:URLSearchParams)=>({items:s(ctx).list({state:p.get('state')||undefined,assignee:p.get('assignee')||undefined,open:p.get('open')==='1'},ctx.now),counts:s(ctx).counts()})},
-   item:{run:(ctx:{store:QueueStore;now:string},p:URLSearchParams)=>{const i=s(ctx).get(String(p.get('id')||''),ctx.now);return i?{item:i}:bad('not_found','Item not found.');}},
+   item:{run:(ctx:{store:QueueStore;now:string},p:URLSearchParams)=>{const i=s(ctx).read(String(p.get('id')||''),ctx.now);return i?{item:i}:bad('not_found','Item not found.');}},
    export:{owner:true,run:(ctx:{store:QueueStore},p:URLSearchParams)=>({items:s(ctx).exportFor(String(p.get('email')||''))})},
   },
   commands:{
@@ -175,4 +181,29 @@ export function queueApi(extra:{publicTitle?:(data:Record<string,unknown>)=>stri
    submit:{fields:['data','requestKey'],run:(ctx:{store:QueueStore;now:string},b:Record<string,unknown>)=>{const data=(b.data??{}) as Record<string,unknown>;return s(ctx).createPublic(extra.publicTitle?extra.publicTitle(data):'Public request',data,String(b.requestKey),ctx.now);}},
   },
  };
+}
+
+type Labels={title:string;intro:string;itemLabel?:string;publicForm?:{title:string;intro:string;submit:string;done:string};publicTitle?:(data:Record<string,unknown>)=>string;extraQueries?:ModuleApi<QueueStore>['queries'];extraCommands?:ModuleApi<QueueStore>['commands']};
+const uiKind=(f:QueueField):UiField['kind']=>f.kind==='phone'||f.kind==='url'?'text':f.kind==='textarea'?'textarea':f.kind;
+/** A complete admin (and optional public) module for one queue configuration: list, item, move, assign, note, export, erase. */
+export function queueModule<S extends QueueStore>(module:string,permission:string,config:QueueConfig,store:()=>S,labels:Labels):ModuleApi<S>{
+ const base=queueApi({publicTitle:labels.publicTitle});
+ const dataFields:UiField[]=config.fields.map(f=>({name:'data.'+f.key,label:f.label??f.key,kind:uiKind(f),...(f.options?{options:f.options}:{}),...(f.required?{required:true}:{}),...(f.hint?{hint:f.hint}:{})}));
+ const columns=[{key:'title',label:labels.itemLabel??'Item'},{key:'state',label:'State'},...config.fields.filter(f=>f.column).map(f=>({key:'data.'+f.key,label:f.label??f.key,...(f.kind==='money'?{money:'data.currency'}:{})})),{key:'assignee',label:'Assignee'},{key:'dueDate',label:'Due'},{key:'overdue',label:'Overdue'},{key:'unassigned',label:'Unassigned'}];
+ const api:ModuleApi<S>={module,permission,
+  queries:{...base.queries,...(labels.extraQueries??{})} as ModuleApi<S>['queries'],
+  commands:{...base.commands,...(labels.extraCommands??{})} as ModuleApi<S>['commands'],
+  ui:{title:labels.title,intro:labels.intro,
+   views:[{query:'list',title:labels.title,params:[{name:'state',label:'State',kind:'select',options:config.states},{name:'open',label:'Open only',kind:'checkbox'},{name:'assignee',label:'Assignee',kind:'text'}],columns,
+    rowActions:[{command:'move',label:'Move',fields:[{name:'state',label:'New state',kind:'select',options:config.states,required:true}],map:{id:'id',revision:'revision'}},
+     {command:'assign',label:'Assign',fields:[{name:'assignee',label:'Assignee (blank to clear)',kind:'text'}],map:{id:'id',revision:'revision'}},
+     {command:'note',label:'Note',fields:[{name:'body',label:'Note',kind:'textarea',required:true}],map:{id:'id'}},
+     {command:'erase',label:'Erase',owner:true,confirm:'Erase this item’s details? History stays without its content.',map:{id:'id'}}]}],
+   forms:[{command:'create',title:'New '+(labels.itemLabel??'item').toLowerCase(),fields:[{name:'title',label:labels.itemLabel??'Title',kind:'text',required:true},...dataFields,{name:'assignee',label:'Assignee',kind:'text'},{name:'dueDate',label:'Due date',kind:'date'},{name:'priority',label:'Priority 0–3',kind:'number'},{name:'requestKey',label:'',kind:'key'}],submit:'Create',done:'Created'}]},
+ };
+ if(config.publicCreate&&labels.publicForm){
+  api.publicCommands=base.publicCommands as ModuleApi<S>['publicCommands'];api.publicLimit=20;
+  api.publicUi={title:labels.publicForm.title,intro:labels.publicForm.intro,views:[],forms:[{command:'submit',title:labels.publicForm.title,fields:[...config.fields.filter(f=>f.publicInput).map(f=>({name:'data.'+f.key,label:f.label??f.key,kind:uiKind(f),...(f.options?{options:f.options}:{}),...(f.required?{required:true}:{})})),{name:'requestKey',label:'',kind:'key'}],submit:labels.publicForm.submit,done:labels.publicForm.done}]};
+ }
+ return api;
 }

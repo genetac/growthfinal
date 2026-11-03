@@ -1,0 +1,16 @@
+{
+  "id": "reputation",
+  "version": "1.0.0",
+  "title": "Feedback and review responses",
+  "solutions": ["reputation"],
+  "permission": "customers",
+  "public": true,
+  "publicLabel": "Leave feedback",
+  "node": "Generated Node source provides a public feedback form, a staff queue for private feedback and logged public reviews, required written responses, contact-permission checks, notes, export and erasure. Review-platform ingestion, posting and review-request messaging are optional and not included. No review gating and no fabricated reviews. Actual build and host acceptance remain open.",
+  "php": "Feedback and review responses are not yet implemented or verified in the PHP client.",
+  "story": {"group": "visibility", "icon": "evidence", "headline": "Answer every review with care.", "plain": "Collect feedback, log public reviews and track a written response for each.", "benefit": "Unhappy customers are heard quickly, and nobody is discouraged from leaving a public review.", "example": "A 2-star review gets a response within a day", "steps": ["Customers leave feedback or reviews", "Staff draft a response", "The response is recorded and closed"], "question": "Where do customers leave reviews today?"},
+  "adminLabel": "Feedback",
+  "acceptance": "Feedback: send a test from /growth-console.html?module=reputation&mode=public and respond in the staff console. Do not filter who is asked for reviews by rating, and do not post invented reviews. Public replies are posted by staff on the review platform itself.",
+  "dataClasses": ["customer-contact", "customer-message"],
+  "optional": ["crm", "transactional-email"]
+}

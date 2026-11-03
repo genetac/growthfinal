@@ -1,0 +1,14 @@
+{
+  "id": "customer-retention",
+  "version": "1.0.0",
+  "title": "Retention follow-ups",
+  "solutions": ["customer-retention"],
+  "permission": "customers",
+  "node": "Generated Node source provides a follow-up queue with written segment rules, service versus marketing purpose, permission checks at the moment of contact, opt-out blocking, outcomes and segment counts. Email, SMS and loyalty delivery adapters and automatic segmentation from CRM or orders are optional and not included. Actual build and host acceptance remain open.",
+  "php": "Retention follow-ups are not yet implemented or verified in the PHP client.",
+  "story": {"group": "retention", "icon": "research", "headline": "Win back customers the right way.", "plain": "Plan follow-ups for a clear group of customers and record what happened.", "benefit": "Nobody is contacted for marketing without permission, and opt-outs are respected.", "example": "A regular who has not visited in 90 days gets a call", "steps": ["Write the segment rule", "Plan follow-ups", "Record contact and outcome"], "question": "Which customers should you reconnect with first?"},
+  "adminLabel": "Follow-ups",
+  "acceptance": "Follow-ups: plan and complete a test follow-up at /growth-console.html?module=customer-retention. Confirm how marketing permission is recorded for each channel with your adviser before marketing contact.",
+  "dataClasses": ["customer-contact", "consent-dependent"],
+  "optional": ["crm", "email-marketing", "sms-marketing", "loyalty"]
+}

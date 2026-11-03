@@ -1,0 +1,14 @@
+{
+  "id": "expenses",
+  "version": "1.0.0",
+  "title": "Expense claims and approval",
+  "solutions": ["expenses"],
+  "permission": "orders",
+  "node": "Generated Node source provides expense claims with exact amounts and currency, receipt references, duplicate detection that must be confirmed, owner-only approval, rejection and reimbursement, history, totals and export. Receipt file storage, card feeds and accounting export adapters are optional and not included. Actual build and host acceptance remain open.",
+  "php": "Expense claims are not yet implemented or verified in the PHP client.",
+  "story": {"group": "operations", "icon": "settings", "headline": "Approve spending before it is paid back.", "plain": "Staff submit expenses with a receipt reference; the owner approves and marks them reimbursed.", "benefit": "Every claim has an approver and duplicates are caught before payment.", "example": "A travel expense is approved and reimbursed", "steps": ["Staff submit a claim", "The owner approves or rejects", "Reimbursement is recorded"], "question": "Which categories and approval limits should apply?"},
+  "adminLabel": "Expenses",
+  "acceptance": "Expenses: submit a test claim at /growth-console.html?module=expenses as staff and approve it as owner. Agree categories and receipt retention with your accountant. Receipts themselves are kept where you already store them; only a reference is recorded.",
+  "dataClasses": ["staff-record", "financial-record"],
+  "optional": ["accounting"]
+}

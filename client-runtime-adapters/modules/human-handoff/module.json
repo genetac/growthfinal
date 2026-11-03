@@ -1,0 +1,16 @@
+{
+  "id": "human-handoff",
+  "version": "1.0.0",
+  "title": "Support inbox and human handoff",
+  "solutions": ["human-handoff"],
+  "permission": "customers",
+  "public": true,
+  "publicLabel": "Contact the team",
+  "node": "Generated Node source provides a support queue with public contact form, assignment, escalation, waiting and resolution states, notes, due dates, overdue and unassigned flags, access export and erasure. Email, chat, WhatsApp, SMS and CRM connectors are optional and not included. Actual build and host acceptance remain open.",
+  "php": "The support inbox is not yet implemented or verified in the PHP client.",
+  "story": {"group": "operations", "icon": "content", "headline": "No customer question gets lost.", "plain": "Collect requests from any channel in one inbox and pass them to the right person.", "benefit": "Unassigned and overdue requests stay visible until someone resolves them.", "example": "A complaint is escalated to the owner and resolved", "steps": ["A customer writes or staff log a call", "The team assigns and works the request", "Resolution is recorded with notes"], "question": "Who answers which kinds of requests, and how fast?"},
+  "adminLabel": "Support inbox",
+  "acceptance": "Support inbox: submit a test request at /growth-console.html?module=human-handoff&mode=public, assign and resolve it in the staff console. Replies go through your own phone or email; nothing is sent automatically. Agree a response-time target before promising one.",
+  "dataClasses": ["customer-contact", "customer-message"],
+  "optional": ["crm", "transactional-email", "whatsapp", "web-chat"]
+}

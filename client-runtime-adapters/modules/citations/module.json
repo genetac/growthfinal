@@ -1,0 +1,14 @@
+{
+  "id": "citations",
+  "version": "1.0.0",
+  "title": "Directory listings and citations",
+  "solutions": ["citations"],
+  "permission": "content",
+  "node": "Generated Node source provides an owner-confirmed business identity and a listing tracker from proposed to verified, refusing verification when name, address or phone do not match or evidence is missing. Automated directory submission adapters are optional and not included. Actual build and host acceptance remain open.",
+  "php": "The listing tracker is not yet implemented or verified in the PHP client.",
+  "story": {"group": "visibility", "icon": "search", "headline": "Be listed the same way everywhere.", "plain": "Track directory listings against one confirmed name, address and phone.", "benefit": "Wrong or failed listings are not reported as published.", "example": "A directory listing is fixed after a phone mismatch", "steps": ["The owner confirms the business identity", "Staff submit listings by hand", "Each listing is verified with evidence"], "question": "Which directories matter for your customers?"},
+  "adminLabel": "Listings",
+  "acceptance": "Listings: as owner confirm the identity at /growth-console.html?module=citations, then track one real listing to verified with evidence. Submissions are made on each directory by an authorized person.",
+  "dataClasses": ["business-public"],
+  "optional": ["local-seo"]
+}

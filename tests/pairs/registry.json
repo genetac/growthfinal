@@ -662,6 +662,38 @@
         }
       ],
       "receipt": "tests/completed/appointments-date-validation-20261103201939598.json"
+    },
+    {
+      "id": "work-queue-primitive",
+      "purpose": "Shared work-queue primitive: declared state machines, required assignee, owner approval, idempotent creation, public intake limited to public fields, append-only history, overdue/unassigned flags, export and erasure that removes content but keeps the history skeleton, tenant isolation.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/work-queue-primitive/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/work-queue-primitive/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/work-queue-primitive-20261103202757372.json"
+    },
+    {
+      "id": "queue-packs-node",
+      "purpose": "Nine queue packs (support inbox, feedback, expenses, onboarding, listings, content, profile changes, follow-ups, field jobs) each enforce their own rule through the real API: assignment, written responses and contact permission, owner approval and duplicates, access-removal evidence, identity-matched listings, checked claims, verification evidence and rechecks, marketing permission and opt-outs, dispatch and completion confirmation.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/queue-packs-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/queue-packs-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/queue-packs-node-20261103202800587.json"
     }
   ]
 }
