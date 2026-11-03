@@ -45,6 +45,11 @@ export class InvoicingStore extends ScopedStore {
     tenant_id TEXT NOT NULL, id TEXT NOT NULL, invoice_id TEXT NOT NULL, amount_minor INTEGER NOT NULL CHECK(amount_minor>0), method TEXT NOT NULL,
     reference TEXT, received_on TEXT NOT NULL, recorded_at TEXT NOT NULL, recorded_by TEXT NOT NULL, PRIMARY KEY(tenant_id,id));`);
   appendOnly(this.db,'invoice_payments');
+  // Versioned read model for an explicitly selected accounting step; other packs read it and never write here.
+  this.db.exec(`DROP VIEW IF EXISTS growth_invoicing_journal_v1;
+   CREATE VIEW growth_invoicing_journal_v1 AS
+    SELECT tenant_id, 'document:'||number source_ref, kind, issue_date on_date, number, currency, json_extract(snapshot_json,'$.netMinor') net_minor, json_extract(snapshot_json,'$.taxMinor') tax_minor, json_extract(snapshot_json,'$.totalMinor') total_minor, NULL method FROM invoices WHERE state NOT IN ('draft','void')
+    UNION ALL SELECT p.tenant_id, 'payment:'||p.id, 'payment', p.received_on, i.number, i.currency, NULL, NULL, p.amount_minor, p.method FROM invoice_payments p JOIN invoices i ON i.tenant_id=p.tenant_id AND i.id=p.invoice_id;`);
  }
  protected translate(e:unknown){if(e instanceof Error&&/issued_immutable/.test(e.message))return super.translate(new Error('append_only'));return super.translate(e);}
  saveSettings(input:unknown,expectedRevision:number,by:string,now:string){

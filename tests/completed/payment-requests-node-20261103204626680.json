@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "payment-requests-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T20:46:26.680Z",
+  "sourceBaseCommit": "b49e7bc259699f4a7fb149c505ac98068bc4c884",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/payment-requests-node/behavior.test.mjs tests/pairs/payment-requests-node/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "007b6956734803ff6f67953382094b62d50563b8a329aca979f45430b3c6dba4",
+  "testFiles": [
+    {
+      "path": "tests/pairs/payment-requests-node/behavior.test.mjs",
+      "sha256": "a2aa0f7368ad5d2590f7b72881a7d344a40a2770af403a741a239e9186a6db2e"
+    },
+    {
+      "path": "tests/pairs/payment-requests-node/boundaries.test.mjs",
+      "sha256": "3708a0fed34ab391e2fca48d8ea194069d143c3364a93ee99fa2673cd090c277"
+    }
+  ]
+}

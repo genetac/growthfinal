@@ -742,6 +742,38 @@
         }
       ],
       "receipt": "tests/completed/staff-planning-node-20261103203757990.json"
+    },
+    {
+      "id": "accounting-node",
+      "purpose": "Accounting: balanced double-entry postings per currency, idempotent source references with conflict on changed amounts, full reversals in open periods only, period locks, unchangeable account types once posted, append-only journal, trial balance, and a once-only import of issued invoices, credit notes and payments through the invoicing read-model view.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/accounting-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/accounting-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/accounting-node-20261103204622858.json"
+    },
+    {
+      "id": "payment-requests-node",
+      "purpose": "Payment requests: manual payments with evidence, monotonic refunds, Stripe Checkout with idempotency keys, webhook signatures verified on the raw body with tolerance and rotation, duplicate/stale/out-of-order and foreign-business events, amount mismatch kept unpaid, and an uncertain outcome resolved by replaying the identical idempotent request.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/payment-requests-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/payment-requests-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/payment-requests-node-20261103204626680.json"
     }
   ]
 }

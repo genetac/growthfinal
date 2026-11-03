@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "accounting-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T20:46:22.858Z",
+  "sourceBaseCommit": "b49e7bc259699f4a7fb149c505ac98068bc4c884",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/accounting-node/behavior.test.mjs tests/pairs/accounting-node/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "302c0766301c8ae5707e3056ade99ec3499661d84e91c2e316e87bdf55e674f0",
+  "testFiles": [
+    {
+      "path": "tests/pairs/accounting-node/behavior.test.mjs",
+      "sha256": "804104a8efcd72a79b0e3fec22dea3d38c2814210b91ab06a440ae0c58d64dc4"
+    },
+    {
+      "path": "tests/pairs/accounting-node/boundaries.test.mjs",
+      "sha256": "d5e103bc3cc048d05d10a0e53b346f4544d69ee480034452e0b2099af209f5ce"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "payment-requests",
+  "version": "1.0.0",
+  "title": "Payment requests and reconciliation",
+  "solutions": ["payments", "payment-security"],
+  "permission": "orders",
+  "webhook": true,
+  "node": "Generated Node source provides payment requests in exact minor units, manual payment records with evidence, an optional Stripe Checkout adapter with idempotent and replayable session creation, an explicit uncertain state with reconciliation, a signed-webhook endpoint with timing-safe verification and replay tolerance, duplicate and out-of-order event handling, amount/currency mismatch detection, monotonic refunds and a settlement view. No card data is stored. Stripe account setup, live keys, a real test-mode payment and disputes remain client/provider acceptance work; PHP is not included.",
+  "php": "Payment requests and the Stripe adapter are not yet implemented or verified in the PHP client.",
+  "story": {"group": "experience", "icon": "integrations", "headline": "Get paid and know it really arrived.", "plain": "Create a payment request, take payment by link or record it by hand, and reconcile.", "benefit": "Only a verified payment is marked paid, and an unclear attempt is never charged twice.", "example": "A deposit link is paid and the signed provider event confirms it", "steps": ["Staff create a request", "The customer pays by link or in person", "A verified event or staff record confirms it"], "question": "Which payment provider and methods should you accept?"},
+  "adminLabel": "Payments",
+  "acceptance": "Payments: create a request at /growth-console.html?module=payment-requests and record a manual payment. For Stripe, set STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET in the client's private environment, register https://<client>/api/payment-requests/webhook for checkout.session.completed, checkout.session.expired, charge.refunded and payment_intent.payment_failed, then complete one test-mode payment before switching to live keys.",
+  "dataClasses": ["financial-record"],
+  "optional": ["invoicing", "ecommerce", "quotes"]
+}
