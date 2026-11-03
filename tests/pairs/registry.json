@@ -774,6 +774,22 @@
         }
       ],
       "receipt": "tests/completed/payment-requests-node-20261103204626680.json"
+    },
+    {
+      "id": "store-till-node",
+      "purpose": "Online store and local till: server prices with tax included, stock that cannot be oversold (including a multi-process race for the last item), idempotent orders and private customer links, payment evidence before completion, restocking on cancel; till sessions with computed change, gap-free append-only receipts, latest-only voids, refunds limited to what was sold, and explained cash variance.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/store-till-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/store-till-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/store-till-node-20261103205129390.json"
     }
   ]
 }

@@ -50,6 +50,13 @@ export function totals(items:LineInput[]){
  return {lines:out,netMinor:net,taxMinor:tax,totalMinor:net+tax};
 }
 
+/** Consumer prices that already include tax: the customer pays exactly the shown price; the included tax is derived per line. */
+export function inclusiveTotals(items:LineInput[]){
+ let gross=0,tax=0;const out=items.map(l=>{const lineGross=l.quantity*l.unitMinor;if(!Number.isSafeInteger(lineGross))bad('invalid_amount','The total is too large.');
+  const n=BigInt(lineGross)*10000n,d=BigInt(10000+l.taxBasisPoints),q=n/d,net=Number((n%d)*2n>=d?q+1n:q),lineTax=lineGross-net;gross+=lineGross;tax+=lineTax;return {...l,netMinor:net,taxMinor:lineTax,totalMinor:lineGross};});
+ return {lines:out,netMinor:gross-tax,taxMinor:tax,totalMinor:gross,taxIncluded:true};
+}
+
 const kernelSchema=`CREATE TABLE IF NOT EXISTS growth_commands (
   tenant_id TEXT NOT NULL, scope TEXT NOT NULL, key_hash TEXT NOT NULL, payload_hash TEXT, result_json TEXT, created_at TEXT NOT NULL,
   PRIMARY KEY(tenant_id,scope,key_hash));

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "store-till-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T20:51:29.390Z",
+  "sourceBaseCommit": "41565cd76339967a05401c8726a80f636e0e3acf",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/store-till-node/behavior.test.mjs tests/pairs/store-till-node/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "acbf2c59d13cb8352eac8398aa5487357be261a3c201b21464c4bd1aa7e66861",
+  "testFiles": [
+    {
+      "path": "tests/pairs/store-till-node/behavior.test.mjs",
+      "sha256": "742b959276ea8fe30872538247ca3dda4cc37cc88d363a705bf059a7ed542cce"
+    },
+    {
+      "path": "tests/pairs/store-till-node/boundaries.test.mjs",
+      "sha256": "9a0de9a8718385b5e920c23a4a73a42c1cc3f0d2ac3479730e5f440d3b1c0437"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "local-till",
+  "version": "1.0.0",
+  "title": "Local till (non-fiscal)",
+  "solutions": ["point-of-sale"],
+  "permission": "orders",
+  "node": "Generated Node source provides a non-fiscal till: one open session per register with an opening float, idempotent sales with computed change, gap-free append-only receipts, owner voids of the latest receipt, refunds limited to what was sold, cash-up with a recorded and explained variance, and a session report. It is not a certified fiscal register and does not drive printers, scanners, card terminals or fiscal devices; where the law requires a fiscal register, that device stays the legal record. Actual build, host and jurisdiction review remain open.",
+  "php": "The local till is not yet implemented or verified in the PHP client.",
+  "story": {"group": "operations", "icon": "settings", "headline": "Ring up sales and cash up honestly.", "plain": "Take counter sales, refund against receipts and close the drawer with a count.", "benefit": "Every receipt is numbered, nothing is deleted, and cash differences must be explained.", "example": "The evening cash-up shows €2 short with a note", "steps": ["Open the register with a float", "Ring up sales and refunds", "Count the drawer and close"], "question": "Does your country require a registered fiscal cash register?"},
+  "adminLabel": "Till",
+  "acceptance": "Till: open a session at /growth-console.html?module=local-till, ring up and refund a test sale and cash up. Before real use confirm with your accountant whether a certified fiscal register is legally required; if so this till is only a supporting record.",
+  "dataClasses": ["financial-record"],
+  "optional": ["inventory", "accounting", "online-store"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "online-store",
+  "version": "1.0.0",
+  "title": "Online store",
+  "solutions": ["ecommerce"],
+  "permission": "orders",
+  "public": true,
+  "publicLabel": "Shop online",
+  "node": "Generated Node source provides store settings, products with server-side prices and optional stock counts that cannot be oversold, a public storefront, idempotent orders with a private customer link and customer cancellation before confirmation, pickup or delivery with a fee, manual payment modes, staff fulfilment states, payment evidence before completion, restocking on cancellation, export and erasure. Gateway checkout (payment-requests pack), inventory locations, shipping carriers and returns workflows are optional and not included. Actual build and host acceptance remain open.",
+  "php": "The online store is not yet implemented or verified in the PHP client.",
+  "story": {"group": "experience", "icon": "website", "headline": "Take orders online without overselling.", "plain": "List products, take orders for pickup or delivery and track them to completion.", "benefit": "Prices come from your list, the last item cannot be sold twice, and nothing is marked paid without proof.", "example": "A customer orders two loaves for Saturday pickup", "steps": ["The owner lists products", "Customers order online", "Staff confirm, prepare and complete"], "question": "Which products, delivery options and payment methods should the shop offer?"},
+  "adminLabel": "Online store",
+  "acceptance": "Online store: as owner set up the shop and a product at /growth-console.html?module=online-store, then place a test order from the public shop, confirm it, record payment and complete it. Card payment needs the payment-requests pack and a provider test; consumer-law terms and returns policy need adviser review.",
+  "dataClasses": ["customer-contact", "customer-address", "financial-record"],
+  "optional": ["payment-requests", "inventory", "invoicing", "transactional-email"]
+}
