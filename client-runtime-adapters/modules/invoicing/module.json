@@ -1,0 +1,14 @@
+{
+  "id": "invoicing",
+  "version": "1.0.0",
+  "title": "Invoices and credit notes",
+  "solutions": ["invoicing"],
+  "permission": "orders",
+  "node": "Generated Node source provides seller settings, invoice drafts, gap-free numbering at issue, immutable issued snapshots enforced by the database, manual payments, credit notes, void, overdue lists, a printable document and an accountant journal. Gateway payments, quote conversion, e-invoicing formats and accounting sync are optional and not included. Tax configuration needs accountant review; actual build and host acceptance remain open.",
+  "php": "Standalone invoicing is not yet implemented or verified in the PHP client.",
+  "story": {"group": "operations", "icon": "content", "headline": "Send a correct invoice and know what is paid.", "plain": "Create, number and issue invoices, record payments and correct with credit notes.", "benefit": "Issued invoices cannot be silently edited, numbers have no gaps and outstanding amounts are always visible.", "example": "A consultation invoice is issued and paid by bank transfer", "steps": ["Owner sets seller details and numbering", "Staff draft and the owner issues", "Payments and credit notes update the balance"], "question": "Which tax rates, numbering and payment terms has your accountant approved?"},
+  "adminLabel": "Invoices",
+  "acceptance": "Invoicing: as owner set seller details at /growth-console.html?module=invoicing, then draft, review and issue a test invoice and print it at /growth-document.html?module=invoicing&id=… Have the accountant confirm tax rates, numbering, wording and retention before real use. Issued invoices are retained on customer erasure. No email, gateway or accounting sync is sent.",
+  "dataClasses": ["customer-contact", "financial-record"],
+  "optional": ["quotes", "payments", "accounting", "transactional-email"]
+}

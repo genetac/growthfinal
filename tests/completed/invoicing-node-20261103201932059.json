@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "invoicing-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T20:19:32.059Z",
+  "sourceBaseCommit": "255c0597349015b3f76d2b42bfae7ac1506edc42",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/invoicing-node/behavior.test.mjs tests/pairs/invoicing-node/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "27f11378135e49237633791c21c318990e1c8cbe32404f6bb2752ccb052e82c1",
+  "testFiles": [
+    {
+      "path": "tests/pairs/invoicing-node/behavior.test.mjs",
+      "sha256": "3afe59371d77238df08ddb876a9df3187aa277bb8321d3312fe9c4dbac870214"
+    },
+    {
+      "path": "tests/pairs/invoicing-node/boundaries.test.mjs",
+      "sha256": "e78f7e9a16a93fa00fe436d53a4236391236f65fd2a30126a20b1cf7e32d2ee2"
+    }
+  ]
+}

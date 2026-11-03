@@ -1,3 +1,4 @@
+import {clientModulePackMeta} from './client-module-packs-meta.generated.ts';
 import {backboneModules,type BackboneModuleId,type BackboneRuntime} from './client-backbone.ts';
 
 export const solutionCatalogVersion='2026-11-03.1';
@@ -98,6 +99,8 @@ export const industryStarters=[
  {id:'nonprofit',label:'Nonprofits & communities',match:/nonprofit|charity|community|association/i,ids:['website','online-intake','memberships','email-marketing','consent']},
  {id:'general',label:'Any other business',match:/.*/,ids:['public-research','website','online-intake','crm','analytics','monitoring']},
 ];
+// Module packs register the solution areas they implement; the catalog row then delivers through the client kit.
+for(const pack of clientModulePackMeta)for(const solutionId of pack.solutions){const row=solutions.find(item=>item.id===solutionId);if(!row)throw Error('Module pack '+pack.id+' names an unknown solution '+solutionId);if(!row.modules.includes(pack.id as BackboneModuleId))row.modules.push(pack.id as BackboneModuleId);row.delivery='client-kit';}
 export function suggestedIndustry(category:string){return industryStarters.filter(row=>row.id!=='services'&&row.id!=='general').find(row=>row.match.test(category))?.id||(industryStarters.find(row=>row.id==='services')!.match.test(category)?'services':'general');}
 export function normalizeSolutionSelection(ids:unknown=[],choices:unknown={}){
  if(!Array.isArray(ids)||ids.length>24||ids.some(id=>typeof id!=='string'||!solutions.some(row=>row.id===id)))throw Error('Choose up to 24 known solution areas.');

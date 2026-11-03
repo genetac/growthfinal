@@ -20,7 +20,7 @@ const specs:Record<string,Spec>={
  accessibility:['service',[],'The mobile booking and menu journey can be demonstrated; accessibility review remains a scoped service.'],
  'online-intake':['partial',['reservations','pickup'],'Restaurant request forms exist.',['Generic joining/intake fields, validation and the receiving staff workflow.']],
  'customer-portal':['in-kit',['accounts'],'Customer accounts and own-order history exist; configuration and acceptance remain required.'],
- crm:['partial',['crm'],'Generated Node source includes standalone contacts and a basic pipeline; PHP source has standalone contacts.',['Pipeline assignment, reminders, PHP parity and external CRM synchronization.','Real-host and client acceptance.']],
+ crm:['partial',['crm'],'Generated Node source includes standalone contacts and a basic pipeline; PHP source has standalone contacts.',['Pipeline assignment, reminders, PHP parity and external CRM synchronization.','Marketing email from CRM stays blocked until consent is recorded and the owner enables sending after a real provider test.','Real-host and client acceptance.']],
  quotes:['outside-scope',[],'Agency proposal tools are separate from the Broader kit restaurant foundation.'],
  esign:['not-in-kit',[],'No signature-provider workflow is part of the restaurant kit.',['Signer access, document versioning and a reviewed signature adapter.']],
  payments:['partial',['payments'],'Node has Stripe/PayPal checkout source; the PHP kit disables online gateways.',['PHP checkout/webhook adapters.','Merchant setup, failed/duplicate payment checks and settlement reconciliation.']],

@@ -1,0 +1,14 @@
+{
+  "id": "inventory",
+  "version": "1.0.0",
+  "title": "Inventory and stock",
+  "solutions": ["inventory"],
+  "permission": "orders",
+  "node": "Generated Node source provides items, locations, an append-only movement ledger, checked balances, counts, transfers, expiring reservations and reconciliation. POS, catalog and online checkout links are optional and not included. Actual build, host and client acceptance remain open.",
+  "php": "Standalone inventory is not yet implemented or verified in the PHP client.",
+  "story": {"group": "operations", "icon": "settings", "headline": "Know what is really in stock.", "plain": "Record deliveries, sales, counts and transfers, and hold stock for orders.", "benefit": "Two orders cannot take the last unit, and every change has a reason and a person.", "example": "A delivery of 24 bottles is received at the shop", "steps": ["Owner adds items and locations", "Staff record movements and counts", "Orders reserve stock until fulfilled"], "question": "Which items, units and locations should be tracked?"},
+  "adminLabel": "Inventory",
+  "acceptance": "Inventory: as owner add items and locations at /growth-console.html?module=inventory, then record an opening receive or count. Stock changes only through recorded movements; run the owner reconciliation after a restore. Movements share the engagement SQLite file; include it in backups. No POS, payment or supplier order is sent.",
+  "dataClasses": ["business-operational"],
+  "optional": ["product-catalog", "ecommerce", "point-of-sale"]
+}

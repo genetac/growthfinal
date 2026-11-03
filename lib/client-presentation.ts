@@ -1,5 +1,6 @@
 import {normalizeModuleChoices,type ModuleChoices} from './module-presentation.ts';
 import {normalizeSolutionSelection,compileSolutionScope} from './solution-catalog.ts';
+import {clientModulePackMeta} from './client-module-packs-meta.generated.ts';
 import {backboneCoreModules,backboneModules,compileClientBackbone,type BackboneModuleId,type BackboneRuntime,type ClientBackboneProfile} from './client-backbone.ts';
 
 export type IntegrationGroup='foundation'|'visibility'|'experience'|'operations'|'retention';
@@ -12,6 +13,7 @@ export const integrationGroups:{id:IntegrationGroup;title:string;subtitle:string
 ];
 type Story={group:IntegrationGroup;icon:string;headline:string;plain:string;benefit:string;example:string;steps:[string,string,string];question:string};
 export const integrationStories:Record<BackboneModuleId,Story>={
+  ...Object.fromEntries(clientModulePackMeta.map(pack=>[pack.id,pack.story as unknown as Story])) as Record<(typeof clientModulePackMeta)[number]['id'],Story>,
   'visual-editor':{group:'visibility',icon:'website',headline:'Shape the page. See it at every size.',plain:'Select an element, edit rich content and adjust the layout in a device preview.',benefit:'The owner can review a design change before it reaches the public website.',example:'Adjust a section for phones',steps:['Select a section in the visual editor','Preview its layout at a phone width','Review the draft and publish with permission'],question:'Which page elements should your team be able to edit?'},
   'site-ai':{group:'foundation',icon:'analysis',headline:'Turn an idea into a draft you can review.',plain:'Ask the configured AI assistant for a content proposal inside the client website’s admin.',benefit:'The team gets help with writing and structure while retaining control over saved and published changes.',example:'Prepare a seasonal page draft',steps:['Owner configures the site AI provider privately','Editor requests a structured proposal','Editor reviews and applies the draft'],question:'Who will review AI suggestions before publishing?'},
   business:{group:'foundation',icon:'identity',headline:'One place for the facts that matter.',plain:'Keep your business name, contacts, opening hours and ordering links together.',benefit:'Customers and staff can work from consistent information instead of scattered edits.',example:'Opening hours change',steps:['Owner updates business hours','Published site uses approved hours','Visitors see the current information'],question:'Who should keep your business details up to date?'},

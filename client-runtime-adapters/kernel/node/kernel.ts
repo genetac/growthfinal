@@ -1,0 +1,120 @@
+/** Growth module kernel: validation, tenant-scoped transactions, a durable command ledger, exact money and append-only tables.
+ * Every module pack builds on this instead of copying it. The caller owns authentication and host operations. */
+import {createHash,randomUUID} from 'node:crypto';
+import type {DatabaseSync} from 'node:sqlite';
+
+export type Row=Record<string,unknown>;
+export class ModuleError extends Error {
+ code:string;
+ constructor(code:string,message:string){super(message);this.name='ModuleError';this.code=code;}
+}
+export const bad=(code:string,message:string):never=>{throw new ModuleError(code,message);};
+export const isKey=(v:unknown)=>typeof v==='string'&&/^[a-z][a-z0-9_-]{0,63}$/.test(v);
+export const isBounded=(v:unknown,n:number)=>typeof v==='string'&&v.trim().length>0&&v.length<=n&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v);
+export const isWhole=(v:unknown,min:number,max:number)=>Number.isSafeInteger(v)&&(v as number)>=min&&(v as number)<=max;
+export const isDate=(v:unknown)=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+export const isEmail=(v:unknown)=>isBounded(v,254)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim());
+export const sha=(v:string)=>createHash('sha256').update(v).digest('hex');
+export const newId=()=>randomUUID();
+export function text(v:unknown,n:number,code='invalid_request',label='A value'):string{if(!isBounded(v,n))bad(code,label+' is missing or too long.');return String(v).trim();}
+export function optionalText(v:unknown,n:number,code='invalid_request',label='A value'):string|undefined{if(v===undefined||v===null||v==='')return undefined;return text(v,n,code,label);}
+export function whole(v:unknown,min:number,max:number,code='invalid_request',label='A number'):number{if(!isWhole(v,min,max))bad(code,`${label} must be a whole number from ${min} to ${max}.`);return v as number;}
+export function id(v:unknown,code='invalid_request'):string{if(!isKey(v))bad(code,'An ID must be lowercase letters, digits, - or _.');return v as string;}
+export function stamp(v:unknown):number{if(typeof v!=='string'||!Number.isFinite(Date.parse(v)))bad('invalid_time','A valid timestamp is required.');return Date.parse(v as string);}
+export function iso(v:unknown):string{return new Date(stamp(v)).toISOString();}
+export function actor(v:unknown):string{if(!isBounded(v,120))bad('invalid_actor','A valid staff identity is required.');return String(v).trim();}
+export function oneOf<T extends string>(v:unknown,values:readonly T[],code='invalid_request',label='A value'):T{if(!values.includes(v as T))bad(code,label+' is not allowed.');return v as T;}
+export function plain(v:unknown,code='invalid_request'):Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v))bad(code,'An object is required.');return v as Record<string,unknown>;}
+export function onlyKeys(v:Record<string,unknown>,allowed:string[],code='invalid_request'){if(Object.keys(v).some(k=>!allowed.includes(k)))bad(code,'Unexpected fields were supplied.');return v;}
+export const requestKey=(v:unknown)=>{if(typeof v!=='string'||!/^[A-Za-z0-9_-]{16,128}$/.test(v))bad('invalid_request','A 16–128 character request key is required.');return v as string;};
+
+/** ISO 4217 minor-unit exponents that differ from two; unknown codes are refused rather than guessed. */
+const exponents:Record<string,number>={BHD:3,IQD:3,JOD:3,KWD:3,LYD:3,OMR:3,TND:3,CLP:0,ISK:0,JPY:0,KRW:0,PYG:0,UGX:0,VND:0,XAF:0,XOF:0,XPF:0};
+const twoDigit=new Set('EUR USD GBP CHF SEK NOK DKK PLN CZK HUF RON BGN CAD AUD NZD SGD HKD CNY INR BRL MXN ZAR TRY ILS AED SAR UAH GEL RSD MDL BAM MKD ALL'.split(' '));
+export function currency(v:unknown):string{if(typeof v!=='string'||!/^[A-Z]{3}$/.test(v)||!(v in exponents||twoDigit.has(v)))bad('invalid_currency','Use a supported ISO 4217 currency code.');return v as string;}
+export const exponentOf=(code:string)=>exponents[currency(code)]??2;
+export function minor(v:unknown,label='An amount',min=0):number{return whole(v,min,1e13,'invalid_amount',label);}
+/** Basis points of a minor amount, half away from zero. Exact for safe integers. */
+export function share(amountMinor:number,basisPoints:number):number{const n=BigInt(amountMinor)*BigInt(basisPoints),d=10000n,q=n/d,r=n%d;return Number(r*2n>=d?q+1n:r*2n<=-d?q-1n:q);}
+/** Display only; stored values remain integers. */
+export function formatMinor(amount:number,code:string):string{const e=exponentOf(code),sign=amount<0?'-':'',a=Math.abs(amount),s=String(a).padStart(e+1,'0');return sign+(e?s.slice(0,-e)+'.'+s.slice(-e):s)+' '+code;}
+
+export type LineInput={description:string;quantity:number;unitMinor:number;taxBasisPoints:number};
+export function lines(v:unknown,max=200):LineInput[]{
+ if(!Array.isArray(v)||v.length<1||v.length>max)bad('invalid_lines',`Provide 1–${max} lines.`);
+ return (v as unknown[]).map(x=>{const l=onlyKeys(plain(x,'invalid_lines'),['description','quantity','unitMinor','taxBasisPoints'],'invalid_lines');return {description:text(l.description,300,'invalid_lines','A line description'),quantity:whole(l.quantity,1,1_000_000,'invalid_lines','A quantity'),unitMinor:minor(l.unitMinor,'A unit price'),taxBasisPoints:whole(l.taxBasisPoints,0,10000,'invalid_lines','A tax rate')};});
+}
+/** Per-line rounding of tax; totals are reproducible from the stored lines. */
+export function totals(items:LineInput[]){
+ let net=0,tax=0;const out=items.map(l=>{const lineNet=l.quantity*l.unitMinor,lineTax=share(lineNet,l.taxBasisPoints);if(!Number.isSafeInteger(lineNet+lineTax))bad('invalid_amount','The total is too large.');net+=lineNet;tax+=lineTax;return {...l,netMinor:lineNet,taxMinor:lineTax,totalMinor:lineNet+lineTax};});
+ return {lines:out,netMinor:net,taxMinor:tax,totalMinor:net+tax};
+}
+
+const kernelSchema=`CREATE TABLE IF NOT EXISTS growth_commands (
+  tenant_id TEXT NOT NULL, scope TEXT NOT NULL, key_hash TEXT NOT NULL, payload_hash TEXT, result_json TEXT, created_at TEXT NOT NULL,
+  PRIMARY KEY(tenant_id,scope,key_hash));
+ CREATE TABLE IF NOT EXISTS growth_rate_windows (
+  tenant_id TEXT NOT NULL, scope TEXT NOT NULL, minute INTEGER NOT NULL, attempts INTEGER NOT NULL, PRIMARY KEY(tenant_id,scope,minute));
+ CREATE TABLE IF NOT EXISTS growth_sequences (
+  tenant_id TEXT NOT NULL, name TEXT NOT NULL, next_value INTEGER NOT NULL, PRIMARY KEY(tenant_id,name));`;
+
+/** Rejects UPDATE and DELETE on a table, so history cannot be rewritten through the store or around it. */
+export function appendOnly(db:DatabaseSync,table:string){
+ if(!/^[a-z_]+$/.test(table))bad('invalid_table','Invalid table.');
+ db.exec(`CREATE TRIGGER IF NOT EXISTS ${table}_no_update BEFORE UPDATE ON ${table} BEGIN SELECT RAISE(ABORT,'append_only'); END;
+  CREATE TRIGGER IF NOT EXISTS ${table}_no_delete BEFORE DELETE ON ${table} BEGIN SELECT RAISE(ABORT,'append_only'); END;`);
+}
+
+/** Base for module stores: one business scope, nested-safe BEGIN IMMEDIATE transactions and shared kernel tables. */
+export class ScopedStore {
+ protected db:DatabaseSync;
+ protected tenant:string;
+ private depth=0;
+ constructor(db:DatabaseSync,tenant:string){if(!isBounded(tenant,120))bad('invalid_tenant','A business scope is required.');this.db=db;this.tenant=tenant;}
+ protected migrateKernel(){this.db.exec(kernelSchema);}
+ /** Map database trigger messages to module errors after rollback. */
+ protected translate(error:unknown):unknown{
+  if(error instanceof Error&&/append_only/.test(error.message))return new ModuleError('append_only','History cannot be changed.');
+  return error;
+ }
+ protected tx<T>(fn:()=>T):T {
+  if(this.depth)return fn();this.db.exec('BEGIN IMMEDIATE');this.depth++;
+  try{const result=fn();this.db.exec('COMMIT');return result;}
+  catch(e){this.db.exec('ROLLBACK');throw this.translate(e);}
+  finally{this.depth--;}
+ }
+ protected get<T=Row>(sql:string,...params:unknown[]):T|undefined{return this.db.prepare(sql).get(...(params as never[])) as T|undefined;}
+ protected all<T=Row>(sql:string,...params:unknown[]):T[]{return this.db.prepare(sql).all(...(params as never[])) as T[];}
+ protected run(sql:string,...params:unknown[]){return this.db.prepare(sql).run(...(params as never[]));}
+ /** Same key + same payload returns the first result; same key + different payload is a conflict; an erased key stays refused. */
+ protected command<T>(scope:string,key:string,payload:unknown,now:string,fn:()=>T):T & {replayed?:boolean} {
+  const keyHash=sha('growth-command-v1:'+scope+':'+requestKey(key)),payloadHash=sha(JSON.stringify(payload));
+  return this.tx(()=>{
+   const old=this.get('SELECT payload_hash,result_json FROM growth_commands WHERE tenant_id=? AND scope=? AND key_hash=?',this.tenant,scope,keyHash);
+   if(old){if(old.payload_hash===null)bad('erased_request','This request was erased; start a new one.');if(old.payload_hash!==payloadHash)bad('request_conflict','This request key was used for different details.');return {...JSON.parse(String(old.result_json)),replayed:true};}
+   const result=fn();
+   this.run('INSERT INTO growth_commands(tenant_id,scope,key_hash,payload_hash,result_json,created_at) VALUES(?,?,?,?,?,?)',this.tenant,scope,keyHash,payloadHash,JSON.stringify(result),iso(now));
+   return result as T & {replayed?:boolean};
+  });
+ }
+ /** Forget a command's payload (privacy) while keeping the key refused. */
+ protected tombstone(scope:string,key:string){this.run('UPDATE growth_commands SET payload_hash=NULL,result_json=NULL WHERE tenant_id=? AND scope=? AND key_hash=?',this.tenant,scope,sha('growth-command-v1:'+scope+':'+requestKey(key)));}
+ /** Gap-free per-business sequence, allocated inside the caller's transaction. */
+ protected nextNumber(name:string,start=1):number {
+  return this.tx(()=>{
+   this.run('INSERT INTO growth_sequences(tenant_id,name,next_value) VALUES(?,?,?) ON CONFLICT(tenant_id,name) DO NOTHING',this.tenant,name,start);
+   const row=this.get('SELECT next_value FROM growth_sequences WHERE tenant_id=? AND name=?',this.tenant,name)!;
+   this.run('UPDATE growth_sequences SET next_value=next_value+1 WHERE tenant_id=? AND name=?',this.tenant,name);
+   return Number(row.next_value);
+  });
+ }
+ /** Durable per-business, per-scope minute cap. It does not trust client-supplied IP headers. */
+ consumeLimit(scope:string,now:string,maximum=30){
+  const millis=stamp(now);whole(maximum,1,10000,'invalid_limit','The limit');const minute=Math.floor(millis/60000);
+  return this.tx(()=>{
+   this.run('DELETE FROM growth_rate_windows WHERE tenant_id=? AND scope=? AND minute<?',this.tenant,scope,minute-2);
+   const r=this.run('INSERT INTO growth_rate_windows(tenant_id,scope,minute,attempts) VALUES(?,?,?,1) ON CONFLICT(tenant_id,scope,minute) DO UPDATE SET attempts=attempts+1 WHERE attempts<?',this.tenant,scope,minute,maximum);
+   return {limited:Number(r.changes)===0,retryAfterSec:Math.max(1,Math.ceil(((minute+1)*60000-millis)/1000))};
+  });
+ }
+}

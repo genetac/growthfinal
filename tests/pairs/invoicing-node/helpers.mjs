@@ -1,0 +1,2 @@
+export const seller={legalName:'Sample Studio UAB',address:'Laisvės al. 1, Kaunas',taxId:'LT100000000000',currency:'EUR',prefix:'SS',termsDays:14,bankDetails:'LT00 0000 0000 0000 0000'};
+export const draft={customer:{name:'Ada Client',email:'Ada@Example.test'},currency:'EUR',lines:[{description:'Consultation',quantity:2,unitMinor:6000,taxBasisPoints:2100},{description:'Report',quantity:1,unitMinor:333,taxBasisPoints:2100}]};

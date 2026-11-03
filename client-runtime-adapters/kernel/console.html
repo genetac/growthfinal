@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Module console</title><style>
+body{margin:0;background:#f5f8f5;color:#20332c;font:16px/1.5 system-ui}main{max-width:1100px;margin:auto;padding:24px 16px}section{margin:16px 0;padding:18px;background:#fff;border:1px solid #d8e4dc;border-radius:12px;overflow-x:auto}label{display:grid;gap:4px;min-width:150px}input,textarea,select,button{font:inherit;padding:8px;border:1px solid #aabdb1;border-radius:7px}button{cursor:pointer;background:#fff}.primary{background:#165c47;color:#fff;border:0}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}table{border-collapse:collapse;width:100%;font-size:.95em}th,td{text-align:left;padding:6px 8px;border-top:1px solid #e3ece6;vertical-align:top}th{font-weight:600}.muted{color:#5b6f66;font-size:.9em}#status{min-height:1.5em}.danger{color:#8b2222}.chip{display:inline-block;padding:0 8px;border-radius:9px;background:#e6f0ea}.warn{background:#fbe9d0}
+</style></head><body><main><a id="back" href="/admin">← Team access</a><h1 id="title">Module</h1><p id="intro" class="muted"></p><p id="status" role="status" aria-live="polite">Loading…</p><div id="views"></div><div id="forms"></div></main><script>
+(()=>{'use strict';
+ const $=id=>document.getElementById(id),url=new URL(location.href),mod=url.searchParams.get('module')||'',pub=url.searchParams.get('mode')==='public',status=$('status');
+ if(!/^[a-z][a-z0-9-]{1,40}$/.test(mod)){status.textContent='Unknown module.';return;}
+ if(pub){$('back').href='/';if(url.searchParams.get('embed')==='1')$('back').hidden=true;}
+ const endpoint=(pub?'/api/':'/api/admin/')+mod;let owner=false;
+ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=String(text);if(cls)n.className=cls;return n;};
+ const pick=(o,path)=>path.split('.').reduce((v,k)=>v==null?v:v[k],o);
+ const exp=f=>Number.isInteger(f.exponent)?f.exponent:2;
+ const minorDigits={JPY:0,KRW:0,ISK:0,CLP:0,VND:0,XAF:0,XOF:0,XPF:0,PYG:0,UGX:0,BHD:3,KWD:3,JOD:3,OMR:3,TND:3,IQD:3,LYD:3};
+ const fromMinor=(v,e=2)=>typeof v==='number'?(v/10**e).toFixed(e):v;
+ const show=(v,col,row)=>{if(v==null)return '—';if(col.money){const cur=pick(row,col.money)||'';return fromMinor(v,minorDigits[cur]??2)+' '+cur;}if(typeof v==='boolean')return v?'yes':'no';if(Array.isArray(v))return v.map(x=>typeof x==='object'?JSON.stringify(x):x).join(', ');if(typeof v==='object')return JSON.stringify(v);return v;};
+ const key=()=>crypto.randomUUID().replaceAll('-','');
+ async function api(params,body){
+  const r=await fetch(endpoint+(params?'?'+params:''),body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}),v=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(Error(v.error||'Request failed.'),{status:r.status});return v;
+ }
+ function setPath(o,path,value){const parts=path.split('.');let c=o;for(const p of parts.slice(0,-1))c=c[p]??={};c[parts.at(-1)]=value;}
+ function input(f){
+  let n;if(f.kind==='textarea'||f.kind==='json'||f.kind==='lines'){n=document.createElement('textarea');n.rows=f.kind==='lines'?4:3;}
+  else if(f.kind==='select'){n=document.createElement('select');if(!f.required)n.append(new Option('',''));for(const o of f.options||[])n.append(new Option(o,o));}
+  else{n=document.createElement('input');n.type={number:'number',date:'date',datetime:'datetime-local',email:'email',checkbox:'checkbox',money:'text'}[f.kind]||'text';if(f.kind==='money')n.inputMode='decimal';}
+  n.name=f.name;if(f.required&&f.kind!=='checkbox')n.required=true;if(f.hint)n.placeholder=f.hint;return n;
+ }
+ function value(f,n){
+  if(f.kind==='checkbox')return n.checked;const raw=n.value.trim();if(raw==='')return undefined;
+  if(f.kind==='number')return Number(raw);
+  if(f.kind==='money'){if(!/^-?\d+(\.\d+)?$/.test(raw))throw Error(f.label+' must be an amount like 12.50.');const e=exp(f),[w,d='']=raw.replace('-','').split('.');if(d.length>e)throw Error(f.label+' has too many decimals.');return (raw.startsWith('-')?-1:1)*Number(w+d.padEnd(e,'0'));}
+  if(f.kind==='list')return raw.split(',').map(x=>x.trim()).filter(Boolean);
+  if(f.kind==='json'){try{return JSON.parse(raw);}catch{throw Error(f.label+' must be valid JSON.');}}
+  if(f.kind==='datetime')return new Date(raw).toISOString();
+  if(f.kind==='lines')return raw.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [q,d,p,t='0']=l.split('|').map(x=>x.trim());if(!q||!d||!p)throw Error('Each line: quantity | description | unit price | tax %');const e=exp(f),[w,dec='']=p.split('.');return {quantity:Number(q),description:d,unitMinor:Number(w+dec.padEnd(e,'0').slice(0,e)),taxBasisPoints:Math.round(Number(t)*100)};});
+  return raw;
+ }
+ function collect(fields,form){const body={};for(const f of fields){if(f.kind==='key'){body[f.name]=form.dataset.key||(form.dataset.key=key());continue;}const v=value(f,form.elements.namedItem(f.name));if(v!==undefined)setPath(body,f.name,v);}return body;}
+ function fieldsInto(form,fields){for(const f of fields){if(f.kind==='key')continue;const l=el('label',null);l.append(el('span',f.label+(f.required?' *':'')),input(f));form.append(l);}}
+ async function run(command,body,message){try{const v=await api(null,{action:command,...body});status.textContent=message+(v&&v.replayed?' (already recorded)':'');await refresh();return v;}catch(e){status.textContent=e.message;return null;}}
+ const loaders=[];
+ function view(v){
+  const s=el('section'),head=el('div',null,'row'),params=el('form',null,'row'),out=el('div');s.append(el('h2',v.title),params,out);
+  fieldsInto(params,v.params||[]);const go=el('button','Show');go.type='submit';params.append(go);
+  async function load(){
+   const q=new URLSearchParams({query:v.query});for(const f of v.params||[]){const n=params.elements.namedItem(f.name),x=f.kind==='checkbox'?(n.checked?'1':''):n.value;if(x)q.set(f.name,x);}
+   try{const data=await api(q.toString());out.replaceChildren();const arrayKey=Object.keys(data).find(k=>Array.isArray(data[k]));const rows=arrayKey?data[arrayKey]:[];
+    for(const [k,val] of Object.entries(data))if(k!==arrayKey&&val!==null&&typeof val!=='object'||(k!==arrayKey&&val&&!Array.isArray(val)&&typeof val==='object'&&Object.keys(val).length<=12&&Object.values(val).every(x=>typeof x!=='object')))out.append(el('p',k+': '+(typeof val==='object'?Object.entries(val).map(([a,b])=>a+' '+b).join(' · '):val),'muted'));
+    if(!rows.length){out.append(el('p','Nothing to show.','muted'));return;}
+    const t=el('table'),hr=el('tr');for(const c of v.columns)hr.append(el('th',c.label));if(v.rowActions?.length)hr.append(el('th',''));t.append(hr);
+    for(const r of rows){const tr=el('tr');for(const c of v.columns){const td=el('td',show(pick(r,c.key),c,r));if(c.key==='state'||c.key==='status')td.firstChild&&(td.className='');if((c.key==='overdue'||c.key==='lowStock')&&pick(r,c.key))td.className='chip warn';tr.append(td);}
+     if(v.rowActions?.length){const td=el('td');for(const a of v.rowActions){if(a.owner&&!owner)continue;const b=el('button',a.label,a.label.match(/erase|delete|void|cancel/i)?'danger':'');b.type='button';
+      b.onclick=async()=>{if(a.confirm&&!confirm(a.confirm))return;const body={};for(const [field,path] of Object.entries(a.map))body[field]=pick(r,path);
+       if(a.fields?.length){const f=el('form',null,'row');fieldsInto(f,a.fields);const ok=el('button','Confirm','primary');ok.type='submit';const cancel=el('button','Close');cancel.type='button';cancel.onclick=()=>f.remove();f.append(ok,cancel);f.onsubmit=async e=>{e.preventDefault();try{Object.assign(body,collect(a.fields,f));}catch(err){status.textContent=err.message;return;}if(await run(a.command,body,a.label+' done.'))f.remove();};td.append(f);return;}
+       await run(a.command,body,a.label+' done.');};td.append(b,' ');}tr.append(td);}
+     t.append(tr);}
+    out.append(t);
+   }catch(e){out.replaceChildren(el('p',e.message,'muted'));}
+  }
+  params.onsubmit=e=>{e.preventDefault();load();};loaders.push(load);return s;
+ }
+ function formSection(f){
+  const s=el('section'),form=el('form');s.append(el('h2',f.title));if(f.intro)s.append(el('p',f.intro,'muted'));fieldsInto(form,f.fields);
+  const b=el('button',f.submit||'Save','primary');b.type='submit';form.append(b);s.append(form);
+  form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const body=collect(f.fields,form);const v=await run(f.command,body,(f.done||'Saved')+'.');if(v){if(pub&&v.id)status.textContent=(f.done||'Recorded')+'. Reference: '+v.id;form.reset();delete form.dataset.key;}}catch(err){status.textContent=err.message;}finally{b.disabled=false;}};
+  return s;
+ }
+ async function refresh(){for(const l of loaders)await l();}
+ (async()=>{try{const v=await api('query=ui');owner=!!v.owner;const ui=v.ui;if(!ui)throw Error('This module has no '+(pub?'public':'staff')+' page.');
+  document.title=ui.title;$('title').textContent=ui.title;$('intro').textContent=ui.intro||'';
+  for(const x of ui.views||[])$('views').append(view(x));for(const f of ui.forms||[])if(!f.owner||owner)$('forms').append(formSection(f));
+  status.textContent='';await refresh();
+ }catch(e){status.textContent=e.status===401?'Sign in to the client admin first.':e.message;}})();
+})();
+</script></body></html>

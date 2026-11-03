@@ -1,9 +1,10 @@
 /** Reusable integration planning, based on source inspection of the supplied
  * Node/PHP packages. This catalog does not install, convert or run those apps. */
+import {clientModulePackIds,clientModulePackMeta} from './client-module-packs-meta.generated.ts';
 import {clientRuntimePackage,clientSourceRelease,validateDeliveryTarget,validatePreviewOrigin,type ClientDeliveryTarget} from './client-runtime-packages.ts';
 export type BackboneRuntime = 'node' | 'php';
 export type BackboneVertical = 'restaurant' | 'general';
-export const backboneModuleIds = ['business','admin','content','media','seo','locations','menu','pickup','reservations','accounts','email','push','loyalty','crm','intake','appointments','recommendations','payments','social-login','live-updates','ratings','visual-editor','site-ai'] as const;
+export const backboneModuleIds = ['business','admin','content','media','seo','locations','menu','pickup','reservations','accounts','email','push','loyalty','crm','intake','appointments','recommendations','payments','social-login','live-updates','ratings','visual-editor','site-ai',...clientModulePackIds] as const;
 export type BackboneModuleId = typeof backboneModuleIds[number];
 type Support = { status:'source-present'|'limited'|'adapter-required'; note:string };
 type Binding = { slot:string; read:string; write?:string; rule:string };
@@ -75,6 +76,7 @@ export const backboneModules:Module[] = [
 
 backboneModules.push(
   {id:'visual-editor',title:'Visual website editor',dependencies:['content','media','admin'],...both('v1.12.0-rc.15 Puck layouts, rich text, element selection, remembered block toolbar alignment, drag/resize and responsive style overrides. Review the target runtime preview and publish flow before launch.'),connections:[],admin:{title:'Visual editor',permission:'content',endpoint:'/api/admin/cms'},bindings:[{slot:'visual-editor',read:'/api/admin/cms',write:'/api/admin/cms',rule:'Preserve bounded builder documents, draft/revision checks and separate publish permission. Device widths include 360/390/412/430 pixels.'}]},
+  ...clientModulePackMeta.map((pack):Module=>({id:pack.id,title:pack.title,dependencies:['admin'],node:limited(pack.node),php:missing(pack.php),connections:[],admin:{title:pack.adminLabel,permission:pack.permission,endpoint:'/api/admin/'+pack.id},bindings:[{slot:pack.id,read:(pack.public?'/api/':'/api/admin/')+pack.id,write:'/api/admin/'+pack.id,rule:pack.title+' works without other business modules; optional connections ('+(pack.optional.join(', ')||'none')+') are added only when selected.'}]})),
   {id:'site-ai',title:'AI editing assistant',dependencies:['content','admin'],...both('Owner-configured site AI prepares structured content proposals. Content editors can request drafts; configuration is owner-only. Human application and publish checks remain required.'),connections:['client.ai'],admin:{title:'Site AI assistant',permission:'content',endpoint:'/api/admin/ai'},bindings:[{slot:'ai-proposal',read:'/api/admin/ai',write:'/api/admin/ai',rule:'Keep the provider key encrypted in this client’s runtime. A proposal does not save or publish the page and does not reuse the Growth OS AI vault.'}]},
 );
 export const backboneCoreModules:BackboneModuleId[]=['business','admin','content','media','seo'];

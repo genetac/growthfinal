@@ -44,7 +44,7 @@ export function localParts(zone:string,instant:number){
  return {date:iso.slice(0,10),time:iso.slice(11,16),offsetMin:Math.round((wall-instant)/MIN)};
 }
 const validZone=(zone:unknown)=>{if(typeof zone!=='string'||zone.length>64)return false;try{new Intl.DateTimeFormat('en-US',{timeZone:zone});return true;}catch{return false;}};
-const validDate=(v:unknown)=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+const validDate=(v:unknown)=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
 const clock=(v:unknown)=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?Number(v.slice(0,2))*60+Number(v.slice(3)):-1;
 
 function settingsDefinition(input:AppointmentSettingsInput):AppointmentSettingsInput {

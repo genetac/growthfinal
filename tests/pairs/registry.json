@@ -582,6 +582,86 @@
         }
       ],
       "receipt": "tests/completed/appointments-slot-bounds-20261103194946347.json"
+    },
+    {
+      "id": "module-pack-framework",
+      "purpose": "Shared Node module kernel and pack system: command ledger replay/conflict/erasure, gap-free sequences, exact minor-unit money with real currency exponents, append-only tables, rate caps, and generic admin/public handlers; every pack registers once, maps to a solution, ships only its own files plus the kernel, compiles, and is refused on PHP.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-pack-framework/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-pack-framework/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-pack-framework-20261103201042338.json"
+    },
+    {
+      "id": "inventory-node",
+      "purpose": "Standalone inventory pack: movement-only stock changes, idempotent receive/sell/count/transfer, reservations that expire, append-only history, database balance checks, reconciliation, owner-only configuration, tenant isolation and a multi-process last-unit race.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/inventory-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/inventory-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/inventory-node-20261103201046837.json"
+    },
+    {
+      "id": "invoicing-node",
+      "purpose": "Standalone invoicing pack: seller settings, drafts, gap-free numbering at issue including concurrent issues, database-enforced immutable issued snapshots, idempotent manual payments without over-payment, numbered credit notes, void without number reuse, accountant journal, export and erasure that retains issued documents.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/invoicing-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/invoicing-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/invoicing-node-20261103201932059.json"
+    },
+    {
+      "id": "quotes-node",
+      "purpose": "Standalone quotes pack: numbered versions frozen on send, private per-version customer links that stop on revision, acceptance bound to the current version and validity date, idempotent responses, offline staff responses, append-only evidence, and erasure that keeps accepted quotes.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/quotes-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/quotes-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/quotes-node-20261103201936408.json"
+    },
+    {
+      "id": "appointments-date-validation",
+      "purpose": "Impossible calendar dates are rejected as validation errors instead of crashing appointment and kernel date checks, while real dates including leap days still work.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/appointments-date-validation/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/appointments-date-validation/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/appointments-date-validation-20261103201939598.json"
     }
   ]
 }

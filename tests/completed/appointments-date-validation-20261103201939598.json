@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "appointments-date-validation",
+  "status": "completed",
+  "completedAt": "2026-11-03T20:19:39.598Z",
+  "sourceBaseCommit": "255c0597349015b3f76d2b42bfae7ac1506edc42",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/appointments-date-validation/behavior.test.mjs tests/pairs/appointments-date-validation/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "574d904a847cd51700c8198801a3b687f6a4bdf0de655758b3fef3f3d42809a6",
+  "testFiles": [
+    {
+      "path": "tests/pairs/appointments-date-validation/behavior.test.mjs",
+      "sha256": "cc108ee75cf2db663b0baf7a300e72720c1b08dbb7ad52f9c4119aa63bb55ddf"
+    },
+    {
+      "path": "tests/pairs/appointments-date-validation/boundaries.test.mjs",
+      "sha256": "3334328665ba5468c486d2cf41e82e91fbb64e943c2bd0885cea7cd59d79c47f"
+    }
+  ]
+}
