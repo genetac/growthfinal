@@ -694,6 +694,54 @@
         }
       ],
       "receipt": "tests/completed/queue-packs-node-20261103202800587.json"
+    },
+    {
+      "id": "memberships-checkin-node",
+      "purpose": "Memberships (visit and unlimited plans, idempotent enrolment and visits, computed expiry, pause/resume extending the term, append-only visits and events, erasure) and check-in (duplicate-scan window, member verification through the versioned memberships view, manual mode without it, overrides with a reason, append-only log).",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/memberships-checkin-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/memberships-checkin-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/memberships-checkin-node-20261103203751580.json"
+    },
+    {
+      "id": "classes-node",
+      "purpose": "Classes: weekly sessions in local time without duplicates, database-enforced capacity, ordered waitlist promoting exactly one person per freed place, idempotent public booking and cancel by private key, capacity changes that never remove bookings, members-only via the memberships view, and a multi-process race for the last place.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/classes-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/classes-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/classes-node-20261103203754943.json"
+    },
+    {
+      "id": "staff-planning-node",
+      "purpose": "Staff planning: overnight shifts in the business time zone, draft/published visibility, database-enforced no-overlap for shifts and time, clock in/out, reasoned manual entries, owner-only approval and an approved-hours export that lists pending time separately.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/staff-planning-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/staff-planning-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/staff-planning-node-20261103203757990.json"
     }
   ]
 }

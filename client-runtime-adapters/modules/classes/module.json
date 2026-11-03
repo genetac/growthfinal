@@ -1,0 +1,16 @@
+{
+  "id": "classes",
+  "version": "1.0.0",
+  "title": "Classes and group sessions",
+  "solutions": ["classes"],
+  "permission": "orders",
+  "public": true,
+  "publicLabel": "Class timetable",
+  "node": "Generated Node source provides class types, weekly scheduling in the business time zone, capacity enforced by the database, a waitlist that promotes exactly one person per freed place, public booking with a private cancel key, attendance, capacity changes, session cancellation with an inform list, members-only classes through the memberships view when installed, export and erasure. Payments, reminders and calendar sync are optional and not included. Actual build and host acceptance remain open.",
+  "php": "Classes are not yet implemented or verified in the PHP client.",
+  "story": {"group": "experience", "icon": "clock", "headline": "Fill classes without overbooking.", "plain": "Publish a timetable, take bookings and run a fair waitlist.", "benefit": "A class never takes more people than it holds, and freed places go to the next person in line.", "example": "A cancellation moves the first waitlisted person into the yoga class", "steps": ["The owner schedules sessions", "People book or join the waitlist", "Staff mark attendance"], "question": "Which classes, times and capacities do you run?"},
+  "adminLabel": "Classes",
+  "acceptance": "Classes: as owner set the time zone, add a class type and schedule sessions at /growth-console.html?module=classes, then book a test place from the public timetable. No reminder or cancellation message is sent; inform people yourself.",
+  "dataClasses": ["customer-contact", "attendance-record"],
+  "optional": ["memberships", "payments", "check-in"]
+}

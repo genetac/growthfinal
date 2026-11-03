@@ -1,0 +1,14 @@
+{
+  "id": "check-in",
+  "version": "1.0.0",
+  "title": "Front-desk check-in",
+  "solutions": ["check-in"],
+  "permission": "orders",
+  "node": "Generated Node source provides guest and member check-in, duplicate-scan protection within a window, membership verification through the memberships read-only view when installed (manual otherwise), staff overrides that require a reason, an append-only arrival log in the business time zone, export and erasure. QR scanners, kiosks and door hardware are optional and not included. Actual build and host acceptance remain open.",
+  "php": "Check-in is not yet implemented or verified in the PHP client.",
+  "story": {"group": "operations", "icon": "identity", "headline": "Welcome people at the door, fast.", "plain": "Record arrivals and check memberships at the front desk.", "benefit": "Expired passes are caught, double scans are ignored, and every exception has a reason.", "example": "A member's expired pass is overridden with a note", "steps": ["Staff record the arrival", "The membership is checked if installed", "Exceptions need a reason"], "question": "Where do people check in, and who can override?"},
+  "adminLabel": "Check-in",
+  "acceptance": "Check-in: record a guest and a member arrival at /growth-console.html?module=check-in. With memberships installed, an expired member is refused unless a reason is given. Scanners and door control are separate integrations.",
+  "dataClasses": ["customer-contact", "attendance-record"],
+  "optional": ["memberships", "classes", "door-access"]
+}

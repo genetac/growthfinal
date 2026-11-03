@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "memberships-checkin-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T20:37:51.580Z",
+  "sourceBaseCommit": "f378eb1fc9eb532f79ce9e2113c6343442225196",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/memberships-checkin-node/behavior.test.mjs tests/pairs/memberships-checkin-node/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "7ea3e4e06804654c1f4d0f22862f62dd03bb432f01bfe0b62a98b5fe9b83f3a5",
+  "testFiles": [
+    {
+      "path": "tests/pairs/memberships-checkin-node/behavior.test.mjs",
+      "sha256": "92f4f2b8b6574fbbf6fdb4aa240ed27157bd59c33ac74470d7ad13e4b1aef55b"
+    },
+    {
+      "path": "tests/pairs/memberships-checkin-node/boundaries.test.mjs",
+      "sha256": "555d20b5a5363ed31cd0eef3704c531f0bfcb65d95dd3a86d72e9c45343ebbde"
+    }
+  ]
+}

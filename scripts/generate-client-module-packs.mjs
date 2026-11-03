@@ -6,8 +6,8 @@ import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),modules=join(root,'client-runtime-adapters/modules'),kernel=join(root,'client-runtime-adapters/kernel');
 const digest=v=>createHash('sha256').update(v).digest('hex');
-const kernelTargets={'node/kernel.ts':'src/lib/growth-kernel.ts','node/http.ts':'src/lib/growth-kernel-http.ts','node/runtime.ts':'src/lib/growth-kernel-runtime.ts','node/queue.ts':'src/lib/growth-kernel-queue.ts','console.html':'public/growth-console.html','document.html':'public/growth-document.html'};
-const kernelSpecifiers={'kernel.ts':'./growth-kernel','http.ts':'./growth-kernel-http','runtime.ts':'./growth-kernel-runtime','queue.ts':'./growth-kernel-queue'};
+const kernelTargets={'node/kernel.ts':'src/lib/growth-kernel.ts','node/time.ts':'src/lib/growth-kernel-time.ts','node/http.ts':'src/lib/growth-kernel-http.ts','node/runtime.ts':'src/lib/growth-kernel-runtime.ts','node/queue.ts':'src/lib/growth-kernel-queue.ts','console.html':'public/growth-console.html','document.html':'public/growth-document.html'};
+const kernelSpecifiers={'kernel.ts':'./growth-kernel','time.ts':'./growth-kernel-time','http.ts':'./growth-kernel-http','runtime.ts':'./growth-kernel-runtime','queue.ts':'./growth-kernel-queue'};
 function rewrite(source,local={}){
  return source.replace(/((?:from|import)\s*\(?\s*')([^']+)(')/g,(all,a,spec,b)=>{
   const k=spec.match(/^(?:\.\.\/\.\.\/kernel\/node\/|\.\/)([a-z]+\.ts)$/);
