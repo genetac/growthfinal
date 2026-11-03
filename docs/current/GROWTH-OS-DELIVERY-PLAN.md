@@ -128,3 +128,9 @@ Per-area standalone result, optional connections and critical proof remain exact
 ## 8. Rules carried forward
 
 All safety, privacy, idempotency, money, isolation, provider and evidence rules in the 1.0 plan sections 4, 11, 12 and 13 apply unchanged. In particular: tenant scope is server-derived; disabled modules reject server calls, not just hide buttons; no exactly-once claim for external effects; marketing permission is never inferred; retention is decided per client and data class; estimates are re-made from actual elapsed work after Wave 1, not taken from the earlier 255 person-week arithmetic. No merge, push, deployment, message, payment or provider activation happens without the specific authorization.
+
+## Progress — 3 November 2026 (Node, local fixtures only)
+
+Module kernel, pack generator, generic console and 36 Node module packs are implemented with paired behavior/boundary tests (all completed except `call-handling-node`, which still has one failing assertion on the caller recorded for a missed-forward callback). Packs: inventory, invoicing, quotes, accounting, payment-requests (Stripe adapter), online-store, local-till, messaging (Twilio/Meta), memberships, check-in, classes, staff-planning, nine queue packs, five service/compliance queue packs, ai-budgets, web-chat, keyword-research, ad-campaigns, site-analytics, translations, esign, draft-review, operations, call-handling.
+
+Still open: PHP parity for every pack (Wave 2), workflow-automation, data import/sync, product catalog (PR #6 merge decision), door-access/member-mobile/payroll (need named hardware/stack/country providers), Claude generation (needs `@anthropic-ai/sdk` in the kit lockfile), stale PHP member-page export, real builds, hosts and provider tests.

@@ -6,8 +6,8 @@ import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),modules=join(root,'client-runtime-adapters/modules'),kernel=join(root,'client-runtime-adapters/kernel');
 const digest=v=>createHash('sha256').update(v).digest('hex');
-const kernelTargets={'node/kernel.ts':'src/lib/growth-kernel.ts','node/time.ts':'src/lib/growth-kernel-time.ts','node/http.ts':'src/lib/growth-kernel-http.ts','node/runtime.ts':'src/lib/growth-kernel-runtime.ts','node/queue.ts':'src/lib/growth-kernel-queue.ts','node/budget.ts':'src/lib/growth-kernel-budget.ts','console.html':'public/growth-console.html','document.html':'public/growth-document.html'};
-const kernelSpecifiers={'kernel.ts':'./growth-kernel','time.ts':'./growth-kernel-time','http.ts':'./growth-kernel-http','runtime.ts':'./growth-kernel-runtime','queue.ts':'./growth-kernel-queue','budget.ts':'./growth-kernel-budget'};
+const kernelTargets={'node/kernel.ts':'src/lib/growth-kernel.ts','node/time.ts':'src/lib/growth-kernel-time.ts','node/http.ts':'src/lib/growth-kernel-http.ts','node/runtime.ts':'src/lib/growth-kernel-runtime.ts','node/queue.ts':'src/lib/growth-kernel-queue.ts','node/budget.ts':'src/lib/growth-kernel-budget.ts','node/signatures.ts':'src/lib/growth-kernel-signatures.ts','console.html':'public/growth-console.html','document.html':'public/growth-document.html'};
+const kernelSpecifiers={'kernel.ts':'./growth-kernel','time.ts':'./growth-kernel-time','http.ts':'./growth-kernel-http','runtime.ts':'./growth-kernel-runtime','queue.ts':'./growth-kernel-queue','budget.ts':'./growth-kernel-budget','signatures.ts':'./growth-kernel-signatures'};
 function rewrite(source,local={}){
  return source.replace(/((?:from|import)\s*\(?\s*')([^']+)(')/g,(all,a,spec,b)=>{
   const k=spec.match(/^(?:\.\.\/\.\.\/kernel\/node\/|\.\/)([a-z]+\.ts)$/);
