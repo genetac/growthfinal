@@ -45,7 +45,7 @@ The runbook's independent modes conflict with current selector or acceptance ass
 | Customer web chat | Grounded answers, approved actions, privacy boundaries and human handoff. |
 | Point of sale | Vendor adapter, actual devices, fiscal configuration and reconciliation. |
 | Inventory and purchasing | Stock movements, receiving, counts, purchasing, returns and reconciliation. |
-| Appointments | Availability, resources, time zones, cancellations and concurrency protection. |
+| Appointments | Node source (3 Nov): services, resources, time zones, buffers, booking/cancel/reschedule, export/erasure and concurrency protection with controlled tests. Remaining: PHP adapter, real build/browser/host, embed frame policy, retention, and optional reminders, deposits, CRM link and external calendars. |
 | Classes and training | Recurrence, instructors, capacity, waitlists and cancellation. |
 | Field service | Jobs, estimates, dispatch, technician assignment and completion. |
 | Memberships and recurring billing | Plans, entitlements, renewals, failed payments and cancellations. |

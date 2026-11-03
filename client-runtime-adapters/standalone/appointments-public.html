@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Book an appointment</title><style>
+body{margin:0;background:#f5f8f5;color:#20332c;font:16px/1.5 system-ui}main{max-width:720px;margin:auto;padding:28px 16px}section,form{display:grid;gap:14px;margin:14px 0;padding:20px;background:white;border:1px solid #d8e4dc;border-radius:12px}label{display:grid;gap:5px}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #aabdb1;border-radius:7px}button{cursor:pointer;background:white}.primary{background:#165c47;color:white;border:0}button:disabled{opacity:.6}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.slots{display:flex;flex-wrap:wrap;gap:8px}.slots button[aria-pressed=true]{background:#165c47;color:white;border-color:#165c47}.day{margin:6px 0 2px;font-weight:600}.trap{position:absolute;left:-10000px}#status{min-height:1.5em}.muted{color:#5b6f66;font-size:.9em}
+</style></head><body><main><a id="home" href="/">← Home</a><h1>Book an appointment</h1><p id="status" role="status" aria-live="polite">Loading available services…</p>
+<section id="choose" hidden><label>Service<select id="service"></select></label><label>With<select id="resource"><option value="">Anyone available</option></select></label><div class="row"><button id="prev" type="button">← Earlier</button><span id="range"></span><button id="next" type="button">Later →</button></div><div id="slots"></div><p class="muted" id="zone"></p></section>
+<form id="details" hidden><h2>Your details</h2><p id="chosen"></p><label>Name *<input id="name" required maxlength="120" autocomplete="name"></label><label>Email *<input id="email" type="email" required maxlength="254" autocomplete="email"></label><label>Phone<input id="phone" maxlength="40" autocomplete="tel"></label><label>Note<textarea id="note" rows="3" maxlength="1000"></textarea></label><p id="notice" class="muted"></p><label class="trap" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label><button class="primary" type="submit">Confirm booking</button></form>
+<section id="mine" hidden><h2>Bookings on this device</h2><div id="mine-list"></div></section></main><script>
+(()=>{'use strict';
+ const $=id=>document.getElementById(id),status=$('status'),saved='growth-appointment-keys';
+ if(new URL(location.href).searchParams.get('embed')==='1')$('home').hidden=true;
+ let catalogue=null,from=new Date(),choice=null,token=crypto.randomUUID().replaceAll('-',''),pending=null;
+ const keys=()=>{try{return JSON.parse(localStorage.getItem(saved)||'[]').filter(k=>typeof k==='string').slice(-10);}catch{return [];}};
+ const remember=k=>{try{localStorage.setItem(saved,JSON.stringify([...keys().filter(x=>x!==k),k]));}catch{}};
+ const day=d=>d.toISOString().slice(0,10),api=async(url,init)=>{const r=await fetch(url,{cache:'no-store',...init}),v=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(v.error||'Request failed.'),{status:r.status});return v;};
+ const post=body=>api('/api/appointments/book',{method:'POST',headers:{'content-type':'application/json'},body:typeof body==='string'?body:JSON.stringify(body)});
+ const service=()=>catalogue.services.find(s=>s.id===$('service').value);
+ function fillResources(){const r=$('resource');r.replaceChildren(new Option('Anyone available',''));for(const x of service().resources)r.append(new Option(x.name,x.id));}
+ async function loadSlots(){
+  const s=service(),resource=$('resource').value;$('range').textContent=day(from)+' + 7 days';$('slots').replaceChildren();choice=null;$('details').hidden=true;
+  try{const v=await api('/api/appointments?service='+encodeURIComponent(s.id)+'&from='+day(from)+'&days=7'+(resource?'&resource='+encodeURIComponent(resource):''));
+   if(!v.slots.length){$('slots').textContent='No free times in this range.';return;}
+   let current='',box=null;const seen=new Set();
+   for(const slot of v.slots){if(!resource&&seen.has(slot.start))continue;seen.add(slot.start);
+    if(slot.local.date!==current){current=slot.local.date;const h=document.createElement('p');h.className='day';h.textContent=current;box=document.createElement('div');box.className='slots';$('slots').append(h,box);}
+    const b=document.createElement('button');b.type='button';b.textContent=slot.local.time;b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{for(const x of $('slots').querySelectorAll('button'))x.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');choice=slot;pending=null;token=crypto.randomUUID().replaceAll('-','');const who=s.resources.find(r=>r.id===slot.resourceId);$('chosen').textContent=s.title+' · '+slot.local.date+' '+slot.local.time+(who?' · '+who.name:'');$('details').hidden=false;$('name').focus();};
+    box.append(b);}
+  }catch(e){$('slots').textContent=e.message;}
+ }
+ async function showMine(){
+  const list=$('mine-list');list.replaceChildren();let any=false;
+  for(const requestKey of keys()){try{const {booking}=await post({action:'view',requestKey});any=true;const row=document.createElement('p');row.textContent=booking.service.title+' · '+booking.local.date+' '+booking.local.time+' · '+booking.state+' ';
+   if(booking.state==='confirmed'){const c=document.createElement('button');c.type='button';c.textContent='Cancel';c.onclick=async()=>{if(!confirm('Cancel this booking?'))return;try{await post({action:'cancel',requestKey});status.textContent='The booking was cancelled.';showMine();loadSlots();}catch(e){status.textContent=e.message;}};row.append(c);}
+   list.append(row);}catch{}}
+  $('mine').hidden=!any;
+ }
+ $('details').onsubmit=async event=>{event.preventDefault();const button=$('details').querySelector('button');button.disabled=true;
+  try{if(!pending)pending=JSON.stringify({serviceId:service().id,resourceId:choice.resourceId,start:choice.start,requestKey:token,customer:{name:$('name').value,email:$('email').value,phone:$('phone').value,note:$('note').value},website:$('website').value});
+   const v=await post(pending);if(typeof v.id!=='string')throw Error('The booking is not confirmed.');remember(token);
+   $('details').hidden=true;status.textContent=(v.state==='confirmed'?'Booked. Reference: ':'This booking is '+v.state+'. Reference: ')+v.id;pending=null;showMine();loadSlots();
+  }catch(e){if(e.status&&e.status<500&&e.status!==429)pending=null;status.textContent=(e.message||'Booking not confirmed.')+(pending?' Retry to send the same booking.':'');if(e.status===409)loadSlots();}finally{button.disabled=false;}
+ };
+ $('service').onchange=()=>{fillResources();loadSlots();};$('resource').onchange=loadSlots;
+ $('prev').onclick=()=>{const d=new Date(from.getTime()-7*864e5);if(day(d)>=day(new Date())){from=d;loadSlots();}};$('next').onclick=()=>{from=new Date(from.getTime()+7*864e5);loadSlots();};
+ (async()=>{try{({catalogue}=await api('/api/appointments'));if(!catalogue.services.length)throw Error('No services are published yet.');
+  for(const s of catalogue.services)$('service').append(new Option(s.title+' ('+s.durationMin+' min)',s.id));fillResources();$('notice').textContent=catalogue.notice;$('zone').textContent='Times are shown in '+catalogue.timeZone+'.';$('choose').hidden=false;status.textContent='';loadSlots();showMine();
+ }catch(e){status.textContent=e.message||'Booking is unavailable.';}})();
+})();
+</script></body></html>

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "appointments-slot-bounds",
+  "status": "completed",
+  "completedAt": "2026-11-03T19:49:46.347Z",
+  "sourceBaseCommit": "f8ed4ee2224123b2f5485c8980b867048ca4f12a",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/appointments-slot-bounds/behavior.test.mjs tests/pairs/appointments-slot-bounds/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "f395fb35e5c5e79c775a09e171ca19a634a2121858568b179f6a69f3ca3b6958",
+  "testFiles": [
+    {
+      "path": "tests/pairs/appointments-slot-bounds/behavior.test.mjs",
+      "sha256": "dcde5497d4052a634f89c1873648f4975fbfb18415aa0e2feb63fa8765704be1"
+    },
+    {
+      "path": "tests/pairs/appointments-slot-bounds/boundaries.test.mjs",
+      "sha256": "079448b2f1e2ead86cabaf0505d77cfd49f97b21d5becfc2fc3b0d3ae1c774cb"
+    }
+  ]
+}

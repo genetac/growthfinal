@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "standalone-appointments-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T19:38:39.168Z",
+  "sourceBaseCommit": "f8ed4ee2224123b2f5485c8980b867048ca4f12a",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/standalone-appointments-node/behavior.test.mjs tests/pairs/standalone-appointments-node/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "f4a2d99d5775e903188b19f91b80f58d224286ba9950fb3029e6c6ff2abfea49",
+  "testFiles": [
+    {
+      "path": "tests/pairs/standalone-appointments-node/behavior.test.mjs",
+      "sha256": "2f0946e17ab8c0d12e506bd8ff5beb727ff2bcce88a1ddffd72365e540426f81"
+    },
+    {
+      "path": "tests/pairs/standalone-appointments-node/boundaries.test.mjs",
+      "sha256": "9bc10e21794835577b8312bc54f8841eef1773e4460861de6e57e3ee26ba0ba4"
+    }
+  ]
+}

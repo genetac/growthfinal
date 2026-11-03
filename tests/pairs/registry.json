@@ -265,7 +265,7 @@
     {
       "id": "merged-contact-privacy-php",
       "purpose": "Native PHP/PDO SQLite contract for complete merged-contact exports and erasure, including funded accounts, long chains and fail-closed boundaries.",
-      "status": "active",
+      "status": "completed",
       "tests": [
         {
           "role": "behavior",
@@ -275,7 +275,8 @@
           "role": "boundaries",
           "path": "tests/pairs/merged-contact-privacy-php/boundaries.test.mjs"
         }
-      ]
+      ],
+      "receipt": "tests/completed/merged-contact-privacy-php-20261103192834427.json"
     },
     {
       "id": "engagement-source-overlay",
@@ -533,6 +534,54 @@
         }
       ],
       "receipt": "tests/completed/intake-runtime-persistence-20261102223800428.json"
+    },
+    {
+      "id": "standalone-appointments-store",
+      "purpose": "Standalone Node SQLite appointments publish local-time slots, book, replay, self-cancel, reschedule, export and erase without CRM, payment or calendar; at most one confirmed booking per resource and time under concurrent connections, buffers and daylight-saving changes.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/standalone-appointments-store/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/standalone-appointments-store/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/standalone-appointments-store-20261103192845224.json"
+    },
+    {
+      "id": "standalone-appointments-node",
+      "purpose": "An appointments-only generated Node package contains the digest-checked standalone sources and runs its public and staff routes on real SQLite: owner configuration, single booking per key, customer view/cancel by private key, staff reschedule, owner export and erasure; disabled module, sign-in, staff limits, origin, smuggled fields and PHP are refused.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/standalone-appointments-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/standalone-appointments-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/standalone-appointments-node-20261103193839168.json"
+    },
+    {
+      "id": "appointments-slot-bounds",
+      "purpose": "Public appointment slot lookups read bookings once per resource, stay ordered across days and resources, and return whole days up to a bounded size so an unauthenticated request cannot force unbounded work.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/appointments-slot-bounds/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/appointments-slot-bounds/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/appointments-slot-bounds-20261103194946347.json"
     }
   ]
 }

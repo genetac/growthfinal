@@ -14,6 +14,7 @@ Read [project context](current/PROJECT-CONTEXT.md) first, then select the releva
 ## Implemented product and retained reviews
 
 - [Module journey audit and per-module completion roadmap](current/MODULE-AUDIT.md), [structured audit ledger](current/MODULE-AUDIT.json)
+- [Unified module delivery plan](current/GROWTH-OS-DELIVERY-PLAN.md): verified baseline, module packs, shared primitives and wave order
 - [Current module implementation backlog](current/MODULE-IMPLEMENTATION-BACKLOG.md): incomplete areas and suggested build order
 - [61-area implementation runbook](current/MODULE-IMPLEMENTATION-RUNBOOK.md): original historical snapshot; check the project context for current progress
 - [Detailed 55-module build plan](current/MODULE-BUILD-PLAN.md), [structured build plan](current/MODULE-BUILD-PLAN.json), [paired-test workflow](../tests/README.md)
