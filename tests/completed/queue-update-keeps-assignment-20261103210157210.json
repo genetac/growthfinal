@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "queue-update-keeps-assignment",
+  "status": "completed",
+  "completedAt": "2026-11-03T21:01:57.210Z",
+  "sourceBaseCommit": "5d698e2b0a93b7ca5c2d1eb251ac95217af23f89",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/queue-update-keeps-assignment/behavior.test.mjs tests/pairs/queue-update-keeps-assignment/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "bd802eb0f0e063f3553cbf5b431983f32a72bcd8fe65ee772615b64987359d2c",
+  "testFiles": [
+    {
+      "path": "tests/pairs/queue-update-keeps-assignment/behavior.test.mjs",
+      "sha256": "435f79b2f4e4fd6b5e2389193540609a3165768fe4a9b313d3c810359b279bda"
+    },
+    {
+      "path": "tests/pairs/queue-update-keeps-assignment/boundaries.test.mjs",
+      "sha256": "44a97d514ebce62aecc4cf7b48a8af8182cef6c0501696f4a3f219285c5f71ce"
+    }
+  ]
+}

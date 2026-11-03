@@ -62,10 +62,10 @@ export class QueueStore extends ScopedStore {
   return {title:text(input.title,titleMax,'invalid_item','A title'),assignee:input.assignee?text(input.assignee,120,'invalid_item','An assignee'):null,dueDate:input.dueDate?(isDate(input.dueDate)?input.dueDate:bad('invalid_item','The due date is invalid.')):null,priority:input.priority===undefined?0:whole(input.priority,0,3,'invalid_item','Priority')};
  }
  /** Module rules: refuse or annotate data before it is stored, and check a state change against the item's data. */
- protected beforeSave(_data:Record<string,unknown>,_existing:Row|null,_input:QueueItemInput):void {}
+ protected beforeSave(_data:Record<string,unknown>,_existing:Row|null,_input:QueueItemInput,_now?:string):void {}
  protected beforeMove(_item:Row,_to:string,_data:Record<string,unknown>):void {}
  private insert(input:QueueItemInput,data:Record<string,unknown>,by:string,now:string){
-  this.beforeSave(data,null,input);const c=this.common(input),itemId=newId(),at=iso(now);
+  this.beforeSave(data,null,input,now);const c=this.common(input),itemId=newId(),at=iso(now);
   this.run('INSERT INTO work_items(tenant_id,kind,id,state,title,data_json,assignee,due_date,priority,revision,created_at,created_by,updated_at,updated_by) VALUES(?,?,?,?,?,?,?,?,?,1,?,?,?,?)',this.tenant,this.config.kind,itemId,this.config.initial,c.title,JSON.stringify(data),c.assignee,c.dueDate,c.priority,at,by,at,by);
   this.history(itemId,by,at,'created',this.config.initial);
   return {id:itemId,state:this.config.initial,revision:1};
@@ -86,8 +86,10 @@ export class QueueStore extends ScopedStore {
   return this.tx(()=>{
    const r=this.live(itemId);this.checkRevision(r,expectedRevision);
    if(this.config.closed.includes(String(r.state)))bad('invalid_state','A closed item cannot be edited.');
-   this.beforeSave(data,r,input);
-   this.run('UPDATE work_items SET title=?,data_json=?,assignee=?,due_date=?,priority=?,revision=revision+1,updated_at=?,updated_by=? WHERE tenant_id=? AND kind=? AND id=?',c.title,JSON.stringify(data),c.assignee,c.dueDate,c.priority,at,who,this.tenant,this.config.kind,itemId);
+   this.beforeSave(data,r,input,now);
+   // Fields not sent keep their value; assignment has its own command and history entry.
+   const keep=(k:keyof QueueItemInput,fresh:unknown,old:unknown)=>input[k]===undefined?old:fresh;
+   this.run('UPDATE work_items SET title=?,data_json=?,assignee=?,due_date=?,priority=?,revision=revision+1,updated_at=?,updated_by=? WHERE tenant_id=? AND kind=? AND id=?',c.title,JSON.stringify(data),keep('assignee',c.assignee,r.assignee),keep('dueDate',c.dueDate,r.due_date),keep('priority',c.priority,r.priority),at,who,this.tenant,this.config.kind,itemId);
    this.history(itemId,who,at,'updated');return {revision:expectedRevision+1};
   });
  }

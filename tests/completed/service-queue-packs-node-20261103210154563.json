@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "service-queue-packs-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T21:01:54.563Z",
+  "sourceBaseCommit": "5d698e2b0a93b7ca5c2d1eb251ac95217af23f89",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/service-queue-packs-node/behavior.test.mjs tests/pairs/service-queue-packs-node/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "7bf54a0bc754457a5d5061e8ac866ed51cbf497239c966fe9ba61425e7bd5c43",
+  "testFiles": [
+    {
+      "path": "tests/pairs/service-queue-packs-node/behavior.test.mjs",
+      "sha256": "f6ffe64904a487b0de4b1aafb9bce98540378cc33c49a58625a2330fae8e3f80"
+    },
+    {
+      "path": "tests/pairs/service-queue-packs-node/boundaries.test.mjs",
+      "sha256": "99dc8b723f5780dafc533d2ebc990382da747f4160927e05dd415b8948d27d27"
+    }
+  ]
+}

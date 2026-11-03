@@ -1,0 +1,14 @@
+{
+  "id": "change-requests",
+  "version": "1.0.0",
+  "title": "Support and change requests",
+  "solutions": ["engineering-support"],
+  "permission": "settings",
+  "node": "Generated Node source provides fault, change, question and security requests with impact, owner-agreed scope before work, verification before completion, notes, assignment and overdue flags. It does not promise response times; the support agreement does. Actual build and host acceptance remain open.",
+  "php": "Support and change requests are not yet implemented or verified in the PHP client.",
+  "story": {"group": "operations", "icon": "settings", "headline": "Get problems fixed with a clear trail.", "plain": "Report faults and request changes, agree the scope and check the result.", "benefit": "Nothing is changed without agreement, and nothing is closed without a check.", "example": "A broken booking button is fixed and verified", "steps": ["Report the fault or change", "Agree scope", "Check the result"], "question": "Who reports problems, and what does your support agreement cover?"},
+  "adminLabel": "Support requests",
+  "acceptance": "Support requests: report a test fault at /growth-console.html?module=change-requests, agree scope as owner, and close it after checking the fix. Response times come from the support agreement.",
+  "dataClasses": ["business-operational"],
+  "optional": []
+}

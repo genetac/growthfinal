@@ -806,6 +806,38 @@
         }
       ],
       "receipt": "tests/completed/messaging-node-20261103205635736.json"
+    },
+    {
+      "id": "service-queue-packs-node",
+      "purpose": "Accessibility review (journey checks, retest evidence, no accepted blockers), privacy requests (30-day due date, identity before work, owner completion or refusal with a recorded legal reason, public cannot set staff fields), access reviews, training sign-off and change requests with owner-agreed scope and verification.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/service-queue-packs-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/service-queue-packs-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/service-queue-packs-node-20261103210154563.json"
+    },
+    {
+      "id": "queue-update-keeps-assignment",
+      "purpose": "Editing a queue item keeps its assignee, due date and priority unless they are sent, an explicit empty value clears them, and invalid values are refused.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/queue-update-keeps-assignment/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/queue-update-keeps-assignment/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/queue-update-keeps-assignment-20261103210157210.json"
     }
   ]
 }

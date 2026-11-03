@@ -1,0 +1,14 @@
+{
+  "id": "accessibility-review",
+  "version": "1.0.0",
+  "title": "Accessibility review",
+  "solutions": ["accessibility"],
+  "permission": "content",
+  "node": "Generated Node source provides journey-based accessibility checks against named WCAG 2.2 criteria and methods, findings with impact, fixes that close only with retest evidence, owner-accepted risks (never for blockers) and a journey summary that states it is not a conformance certificate. Automated scanners and assistive-technology testing itself are performed by people or tools outside the app. Actual build and host acceptance remain open.",
+  "php": "The accessibility review is not yet implemented or verified in the PHP client.",
+  "story": {"group": "experience", "icon": "evidence", "headline": "Make sure everyone can use your site.", "plain": "Check key journeys with a keyboard, screen reader and zoom, and track every fix.", "benefit": "Problems are fixed and re-tested, with no false claim of full compliance.", "example": "The booking form gets visible focus and proper labels", "steps": ["Choose the journeys that matter", "Record findings and fix them", "Re-test with evidence"], "question": "Which customer journeys matter most?"},
+  "adminLabel": "Accessibility",
+  "acceptance": "Accessibility: start a review of one journey at /growth-console.html?module=accessibility-review, test it by keyboard and screen reader, and close findings only with retest evidence. Do not publish a compliance claim based on this record.",
+  "dataClasses": ["business-operational"],
+  "optional": ["website", "visual-editor"]
+}

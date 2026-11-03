@@ -1,0 +1,14 @@
+{
+  "id": "training-plan",
+  "version": "1.0.0",
+  "title": "Staff training plan",
+  "solutions": ["training"],
+  "permission": "users",
+  "node": "Generated Node source provides role-based training tasks per installed module, assignment, practice notes required before completion, questions, owner sign-off and overdue flags. The walkthrough itself is delivered by a person; videos or an LMS are not included. Actual build and host acceptance remain open.",
+  "php": "The training plan is not yet implemented or verified in the PHP client.",
+  "story": {"group": "operations", "icon": "content", "headline": "Everyone knows how to use the new system.", "plain": "Give each person the tasks of their role and sign them off once practised.", "benefit": "Handover ends with people who can actually do the daily work.", "example": "The front desk practises moving a booking and is signed off", "steps": ["The owner assigns tasks", "Staff practise on test data", "The owner signs off"], "question": "Who uses which modules every day?"},
+  "adminLabel": "Training",
+  "acceptance": "Training: assign the daily tasks of each installed module at /growth-console.html?module=training-plan and sign them off after practice on test data.",
+  "dataClasses": ["staff-record"],
+  "optional": ["staff-onboarding"]
+}
