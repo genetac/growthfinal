@@ -1,0 +1,14 @@
+{
+  "id": "ai-budgets",
+  "version": "1.0.0",
+  "title": "AI and messaging spending budgets",
+  "solutions": ["ai-budgets"],
+  "permission": "settings",
+  "node": "Generated Node source provides per-feature monthly budgets in exact minor units, atomic reservations before a costly action so parallel requests cannot exceed the limit, commit of actual cost (overruns stay visible), release and expiry of unused holds, pause, alert thresholds and owner overrides with a permanent reason. Provider invoices are reconciled outside the app. Actual build and host acceptance remain open.",
+  "php": "Spending budgets are not yet implemented or verified in the PHP client.",
+  "story": {"group": "foundation", "icon": "analysis", "headline": "Never get a surprise AI bill.", "plain": "Set a monthly limit for each costly feature and see what is used.", "benefit": "Features stop at the limit, even when many requests arrive at once.", "example": "Chat answers pause at €20 for the month until the owner raises it", "steps": ["The owner sets limits", "Features reserve before spending", "Use and alerts are visible"], "question": "How much may each paid feature spend per month?"},
+  "adminLabel": "Budgets",
+  "acceptance": "Budgets: set a small test budget at /growth-console.html?module=ai-budgets and confirm a costly feature stops at the limit. Compare monthly use with the provider's own invoice.",
+  "dataClasses": ["financial-record"],
+  "optional": ["web-chat", "messaging"]
+}

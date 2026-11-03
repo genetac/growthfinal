@@ -838,6 +838,22 @@
         }
       ],
       "receipt": "tests/completed/queue-update-keeps-assignment-20261103210157210.json"
+    },
+    {
+      "id": "budgets-chat-node",
+      "purpose": "Spending budgets reserve atomically (a multi-process race never exceeds the limit), commit actual cost with visible overruns, release and expire holds, pause, alert and accept owner overrides; web chat answers only from published approved entries with the source and a disclosure, refuses ties and unclear matches, escalates to a person, logs gaps and prunes question text.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/budgets-chat-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/budgets-chat-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/budgets-chat-node-20261103210558796.json"
     }
   ]
 }
