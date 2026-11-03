@@ -790,6 +790,22 @@
         }
       ],
       "receipt": "tests/completed/store-till-node-20261103205129390.json"
+    },
+    {
+      "id": "messaging-node",
+      "purpose": "SMS and WhatsApp: no sending before a live provider test with the current settings and owner activation, purpose-specific permission with wording evidence re-checked at send time, STOP/START suppression, segment counting and monthly caps, uncertain outcomes never auto-retried, signed Twilio and Meta callbacks applied once without downgrade, the WhatsApp 24-hour window and template purposes, and provider adapters mapping definite versus retryable failures.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/messaging-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/messaging-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/messaging-node-20261103205635736.json"
     }
   ]
 }

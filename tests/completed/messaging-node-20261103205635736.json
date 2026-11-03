@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "messaging-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T20:56:35.736Z",
+  "sourceBaseCommit": "b4c4372f84438963e94f203e517a173fed37c7c7",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/messaging-node/behavior.test.mjs tests/pairs/messaging-node/boundaries.test.mjs",
+  "result": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "0c1c7a498e26f3fe9a8a8b02867b63f676884f8c11a2877f73d7ee9e90cc7112",
+  "testFiles": [
+    {
+      "path": "tests/pairs/messaging-node/behavior.test.mjs",
+      "sha256": "8a8a402cc2ee1f7adf2d0ab8fec8de51341070c5724e87be5142240cd99f5c18"
+    },
+    {
+      "path": "tests/pairs/messaging-node/boundaries.test.mjs",
+      "sha256": "95ee00b367ea873e5195b60bd7be5e3157ecaf553b4f035505dca4d3239599c9"
+    }
+  ]
+}

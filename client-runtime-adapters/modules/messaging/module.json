@@ -1,0 +1,16 @@
+{
+  "id": "messaging",
+  "version": "1.0.0",
+  "title": "SMS and WhatsApp messaging",
+  "solutions": ["sms-marketing", "whatsapp"],
+  "permission": "customers",
+  "webhook": true,
+  "webhookGet": true,
+  "node": "Generated Node source provides SMS (Twilio) and WhatsApp (Meta Cloud API) channels with per-purpose permission evidence, STOP/START handling, send-time eligibility re-checks, the WhatsApp 24-hour window and approved templates, SMS segment counting, monthly spend caps reserved per message, bounded retries, an uncertain state resolved by staff, signed status and inbound webhooks, and an activation gate that requires a live provider test with the current settings. Provider accounts, sender registration, template approval, a real test message and regional rules remain client/provider acceptance work; PHP is not included.",
+  "php": "SMS and WhatsApp messaging are not yet implemented or verified in the PHP client.",
+  "story": {"group": "retention", "icon": "integrations", "headline": "Text customers who asked to hear from you.", "plain": "Send service updates and permitted offers by SMS or WhatsApp, within a spending cap.", "benefit": "Opt-outs are always respected, costs are capped and nothing goes out before a real test.", "example": "A booking reminder is sent by WhatsApp template", "steps": ["The owner connects and tests a provider", "Staff queue service or permitted marketing messages", "Replies and opt-outs come back automatically"], "question": "Which messages should customers receive, and through which provider?"},
+  "adminLabel": "SMS & WhatsApp",
+  "acceptance": "Messaging: configure a channel at /growth-console.html?module=messaging, set provider credentials in the client's private environment, register https://<client>/api/messaging/webhook?provider=twilio or ?provider=meta, run the owner provider test to your own number, then activate. Check sender registration, template approval and local marketing rules for each country before sending marketing.",
+  "dataClasses": ["customer-contact", "customer-message", "consent-record"],
+  "optional": ["crm", "customer-retention", "appointments", "human-handoff"]
+}
