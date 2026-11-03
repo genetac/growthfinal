@@ -854,6 +854,22 @@
         }
       ],
       "receipt": "tests/completed/budgets-chat-node-20261103210558796.json"
+    },
+    {
+      "id": "growth-measurement-node",
+      "purpose": "Keyword observations keep method and source and never present estimates as measured or missing data as zero; ad campaigns need owner budget approval, a platform campaign ID to go live, record spend lines once and show cost per result only with measured conversions; analytics stores only consented allow-listed events without identifiers, deduplicates event IDs, strips query strings and reports uncollected days as unknown.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/growth-measurement-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/growth-measurement-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/growth-measurement-node-20261103211041944.json"
     }
   ]
 }

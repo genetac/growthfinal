@@ -1,0 +1,14 @@
+{
+  "id": "keyword-research",
+  "version": "1.0.0",
+  "title": "Keyword research tracker",
+  "solutions": ["keyword-research"],
+  "permission": "content",
+  "node": "Generated Node source provides tracked phrases by locale, intent, cluster, priority and target page, append-only observations that always carry method (measured, estimated, manual), source, region and date, a report that shows unknown instead of zero and keeps measured values separate from estimates, cluster summaries and observation history. Paid keyword tools and Search Console imports are manual or separate adapters. Actual build and host acceptance remain open.",
+  "php": "The keyword tracker is not yet implemented or verified in the PHP client.",
+  "story": {"group": "visibility", "icon": "search", "headline": "Know which searches matter, honestly.", "plain": "Track the phrases customers search for, with the source of every number.", "benefit": "Estimates are never presented as real traffic.", "example": "Search Console shows a phrase moved from position 14 to 6", "steps": ["Add phrases and intent", "Record observations with their source", "Review clusters and target pages"], "question": "What do customers type when they look for you?"},
+  "adminLabel": "Keywords",
+  "acceptance": "Keywords: add a few phrases at /growth-console.html?module=keyword-research and record one measured observation from the client's own Search Console. Label tool estimates as estimates.",
+  "dataClasses": ["business-operational"],
+  "optional": ["content-program", "local-seo", "site-analytics"]
+}
