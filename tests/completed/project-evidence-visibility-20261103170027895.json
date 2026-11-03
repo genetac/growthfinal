@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "project-evidence-visibility",
+  "status": "completed",
+  "completedAt": "2026-11-03T17:00:27.895Z",
+  "sourceBaseCommit": "05838c5bd95c1a82f33f6012695085938e444c68",
+  "scope": "Controlled working-tree run based on local checkpoint 05838c5 and source equivalent to GitHub main f8ed4ee. Project identity, authorization and SQLite/D1 are fixtures; UI is server-rendered. This is not an actual-host, real-browser or comprehensive project-event privacy audit.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/project-evidence-visibility/behavior.test.mjs tests/pairs/project-evidence-visibility/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "f5f278c7f0aa377ae06211102d308cf3b501795321cdffc39f7261780546e934",
+  "testFiles": [
+    {
+      "path": "tests/pairs/project-evidence-visibility/behavior.test.mjs",
+      "sha256": "382ea092779e2cec1aa2ad0369ed9062d5835e533be32fe0a7496ae013e91117"
+    },
+    {
+      "path": "tests/pairs/project-evidence-visibility/boundaries.test.mjs",
+      "sha256": "8a35b1dc869bb3107849a2f04ac67e9785afb84c700b90fb1a9e7da212a81289"
+    }
+  ]
+}

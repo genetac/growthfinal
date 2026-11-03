@@ -1,0 +1,16 @@
+import {moduleContract} from '../../../lib/module-contract.ts';
+import {normalizeModuleQualification,normalizeModuleCheck,normalizeModuleProviderCheck} from '../../../lib/module-delivery-evidence.ts';
+export const now='2026-11-03T12:00:00.000Z',observed='2026-11-03T10:00:00.000Z',businessId='business-a';
+export function qualification(overrides={}){const data={moduleId:'payments',runtime:'node',build:'build-a',configuration:'config-a',system:'host-a',capacityReference:'scope-ref',isolationReference:'isolation-ref',recoveryReference:'recovery-ref',providerRequirements:['stripe:merchant-a','paypal:merchant-a'],...overrides};return {id:'qualification-1',type:'module-qualification',revision:1,actor:'owner',at:now,payload:{...normalizeModuleQualification(data),businessId}};}
+export function normalChecks(q=qualification(),kind='intended-runtime'){
+ const c=moduleContract(String(q.payload.moduleId));return c.checks.map((check,i)=>({id:'check-'+i,type:'module-check',revision:2+i,actor:'operator',at:now,payload:{...normalizeModuleCheck({moduleId:c.id,checkId:check.id,contractVersion:c.version,scopeVersion:c.scopeVersion,result:'passed',kind,runtime:q.payload.runtime,build:q.payload.build,configuration:q.payload.configuration,system:q.payload.system,observedAt:observed,sourceReference:'run:'+i,providerReference:kind==='provider'?'legacy-receipt':'',actual:'Observed.',exceptions:'',failureOwner:'operator',recheckAfter:''},now),businessId}}));
+}
+export function provider(q,id,revision,result='passed',extra={}){const raw={moduleId:q.payload.moduleId,qualificationId:q.id,integrationId:id,result,observedAt:observed,sourceReference:'run:'+id,providerReference:result==='passed'?'receipt:'+id:'',actual:'Observed.',exceptions:result==='passed'?'':'Needs review.',failureOwner:'operator',recheckAfter:'',...extra};return {id:'provider-'+revision,type:'module-provider-check',revision,actor:'operator',at:now,payload:normalizeModuleProviderCheck(raw,now,q,businessId,'provider-command:'+revision)};}
+export function confirmFixtureBusiness(f){
+ const db=f.shim.sqlite,at=new Date().toISOString(),id='provider-test-business';
+ db.prepare('INSERT INTO businesses(id,workspace_id,name,category,city,country,primary_goal,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)').run(id,f.workspaceId,'Test Workshop','service','Kaunas','LT','test',at,at);
+ db.prepare('INSERT INTO research_requests(id,workspace_id,query_json,identity_state,selected_business_id,created_by,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)').run('welcome_'+f.order.id,f.workspaceId,'{}','confirmed',id,f.owner,at,at);
+ db.prepare('UPDATE agency_order_requests SET linked_business_id=? WHERE id=?').run(id,f.order.id);return id;
+}
+export function qualificationInput(){return {moduleId:'payments',runtime:'node',build:'build-a',configuration:'config-a',system:'host-a',capacityReference:'scope',isolationReference:'isolation',recoveryReference:'recovery',providerRequirements:['stripe:one','paypal:one']};}
+export function providerInput(qid,id){return {moduleId:'payments',qualificationId:qid,integrationId:id,result:'passed',observedAt:new Date(Date.now()-60000).toISOString(),sourceReference:'run:'+id,providerReference:'receipt:'+id,actual:'Passed.',exceptions:'',failureOwner:'operator',recheckAfter:''};}

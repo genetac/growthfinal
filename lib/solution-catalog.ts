@@ -1,6 +1,6 @@
 import {backboneModules,type BackboneModuleId,type BackboneRuntime} from './client-backbone.ts';
 
-export const solutionCatalogVersion='2026-11-03.1';
+export const solutionCatalogVersion='2026-11-03.2';
 export const solutionGroups=[
  ['visibility','Discovery & growth'],['website','Websites & customer experience'],['sales','Sales & customer relationships'],['messaging','Messaging & AI assistance'],['commerce','Orders, stock & bookings'],['members','Memberships & access'],['team','People & finance'],['automation','Data & automation'],['care','Security & ongoing care'],
 ] as const;
@@ -49,7 +49,7 @@ export const solutions:Solution[]=[
  s('campaign-ai','AI campaign builder','messaging','Prepare offers, audience suggestions and campaign drafts for review.','Review claims, list permissions and spend before any send or advertising activation.',{requires:['ai-budgets','consent'],needs:['Approved brand and offers','Campaign reviewer']}),
  s('human-handoff','Support inbox & human handoff','messaging','Give staff clear ownership of unresolved calls, chats and enquiries.','Verify assignment, acknowledgement, escalation and an offline fallback.',{needs:['Staffed support hours','Named escalation owner']}),
  s('ai-budgets','AI, messaging & usage controls','messaging','Keep AI requests and communications within approved limits.','Test per-client budgets, alerts, exhaustion behavior and usage reconciliation.',{delivery:'managed-service',needs:['Approved monthly budget','Cost and usage sources']}),
- s('product-catalog','Product & service catalog','commerce','Maintain current offerings, variants, availability and reviewed prices.','Verify ownership, variants, currency and synchronized stock/price fields.',{providers:['odoo']}),
+ s('product-catalog','Product & service catalog','commerce','Maintain current offerings, variants, availability and reviewed prices.','Verify ownership, variants, currency and synchronized stock/price fields.',{modules:['catalog'],providers:['odoo']}),
  s('ecommerce','Online store & ecommerce','commerce','Turn a browsable catalog into a tested ordering and fulfilment journey.','Test cart prices, inventory races, payment outcomes, returns and fulfilment.',{requires:['product-catalog','payments'],providers:['odoo']}),
  s('point-of-sale','Point of sale','commerce','Connect counter sales with the chosen product, payment and staff workflow.','Pilot the real devices, offline behavior, tax settings and daily reconciliation.',{providers:['odoo'],requires:['product-catalog'],needs:['POS devices and current vendor access','Payment terminal and local fiscal requirements']}),
  s('inventory','Inventory & purchasing','commerce','Track stock movement, reorder needs and receiving.','Test returns, counts, simultaneous sales and reconciliation against the stock authority.',{requires:['product-catalog'],providers:['odoo']}),

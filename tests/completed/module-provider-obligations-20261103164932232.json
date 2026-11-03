@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "pairId": "module-provider-obligations",
+  "status": "completed",
+  "completedAt": "2026-11-03T16:49:32.232Z",
+  "sourceBaseCommit": "9df0707ed641dbd16a1ffd8c6f1b91b8e8b304ce",
+  "scope": "Controlled Node run against the reconstructed local working tree. Project persistence and identity use fixtures, UI uses server-rendered React, and the build gate stubs unrelated compilation. This is not native PHP, a full locked build, a live provider, actual host or client acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/module-provider-obligations/behavior.test.mjs tests/pairs/module-provider-obligations/boundaries.test.mjs",
+  "result": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "eed7e84adc911942a1f298fd440fcb5a3fa340940fe2d3f4a379737eb6e86461",
+  "testFiles": [
+    {
+      "path": "tests/pairs/module-provider-obligations/behavior.test.mjs",
+      "sha256": "a94821e4bf2e6e362db021ffed1dd616958ddaa6654d4f1be0ae0a0689ddd483"
+    },
+    {
+      "path": "tests/pairs/module-provider-obligations/boundaries.test.mjs",
+      "sha256": "e4e7e3eda6f98958191f3230f3d474fc1bac7bbefb801164c0358dbaba4d9521"
+    }
+  ],
+  "githubSourceBaseline": "f8ed4ee2224123b2f5485c8980b867048ca4f12a"
+}

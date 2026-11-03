@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "pairId": "module-layer-contexts",
+  "status": "completed",
+  "completedAt": "2026-11-03T16:49:29.946Z",
+  "sourceBaseCommit": "9df0707ed641dbd16a1ffd8c6f1b91b8e8b304ce",
+  "scope": "Controlled Node run against the reconstructed local working tree. Project persistence and identity use fixtures, UI uses server-rendered React, and the build gate stubs unrelated compilation. This is not native PHP, a full locked build, a live provider, actual host or client acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/module-layer-contexts/behavior.test.mjs tests/pairs/module-layer-contexts/boundaries.test.mjs",
+  "result": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "72768f7640c00b4f9315b8eeb1759d179578a01ce380db8f80ee95691526efc5",
+  "testFiles": [
+    {
+      "path": "tests/pairs/module-layer-contexts/behavior.test.mjs",
+      "sha256": "f7bbc8f598ecf07ab710e51c21d9b2d684b1572973e865df9d4e63de994c33d3"
+    },
+    {
+      "path": "tests/pairs/module-layer-contexts/boundaries.test.mjs",
+      "sha256": "fb247c05647d75c7d8cc50412a324d1237c679e48a51502ef92b511a94a3d0ee"
+    }
+  ],
+  "githubSourceBaseline": "f8ed4ee2224123b2f5485c8980b867048ca4f12a"
+}

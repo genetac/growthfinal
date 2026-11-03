@@ -403,8 +403,8 @@
           "path": "tests/pairs/module-layer-review/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/module-layer-review-20261103152321872.json",
-      "reopened": "2026-11-03: intake source recovered; replace the historical no-binding boundary with the generated-route source boundary. Earlier receipt retained."
+      "receipt": "tests/completed/module-layer-review-20261103165810003.json",
+      "reopened": "2026-11-03: catalog source and version changes require updated boundaries; the previous receipt is retained."
     },
     {
       "id": "module-layer-evidence",
@@ -533,6 +533,121 @@
         }
       ],
       "receipt": "tests/completed/intake-runtime-persistence-20261102223800428.json"
+    },
+    {
+      "id": "module-layer-contexts",
+      "purpose": "Keep each layer observation separate by check, runtime, evidence kind, provider, build and business while preserving prior results and legacy retries.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-layer-contexts/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-layer-contexts/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-layer-contexts-20261103165812118.json",
+      "reopened": "2026-11-03: catalog source and version changes require updated boundaries; the previous receipt is retained."
+    },
+    {
+      "id": "module-runbook-build-gate",
+      "purpose": "A verified build refuses an outdated generated module runbook projection before compilation.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-runbook-build-gate/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-runbook-build-gate/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-runbook-build-gate-20261103164932995.json"
+    },
+    {
+      "id": "module-provider-obligations",
+      "purpose": "Bind provider results to every declared integration and qualification before current client acceptance without weakening legacy gates.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-provider-obligations/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-provider-obligations/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-provider-obligations-20261103164932232.json"
+    },
+    {
+      "id": "standalone-catalog-store",
+      "purpose": "Standalone SQLite product catalog preserves isolated drafts, published price snapshots, revisions, safe retries and conflicts without inventory or payments.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/standalone-catalog-store/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/standalone-catalog-store/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/standalone-catalog-store-20261103170559986.json",
+      "reopened": "2026-11-03: reserve published SKUs and reject publishing unsaved editor changes; previous receipt retained."
+    },
+    {
+      "id": "standalone-catalog-node",
+      "purpose": "Generate the independently selected Node catalog with bounded public and owner endpoints, safe retries and access controls.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/standalone-catalog-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/standalone-catalog-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/standalone-catalog-node-20261103170601245.json",
+      "reopened": "2026-11-03: reserve published SKUs and reject publishing unsaved editor changes; previous receipt retained."
+    },
+    {
+      "id": "catalog-runtime-persistence",
+      "purpose": "Catalog data persists in the client SQLite file, survives a consistent backup fixture and stays isolated across client files.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/catalog-runtime-persistence/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/catalog-runtime-persistence/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/catalog-runtime-persistence-20261103165809242.json"
+    },
+    {
+      "id": "project-evidence-visibility",
+      "purpose": "Project APIs hide business-scoped module evidence on identity changes and prevent filtered history from reviving an older qualification.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/project-evidence-visibility/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/project-evidence-visibility/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/project-evidence-visibility-20261103170027895.json"
     }
   ]
 }

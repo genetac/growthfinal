@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "standalone-catalog-node",
+  "status": "completed",
+  "completedAt": "2026-11-03T17:06:01.245Z",
+  "sourceBaseCommit": "0e962d08a0d1631024d7066a42bb5f7a0813dfcf",
+  "scope": "Controlled working-tree run based on checkpoint 0e962d0; SQLite and generated ZIP, UI and authorization checks use local fixtures. This is not an actual browser, locked full build, PHP, intended host or provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/standalone-catalog-node/behavior.test.mjs tests/pairs/standalone-catalog-node/boundaries.test.mjs",
+  "result": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "d8f81f795f4c14251e25ba9be673ea59b2d5064b30e3f47746d7ee63327e09d8",
+  "testFiles": [
+    {
+      "path": "tests/pairs/standalone-catalog-node/behavior.test.mjs",
+      "sha256": "0942fc1b33e4cecc08311ca1be27a538ea69a1953032d218e43ef7b2c361c874"
+    },
+    {
+      "path": "tests/pairs/standalone-catalog-node/boundaries.test.mjs",
+      "sha256": "9f16a5a822afb1d4d015ad38dd386647a8110b6051cd6b517ee47a0e7af18836"
+    }
+  ]
+}

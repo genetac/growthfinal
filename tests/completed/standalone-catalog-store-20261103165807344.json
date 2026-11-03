@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "standalone-catalog-store",
+  "status": "completed",
+  "completedAt": "2026-11-03T16:58:07.344Z",
+  "sourceBaseCommit": "117e16a2b9f427236b817eef8d3c51882a0e8830",
+  "scope": "Controlled working-tree run; test-file hashes pin this pair. Source began from local source equivalent to GitHub main f8ed4ee plus checkpoint 117e16a; fixture ZIP, stubbed authorization and D1 where applicable. This is not a locked full build, native PHP, browser, actual host or provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/standalone-catalog-store/behavior.test.mjs tests/pairs/standalone-catalog-store/boundaries.test.mjs",
+  "result": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "1d2b3c9f1c9aede05dfd8cbb4cb66511ceb83ae32085d433eed30ece926378e9",
+  "testFiles": [
+    {
+      "path": "tests/pairs/standalone-catalog-store/behavior.test.mjs",
+      "sha256": "3912caadb9d78f332104332d0c3f4545a63ec110ec0f467f33ea67be6f4e8d43"
+    },
+    {
+      "path": "tests/pairs/standalone-catalog-store/boundaries.test.mjs",
+      "sha256": "7321704549b1bf04a9c5d3ec630c5ae6aa961ad0bb1ac9755284cd473eca0dd7"
+    }
+  ]
+}

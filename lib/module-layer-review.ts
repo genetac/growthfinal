@@ -5,7 +5,7 @@ import { moduleDeliveryScope } from './module-delivery-scopes.ts';
 import { moduleRunbookPlans, moduleRunbookSourceSha256 } from './module-runbook-plan.generated.ts';
 import { solutionCatalogVersion, solutions } from './solution-catalog.ts';
 
-export const moduleLayerPlanVersion = '2026-11-03.2';
+export const moduleLayerPlanVersion = '2026-11-03.3';
 export const moduleLayerIds = ['scope', 'data', 'behavior', 'security', 'node', 'php', 'connections', 'design', 'tests', 'operations'] as const;
 export type ModuleLayerId = typeof moduleLayerIds[number];
 export type LayerState = 'documented' | 'outline' | 'source-mapped' | 'controlled-slice' | 'adapter-missing' | 'not-reviewed';
@@ -29,6 +29,19 @@ const sourceSlices: Record<string, SourceSlice> = {
       { audience: 'staff', method: 'POST', path: '/api/admin/intake', purpose: 'Manage permitted form or inbox state.' },
     ],
   },
+  'product-catalog': {
+    sources: ['client-runtime-adapters/standalone/catalog-node.ts', 'client-runtime-adapters/standalone/catalog-runtime.ts', 'client-runtime-adapters/standalone/catalog-public-route.ts', 'client-runtime-adapters/standalone/catalog-admin-route.ts', 'client-runtime-adapters/standalone/catalog-public.html', 'client-runtime-adapters/standalone/catalog-admin.html', 'lib/client-project-builder.ts'],
+    pairs: ['standalone-catalog-store', 'standalone-catalog-node', 'catalog-runtime-persistence'],
+    node: 'A selected Node package includes a catalog with controlled store, generated-route and SQLite backup-fixture checks. The full client build, browser and actual host remain unverified.',
+    php: 'The standalone PHP catalog adapter is not present in this checkpoint.',
+    fields: ['Owner-managed draft and published snapshots', 'Variant identifier, SKU, currency and integer minor-unit price', 'Business scope, revision and append-only history'],
+    states: ['Draft or published revision', 'Archived or restored draft', 'Conflict, safe retry or denied access', 'Empty public catalog'],
+    bindings: [
+      { audience: 'public', method: 'GET', path: '/api/catalog/products', purpose: 'Read published product and service snapshots without staff metadata.' },
+      { audience: 'staff', method: 'GET', path: '/api/admin/catalog', purpose: 'Read owner-authorized drafts and history.' },
+      { audience: 'staff', method: 'POST', path: '/api/admin/catalog', purpose: 'Save, publish, archive or restore a revision with a stable command key.' },
+    ],
+  },
   crm: {
     sources: ['lib/client-project-crm.ts', 'lib/client-project-pipeline.ts', 'engagement/adapters/sqlite/contacts.ts'],
     pairs: ['standalone-crm', 'crm-pipeline', 'merged-contact-privacy'],
@@ -49,7 +62,7 @@ const sourceSlices: Record<string, SourceSlice> = {
 const knownFindings: Record<string, string[]> = {
   'online-intake': ['The Node form and inbox are a controlled generated-source slice; client-host acceptance, PHP, retention, a real browser and trusted edge abuse controls remain open.'],
   appointments: ['The previously reported local appointment draft is not present in this restored checkpoint and has not been recovered from GitHub.'],
-  'product-catalog': ['The previously reported local catalogue draft is not present in this restored checkpoint and has not been recovered from GitHub.'],
+  'product-catalog': ['The Node slice does not yet include categories, images, import/export, availability or external stock and price synchronization. PHP, real client build, browser, host and restore acceptance remain open.'],
   esign: ['The current selector requires intake, while the runbook allows document preparation independently.'],
   invoicing: ['The selector requires accounting and the acceptance gate requires provider evidence, while the runbook permits a manual invoice mode. Keep the gate fail-closed until mode-specific checks exist.'],
   payments: ['The existing acceptance gate always requires provider evidence, including manual-payment mode. Keep it fail-closed until checks are separated by mode.'],

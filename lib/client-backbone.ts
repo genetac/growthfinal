@@ -3,7 +3,7 @@
 import {clientRuntimePackage,clientSourceRelease,validateDeliveryTarget,validatePreviewOrigin,type ClientDeliveryTarget} from './client-runtime-packages.ts';
 export type BackboneRuntime = 'node' | 'php';
 export type BackboneVertical = 'restaurant' | 'general';
-export const backboneModuleIds = ['business','admin','content','media','seo','locations','menu','pickup','reservations','accounts','email','push','loyalty','crm','intake','recommendations','payments','social-login','live-updates','ratings','visual-editor','site-ai'] as const;
+export const backboneModuleIds = ['business','admin','content','media','seo','locations','menu','pickup','reservations','accounts','email','push','loyalty','crm','intake','catalog','recommendations','payments','social-login','live-updates','ratings','visual-editor','site-ai'] as const;
 export type BackboneModuleId = typeof backboneModuleIds[number];
 type Support = { status:'source-present'|'limited'|'adapter-required'; note:string };
 type Binding = { slot:string; read:string; write?:string; rule:string };
@@ -59,6 +59,8 @@ export const backboneModules:Module[] = [
     admin:{title:'Customers and follow-up',permission:'customers',endpoint:'/api/admin/crm/contacts'},bindings:[{slot:'customers',read:'/api/admin/crm/contacts',write:'/api/admin/crm/contacts',rule:'Staff manage canonical contacts with customer permission. Recording a contact does not grant marketing consent.'}]},
   {id:'intake',title:'Forms and request inbox',dependencies:['admin'],node:limited('Generated Node source provides configurable forms and a staff request inbox. Actual build, host, retention and abuse controls require client acceptance.'),php:missing('Standalone intake is not yet implemented or verified in the PHP client.'),connections:[],
     admin:{title:'Request inbox',permission:'customers',endpoint:'/api/admin/intake'},bindings:[{slot:'intake',read:'/api/intake/form',write:'/api/intake/submit',rule:'A submitted form enters this client’s inbox without requiring CRM, loyalty, payments or email.'}]},
+  {id:'catalog',title:'Product and service catalog',dependencies:['admin'],node:limited('Generated Node source provides standalone draft and published catalog management; client build, host and recovery acceptance remain open.'),php:missing('Standalone catalog is not yet implemented or verified in the PHP client.'),connections:[],
+    admin:{title:'Catalog',permission:'owner',endpoint:'/api/admin/catalog'},bindings:[{slot:'catalog',read:'/api/catalog/products',write:'/api/admin/catalog',rule:'Show published snapshots only; edits and publication require owner access and an explicit revision.'}]},
   {id:'recommendations',title:'Menu recommendations',dependencies:['menu','pickup'],restaurantOnly:true,...both('Order co-occurrence and category fallback, without a required AI API.'),connections:[],
     bindings:[{slot:'recommendations',read:'/api/recommendations',rule:'Recommendations depend on eligible order history; do not invent popularity for a new client.'}]},
   {id:'payments',title:'Online payments',dependencies:['pickup'],restaurantOnly:true,node:present('Stripe checkout/webhook verification and PayPal create/capture helpers; provider setup and concurrency checks still required.'),php:missing('Public payment config disables Stripe and PayPal; no checkout/webhook implementation in this PHP package.'),connections:['payments.selectedProvider','payments.webhookVerification'],
