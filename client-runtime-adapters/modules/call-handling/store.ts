@@ -62,6 +62,6 @@ export class CallHandlingStore extends QueueStore {
   }
   bad('invalid_call','Unknown step.');return '';
  }
- calls(day:string){return this.all('SELECT call_sid,caller,path,forwarded,callback_id,started_at FROM call_log WHERE tenant_id=? AND day=? ORDER BY started_at DESC LIMIT 500',this.tenant,day).map((r:Row)=>({callSid:String(r.call_sid),caller:r.caller?String(r.caller):null,path:String(r.path),forwarded:!!Number(r.forwarded),callbackId:r.callback_id?String(r.callback_id):null,at:String(r.started_at)}));}
+ calls(day:string){return this.all('SELECT call_sid,caller,path,forwarded,callback_id,started_at FROM call_log WHERE tenant_id=? AND day=? ORDER BY started_at DESC,rowid DESC LIMIT 500',this.tenant,day).map((r:Row)=>({callSid:String(r.call_sid),caller:r.caller?String(r.caller):null,path:String(r.path),forwarded:!!Number(r.forwarded),callbackId:r.callback_id?String(r.callback_id):null,at:String(r.started_at)}));}
  eraseCaller(caller:string){const c=text(caller,40);return this.tx(()=>{for(const i of this.list({limit:500}).filter(i=>i.data.caller===c))this.erase(i.id,'owner',new Date().toISOString());return {calls:Number(this.run("UPDATE call_log SET caller=NULL WHERE tenant_id=? AND caller=?",this.tenant,c).changes),note:'Delete the Twilio-hosted recordings in the Twilio console as well.'};});}
 }

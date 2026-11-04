@@ -906,7 +906,7 @@
     {
       "id": "call-handling-node",
       "purpose": "Call handling: signed Twilio Voice steps, menu, hours, forwarding only in opening hours under a daily cap, disclosure before recording, one callback per call from the call log, escaped TwiML, forged or unconfigured requests refused.",
-      "status": "active",
+      "status": "completed",
       "tests": [
         {
           "role": "behavior",
@@ -916,7 +916,8 @@
           "role": "boundaries",
           "path": "tests/pairs/call-handling-node/boundaries.test.mjs"
         }
-      ]
+      ],
+      "receipt": "tests/completed/call-handling-node-20261104082822714.json"
     }
   ]
 }
