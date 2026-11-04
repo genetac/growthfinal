@@ -18,6 +18,25 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Stripe and PayPal in the admin panel; PayPal adapter — 5 November 2026
+
+- **Payment providers view (owner)** in the payments console:
+  - Rows for Stripe and PayPal: status, mode (Stripe test or live from the key prefix; PayPal sandbox or live), default provider, missing server settings by environment variable name, the webhook address, the last connection test and the last provider event.
+  - Secret values are never returned. Keys stay in the server environment: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`.
+- **Owner commands:**
+  - `save-setup`: default provider, PayPal mode, and https return addresses, revisioned.
+  - `test-provider`: a read-only call, either Stripe's balance or a PayPal access token. With keys missing it records which ones and makes no call.
+- **PayPal adapter (Orders v2):**
+  - `start-paypal` creates an order with a `PayPal-Request-Id`, so a retry returns the same order, and an exact decimal amount. It stores the approval link.
+  - `reconcile` dispatches by provider. For PayPal it replays an unknown create, captures an approved order once (`growth-capture-<id>`), or applies a completed capture, only on an exact amount and currency.
+  - Webhooks with `paypal-transmission-*` headers are verified by PayPal's `verify-webhook-signature` against `PAYPAL_WEBHOOK_ID` before anything is applied, and each event applies once. The handled events are capture completed or denied, order approved (captured then) and refunds.
+  - `take-asks` uses the default provider and the saved return addresses.
+  - Node and PHP twins.
+- **New pair `payment-providers`** (4 tests), request-by-request Node/PHP parity against scripted Stripe and PayPal responses: provider overview and owner-only access, settings validation, connection tests, a PayPal create, replay and capture flow, verified, refused, duplicate, mismatched and refunded webhooks, `take-asks` through PayPal, and missing keys making no calls.
+- Reran and passing: payment-requests (Node and PHP), store-checkout, pack-schedule, commerce-authorities, module-pack-framework, php-module-kit, php-kit-webhooks, audit-p0-fixes.
+- **Browser check (generated PHP client, owner signed in):** the providers table, saving PayPal as the default, and a PayPal connection test without keys reporting the missing names.
+- **Not run:** a real Stripe test account or PayPal sandbox account. That needs the owner's credentials in the server environment.
+
 ## Neutral member page for PHP clients — 5 November 2026
 
 - **What PHP clients with `accounts` now get:**

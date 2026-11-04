@@ -139,7 +139,12 @@ Known PHP differences, recorded in [validation](VALIDATION.md): PHP decodes an e
 
 Still open:
 - Intake and appointments now run on PHP: PHP twins on the PHP module kernel (`client-runtime-adapters/standalone/php/`) serve the same routes and pages as the Node kits, checked request by request against the Node routes and in a generated PHP client (pairs `intake-php`, `appointments-php`). On Node they now run on the module kernel too (4 November, pair `standalone-on-kernel`): both stores are kernel `ScopedStore`s whose errors are `ModuleError`s with unchanged codes, and Node kits that select them ship the kernel. They keep their own files, routes, tables and bespoke pages rather than the generic pack console, which kept tests pin.
-- Product catalog (PR #6) waits on an owner merge decision.
+- Product catalog (PR #6) waits on an owner merge decision. Review of 5 November (branch `pr-6` at `ba20d68`, base `f8ed4ee`):
+  - It adds 60 files and about 1,660 lines: an independent Node catalog (`client-runtime-adapters/standalone/catalog-*`, a 100-line store with revisioned publishing and reserved SKUs, two pages, a builder and backbone wire-up) and, separately, module-evidence and project-evidence visibility changes (`app/admin/module-evidence-panel.tsx`, `lib/module-delivery-evidence.ts`, `lib/project-evidence-visibility.ts`).
+  - It no longer merges cleanly: 6 files conflict with `main` (`VALIDATION.md`, `client-backbone.ts`, `client-project-builder.ts`, `solution-catalog.ts`, `build-verified.sh`, `registry.json`).
+  - Its pairs are registered for a stage that has since been closed.
+  - The catalog predates the module kernel, has no PHP version, and would be a second product list beside the online store's (audit P1-11).
+  - Recommendation: do not merge as is. Port the catalog as a kernel module with a PHP twin, as the stock authority for the online store and till. Take the evidence-visibility changes as their own change.
 - Door access, member mobile and payroll need a named provider, device or country.
 - Claude generation needs `@anthropic-ai/sdk` in the kit lockfile.
 - The PHP member-page export was rebuilt on 4 November and loads in a browser, but generated PHP clients do not ship it: the exported pages carry the template business's identity. PHP clients get a neutral staff sign-in instead (pair `php-staff-signin`) and, since 5 November, a neutral member page at `/mano` on the kit's customer API (pair `php-member-page`).
@@ -163,7 +168,7 @@ Later on 4 November, P1-7 to P1-11 were also fixed in both runtimes (pairs `cata
 
 Still open from the audit:
 - A whole-client restore proven on a clean host.
-- A gateway checkout for the online store — built 4 November through payment requests (shared payment-ask ledger, Stripe Checkout, pair `store-checkout`). Scheduling followed the same day: kits with a scheduled pack get `scripts/growth-schedule.mts` or `almachaab-app/growth-schedule.php` for the host's cron, and enabled partners are set up on first need (pair `pack-schedule`). Open: a live test with a client's Stripe test account, and adding the cron entry on a real host.
+- A gateway checkout for the online store — built 4 November through payment requests (shared payment-ask ledger, Stripe Checkout, pair `store-checkout`). Scheduling followed the same day: kits with a scheduled pack get `scripts/growth-schedule.mts` or `almachaab-app/growth-schedule.php` for the host's cron, and enabled partners are set up on first need (pair `pack-schedule`). Since 5 November PayPal (Orders v2) is a second checkout provider, and the payments console has a Payment providers setup view (pair `payment-providers`). Open: live tests with a Stripe test account and a PayPal sandbox account, and adding the cron entry on a real host.
 - Recommended partners in the selection UI — shown as optional buttons in the dossier solution library since 4 November (pair `solution-suggestions-ui`, server-rendered); not yet seen in a browser session with a real shared plan.
 - P2-14/15: the remaining documentation drift, and PHP, host and provider acceptance.
 

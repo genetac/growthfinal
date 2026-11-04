@@ -147,6 +147,22 @@
         }
       ],
       "receipt": "tests/completed/php-member-page-20261104232532596.json"
+    },
+    {
+      "id": "payment-providers",
+      "purpose": "Stripe and PayPal in the admin panel: an owner-only provider overview (configuration by environment variable name, mode, webhook address, connection tests, last event; no secret values), revisioned payment settings, and a PayPal Orders v2 adapter with idempotent creation, single capture, exact amounts and verified webhooks, in Node and PHP",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/payment-providers/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/payment-providers/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/payment-providers-20261104233615593.json"
     }
   ]
 }
