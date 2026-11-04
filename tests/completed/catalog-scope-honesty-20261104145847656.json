@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "catalog-scope-honesty",
+  "status": "completed",
+  "completedAt": "2026-11-04T14:58:47.656Z",
+  "sourceBaseCommit": "b4da394ca4b73c8342db57610ac60d65fd0db9a8",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/catalog-scope-honesty/behavior.test.mjs tests/pairs/catalog-scope-honesty/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "03083b59f1e4169f1070ed622df21dd3df26145d8ba57e4232eb0151c14d01b5",
+  "testFiles": [
+    {
+      "path": "tests/pairs/catalog-scope-honesty/behavior.test.mjs",
+      "sha256": "ec896bc79b1cc1218df26fb19ebcf0f954586dba45979091334777b24dc26895"
+    },
+    {
+      "path": "tests/pairs/catalog-scope-honesty/boundaries.test.mjs",
+      "sha256": "798d06a64527d2db650d3abe5c0ff8835105977d70b0f2f84bada81ee36dff07"
+    }
+  ]
+}

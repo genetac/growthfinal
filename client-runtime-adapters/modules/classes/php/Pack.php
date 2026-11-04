@@ -57,7 +57,7 @@ final class Store extends ScopedStore {
    $this->all('SELECT * FROM class_sessions WHERE tenant_id=? AND start_ms>=? AND start_ms<? ORDER BY start_ms',$this->tenant,$a,$b));
  }
  private function memberValid(string $email,string $date):?bool{
-  if(!$this->get("SELECT 1 FROM sqlite_master WHERE type='view' AND name='growth_member_entitlements_v1'"))return null;
+  if(!$this->integration('memberships','growth_member_entitlements_v1'))return null;
   return (bool)$this->get("SELECT 1 FROM growth_member_entitlements_v1 WHERE tenant_id=? AND email=? AND state='active' AND starts_on<=? AND ends_on>=? AND (visits_left IS NULL OR visits_left>0)",$this->tenant,$email,$date,$date);
  }
  /** Book a place, or join the waitlist when full. The caller's key is the private manage link; only its hash is stored. */

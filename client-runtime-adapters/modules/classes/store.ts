@@ -56,7 +56,7 @@ export class ClassesStore extends ScopedStore {
    return {id:String(r.id),typeId:String(r.type_id),title:t.title,instructor:r.instructor?String(r.instructor):null,start:new Date(Number(r.start_ms)).toISOString(),local:localParts(s.zone,Number(r.start_ms)),capacity:Number(r.capacity),booked:c.booked,waitlisted:c.waitlisted,placesLeft:Math.max(0,Number(r.capacity)-c.booked),state:String(r.state),membersOnly:t.membersOnly,past:Number(r.start_ms)<=at,revision:Number(r.revision)};});
  }
  private memberValid(email:string,date:string){
-  if(!this.get("SELECT 1 FROM sqlite_master WHERE type='view' AND name='growth_member_entitlements_v1'"))return null;
+  if(!this.integration('memberships','growth_member_entitlements_v1'))return null;
   return !!this.get("SELECT 1 FROM growth_member_entitlements_v1 WHERE tenant_id=? AND email=? AND state='active' AND starts_on<=? AND ends_on>=? AND (visits_left IS NULL OR visits_left>0)",this.tenant,email,date,date);
  }
  /** Book a place, or join the waitlist when full. The caller's key is the private manage link; only its hash is stored. */

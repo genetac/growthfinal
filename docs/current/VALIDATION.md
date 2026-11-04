@@ -18,6 +18,39 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Audit fixes P1-7 to P1-11 — 4 November 2026
+
+Same machine and runtimes as below. Each pair was run with `npm run test:pair` and recorded with `test:complete`.
+
+- `catalog-scope-honesty` (P1-7/8), 4 tests:
+  - Solutions now separate `requires` (technical and safety prerequisites, added automatically) from `recommends` (optional partners, listed as `recommended` and never added).
+  - Every area resolves alone on Node and PHP, and an empty selection resolves to nothing.
+  - Packs declare `partialSolutions` in `module.json`. Those solutions keep their own delivery type and read "Partial source slice (…)". The affected areas are backups, monitoring and hosting (operations), both AI assistants (draft-review), the voice receptionist (scripted IVR), web chat (approved answers only), data sync (one-off import) and ecommerce (no gateway or shared stock).
+- `optional-integrations-selection` (P1-9), 4 tests:
+  - Check-in and classes read memberships, and accounting reads invoicing, only when the client enabled that module. Node kits register `clientModuleEnabled` with the kernel; PHP kits use `Alma\GrowthModules::enabled`.
+  - A leftover view from a disabled module is ignored.
+  - An enabled partner whose view does not exist yet is refused as not set up, instead of being read as absent.
+- `commerce-authorities` (P1-11), 4 tests, Node with all three packs in one database plus Node/PHP parity per pack:
+  - The online store can make inventory its stock authority (`stockAuthority: 'inventory'`). Orders then hold stock in the kernel-owned `growth_stock_holds` ledger, and inventory counts unapplied holds as unavailable to counter sales, counts and reservations.
+  - Cancelling an order releases its hold.
+  - Inventory's `apply-holds` records each completed order as one sale movement, and a replayed request records nothing twice. Unknown SKUs or missing stock are reported and left pending.
+  - `reconcile-payments` applies a paid payment request (from the `growth_payment_status_v1` view) only on an exact single match of reference, amount and currency. Several payments, a mismatch or a refund are listed for staff and never applied.
+- P1-10: the operations pack's title, story and console text now say it covers the module database only, not a whole-client restore.
+- Reopened with recorded revisions and completed again:
+  - `module-pack-framework`: a partial slice is no longer client-kit.
+  - `optional-integrations-selection`: an enabled partner that is not set up fails safely.
+- Reran, all passing:
+  - online-store-php; inventory and payment-requests (Node and PHP);
+  - check-in-php; classes, accounting (Node and PHP); memberships-checkin-node; store-till-node;
+  - operations (Node and PHP); php-module-kit; audit-p0-fixes.
+- `npm run typecheck`: PASS.
+- Current stage: **361 tests, 354 passed, 7 failed**, the same known environment failures.
+- Still open:
+  - A whole-client restore on a clean host (kit database, uploads, secrets, offsite encryption, RPO/RTO).
+  - A checkout gateway linked to the online store.
+  - Showing `recommended` partners in the selection UI.
+  - Check-in records eligibility only. It does not use up visits; deducting visits stays a staff action in memberships.
+
 ## Audit fixes (P0-1..5, P1-6, P1-12, P2-13) — 4 November 2026
 
 Same machine and runtimes as the section below. The fixes respond to the external audit of `51de890`.

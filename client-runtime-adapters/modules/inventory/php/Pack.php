@@ -26,6 +26,12 @@ final class Store extends ScopedStore {
     state TEXT NOT NULL CHECK(state IN ('active','consumed','released','expired')), reference TEXT, expires_at TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
     PRIMARY KEY(tenant_id,id));
    CREATE INDEX IF NOT EXISTS inventory_reservation_expiry ON inventory_reservations(tenant_id,state,expires_at);");
+  $this->db->exec(self::STOCK_HOLDS);
+  $this->db->exec("DROP VIEW IF EXISTS growth_inventory_available_v1;
+   CREATE VIEW growth_inventory_available_v1 AS SELECT i.tenant_id, i.sku,
+    coalesce((SELECT sum(b.on_hand-b.reserved) FROM inventory_balances b WHERE b.tenant_id=i.tenant_id AND b.item_id=i.id),0)
+    -coalesce((SELECT sum(h.quantity) FROM growth_stock_holds h WHERE h.tenant_id=i.tenant_id AND h.sku=i.sku AND h.applied=0 AND h.state IN ('held','sold')),0) AS available
+    FROM inventory_items i WHERE i.active=1;");
   self::appendOnly($this->db,'inventory_movements');
  }
  public function saveItem(string $itemId,mixed $input,mixed $expected,string $by,string $now):array{
@@ -54,8 +60,16 @@ final class Store extends ScopedStore {
   $this->run('INSERT INTO inventory_balances(tenant_id,item_id,location_id,on_hand,reserved) VALUES(?,?,?,0,0) ON CONFLICT DO NOTHING',$this->tenant,$itemId,$locationId);
   $r=$this->get('SELECT on_hand,reserved FROM inventory_balances WHERE tenant_id=? AND item_id=? AND location_id=?',$this->tenant,$itemId,$locationId);return ['onHand'=>(int)$r['on_hand'],'reserved'=>(int)$r['reserved']];
  }
- private function move(string $itemId,string $locationId,string $kind,int $quantity,string $who,string $at,?string $reason=null,?string $reference=null):void{
-  if($quantity===0)return;$b=$this->balance($itemId,$locationId);
+ /** Stock held for online-store orders (shared hold ledger) is not available to other sales, counts or reservations. */
+ private function guardHolds(string $itemId,int $delta):void{
+  if($delta>=0)return;
+  $held=(int)$this->get("SELECT coalesce(sum(h.quantity),0) q FROM growth_stock_holds h JOIN inventory_items i ON i.tenant_id=h.tenant_id AND i.sku=h.sku WHERE h.tenant_id=? AND i.id=? AND h.applied=0 AND h.state IN ('held','sold')",$this->tenant,$itemId)['q'];
+  if(!$held)return;
+  $free=(int)$this->get('SELECT coalesce(sum(on_hand-reserved),0) a FROM inventory_balances WHERE tenant_id=? AND item_id=?',$this->tenant,$itemId)['a'];
+  if($free+$delta<$held)V::bad('insufficient','That stock is held for online orders.');
+ }
+ private function move(string $itemId,string $locationId,string $kind,int $quantity,string $who,string $at,?string $reason=null,?string $reference=null,bool $guard=true):void{
+  if($quantity===0)return;if($guard&&$kind!=='transfer')$this->guardHolds($itemId,$quantity);$b=$this->balance($itemId,$locationId);
   if($b['onHand']+$quantity<$b['reserved'])V::bad('insufficient',$quantity<0&&$b['onHand']+$quantity>=0?'That stock is reserved.':'Not enough stock on hand.');
   $this->run('INSERT INTO inventory_movements(tenant_id,id,item_id,location_id,kind,quantity,reason,reference,at,by_actor) VALUES(?,?,?,?,?,?,?,?,?,?)',$this->tenant,V::newId(),$itemId,$locationId,$kind,$quantity,$reason,$reference,$at,$who);
   $this->run('UPDATE inventory_balances SET on_hand=on_hand+? WHERE tenant_id=? AND item_id=? AND location_id=?',$quantity,$this->tenant,$itemId,$locationId);
@@ -93,7 +107,7 @@ final class Store extends ScopedStore {
   $q=V::whole($in['quantity']??null,1,1e9,'invalid_reservation','Quantity');$minutes=V::whole($in['minutes']??null,1,60*24*30,'invalid_reservation','Hold minutes');$at=V::stamp($now);$reference=V::optionalText($in['reference']??null,120,'invalid_reservation','Reference');
   return $this->command('inventory:reserve',$in['requestKey']??null,$in,$now,function()use($in,$q,$minutes,$at,$reference,$now){
    $ref=$this->requireRefs($in['itemId']??null,$in['locationId']??null);if(!$ref['active'])V::bad('invalid_state','The item is inactive.');
-   $this->expire($now);$b=$this->balance($in['itemId'],$in['locationId']);if($b['onHand']-$b['reserved']<$q)V::bad('insufficient','Not enough stock is available.');
+   $this->expire($now);$b=$this->balance($in['itemId'],$in['locationId']);if($b['onHand']-$b['reserved']<$q)V::bad('insufficient','Not enough stock is available.');$this->guardHolds($in['itemId'],-$q);
    $rid=V::newId();$stamp=V::isoMs($at);$exp=V::isoMs($at+$minutes*60000);
    $this->run("INSERT INTO inventory_reservations(tenant_id,id,item_id,location_id,quantity,state,reference,expires_at,created_at,updated_at) VALUES(?,?,?,?,?,'active',?,?,?,?)",$this->tenant,$rid,$in['itemId'],$in['locationId'],$q,$reference,$exp,$stamp,$stamp);
    $this->run('UPDATE inventory_balances SET reserved=reserved+? WHERE tenant_id=? AND item_id=? AND location_id=?',$q,$this->tenant,$in['itemId'],$in['locationId']);
@@ -133,6 +147,26 @@ final class Store extends ScopedStore {
  public function reservations(string $state='active'):array{V::oneOf($state,['active','consumed','released','expired']);return array_map(fn($r)=>['id'=>$r['id'],'itemId'=>$r['item_id'],'locationId'=>$r['location_id'],'quantity'=>(int)$r['quantity'],'state'=>$r['state'],'reference'=>$r['reference']?:null,'expiresAt'=>$r['expires_at']],$this->all('SELECT * FROM inventory_reservations WHERE tenant_id=? AND state=? ORDER BY expires_at LIMIT 500',$this->tenant,$state));}
  public function listItems():array{return array_map(fn($r)=>['id'=>$r['id'],'sku'=>$r['sku'],'name'=>$r['name'],'unit'=>$r['unit'],'reorderLevel'=>(int)$r['reorder_level'],'active'=>(bool)(int)$r['active'],'revision'=>(int)$r['revision']],$this->all('SELECT * FROM inventory_items WHERE tenant_id=? ORDER BY sku LIMIT 2000',$this->tenant));}
  public function listLocations():array{return array_map(fn($r)=>['id'=>$r['id'],'name'=>$r['name'],'revision'=>(int)$r['revision']],$this->all('SELECT id,name,revision FROM inventory_locations WHERE tenant_id=? ORDER BY id',$this->tenant));}
+ /** Records completed online-store orders as sales at one location, each hold exactly once. A hold without a matching item
+  * or without enough stock there stays pending and is reported; nothing is applied partially. */
+ public function applyHolds(array $in,string $by,string $now):array{
+  $who=V::actor($by);$at=V::iso($now);
+  return $this->command('inventory:apply-holds',$in['requestKey']??null,['locationId'=>$in['locationId']??null],$now,function()use($in,$who,$at){
+   $loc=$in['locationId']??null;if(!$this->get('SELECT 1 FROM inventory_locations WHERE tenant_id=? AND id=?',$this->tenant,V::id($loc)))V::bad('not_found','Location not found.');
+   $applied=[];$pending=[];
+   foreach($this->all("SELECT source,reference,sku,quantity FROM growth_stock_holds WHERE tenant_id=? AND state='sold' AND applied=0 ORDER BY created_at,reference,sku",$this->tenant) as $h){
+    $ref=$h['source'].':'.$h['reference'];$item=$this->get('SELECT id FROM inventory_items WHERE tenant_id=? AND sku=?',$this->tenant,$h['sku']);
+    if(!$item){$pending[]=['reference'=>$ref,'sku'=>$h['sku'],'problem'=>'No inventory item has this SKU.'];continue;}
+    $b=$this->balance($item['id'],$loc);$q=(int)$h['quantity'];
+    if($b['onHand']-$q<$b['reserved']){$pending[]=['reference'=>$ref,'sku'=>$h['sku'],'problem'=>'Not enough unreserved stock at this location.'];continue;}
+    $this->run('UPDATE growth_stock_holds SET applied=1,updated_at=? WHERE tenant_id=? AND source=? AND reference=? AND sku=?',$at,$this->tenant,$h['source'],$h['reference'],$h['sku']);
+    $this->move($item['id'],$loc,'sell',-$q,$who,$at,null,'order:'.$ref,false);$applied[]=$ref.':'.$h['sku'];}
+   return ['applied'=>$applied,'pending'=>$pending];
+  });
+ }
+ /** Holds from online orders that inventory has not recorded yet: held (open order) or sold (completed, not applied). */
+ public function holds():array{return array_map(fn($r)=>['source'=>$r['source'],'reference'=>$r['reference'],'sku'=>$r['sku'],'quantity'=>(int)$r['quantity'],'state'=>$r['state'],'createdAt'=>$r['created_at']],
+  $this->all("SELECT source,reference,sku,quantity,state,created_at FROM growth_stock_holds WHERE tenant_id=? AND applied=0 AND state IN ('held','sold') ORDER BY created_at,reference,sku LIMIT 500",$this->tenant));}
  /** Balances must equal the movement sum and active reservations; any difference is reported, never silently repaired. */
  public function reconcile():array{
   $rows=$this->all("SELECT b.item_id,b.location_id,b.on_hand,b.reserved,
@@ -150,6 +184,7 @@ return ['store'=>fn(\PDO $db,string $tenant)=>new Store($db,$tenant),
   'movements'=>fn($c,$p)=>['movements'=>$c['store']->movements((string)($p['itemId']??''))],
   'reservations'=>function($c,$p){$c['store']->expire($c['now']);return ['reservations'=>$c['store']->reservations(($p['state']??'')?:'active')];},
   'reconcile'=>fn($c,$p)=>$c['store']->reconcile(),
+  'holds'=>fn($c,$p)=>['holds'=>$c['store']->holds()],
  ],
  'commands'=>[
   'save-item'=>fn($c,$b)=>$c['store']->saveItem(V::field($b,'id'),$b['item']??null,$b['revision']??null,$c['actor'],$c['now']),
@@ -160,4 +195,5 @@ return ['store'=>fn(\PDO $db,string $tenant)=>new Store($db,$tenant),
   'reserve'=>fn($c,$b)=>$c['store']->reserve($b,$c['now']),
   'consume'=>fn($c,$b)=>$c['store']->consume(V::field($b,'id'),$c['actor'],$c['now']),
   'release'=>fn($c,$b)=>$c['store']->release(V::field($b,'id'),$c['actor'],$c['now']),
+  'apply-holds'=>fn($c,$b)=>$c['store']->applyHolds($b,$c['actor'],$c['now']),
  ]];

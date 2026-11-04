@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "title": "Online store",
   "solutions": ["ecommerce"],
+  "partialSolutions": {"ecommerce": "Own product list, cart and orders; no gateway checkout, inventory locations or shared stock with the inventory pack."},
   "permission": "orders",
   "public": true,
   "publicLabel": "Shop online",

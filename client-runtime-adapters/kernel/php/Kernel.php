@@ -99,6 +99,22 @@ abstract class ScopedStore {
  protected function get(string $sql,mixed ...$p):?array{$s=$this->db->prepare($sql);$s->execute($p);$r=$s->fetch(\PDO::FETCH_ASSOC);return $r===false?null:$r;}
  protected function all(string $sql,mixed ...$p):array{$s=$this->db->prepare($sql);$s->execute($p);return $s->fetchAll(\PDO::FETCH_ASSOC);}
  protected function run(string $sql,mixed ...$p):int{$s=$this->db->prepare($sql);$s->execute($p);return $s->rowCount();}
+ /** Which modules the client has enabled; tests may set it. In a kit the client's module manifest (Alma\GrowthModules) decides,
+  * so an optional integration follows the selection, not a view that a disabled module left behind. */
+ public static ?\Closure $integrationCheck=null;
+ /** Shared stock-hold ledger between the online store and inventory (same DDL as Node's stockHoldsSchema). */
+ public const STOCK_HOLDS="CREATE TABLE IF NOT EXISTS growth_stock_holds (tenant_id TEXT NOT NULL, source TEXT NOT NULL, reference TEXT NOT NULL, sku TEXT NOT NULL,
+  quantity INTEGER NOT NULL CHECK(quantity>0), state TEXT NOT NULL CHECK(state IN ('held','sold','released')), applied INTEGER NOT NULL DEFAULT 0 CHECK(applied IN (0,1)),
+  created_at TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(tenant_id,source,reference,sku));";
+ /** An optional read of another pack's versioned view: the module must be enabled for this client and its view present. */
+ protected function integration(string $module,string $view):bool{
+  $check=self::$integrationCheck??(class_exists('\Alma\GrowthModules')?fn(string $m)=>\Alma\GrowthModules::enabled($m):null);
+  if($check&&!$check($module))return false;
+  $present=(bool)$this->get("SELECT 1 FROM sqlite_master WHERE type='view' AND name=?",$view);
+  // In a kit an enabled partner that has not created its view yet must not be mistaken for an absent one (fail safely).
+  if(!$present&&$check)V::bad('unavailable',"The $module module is enabled but not set up yet. Open it once, then try again.");
+  return $present;
+ }
  /** Same key + same payload returns the first result; a different payload is a conflict; an erased key stays refused. */
  protected function command(string $scope,mixed $key,mixed $payload,string $now,callable $fn):array{
   $keyHash=V::sha('growth-command-v1:'.$scope.':'.V::requestKey($key));$payloadHash=V::sha(V::json($payload));

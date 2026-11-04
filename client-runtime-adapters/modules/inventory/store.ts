@@ -1,7 +1,7 @@
 /** Inventory: items, locations, an append-only movement ledger, checked balances and expiring reservations.
  * No catalog, POS or payment is required; those connect by item ID when selected. */
 import type {DatabaseSync} from 'node:sqlite';
-import {ScopedStore,appendOnly,bad,text,optionalText,whole,id as validId,iso,actor,stamp,oneOf,newId,type Row} from '../../kernel/node/kernel.ts';
+import {ScopedStore,appendOnly,bad,text,optionalText,whole,id as validId,iso,actor,stamp,oneOf,newId,stockHoldsSchema,type Row} from '../../kernel/node/kernel.ts';
 
 export type MovementKind='receive'|'adjust'|'sell'|'return'|'transfer'|'count';
 const reasons=['damaged','expired','lost','found','correction','other'] as const;
@@ -26,7 +26,13 @@ export class InventoryStore extends ScopedStore {
     tenant_id TEXT NOT NULL, id TEXT NOT NULL, item_id TEXT NOT NULL, location_id TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0),
     state TEXT NOT NULL CHECK(state IN ('active','consumed','released','expired')), reference TEXT, expires_at TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
     PRIMARY KEY(tenant_id,id));
-   CREATE INDEX IF NOT EXISTS inventory_reservation_expiry ON inventory_reservations(tenant_id,state,expires_at);`);
+   CREATE INDEX IF NOT EXISTS inventory_reservation_expiry ON inventory_reservations(tenant_id,state,expires_at);
+   ${stockHoldsSchema}
+   DROP VIEW IF EXISTS growth_inventory_available_v1;
+   CREATE VIEW growth_inventory_available_v1 AS SELECT i.tenant_id, i.sku,
+    coalesce((SELECT sum(b.on_hand-b.reserved) FROM inventory_balances b WHERE b.tenant_id=i.tenant_id AND b.item_id=i.id),0)
+    -coalesce((SELECT sum(h.quantity) FROM growth_stock_holds h WHERE h.tenant_id=i.tenant_id AND h.sku=i.sku AND h.applied=0 AND h.state IN ('held','sold')),0) AS available
+    FROM inventory_items i WHERE i.active=1;`);
   appendOnly(this.db,'inventory_movements');
  }
  saveItem(itemId:string,input:{sku:string;name:string;unit:string;reorderLevel:number;active:boolean},expectedRevision:number,by:string,now:string){
@@ -61,8 +67,17 @@ export class InventoryStore extends ScopedStore {
   const r=this.get('SELECT on_hand,reserved FROM inventory_balances WHERE tenant_id=? AND item_id=? AND location_id=?',this.tenant,itemId,locationId)!;
   return {onHand:Number(r.on_hand),reserved:Number(r.reserved)};
  }
- private move(itemId:string,locationId:string,kind:MovementKind,quantity:number,who:string,at:string,reason?:string,reference?:string){
+ /** Stock held for online-store orders (shared hold ledger) is not available to other sales, counts or reservations. */
+ private guardHolds(itemId:string,delta:number){
+  if(delta>=0)return;
+  const held=Number(this.get("SELECT coalesce(sum(h.quantity),0) q FROM growth_stock_holds h JOIN inventory_items i ON i.tenant_id=h.tenant_id AND i.sku=h.sku WHERE h.tenant_id=? AND i.id=? AND h.applied=0 AND h.state IN ('held','sold')",this.tenant,itemId)!.q);
+  if(!held)return;
+  const free=Number(this.get('SELECT coalesce(sum(on_hand-reserved),0) a FROM inventory_balances WHERE tenant_id=? AND item_id=?',this.tenant,itemId)!.a);
+  if(free+delta<held)bad('insufficient','That stock is held for online orders.');
+ }
+ private move(itemId:string,locationId:string,kind:MovementKind,quantity:number,who:string,at:string,reason?:string,reference?:string,guard=true){
   if(quantity===0)return;
+  if(guard&&kind!=='transfer')this.guardHolds(itemId,quantity);
   const b=this.balance(itemId,locationId);
   if(b.onHand+quantity<b.reserved)bad('insufficient',quantity<0&&b.onHand+quantity>=0?'That stock is reserved.':'Not enough stock on hand.');
   this.run('INSERT INTO inventory_movements(tenant_id,id,item_id,location_id,kind,quantity,reason,reference,at,by_actor) VALUES(?,?,?,?,?,?,?,?,?,?)',this.tenant,newId(),itemId,locationId,kind,quantity,reason??null,reference??null,at,who);
@@ -102,7 +117,7 @@ export class InventoryStore extends ScopedStore {
   const q=whole(input?.quantity,1,1e9,'invalid_reservation','Quantity'),minutes=whole(input.minutes,1,60*24*30,'invalid_reservation','Hold minutes'),at=stamp(now),reference=optionalText(input.reference,120,'invalid_reservation','Reference');
   return this.command('inventory:reserve',input.requestKey,{...input},now,()=>{
    const ref=this.requireRefs(input.itemId,input.locationId);if(!ref.active)bad('invalid_state','The item is inactive.');
-   this.expire(now);const b=this.balance(input.itemId,input.locationId);if(b.onHand-b.reserved<q)bad('insufficient','Not enough stock is available.');
+   this.expire(now);const b=this.balance(input.itemId,input.locationId);if(b.onHand-b.reserved<q)bad('insufficient','Not enough stock is available.');this.guardHolds(input.itemId,-q);
    const rid=newId(),stampIso=new Date(at).toISOString();
    this.run("INSERT INTO inventory_reservations(tenant_id,id,item_id,location_id,quantity,state,reference,expires_at,created_at,updated_at) VALUES(?,?,?,?,?,'active',?,?,?,?)",this.tenant,rid,input.itemId,input.locationId,q,reference??null,new Date(at+minutes*60000).toISOString(),stampIso,stampIso);
    this.run('UPDATE inventory_balances SET reserved=reserved+? WHERE tenant_id=? AND item_id=? AND location_id=?',q,this.tenant,input.itemId,input.locationId);
@@ -146,6 +161,25 @@ export class InventoryStore extends ScopedStore {
  reservations(state='active'){oneOf(state,['active','consumed','released','expired'] as const);return this.all('SELECT * FROM inventory_reservations WHERE tenant_id=? AND state=? ORDER BY expires_at LIMIT 500',this.tenant,state).map(r=>({id:String(r.id),itemId:String(r.item_id),locationId:String(r.location_id),quantity:Number(r.quantity),state:String(r.state),reference:r.reference?String(r.reference):null,expiresAt:String(r.expires_at)}));}
  listItems(){return this.all('SELECT * FROM inventory_items WHERE tenant_id=? ORDER BY sku LIMIT 2000',this.tenant).map(r=>({id:String(r.id),sku:String(r.sku),name:String(r.name),unit:String(r.unit),reorderLevel:Number(r.reorder_level),active:!!Number(r.active),revision:Number(r.revision)}));}
  listLocations(){return this.all('SELECT id,name,revision FROM inventory_locations WHERE tenant_id=? ORDER BY id',this.tenant).map(r=>({id:String(r.id),name:String(r.name),revision:Number(r.revision)}));}
+ /** Records completed online-store orders as sales at one location, each hold exactly once. A hold without a matching item
+  * or without enough stock there stays pending and is reported; nothing is applied partially. */
+ applyHolds(input:{locationId:string;requestKey:string},by:string,now:string){
+  const who=actor(by),at=iso(now);
+  return this.command('inventory:apply-holds',input?.requestKey,{locationId:input?.locationId},now,()=>{
+   if(!this.get('SELECT 1 FROM inventory_locations WHERE tenant_id=? AND id=?',this.tenant,validId(input.locationId)))bad('not_found','Location not found.');
+   const applied:string[]=[],pending:{reference:string;sku:string;problem:string}[]=[];
+   for(const h of this.all("SELECT source,reference,sku,quantity FROM growth_stock_holds WHERE tenant_id=? AND state='sold' AND applied=0 ORDER BY created_at,reference,sku",this.tenant)){
+    const ref=String(h.source)+':'+String(h.reference),item=this.get('SELECT id FROM inventory_items WHERE tenant_id=? AND sku=?',this.tenant,String(h.sku));
+    if(!item){pending.push({reference:ref,sku:String(h.sku),problem:'No inventory item has this SKU.'});continue;}
+    const b=this.balance(String(item.id),input.locationId),q=Number(h.quantity);
+    if(b.onHand-q<b.reserved){pending.push({reference:ref,sku:String(h.sku),problem:'Not enough unreserved stock at this location.'});continue;}
+    this.run('UPDATE growth_stock_holds SET applied=1,updated_at=? WHERE tenant_id=? AND source=? AND reference=? AND sku=?',at,this.tenant,String(h.source),String(h.reference),String(h.sku));
+    this.move(String(item.id),input.locationId,'sell',-q,who,at,undefined,'order:'+ref,false);applied.push(ref+':'+String(h.sku));}
+   return {applied,pending};
+  });
+ }
+ /** Holds from online orders that inventory has not recorded yet: held (open order) or sold (completed, not applied). */
+ holds(){return this.all("SELECT source,reference,sku,quantity,state,created_at FROM growth_stock_holds WHERE tenant_id=? AND applied=0 AND state IN ('held','sold') ORDER BY created_at,reference,sku LIMIT 500",this.tenant).map(r=>({source:String(r.source),reference:String(r.reference),sku:String(r.sku),quantity:Number(r.quantity),state:String(r.state),createdAt:String(r.created_at)}));}
  /** Balances must equal the movement sum and active reservations; any difference is reported, never silently repaired. */
  reconcile(){
   const rows=this.all(`SELECT b.item_id,b.location_id,b.on_hand,b.reserved,

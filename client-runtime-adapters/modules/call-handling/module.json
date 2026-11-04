@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "title": "Phone menu, voicemail and callbacks",
   "solutions": ["voice-receptionist"],
+  "partialSolutions": {"voice-receptionist": "Scripted phone menu (IVR), callbacks and transfer to staff; no AI voice, speech understanding or booking."},
   "permission": "customers",
   "webhook": true,
   "node": "Generated Node source provides a Twilio Voice webhook with signature verification on the exact public URL, a scripted keypad menu (opening hours, forwarding to staff during opening hours with a daily cap, voicemail), an explicit recording disclosure before any recording, missed-forward fallback to voicemail, a call log, a callback queue created once per call, and erasure that reminds to delete Twilio-hosted recordings. Conversational AI voice, call transcription and booking from calls are not included. Twilio number, costs, language voices and real test calls remain provider acceptance work.",

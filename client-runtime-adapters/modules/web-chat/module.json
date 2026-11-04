@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "title": "Web chat from approved answers",
   "solutions": ["web-chat"],
+  "partialSolutions": {"web-chat": "Answers only from owner-approved answers and hands everything else to staff; no AI text generation."},
   "permission": "customers",
   "public": true,
   "publicLabel": "Ask us",

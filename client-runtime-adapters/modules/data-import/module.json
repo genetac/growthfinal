@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "title": "Data import and sync staging",
   "solutions": ["migration", "data-sync"],
+  "partialSolutions": {"data-sync": "One-off CSV staging, review and rollback; no continuous synchronisation with another system."},
   "permission": "settings",
   "node": "Generated Node source provides RFC 4180 CSV parsing, column mapping onto declared contact and product datasets, a dry run with per-row quarantine reasons, in-file duplicate detection, new/changed/unchanged counts, missing-from-source reporting (never deletion), owner commit with a source-wins or fill-empty-only field policy, before-images for every change, rollback of the latest commit, and versioned read-model views for other modules. Live API connectors to external systems and two-way sync are separate integration projects. Actual build and host acceptance remain open.",
   "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/data-import-php. Stored record JSON and the growth_import_*_v1 views are byte-identical across runtimes. Actual PHP host acceptance remains open.",

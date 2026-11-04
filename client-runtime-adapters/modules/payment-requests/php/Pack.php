@@ -23,6 +23,8 @@ final class Store extends ScopedStore {
    CREATE UNIQUE INDEX IF NOT EXISTS payment_provider_ref ON payment_intents(provider,provider_ref) WHERE provider_ref IS NOT NULL;
    CREATE TABLE IF NOT EXISTS payment_records (tenant_id TEXT NOT NULL, id TEXT NOT NULL, intent_id TEXT NOT NULL, kind TEXT NOT NULL, amount_minor INTEGER NOT NULL, method TEXT, provider_event TEXT, evidence TEXT, at TEXT NOT NULL, by_actor TEXT NOT NULL, PRIMARY KEY(tenant_id,id));
    CREATE TABLE IF NOT EXISTS payment_provider_events (provider TEXT NOT NULL, event_id TEXT NOT NULL, tenant_id TEXT NOT NULL, type TEXT NOT NULL, intent_id TEXT, outcome TEXT NOT NULL, received_at TEXT NOT NULL, PRIMARY KEY(provider,event_id));");
+  // Versioned read model for other packs (the online store reconciles orders by reference); they never write here.
+  $this->db->exec('DROP VIEW IF EXISTS growth_payment_status_v1; CREATE VIEW growth_payment_status_v1 AS SELECT tenant_id, id payment_id, reference, currency, amount_minor, paid_minor, refunded_minor, state FROM payment_intents;');
   self::appendOnly($this->db,'payment_records');self::appendOnly($this->db,'payment_provider_events');
  }
  public function create(array $in,string $now):array{

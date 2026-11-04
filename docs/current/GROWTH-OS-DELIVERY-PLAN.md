@@ -154,11 +154,17 @@ Still open:
 - Money totals beyond 2^53−1 minor units are refused.
 - Node webhooks stop reading a body as soon as it passes its limit.
 
+Later on 4 November, P1-7 to P1-11 were also fixed in both runtimes (pairs `catalog-scope-honesty`, `optional-integrations-selection`, `commerce-authorities`):
+- The resolver adds only technical and safety prerequisites; optional partners are suggested.
+- Partial pack slices no longer read as whole services.
+- Optional integrations follow the client's enabled modules and fail safely when a partner is not set up.
+- The operations pack says it covers the module database only.
+- Inventory can be the online store's stock authority through a shared hold ledger, and paid payment requests are applied to orders only on an exact match.
+
 Still open from the audit:
-- P1-7/8: the resolver adds dependencies automatically, and catalog labels overstate readiness.
-- P1-9: optional integrations are switched on when a database view exists.
-- P1-10: the restore wording covers only the module database, not a whole client.
-- P1-11: commerce has no shared stock or payment authority.
+- A whole-client restore proven on a clean host.
+- A gateway checkout for the online store.
+- Recommended partners in the selection UI.
 - P2-14/15: the remaining documentation drift, and PHP, host and provider acceptance.
 
 Everything above was checked against fixtures and scripted provider responses only.

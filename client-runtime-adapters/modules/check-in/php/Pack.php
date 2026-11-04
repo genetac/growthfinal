@@ -16,7 +16,7 @@ final class Store extends ScopedStore {
  private static function valid(?array $r,string $date):bool{return $r&&$r['state']==='active'&&$r['starts_on']<=$date&&$r['ends_on']>=$date&&($r['visits_left']===null||(int)$r['visits_left']>0);}
  /** Membership read model, when the memberships pack is installed in the same client database. */
  private function entitlement(string $email,string $date):array{
-  if(!$this->get("SELECT 1 FROM sqlite_master WHERE type='view' AND name='growth_member_entitlements_v1'"))return ['available'=>false];
+  if(!$this->integration('memberships','growth_member_entitlements_v1'))return ['available'=>false];
   $rows=$this->all('SELECT * FROM growth_member_entitlements_v1 WHERE tenant_id=? AND email=? ORDER BY ends_on DESC',$this->tenant,$email);
   foreach($rows as $r)if(self::valid($r,$date))return ['available'=>true,'row'=>$r];
   return ['available'=>true,'row'=>$rows[0]??null];

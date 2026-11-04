@@ -30,7 +30,14 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
 
 PHP parity is a tested claim, not an assumption: `tests/helpers/php-parity.mjs` and `php-pack-harness.php` run one script of requests, direct store calls, signed webhooks and scripted provider responses against both runtimes and compare normalized answers, stored rows and outbound requests. This is controlled local verification. No real host, provider account, PHP 8.1 or Linux run is behind it. The intake and appointments slices are still standalone and not yet on the pack kernel.
 
-Audit fixes of 4 November (pair `audit-p0-fixes`, both runtimes): complete messaging exports, uncapped caller erasure, staff-only booking of members-only classes until member sign-in exists, no automatic retry of ambiguous SMS outcomes, exact SMS segments, safe-integer money totals and streaming-bounded webhook bodies. `npm run typecheck` is green: `tsconfig.json` maps the kit `@/lib` aliases to the type-only `client-runtime-adapters/standalone/kit-host-contract.ts`. The remaining audit items (resolver auto-dependencies, catalog readiness labels, integration detection by view, module-only restore wording, commerce authorities) are open and listed in the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md).
+Audit fixes of 4 November (pair `audit-p0-fixes`, both runtimes): complete messaging exports, uncapped caller erasure, staff-only booking of members-only classes until member sign-in exists, no automatic retry of ambiguous SMS outcomes, exact SMS segments, safe-integer money totals and streaming-bounded webhook bodies. `npm run typecheck` is green: `tsconfig.json` maps the kit `@/lib` aliases to the type-only `client-runtime-adapters/standalone/kit-host-contract.ts`. The P1 audit items were fixed the same day:
+- `lib/solution-catalog.ts` separates `requires` (added automatically) from `recommends` (suggested only).
+- Packs declare `partialSolutions`, so a slice keeps the service's own delivery type.
+- `ScopedStore.integration(module, view)` makes an optional read follow the client's enabled modules. Kits register their module guard with it.
+- The kernel-owned `growth_stock_holds` ledger connects the online store with inventory when inventory is the stock authority.
+- `growth_payment_status_v1` lets the store reconcile paid payment requests.
+
+What remains is listed in the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md).
 
 ## Layer-by-layer module review (3 November 2026)
 

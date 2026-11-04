@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "title": "Draft review for AI-assisted work",
   "solutions": ["back-office-ai", "campaign-ai"],
+  "partialSolutions": {"back-office-ai": "Human review and approval of drafts only; no AI generation is included.", "campaign-ai": "Human review and approval of campaign drafts only; no AI generation is included."},
   "permission": "content",
   "node": "Generated Node source provides a review workflow for staff-written or AI-assisted drafts (summaries, replies, campaign concepts, posts) with recorded sources, mandatory claim checks, audience-permission checks for campaigns, the spend a draft would commit, owner approval and a recorded hand-off. Generating drafts with the Claude API is not included: it needs @anthropic-ai/sdk in the client kit's locked dependencies and an ai-budgets scope. Nothing is sent or published. Actual build and host acceptance remain open.",
   "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open.",

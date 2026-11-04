@@ -74,6 +74,19 @@ export function appendOnly(db:DatabaseSync,table:string){
   CREATE TRIGGER IF NOT EXISTS ${table}_no_delete BEFORE DELETE ON ${table} BEGIN SELECT RAISE(ABORT,'append_only'); END;`);
 }
 
+/** Shared stock-hold ledger between the online store and inventory (audit P1-11). Neither pack writes the other's tables:
+ * when inventory is the stock authority, the store records a hold per order line here, inventory counts unapplied holds
+ * as unavailable, and inventory turns sold holds into sell movements exactly once (applied=1). */
+export const stockHoldsSchema=`CREATE TABLE IF NOT EXISTS growth_stock_holds (tenant_id TEXT NOT NULL, source TEXT NOT NULL, reference TEXT NOT NULL, sku TEXT NOT NULL,
+  quantity INTEGER NOT NULL CHECK(quantity>0), state TEXT NOT NULL CHECK(state IN ('held','sold','released')), applied INTEGER NOT NULL DEFAULT 0 CHECK(applied IN (0,1)),
+  created_at TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(tenant_id,source,reference,sku));`;
+
+/** Which modules the client has enabled. A generated kit registers its module guard here, so an optional integration
+ * follows the client's selection rather than a database view that a disabled module left behind. Without a kit
+ * (tests, standalone use) only the view decides. */
+let integrationCheck:((module:string)=>boolean)|null=null;
+export function setIntegrationCheck(check:((module:string)=>boolean)|null){integrationCheck=check;}
+
 /** Base for module stores: one business scope, nested-safe BEGIN IMMEDIATE transactions and shared kernel tables. */
 export class ScopedStore {
  protected db:DatabaseSync;
@@ -95,6 +108,14 @@ export class ScopedStore {
  protected get<T=Row>(sql:string,...params:unknown[]):T|undefined{return this.db.prepare(sql).get(...(params as never[])) as T|undefined;}
  protected all<T=Row>(sql:string,...params:unknown[]):T[]{return this.db.prepare(sql).all(...(params as never[])) as T[];}
  protected run(sql:string,...params:unknown[]){return this.db.prepare(sql).run(...(params as never[]));}
+ /** An optional read of another pack's versioned view: the module must be enabled for this client and its view present. */
+ protected integration(module:string,view:string):boolean{
+  if(integrationCheck&&!integrationCheck(module))return false;
+  const present=!!this.get("SELECT 1 FROM sqlite_master WHERE type='view' AND name=?",view);
+  // In a kit an enabled partner that has not created its view yet must not be mistaken for an absent one (fail safely).
+  if(!present&&integrationCheck)bad('unavailable',`The ${module} module is enabled but not set up yet. Open it once, then try again.`);
+  return present;
+ }
  /** Same key + same payload returns the first result; same key + different payload is a conflict; an erased key stays refused. */
  protected command<T>(scope:string,key:string,payload:unknown,now:string,fn:()=>T):T & {replayed?:boolean} {
   const keyHash=sha('growth-command-v1:'+scope+':'+requestKey(key)),payloadHash=sha(JSON.stringify(payload));

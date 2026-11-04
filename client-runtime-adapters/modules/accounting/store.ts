@@ -95,7 +95,7 @@ export class AccountingStore extends ScopedStore {
  /** Post issued invoices, credit notes and payments from the invoicing view, each once by its source reference. */
  importInvoicing(from:string,to:string,by:string,now:string){
   if(!isDate(from)||!isDate(to)||to<from)bad('invalid_request','Choose a date range.');
-  if(!this.get("SELECT 1 FROM sqlite_master WHERE type='view' AND name='growth_invoicing_journal_v1'"))bad('unavailable','The invoicing module is not installed.');
+  if(!this.integration('invoicing','growth_invoicing_journal_v1'))bad('unavailable','The invoicing module is not installed.');
   const mr=this.get('SELECT mapping_json FROM ledger_mapping WHERE tenant_id=?',this.tenant);if(!mr)bad('invalid_state','Save the account mapping first.');const m=JSON.parse(String(mr!.mapping_json)) as ImportMapping;
   const rows=this.all('SELECT * FROM growth_invoicing_journal_v1 WHERE tenant_id=? AND on_date>=? AND on_date<=? ORDER BY on_date,source_ref',this.tenant,from,to);
   let posted=0,skipped=0,locked:string[]=[];

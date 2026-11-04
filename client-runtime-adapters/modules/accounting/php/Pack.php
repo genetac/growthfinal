@@ -95,7 +95,7 @@ final class Store extends ScopedStore {
  /** Post issued invoices, credit notes and payments from the invoicing view, each once by its source reference. */
  public function importInvoicing(string $from,string $to,string $by,string $now):array{
   if(!V::isDate($from)||!V::isDate($to)||$to<$from)V::bad('invalid_request','Choose a date range.');
-  if(!$this->get("SELECT 1 FROM sqlite_master WHERE type='view' AND name='growth_invoicing_journal_v1'"))V::bad('unavailable','The invoicing module is not installed.');
+  if(!$this->integration('invoicing','growth_invoicing_journal_v1'))V::bad('unavailable','The invoicing module is not installed.');
   $mr=$this->get('SELECT mapping_json FROM ledger_mapping WHERE tenant_id=?',$this->tenant);if(!$mr)V::bad('invalid_state','Save the account mapping first.');$m=json_decode($mr['mapping_json'],true);
   $posted=0;$skipped=0;$locked=[];
   foreach($this->all('SELECT * FROM growth_invoicing_journal_v1 WHERE tenant_id=? AND on_date>=? AND on_date<=? ORDER BY on_date,source_ref',$this->tenant,$from,$to) as $r){

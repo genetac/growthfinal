@@ -6,6 +6,7 @@
 // or {webhook:'POST'|'GET', raw?|event?, sign?:{scheme:'stripe'|'hmac',secret,header?,ageMs?}, headers?, query?, nowMs?} for a provider
 // callback through the pack's webhook handler (an event object is resolved and serialized, then signed, in each runtime);
 // a string "$N.path" anywhere in query/body is taken from step N's response body.
+// opts.enabled lists the modules the simulated client has enabled, for optional integrations between packs (both runtimes).
 // opts.transport scripts provider responses ({status,json} | {fail:true} | {timeout:true}) for both runtimes; the calls each
 // runtime made are appended as a final {transportCalls} entry. opts.setTransport installs the Node fake; opts.env is the
 // environment both runtimes see (process.env for Node commands and webhooks, the PHP process environment).
@@ -15,6 +16,7 @@ import {fileURLToPath} from 'node:url';
 import {createHmac} from 'node:crypto';
 import {adminHandlers,publicHandlers,moduleFailure} from '../../client-runtime-adapters/kernel/node/http.ts';
 import {moduleContract} from '../../client-runtime-adapters/kernel/contract.mjs';
+import {setIntegrationCheck} from '../../client-runtime-adapters/kernel/node/kernel.ts';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const at=(i,s)=>s.now??new Date(Date.parse('2026-11-03T10:00:00.000Z')+i*60_000).toISOString();
@@ -30,6 +32,7 @@ export async function runNode(id,steps,sql=[],opts={}){
   if(!r)throw Error('No scripted provider response left.');if(r.timeout)throw Object.assign(new Error('The operation timed out.'),{name:'TimeoutError'});if(r.fail)throw Error('Network failure.');
   return {ok:r.status>=200&&r.status<300,status:r.status,json:async()=>{if(r.json===undefined)throw Error('No JSON body.');return r.json;}};});
  const saved={};for(const [k,v] of Object.entries(opts.env??{})){saved[k]=process.env[k];process.env[k]=v;}
+ if(opts.enabled)setIntegrationCheck(m=>opts.enabled.includes(m));
  const db=new DatabaseSync(':memory:'),stores=new Map(),store=t=>{if(!stores.has(t)){const s=opts.create?opts.create(db,t):new Store(db,t);s.migrate();stores.set(t,s);}return stores.get(t);};
  const out=[];
  try{
@@ -52,12 +55,12 @@ export async function runNode(id,steps,sql=[],opts={}){
   }
   for(const q of sql){try{out.push({sql:db.prepare(q).all().map(r=>({...r}))});}catch(e){out.push({sqlError:e.message});}}
   if(opts.transport)out.push({transportCalls:calls});
- }finally{db.close();for(const [k,v] of Object.entries(saved)){if(v===undefined)delete process.env[k];else process.env[k]=v;}}
+ }finally{db.close();setIntegrationCheck(null);for(const [k,v] of Object.entries(saved)){if(v===undefined)delete process.env[k];else process.env[k]=v;}}
  return out;
 }
 export async function runPhp(id,steps,sql=[],opts={}){
  const {api,mod}=await load(id);
- const input=JSON.stringify({module:id,contract:moduleContract(api,mod),steps:steps.map((s,i)=>({...s,now:at(i,s)})),sql,...(opts.transport?{transport:opts.transport}:{})});
+ const input=JSON.stringify({module:id,contract:moduleContract(api,mod),steps:steps.map((s,i)=>({...s,now:at(i,s)})),sql,...(opts.transport?{transport:opts.transport}:{}),...(opts.enabled?{enabled:opts.enabled}:{})});
  const r=spawnSync('php',['-d','display_errors=stderr',root+'tests/helpers/php-pack-harness.php'],{input,encoding:'utf8',timeout:120_000,env:{...process.env,...(opts.env??{})}});
  if(r.error)throw r.error;if(r.status!==0)throw Error('PHP harness failed: '+r.stderr+r.stdout);
  // PDO prefixes SQLite errors with SQLSTATE text; the trigger or constraint message itself is what both runtimes share.

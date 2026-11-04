@@ -597,8 +597,8 @@
           "path": "tests/pairs/module-pack-framework/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/module-pack-framework-20261104135947338.json",
-      "reopened": "2026-11-04: all 38 packs now have PHP twins; the PHP refusal is exercised by marking one pack as not PHP-ready"
+      "receipt": "tests/completed/module-pack-framework-20261104145839985.json",
+      "reopened": "2026-11-04: all 38 packs now have PHP twins; the PHP refusal is exercised by marking one pack as not PHP-ready | 2026-11-04: audit P1-8 — a pack that covers a solution only partly (module.json partialSolutions) no longer turns it into client-kit delivery"
     },
     {
       "id": "inventory-node",
@@ -1419,6 +1419,55 @@
         }
       ],
       "receipt": "tests/completed/audit-p0-fixes-20261104143510129.json"
+    },
+    {
+      "id": "optional-integrations-selection",
+      "purpose": "Audit P1-9: optional integrations between packs (memberships for check-in and classes, invoicing for accounting) follow the client's enabled modules in Node and PHP kits, not a leftover database view",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/optional-integrations-selection/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/optional-integrations-selection/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/optional-integrations-selection-20261104151112740.json",
+      "reopened": "2026-11-04: an enabled partner whose view does not exist yet is refused as not set up (fail safely) instead of being read as absent"
+    },
+    {
+      "id": "catalog-scope-honesty",
+      "purpose": "Audit P1-7/8: the solution resolver adds only technical and safety prerequisites, suggests optional partners without adding them, and records partial module slices (operations, draft-review, call-handling, web-chat, data-import, online-store) without presenting them as the whole service",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/catalog-scope-honesty/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/catalog-scope-honesty/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/catalog-scope-honesty-20261104145847656.json"
+    },
+    {
+      "id": "commerce-authorities",
+      "purpose": "Audit P1-11: inventory can be the online store's stock authority through the shared growth_stock_holds ledger (holds, oversell protection, release on cancel, one sale per completed order, unknown SKUs reported), and paid payment requests are applied to orders only on an exact single match, in Node and PHP",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/commerce-authorities/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/commerce-authorities/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/commerce-authorities-20261104151009633.json"
     }
   ]
 }

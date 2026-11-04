@@ -22,12 +22,15 @@ function rewrite(source,local={}){
 const phpKernelFiles={...Object.fromEntries(['Kernel.php','Queue.php','Api.php','Route.php','Budget.php','Time.php','Signatures.php'].filter(n=>existsSync(join(kernel,'php',n))).map(n=>['almachaab-app/src/Growth/'+n,readFileSync(join(kernel,'php',n),'utf8')])),
  'almachaab-app/src/Api/GrowthModulesApi.php':readFileSync(join(kernel,'php','GrowthModulesApi.php'),'utf8'),
  'public_html/growth-console.html':readFileSync(join(kernel,'console.html'),'utf8'),'public_html/growth-document.html':readFileSync(join(kernel,'document.html'),'utf8')};
-const kernelFiles=Object.fromEntries(Object.entries(kernelTargets).map(([from,to])=>{const raw=readFileSync(join(kernel,from),'utf8');return [to,from.endsWith('.ts')?rewrite(raw):raw];}));
+// In a kit the kernel follows the client's module selection for optional integrations (see setIntegrationCheck).
+const kitIntegration="\n// Generated: optional integrations follow this client's enabled modules.\nimport {clientModuleEnabled} from '@/lib/growth-modules';\nsetIntegrationCheck(clientModuleEnabled);\n";
+const kernelFiles=Object.fromEntries(Object.entries(kernelTargets).map(([from,to])=>{const raw=readFileSync(join(kernel,from),'utf8');return [to,from.endsWith('.ts')?rewrite(raw)+(from==='node/kernel.ts'?kitIntegration:''):raw];}));
 const required=['id','version','title','solutions','permission','node','php','story','adminLabel','acceptance','dataClasses'];
 const packs={},meta=[];
 for(const id of readdirSync(modules).filter(n=>existsSync(join(modules,n,'module.json'))).sort()){
  const dir=join(modules,id),m=JSON.parse(readFileSync(join(dir,'module.json'),'utf8'));
  for(const k of required)if(m[k]===undefined)throw Error(`${id}/module.json is missing ${k}`);
+ if(m.partialSolutions!==undefined&&(typeof m.partialSolutions!=='object'||Array.isArray(m.partialSolutions)||Object.entries(m.partialSolutions).some(([k,v])=>!m.solutions.includes(k)||typeof v!=='string'||!v.trim())))throw Error(`${id}/module.json partialSolutions must describe listed solutions`);
  if(m.id!==id||!/^[a-z][a-z0-9-]{1,40}$/.test(id))throw Error('Pack ID must match its folder: '+id);
  const local={'store.ts':`./growth-${id}-store`,'api.ts':`./growth-${id}-api`};
  const files={[`src/lib/growth-${id}-store.ts`]:rewrite(readFileSync(join(dir,'store.ts'),'utf8'),local),[`src/lib/growth-${id}-api.ts`]:rewrite(readFileSync(join(dir,'api.ts'),'utf8'),local)};
@@ -46,7 +49,7 @@ for(const id of readdirSync(modules).filter(n=>existsSync(join(modules,n,'module
  }
  const sha=digest(JSON.stringify(Object.fromEntries(Object.entries({...files,...phpFiles}).map(([p,s])=>[p,digest(s)]))));
  packs[id]={version:m.version,sha256:sha,files,phpFiles};
- meta.push({id,version:m.version,title:m.title,solutions:m.solutions,permission:m.permission,node:m.node,php:m.php,story:m.story,adminLabel:m.adminLabel,publicLabel:m.public?m.publicLabel:null,public:!!m.public,acceptance:m.acceptance,dataClasses:m.dataClasses,optional:m.optional??[],webhook:!!m.webhook,webhookGet:!!m.webhookGet,phpReady:Object.keys(phpFiles).length>0,sha256:sha});
+ meta.push({id,version:m.version,title:m.title,solutions:m.solutions,partialSolutions:m.partialSolutions??{},permission:m.permission,node:m.node,php:m.php,story:m.story,adminLabel:m.adminLabel,publicLabel:m.public?m.publicLabel:null,public:!!m.public,acceptance:m.acceptance,dataClasses:m.dataClasses,optional:m.optional??[],webhook:!!m.webhook,webhookGet:!!m.webhookGet,phpReady:Object.keys(phpFiles).length>0,sha256:sha});
 }
 const kernelSha=digest(JSON.stringify(Object.fromEntries(Object.entries(kernelFiles).map(([p,s])=>[p,digest(s)]))));
 const phpKernelSha=digest(JSON.stringify(Object.fromEntries(Object.entries(phpKernelFiles).map(([p,s])=>[p,digest(s)]))));

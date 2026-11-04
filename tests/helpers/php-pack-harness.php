@@ -19,6 +19,7 @@ if(isset($in->transport)){$script=$arr($in->transport);Transport::$fake=function
  $r=array_shift($script);if(!$r)throw new \RuntimeException('No scripted provider response left.');if(!empty($r['timeout']))throw new TransportError('The operation timed out.',true);if(!empty($r['fail']))throw new TransportError('Network failure.');
  return ['ok'=>$r['status']>=200&&$r['status']<300,'status'=>$r['status'],'json'=>$r['json']??null,'hasJson'=>array_key_exists('json',$r)];};}
 $env=getenv();
+if(isset($in->enabled)){$enabled=$arr($in->enabled);ScopedStore::$integrationCheck=fn(string $m)=>in_array($m,$enabled,true);}
 /** "$N.path" strings refer to step N's response body; objects stay objects so {} survives the round trip. */
 $resolve=function(mixed $v)use(&$out,&$resolve):mixed{
  if(is_array($v))return array_map($resolve,$v);
