@@ -38,7 +38,7 @@ export class AutomationsStore extends QueueStore {
  private hosts():string[]{const r=this.get('SELECT hosts_json FROM auto_settings WHERE tenant_id=?',this.tenant);return r?JSON.parse(String(r.hosts_json)):[];}
  private validate(input:unknown){
   const r=onlyKeys(plain(input,'invalid_rule'),['name','trigger','conditions','actions','maxPerHour'],'invalid_rule'),t=plain(r.trigger,'invalid_rule');
-  let trigger:Trigger;
+  let trigger!:Trigger;
   if(t.type==='schedule'){if(!Array.isArray(t.weekdays)||!t.weekdays.length||t.weekdays.some(d=>!days.includes(d))||clockMinutes(t.time)<0)bad('invalid_rule','A schedule needs weekdays and a time.');trigger={type:'schedule',weekdays:t.weekdays as string[],time:String(t.time),zone:validZone(t.zone)};}
   else if(t.type==='webhook')trigger={type:'webhook'};else bad('invalid_rule','Choose a schedule or webhook trigger.');
   const conditions=(Array.isArray(r.conditions)?r.conditions:[]).slice(0,10).map(c=>{const x=plain(c,'invalid_rule');if(typeof x.path!=='string'||!/^[a-zA-Z0-9_.]{1,100}$/.test(x.path))bad('invalid_rule','A condition path is invalid.');return {path:x.path,op:oneOf(x.op,['equals','contains','exists','gt','lt'] as const,'invalid_rule','Operator'),...(x.value!==undefined?{value:typeof x.value==='number'?x.value:text(x.value,200,'invalid_rule','Value')}:{})} as Condition;});

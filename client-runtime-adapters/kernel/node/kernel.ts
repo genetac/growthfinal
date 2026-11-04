@@ -45,15 +45,17 @@ export function lines(v:unknown,max=200):LineInput[]{
  return (v as unknown[]).map(x=>{const l=onlyKeys(plain(x,'invalid_lines'),['description','quantity','unitMinor','taxBasisPoints'],'invalid_lines');return {description:text(l.description,300,'invalid_lines','A line description'),quantity:whole(l.quantity,1,1_000_000,'invalid_lines','A quantity'),unitMinor:minor(l.unitMinor,'A unit price'),taxBasisPoints:whole(l.taxBasisPoints,0,10000,'invalid_lines','A tax rate')};});
 }
 /** Per-line rounding of tax; totals are reproducible from the stored lines. */
+/** Every line amount and every running total must stay a safe integer, so no minor unit is ever lost to floating point. */
+const safe=(...values:number[])=>{for(const v of values)if(!Number.isSafeInteger(v))bad('invalid_amount','The total is too large.');};
 export function totals(items:LineInput[]){
- let net=0,tax=0;const out=items.map(l=>{const lineNet=l.quantity*l.unitMinor,lineTax=share(lineNet,l.taxBasisPoints);if(!Number.isSafeInteger(lineNet+lineTax))bad('invalid_amount','The total is too large.');net+=lineNet;tax+=lineTax;return {...l,netMinor:lineNet,taxMinor:lineTax,totalMinor:lineNet+lineTax};});
+ let net=0,tax=0;const out=items.map(l=>{const lineNet=l.quantity*l.unitMinor;safe(lineNet);const lineTax=share(lineNet,l.taxBasisPoints);safe(lineTax,lineNet+lineTax);net+=lineNet;tax+=lineTax;safe(net,tax,net+tax);return {...l,netMinor:lineNet,taxMinor:lineTax,totalMinor:lineNet+lineTax};});
  return {lines:out,netMinor:net,taxMinor:tax,totalMinor:net+tax};
 }
 
 /** Consumer prices that already include tax: the customer pays exactly the shown price; the included tax is derived per line. */
 export function inclusiveTotals(items:LineInput[]){
  let gross=0,tax=0;const out=items.map(l=>{const lineGross=l.quantity*l.unitMinor;if(!Number.isSafeInteger(lineGross))bad('invalid_amount','The total is too large.');
-  const n=BigInt(lineGross)*10000n,d=BigInt(10000+l.taxBasisPoints),q=n/d,net=Number((n%d)*2n>=d?q+1n:q),lineTax=lineGross-net;gross+=lineGross;tax+=lineTax;return {...l,netMinor:net,taxMinor:lineTax,totalMinor:lineGross};});
+  const n=BigInt(lineGross)*10000n,d=BigInt(10000+l.taxBasisPoints),q=n/d,net=Number((n%d)*2n>=d?q+1n:q),lineTax=lineGross-net;gross+=lineGross;tax+=lineTax;safe(gross,tax,gross-tax);return {...l,netMinor:net,taxMinor:lineTax,totalMinor:lineGross};});
  return {lines:out,netMinor:gross-tax,taxMinor:tax,totalMinor:gross,taxIncluded:true};
 }
 

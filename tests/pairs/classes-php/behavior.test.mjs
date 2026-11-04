@@ -25,8 +25,8 @@ test('PHP classes schedule in local time, fill to capacity, waitlist and promote
   {as:'staff',query:{query:'timetable',from:'2026-11-05',days:'1'}},
   {public:true,body:{action:'book',sessionId:'$19.sessions.0.id',name:'Mia',email:'mia@example.test',key:k(6)}},
   {exec:members},
-  {public:true,body:{action:'book',sessionId:'$19.sessions.0.id',name:'Mia',email:'mia@example.test',key:k(7)}},
-  {public:true,body:{action:'book',sessionId:'$19.sessions.0.id',name:'Nik',email:'nik@example.test',key:k(8)}},
+  {as:'staff',body:{action:'book',sessionId:'$19.sessions.0.id',name:'Mia',email:'mia@example.test',key:k(7)}},
+  {as:'staff',body:{action:'book',sessionId:'$19.sessions.0.id',name:'Nik',email:'nik@example.test',key:k(8)}},
   {as:'owner',body:{action:'cancel-session',sessionId:'$5.sessions.1.id',revision:1}},
   {as:'owner',query:{query:'export',email:'bo@example.test'}},
   {as:'owner',body:{action:'erase-person',email:'bo@example.test'}},
@@ -38,6 +38,7 @@ test('PHP classes schedule in local time, fill to capacity, waitlist and promote
  assert.equal(node[5].body.sessions[0].local.time,'07:30');assert.equal(node[7].body.replayed,true);
  assert.deepEqual([node[8].body.state,node[9].body.state,node[9].body.position,node[10].body.position],['booked','waitlisted',1,2]);assert.equal(node[11].body.code,'conflict');
  assert.equal(node[13].body.promoted.length,1,'one freed place promotes exactly one person');assert.equal(node[15].body.promoted.length,1);assert.equal(node[16].body.code,'invalid_state');
- assert.equal(node[20].body.code,'unavailable','members-only needs the memberships module');assert.equal(node[22].body.state,'booked');assert.equal(node[23].body.code,'not_entitled');
+ // Revision 2026-11-04 (audit P0-3): members-only sessions are booked by staff after an identity check; public booking is refused.
+ assert.equal(node[20].body.code,'unavailable','no public members-only booking on a typed email');assert.equal(node[22].body.state,'booked');assert.equal(node[23].body.code,'not_entitled');
  assert.equal(JSON.stringify(node[steps.length+1]),JSON.stringify(php[steps.length+1]),'class type JSON is byte-identical');
 });

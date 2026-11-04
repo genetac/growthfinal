@@ -145,4 +145,20 @@ Still open:
 - The PHP member-page export is stale.
 - PHP 8.1 and Linux runs, real generated-app builds, real hosts (Wave 3) and live provider tests have not been done.
 
+**Audit fixes (4 November, after the external audit of `51de890`):** the five P0 findings, the red typecheck (P1-6), the webhook body bound (P1-12) and money precision (P2-13) are fixed in both runtimes and covered by the `audit-p0-fixes` pair:
+- Messaging access requests export every record for the phone number, with no list cap.
+- Caller erasure reaches every callback, not only the first 500.
+- A members-only class is no longer booked on a typed member email. Until member sign-in exists, only staff book it, after checking the person.
+- An ambiguous SMS provider answer (any non-2xx other than 429, or an interrupted send) becomes `uncertain` and is never retried automatically.
+- SMS segments count GSM extension characters as two septets and UCS-2 in UTF-16 units.
+- Money totals beyond 2^53−1 minor units are refused.
+- Node webhooks stop reading a body as soon as it passes its limit.
+
+Still open from the audit:
+- P1-7/8: the resolver adds dependencies automatically, and catalog labels overstate readiness.
+- P1-9: optional integrations are switched on when a database view exists.
+- P1-10: the restore wording covers only the module database, not a whole client.
+- P1-11: commerce has no shared stock or payment authority.
+- P2-14/15: the remaining documentation drift, and PHP, host and provider acceptance.
+
 Everything above was checked against fixtures and scripted provider responses only.

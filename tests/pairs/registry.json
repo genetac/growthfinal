@@ -714,7 +714,7 @@
     },
     {
       "id": "classes-node",
-      "purpose": "Classes: weekly sessions in local time without duplicates, database-enforced capacity, ordered waitlist promoting exactly one person per freed place, idempotent public booking and cancel by private key, capacity changes that never remove bookings, members-only via the memberships view, and a multi-process race for the last place.",
+      "purpose": "Classes: weekly sessions in local time without duplicates, database-enforced capacity, ordered waitlist promoting exactly one person per freed place, idempotent public booking and cancel by private key, capacity changes that never remove bookings, members-only booked by staff with the memberships view checked, and a multi-process race for the last place.",
       "status": "completed",
       "tests": [
         {
@@ -726,7 +726,8 @@
           "path": "tests/pairs/classes-node/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/classes-node-20261103203754943.json"
+      "receipt": "tests/completed/classes-node-20261104143530487.json",
+      "reopened": "2026-11-04: audit P0-3 — members-only sessions are booked by staff after an identity check; a typed email no longer unlocks public booking"
     },
     {
       "id": "staff-planning-node",
@@ -1287,7 +1288,8 @@
           "path": "tests/pairs/classes-php/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/classes-php-20261104102757819.json"
+      "receipt": "tests/completed/classes-php-20261104143541468.json",
+      "reopened": "2026-11-04: audit P0-3 — members-only sessions are booked by staff after an identity check; a typed email no longer unlocks public booking"
     },
     {
       "id": "invoicing-php",
@@ -1351,7 +1353,8 @@
           "path": "tests/pairs/messaging-php/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/messaging-php-20261104134149646.json"
+      "receipt": "tests/completed/messaging-php-20261104143519346.json",
+      "reopened": "2026-11-04: audit P0-4 — an ambiguous provider 5xx is now uncertain and never retried automatically"
     },
     {
       "id": "call-handling-php",
@@ -1400,6 +1403,22 @@
         }
       ],
       "receipt": "tests/completed/php-kit-webhooks-20261104135930970.json"
+    },
+    {
+      "id": "audit-p0-fixes",
+      "purpose": "Audit of 4 November 2026: complete messaging export, caller erasure beyond 500 rows, members-only classes not booked on a typed email, ambiguous SMS outcomes never retried, exact SMS segments, safe-integer money totals and streaming-bounded webhook bodies, in Node and PHP",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/audit-p0-fixes/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/audit-p0-fixes/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/audit-p0-fixes-20261104143510129.json"
     }
   ]
 }

@@ -61,14 +61,16 @@ final class Store extends ScopedStore {
   return (bool)$this->get("SELECT 1 FROM growth_member_entitlements_v1 WHERE tenant_id=? AND email=? AND state='active' AND starts_on<=? AND ends_on>=? AND (visits_left IS NULL OR visits_left>0)",$this->tenant,$email,$date,$date);
  }
  /** Book a place, or join the waitlist when full. The caller's key is the private manage link; only its hash is stored. */
- public function book(mixed $input,string $now):array{
+ /** $verifiedBy: the staff member who checked identity. A members-only session is never booked on a typed email alone. */
+ public function book(mixed $input,string $now,?string $verifiedBy=null):array{
   $v=V::onlyKeys(V::plain($input,'invalid_booking'),['sessionId','name','email','key'],'invalid_booking');$key=V::requestKey($v['key']??null);$name=V::text($v['name']??null,120,'invalid_booking','Name');$email=mb_strtolower(V::text($v['email']??null,254,'invalid_booking','Email'));
   if(!V::isEmail($email))V::bad('invalid_booking','The email is invalid.');$at=V::iso($now);
-  return $this->tx(function()use($v,$key,$name,$email,$at,$now){
+  return $this->tx(function()use($v,$key,$name,$email,$at,$now,$verifiedBy){
    $prior=$this->get('SELECT id,state,position FROM class_enrolments WHERE tenant_id=? AND link_hash=?',$this->tenant,self::linkHash($key));if($prior)return ['id'=>$prior['id'],'state'=>$prior['state'],'position'=>$prior['position']===null?null:(int)$prior['position'],'replayed'=>true];
    $s=$this->settings();if(!$s['published'])V::bad('unavailable','Bookings are not open.');
    $r=$this->session(V::field($v,'sessionId'));if($r['state']!=='scheduled'||(int)$r['start_ms']<=V::stamp($now))V::bad('unavailable','This session cannot be booked.');
    $t=$this->type($r['type_id']);
+   if($t['membersOnly']&&!$verifiedBy)V::bad('unavailable','Members-only classes are booked by the team after checking your membership, until member sign-in is available.');
    if($t['membersOnly']){$ok=$this->memberValid($email,Time::localParts($s['zone'],(int)$r['start_ms'])['date']);if($ok===false)V::bad('not_entitled','This class is for members with a valid membership on that day.');if($ok===null)V::bad('unavailable','Members-only classes need the memberships module.');}
    if($this->get("SELECT 1 FROM class_enrolments WHERE tenant_id=? AND session_id=? AND email=? AND state IN ('booked','waitlisted')",$this->tenant,$r['id'],$email))V::bad('conflict','You already have a place or waitlist spot for this session.');
    $c=$this->counts($r['id']);$full=$c['booked']>=(int)$r['capacity'];$id=V::newId();
@@ -133,7 +135,7 @@ return ['store'=>fn(\PDO $db,string $tenant)=>new Store($db,$tenant),
   'schedule'=>function($c,$b){unset($b['action']);return $c['store']->schedule($b,$c['now']);},
   'set-capacity'=>fn($c,$b)=>$c['store']->setCapacity(V::field($b,'sessionId'),$b['capacity']??null,$b['revision']??null,$c['now']),
   'cancel-session'=>fn($c,$b)=>$c['store']->cancelSession(V::field($b,'sessionId'),$b['revision']??null,$c['now']),
-  'book'=>function($c,$b){unset($b['action']);return $c['store']->book($b,$c['now']);},
+  'book'=>function($c,$b){unset($b['action']);return $c['store']->book($b,$c['now'],$c['actor']);},
   'cancel'=>fn($c,$b)=>$c['store']->staffCancel(V::field($b,'id'),$c['actor'],$c['now']),
   'mark'=>fn($c,$b)=>$c['store']->mark(V::field($b,'id'),$b['state']??null,$c['actor'],$c['now']),
   'erase-person'=>fn($c,$b)=>$c['store']->eraseFor(V::field($b,'email'),$c['now']),

@@ -31,7 +31,7 @@ export class ClassesStore extends ScopedStore {
  saveType(typeId:string,input:unknown,expectedRevision:number){
   validId(typeId);const t=onlyKeys(plain(input,'invalid_class'),['title','durationMin','capacity','instructor','membersOnly','notice'],'invalid_class');
   if(typeof t.membersOnly!=='boolean')bad('invalid_class','Members-only must be true or false.');
-  const type:ClassType={title:text(t.title,120,'invalid_class','Title'),durationMin:whole(t.durationMin,5,600,'invalid_class','Duration'),capacity:whole(t.capacity,1,1000,'invalid_class','Capacity'),instructor:optionalText(t.instructor,120,'invalid_class'),membersOnly:t.membersOnly,notice:text(t.notice,2000,'invalid_class','A privacy notice')};
+  const type:ClassType={title:text(t.title,120,'invalid_class','Title'),durationMin:whole(t.durationMin,5,600,'invalid_class','Duration'),capacity:whole(t.capacity,1,1000,'invalid_class','Capacity'),instructor:optionalText(t.instructor,120,'invalid_class'),membersOnly:t.membersOnly as boolean,notice:text(t.notice,2000,'invalid_class','A privacy notice')};
   return this.tx(()=>{const old=this.get('SELECT revision FROM class_types WHERE tenant_id=? AND id=?',this.tenant,typeId);if((old?Number(old.revision):0)!==expectedRevision)bad('stale_revision','The class type changed; reload it.');
    if(old)this.run('UPDATE class_types SET type_json=?,revision=revision+1 WHERE tenant_id=? AND id=?',JSON.stringify(type),this.tenant,typeId);else this.run('INSERT INTO class_types(tenant_id,id,type_json,revision) VALUES(?,?,?,1)',this.tenant,typeId,JSON.stringify(type));return {id:typeId,revision:expectedRevision+1};});
  }
@@ -60,7 +60,9 @@ export class ClassesStore extends ScopedStore {
   return !!this.get("SELECT 1 FROM growth_member_entitlements_v1 WHERE tenant_id=? AND email=? AND state='active' AND starts_on<=? AND ends_on>=? AND (visits_left IS NULL OR visits_left>0)",this.tenant,email,date,date);
  }
  /** Book a place, or join the waitlist when full. The caller's key is the private manage link; only its hash is stored. */
- book(input:{sessionId:string;name:string;email:string;key:string},now:string){
+ /** verifiedBy: the staff member who checked the person's identity. A members-only session is never booked on a typed email alone:
+  * until member sign-in is connected, public booking of such a session is refused and staff book it after checking identity. */
+ book(input:{sessionId:string;name:string;email:string;key:string},now:string,verifiedBy?:string){
   const v=onlyKeys(plain(input,'invalid_booking'),['sessionId','name','email','key'],'invalid_booking'),key=requestKey(v.key),name=text(v.name,120,'invalid_booking','Name'),email=text(v.email,254,'invalid_booking','Email').toLowerCase();
   if(!isEmail(email))bad('invalid_booking','The email is invalid.');const at=iso(now);
   return this.tx(()=>{
@@ -68,6 +70,7 @@ export class ClassesStore extends ScopedStore {
    const s=this.settings();if(!s.published)bad('unavailable','Bookings are not open.');
    const r=this.session(String(v.sessionId));if(r.state!=='scheduled'||Number(r.start_ms)<=stamp(now))bad('unavailable','This session cannot be booked.');
    const t=this.type(String(r.type_id));
+   if(t.membersOnly&&!verifiedBy)bad('unavailable','Members-only classes are booked by the team after checking your membership, until member sign-in is available.');
    if(t.membersOnly){const ok=this.memberValid(email,localParts(s.zone,Number(r.start_ms)).date);if(ok===false)bad('not_entitled','This class is for members with a valid membership on that day.');if(ok===null)bad('unavailable','Members-only classes need the memberships module.');}
    if(this.get("SELECT 1 FROM class_enrolments WHERE tenant_id=? AND session_id=? AND email=? AND state IN ('booked','waitlisted')",this.tenant,String(r.id),email))bad('conflict','You already have a place or waitlist spot for this session.');
    const c=this.counts(String(r.id)),full=c.booked>=Number(r.capacity),id=newId();

@@ -8,8 +8,15 @@ use Alma\Growth\{Money,ScopedStore,Signatures,Transport,TransportError,V};
  * and the owner activates the channel; an unknown outcome is uncertain and never retried automatically. */
 const STOP=['stop','stopall','unsubscribe','cancel','end','quit','atsisakyti'];const START=['start','unstop'];
 function e164(mixed $v):string{$s=(string)preg_replace('/[\s()-]/u','',V::str($v??''));if(preg_match('/^\+[1-9]\d{6,14}$/',$s)!==1)V::bad('invalid_recipient','Use an international phone number like +37060000000.');return $s;}
-/** SMS segments: GSM-7 160/153, otherwise UCS-2 70/67. */
-function segments(string $body):int{$gsm=preg_match('/^[A-Za-z0-9 \r\n@£$¥èéùìòÇØøÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ!"#¤%&\'()*+,\-.\/:;<=>?¡ÄÖÑÜ§¿äöñüà^{}\\\\\[~\]|€]*$/u',$body)===1;$n=mb_strlen($body);return $gsm?($n<=160?1:(int)ceil($n/153)):($n<=70?1:(int)ceil($n/67));}
+/** SMS segments as carriers bill them (same rule as smsSegments in ../store.ts): GSM-7 basic characters cost one septet and extension
+ * characters two, 160 in one message or 153 per part; otherwise UCS-2 UTF-16 code units, 70 or 67 per part. Parts are packed greedily. */
+function segments(string $body):int{
+ $chars=mb_str_split($body);$ext=['^','{','}',chr(92),'[','~',']','|','€',"\f"];
+ $gsm=true;foreach($chars as $c)if(!in_array($c,$ext,true)&&preg_match('/^[A-Za-z0-9 \r\n@£$¥èéùìòÇØøÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ!"#¤%&\'()*+,\-.\/:;<=>?¡ÄÖÑÜ§¿äöñüà]$/u',$c)!==1){$gsm=false;break;}
+ $cost=fn(string $c)=>$gsm?(in_array($c,$ext,true)?2:1):intdiv(strlen((string)mb_convert_encoding($c,'UTF-16BE','UTF-8')),2);
+ $total=0;foreach($chars as $c)$total+=$cost($c);if($total<=($gsm?160:70))return 1;
+ $part=$gsm?153:67;$parts=1;$used=0;foreach($chars as $c){$k=$cost($c);if($used+$k>$part){$parts++;$used=0;}$used+=$k;}return $parts;
+}
 /** Meta: X-Hub-Signature-256 = "sha256=" + hex HMAC-SHA256 of the raw body with the app secret. */
 function verifyMeta(string $raw,?string $header,string $secret):bool{return Signatures::hmacSha256($raw,$header,$secret);}
 /** Real provider adapters. HTTP errors are definite (4xx) or retryable (5xx); a network failure throws and becomes uncertain in dispatch. */
@@ -20,14 +27,14 @@ function providerSend(array $e):\Closure{
    $pairs=['To'=>$msg['to'],'From'=>$msg['sender'],'Body'=>$msg['body']??''];if(!empty($e['TWILIO_STATUS_CALLBACK']))$pairs['StatusCallback']=$e['TWILIO_STATUS_CALLBACK'];
    $r=Transport::fetch('https://api.twilio.com/2010-04-01/Accounts/'.rawurlencode($e['TWILIO_ACCOUNT_SID']).'/Messages.json',['method'=>'POST','headers'=>['authorization'=>'Basic '.base64_encode($e['TWILIO_ACCOUNT_SID'].':'.$e['TWILIO_AUTH_TOKEN']),'content-type'=>'application/x-www-form-urlencoded'],'body'=>V::form($pairs)]);
    $v=is_array($r['json']??null)?$r['json']:[];
-   return $r['ok']&&!empty($v['sid'])?['ok'=>true,'providerId'=>$v['sid']]:['ok'=>false,'definite'=>$r['status']>=400&&$r['status']<500&&$r['status']!==429,'error'=>$v['message']??('Twilio status '.$r['status'])];
+   return $r['ok']&&!empty($v['sid'])?['ok'=>true,'providerId'=>$v['sid']]:['ok'=>false,'definite'=>$r['status']>=400&&$r['status']<500&&$r['status']!==429,'status'=>$r['status'],'error'=>$v['message']??('Twilio status '.$r['status'])];
   }
   if(empty($e['WHATSAPP_TOKEN']))return ['ok'=>false,'definite'=>true,'error'=>'WhatsApp credentials are not configured.'];
   $to=preg_replace('/\+/','',$msg['to'],1);
   $payload=isset($msg['template'])?['messaging_product'=>'whatsapp','to'=>$to,'type'=>'template','template'=>['name'=>$msg['template']['name'],'language'=>['code'=>$msg['template']['language']]]]:['messaging_product'=>'whatsapp','to'=>$to,'type'=>'text','text'=>['body'=>$msg['body']]];
   $r=Transport::fetch('https://graph.facebook.com/v20.0/'.rawurlencode($msg['sender']).'/messages',['method'=>'POST','headers'=>['authorization'=>'Bearer '.$e['WHATSAPP_TOKEN'],'content-type'=>'application/json'],'body'=>V::json($payload)]);
   $v=is_array($r['json']??null)?$r['json']:[];
-  return $r['ok']&&!empty($v['messages'][0]['id'])?['ok'=>true,'providerId'=>$v['messages'][0]['id']]:['ok'=>false,'definite'=>$r['status']>=400&&$r['status']<500&&$r['status']!==429,'error'=>$v['error']['message']??('WhatsApp status '.$r['status'])];
+  return $r['ok']&&!empty($v['messages'][0]['id'])?['ok'=>true,'providerId'=>$v['messages'][0]['id']]:['ok'=>false,'definite'=>$r['status']>=400&&$r['status']<500&&$r['status']!==429,'status'=>$r['status'],'error'=>$v['error']['message']??('WhatsApp status '.$r['status'])];
  };
 }
 final class Store extends ScopedStore {
@@ -110,15 +117,21 @@ final class Store extends ScopedStore {
  }
  /** Send queued messages. Permission is re-checked at send time; a lost response becomes uncertain, not a retry. */
  public function dispatch(\Closure $send,string $now,int $limit=20):array|\stdClass{
-  $at=V::iso($now);$rows=$this->all("SELECT * FROM msg_outbox WHERE tenant_id=? AND state='queued' ORDER BY created_at LIMIT ?",$this->tenant,V::whole($limit,1,200,'invalid_request','Batch size'));$out=[];
+  $at=V::iso($now);$n=V::whole($limit,1,200,'invalid_request','Batch size');$out=[];
+  // A message left in "sending" by a process that stopped mid-call may have reached the provider: it becomes uncertain, never queued again.
+  $stuck=$this->tx(fn()=>$this->run("UPDATE msg_outbox SET state='uncertain',error='Interrupted while sending; check the provider log before resending.',updated_at=? WHERE tenant_id=? AND state='sending' AND updated_at<?",$at,$this->tenant,V::isoMs(V::stamp($now)-10*60000)));
+  if($stuck)$out['interrupted']=$stuck;
+  $rows=$this->all("SELECT * FROM msg_outbox WHERE tenant_id=? AND state='queued' ORDER BY created_at LIMIT ?",$this->tenant,$n);
   foreach($rows as $r){
    if(!$this->tx(fn()=>$this->run("UPDATE msg_outbox SET state='sending',attempts=attempts+1,updated_at=? WHERE tenant_id=? AND id=? AND state='queued'",$at,$this->tenant,$r['id'])))continue;
    $channel=$r['channel'];$ch=$this->channel($channel);$reason=$ch['active']?$this->permitted($r['phone'],$channel,$r['purpose']):'The channel was deactivated.';
    if($reason){$this->tx(fn()=>$this->run("UPDATE msg_outbox SET state='suppressed',cost_minor=0,error=?,updated_at=? WHERE tenant_id=? AND id=?",$reason,$at,$this->tenant,$r['id']));$out['suppressed']=($out['suppressed']??0)+1;continue;}
    $msg=['channel'=>$channel,'to'=>$r['phone'],'sender'=>$ch['config']['sender']]+($r['template_json']?['template'=>json_decode($r['template_json'],true)]:['body'=>(string)$r['body']]);
    try{$res=$send($msg);}catch(\Throwable){$res=null;}
-   $state=$res===null?'uncertain':($res['ok']?'sent':($res['definite']?'failed':((int)$r['attempts']+1>=3?'failed':'queued')));
-   $err=$res===null?'No response from the provider; check before resending.':($res['ok']?null:mb_substr((string)$res['error'],0,300));
+   // Only a definite refusal fails and only a rate limit (429, not accepted) is retried; anything else may have been accepted, so it is uncertain.
+   $throttled=$res&&!$res['ok']&&($res['status']??null)===429;
+   $state=$res===null?'uncertain':($res['ok']?'sent':($res['definite']?'failed':($throttled?((int)$r['attempts']+1>=3?'failed':'queued'):'uncertain')));
+   $err=$res===null?'No response from the provider; check before resending.':($res['ok']?null:($state==='uncertain'?mb_substr('Ambiguous provider response: '.$res['error'],0,300).'; check the provider log before resending.':mb_substr((string)$res['error'],0,300)));
    $this->tx(fn()=>$this->run("UPDATE msg_outbox SET state=?,provider_id=?,error=?,cost_minor=CASE WHEN ?='failed' THEN 0 ELSE cost_minor END,updated_at=? WHERE tenant_id=? AND id=?",$state,$res&&$res['ok']?$res['providerId']:null,$err,$state,$at,$this->tenant,$r['id']));
    $out[$state]=($out[$state]??0)+1;
   }
@@ -159,7 +172,10 @@ final class Store extends ScopedStore {
   $test=$this->get('SELECT ok,transport,at FROM msg_tests WHERE tenant_id=? AND channel=? AND config_hash=? ORDER BY at DESC LIMIT 1',$this->tenant,$c,$r['config_hash']);
   return ['channel'=>$c,'configured'=>true,'active'=>(bool)(int)$r['active'],'provider'=>$cfg['provider'],'currency'=>$cfg['currency'],'spentThisMonthMinor'=>$this->spent($c,$month),'monthlyCapMinor'=>$cfg['monthlyCapMinor'],'lastTest'=>$test?['ok'=>(bool)(int)$test['ok'],'transport'=>$test['transport'],'at'=>$test['at']]:null,'revision'=>(int)$r['revision']];},['sms','whatsapp']);}
  public function inboundLog():array{return array_map(fn($r)=>['channel'=>$r['channel'],'phone'=>$r['phone'],'body'=>$r['body']?:'','at'=>$r['at']],$this->all('SELECT channel,phone,body,at FROM msg_inbound WHERE tenant_id=? ORDER BY at DESC,rowid DESC LIMIT 200',$this->tenant));}
- public function exportFor(string $phone):array{$p=e164($phone);return ['permissions'=>$this->all('SELECT channel,purpose,state,source,wording,at FROM msg_permissions WHERE tenant_id=? AND phone=? ORDER BY at',$this->tenant,$p),'messages'=>array_values(array_filter($this->outbox(),fn($m)=>$m['phone']===$p)),'inbound'=>array_values(array_filter($this->inboundLog(),fn($i)=>$i['phone']===$p))];}
+ /** Every record for this person, selected by subject (not filtered from a capped list), so an access request is complete. */
+ public function exportFor(string $phone):array{$p=e164($phone);return ['permissions'=>$this->all('SELECT channel,purpose,state,source,wording,at FROM msg_permissions WHERE tenant_id=? AND phone=? ORDER BY at,rowid',$this->tenant,$p),
+  'messages'=>array_map(fn($r)=>['id'=>$r['id'],'channel'=>$r['channel'],'phone'=>$r['phone'],'purpose'=>$r['purpose'],'state'=>$r['state'],'segments'=>(int)$r['segments'],'costMinor'=>(int)$r['cost_minor'],'attempts'=>(int)$r['attempts'],'error'=>$r['error']?:null,'createdAt'=>$r['created_at']],$this->all('SELECT * FROM msg_outbox WHERE tenant_id=? AND phone=? ORDER BY created_at DESC,rowid DESC',$this->tenant,$p)),
+  'inbound'=>array_map(fn($r)=>['channel'=>$r['channel'],'phone'=>$r['phone'],'body'=>$r['body']?:'','at'=>$r['at']],$this->all('SELECT channel,phone,body,at FROM msg_inbound WHERE tenant_id=? AND phone=? ORDER BY at DESC,rowid DESC',$this->tenant,$p))];}
  /** Erasure removes message content and inbound text; suppression and permission history stay so the person is not contacted again. */
  public function erase(string $phone):array{$p=e164($phone);return $this->tx(function()use($p){$this->run('UPDATE msg_outbox SET body=NULL,template_json=NULL WHERE tenant_id=? AND phone=?',$this->tenant,$p);$this->run('UPDATE msg_inbound SET body=NULL WHERE tenant_id=? AND phone=?',$this->tenant,$p);$this->run('UPDATE msg_recipients SET name=NULL WHERE tenant_id=? AND phone=?',$this->tenant,$p);return ['erased'=>true,'retained'=>'Opt-out and permission history are kept to prevent further contact.'];});}
 }

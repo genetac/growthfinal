@@ -60,13 +60,15 @@ final class Store extends QueueStore {
   V::bad('invalid_call','Unknown step.');
  }
  public function calls(string $day):array{return array_map(fn($r)=>['callSid'=>$r['call_sid'],'caller'=>$r['caller']?:null,'path'=>$r['path'],'forwarded'=>(bool)(int)$r['forwarded'],'callbackId'=>$r['callback_id']?:null,'at'=>$r['started_at']],$this->all('SELECT call_sid,caller,path,forwarded,callback_id,started_at FROM call_log WHERE tenant_id=? AND day=? ORDER BY started_at DESC,rowid DESC LIMIT 500',$this->tenant,$day));}
- public function eraseCaller(string $caller):array{$c=V::text($caller,40);return $this->tx(function()use($c){foreach($this->list(['limit'=>500]) as $i)if((((array)$i['data'])['caller']??null)===$c)$this->erase($i['id'],'owner',V::isoMs((int)floor(microtime(true)*1000)));
-  return ['calls'=>$this->run('UPDATE call_log SET caller=NULL WHERE tenant_id=? AND caller=?',$this->tenant,$c),'note'=>'Delete the Twilio-hosted recordings in the Twilio console as well.'];});}
+ /** Erasure selects every callback for the caller by subject (no page limit) and erases them with the call log in one transaction. */
+ public function eraseCaller(string $caller,string $by,string $now):array{$c=V::text($caller,40);V::iso($now);return $this->tx(function()use($c,$by,$now){
+  $ids=array_column($this->all("SELECT id FROM work_items WHERE tenant_id=? AND kind=? AND erased=0 AND json_extract(data_json,'$.caller')=?",$this->tenant,$this->kind(),$c),'id');foreach($ids as $id)$this->erase($id,$by,$now);
+  return ['calls'=>$this->run('UPDATE call_log SET caller=NULL WHERE tenant_id=? AND caller=?',$this->tenant,$c),'callbacks'=>count($ids),'note'=>'Delete the Twilio-hosted recordings in the Twilio console as well.'];});}
 }
 $xml=fn(string $body,int $status=200)=>['status'=>$status,'text'=>$body,'contentType'=>'text/xml; charset=utf-8'];
 $pack=Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
  ['calls'=>fn($c,$p)=>['calls'=>$c['store']->calls(($p['day']??'')?:substr($c['now'],0,10))],'settings'=>fn($c,$p)=>['settings'=>$c['store']->settings()]],
- ['configure'=>fn($c,$b)=>$c['store']->configure($b['settings']??null),'erase-caller'=>fn($c,$b)=>$c['store']->eraseCaller(V::field($b,'caller'))]);
+ ['configure'=>fn($c,$b)=>$c['store']->configure($b['settings']??null),'erase-caller'=>fn($c,$b)=>$c['store']->eraseCaller(V::field($b,'caller'),$c['actor'],$c['now'])]);
 unset($pack['publicCommands']);
 /** Twilio Voice webhook: verify the signature on the exact public URL, then return TwiML for the step. */
 $pack['webhook']=function(Store $s,array $req,array $e,int $nowMs)use($xml){

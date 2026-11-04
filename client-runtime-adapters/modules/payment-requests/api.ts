@@ -1,5 +1,5 @@
 import {moduleStore} from '../../kernel/node/runtime.ts';
-import type {ModuleApi} from '../../kernel/node/http.ts';
+import {readRawBody,type ModuleApi} from '../../kernel/node/http.ts';
 import {PaymentsStore,verifyStripeSignature,type StripeFetch} from './store.ts';
 
 export const store=()=>moduleStore('payment-requests',(db,tenant)=>new PaymentsStore(db,tenant));
@@ -14,7 +14,7 @@ const headers={'Cache-Control':'no-store'};
 /** Stripe calls this with the raw body; nothing is parsed or stored before the signature is verified. */
 export async function webhook(req:Request,s:PaymentsStore,e:Env,nowMs=Date.now()):Promise<Response>{
  const length=Number(req.headers.get('content-length')||'0');if(length>262_144)return Response.json({error:'Too large.'},{status:413,headers});
- const raw=await req.text();if(raw.length>262_144)return Response.json({error:'Too large.'},{status:413,headers});
+ const raw=await readRawBody(req,262_144);if(raw===null)return Response.json({error:'Too large.'},{status:413,headers});
  if(!e.STRIPE_WEBHOOK_SECRET)return Response.json({error:'Not configured.'},{status:503,headers});
  if(!verifyStripeSignature(raw,req.headers.get('stripe-signature'),e.STRIPE_WEBHOOK_SECRET,Math.floor(nowMs/1000)))return Response.json({error:'Invalid signature.'},{status:400,headers});
  let event;try{event=JSON.parse(raw);}catch{return Response.json({error:'Invalid body.'},{status:400,headers});}

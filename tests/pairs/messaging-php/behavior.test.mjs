@@ -48,16 +48,17 @@ test('PHP messaging tests the live provider before activation, checks permission
   {as:'owner',body:{action:'erase',phone:'+37060000002'}},
   {as:'staff',query:{query:'inbound'}},
  ];
- const transport=[{status:201,json:{sid:'SMtest'}},{status:201,json:{sid:'SM1'}},{status:500,json:{message:'Upstream'}},{timeout:true},{status:400,json:{message:'Invalid To number'}},
+ const transport=[{status:201,json:{sid:'SMtest'}},{status:201,json:{sid:'SM1'}},{status:500,json:{message:'Upstream'}},{timeout:true},
   {status:200,json:{messages:[{id:'wamid.test'}]}},{status:200,json:{messages:[{id:'wamid.out1'}]}},{status:200,json:{messages:[{id:'wamid.out2'}]}}];
  const {node,php}=await parity('messaging',steps,['SELECT channel,phone,purpose,state,segments,cost_minor,provider_id,attempts,error FROM msg_outbox ORDER BY created_at','SELECT phone,suppressed_sms,suppressed_whatsapp FROM msg_recipients ORDER BY phone',"UPDATE msg_events SET kind='x'"],{env,transport,setTransport:setMessagingTransport,mask:['spentThisMonthMinor']});
  assert.equal(firstDifference(node,php),null);
  assert.equal(node[1].body.code,'invalid_state','no activation before a live test');assert.equal(node[3].body.active,true);
  assert.equal(node[5].body.code,'forbidden','marketing needs permission');assert.equal(node[7].body.segments,1);assert.equal(node[8].body.code,'over_budget','two segments would pass the monthly cap');assert.equal(node[9].body.segments,1);assert.equal(node[18].body.state,'sent');
- assert.deepEqual(node[10].body,{sent:1,queued:1,uncertain:1});assert.deepEqual(node[11].body,{failed:1});
+ // Revision 2026-11-04 (audit P0-4): an ambiguous 5xx is uncertain like a timeout and is never retried automatically.
+ assert.deepEqual(node[10].body,{sent:1,uncertain:2});assert.equal(Object.keys(node[11].body).length,0,'nothing is re-sent');
  assert.equal(node[12].body.applied,true);assert.equal(node[13].body.duplicate,true);assert.equal(node[14].body.applied,false,'delivered is never downgraded');assert.equal(node[15].body.suppressed,true);
  assert.equal(node[16].body.code,'forbidden','an opted-out number gets nothing');assert.equal(node[22].body.code,'invalid_message','WhatsApp free text needs a recent customer message');assert.equal(node[24].status,200);
  assert.equal(node[27].body.text,'12345');assert.equal(node[28].status,403);
- const calls=node[node.length-1].transportCalls;assert.equal(calls.length,8);assert.equal(JSON.stringify(node[node.length-1]),JSON.stringify(php[php.length-1]),'byte-identical Twilio and Meta requests');
+ const calls=node[node.length-1].transportCalls;assert.equal(calls.length,7);assert.equal(JSON.stringify(node[node.length-1]),JSON.stringify(php[php.length-1]),'byte-identical Twilio and Meta requests');
  assert.match(String(php[steps.length+2].sqlError),/append_only/);
 });

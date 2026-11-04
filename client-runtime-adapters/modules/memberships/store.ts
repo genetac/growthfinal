@@ -8,7 +8,7 @@ type Plan={title:string;kind:'unlimited'|'visits';visits?:number;durationDays:nu
 function plan(v:unknown):Plan{
  const p=onlyKeys(plain(v,'invalid_plan'),['title','kind','visits','durationDays','active','notes'],'invalid_plan'),kind=oneOf(p.kind,['unlimited','visits'] as const,'invalid_plan','Plan kind');
  if(typeof p.active!=='boolean')bad('invalid_plan','Active must be true or false.');
- return {title:text(p.title,120,'invalid_plan','Title'),kind,...(kind==='visits'?{visits:whole(p.visits,1,10000,'invalid_plan','Visits')}:{}),durationDays:whole(p.durationDays,1,3660,'invalid_plan','Duration'),active:p.active,notes:optionalText(p.notes,1000,'invalid_plan')};
+ return {title:text(p.title,120,'invalid_plan','Title'),kind,...(kind==='visits'?{visits:whole(p.visits,1,10000,'invalid_plan','Visits')}:{}),durationDays:whole(p.durationDays,1,3660,'invalid_plan','Duration'),active:p.active as boolean,notes:optionalText(p.notes,1000,'invalid_plan')};
 }
 const days=(a:string,b:string)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000);
 

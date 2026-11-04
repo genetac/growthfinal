@@ -68,14 +68,19 @@ final class Money {
  public static function format(int $amount,string $code):string{$e=self::exponent($code);$sign=$amount<0?'-':'';$s=str_pad((string)abs($amount),$e+1,'0',STR_PAD_LEFT);return $sign.($e?substr($s,0,-$e).'.'.substr($s,-$e):$s).' '.$code;}
  public static function minor(mixed $v,string $label='An amount',int $min=0):int{return V::whole($v,$min,10_000_000_000_000,'invalid_amount',$label);}
  /** Basis points of an amount, half away from zero. */
- public static function share(int $amount,int $bp):int{$n=$amount*$bp;$q=intdiv($n,10000);$r=$n%10000;return $r*2>=10000?$q+1:($r*2<=-10000?$q-1:$q);}
+ /** Node's Number.MAX_SAFE_INTEGER: amounts above it are refused in both runtimes, so results never differ. */
+ private const MAX_SAFE=9007199254740991;
+ private static function safe(int|float ...$values):void{foreach($values as $v)if(!is_int($v)||abs($v)>self::MAX_SAFE)V::bad('invalid_amount','The total is too large.');}
+ /** Basis points of an amount, half away from zero, without overflowing 64-bit integers: the amount is split at 10000. */
+ public static function share(int $amount,int $bp):int{$hi=intdiv($amount,10000);$lo=$amount%10000;$n=$lo*$bp;$q=intdiv($n,10000);$r=$n%10000;return $hi*$bp+($r*2>=10000?$q+1:($r*2<=-10000?$q-1:$q));}
  public static function lines(mixed $v,int $max=200):array{
   if(!is_array($v)||!array_is_list($v)||count($v)<1||count($v)>$max)V::bad('invalid_lines',"Provide 1–$max lines.");
   return array_map(function($x){$l=V::onlyKeys(V::plain($x,'invalid_lines'),['description','quantity','unitMinor','taxBasisPoints'],'invalid_lines');
    return ['description'=>V::text($l['description']??null,300,'invalid_lines','A line description'),'quantity'=>V::whole($l['quantity']??null,1,1_000_000,'invalid_lines','A quantity'),'unitMinor'=>self::minor($l['unitMinor']??null,'A unit price'),'taxBasisPoints'=>V::whole($l['taxBasisPoints']??null,0,10000,'invalid_lines','A tax rate')];},$v);
  }
- public static function totals(array $items):array{$net=0;$tax=0;$out=[];foreach($items as $l){$ln=$l['quantity']*$l['unitMinor'];$lt=self::share($ln,$l['taxBasisPoints']);$net+=$ln;$tax+=$lt;$out[]=$l+['netMinor'=>$ln,'taxMinor'=>$lt,'totalMinor'=>$ln+$lt];}return ['lines'=>$out,'netMinor'=>$net,'taxMinor'=>$tax,'totalMinor'=>$net+$tax];}
- public static function inclusiveTotals(array $items):array{$gross=0;$tax=0;$out=[];foreach($items as $l){$g=$l['quantity']*$l['unitMinor'];$n=$g*10000;$d=10000+$l['taxBasisPoints'];$q=intdiv($n,$d);$net=($n%$d)*2>=$d?$q+1:$q;$t=$g-$net;$gross+=$g;$tax+=$t;$out[]=$l+['netMinor'=>$net,'taxMinor'=>$t,'totalMinor'=>$g];}return ['lines'=>$out,'netMinor'=>$gross-$tax,'taxMinor'=>$tax,'totalMinor'=>$gross,'taxIncluded'=>true];}
+ public static function totals(array $items):array{$net=0;$tax=0;$out=[];foreach($items as $l){$ln=$l['quantity']*$l['unitMinor'];self::safe($ln);$lt=self::share($ln,$l['taxBasisPoints']);self::safe($lt,$ln+$lt);$net+=$ln;$tax+=$lt;self::safe($net,$tax,$net+$tax);$out[]=$l+['netMinor'=>$ln,'taxMinor'=>$lt,'totalMinor'=>$ln+$lt];}return ['lines'=>$out,'netMinor'=>$net,'taxMinor'=>$tax,'totalMinor'=>$net+$tax];}
+ /** Tax-inclusive lines: the net is the gross divided by 1+rate, rounded half up, computed in parts so it never overflows. */
+ public static function inclusiveTotals(array $items):array{$gross=0;$tax=0;$out=[];foreach($items as $l){$g=$l['quantity']*$l['unitMinor'];self::safe($g);$d=10000+$l['taxBasisPoints'];$hi=intdiv($g,$d);$lo=$g%$d;$n=$lo*10000;$q=intdiv($n,$d);$net=$hi*10000+(($n%$d)*2>=$d?$q+1:$q);$t=$g-$net;$gross+=$g;$tax+=$t;self::safe($gross,$tax,$gross-$tax);$out[]=$l+['netMinor'=>$net,'taxMinor'=>$t,'totalMinor'=>$g];}return ['lines'=>$out,'netMinor'=>$gross-$tax,'taxMinor'=>$tax,'totalMinor'=>$gross,'taxIncluded'=>true];}
 }
 abstract class ScopedStore {
  private int $depth=0;

@@ -18,6 +18,32 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Audit fixes (P0-1..5, P1-6, P1-12, P2-13) — 4 November 2026
+
+Same machine and runtimes as the section below. The fixes respond to the external audit of `51de890`.
+
+- New pair `audit-p0-fixes`: 6 behavior and 4 boundary tests, passed and recorded. They check both runtimes request by request:
+  - complete messaging export beyond 200/500 rows, with no other business included;
+  - caller erasure beyond 500 callbacks;
+  - public members-only class bookings refused, and staff bookings accepted;
+  - 5xx answers and interrupted sends become `uncertain` and are never retried, while 429 is retried;
+  - a replayed enqueue does not send again;
+  - SMS segment counts for GSM extension characters and emoji;
+  - the exact safe-integer money limit.
+  - The Node bounded reader stops an endless body without `Content-Length` just past 256 KiB.
+- Reopened with recorded revisions and completed again:
+  - `messaging-php`: 5xx answers are now uncertain.
+  - `classes-node` and `classes-php`: members-only classes are booked by staff.
+- Reran the affected pairs, all passing:
+  - messaging, payment-requests, call-handling and automations (Node and PHP);
+  - `module-pack-framework`, `php-kit-webhooks` and `php-module-kit`.
+- `node scripts/generate-client-module-packs.mjs --check`: current, 38 packs, 38 with PHP twins.
+- `npm run typecheck`: **PASS (0 errors)**. The target is ES2020 for the BigInt literals. The kit `@/lib/auth` and `@/lib/growth-modules` aliases resolve to the type-only `client-runtime-adapters/standalone/kit-host-contract.ts`, and the intake and appointments aliases resolve to their standalone sources. The three typing errors are fixed.
+- Current stage: **349 tests, 342 passed, 7 failed**. These are the same known Windows-path, POSIX file-mode and stale PHP member-page export failures.
+- Known limitation: members-only classes cannot be booked publicly until member sign-in exists.
+- Still open from the audit: P1-7/8, P1-9, P1-10, P1-11 and P2-14/15 (see the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md)).
+- Nothing was pushed, deployed, sent or charged.
+
 ## PHP module kernel and PHP twins of all 38 packs — 4 November 2026
 
 Local Windows 10, Node 24.22.0, PHP 8.3.36 (repository-local ini via `source scripts/local-verify-env.sh`), Python 3.12.10.
@@ -35,7 +61,7 @@ Local Windows 10, Node 24.22.0, PHP 8.3.36 (repository-local ini via `source scr
   - Without the `intl` extension, NFKC folding is skipped in web-chat matching and e-sign name comparison.
   - A date-time without an offset is read as UTC; Node reads it as server-local time.
 - Current stage: **339 tests, 332 passed, 7 failed**. The failures are the same known Windows-path, POSIX file-mode and stale PHP member-page export items listed below. None is in the module kernel or packs.
-- `tsc --noEmit` is red:
+- At the time of this run, `tsc --noEmit` was red (fixed later the same day, see the audit section above):
   - BigInt literals in `kernel/node/kernel.ts` with the ES2017 target.
   - Unresolved kit `@/lib` aliases in the standalone route adapters.
   - Three typing errors: `classes/store.ts`, `memberships/store.ts` (unknown to boolean) and `automations/store.ts` (`trigger` used before assignment).

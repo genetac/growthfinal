@@ -1,6 +1,6 @@
 import {moduleStore} from '../../kernel/node/runtime.ts';
 import {queueModule} from '../../kernel/node/queue.ts';
-import {moduleFailure,type ModuleApi} from '../../kernel/node/http.ts';
+import {moduleFailure,readRawBody,type ModuleApi} from '../../kernel/node/http.ts';
 import {AutomationsStore,taskConfig,type Fetch} from './store.ts';
 
 export const store=()=>moduleStore('automations',(db,tenant)=>new AutomationsStore(db,tenant));
@@ -10,7 +10,7 @@ let transport:Fetch=(url,init)=>fetch(url,init);
 export function setAutomationTransport(next:Fetch){transport=next;}
 /** Signed inbound events: POST /api/automations/webhook?rule=<id> with X-Growth-Signature over the raw body. */
 export async function webhook(req:Request,s:AutomationsStore,_env:unknown,nowMs=Date.now()):Promise<Response>{
- const raw=await req.text();if(raw.length>65536)return Response.json({error:'Too large.'},{status:413});
+ const raw=await readRawBody(req,65536);if(raw===null)return Response.json({error:'Too large.'},{status:413});
  try{return Response.json(s.inbound(String(new URL(req.url).searchParams.get('rule')||''),raw,req.headers.get('x-growth-signature'),req.headers.get('x-growth-hop'),new Date(nowMs).toISOString()),{headers:{'Cache-Control':'no-store'}});}
  catch(e){return moduleFailure(e);}
 }
