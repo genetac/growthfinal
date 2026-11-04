@@ -8,7 +8,7 @@ import {customerDirectoryPage,nodeContactsRoute,phpContactsApi} from './client-p
 import {nodePipelineStore,nodePipelineRoute,pipelinePage} from './client-project-pipeline.ts';
 import {clientEngagementOverlay,clientEngagementOverlayDigest} from './client-engagement-overlay.generated.ts';
 import {clientIntakeSources,clientIntakeSourceSha256,clientIntakePhpSources,clientIntakePhpSourceSha256} from './client-intake-source.generated.ts';
-import {clientAppointmentsSources,clientAppointmentsSourceSha256} from './client-appointments-source.generated.ts';
+import {clientAppointmentsSources,clientAppointmentsSourceSha256,clientAppointmentsPhpSources,clientAppointmentsPhpSourceSha256} from './client-appointments-source.generated.ts';
 import {clientModuleKernelFiles,clientModulePhpKernelFiles,clientModulePackSources} from './client-module-packs.generated.ts';
 import {clientModulePackMeta,clientModuleKernelSha256,clientModulePhpKernelSha256} from './client-module-packs-meta.generated.ts';
 
@@ -26,7 +26,7 @@ export function buildClientProject(template:Uint8Array,input:{profile:ClientBack
  if(plan.missingInputs.length||!design)throw Error('Complete the client origin, locale, time zone, currency and design before generating source.');
  const files=readClientZip(template),originalFiles=new Map(files),node=profile.runtime==='node';
  if(files.has('CLIENT-SOURCE-CHANGES.json'))throw Error('A generated client is not a supported source template.');
- const enabled=plan.modules.map(row=>row.id),packs=clientModulePackMeta.filter(pack=>(enabled as string[]).includes(pack.id)),customerValue=enabled.includes('crm')||enabled.includes('loyalty'),manifest={schemaVersion:1,profile,enabledModules:enabled,identity:input.identity,evidenceHash:input.evidenceHash,design,adminSections:plan.adminSections,pageBriefs:input.pageBriefs,sourceTemplateSha256:createHash('sha256').update(template).digest('hex'),...(customerValue?{engagementOverlay:{version:'merged-contact-privacy-v1',sha256:clientEngagementOverlayDigest}}:{}),...(enabled.includes('intake')?{intakeSource:{version:'standalone-intake-v1',sha256:profile.runtime==='php'?clientIntakePhpSourceSha256:clientIntakeSourceSha256}}:{}),...(enabled.includes('appointments')?{appointmentsSource:{version:'standalone-appointments-v1',sha256:clientAppointmentsSourceSha256}}:{}),...(packs.length?{moduleKernel:{sha256:node?clientModuleKernelSha256:clientModulePhpKernelSha256},modulePacks:Object.fromEntries(packs.map(pack=>[pack.id,{version:pack.version,sha256:pack.sha256}]))}:{}),state:'staging-source',providersVerified:false,launchApproved:false};
+ const enabled=plan.modules.map(row=>row.id),packs=clientModulePackMeta.filter(pack=>(enabled as string[]).includes(pack.id)),customerValue=enabled.includes('crm')||enabled.includes('loyalty'),manifest={schemaVersion:1,profile,enabledModules:enabled,identity:input.identity,evidenceHash:input.evidenceHash,design,adminSections:plan.adminSections,pageBriefs:input.pageBriefs,sourceTemplateSha256:createHash('sha256').update(template).digest('hex'),...(customerValue?{engagementOverlay:{version:'merged-contact-privacy-v1',sha256:clientEngagementOverlayDigest}}:{}),...(enabled.includes('intake')?{intakeSource:{version:'standalone-intake-v1',sha256:profile.runtime==='php'?clientIntakePhpSourceSha256:clientIntakeSourceSha256}}:{}),...(enabled.includes('appointments')?{appointmentsSource:{version:'standalone-appointments-v1',sha256:profile.runtime==='php'?clientAppointmentsPhpSourceSha256:clientAppointmentsSourceSha256}}:{}),...(packs.length?{moduleKernel:{sha256:node?clientModuleKernelSha256:clientModulePhpKernelSha256},modulePacks:Object.fromEntries(packs.map(pack=>[pack.id,{version:pack.version,sha256:pack.sha256}]))}:{}),state:'staging-source',providersVerified:false,launchApproved:false};
  if(enabled.includes('crm')||enabled.includes('loyalty')){
   const required=node?['public/engagement-review.html','src/lib/engagement-runtime.ts','src/lib/loyalty.ts','src/lib/engagement/adapters/sqlite/store.ts','src/lib/engagement/adapters/sqlite/contacts.ts','src/lib/kit-capabilities.json']:['public_html/engagement-review.html','almachaab-app/src/Engagement/Runtime.php','almachaab-app/src/Engagement/Store.php','almachaab-app/src/Engagement/ContactStore.php','almachaab-app/src/Engagement/schema.sql','almachaab-app/src/Engagement/kit-capabilities.json','almachaab-app/src/Loyalty.php'];
   if(required.some(name=>!files.has(name)))throw Error('The selected kit is missing required customer-value files; rebuild its runtime adapter first.');
@@ -112,12 +112,18 @@ INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('orders','{"prefix":"
   set('public_html/robots.txt','User-agent: *\nDisallow: /\nSitemap: '+profile.origin+'/sitemap.xml\n');set('public_html/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(profile.origin)}/</loc></url></urlset>`);
   set('almachaab-app/growth-client.manifest.json',JSON.stringify(manifest,null,2));
   // The PHP module kernel serves both the packs and the standalone intake twin; it is installed once.
-  if(packs.length||enabled.includes('intake'))for(const [name,source] of Object.entries(clientModulePhpKernelFiles)){if(files.has(name))throw Error('The selected kit already has a module kernel file; review it before generation: '+name);set(name,source);}
+  if(packs.length||enabled.includes('intake')||enabled.includes('appointments'))for(const [name,source] of Object.entries(clientModulePhpKernelFiles)){if(files.has(name))throw Error('The selected kit already has a module kernel file; review it before generation: '+name);set(name,source);}
   if(enabled.includes('intake')){
    // Standalone intake on PHP: the same routes and pages as the Node kit, served by the PHP twin on the module kernel.
    for(const [name,source] of Object.entries(clientIntakePhpSources)){if(files.has(name))throw Error('The selected kit already has an intake source file; review it before generation: '+name);set(name,source);}
    const routesPath='almachaab-app/routes.php',routes=decode.decode(files.get(routesPath));
    set(routesPath,routes.trimEnd()+`\n// Standalone intake (generated)\nR::add('GET', '#^/api/admin/intake$#', 'GrowthIntakeApi::admin');\nR::add('POST', '#^/api/admin/intake$#', 'GrowthIntakeApi::admin');\nR::add('GET', '#^/api/intake/form$#', 'GrowthIntakeApi::form');\nR::add('POST', '#^/api/intake/submit$#', 'GrowthIntakeApi::submit');\n`);
+  }
+  if(enabled.includes('appointments')){
+   // Standalone appointments on PHP: the same routes and pages as the Node kit, served by the PHP twin on the module kernel.
+   for(const [name,source] of Object.entries(clientAppointmentsPhpSources)){if(files.has(name))throw Error('The selected kit already has an appointments source file; review it before generation: '+name);set(name,source);}
+   const routesPath='almachaab-app/routes.php',routes=decode.decode(files.get(routesPath));
+   set(routesPath,routes.trimEnd()+`\n// Standalone appointments (generated)\nR::add('GET', '#^/api/admin/appointments$#', 'GrowthAppointmentsApi::admin');\nR::add('POST', '#^/api/admin/appointments$#', 'GrowthAppointmentsApi::admin');\nR::add('GET', '#^/api/appointments$#', 'GrowthAppointmentsApi::catalogue');\nR::add('POST', '#^/api/appointments/book$#', 'GrowthAppointmentsApi::book');\n`);
   }
   if(packs.length){
    // PHP twins: one kernel in src/Growth, one folder per pack, and /api/admin/<id> plus /api/<id> for public packs.

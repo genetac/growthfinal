@@ -1978,7 +1978,7 @@
     },
     {
       "path": "tests/pairs/standalone-appointments-node/boundaries.test.mjs",
-      "sha256": "9bc10e21794835577b8312bc54f8841eef1773e4460861de6e57e3ee26ba0ba4",
+      "sha256": "6824634503023923d07cc02b56b0a2ab4c6bd9dced8364245ba4437f9fa7a3b6",
       "state": "run",
       "origin": {
         "kind": "pair",
@@ -2212,6 +2212,13 @@
       "to": "5cf17550546852c1dff4dfec9b7f444539c6cdaaeb7c2ed5a4371cff4d6be047",
       "at": "2026-11-04",
       "why": "PHP intake was implemented (PHP twin on the PHP module kernel, pair intake-php), so the check that a PHP build refuses intake now checks that the PHP kit ships the twin and no Node route."
+    },
+    {
+      "path": "tests/pairs/standalone-appointments-node/boundaries.test.mjs",
+      "from": "9bc10e21794835577b8312bc54f8841eef1773e4460861de6e57e3ee26ba0ba4",
+      "to": "6824634503023923d07cc02b56b0a2ab4c6bd9dced8364245ba4437f9fa7a3b6",
+      "at": "2026-11-04",
+      "why": "PHP appointments were implemented (PHP twin on the PHP module kernel, pair appointments-php), so the check that a PHP build refuses appointments now checks that the PHP kit ships the twin and no Node route."
     }
   ]
 }

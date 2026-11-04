@@ -18,6 +18,27 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Intake and appointments on PHP; optional partners in the selection screen — 4 November 2026
+
+Stage 4, local Windows 10, Node 24.22.0, PHP 8.3.36.
+
+- **PHP twins of the standalone slices** are in `client-runtime-adapters/standalone/php/`: `Intake.php`, `Appointments.php` and the router classes `GrowthIntakeApi.php` and `GrowthAppointmentsApi.php`.
+  - They run on the PHP module kernel (`ScopedStore`, `V`, `Time`) with the same tables, overlap triggers, error codes, stored JSON, replay and erasure rules as `intake-node.ts` and `appointments-node.ts`. A client database therefore moves between runtimes unchanged.
+  - The builder installs them, the PHP kernel, the same two pages per slice and the same routes in PHP kits. The manifest records the PHP source digest. The backbone marks PHP intake and appointments `limited`.
+- **New pairs**, each run with `test:pair` and recorded with `test:complete`:
+  - `intake-php`: 5 tests.
+  - `appointments-php`: 5 tests.
+  - Both use `tests/helpers/standalone-parity.mjs`, which runs one request script through the generated Node routes and through the PHP twin (`php-standalone-harness.php`) and compares the normalized answers and stored rows.
+  - Covered: forms and publishing; submit replay, conflicts and erasure tombstones; inbox paging; owner rules; guards, content types, size bounds and smuggled fields; public rate caps; slots with buffers; DST gaps in Europe/Vilnius and America/New_York; staff reschedule; export.
+  - Each pair also serves a generated PHP client with `php -S` through the real kit router and sessions.
+- Kept stage-3 tests revised: `standalone-intake-node` behavior and `standalone-appointments-node` boundaries. They had asserted that a PHP build refuses these modules; they now check that the PHP kit ships the twin and no Node route. Both revisions are recorded in `tests/archive/stage-3.json`.
+- **Optional partners:** the services selection tray (`app/services/service-experience.tsx`) lists the resolver's `recommended` partners as optional buttons; none is added automatically. Not covered by an automated test.
+- Results:
+  - Stage 4: **10 tests, 10 passed**.
+  - Regression: **524 tests, 522 passed, 0 failed, 2 historical skips**.
+  - `tsc --noEmit`: PASS. Both standalone source generators report current.
+- Not run: PHP 8.1, Linux, a real PHP host. Timestamps and wall-clock-dependent values (Retry-After, default calendar range) are compared for presence only, because the Node routes read the system clock.
+
 ## Test stage 3 closed — 4 November 2026
 
 - `npm run test:close-stage` (run from PowerShell with `PHPRC` and `PYTHONUTF8=1` set as `scripts/local-verify-env.sh` sets them) ran stage 3 together with the kept regression tests: **524 tests, 522 passed, 0 failed, 2 historical skips**.

@@ -15,6 +15,11 @@ const slices={
   return {create:db=>new SqliteIntake(db,'local'),deps:{readIntakeJson:http.readIntakeJson,sameIntakeOrigin:http.sameIntakeOrigin,intakeFailure:http.intakeFailure},runtime:'intakeRuntime',
    routes:{adminGet:['src/app/api/admin/intake/route.ts','GET','/api/admin/intake'],adminPost:['src/app/api/admin/intake/route.ts','POST','/api/admin/intake'],form:['src/app/api/intake/form/route.ts','GET','/api/intake/form'],submit:['src/app/api/intake/submit/route.ts','POST','/api/intake/submit']}};
  },
+ appointments:async()=>{
+  const {SqliteAppointments}=await import('../../client-runtime-adapters/standalone/appointments-node.ts'),http=await import('../../client-runtime-adapters/standalone/appointments-http.ts');
+  return {create:db=>new SqliteAppointments(db,'local'),deps:{readAppointmentJson:http.readAppointmentJson,sameAppointmentOrigin:http.sameAppointmentOrigin,appointmentFailure:http.appointmentFailure,onlyFields:http.onlyFields},runtime:'appointmentsRuntime',
+   routes:{adminGet:['src/app/api/admin/appointments/route.ts','GET','/api/admin/appointments'],adminPost:['src/app/api/admin/appointments/route.ts','POST','/api/admin/appointments'],catalogue:['src/app/api/appointments/route.ts','GET','/api/appointments'],book:['src/app/api/appointments/book/route.ts','POST','/api/appointments/book']}};
+ },
 };
 const ID=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g,TIME=/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/g;
 function normalize(value){

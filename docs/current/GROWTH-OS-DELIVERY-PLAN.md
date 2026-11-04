@@ -123,7 +123,7 @@ Per-area standalone result, optional connections and critical proof remain exact
 | W1-b | Appointments routes, pages, builder and backbone wiring | **Done 3 Nov** — `standalone-appointments-node` (5 tests); PHP refused |
 | W1-c | Kernel extraction + pack contract + resolver tests | Intake and appointments run on the kernel; resolver matrix pair |
 | W1-d | Bring PR #6 catalog into the pack layout | Owner-approved merge; catalog pair green on `main` |
-| W2-a | PHP kernel + intake/appointments/catalog/pipeline vectors | Same vectors pass natively on PHP — **PHP kernel and all 38 pack twins done 4 Nov on PHP 8.3.36 (request-by-request parity pairs); intake, appointments and catalog still open** |
+| W2-a | PHP kernel + intake/appointments/catalog/pipeline vectors | Same vectors pass natively on PHP — **PHP kernel and all 38 pack twins done 4 Nov on PHP 8.3.36 (request-by-request parity pairs); intake and appointments PHP twins done 4 Nov (pairs `intake-php`, `appointments-php`); catalog still open** |
 
 ## 8. Rules carried forward
 
@@ -138,7 +138,7 @@ All safety, privacy, idempotency, money, isolation, provider and evidence rules 
 Known PHP differences, recorded in [validation](VALIDATION.md): PHP decodes an empty JSON array where an object is expected as an empty object; without the `intl` extension, web-chat and e-sign skip NFKC folding; a date-time without an offset is read as UTC.
 
 Still open:
-- The intake and appointments slices still use their standalone sources. They have not been moved onto the pack kernel and have no PHP twin yet.
+- Intake and appointments now run on PHP: PHP twins on the PHP module kernel (`client-runtime-adapters/standalone/php/`) serve the same routes and pages as the Node kits, checked request by request against the Node routes and in a generated PHP client (pairs `intake-php`, `appointments-php`). Their Node side is still the standalone source, not a generic pack: kept tests pin the Node file layout and its bespoke pages, so turning them into packs is a separate, optional step.
 - Product catalog (PR #6) waits on an owner merge decision.
 - Door access, member mobile and payroll need a named provider, device or country.
 - Claude generation needs `@anthropic-ai/sdk` in the kit lockfile.
@@ -164,7 +164,7 @@ Later on 4 November, P1-7 to P1-11 were also fixed in both runtimes (pairs `cata
 Still open from the audit:
 - A whole-client restore proven on a clean host.
 - A gateway checkout for the online store.
-- Recommended partners in the selection UI.
+- Recommended partners in the selection UI — shown as optional buttons in the services tray since 4 November; not covered by an automated browser test.
 - P2-14/15: the remaining documentation drift, and PHP, host and provider acceptance.
 
 Everything above was checked against fixtures and scripted provider responses only.

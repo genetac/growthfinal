@@ -15,3 +15,4 @@
 @media(max-width:390px){.so-map-node strong{font-size:8px}.so-map-node small{font-size:6px}}
 @media(max-width:760px){.so-console-sidebar{flex-wrap:wrap;gap:10px}.so-console-sidebar nav{width:100%;margin-left:0;justify-content:space-between}}
 @media(max-width:390px){.so-hero h1{font-size:47px;letter-spacing:-2.5px}.so-map-node{width:132px}.so-map-node strong{font-size:10px}.so-map-node small{font-size:7px}.so-node-research,.so-node-care{left:22%}.so-node-customers,.so-node-automation{left:78%}}
+.so-tray-suggestions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}.so-tray-suggestions button{border:1px dashed #9fb38a;background:transparent;border-radius:999px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer;color:inherit}.so-tray-suggestions button:hover,.so-tray-suggestions button:focus-visible{background:#eef3e6}

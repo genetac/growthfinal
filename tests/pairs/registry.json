@@ -18,6 +18,22 @@
         }
       ],
       "receipt": "tests/completed/intake-php-20261104185241915.json"
+    },
+    {
+      "id": "appointments-php",
+      "purpose": "Standalone appointments on PHP: a PHP twin on the PHP module kernel serves the same routes and pages as the Node kit and answers the same request scripts as the Node routes (configuration, catalogue, slots with buffers and DST gaps in two zones, booking replay and conflicts, customer view and cancel by key, staff reschedule, owner export and erasure, guards, size bounds, the public cap) and runs in a generated PHP client",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/appointments-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/appointments-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/appointments-php-20261104190819202.json"
     }
   ]
 }
