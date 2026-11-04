@@ -585,7 +585,7 @@
     },
     {
       "id": "module-pack-framework",
-      "purpose": "Shared Node module kernel and pack system: command ledger replay/conflict/erasure, gap-free sequences, exact minor-unit money with real currency exponents, append-only tables, rate caps, and generic admin/public handlers; every pack registers once, maps to a solution, ships only its own files plus the kernel, compiles, and is refused on PHP.",
+      "purpose": "Shared Node module kernel and pack system: command ledger replay/conflict/erasure, gap-free sequences, exact minor-unit money with real currency exponents, append-only tables, rate caps, and generic admin/public handlers; every pack registers once, maps to a solution, ships only its own files plus the kernel, compiles, and is refused on PHP unless it has a parity-tested PHP twin.",
       "status": "completed",
       "tests": [
         {
@@ -597,7 +597,8 @@
           "path": "tests/pairs/module-pack-framework/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/module-pack-framework-20261103201042338.json"
+      "receipt": "tests/completed/module-pack-framework-20261104090959463.json",
+      "reopened": "2026-11-04: PHP twins of queue packs now exist (queue-packs-php); only packs without a parity-tested PHP twin must still be refused on PHP"
     },
     {
       "id": "inventory-node",
@@ -950,6 +951,54 @@
         }
       ],
       "receipt": "tests/completed/data-import-node-20261104083544793.json"
+    },
+    {
+      "id": "human-handoff-php",
+      "purpose": "PHP module kernel (ScopedStore, command ledger, rate windows, append-only history, Api guards) and the support-inbox PHP twin answer a full lifecycle, every refusal class and the public rate cap request-by-request identically to the Node pack, through a shared parity harness.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/human-handoff-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/human-handoff-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/human-handoff-php-20261104091008398.json"
+    },
+    {
+      "id": "queue-packs-php",
+      "purpose": "PHP twins of 14 queue-backed packs (access, accessibility, change requests, citations, content, retention, drafts, expenses, field service, local SEO, privacy, reputation, onboarding, training) match their Node packs on the lifecycle, pack rules, extra commands and every refusal class.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/queue-packs-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/queue-packs-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/queue-packs-php-20261104091022753.json"
+    },
+    {
+      "id": "php-module-kit",
+      "purpose": "A generated PHP client kit from the pinned Getspace kit installs the PHP module kernel and only the selected packs, routes /api/admin/<id> and /api/<id> through the real kit router with real sessions, and refuses PHP builds for packs without a parity-tested twin.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/php-module-kit/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/php-module-kit/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/php-module-kit-20261104091037719.json"
     }
   ]
 }

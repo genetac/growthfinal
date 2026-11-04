@@ -41,7 +41,8 @@ test('every pack is registered once, maps to a real solution, and generates only
  assert.ok(clientModulePackIds.length>=1);
  for(const pack of clientModulePackMeta){
   assert.equal(backboneModules.filter(row=>row.id===pack.id).length,1,pack.id);
-  assert.equal(backboneModules.find(row=>row.id===pack.id).php.status,'adapter-required',pack.id+' PHP must be refused until its adapter passes');
+  // Revision 2026-11-04: a pack with a parity-tested PHP twin (php/Pack.php) is limited on PHP like Node; all others stay refused.
+  assert.equal(backboneModules.find(row=>row.id===pack.id).php.status,pack.phpReady?'limited':'adapter-required',pack.id+' PHP must be refused until its adapter passes');
   assert.ok(integrationStories[pack.id],pack.id+' story');
   for(const sid of pack.solutions){const s=solutions.find(row=>row.id===sid);assert.ok(s&&s.modules.includes(pack.id)&&s.delivery==='client-kit',sid);}
   assert.ok(validatePresentationSelection({runtime:'node',modules:[],solutionIds:pack.solutions}).modules.includes(pack.id));

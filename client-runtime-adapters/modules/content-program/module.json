@@ -5,7 +5,7 @@
   "solutions": ["content-program"],
   "permission": "content",
   "node": "Generated Node source provides a content pipeline from idea to published with draft links, recorded supporting facts, mandatory claim checks, owner approval and recorded publication links. Website or social publishing adapters and AI drafting are optional and not included. Actual build and host acceptance remain open.",
-  "php": "The content plan is not yet implemented or verified in the PHP client.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open.",
   "story": {"group": "visibility", "icon": "content", "headline": "Publish content you can stand behind.", "plain": "Plan articles and posts, check every claim and get approval before publishing.", "benefit": "Unsupported claims are caught before they go public.", "example": "An article is approved with its sources and published", "steps": ["Plan a topic and destination", "Draft and check claims", "The owner approves and staff publish"], "question": "Which topics and channels should the plan cover?"},
   "adminLabel": "Content plan",
   "acceptance": "Content plan: take a test piece from idea to published at /growth-console.html?module=content-program. Approval requires supporting facts; publication happens in your website editor or channel by an authorized person.",

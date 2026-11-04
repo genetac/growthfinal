@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "php-module-kit",
+  "status": "completed",
+  "completedAt": "2026-11-04T09:10:37.719Z",
+  "sourceBaseCommit": "394128fd84a70dc28fdd63a083288e4fa7ef088f",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/php-module-kit/behavior.test.mjs tests/pairs/php-module-kit/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "ed13542d11358e65726c1a415dc157c9fc6b24ffb6aff57279fe6feeba17de7e",
+  "testFiles": [
+    {
+      "path": "tests/pairs/php-module-kit/behavior.test.mjs",
+      "sha256": "17d467d3eb703c74a588d52586ca6b3dfd3228dbbd6b1bc88220d4524c3c7be2"
+    },
+    {
+      "path": "tests/pairs/php-module-kit/boundaries.test.mjs",
+      "sha256": "dca05f1785d12e2b719db0265f580106e1eeb2dd52d5553ed3b86a279e185a24"
+    }
+  ]
+}

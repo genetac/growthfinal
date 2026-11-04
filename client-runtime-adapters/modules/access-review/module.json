@@ -5,7 +5,7 @@
   "solutions": ["access-security"],
   "permission": "users",
   "node": "Generated Node source provides a standard access-review cycle (admin accounts and roles, two-factor, hosting, domain, provider keys, shared passwords, backups), findings, recorded removals and rotations, owner confirmation with a next review date and overdue flags. The reviews themselves are done in each system; no credentials are stored. Actual build and host acceptance remain open.",
-  "php": "Access reviews are not yet implemented or verified in the PHP client.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open.",
   "story": {"group": "foundation", "icon": "identity", "headline": "Know who can get in.", "plain": "Review accounts, keys and shared passwords on a schedule and record what changed.", "benefit": "Old accounts and leaked keys are removed before they cause trouble.", "example": "A former contractor's hosting access is removed in the quarterly review", "steps": ["Start a review cycle", "Check each system", "The owner confirms and sets the next date"], "question": "Which systems and accounts does the business rely on?"},
   "adminLabel": "Access reviews",
   "acceptance": "Access reviews: as owner start a cycle at /growth-console.html?module=access-review and complete one check. Do not store passwords or keys in the notes.",

@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {servePhpClient} from '../../helpers/php-client-kit.mjs';
+import {clientModulePhpKernelSha256} from '../../../lib/client-module-packs-meta.generated.ts';
+
+test('a generated PHP client kit installs the PHP module kernel and the selected packs, and serves them through the real kit router',async t=>{
+ const k=await servePhpClient(t,['human-handoff','privacy-requests','expenses']);
+ assert.equal(k.built.manifest.moduleKernel.sha256,clientModulePhpKernelSha256);assert.deepEqual(Object.keys(k.built.manifest.modulePacks).sort(),['expenses','human-handoff','privacy-requests']);
+ for(const f of ['almachaab-app/src/Growth/Kernel.php','almachaab-app/src/Growth/Route.php','almachaab-app/src/Api/GrowthModulesApi.php','almachaab-app/growth-modules/expenses/contract.json','almachaab-app/growth-modules/expenses/Pack.php','public_html/growth-console.html'])assert.ok(existsSync(join(k.dir,f)),f);
+ assert.ok(!existsSync(join(k.dir,'almachaab-app/growth-modules/citations')),'only selected packs are installed');
+ assert.equal((await k.call('/api/health')).status,200);
+ const ui=await k.call('/api/admin/human-handoff?query=ui');assert.equal(ui.status,200);assert.equal(ui.body.ui.title,'Support inbox');assert.equal(ui.body.owner,true);
+ const created=await k.call('/api/admin/human-handoff',{method:'POST',body:{action:'create',title:'Move my booking',data:{customerName:'Ada',email:'ada@example.test',message:'Can I come on Friday?'},requestKey:'kit-create-000000000001'}});
+ assert.equal(created.status,200);assert.equal(created.body.state,'new');
+ assert.equal((await k.call('/api/admin/human-handoff',{method:'POST',body:{action:'create',title:'Move my booking',data:{customerName:'Ada',email:'ada@example.test',message:'Can I come on Friday?'},requestKey:'kit-create-000000000001'}})).body.replayed,true);
+ assert.equal((await k.call('/api/admin/human-handoff',{method:'POST',body:{action:'assign',id:created.body.id,assignee:'Rita',revision:1}})).body.revision,2);
+ assert.equal((await k.call('/api/admin/human-handoff',{method:'POST',body:{action:'move',id:created.body.id,state:'assigned',revision:2}})).body.changed,true);
+ const pub=await k.call('/api/human-handoff',{method:'POST',owner:false,body:{action:'submit',data:{customerName:'Bo',message:'Open on Sunday?'},requestKey:'kit-public-000000000001',website:''}});
+ assert.equal(pub.status,200);assert.equal(pub.body.state,'new');
+ const list=await k.call('/api/admin/human-handoff?query=list');assert.equal(list.body.items.length,2);assert.equal(list.body.counts.assigned,1);
+ const item=(await k.call('/api/admin/human-handoff?query=item&id='+created.body.id)).body.item;assert.deepEqual(item.history.map(h=>h.event),['created','assigned','moved']);
+ const privacy=await k.call('/api/privacy-requests',{method:'POST',owner:false,body:{action:'submit',data:{type:'access',name:'Ada',email:'ada@example.test'},requestKey:'kit-privacy-00000000001'}});
+ assert.equal(privacy.status,200);
+ const request=(await k.call('/api/admin/privacy-requests?query=list')).body.items[0];assert.equal(request.title,'Privacy request: access');assert.match(request.dueDate,/^\d{4}-\d{2}-\d{2}$/,'a 30-day due date is set');
+ assert.equal((await k.call('/api/admin/privacy-requests?query=export&email=ADA@example.test')).body.items.length,1);
+ const claim=await k.call('/api/admin/expenses',{method:'POST',body:{action:'create',title:'Milk',data:{amountMinor:450,currency:'EUR',vendor:'Maxima',spentOn:'2026-11-01',category:'supplies'}}});assert.equal(claim.status,200);
+ assert.deepEqual((await k.call('/api/admin/expenses?query=summary')).body.totals,{submitted:{EUR:450}});
+ assert.equal((await k.call('/growth-console.html')).status,200,'the module console page is served');
+ assert.ok(existsSync(join(k.dir,'almachaab-app/data/engagement.db')),'module data lives in engagement.db beside the kit database, as in Node');
+});

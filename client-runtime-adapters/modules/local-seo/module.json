@@ -5,7 +5,7 @@
   "solutions": ["local-seo"],
   "permission": "content",
   "node": "Generated Node source provides owner-approved business profile changes per platform and field, manual application, evidence-backed verification, failed and stale states and a 90-day recheck list. Provider APIs for profile edits are optional and not included. Actual build and host acceptance remain open.",
-  "php": "Business profile management is not yet implemented or verified in the PHP client.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open.",
   "story": {"group": "visibility", "icon": "search", "headline": "Keep your opening hours right everywhere.", "plain": "Propose, approve and verify every change to your public business profiles.", "benefit": "Wrong hours or a failed edit stay visible until fixed.", "example": "Holiday hours are approved, applied and verified", "steps": ["Staff propose a change", "The owner approves", "Staff apply and verify it"], "question": "Which profiles and fields change most often?"},
   "adminLabel": "Profile changes",
   "acceptance": "Profile changes: take one real change from proposed to verified at /growth-console.html?module=local-seo. Edits are made on each platform by an authorized person; this module records approval and evidence.",

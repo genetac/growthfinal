@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "queue-packs-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T09:10:22.753Z",
+  "sourceBaseCommit": "394128fd84a70dc28fdd63a083288e4fa7ef088f",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/queue-packs-php/behavior.test.mjs tests/pairs/queue-packs-php/boundaries.test.mjs",
+  "result": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "16ab27d6d5612b613475d8b7002ae3d7fdd5d9a73ccb09112e6c02d926253e4f",
+  "testFiles": [
+    {
+      "path": "tests/pairs/queue-packs-php/behavior.test.mjs",
+      "sha256": "3b87f43c98fbc83b077cbd170baf3d20c488a0d8201f82450e83cc23049eb3d4"
+    },
+    {
+      "path": "tests/pairs/queue-packs-php/boundaries.test.mjs",
+      "sha256": "5e513ada560f213f15d6bea56e1ec94deb97ab9704ea04c18c8ebb40f5964be2"
+    }
+  ]
+}

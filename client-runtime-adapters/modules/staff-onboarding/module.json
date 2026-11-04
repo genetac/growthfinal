@@ -5,7 +5,7 @@
   "solutions": ["staff-onboarding"],
   "permission": "users",
   "node": "Generated Node source provides standard onboarding and offboarding checklists per person, mandatory evidence for access-removal tasks that cannot be skipped, assignment, due dates, notes and erasure. Admin accounts are still created and removed in the existing staff settings; document and signature integrations are optional and not included. Actual build and host acceptance remain open.",
-  "php": "Staff onboarding checklists are not yet implemented or verified in the PHP client.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open.",
   "story": {"group": "operations", "icon": "identity", "headline": "Start and finish every job cleanly.", "plain": "Run a checklist when someone joins or leaves, including removing their access.", "benefit": "A former employee cannot keep access because a step was forgotten.", "example": "A leaver's admin account and keys are removed on the last day", "steps": ["The owner starts a checklist", "Staff complete each task", "Access removal is confirmed with evidence"], "question": "Which systems and keys does each role use?"},
   "adminLabel": "Onboarding",
   "acceptance": "Onboarding: as owner start a test offboarding checklist at /growth-console.html?module=staff-onboarding and close the access-removal tasks with evidence. Remove the actual admin role in the existing staff settings; this checklist records that it happened.",

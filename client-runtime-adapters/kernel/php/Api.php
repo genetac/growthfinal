@@ -1,0 +1,74 @@
+<?php
+declare(strict_types=1);
+namespace Alma\Growth;
+
+/** Declarative module APIs for the PHP client. Mirrors client-runtime-adapters/kernel/node/http.ts: the same contract
+ * (generated from the Node pack as contract.json), the same guard order, status codes, error codes and JSON bodies.
+ * handle() is pure (request and identity in, response out) so tests drive it exactly as the Node fixture drives Node. */
+final class Api {
+ private const STATUS=['body_too_large'=>413,'content_type'=>415,'not_found'=>404,'unavailable'=>404,'stale_revision'=>409,'request_conflict'=>409,'erased_request'=>409,'conflict'=>409,'taken'=>409,'append_only'=>409,'invalid_state'=>409,'insufficient'=>409,'over_budget'=>409,'forbidden'=>403];
+ private static function json(mixed $v,int $status=200,array $headers=[]):array{return ['status'=>$status,'body'=>$v??['ok'=>true],'headers'=>['Cache-Control'=>'no-store']+$headers];}
+ public static function failure(\Throwable $e):array{
+  if(!$e instanceof ModuleError)return self::json(['error'=>'The request could not be completed.'],500);
+  return self::json(['error'=>$e->getMessage(),'code'=>$e->codeName],self::STATUS[$e->codeName]??400);
+ }
+ /** JSON objects only; objects become associative arrays and an empty object stays an object on output. */
+ public static function readJson(array $req,int $max=32768):array{
+  if(preg_match('/^application\/json(?:\s*;|$)/i',(string)($req['contentType']??''))!==1)V::bad('content_type','Use a JSON request.');
+  $len=$req['contentLength']??null;
+  if($len!==null&&$len!==''&&(preg_match('/^\d+$/',(string)$len)!==1||(int)$len>$max))V::bad('body_too_large','The request is too large.');
+  $raw=$req['body']??null;if($raw===null)V::bad('invalid_body','The request body is missing.');
+  if(strlen($raw)>$max)V::bad('body_too_large','The request is too large.');
+  if(!mb_check_encoding($raw,'UTF-8'))V::bad('invalid_body','The request body is invalid.');
+  try{$v=json_decode($raw,false,512,JSON_THROW_ON_ERROR);}catch(\JsonException){V::bad('invalid_body','The request body is invalid.');}
+  if(!$v instanceof \stdClass)V::bad('invalid_body','The request body is invalid.');
+  return self::arrays($v);
+ }
+ private static function arrays(mixed $v):mixed{if($v instanceof \stdClass){$o=[];foreach(get_object_vars($v) as $k=>$x)$o[(string)$k]=self::arrays($x);return $o;}if(is_array($v))return array_map([self::class,'arrays'],$v);return $v;}
+ private static function gate(array $c,array $deps,bool $owner):?array{
+  if(!($deps['enabled']??true))return self::json(['error'=>'Module not enabled.'],404);
+  if(!($deps['can'])($c['permission']))return self::json(['error'=>'Unauthorized.'],401);
+  if($owner&&!($deps['owner'])())return self::json(['error'=>'Owner permission required.'],403);
+  return null;
+ }
+ private static function ctx(array $deps,bool $owner,string $actor):array{return ['store'=>($deps['store'])(),'actor'=>$actor,'now'=>($deps['clock'])(),'owner'=>$owner];}
+ /** Staff/owner API: GET ?query=name (or ?query=ui), POST {action,...}. $deps: enabled, can(permission), owner(), actor(), store(), clock(). */
+ public static function admin(array $c,array $h,array $req,array $deps):array{
+  if(($req['method']??'GET')==='GET'){
+   $name=(string)($req['query']['query']??'');
+   if($name==='ui'){if($g=self::gate($c,$deps,false))return $g;return self::json(['ui'=>$c['ui']??null,'owner'=>($deps['owner'])()]);}
+   $q=$c['queries'][$name]??null;if(!$q||!isset($h['queries'][$name]))return self::json(['error'=>'Unknown query.'],400);
+   if($g=self::gate($c,$deps,!empty($q['owner'])))return $g;
+   try{return self::json(($h['queries'][$name])(self::ctx($deps,($deps['owner'])(),($deps['actor'])()),$req['query']));}catch(\Throwable $e){return self::failure($e);}
+  }
+  if(!($deps['enabled']??true))return self::json(['error'=>'Module not enabled.'],404);
+  if(empty($req['sameOrigin']))return self::json(['error'=>'Invalid request origin.'],403);
+  try{
+   $body=self::readJson($req);$action=is_string($body['action']??null)?$body['action']:'';$cmd=$c['commands'][$action]??null;
+   if(!$cmd||!isset($h['commands'][$action]))return self::json(['error'=>'Unknown action.'],400);
+   foreach(array_keys($body) as $k)if($k!=='action'&&!in_array($k,$cmd['fields'],true))return self::json(['error'=>'Unexpected fields were supplied.'],400);
+   if($g=self::gate($c,$deps,!empty($cmd['owner'])))return $g;
+   return self::json(($h['commands'][$action])(self::ctx($deps,($deps['owner'])(),($deps['actor'])()),$body));
+  }catch(\Throwable $e){return self::failure($e);}
+ }
+ /** Public API: no sign-in, a durable per-business rate cap on every command, a honeypot field, embeddable forms. */
+ public static function public(array $c,array $h,array $req,array $deps):array{
+  if(!($deps['enabled']??true))return self::json(['error'=>'Module not enabled.'],404);
+  if(($req['method']??'GET')==='GET'){
+   if(($req['query']['query']??'')==='ui')return self::json(['ui'=>$c['publicUi']??null]);
+   $name=(string)($req['query']['query']??'');if(!isset($c['publicQueries'][$name],$h['publicQueries'][$name]))return self::json(['error'=>'Unknown query.'],400);
+   try{return self::json(($h['publicQueries'][$name])(self::ctx($deps,false,'public'),$req['query']));}catch(\Throwable $e){return self::failure($e);}
+  }
+  try{
+   $store=($deps['store'])();$at=($deps['clock'])();
+   $l=$store->consumeLimit($c['module'].':public',$at,(int)($c['publicLimit']??30));
+   if($l['limited'])return self::json(['error'=>'Too many requests. Please try again shortly.'],429,['Retry-After'=>(string)$l['retryAfterSec']]);
+   $body=self::readJson($req,16384);$action=is_string($body['action']??null)?$body['action']:'';$cmd=$c['publicCommands'][$action]??null;
+   if(!$cmd||!isset($h['publicCommands'][$action]))return self::json(['error'=>'Unknown action.'],400);
+   if(array_key_exists('website',$body)&&$body['website']!=='')return self::json(['error'=>'Invalid request.'],400);
+   foreach(array_keys($body) as $k)if($k!=='action'&&$k!=='website'&&!in_array($k,$cmd['fields'],true))return self::json(['error'=>'Unexpected fields were supplied.'],400);
+   unset($body['website']);
+   return self::json(($h['publicCommands'][$action])(['store'=>$store,'actor'=>'public','now'=>$at,'owner'=>false],$body));
+  }catch(\Throwable $e){return self::failure($e);}
+ }
+}
