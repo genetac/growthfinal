@@ -142,7 +142,7 @@ Still open:
 - Product catalog (PR #6) waits on an owner merge decision.
 - Door access, member mobile and payroll need a named provider, device or country.
 - Claude generation needs `@anthropic-ai/sdk` in the kit lockfile.
-- The PHP member-page export was rebuilt on 4 November and loads in a browser, but generated PHP clients do not ship it: the exported pages carry the template business's identity. PHP clients get a neutral staff sign-in instead (pair `php-staff-signin`). A member page for PHP clients needs a per-client rebuild or runtime branding — an owner decision.
+- The PHP member-page export was rebuilt on 4 November and loads in a browser, but generated PHP clients do not ship it: the exported pages carry the template business's identity. PHP clients get a neutral staff sign-in instead (pair `php-staff-signin`) and, since 5 November, a neutral member page at `/mano` on the kit's customer API (pair `php-member-page`).
 - PHP 8.1 and Linux runs, real generated-app builds, real hosts (Wave 3) and live provider tests have not been done.
 
 **Audit fixes (4 November, after the external audit of `51de890`):** the five P0 findings, the red typecheck (P1-6), the webhook body bound (P1-12) and money precision (P2-13) are fixed in both runtimes and covered by the `audit-p0-fixes` pair:

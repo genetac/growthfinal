@@ -18,6 +18,18 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Neutral member page for PHP clients — 5 November 2026
+
+- **What PHP clients with `accounts` now get:**
+  - `public_html/mano.html`, built on the kit's customer API: registration, sign-in, sign-out and account deletion. It adds the newsletter switch with CRM, and the loyalty card and joining with loyalty.
+  - A generated `GET /api/auth/me` route to the overlay's `PublicApi::me`.
+  - The home page links "My account" again.
+- **Found in the browser:** on an accounts-only client the engine's `/api/me/erase` answers "Module not enabled", because it needs CRM or loyalty. Such clients now get the generated `POST /api/me/delete-account` (`GrowthMemberApi`). It requires `confirm: true` and, in one transaction, deletes the user's push subscriptions and linked accounts, clears the user link on orders, and deletes the `User` row. The signed session cookie then no longer resolves.
+- **Browser check (generated PHP client served by `php -S`):** register, session shown, sign out and in, refusal without confirmation, deletion, signed out.
+- **New pair `php-member-page`** (3 tests): the same flow over HTTP on a generated client, including the old session no longer resolving and the deleted account's sign-in being refused; deletion without a session refused; the page following the selected modules; no member page or routes without accounts; no template identity.
+- **`php-staff-signin` reopened and revised:** the member link now points at a page that exists.
+- **Limit:** the test kit helper builds from the growth1 archive, which has no customer-value engine, so the newsletter and loyalty parts were checked only in the generated source, not run.
+
 ## Acceptance scenario A in a browser; PHP staff sign-in; resolver matrix — 4 November 2026
 
 - **Browser journey (built-in browser, generated PHP client served by `php -S` through the real kit router; modules admin, appointments and accounts):**

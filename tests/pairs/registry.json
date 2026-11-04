@@ -113,7 +113,8 @@
           "path": "tests/pairs/php-staff-signin/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/php-staff-signin-20261104202259423.json"
+      "receipt": "tests/completed/php-staff-signin-20261104232545563.json",
+      "reopened": "2026-11-05: PHP clients with accounts now ship a neutral member page, so the home page links it again; the check is now that every generated PHP page is free of the template identity"
     },
     {
       "id": "resolver-matrix",
@@ -130,6 +131,22 @@
         }
       ],
       "receipt": "tests/completed/resolver-matrix-20261104202305171.json"
+    },
+    {
+      "id": "php-member-page",
+      "purpose": "Generated PHP clients with accounts get a neutral member page at /mano on the kit's customer API: register, session, sign out and in, newsletter and loyalty parts when selected, and account deletion (the generated /api/me/delete-account for accounts-only clients), with no template identity",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/php-member-page/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/php-member-page/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/php-member-page-20261104232532596.json"
     }
   ]
 }

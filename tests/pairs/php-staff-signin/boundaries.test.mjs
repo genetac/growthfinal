@@ -1,5 +1,5 @@
-// Edges: a wrong password is refused, the page and the home page carry no template identity, PHP clients do not link a
-// member page they do not ship, and Node clients keep theirs.
+// Edges: a wrong password is refused, the generated PHP pages carry no template identity, and the member link points at
+// a page that exists on both runtimes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {servePhpClient} from '../../helpers/php-client-kit.mjs';
@@ -14,12 +14,13 @@ test('a wrong password is refused and no session is issued',async t=>{
  assert.equal(session.authenticated,false);
 });
 
-test('generated PHP pages carry no template identity, and only Node links a member page',()=>{
+// Revision 2026-11-05: PHP clients with accounts now ship a neutral member page (pair php-member-page), so the home page
+// links it again; the check is now that every generated PHP page is free of the template identity.
+test('generated PHP pages carry no template identity, and the member link points at a page that exists',()=>{
  const php=build('php',['admin','accounts','appointments']),node=build('node',['admin','accounts','appointments']);
- const admin=php.text('public_html/admin.html'),home=php.text('public_html/index.html');
- for(const text of [admin,home]){assert.doesNotMatch(text,/Alma Chaab|666 ?13 ?055/);}
- assert.ok(!php.output.has('public_html/mano.html'),'the template member page is not shipped');
- assert.doesNotMatch(home,/href="\/mano"/,'no link to a member page that does not exist');
+ const admin=php.text('public_html/admin.html'),home=php.text('public_html/index.html'),member=php.text('public_html/mano.html');
+ for(const text of [admin,home,member]){assert.doesNotMatch(text,/Alma Chaab|666 ?13 ?055/);}
+ assert.match(home,/href="\/mano"/);assert.match(member,/<title>My account \| Sample Studio|<title>My account \|/,'the member page is the neutral one');
  assert.match(node.text('src/app/page.tsx'),/href=\\?"\/mano\\?"/,'Node clients keep their member page link');
  assert.match(admin,/\[hidden\]\{display:none!important\}/,'hidden forms stay hidden');
 });

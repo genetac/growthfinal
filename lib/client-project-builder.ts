@@ -47,6 +47,57 @@ $('out').onclick=async()=>{await api('/api/admin/logout','POST',{}).catch(()=>{}
 refresh().catch(()=>say('The sign-in service is unavailable.'));
 </script></body></html>`;
 }
+/** A neutral member page for PHP clients on the kit's customer API: sign-in and registration, the newsletter switch (CRM),
+ * the loyalty card and joining (loyalty), account deletion and sign-out. No business identity from the template. */
+/** Account deletion for PHP clients without the customer-value engine (no CRM or loyalty records to erase): the member's
+ * own User row is deleted, which cascades to linked sign-in providers, loyalty profile and push subscriptions and clears
+ * the link on any orders; the signed session cookie then no longer resolves. */
+const phpMemberDeleteApi=`<?php
+declare(strict_types=1);
+namespace Alma\\Api;
+use Alma\\{Db,Http,HttpError,UserAuth};
+/** Generated: POST /api/me/delete-account { confirm: true } for clients without the customer-value engine. */
+final class GrowthMemberApi {
+ public static function deleteAccount(): void {
+  $user=UserAuth::current() ?? throw new HttpError(401,'unauthorized');
+  $b=Http::json(true);
+  if(($b['confirm'] ?? false)!==true) throw new HttpError(400,'Confirm the deletion.');
+  Db::tx(function() use ($user) {
+   Db::exec('DELETE FROM PushSubscription WHERE userId = ?',[$user['id']]);
+   Db::exec('DELETE FROM Account WHERE userId = ?',[$user['id']]);
+   Db::exec('UPDATE "Order" SET userId = NULL WHERE userId = ?',[$user['id']]);
+   Db::exec('DELETE FROM "User" WHERE id = ?',[$user['id']]);
+  });
+  UserAuth::logout();
+  Http::ok(['ok'=>true]);
+ }
+}
+`;
+function phpMemberPage(title:string,css:string,features:{crm:boolean;loyalty:boolean}):string{
+ const eraseUrl=features.crm||features.loyalty?'/api/me/erase':'/api/me/delete-account';
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>My account | ${title}</title><style>${css}
+.member [hidden]{display:none!important}.member{max-width:460px;margin:48px auto;padding:0 16px;box-sizing:border-box}.member form,.member section{display:grid;gap:10px;margin:16px 0}.member label{display:grid;gap:4px}.member label.check{display:flex;gap:8px;align-items:flex-start}.member input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:10px;border:1px solid #bbb;border-radius:6px;font:inherit}.member button{padding:10px 14px;border-radius:6px;border:0;background:#2f4a3a;color:#fff;font:inherit;cursor:pointer}.member button.quiet{background:transparent;color:#2f4a3a;border:1px solid #2f4a3a}.member [role=status]{min-height:1.4em}.member .card{border:1px solid #d8d8d0;border-radius:8px;padding:12px}</style></head>
+<body><main class="member"><a href="/">← ${title}</a><h1>My account</h1><p id="status" role="status" aria-live="polite"></p>
+<section id="guest" hidden><form id="login"><h2>Sign in</h2><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+<form id="register"><h2>Create an account</h2><label>Name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password <small>(at least 8 characters)</small><input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button>Create account</button></form></section>
+<section id="account" hidden><p id="who"></p>${features.crm?`<div class="card"><h2>Newsletter</h2><label class="check"><input id="newsletter" type="checkbox"> Send me the newsletter by email</label></div>`:''}${features.loyalty?`<div class="card" id="loyalty"><h2>Loyalty</h2><p id="loyalty-state"></p><form id="enrol" hidden><p id="terms"></p><label class="check"><input name="consent" type="checkbox" required> I agree to the loyalty terms</label><label class="check"><input name="adult" type="checkbox" required> I am 18 or older</label><button>Join</button></form></div>`:''}
+<div class="card"><h2>Delete my account</h2><p>This removes your account and personal details from this business. It cannot be undone.</p><label class="check"><input id="erase-confirm" type="checkbox"> I understand</label><button id="erase" type="button" class="quiet">Delete my account</button></div><button id="out" type="button">Sign out</button></section></main>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('status').textContent=t;};
+async function api(path,method,body){const r=await fetch(path,{method,credentials:'same-origin',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||('Request failed ('+r.status+')'));return j;}
+async function loyalty(){const el=$('loyalty');if(!el)return;try{const v=await api('/api/me/loyalty','GET');$('enrol').hidden=!v.needsEnrolment;$('terms').textContent=v.terms||'';
+ $('loyalty-state').textContent=!v.enabled?'The loyalty programme is not running yet.':v.profile?('Points: '+v.profile.points+(v.stampGoal?' · Stamps: '+v.profile.stamps+' of '+v.stampGoal:'')):'You have not joined yet.';}catch(e){$('loyalty-state').textContent=e.message;}}
+async function refresh(){const me=await api('/api/auth/me','GET');$('guest').hidden=!!me.user;$('account').hidden=!me.user;if(!me.user)return;
+ $('who').textContent='Signed in as '+(me.user.name||me.user.email)+'.';const n=$('newsletter');if(n){try{n.checked=(await api('/api/me/newsletter','GET')).subscribed;}catch(e){n.disabled=true;}}await loyalty();}
+$('login').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await api('/api/auth/login','POST',{email:String(f.get('email')),password:String(f.get('password'))});e.target.reset();say('');await refresh();}catch(err){say(err.message);}};
+$('register').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await api('/api/auth/register','POST',{name:String(f.get('name')),email:String(f.get('email')),password:String(f.get('password'))});e.target.reset();say('Account created.');await refresh();}catch(err){say(err.message);}};
+const nl=$('newsletter');if(nl)nl.onchange=async()=>{try{await api('/api/me/newsletter','POST',{subscribe:nl.checked});say(nl.checked?'Subscribed.':'Unsubscribed.');}catch(err){nl.checked=!nl.checked;say(err.message);}};
+const en=$('enrol');if(en)en.onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await api('/api/me/loyalty/enrol','POST',{consent:f.get('consent')==='on',adult:f.get('adult')==='on'});say('You joined the loyalty programme.');await loyalty();}catch(err){say(err.message);}};
+$('erase').onclick=async()=>{if(!$('erase-confirm').checked){say('Tick the box to confirm.');return;}try{await api('${eraseUrl}','POST',{confirm:true});await api('/api/auth/logout','POST',{}).catch(()=>{});say('Your account was deleted.');await refresh();}catch(err){say(err.message);}};
+$('out').onclick=async()=>{await api('/api/auth/logout','POST',{}).catch(()=>{});say('Signed out.');await refresh();};
+refresh().catch(()=>say('The account service is unavailable.'));
+</script></body></html>`;
+}
 type ScheduledPackJob={module:string;command:string;every:string;purpose:string;env:Readonly<Record<string,string>>};
 /** Node cron entry point: runs the enabled packs' scheduled commands through the kernel scheduler. */
 function nodeScheduleSource(jobs:ScheduledPackJob[]):string{
@@ -134,7 +185,7 @@ INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('content','{}',CURREN
 INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('pickup','{"enabled":${enabled.includes('pickup')},"leadMinutes":30,"slotMinutes":30,"maxDaysAhead":7}',CURRENT_TIMESTAMP);
 INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('email','{"enabled":false,"host":"","port":465,"secure":true,"user":"","pass":"","from":"","notifyEmail":""}',CURRENT_TIMESTAMP);
 INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('orders','{"prefix":"CL","nextNumber":1}',CURRENT_TIMESTAMP);\nUPDATE Settings SET restaurantName='${profile.displayName.replaceAll("'","''")}',currency='${profile.market.currency}',isOpen=0;\nINSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('growth-client-profile',${sqlValue(manifest)},CURRENT_TIMESTAMP);\nCOMMIT;\n`);
- const title=escape(profile.displayName),market=escape(brand.tagline),body=`<main class="growth-client-site"><header><a href="/">${title}</a><nav><a href="#business">Business</a><a href="#contact">Contact</a>${enabled.includes('accounts')&&node?'<a href="/mano">My account</a>':''}${enabled.includes('crm')?'<a href="/customer-directory.html">Customers</a>':''}${enabled.includes('intake')?'<a href="/intake-admin.html">Request inbox</a>':''}${enabled.includes('appointments')?'<a href="/appointments-admin.html">Appointments</a>':''}${packs.map(pack=>'<a href="/growth-console.html?module='+pack.id+'">'+escape(pack.adminLabel)+'</a>').join('')}<a href="/admin">Team access</a></nav></header><section class="client-hero"><span>${market}</span><h1>${title}</h1><p>Information from the confirmed business profile. Review the contact details and complete your content before launch.</p><a class="client-cta" href="#contact">Get in touch ↗</a></section><section id="business"><small>THE BUSINESS</small><h2>Local information, in one place.</h2><p>${escape(input.identity.address||brand.tagline)}</p></section><section id="contact"><small>CONTACT</small><h2>Start a conversation.</h2>${input.identity.phone?`<p><a href="tel:${escape(input.identity.phone.replace(/[^+0-9]/g,''))}">${escape(input.identity.phone)}</a></p>`:''}${input.identity.email?`<p><a href="mailto:${escape(input.identity.email)}">${escape(input.identity.email)}</a></p>`:''}${enabled.includes('intake')?'<p><a href="/intake.html">Send a request</a></p>':''}${enabled.includes('appointments')?'<p><a href="/appointments.html">Book an appointment</a></p>':''}${packs.filter(pack=>pack.publicLabel).map(pack=>'<p><a href="/growth-console.html?module='+pack.id+'&amp;mode=public">'+escape(pack.publicLabel as string)+'</a></p>').join('')}</section><footer>${title} · ${market}<p>Staging draft · owner review required</p></footer></main>`;
+ const title=escape(profile.displayName),market=escape(brand.tagline),body=`<main class="growth-client-site"><header><a href="/">${title}</a><nav><a href="#business">Business</a><a href="#contact">Contact</a>${enabled.includes('accounts')?'<a href="/mano">My account</a>':''}${enabled.includes('crm')?'<a href="/customer-directory.html">Customers</a>':''}${enabled.includes('intake')?'<a href="/intake-admin.html">Request inbox</a>':''}${enabled.includes('appointments')?'<a href="/appointments-admin.html">Appointments</a>':''}${packs.map(pack=>'<a href="/growth-console.html?module='+pack.id+'">'+escape(pack.adminLabel)+'</a>').join('')}<a href="/admin">Team access</a></nav></header><section class="client-hero"><span>${market}</span><h1>${title}</h1><p>Information from the confirmed business profile. Review the contact details and complete your content before launch.</p><a class="client-cta" href="#contact">Get in touch ↗</a></section><section id="business"><small>THE BUSINESS</small><h2>Local information, in one place.</h2><p>${escape(input.identity.address||brand.tagline)}</p></section><section id="contact"><small>CONTACT</small><h2>Start a conversation.</h2>${input.identity.phone?`<p><a href="tel:${escape(input.identity.phone.replace(/[^+0-9]/g,''))}">${escape(input.identity.phone)}</a></p>`:''}${input.identity.email?`<p><a href="mailto:${escape(input.identity.email)}">${escape(input.identity.email)}</a></p>`:''}${enabled.includes('intake')?'<p><a href="/intake.html">Send a request</a></p>':''}${enabled.includes('appointments')?'<p><a href="/appointments.html">Book an appointment</a></p>':''}${packs.filter(pack=>pack.publicLabel).map(pack=>'<p><a href="/growth-console.html?module='+pack.id+'&amp;mode=public">'+escape(pack.publicLabel as string)+'</a></p>').join('')}</section><footer>${title} · ${market}<p>Staging draft · owner review required</p></footer></main>`;
  const css=`.growth-client-site{--accent:${design.accent};color:#252923;background:${design.background};font:17px/1.65 system-ui;margin:0;min-height:100vh}.growth-client-site header,.growth-client-site section,.growth-client-site footer{max-width:1160px;margin:auto;padding:48px 7%}.growth-client-site header{display:flex;justify-content:space-between;gap:24px;border-bottom:1px solid #0002}.growth-client-site nav{display:flex;gap:24px;flex-wrap:wrap}.growth-client-site a{color:inherit}.growth-client-site h1{font:clamp(48px,8vw,104px)/1.05 Georgia,serif;letter-spacing:-.05em;max-width:900px;margin:25px 0}.growth-client-site h2{font:clamp(30px,4vw,52px)/1.15 Georgia,serif;letter-spacing:-.03em}.growth-client-site .client-hero{padding-top:100px;padding-bottom:100px}.growth-client-site p{max-width:620px;color:#4c554f}.growth-client-site .client-cta{display:inline-block;background:var(--accent);color:white;padding:14px 26px;border-radius:40px;text-decoration:none;margin-top:20px}.growth-client-site small,.growth-client-site span{font-size:12px;letter-spacing:.13em;text-transform:uppercase}.growth-client-site footer{border-top:1px solid #0002;font-size:13px}@media(max-width:650px){.growth-client-site header{display:block;padding:24px}.growth-client-site nav{margin-top:20px;gap:15px;font-size:13px}.growth-client-site section{padding:40px 24px}.growth-client-site .client-hero{padding-top:65px;padding-bottom:65px}}`;
  if(node){
   set('src/app/api/health/route.ts',`import {db} from '@/lib/db';\nexport const dynamic='force-dynamic';\nexport async function GET(){try{await db.$queryRaw\`SELECT 1\`;return Response.json({ok:true,manifestHash:${literal(manifestHash)}},{headers:{'Cache-Control':'no-store'}});}catch{return Response.json({ok:false},{status:503});}}\n`);
@@ -199,6 +250,16 @@ INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('orders','{"prefix":"
   set('public_html/index.html',`<!doctype html><html lang="${escape(profile.market.locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title} | ${market}</title><link rel="canonical" href="${escape(profile.origin)}"><style>${css}</style></head><body>${body}</body></html>`);
   // The template's exported admin and member pages carry the reference business's name and phone, so they are not shipped;
   // staff sign in on this neutral page (the kit's own session API) and continue to the client's module pages.
+  // The same reason applies to the exported member page: PHP clients with accounts get a neutral one on the kit's customer API.
+  if(enabled.includes('accounts')){
+   set('public_html/mano.html',phpMemberPage(title,css,{crm:enabled.includes('crm'),loyalty:enabled.includes('loyalty')}));
+   const routesPath='almachaab-app/routes.php',routes=decode.decode(files.get(routesPath));
+   if(!routes.includes("'#^/api/auth/me$#'"))set(routesPath,routes.trimEnd()+`\n// Member page session (generated)\nR::add('GET', '#^/api/auth/me$#', 'PublicApi::me');\n`);
+   if(!enabled.includes('crm')&&!enabled.includes('loyalty')){
+    set('almachaab-app/src/Api/GrowthMemberApi.php',phpMemberDeleteApi);
+    set(routesPath,decode.decode(files.get(routesPath)).trimEnd()+`\nR::add('POST', '#^/api/me/delete-account$#', 'GrowthMemberApi::deleteAccount');\n`);
+   }
+  }
   set('public_html/admin.html',phpStaffSignInPage(title,css,staffLinks(enabled as string[],packs.map(pack=>({id:pack.id,label:pack.adminLabel})))));
   set('public_html/robots.txt','User-agent: *\nDisallow: /\nSitemap: '+profile.origin+'/sitemap.xml\n');set('public_html/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(profile.origin)}/</loc></url></urlset>`);
   set('almachaab-app/growth-client.manifest.json',JSON.stringify(manifest,null,2));
