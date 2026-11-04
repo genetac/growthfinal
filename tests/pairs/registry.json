@@ -1271,6 +1271,22 @@
         }
       ],
       "receipt": "tests/completed/quotes-php-20261104102237677.json"
+    },
+    {
+      "id": "classes-php",
+      "purpose": "PHP classes match Node: local-time weekly schedules without duplicates, database-enforced capacity, ordered waitlist promoting one per freed place, private manage keys, attendance, capacity changes, members-only gating, session cancellation, export and erasure.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/classes-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/classes-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/classes-php-20261104102757819.json"
     }
   ]
 }
