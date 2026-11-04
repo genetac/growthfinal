@@ -52,8 +52,9 @@ export function normalize(value,mask=[]){
  return walk(value);
 }
 /** Items created in one batch share a timestamp, so their list order falls to random IDs in both runtimes; a step marked
- * {unordered:true} compares its body.items as a set. */
-const settle=(steps,out)=>out.map((r,i)=>steps[i]?.unordered&&Array.isArray(r.body?.items)?{...r,body:{...r.body,items:[...r.body.items].sort((a,b)=>JSON.stringify(a)<JSON.stringify(b)?-1:1)}}:r);
+ * {unordered:true} compares every list in its body as a set. */
+const byJson=(a,b)=>JSON.stringify(a)<JSON.stringify(b)?-1:1;
+const settle=(steps,out)=>out.map((r,i)=>steps[i]?.unordered&&r.body&&typeof r.body==='object'?{...r,body:Object.fromEntries(Object.entries(r.body).map(([k,v])=>[k,Array.isArray(v)?[...v].sort(byJson):v]))}:r);
 /** Both runtimes, normalized, ready for assert.deepEqual(php,node). */
 /** opts: create(db,tenant) builds the Node store when it needs more than (db,tenant); env is passed to PHP; mask names keys whose
  * values legitimately differ between runtimes (file names, byte sizes, hashes of SQLite files). */

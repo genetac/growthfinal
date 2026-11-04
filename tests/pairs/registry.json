@@ -1287,6 +1287,38 @@
         }
       ],
       "receipt": "tests/completed/classes-php-20261104102757819.json"
+    },
+    {
+      "id": "invoicing-php",
+      "purpose": "PHP invoicing matches Node: seller settings, drafts, gap-free numbering at issue, byte-identical immutable snapshots, payments once per key, credit notes, void, overdue lists, journal, the shared journal view, export and erasure that retains issued documents.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/invoicing-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/invoicing-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/invoicing-php-20261104132718636.json"
+    },
+    {
+      "id": "online-store-php",
+      "purpose": "PHP online store matches Node: settings, products, server-priced tax-inclusive orders with stock and delivery fees, order replay and conflict by key, private view and cancel links, the order flow, recorded payments, restocking, export and erasure.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/online-store-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/online-store-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/online-store-php-20261104132725208.json"
     }
   ]
 }
