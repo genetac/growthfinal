@@ -1,7 +1,7 @@
 /** Online store: products, a public storefront, server-priced orders, optional stock counts, pickup or delivery, manual payment modes.
  * Prices always come from the server. A gateway is optional (payment-requests pack); without it an order is never shown as paid until staff record it. */
 import type {DatabaseSync} from 'node:sqlite';
-import {ScopedStore,ModuleError,bad,text,optionalText,whole,id as validId,iso,actor,isEmail,currency,minor,plain,onlyKeys,oneOf,newId,sha,requestKey,inclusiveTotals,stockHoldsSchema,type Row} from '../../kernel/node/kernel.ts';
+import {ScopedStore,ModuleError,bad,text,optionalText,whole,id as validId,iso,actor,isEmail,currency,minor,plain,onlyKeys,oneOf,newId,sha,requestKey,inclusiveTotals,stockHoldsSchema,paymentAsksSchema,type Row} from '../../kernel/node/kernel.ts';
 
 type Settings={currency:string;open:boolean;notice:string;pickup:boolean;delivery:boolean;deliveryFeeMinor:number;paymentModes:string[];prefix:string;stockAuthority?:'inventory'};
 const modes=['pay-on-pickup','pay-on-delivery','bank-transfer','payment-link'] as const;
@@ -19,6 +19,7 @@ export class OnlineStore extends ScopedStore {
     total_minor INTEGER NOT NULL, currency TEXT NOT NULL, request_hash TEXT NOT NULL, link_hash TEXT NOT NULL, payment_evidence TEXT, revision INTEGER NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
     PRIMARY KEY(tenant_id,id), UNIQUE(tenant_id,number), UNIQUE(tenant_id,link_hash));
    ${stockHoldsSchema}
+   ${paymentAsksSchema}
    CREATE TRIGGER IF NOT EXISTS store_orders_snapshot_fixed BEFORE UPDATE ON store_orders WHEN NEW.snapshot_json IS NOT OLD.snapshot_json OR NEW.total_minor<>OLD.total_minor OR NEW.number<>OLD.number BEGIN SELECT RAISE(ABORT,'append_only'); END;`);
  }
  protected translate(e:unknown){if(e instanceof Error&&/CHECK constraint failed: stock/.test(e.message))return new ModuleError('insufficient','Not enough stock.');return super.translate(e);}
@@ -40,6 +41,9 @@ export class OnlineStore extends ScopedStore {
  private optionalSettings():Settings|null{const r=this.get('SELECT settings_json FROM store_settings WHERE tenant_id=?',this.tenant);return r?JSON.parse(String(r.settings_json)):null;}
  /** Sellable units by SKU from inventory, after active reservations and unapplied holds. */
  private inventoryAvailable(sku:string){return Number(this.get('SELECT coalesce(sum(available),0) a FROM growth_inventory_available_v1 WHERE tenant_id=? AND sku=?',this.tenant,sku)!.a);}
+ private paymentsReady(){return this.integration('payment-requests','growth_payment_status_v1');}
+ /** Withdraw the order's payment ask, if any (payment requests then cancels an unpaid payment or flags a paid one). */
+ private withdrawAsk(r:Row,at:string){this.run("UPDATE growth_payment_asks SET state='withdrawn',updated_at=? WHERE tenant_id=? AND source='online-store' AND reference=? AND state IN ('asked','taken')",at,this.tenant,String(r.number));}
  settings():Settings{const r=this.get('SELECT settings_json FROM store_settings WHERE tenant_id=?',this.tenant);if(!r)bad('unavailable','The store is not configured.');return JSON.parse(String(r!.settings_json));}
  saveProduct(productId:string,input:unknown,expectedRevision:number){
   validId(productId);const p=onlyKeys(plain(input,'invalid_product'),['sku','name','description','priceMinor','taxBasisPoints','active','trackStock'],'invalid_product');
@@ -82,7 +86,10 @@ export class OnlineStore extends ScopedStore {
    const t=inclusiveTotals(lines),number=`${s.prefix}-${String(this.nextNumber('store:order')).padStart(5,'0')}`;
    const snapshot={number,currency:s.currency,fulfilment,paymentMode:mode,...t,lines:t.lines.map((l,i)=>({...l,productId:lines[i].productId,sku:lines[i].sku})),notice:s.notice,placedAt:at};
    this.run("INSERT INTO store_orders(tenant_id,id,number,state,payment_state,payment_mode,fulfilment,customer_json,customer_email,snapshot_json,total_minor,currency,request_hash,link_hash,revision,created_at,updated_at) VALUES(?,?,?,'placed','unpaid',?,?,?,?,?,?,?,?,?,1,?,?)",this.tenant,id,number,mode,fulfilment,JSON.stringify(customer),email,JSON.stringify(snapshot),t.totalMinor,s.currency,requestHash,keyHash(key),at,at);
-   return {id,number,state:'placed',totalMinor:t.totalMinor,currency:s.currency,paymentMode:mode};
+   // A payment-link order asks payment requests for a payment (and a checkout when a gateway is configured).
+   const asked=mode==='payment-link'&&this.paymentsReady();
+   if(asked)this.run("INSERT INTO growth_payment_asks(tenant_id,source,reference,amount_minor,currency,description,state,payment_id,created_at,updated_at) VALUES(?,'online-store',?,?,?,?,'asked',NULL,?,?)",this.tenant,number,t.totalMinor,s.currency,'Order '+number,at,at);
+   return {id,number,state:'placed',totalMinor:t.totalMinor,currency:s.currency,paymentMode:mode,...(asked?{paymentRequested:true}:{})};
   });
  }
  private row(id:string){const r=this.get('SELECT * FROM store_orders WHERE tenant_id=? AND id=?',this.tenant,id);if(!r)bad('not_found','Order not found.');return r!;}
@@ -96,7 +103,7 @@ export class OnlineStore extends ScopedStore {
    if(!(OnlineStore.flow[String(r.state)]??[]).includes(state))bad('invalid_state',`An order cannot move from ${String(r.state)} to ${state}.`);
    if(state==='completed'&&r.payment_state!=='paid')bad('invalid_state','Record the payment before completing the order.');
    if(state==='completed')this.run("UPDATE growth_stock_holds SET state='sold',updated_at=? WHERE tenant_id=? AND source='online-store' AND reference=? AND state='held'",at,this.tenant,id);
-   if(state==='cancelled'){this.restock(r,at);if(r.payment_state==='paid')this.run("UPDATE store_orders SET payment_state='refunded' WHERE tenant_id=? AND id=?",this.tenant,id);}
+   if(state==='cancelled'){this.restock(r,at);this.withdrawAsk(r,at);if(r.payment_state==='paid')this.run("UPDATE store_orders SET payment_state='refunded' WHERE tenant_id=? AND id=?",this.tenant,id);}
    this.run('UPDATE store_orders SET state=?,revision=revision+1,updated_at=? WHERE tenant_id=? AND id=?',state,at,this.tenant,id);return {state,revision:expectedRevision+1};});
  }
  /** Payment is confirmed by staff with evidence (or by a separately verified gateway). */
@@ -121,10 +128,15 @@ export class OnlineStore extends ScopedStore {
     if(p&&Number(p.refunded_minor)>0)issues.push({number:String(o.number),problem:'The payment was refunded after the order was marked paid.'});}
    return {applied,issues};});
  }
- view(key:string){const r=this.get('SELECT * FROM store_orders WHERE tenant_id=? AND link_hash=?',this.tenant,keyHash(requestKey(key)));if(!r)bad('not_found','Order not found.');return {number:String(r!.number),state:String(r!.state),paymentState:String(r!.payment_state),order:JSON.parse(String(r!.snapshot_json))};}
+ /** The customer's order view; with payment requests enabled it also shows the payment and its checkout link. */
+ view(key:string){const r=this.get('SELECT * FROM store_orders WHERE tenant_id=? AND link_hash=?',this.tenant,keyHash(requestKey(key)));if(!r)bad('not_found','Order not found.');
+  const out:Record<string,unknown>={number:String(r!.number),state:String(r!.state),paymentState:String(r!.payment_state),order:JSON.parse(String(r!.snapshot_json))};
+  if(String(r!.payment_mode)==='payment-link'&&this.paymentsReady()){const p=this.get("SELECT state,checkout_url FROM growth_payment_status_v1 WHERE tenant_id=? AND reference=? AND state<>'cancelled' ORDER BY payment_id LIMIT 1",this.tenant,String(r!.number));
+   out.payment=p?{state:String(p.state),checkoutUrl:p.checkout_url?String(p.checkout_url):null}:{state:'requested',checkoutUrl:null};}
+  return out;}
  cancelByKey(key:string,now:string){const at=iso(now);return this.tx(()=>{const r=this.get('SELECT * FROM store_orders WHERE tenant_id=? AND link_hash=?',this.tenant,keyHash(requestKey(key)));if(!r)bad('not_found','Order not found.');
   if(r!.state==='cancelled')return {state:'cancelled',changed:false};if(r!.state!=='placed')bad('invalid_state','The shop has started this order; contact them to change it.');
-  this.restock(r!,at);this.run("UPDATE store_orders SET state='cancelled',revision=revision+1,updated_at=? WHERE tenant_id=? AND id=?",at,this.tenant,String(r!.id));return {state:'cancelled',changed:true};});}
+  this.restock(r!,at);this.withdrawAsk(r!,at);this.run("UPDATE store_orders SET state='cancelled',revision=revision+1,updated_at=? WHERE tenant_id=? AND id=?",at,this.tenant,String(r!.id));return {state:'cancelled',changed:true};});}
  orders(state?:string){if(state)oneOf(state,['placed','confirmed','ready','completed','cancelled'] as const);
   return (state?this.all('SELECT * FROM store_orders WHERE tenant_id=? AND state=? ORDER BY created_at DESC LIMIT 500',this.tenant,state):this.all('SELECT * FROM store_orders WHERE tenant_id=? ORDER BY created_at DESC LIMIT 500',this.tenant)).map(r=>{const c=r.customer_json?JSON.parse(String(r.customer_json)):null;
    return {id:String(r.id),number:String(r.number),state:String(r.state),paymentState:String(r.payment_state),paymentMode:String(r.payment_mode),fulfilment:String(r.fulfilment),customer:c?.name??null,email:c?.email??null,phone:c?.phone??null,address:c?.address??null,totalMinor:Number(r.total_minor),currency:String(r.currency),createdAt:String(r.created_at),revision:Number(r.revision)};});}

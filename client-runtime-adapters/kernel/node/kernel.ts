@@ -81,6 +81,15 @@ export const stockHoldsSchema=`CREATE TABLE IF NOT EXISTS growth_stock_holds (te
   quantity INTEGER NOT NULL CHECK(quantity>0), state TEXT NOT NULL CHECK(state IN ('held','sold','released')), applied INTEGER NOT NULL DEFAULT 0 CHECK(applied IN (0,1)),
   created_at TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(tenant_id,source,reference,sku));`;
 
+/** Shared payment-ask ledger between the online store and payment requests: a "payment-link" order asks for payment here,
+ * payment requests turns each ask into one payment (and a checkout when a gateway is configured), and the store reads
+ * the result through growth_payment_status_v1. States: asked → taken; withdrawn when the order is cancelled; closed
+ * once a withdrawn ask's unpaid payment was cancelled. */
+export const paymentAsksSchema=`CREATE TABLE IF NOT EXISTS growth_payment_asks (tenant_id TEXT NOT NULL, source TEXT NOT NULL, reference TEXT NOT NULL,
+  amount_minor INTEGER NOT NULL CHECK(amount_minor>0), currency TEXT NOT NULL, description TEXT NOT NULL,
+  state TEXT NOT NULL CHECK(state IN ('asked','taken','withdrawn','closed')), payment_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+  PRIMARY KEY(tenant_id,source,reference));`;
+
 /** Which modules the client has enabled. A generated kit registers its module guard here, so an optional integration
  * follows the client's selection rather than a database view that a disabled module left behind. Without a kit
  * (tests, standalone use) only the view decides. */

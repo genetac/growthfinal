@@ -50,6 +50,22 @@
         }
       ],
       "receipt": "tests/completed/solution-suggestions-ui-20261104193031771.json"
+    },
+    {
+      "id": "store-checkout",
+      "purpose": "Online-store checkout through payment requests: payment-link orders ask for payment in the shared growth_payment_asks ledger, payment requests takes each ask once with a Stripe Checkout link, the customer sees the link, paid payments mark the order paid, and cancelled orders cancel unpaid payments or flag paid ones for a refund, in Node and PHP",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/store-checkout/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/store-checkout/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/store-checkout-20261104193812684.json"
     }
   ]
 }

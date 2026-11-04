@@ -103,6 +103,11 @@ abstract class ScopedStore {
   * so an optional integration follows the selection, not a view that a disabled module left behind. */
  public static ?\Closure $integrationCheck=null;
  /** Shared stock-hold ledger between the online store and inventory (same DDL as Node's stockHoldsSchema). */
+ /** Shared payment-ask ledger between the online store and payment requests (same DDL as Node's paymentAsksSchema). */
+ public const PAYMENT_ASKS="CREATE TABLE IF NOT EXISTS growth_payment_asks (tenant_id TEXT NOT NULL, source TEXT NOT NULL, reference TEXT NOT NULL,
+  amount_minor INTEGER NOT NULL CHECK(amount_minor>0), currency TEXT NOT NULL, description TEXT NOT NULL,
+  state TEXT NOT NULL CHECK(state IN ('asked','taken','withdrawn','closed')), payment_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+  PRIMARY KEY(tenant_id,source,reference));";
  public const STOCK_HOLDS="CREATE TABLE IF NOT EXISTS growth_stock_holds (tenant_id TEXT NOT NULL, source TEXT NOT NULL, reference TEXT NOT NULL, sku TEXT NOT NULL,
   quantity INTEGER NOT NULL CHECK(quantity>0), state TEXT NOT NULL CHECK(state IN ('held','sold','released')), applied INTEGER NOT NULL DEFAULT 0 CHECK(applied IN (0,1)),
   created_at TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(tenant_id,source,reference,sku));";

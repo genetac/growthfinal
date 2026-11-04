@@ -2,7 +2,7 @@
  * Card data never reaches this app. A provider timeout is recorded as uncertain and reconciled; it is never retried blindly or shown as paid. */
 import type {DatabaseSync} from 'node:sqlite';
 import {createHmac,timingSafeEqual} from 'node:crypto';
-import {ScopedStore,appendOnly,bad,text,optionalText,iso,actor,isDate,currency,minor,oneOf,newId,type Row} from '../../kernel/node/kernel.ts';
+import {ScopedStore,appendOnly,bad,text,optionalText,iso,actor,isDate,currency,minor,oneOf,newId,sha,paymentAsksSchema,type Row} from '../../kernel/node/kernel.ts';
 
 export type IntentState='open'|'pending'|'uncertain'|'succeeded'|'failed'|'cancelled'|'partially_refunded'|'refunded';
 export type StripeFetch=(url:string,init:{method:string;headers:Record<string,string>;body?:string})=>Promise<{ok:boolean;status:number;json():Promise<unknown>}>;
@@ -28,8 +28,9 @@ export class PaymentsStore extends ScopedStore {
    CREATE TABLE IF NOT EXISTS payment_records (tenant_id TEXT NOT NULL, id TEXT NOT NULL, intent_id TEXT NOT NULL, kind TEXT NOT NULL, amount_minor INTEGER NOT NULL, method TEXT, provider_event TEXT, evidence TEXT, at TEXT NOT NULL, by_actor TEXT NOT NULL, PRIMARY KEY(tenant_id,id));
    CREATE TABLE IF NOT EXISTS payment_provider_events (provider TEXT NOT NULL, event_id TEXT NOT NULL, tenant_id TEXT NOT NULL, type TEXT NOT NULL, intent_id TEXT, outcome TEXT NOT NULL, received_at TEXT NOT NULL, PRIMARY KEY(provider,event_id));`);
   // Versioned read model for other packs (the online store reconciles orders by reference); they never write here.
-  this.db.exec(`DROP VIEW IF EXISTS growth_payment_status_v1;
-   CREATE VIEW growth_payment_status_v1 AS SELECT tenant_id, id payment_id, reference, currency, amount_minor, paid_minor, refunded_minor, state FROM payment_intents;`);
+  this.db.exec(`${paymentAsksSchema}
+   DROP VIEW IF EXISTS growth_payment_status_v1;
+   CREATE VIEW growth_payment_status_v1 AS SELECT tenant_id, id payment_id, reference, currency, amount_minor, paid_minor, refunded_minor, state, checkout_url FROM payment_intents;`);
   appendOnly(this.db,'payment_records');appendOnly(this.db,'payment_provider_events');
  }
  create(input:{amountMinor:number;currency:string;reference:string;description?:string;requestKey:string},now:string){
@@ -107,6 +108,26 @@ export class PaymentsStore extends ScopedStore {
   else if(r&&event.type==='payment_intent.payment_failed'){this.tx(()=>{const cur=this.row(String(r.id));if(paid.includes(String(cur.state))){outcome='stale';return;}this.set(String(r.id),{state:'failed',problem:'Payment failed at the provider'},at);outcome='applied';});}
   this.run('INSERT INTO payment_provider_events(provider,event_id,tenant_id,type,intent_id,outcome,received_at) VALUES(?,?,?,?,?,?,?)','stripe',event.id,this.tenant,event.type,r?String(r.id):null,outcome,at);
   return {duplicate:false,outcome};
+ }
+ /** Turns payment asks from other packs (the online store's payment-link orders) into payment requests, each exactly once,
+  * and starts a checkout for each when Stripe is configured and return addresses are given. Asks whose order was cancelled
+  * cancel their unpaid payment, or are listed for a refund when the payment was already made. Safe to run on a schedule. */
+ async takeAsks(input:{successUrl?:string;cancelUrl?:string},by:string,env:{STRIPE_SECRET_KEY?:string},fetcher:StripeFetch,now:string){
+  actor(by);const at=iso(now),checkout=!!(input?.successUrl||input?.cancelUrl),created:{reference:string;paymentId:string;state:string;checkoutUrl:string|null;problem?:string}[]=[],attention:{reference:string;paymentId:string;problem:string}[]=[];
+  for(const a of this.all("SELECT source,reference,amount_minor,currency,description FROM growth_payment_asks WHERE tenant_id=? AND state='asked' ORDER BY created_at,reference LIMIT 50",this.tenant)){
+   const made=this.create({amountMinor:Number(a.amount_minor),currency:String(a.currency),reference:String(a.reference),description:String(a.description),requestKey:'ask-'+sha('growth-ask-v1:'+String(a.source)+':'+String(a.reference)).slice(0,40)},now);
+   this.run("UPDATE growth_payment_asks SET state='taken',payment_id=?,updated_at=? WHERE tenant_id=? AND source=? AND reference=? AND state='asked'",made.id,at,this.tenant,String(a.source),String(a.reference));
+   let state='open',checkoutUrl:string|null=null,problem:string|undefined;
+   if(checkout){try{const s=await this.startStripe(made.id,{successUrl:String(input.successUrl),cancelUrl:String(input.cancelUrl)},env,fetcher,now);state=String(s.state);checkoutUrl=s.checkoutUrl??null;}catch(e){problem=e instanceof Error?e.message:'Checkout could not be started.';}}
+   created.push({reference:String(a.reference),paymentId:made.id,state,checkoutUrl,...(problem?{problem}:{})});
+  }
+  for(const a of this.all("SELECT source,reference,payment_id FROM growth_payment_asks WHERE tenant_id=? AND state='withdrawn' AND payment_id IS NOT NULL ORDER BY updated_at,reference LIMIT 50",this.tenant)){
+   const r=this.get('SELECT state FROM payment_intents WHERE tenant_id=? AND id=?',this.tenant,String(a.payment_id));const st=String(r?.state??'');
+   if(st==='open'||st==='failed'||st==='cancelled'){this.tx(()=>{if(st!=='cancelled')this.set(String(a.payment_id),{state:'cancelled'},at);this.run("UPDATE growth_payment_asks SET state='closed',updated_at=? WHERE tenant_id=? AND source=? AND reference=?",at,this.tenant,String(a.source),String(a.reference));});}
+   else attention.push({reference:String(a.reference),paymentId:String(a.payment_id),problem:paid.includes(st)?'The order was cancelled after payment; refund the customer.':'The order was cancelled while a checkout is '+st+'; reconcile it, then cancel or refund.'});
+  }
+  this.run("UPDATE growth_payment_asks SET state='closed',updated_at=? WHERE tenant_id=? AND state='withdrawn' AND payment_id IS NULL",at,this.tenant);
+  return {created,attention};
  }
  /** Refund of a manual payment, recorded by the owner after money was returned. Gateway refunds arrive as provider events. */
  recordRefund(input:{id:string;amountMinor:number;evidence:string;requestKey:string},by:string,now:string){

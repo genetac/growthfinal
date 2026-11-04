@@ -19,7 +19,7 @@ final class Store extends ScopedStore {
     total_minor INTEGER NOT NULL, currency TEXT NOT NULL, request_hash TEXT NOT NULL, link_hash TEXT NOT NULL, payment_evidence TEXT, revision INTEGER NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
     PRIMARY KEY(tenant_id,id), UNIQUE(tenant_id,number), UNIQUE(tenant_id,link_hash));
    CREATE TRIGGER IF NOT EXISTS store_orders_snapshot_fixed BEFORE UPDATE ON store_orders WHEN NEW.snapshot_json IS NOT OLD.snapshot_json OR NEW.total_minor<>OLD.total_minor OR NEW.number<>OLD.number BEGIN SELECT RAISE(ABORT,'append_only'); END;");
-  $this->db->exec(self::STOCK_HOLDS);
+  $this->db->exec(self::STOCK_HOLDS);$this->db->exec(self::PAYMENT_ASKS);
  }
  protected function translate(\Throwable $e):\Throwable{return str_contains($e->getMessage(),'CHECK constraint failed: stock')?new ModuleError('insufficient','Not enough stock.'):parent::translate($e);}
  public function saveSettings(mixed $input,mixed $expected):array{
@@ -40,6 +40,9 @@ final class Store extends ScopedStore {
  private function optionalSettings():?array{$r=$this->get('SELECT settings_json FROM store_settings WHERE tenant_id=?',$this->tenant);return $r?json_decode($r['settings_json'],true):null;}
  /** Sellable units by SKU from inventory, after active reservations and unapplied holds. */
  private function inventoryAvailable(string $sku):int{return (int)$this->get('SELECT coalesce(sum(available),0) a FROM growth_inventory_available_v1 WHERE tenant_id=? AND sku=?',$this->tenant,$sku)['a'];}
+ private function paymentsReady():bool{return $this->integration('payment-requests','growth_payment_status_v1');}
+ /** Withdraw the order's payment ask, if any (payment requests then cancels an unpaid payment or flags a paid one). */
+ private function withdrawAsk(array $r,string $at):void{$this->run("UPDATE growth_payment_asks SET state='withdrawn',updated_at=? WHERE tenant_id=? AND source='online-store' AND reference=? AND state IN ('asked','taken')",$at,$this->tenant,$r['number']);}
  public function settings():array{$r=$this->get('SELECT settings_json FROM store_settings WHERE tenant_id=?',$this->tenant);if(!$r)V::bad('unavailable','The store is not configured.');return json_decode($r['settings_json'],true);}
  public function saveProduct(string $productId,mixed $input,mixed $expected):array{
   V::id($productId);$p=V::onlyKeys(V::plain($input,'invalid_product'),['sku','name','description','priceMinor','taxBasisPoints','active','trackStock'],'invalid_product');
@@ -83,7 +86,10 @@ final class Store extends ScopedStore {
    $t=Money::inclusiveTotals($lines);$number=$s['prefix'].'-'.str_pad((string)$this->nextNumber('store:order'),5,'0',STR_PAD_LEFT);
    $snapshot=array_merge(['number'=>$number,'currency'=>$s['currency'],'fulfilment'=>$fulfilment,'paymentMode'=>$mode],$t,['lines'=>$t['lines'],'notice'=>$s['notice'],'placedAt'=>$at]);
    $this->run("INSERT INTO store_orders(tenant_id,id,number,state,payment_state,payment_mode,fulfilment,customer_json,customer_email,snapshot_json,total_minor,currency,request_hash,link_hash,revision,created_at,updated_at) VALUES(?,?,?,'placed','unpaid',?,?,?,?,?,?,?,?,?,1,?,?)",$this->tenant,$id,$number,$mode,$fulfilment,V::json($customer),$email,V::json($snapshot),$t['totalMinor'],$s['currency'],$requestHash,self::keyHash($key),$at,$at);
-   return ['id'=>$id,'number'=>$number,'state'=>'placed','totalMinor'=>$t['totalMinor'],'currency'=>$s['currency'],'paymentMode'=>$mode];
+   // A payment-link order asks payment requests for a payment (and a checkout when a gateway is configured).
+   $asked=$mode==='payment-link'&&$this->paymentsReady();
+   if($asked)$this->run("INSERT INTO growth_payment_asks(tenant_id,source,reference,amount_minor,currency,description,state,payment_id,created_at,updated_at) VALUES(?,'online-store',?,?,?,?,'asked',NULL,?,?)",$this->tenant,$number,$t['totalMinor'],$s['currency'],'Order '.$number,$at,$at);
+   return ['id'=>$id,'number'=>$number,'state'=>'placed','totalMinor'=>$t['totalMinor'],'currency'=>$s['currency'],'paymentMode'=>$mode]+($asked?['paymentRequested'=>true]:[]);
   });
  }
  private function row(string $id):array{$r=$this->get('SELECT * FROM store_orders WHERE tenant_id=? AND id=?',$this->tenant,$id);if(!$r)V::bad('not_found','Order not found.');return $r;}
@@ -96,7 +102,7 @@ final class Store extends ScopedStore {
    if(!in_array($state,self::FLOW[$r['state']]??[],true))V::bad('invalid_state',"An order cannot move from {$r['state']} to $state.");
    if($state==='completed'&&$r['payment_state']!=='paid')V::bad('invalid_state','Record the payment before completing the order.');
    if($state==='completed')$this->run("UPDATE growth_stock_holds SET state='sold',updated_at=? WHERE tenant_id=? AND source='online-store' AND reference=? AND state='held'",$at,$this->tenant,$id);
-   if($state==='cancelled'){$this->restock($r,$at);if($r['payment_state']==='paid')$this->run("UPDATE store_orders SET payment_state='refunded' WHERE tenant_id=? AND id=?",$this->tenant,$id);}
+   if($state==='cancelled'){$this->restock($r,$at);$this->withdrawAsk($r,$at);if($r['payment_state']==='paid')$this->run("UPDATE store_orders SET payment_state='refunded' WHERE tenant_id=? AND id=?",$this->tenant,$id);}
    $this->run('UPDATE store_orders SET state=?,revision=revision+1,updated_at=? WHERE tenant_id=? AND id=?',$state,$at,$this->tenant,$id);return ['state'=>$state,'revision'=>$expected+1];});
  }
  /** Payment is confirmed by staff with evidence (or by a separately verified gateway). */
@@ -121,10 +127,15 @@ final class Store extends ScopedStore {
     if($p&&(int)$p['refunded_minor']>0)$issues[]=['number'=>$o['number'],'problem'=>'The payment was refunded after the order was marked paid.'];}
    return ['applied'=>$applied,'issues'=>$issues];});
  }
- public function view(string $key):array{$r=$this->get('SELECT * FROM store_orders WHERE tenant_id=? AND link_hash=?',$this->tenant,self::keyHash(V::requestKey($key)));if(!$r)V::bad('not_found','Order not found.');return ['number'=>$r['number'],'state'=>$r['state'],'paymentState'=>$r['payment_state'],'order'=>json_decode($r['snapshot_json'],true)];}
+ /** The customer's order view; with payment requests enabled it also shows the payment and its checkout link. */
+ public function view(string $key):array{$r=$this->get('SELECT * FROM store_orders WHERE tenant_id=? AND link_hash=?',$this->tenant,self::keyHash(V::requestKey($key)));if(!$r)V::bad('not_found','Order not found.');
+  $out=['number'=>$r['number'],'state'=>$r['state'],'paymentState'=>$r['payment_state'],'order'=>json_decode($r['snapshot_json'],true)];
+  if($r['payment_mode']==='payment-link'&&$this->paymentsReady()){$p=$this->get("SELECT state,checkout_url FROM growth_payment_status_v1 WHERE tenant_id=? AND reference=? AND state<>'cancelled' ORDER BY payment_id LIMIT 1",$this->tenant,$r['number']);
+   $out['payment']=$p?['state'=>$p['state'],'checkoutUrl'=>$p['checkout_url']?:null]:['state'=>'requested','checkoutUrl'=>null];}
+  return $out;}
  public function cancelByKey(string $key,string $now):array{$at=V::iso($now);return $this->tx(function()use($key,$at){$r=$this->get('SELECT * FROM store_orders WHERE tenant_id=? AND link_hash=?',$this->tenant,self::keyHash(V::requestKey($key)));if(!$r)V::bad('not_found','Order not found.');
   if($r['state']==='cancelled')return ['state'=>'cancelled','changed'=>false];if($r['state']!=='placed')V::bad('invalid_state','The shop has started this order; contact them to change it.');
-  $this->restock($r,$at);$this->run("UPDATE store_orders SET state='cancelled',revision=revision+1,updated_at=? WHERE tenant_id=? AND id=?",$at,$this->tenant,$r['id']);return ['state'=>'cancelled','changed'=>true];});}
+  $this->restock($r,$at);$this->withdrawAsk($r,$at);$this->run("UPDATE store_orders SET state='cancelled',revision=revision+1,updated_at=? WHERE tenant_id=? AND id=?",$at,$this->tenant,$r['id']);return ['state'=>'cancelled','changed'=>true];});}
  public function orders(?string $state=null):array{if($state)V::oneOf($state,['placed','confirmed','ready','completed','cancelled']);
   return array_map(function($r){$c=$r['customer_json']?json_decode($r['customer_json'],true):null;
    return ['id'=>$r['id'],'number'=>$r['number'],'state'=>$r['state'],'paymentState'=>$r['payment_state'],'paymentMode'=>$r['payment_mode'],'fulfilment'=>$r['fulfilment'],'customer'=>$c['name']??null,'email'=>$c['email']??null,'phone'=>$c['phone']??null,'address'=>$c['address']??null,'totalMinor'=>(int)$r['total_minor'],'currency'=>$r['currency'],'createdAt'=>$r['created_at'],'revision'=>(int)$r['revision']];},

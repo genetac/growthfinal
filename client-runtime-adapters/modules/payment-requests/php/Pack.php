@@ -24,7 +24,8 @@ final class Store extends ScopedStore {
    CREATE TABLE IF NOT EXISTS payment_records (tenant_id TEXT NOT NULL, id TEXT NOT NULL, intent_id TEXT NOT NULL, kind TEXT NOT NULL, amount_minor INTEGER NOT NULL, method TEXT, provider_event TEXT, evidence TEXT, at TEXT NOT NULL, by_actor TEXT NOT NULL, PRIMARY KEY(tenant_id,id));
    CREATE TABLE IF NOT EXISTS payment_provider_events (provider TEXT NOT NULL, event_id TEXT NOT NULL, tenant_id TEXT NOT NULL, type TEXT NOT NULL, intent_id TEXT, outcome TEXT NOT NULL, received_at TEXT NOT NULL, PRIMARY KEY(provider,event_id));");
   // Versioned read model for other packs (the online store reconciles orders by reference); they never write here.
-  $this->db->exec('DROP VIEW IF EXISTS growth_payment_status_v1; CREATE VIEW growth_payment_status_v1 AS SELECT tenant_id, id payment_id, reference, currency, amount_minor, paid_minor, refunded_minor, state FROM payment_intents;');
+  $this->db->exec(self::PAYMENT_ASKS);
+  $this->db->exec('DROP VIEW IF EXISTS growth_payment_status_v1; CREATE VIEW growth_payment_status_v1 AS SELECT tenant_id, id payment_id, reference, currency, amount_minor, paid_minor, refunded_minor, state, checkout_url FROM payment_intents;');
   self::appendOnly($this->db,'payment_records');self::appendOnly($this->db,'payment_provider_events');
  }
  public function create(array $in,string $now):array{
@@ -102,6 +103,26 @@ final class Store extends ScopedStore {
   return ['duplicate'=>false,'outcome'=>$outcome];
  }
  /** Refund of a manual payment, recorded by the owner after money was returned. Gateway refunds arrive as provider events. */
+ /** Turns payment asks from other packs (the online store's payment-link orders) into payment requests, each exactly once,
+  * and starts a checkout for each when Stripe is configured and return addresses are given. Asks whose order was cancelled
+  * cancel their unpaid payment, or are listed for a refund when the payment was already made. Safe to run on a schedule. */
+ public function takeAsks(array $in,string $by,array $env,string $now):array{
+  V::actor($by);$at=V::iso($now);$checkout=V::truthy($in['successUrl']??null)||V::truthy($in['cancelUrl']??null);$created=[];$attention=[];
+  foreach($this->all("SELECT source,reference,amount_minor,currency,description FROM growth_payment_asks WHERE tenant_id=? AND state='asked' ORDER BY created_at,reference LIMIT 50",$this->tenant) as $a){
+   $made=$this->create(['amountMinor'=>(int)$a['amount_minor'],'currency'=>$a['currency'],'reference'=>$a['reference'],'description'=>$a['description'],'requestKey'=>'ask-'.substr(V::sha('growth-ask-v1:'.$a['source'].':'.$a['reference']),0,40)],$now);
+   $this->run("UPDATE growth_payment_asks SET state='taken',payment_id=?,updated_at=? WHERE tenant_id=? AND source=? AND reference=? AND state='asked'",$made['id'],$at,$this->tenant,$a['source'],$a['reference']);
+   $state='open';$url=null;$problem=null;
+   if($checkout){try{$s=$this->startStripe($made['id'],['successUrl'=>V::str($in['successUrl']??null),'cancelUrl'=>V::str($in['cancelUrl']??null)],$env,$now);$state=$s['state'];$url=$s['checkoutUrl']??null;}catch(\Throwable $e){$problem=$e->getMessage()?:'Checkout could not be started.';}}
+   $created[]=['reference'=>$a['reference'],'paymentId'=>$made['id'],'state'=>$state,'checkoutUrl'=>$url]+($problem!==null?['problem'=>$problem]:[]);
+  }
+  foreach($this->all("SELECT source,reference,payment_id FROM growth_payment_asks WHERE tenant_id=? AND state='withdrawn' AND payment_id IS NOT NULL ORDER BY updated_at,reference LIMIT 50",$this->tenant) as $a){
+   $r=$this->get('SELECT state FROM payment_intents WHERE tenant_id=? AND id=?',$this->tenant,$a['payment_id']);$st=(string)($r['state']??'');
+   if(in_array($st,['open','failed','cancelled'],true)){$this->tx(function()use($a,$st,$at){if($st!=='cancelled')$this->set($a['payment_id'],['state'=>'cancelled'],$at);$this->run("UPDATE growth_payment_asks SET state='closed',updated_at=? WHERE tenant_id=? AND source=? AND reference=?",$at,$this->tenant,$a['source'],$a['reference']);});}
+   else $attention[]=['reference'=>$a['reference'],'paymentId'=>$a['payment_id'],'problem'=>in_array($st,PAID,true)?'The order was cancelled after payment; refund the customer.':'The order was cancelled while a checkout is '.$st.'; reconcile it, then cancel or refund.'];
+  }
+  $this->run("UPDATE growth_payment_asks SET state='closed',updated_at=? WHERE tenant_id=? AND state='withdrawn' AND payment_id IS NULL",$at,$this->tenant);
+  return ['created'=>$created,'attention'=>$attention];
+ }
  public function recordRefund(array $in,string $by,string $now):array{
   $who=V::actor($by);$at=V::iso($now);$amount=Money::minor($in['amountMinor']??null,'The amount',1);$evidence=V::text($in['evidence']??null,300,'invalid_payment','Evidence');
   return $this->command('payments:refund',$in['requestKey']??null,$in,$now,function()use($in,$amount,$evidence,$who,$at){$r=$this->row($in['id']??null);if(!in_array($r['state'],PAID,true))V::bad('invalid_state','Only a paid payment can be refunded.');if($r['provider']!=='manual')V::bad('invalid_state','Refund gateway payments in the provider dashboard; the refund then arrives as an event.');
@@ -126,6 +147,7 @@ return ['store'=>fn(\PDO $db,string $tenant)=>new Store($db,$tenant),
   'record-manual'=>fn($c,$b)=>$c['store']->recordManual($b,$c['actor'],$c['now']),
   'start-stripe'=>fn($c,$b)=>$c['store']->startStripe(V::field($b,'id'),['successUrl'=>V::field($b,'successUrl'),'cancelUrl'=>V::field($b,'cancelUrl')],getenv(),$c['now']),
   'reconcile'=>fn($c,$b)=>$c['store']->reconcileStripe(V::field($b,'id'),getenv(),$c['now']),
+  'take-asks'=>fn($c,$b)=>$c['store']->takeAsks(['successUrl'=>$b['successUrl']??null,'cancelUrl'=>$b['cancelUrl']??null],$c['actor'],getenv(),$c['now']),
   'cancel'=>fn($c,$b)=>$c['store']->cancel(V::field($b,'id'),$b['revision']??null,$c['now']),
   'record-refund'=>fn($c,$b)=>$c['store']->recordRefund($b,$c['actor'],$c['now']),
  ],

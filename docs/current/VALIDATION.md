@@ -18,6 +18,25 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Online-store checkout through payment requests — 4 November 2026
+
+- **The flow:**
+  - An online-store order placed with the `payment-link` mode records a payment ask in the kernel-owned `growth_payment_asks` ledger (order number, total, currency). This happens only when payment requests is enabled.
+  - The payment requests command `take-asks` turns each ask into one payment request; its idempotent request key comes from the ask. When Stripe is configured and return addresses are given, it also starts a Checkout session.
+  - The customer's order view shows the payment state and checkout link through `growth_payment_status_v1`, which now includes `checkout_url`.
+  - A verified Stripe event marks the payment paid, and the store's `reconcile-payments` then marks the order paid on the exact match.
+  - Cancelling an order withdraws its ask. The next `take-asks` cancels an unpaid payment, or lists a paid one for a refund.
+- **New pair `store-checkout`** (stage 4, 4 tests), with scripted provider responses only:
+  - Node with both packs in one database: placing, the checkout link, a paid event and reconciliation.
+  - Node/PHP parity per pack: asking, withdrawing, a refused checkout, take-once, cancel and refund attention.
+- Reran, all passing:
+  - online-store-php, payment-requests (Node and PHP), commerce-authorities, store-till-node;
+  - module-pack-framework, php-module-kit, php-kit-webhooks.
+  - `tsc --noEmit`: PASS.
+- Limits:
+  - `take-asks` is a staff command meant to run on a schedule; the kits do not schedule it yet.
+  - No real Stripe account was used. Live use needs the client's Stripe keys and a webhook secret.
+
 ## Intake and appointments on PHP; optional partners in the selection screen — 4 November 2026
 
 Stage 4, local Windows 10, Node 24.22.0, PHP 8.3.36.
