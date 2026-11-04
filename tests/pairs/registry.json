@@ -934,6 +934,22 @@
         }
       ],
       "receipt": "tests/completed/automations-node-20261104083222725.json"
+    },
+    {
+      "id": "data-import-node",
+      "purpose": "Data import: RFC 4180 parsing, dry runs that write nothing and quarantine bad or duplicate rows with reasons, owner commits under source-wins or fill-empty-only policies, versioned read-model views, missing records reported not deleted, rollback ordered by commit sequence, append-only change history.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/data-import-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/data-import-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/data-import-node-20261104083544793.json"
     }
   ]
 }
