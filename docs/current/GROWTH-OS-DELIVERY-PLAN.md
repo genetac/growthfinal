@@ -164,7 +164,7 @@ Later on 4 November, P1-7 to P1-11 were also fixed in both runtimes (pairs `cata
 Still open from the audit:
 - A whole-client restore proven on a clean host.
 - A gateway checkout for the online store.
-- Recommended partners in the selection UI — shown as optional buttons in the services tray since 4 November; not covered by an automated browser test.
+- Recommended partners in the selection UI — shown as optional buttons in the dossier solution library since 4 November (pair `solution-suggestions-ui`, server-rendered); not yet seen in a browser session with a real shared plan.
 - P2-14/15: the remaining documentation drift, and PHP, host and provider acceptance.
 
 Everything above was checked against fixtures and scripted provider responses only.

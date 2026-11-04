@@ -34,6 +34,22 @@
         }
       ],
       "receipt": "tests/completed/appointments-php-20261104190819202.json"
+    },
+    {
+      "id": "solution-suggestions-ui",
+      "purpose": "Audit P1-7 in the UI: the dossier solution library lists optional partners from the resolver as separate add buttons, never as chosen areas or dependencies, capped at six and disabled when the scope is locked or full",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/solution-suggestions-ui/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/solution-suggestions-ui/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/solution-suggestions-ui-20261104193031771.json"
     }
   ]
 }

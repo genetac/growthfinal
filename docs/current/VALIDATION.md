@@ -32,7 +32,10 @@ Stage 4, local Windows 10, Node 24.22.0, PHP 8.3.36.
   - Covered: forms and publishing; submit replay, conflicts and erasure tombstones; inbox paging; owner rules; guards, content types, size bounds and smuggled fields; public rate caps; slots with buffers; DST gaps in Europe/Vilnius and America/New_York; staff reschedule; export.
   - Each pair also serves a generated PHP client with `php -S` through the real kit router and sessions.
 - Kept stage-3 tests revised: `standalone-intake-node` behavior and `standalone-appointments-node` boundaries. They had asserted that a PHP build refuses these modules; they now check that the PHP kit ships the twin and no Node route. Both revisions are recorded in `tests/archive/stage-3.json`.
-- **Optional partners:** the services selection tray (`app/services/service-experience.tsx`) lists the resolver's `recommended` partners as optional buttons; none is added automatically. Not covered by an automated test.
+- **Optional partners:** the dossier's solution library (`app/dossier/solution-library.tsx`, the live selection screen in the client plan) lists the resolver's `recommended` partners under "Works well with" as optional add buttons. None is added automatically, they are not counted as chosen, at most six are shown, and they are disabled when the scope is locked or full.
+  - Pair `solution-suggestions-ui` (2 tests) server-renders the component with the real catalog.
+  - The same buttons were added to `app/services/service-experience.tsx`, but that component is not mounted on any page in this tree.
+  - No browser session was run: `/client-plan/<token>` needs a real shared plan.
 - Results:
   - Stage 4: **10 tests, 10 passed**.
   - Regression: **524 tests, 522 passed, 0 failed, 2 historical skips**.
