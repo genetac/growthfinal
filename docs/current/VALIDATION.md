@@ -18,6 +18,18 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Test stage 3 closed — 4 November 2026
+
+- `npm run test:close-stage` (run from PowerShell with `PHPRC` and `PYTHONUTF8=1` set as `scripts/local-verify-env.sh` sets them) ran stage 3 together with the kept regression tests: **524 tests, 522 passed, 0 failed, 2 historical skips**.
+- It recorded `tests/archive/stage-3.json` with **182 kept files** (path, hash, origin) and opened **stage 4** with an empty registry.
+- The first close attempt was refused, and nothing was archived:
+  - A kept `test-stages` check required fewer than 50 current-stage files, so it could never pass while a long stage was being closed. It now states the intent exactly: the everyday run is the current registry's pairs and no kept regression file. The revision is recorded in `tests/archive/stage-2.json`.
+  - `tests/scrapling-security-f06.test.mjs` failed once under load and passed on its own (the known timing flake).
+- After the close:
+  - `node tests/run-all-tests.cjs` reports that stage 4 has no tests yet.
+  - `--regression`: **524 tests, 522 passed, 0 failed, 2 historical skips**.
+- New work registers its pairs in stage 4. Not run: Linux, PHP 8.1.
+
 ## Stage fully green on Windows; PHP member pages rebuilt — 4 November 2026
 
 Local Windows 10, Node 24.22.0, PHP 8.3.36, Python 3.12.10, with `source scripts/local-verify-env.sh`.
@@ -38,7 +50,7 @@ Local Windows 10, Node 24.22.0, PHP 8.3.36, Python 3.12.10, with `source scripts
   - `engagement-source-overlay`, `php-member-pages`: Windows paths and CRLF.
   - `quotes-node`: its forged-key case equalled the real link about 1 run in 64.
   - Kept regression files were revised in the stage ledgers (`tests/archive/stage-1.json`, `stage-2.json`): `engagement-ledger` behavior and boundaries, and `test-stages` behavior.
-- **Regression: 163 tests, 160 passed, 1 failed, 2 historical skips.** The failure is `test-stages`: it expects the current stage to hold fewer than 50 files, and stage 3 now has 182. This is the signal to close the stage with `npm run test:close-stage`, which is left to the owner.
+- **Regression: 163 tests, 160 passed, 1 failed, 2 historical skips.** The failure is `test-stages`: it expects the current stage to hold fewer than 50 files, and stage 3 now has 182. This was the signal to close the stage; the owner approved, and stage 3 was closed the same day (see above).
 - `npm run typecheck`: PASS. `generate-client-module-packs.mjs --check`: current.
 - Not run: Linux, PHP 8.1, a browser check of the rebuilt member pages, a real host. Nothing was pushed, deployed, sent or charged.
 

@@ -1,0 +1,2208 @@
+{
+  "schemaVersion": 1,
+  "stage": 3,
+  "status": "archived",
+  "archivedAt": "2026-11-04T18:37:22.504Z",
+  "sourceCommit": "ae53f46990f103186524917156f0f6a4670d2dd2",
+  "meaning": "These tests passed in the run below (together with the kept regression tests of earlier stages). They are kept and rerun as regression tests; a recorded result is evidence of that run only.",
+  "lastRun": {
+    "total": 524,
+    "passed": 522,
+    "failed": 0,
+    "skipped": 2,
+    "cancelled": 0,
+    "node": "v24.22.0",
+    "command": "node scripts/archive-test-stage.mjs",
+    "runLogSha256": "8f2db82b2e8515dd0e9df5209a0e410907d5558ca20e5bfff307d7a9b19f0c2d",
+    "skippedTests": [
+      "historical pre-refactor byte identity (external fixture) — Historical capture is not in the source repository; current migration, retry and upgrade contracts run separately.",
+      "historical pre-refactor schema census (external fixture) — Historical capture unavailable; do not fabricate it from current code."
+    ]
+  },
+  "files": [
+    {
+      "path": "tests/pairs/accounting-node/behavior.test.mjs",
+      "sha256": "804104a8efcd72a79b0e3fec22dea3d38c2814210b91ab06a440ae0c58d64dc4",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "accounting-node",
+        "role": "behavior",
+        "purpose": "Accounting: balanced double-entry postings per currency, idempotent source references with conflict on changed amounts, full reversals in open periods only, period locks, unchangeable account types once posted, append-only journal, trial balance, and a once-only import of issued invoices, credit notes and payments through the invoicing read-model view.",
+        "receipt": "tests/completed/accounting-node-20261103204622858.json"
+      }
+    },
+    {
+      "path": "tests/pairs/accounting-node/boundaries.test.mjs",
+      "sha256": "d5e103bc3cc048d05d10a0e53b346f4544d69ee480034452e0b2099af209f5ce",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "accounting-node",
+        "role": "boundaries",
+        "purpose": "Accounting: balanced double-entry postings per currency, idempotent source references with conflict on changed amounts, full reversals in open periods only, period locks, unchangeable account types once posted, append-only journal, trial balance, and a once-only import of issued invoices, credit notes and payments through the invoicing read-model view.",
+        "receipt": "tests/completed/accounting-node-20261103204622858.json"
+      }
+    },
+    {
+      "path": "tests/pairs/accounting-php/behavior.test.mjs",
+      "sha256": "8b3bd7dd72f9823718741c50781bdbd697fd7e31ea65da8b91fa47141d16e587",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "accounting-php",
+        "role": "behavior",
+        "purpose": "PHP accounting matches Node: approved chart, balanced double entry once per source reference, reversals instead of edits, period locks, trial balance, ledgers, journal and the invoicing-view import with mapping and locked-period reporting.",
+        "receipt": "tests/completed/accounting-php-20261104101148413.json"
+      }
+    },
+    {
+      "path": "tests/pairs/accounting-php/boundaries.test.mjs",
+      "sha256": "a8b035ca0b8109ae30f02d2afbc5dec0967793e61cc897d69e13bd6274a4a929",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "accounting-php",
+        "role": "boundaries",
+        "purpose": "PHP accounting matches Node: approved chart, balanced double entry once per source reference, reversals instead of edits, period locks, trial balance, ledgers, journal and the invoicing-view import with mapping and locked-period reporting.",
+        "receipt": "tests/completed/accounting-php-20261104101148413.json"
+      }
+    },
+    {
+      "path": "tests/pairs/ad-campaigns-php/behavior.test.mjs",
+      "sha256": "39938ed0178d42fd6c3bd968ff0f47f79780399d6b3a0c617bd6fbd5ee860a10",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "ad-campaigns-php",
+        "role": "behavior",
+        "purpose": "PHP ad plans match Node: owner approval of the budget, live only with the platform campaign ID, edits only from draft, each report line recorded once, unknown conversions kept unknown, append-only spend and history, and the same refusals.",
+        "receipt": "tests/completed/ad-campaigns-php-20261104094338399.json"
+      }
+    },
+    {
+      "path": "tests/pairs/ad-campaigns-php/boundaries.test.mjs",
+      "sha256": "b6b96b7259ada20f5d912d9e5ae500d0b31dde78c0e7086ebc778f3edbc4547d",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "ad-campaigns-php",
+        "role": "boundaries",
+        "purpose": "PHP ad plans match Node: owner approval of the budget, live only with the platform campaign ID, edits only from draft, each report line recorded once, unknown conversions kept unknown, append-only spend and history, and the same refusals.",
+        "receipt": "tests/completed/ad-campaigns-php-20261104094338399.json"
+      }
+    },
+    {
+      "path": "tests/pairs/ai-budgets-php/behavior.test.mjs",
+      "sha256": "9de92cf3948422776012330f0953dbb2ecf797dd78d93cae6fe1ddfa97ebfb6c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "ai-budgets-php",
+        "role": "behavior",
+        "purpose": "PHP spending budgets reserve, commit, release, expire, alert, pause and accept owner overrides exactly as the Node ledger, with the same refusals.",
+        "receipt": "tests/completed/ai-budgets-php-20261104092955493.json"
+      }
+    },
+    {
+      "path": "tests/pairs/ai-budgets-php/boundaries.test.mjs",
+      "sha256": "aff01ba4e78ed3555a91665e3add0810b6d1550944f2e634ed31252be8e3f17e",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "ai-budgets-php",
+        "role": "boundaries",
+        "purpose": "PHP spending budgets reserve, commit, release, expire, alert, pause and accept owner overrides exactly as the Node ledger, with the same refusals.",
+        "receipt": "tests/completed/ai-budgets-php-20261104092955493.json"
+      }
+    },
+    {
+      "path": "tests/pairs/appointments-date-validation/behavior.test.mjs",
+      "sha256": "cc108ee75cf2db663b0baf7a300e72720c1b08dbb7ad52f9c4119aa63bb55ddf",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "appointments-date-validation",
+        "role": "behavior",
+        "purpose": "Impossible calendar dates are rejected as validation errors instead of crashing appointment and kernel date checks, while real dates including leap days still work.",
+        "receipt": "tests/completed/appointments-date-validation-20261103201939598.json"
+      }
+    },
+    {
+      "path": "tests/pairs/appointments-date-validation/boundaries.test.mjs",
+      "sha256": "3334328665ba5468c486d2cf41e82e91fbb64e943c2bd0885cea7cd59d79c47f",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "appointments-date-validation",
+        "role": "boundaries",
+        "purpose": "Impossible calendar dates are rejected as validation errors instead of crashing appointment and kernel date checks, while real dates including leap days still work.",
+        "receipt": "tests/completed/appointments-date-validation-20261103201939598.json"
+      }
+    },
+    {
+      "path": "tests/pairs/appointments-slot-bounds/behavior.test.mjs",
+      "sha256": "dcde5497d4052a634f89c1873648f4975fbfb18415aa0e2feb63fa8765704be1",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "appointments-slot-bounds",
+        "role": "behavior",
+        "purpose": "Public appointment slot lookups read bookings once per resource, stay ordered across days and resources, and return whole days up to a bounded size so an unauthenticated request cannot force unbounded work.",
+        "receipt": "tests/completed/appointments-slot-bounds-20261103194946347.json"
+      }
+    },
+    {
+      "path": "tests/pairs/appointments-slot-bounds/boundaries.test.mjs",
+      "sha256": "079448b2f1e2ead86cabaf0505d77cfd49f97b21d5becfc2fc3b0d3ae1c774cb",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "appointments-slot-bounds",
+        "role": "boundaries",
+        "purpose": "Public appointment slot lookups read bookings once per resource, stay ordered across days and resources, and return whole days up to a bounded size so an unauthenticated request cannot force unbounded work.",
+        "receipt": "tests/completed/appointments-slot-bounds-20261103194946347.json"
+      }
+    },
+    {
+      "path": "tests/pairs/audit-p0-fixes/behavior.test.mjs",
+      "sha256": "6edfbc4b90c90275d7bae44ce5a62df662378948a2cbba6127058217f719c40c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "audit-p0-fixes",
+        "role": "behavior",
+        "purpose": "Audit of 4 November 2026: complete messaging export, caller erasure beyond 500 rows, members-only classes not booked on a typed email, ambiguous SMS outcomes never retried, exact SMS segments, safe-integer money totals and streaming-bounded webhook bodies, in Node and PHP",
+        "receipt": "tests/completed/audit-p0-fixes-20261104143510129.json"
+      }
+    },
+    {
+      "path": "tests/pairs/audit-p0-fixes/boundaries.test.mjs",
+      "sha256": "5861bbb536cc6c24d1c9846733b94d1bbff3fec1c32d9cbcca1e508073854882",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "audit-p0-fixes",
+        "role": "boundaries",
+        "purpose": "Audit of 4 November 2026: complete messaging export, caller erasure beyond 500 rows, members-only classes not booked on a typed email, ambiguous SMS outcomes never retried, exact SMS segments, safe-integer money totals and streaming-bounded webhook bodies, in Node and PHP",
+        "receipt": "tests/completed/audit-p0-fixes-20261104143510129.json"
+      }
+    },
+    {
+      "path": "tests/pairs/automations-node/behavior.test.mjs",
+      "sha256": "401c45dea3745ec6ad5079abba9ca761a25fd011df7a9df726ae130415332521",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "automations-node",
+        "role": "behavior",
+        "purpose": "Automations: signed inbound events and daily schedule triggers run once per event, conditions and templates fill tasks and signed outbound deliveries with hop and idempotency headers, rules start disabled and re-disable on edit, hop limit and hourly cap stop loops and floods, outbound goes only to approved public hosts, server errors retry three times and timeouts stay uncertain for staff.",
+        "receipt": "tests/completed/automations-node-20261104083222725.json"
+      }
+    },
+    {
+      "path": "tests/pairs/automations-node/boundaries.test.mjs",
+      "sha256": "906cac76d6ec40d515d3e7a67e5e8ceaea25ed59289df6358605d587a2b62691",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "automations-node",
+        "role": "boundaries",
+        "purpose": "Automations: signed inbound events and daily schedule triggers run once per event, conditions and templates fill tasks and signed outbound deliveries with hop and idempotency headers, rules start disabled and re-disable on edit, hop limit and hourly cap stop loops and floods, outbound goes only to approved public hosts, server errors retry three times and timeouts stay uncertain for staff.",
+        "receipt": "tests/completed/automations-node-20261104083222725.json"
+      }
+    },
+    {
+      "path": "tests/pairs/automations-php/behavior.test.mjs",
+      "sha256": "dcb9029aeac0424325d1db5db1bfe3cd5f667f6ee39e8f04f9f490f150747ac6",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "automations-php",
+        "role": "behavior",
+        "purpose": "PHP automations match Node: approved public hosts, validated rules that start disabled with a once-shown secret, signed inbound events run once, conditions, hop and hourly caps, once-per-day schedules, signed idempotent deliveries with uncertain timeouts and retries, staff resolution and byte-identical rule and delivery JSON.",
+        "receipt": "tests/completed/automations-php-20261104135906778.json"
+      }
+    },
+    {
+      "path": "tests/pairs/automations-php/boundaries.test.mjs",
+      "sha256": "f79cc008d5a55545ede3b2b597245bbb26c75f617827578fa50f874d1b386d99",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "automations-php",
+        "role": "boundaries",
+        "purpose": "PHP automations match Node: approved public hosts, validated rules that start disabled with a once-shown secret, signed inbound events run once, conditions, hop and hourly caps, once-per-day schedules, signed idempotent deliveries with uncertain timeouts and retries, staff resolution and byte-identical rule and delivery JSON.",
+        "receipt": "tests/completed/automations-php-20261104135906778.json"
+      }
+    },
+    {
+      "path": "tests/pairs/budgets-chat-node/behavior.test.mjs",
+      "sha256": "89c40b4f1e34c18c28ce9a1dc340cce9ddaa7728ad0b234f8b7b2a4398ceb902",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "budgets-chat-node",
+        "role": "behavior",
+        "purpose": "Spending budgets reserve atomically (a multi-process race never exceeds the limit), commit actual cost with visible overruns, release and expire holds, pause, alert and accept owner overrides; web chat answers only from published approved entries with the source and a disclosure, refuses ties and unclear matches, escalates to a person, logs gaps and prunes question text.",
+        "receipt": "tests/completed/budgets-chat-node-20261103210558796.json"
+      }
+    },
+    {
+      "path": "tests/pairs/budgets-chat-node/boundaries.test.mjs",
+      "sha256": "7b01bed20868299013e7c92b7b0c42ffb13cd4c0005169c43c13afb1f9ed7ad8",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "budgets-chat-node",
+        "role": "boundaries",
+        "purpose": "Spending budgets reserve atomically (a multi-process race never exceeds the limit), commit actual cost with visible overruns, release and expire holds, pause, alert and accept owner overrides; web chat answers only from published approved entries with the source and a disclosure, refuses ties and unclear matches, escalates to a person, logs gaps and prunes question text.",
+        "receipt": "tests/completed/budgets-chat-node-20261103210558796.json"
+      }
+    },
+    {
+      "path": "tests/pairs/call-handling-node/behavior.test.mjs",
+      "sha256": "d3e7855ee5d064a284590d87167b38fd008ab3c10be803fecdf19232c44b7649",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "call-handling-node",
+        "role": "behavior",
+        "purpose": "Call handling: signed Twilio Voice steps, menu, hours, forwarding only in opening hours under a daily cap, disclosure before recording, one callback per call from the call log, escaped TwiML, forged or unconfigured requests refused.",
+        "receipt": "tests/completed/call-handling-node-20261104082822714.json"
+      }
+    },
+    {
+      "path": "tests/pairs/call-handling-node/boundaries.test.mjs",
+      "sha256": "c3b86db503a14749d05e60ca50c8dc5fe290b75566ce23f3eb566f211bb51959",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "call-handling-node",
+        "role": "boundaries",
+        "purpose": "Call handling: signed Twilio Voice steps, menu, hours, forwarding only in opening hours under a daily cap, disclosure before recording, one callback per call from the call log, escaped TwiML, forged or unconfigured requests refused.",
+        "receipt": "tests/completed/call-handling-node-20261104082822714.json"
+      }
+    },
+    {
+      "path": "tests/pairs/call-handling-php/behavior.test.mjs",
+      "sha256": "dcf506aa426374166388cc5f995aca49982d075966225e299a49d77ff3d8280d",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "call-handling-php",
+        "role": "behavior",
+        "purpose": "PHP call handling matches Node: verified Twilio Voice steps answered with identical escaped TwiML, opening-hours forwarding with a daily cap, voicemail with disclosure, one callback per recorded call with its reason, ignored foreign recordings, call log, erasure and the same refusals.",
+        "receipt": "tests/completed/call-handling-php-20261104134507545.json"
+      }
+    },
+    {
+      "path": "tests/pairs/call-handling-php/boundaries.test.mjs",
+      "sha256": "2ca3fbcf59a2f2429c30dc7cac45ef5e0c7a73046a979f547d78afbff8ef7641",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "call-handling-php",
+        "role": "boundaries",
+        "purpose": "PHP call handling matches Node: verified Twilio Voice steps answered with identical escaped TwiML, opening-hours forwarding with a daily cap, voicemail with disclosure, one callback per recorded call with its reason, ignored foreign recordings, call log, erasure and the same refusals.",
+        "receipt": "tests/completed/call-handling-php-20261104134507545.json"
+      }
+    },
+    {
+      "path": "tests/pairs/catalog-scope-honesty/behavior.test.mjs",
+      "sha256": "ec896bc79b1cc1218df26fb19ebcf0f954586dba45979091334777b24dc26895",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "catalog-scope-honesty",
+        "role": "behavior",
+        "purpose": "Audit P1-7/8: the solution resolver adds only technical and safety prerequisites, suggests optional partners without adding them, and records partial module slices (operations, draft-review, call-handling, web-chat, data-import, online-store) without presenting them as the whole service",
+        "receipt": "tests/completed/catalog-scope-honesty-20261104145847656.json"
+      }
+    },
+    {
+      "path": "tests/pairs/catalog-scope-honesty/boundaries.test.mjs",
+      "sha256": "798d06a64527d2db650d3abe5c0ff8835105977d70b0f2f84bada81ee36dff07",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "catalog-scope-honesty",
+        "role": "boundaries",
+        "purpose": "Audit P1-7/8: the solution resolver adds only technical and safety prerequisites, suggests optional partners without adding them, and records partial module slices (operations, draft-review, call-handling, web-chat, data-import, online-store) without presenting them as the whole service",
+        "receipt": "tests/completed/catalog-scope-honesty-20261104145847656.json"
+      }
+    },
+    {
+      "path": "tests/pairs/check-in-php/behavior.test.mjs",
+      "sha256": "5c276d280bd286742e4c531441ef4f7d410b91b00a841be27cde49d02ff1b2bd",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "check-in-php",
+        "role": "behavior",
+        "purpose": "PHP check-in matches Node: guests and members, repeat-scan protection, membership checks through the shared read model when installed (manual otherwise), overrides with a reason, local-day lists, export, erasure and append-only history.",
+        "receipt": "tests/completed/check-in-php-20261104093004683.json"
+      }
+    },
+    {
+      "path": "tests/pairs/check-in-php/boundaries.test.mjs",
+      "sha256": "d545aed051a5ac279de87327cc5c3b688d56f60183d282bf7593828ca768ae22",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "check-in-php",
+        "role": "boundaries",
+        "purpose": "PHP check-in matches Node: guests and members, repeat-scan protection, membership checks through the shared read model when installed (manual otherwise), overrides with a reason, local-day lists, export, erasure and append-only history.",
+        "receipt": "tests/completed/check-in-php-20261104093004683.json"
+      }
+    },
+    {
+      "path": "tests/pairs/classes-node/behavior.test.mjs",
+      "sha256": "2e457fd94f4346d22c942e847c2459e0cf51db035bf38fa78eb35003de0bc923",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "classes-node",
+        "role": "behavior",
+        "purpose": "Classes: weekly sessions in local time without duplicates, database-enforced capacity, ordered waitlist promoting exactly one person per freed place, idempotent public booking and cancel by private key, capacity changes that never remove bookings, members-only booked by staff with the memberships view checked, and a multi-process race for the last place.",
+        "receipt": "tests/completed/classes-node-20261104143530487.json"
+      }
+    },
+    {
+      "path": "tests/pairs/classes-node/boundaries.test.mjs",
+      "sha256": "30d06c4cb5ff341318644ab4769f033df194eab11b1849d29ea7585b79ed6270",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "classes-node",
+        "role": "boundaries",
+        "purpose": "Classes: weekly sessions in local time without duplicates, database-enforced capacity, ordered waitlist promoting exactly one person per freed place, idempotent public booking and cancel by private key, capacity changes that never remove bookings, members-only booked by staff with the memberships view checked, and a multi-process race for the last place.",
+        "receipt": "tests/completed/classes-node-20261104143530487.json"
+      }
+    },
+    {
+      "path": "tests/pairs/classes-php/behavior.test.mjs",
+      "sha256": "47bbe054e258ab262fa2d41de9fd71ed51b5040d567b7dbc406ed5b3ecb8ea3a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "classes-php",
+        "role": "behavior",
+        "purpose": "PHP classes match Node: local-time weekly schedules without duplicates, database-enforced capacity, ordered waitlist promoting one per freed place, private manage keys, attendance, capacity changes, members-only gating, session cancellation, export and erasure.",
+        "receipt": "tests/completed/classes-php-20261104143541468.json"
+      }
+    },
+    {
+      "path": "tests/pairs/classes-php/boundaries.test.mjs",
+      "sha256": "c8a416dbafc0441e0010aafba3ff47f66ef9ee47c69a9a271edc4113c6e2e3c0",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "classes-php",
+        "role": "boundaries",
+        "purpose": "PHP classes match Node: local-time weekly schedules without duplicates, database-enforced capacity, ordered waitlist promoting one per freed place, private manage keys, attendance, capacity changes, members-only gating, session cancellation, export and erasure.",
+        "receipt": "tests/completed/classes-php-20261104143541468.json"
+      }
+    },
+    {
+      "path": "tests/pairs/client-artifact-identity/behavior.test.mjs",
+      "sha256": "9fc559d3477034bfef28c5c755e696698725b945fb4dbf87c8477da28d11b89c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "client-artifact-identity",
+        "role": "behavior",
+        "purpose": "Generated source archives use storage keys and receipts bound to their actual bytes as well as the client manifest, avoiding overwrite when builder output changes.",
+        "receipt": "tests/completed/client-artifact-identity-20261102220938170.json"
+      }
+    },
+    {
+      "path": "tests/pairs/client-artifact-identity/boundaries.test.mjs",
+      "sha256": "0dc77fc7940a0ba3c584204f271e6dac1c609355026b3217064ddc446c6d6a93",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "client-artifact-identity",
+        "role": "boundaries",
+        "purpose": "Generated source archives use storage keys and receipts bound to their actual bytes as well as the client manifest, avoiding overwrite when builder output changes.",
+        "receipt": "tests/completed/client-artifact-identity-20261102220938170.json"
+      }
+    },
+    {
+      "path": "tests/pairs/client-onboarding/behavior.test.mjs",
+      "sha256": "255ef92a3b8bb725ee4306c65be928529782fbf47934d12823d2b80e8807f099",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "client-onboarding",
+        "role": "behavior",
+        "purpose": "Operators record per business what earns, how it reaches the kit (only the kit's own orders are automatic), when it counts, how it earns, what a refund does and which modules are on; Growth OS rebuilds the program drafts from it, adds provider tasks for anything the kits do not do, and offers Lithuanian and English suggested text per business type. Two businesses of one type configured differently, without claiming an integration that does not exist.",
+        "receipt": "tests/completed/client-onboarding-20261028184720033.json"
+      }
+    },
+    {
+      "path": "tests/pairs/client-onboarding/boundaries.test.mjs",
+      "sha256": "5d2b922b52aae3f6673e0da43ff4707e6e86448e049a80a1c233fb5c86ae5f3b",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "client-onboarding",
+        "role": "boundaries",
+        "purpose": "Operators record per business what earns, how it reaches the kit (only the kit's own orders are automatic), when it counts, how it earns, what a refund does and which modules are on; Growth OS rebuilds the program drafts from it, adds provider tasks for anything the kits do not do, and offers Lithuanian and English suggested text per business type. Two businesses of one type configured differently, without claiming an integration that does not exist.",
+        "receipt": "tests/completed/client-onboarding-20261028184720033.json"
+      }
+    },
+    {
+      "path": "tests/pairs/client-operations/behavior.test.mjs",
+      "sha256": "cc14e88aeed7509f913f36d2730bf9225c429ddb7f525dd8f9fb1976d1574169",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "client-operations",
+        "role": "behavior",
+        "purpose": "A client installation can be backed up (both kits, consistent SQLite copies readable only by the owner of the files), a backup checked and restored (restore drill in a separate process; a tampered backup refused), investigated with a read-only ledger integrity check, and a person's data exported for an access request (owner only) with exports and erasures logged as hashes; the operations guide documents responsibilities, retention, restore, update, rollback, monitoring, roles and versions.",
+        "receipt": "tests/completed/client-operations-20261028223013290.json"
+      }
+    },
+    {
+      "path": "tests/pairs/client-operations/boundaries.test.mjs",
+      "sha256": "dd5f0881005a5144b8e5648da7ca15fff3b3c8f3d013bb2ccce0449d3b66868b",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "client-operations",
+        "role": "boundaries",
+        "purpose": "A client installation can be backed up (both kits, consistent SQLite copies readable only by the owner of the files), a backup checked and restored (restore drill in a separate process; a tampered backup refused), investigated with a read-only ledger integrity check, and a person's data exported for an access request (owner only) with exports and erasures logged as hashes; the operations guide documents responsibilities, retention, restore, update, rollback, monitoring, roles and versions.",
+        "receipt": "tests/completed/client-operations-20261028223013290.json"
+      }
+    },
+    {
+      "path": "tests/pairs/client-source-provenance/behavior.test.mjs",
+      "sha256": "dc18eb5663eaa416865f68c92f2a0da261546d79a2eb66aa8340d661cbf7372a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "client-source-provenance",
+        "role": "behavior",
+        "purpose": "Generated client packages identify their exact input template and record added, modified and removed source files with verifiable hashes.",
+        "receipt": "tests/completed/client-source-provenance-20261102220639819.json"
+      }
+    },
+    {
+      "path": "tests/pairs/client-source-provenance/boundaries.test.mjs",
+      "sha256": "ff6e29230c9a9c69849b46382ae699ab80d2fceb18b565d86007b2e835d33ad2",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "client-source-provenance",
+        "role": "boundaries",
+        "purpose": "Generated client packages identify their exact input template and record added, modified and removed source files with verifiable hashes.",
+        "receipt": "tests/completed/client-source-provenance-20261102220639819.json"
+      }
+    },
+    {
+      "path": "tests/pairs/commerce-authorities/behavior.test.mjs",
+      "sha256": "1a944972141b57e2b4b690df87b5bc8a099fa9e3c9762aa0c2ce9bc42878c45e",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "commerce-authorities",
+        "role": "behavior",
+        "purpose": "Audit P1-11: inventory can be the online store's stock authority through the shared growth_stock_holds ledger (holds, oversell protection, release on cancel, one sale per completed order, unknown SKUs reported), and paid payment requests are applied to orders only on an exact single match, in Node and PHP",
+        "receipt": "tests/completed/commerce-authorities-20261104151009633.json"
+      }
+    },
+    {
+      "path": "tests/pairs/commerce-authorities/boundaries.test.mjs",
+      "sha256": "5842b74204ae525a0514952b3dd9c57e4955b5dfeec3422d671f949374fb4bbe",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "commerce-authorities",
+        "role": "boundaries",
+        "purpose": "Audit P1-11: inventory can be the online store's stock authority through the shared growth_stock_holds ledger (holds, oversell protection, release on cancel, one sale per completed order, unknown SKUs reported), and paid payment requests are applied to orders only on an exact single match, in Node and PHP",
+        "receipt": "tests/completed/commerce-authorities-20261104151009633.json"
+      }
+    },
+    {
+      "path": "tests/pairs/contact-export-snapshot/behavior.test.mjs",
+      "sha256": "001efd1322cbbf8cefb4342d5146e72b03d3b5249ca73054c027d39d0659d909",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "contact-export-snapshot",
+        "role": "behavior",
+        "purpose": "Access exports read a consistent contact family while concurrent writes are excluded and release their transaction on failure.",
+        "receipt": "tests/completed/contact-export-snapshot-20261102221141739.json"
+      }
+    },
+    {
+      "path": "tests/pairs/contact-export-snapshot/boundaries.test.mjs",
+      "sha256": "4bd98ef17554ed90ab8b0f43f92350a4a30cd42039137856171c30e0f60d6c6a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "contact-export-snapshot",
+        "role": "boundaries",
+        "purpose": "Access exports read a consistent contact family while concurrent writes are excluded and release their transaction on failure.",
+        "receipt": "tests/completed/contact-export-snapshot-20261102221141739.json"
+      }
+    },
+    {
+      "path": "tests/pairs/content-signing-node/behavior.test.mjs",
+      "sha256": "e03688f4f1e3d8fcb945d7db56a8fb2bde0a0dd57835b3c6c89e565fe47017c8",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "content-signing-node",
+        "role": "behavior",
+        "purpose": "Translations publish only reviewed text, flag fallbacks and outdated translations after source edits, and list hreflang only for fully reviewed pages; simple e-signatures freeze the text hash, require the invited name, consent and the seen hash, expire, and keep a self-verifying hash chain that detects tampering; draft review requires checked claims, campaign audience permission, owner approval and a recorded hand-off.",
+        "receipt": "tests/completed/content-signing-node-20261103211505810.json"
+      }
+    },
+    {
+      "path": "tests/pairs/content-signing-node/boundaries.test.mjs",
+      "sha256": "bb80a0c9153fdc675b4a7206a670e4ed4bab621b14db97477121d158de55e788",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "content-signing-node",
+        "role": "boundaries",
+        "purpose": "Translations publish only reviewed text, flag fallbacks and outdated translations after source edits, and list hreflang only for fully reviewed pages; simple e-signatures freeze the text hash, require the invited name, consent and the seen hash, expire, and keep a self-verifying hash chain that detects tampering; draft review requires checked claims, campaign audience permission, owner approval and a recorded hand-off.",
+        "receipt": "tests/completed/content-signing-node-20261103211505810.json"
+      }
+    },
+    {
+      "path": "tests/pairs/coverage-map/behavior.test.mjs",
+      "sha256": "d9d6124355c5d5e6d37647e61c115a2eef0c464d5e2e5f05eb7a733d283bf18f",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "coverage-map",
+        "role": "behavior",
+        "purpose": "One versioned coverage map (12 business types and 3 no-blueprint sectors × program features and manual/automatic activity intake) read by Growth OS, the Node kit and the PHP kit; unknown is provider work; imported tiers and referrals stay suggestions until the owner switches them on (D7); newsletters are never ready before a real provider test (D4).",
+        "receipt": "tests/completed/coverage-map-20261028183032101.json"
+      }
+    },
+    {
+      "path": "tests/pairs/coverage-map/boundaries.test.mjs",
+      "sha256": "2d9a7429119f92f0faf91f7e85b2abb92bd6cda0a3fb061a15a4f59f5d31d831",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "coverage-map",
+        "role": "boundaries",
+        "purpose": "One versioned coverage map (12 business types and 3 no-blueprint sectors × program features and manual/automatic activity intake) read by Growth OS, the Node kit and the PHP kit; unknown is provider work; imported tiers and referrals stay suggestions until the owner switches them on (D7); newsletters are never ready before a real provider test (D4).",
+        "receipt": "tests/completed/coverage-map-20261028183032101.json"
+      }
+    },
+    {
+      "path": "tests/pairs/crm-pipeline/behavior.test.mjs",
+      "sha256": "1fed3031616bd40ec5ad764247e50269158c0905fb82b86f6d550146abd19773",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "crm-pipeline",
+        "role": "behavior",
+        "purpose": "Generated Node CRM-only clients support customer-linked sales opportunities, safe retries, stage revisions, privacy export and erasure, with staff permission and tenant boundaries; PHP parity remains open.",
+        "receipt": "tests/completed/crm-pipeline-20261102191053654.json"
+      }
+    },
+    {
+      "path": "tests/pairs/crm-pipeline/boundaries.test.mjs",
+      "sha256": "738b58e136b15b7ec934f99ea4a07203780282ae1a9fac73741ba4c287282b83",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "crm-pipeline",
+        "role": "boundaries",
+        "purpose": "Generated Node CRM-only clients support customer-linked sales opportunities, safe retries, stage revisions, privacy export and erasure, with staff permission and tenant boundaries; PHP parity remains open.",
+        "receipt": "tests/completed/crm-pipeline-20261102191053654.json"
+      }
+    },
+    {
+      "path": "tests/pairs/data-import-node/behavior.test.mjs",
+      "sha256": "cf5ae4c7f33e33db5bc32be9b3db9ad8cb6fb866208ff1bf2362443ff188aa99",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "data-import-node",
+        "role": "behavior",
+        "purpose": "Data import: RFC 4180 parsing, dry runs that write nothing and quarantine bad or duplicate rows with reasons, owner commits under source-wins or fill-empty-only policies, versioned read-model views, missing records reported not deleted, rollback ordered by commit sequence, append-only change history.",
+        "receipt": "tests/completed/data-import-node-20261104083544793.json"
+      }
+    },
+    {
+      "path": "tests/pairs/data-import-node/boundaries.test.mjs",
+      "sha256": "8b132a97317fb6336a14b53795390e1c3c48ef5ff049237701dac1da9f446af5",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "data-import-node",
+        "role": "boundaries",
+        "purpose": "Data import: RFC 4180 parsing, dry runs that write nothing and quarantine bad or duplicate rows with reasons, owner commits under source-wins or fill-empty-only policies, versioned read-model views, missing records reported not deleted, rollback ordered by commit sequence, append-only change history.",
+        "receipt": "tests/completed/data-import-node-20261104083544793.json"
+      }
+    },
+    {
+      "path": "tests/pairs/data-import-php/behavior.test.mjs",
+      "sha256": "eec04415463d1e4d5b4938277cd70fad95a115853c3c8ce27a9584eccb439f62",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "data-import-php",
+        "role": "behavior",
+        "purpose": "PHP data import matches Node: RFC 4180 parsing, mapping, dry run with quarantine reasons, duplicates, missing-from-source reports, owner commit with field policy, byte-identical record JSON and views, ordered rollback and the same refusals.",
+        "receipt": "tests/completed/data-import-php-20261104100533866.json"
+      }
+    },
+    {
+      "path": "tests/pairs/data-import-php/boundaries.test.mjs",
+      "sha256": "f69695ab2ad25764805b9a2bee7d6792243206638877c6f89e67a3ca9728922a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "data-import-php",
+        "role": "boundaries",
+        "purpose": "PHP data import matches Node: RFC 4180 parsing, mapping, dry run with quarantine reasons, duplicates, missing-from-source reports, owner commit with field policy, byte-identical record JSON and views, ordered rollback and the same refusals.",
+        "receipt": "tests/completed/data-import-php-20261104100533866.json"
+      }
+    },
+    {
+      "path": "tests/pairs/engagement-source-overlay/behavior.test.mjs",
+      "sha256": "8582786e1f8d78276024f1910bdae64f3ad626b46c56939bad76c71d6b0dcf34",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "engagement-source-overlay",
+        "role": "behavior",
+        "purpose": "Generated CRM/loyalty source packages carry the current tenant-scoped privacy repair, record its digest, and refuse stale or unexpected engine files.",
+        "receipt": "tests/completed/engagement-source-overlay-20261104165611951.json"
+      }
+    },
+    {
+      "path": "tests/pairs/engagement-source-overlay/boundaries.test.mjs",
+      "sha256": "8c992e902c22bee592266001b84eba7b2a276721e26f6f81db24b635886de1d8",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "engagement-source-overlay",
+        "role": "boundaries",
+        "purpose": "Generated CRM/loyalty source packages carry the current tenant-scoped privacy repair, record its digest, and refuse stale or unexpected engine files.",
+        "receipt": "tests/completed/engagement-source-overlay-20261104165611951.json"
+      }
+    },
+    {
+      "path": "tests/pairs/esign-php/behavior.test.mjs",
+      "sha256": "c9b53373239b3d071d177906ec85e8a29cd1630d4a369eba618f2c5f6f07a732",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "esign-php",
+        "role": "behavior",
+        "purpose": "PHP e-signatures match Node: frozen text and hash, private links, typed name and consent checks, completion, decline, cancel, and a hash chain that Node verifies over rows the PHP twin wrote.",
+        "receipt": "tests/completed/esign-php-20261104094419534.json"
+      }
+    },
+    {
+      "path": "tests/pairs/esign-php/boundaries.test.mjs",
+      "sha256": "7f49b9bb0cd548bb31243a31c7bea3f8eae8a399c484bd9565f687ac8009db43",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "esign-php",
+        "role": "boundaries",
+        "purpose": "PHP e-signatures match Node: frozen text and hash, private links, typed name and consent checks, completion, decline, cancel, and a hash chain that Node verifies over rows the PHP twin wrote.",
+        "receipt": "tests/completed/esign-php-20261104094419534.json"
+      }
+    },
+    {
+      "path": "tests/pairs/growth-measurement-node/behavior.test.mjs",
+      "sha256": "f38c75602292a008ef8fec0c15b2dcb75203363e7d2ceba17479b3d23f4217d1",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "growth-measurement-node",
+        "role": "behavior",
+        "purpose": "Keyword observations keep method and source and never present estimates as measured or missing data as zero; ad campaigns need owner budget approval, a platform campaign ID to go live, record spend lines once and show cost per result only with measured conversions; analytics stores only consented allow-listed events without identifiers, deduplicates event IDs, strips query strings and reports uncollected days as unknown.",
+        "receipt": "tests/completed/growth-measurement-node-20261103211041944.json"
+      }
+    },
+    {
+      "path": "tests/pairs/growth-measurement-node/boundaries.test.mjs",
+      "sha256": "6c0573c6ba069043ced79a8f6451b43651c4c2dd55a399750b9bf09d84516017",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "growth-measurement-node",
+        "role": "boundaries",
+        "purpose": "Keyword observations keep method and source and never present estimates as measured or missing data as zero; ad campaigns need owner budget approval, a platform campaign ID to go live, record spend lines once and show cost per result only with measured conversions; analytics stores only consented allow-listed events without identifiers, deduplicates event IDs, strips query strings and reports uncollected days as unknown.",
+        "receipt": "tests/completed/growth-measurement-node-20261103211041944.json"
+      }
+    },
+    {
+      "path": "tests/pairs/human-handoff-php/behavior.test.mjs",
+      "sha256": "1f311b18a91651315da8eb79636e058c00e681f7a62a61410e346ef06e574518",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "human-handoff-php",
+        "role": "behavior",
+        "purpose": "PHP module kernel (ScopedStore, command ledger, rate windows, append-only history, Api guards) and the support-inbox PHP twin answer a full lifecycle, every refusal class and the public rate cap request-by-request identically to the Node pack, through a shared parity harness.",
+        "receipt": "tests/completed/human-handoff-php-20261104091008398.json"
+      }
+    },
+    {
+      "path": "tests/pairs/human-handoff-php/boundaries.test.mjs",
+      "sha256": "8bc12431a5fd7d3b1e1aa42060010d7e09241f90ff74baa6d64b8d3169ece861",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "human-handoff-php",
+        "role": "boundaries",
+        "purpose": "PHP module kernel (ScopedStore, command ledger, rate windows, append-only history, Api guards) and the support-inbox PHP twin answer a full lifecycle, every refusal class and the public rate cap request-by-request identically to the Node pack, through a shared parity harness.",
+        "receipt": "tests/completed/human-handoff-php-20261104091008398.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-answer-keys/behavior.test.mjs",
+      "sha256": "fb7dc1c1650a0566a32c76658021d0e9b9787a2c619e2d73846d2113bb0dc034",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-answer-keys",
+        "role": "behavior",
+        "purpose": "Intake answers use only explicitly submitted fields and reject prototype keys.",
+        "receipt": "tests/completed/intake-answer-keys-20261102222732562.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-answer-keys/boundaries.test.mjs",
+      "sha256": "0ce78a03ab85af5ac9a953191529e8c12fcb627402629ad952b1ecae61a67673",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-answer-keys",
+        "role": "boundaries",
+        "purpose": "Intake answers use only explicitly submitted fields and reject prototype keys.",
+        "receipt": "tests/completed/intake-answer-keys-20261102222732562.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-http-boundaries/behavior.test.mjs",
+      "sha256": "801bbdf5309ae46574f8504ff2db3646b61a5b1b1a134c7e102cb91c601d135a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-http-boundaries",
+        "role": "behavior",
+        "purpose": "Intake HTTP input enforces bounded JSON, staff origin checks and safe error responses.",
+        "receipt": "tests/completed/intake-http-boundaries-20261102223419509.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-http-boundaries/boundaries.test.mjs",
+      "sha256": "c6343a6eb3d157d66e10efc70eb6800e1d48bea0ccfe5dd4dbfe8d4293d07b81",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-http-boundaries",
+        "role": "boundaries",
+        "purpose": "Intake HTTP input enforces bounded JSON, staff origin checks and safe error responses.",
+        "receipt": "tests/completed/intake-http-boundaries-20261102223419509.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-inbox-pagination/behavior.test.mjs",
+      "sha256": "bc7f92ac1bef1980d2e87e307a57016960d3bb508c0c03ad3d3903c70da1693a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-inbox-pagination",
+        "role": "behavior",
+        "purpose": "Intake staff can page through all requests without losing same-time entries or crossing business boundaries.",
+        "receipt": "tests/completed/intake-inbox-pagination-20261102223614410.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-inbox-pagination/boundaries.test.mjs",
+      "sha256": "9c81a89f76ee088e3dbf06ee46f2fdabe616d04c102d8429534a893d95f4c388",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-inbox-pagination",
+        "role": "boundaries",
+        "purpose": "Intake staff can page through all requests without losing same-time entries or crossing business boundaries.",
+        "receipt": "tests/completed/intake-inbox-pagination-20261102223614410.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-rate-limits/behavior.test.mjs",
+      "sha256": "2861d940d85734818fbce3d80cbf1337e5631dd9154c2c9dbf1761325e8fe770",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-rate-limits",
+        "role": "behavior",
+        "purpose": "Public intake uses a durable business-wide request limit with atomic concurrent enforcement and no trust in client IP headers.",
+        "receipt": "tests/completed/intake-rate-limits-20261102223333837.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-rate-limits/boundaries.test.mjs",
+      "sha256": "838cbd029ea7cae14748c90c839b39a558b43375fe0e1a7494458cef3c4bee8a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-rate-limits",
+        "role": "boundaries",
+        "purpose": "Public intake uses a durable business-wide request limit with atomic concurrent enforcement and no trust in client IP headers.",
+        "receipt": "tests/completed/intake-rate-limits-20261102223333837.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-runtime-persistence/behavior.test.mjs",
+      "sha256": "37540367be5f1fd267872b0531a7b956f14aa9a5cc797f37df87f927cae3bf31",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-runtime-persistence",
+        "role": "behavior",
+        "purpose": "Standalone Node intake persists in the client SQLite file and is isolated between client data directories, including a consistent backup copy.",
+        "receipt": "tests/completed/intake-runtime-persistence-20261102223800428.json"
+      }
+    },
+    {
+      "path": "tests/pairs/intake-runtime-persistence/boundaries.test.mjs",
+      "sha256": "b1e963fda005c5cd8dbdee0b22143ff4fa2b5b2db573fb0f2a2bfae87a2a6c6a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "intake-runtime-persistence",
+        "role": "boundaries",
+        "purpose": "Standalone Node intake persists in the client SQLite file and is isolated between client data directories, including a consistent backup copy.",
+        "receipt": "tests/completed/intake-runtime-persistence-20261102223800428.json"
+      }
+    },
+    {
+      "path": "tests/pairs/inventory-node/behavior.test.mjs",
+      "sha256": "f54aff2b1fe6ec79289d3977eff142d15a63d954ce492971b9b040220281228c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "inventory-node",
+        "role": "behavior",
+        "purpose": "Standalone inventory pack: movement-only stock changes, idempotent receive/sell/count/transfer, reservations that expire, append-only history, database balance checks, reconciliation, owner-only configuration, tenant isolation and a multi-process last-unit race.",
+        "receipt": "tests/completed/inventory-node-20261103201046837.json"
+      }
+    },
+    {
+      "path": "tests/pairs/inventory-node/boundaries.test.mjs",
+      "sha256": "48f337fccf3243de0ec18ebbd0e5be4cd1a7886cf92dc68a02936e522a91951d",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "inventory-node",
+        "role": "boundaries",
+        "purpose": "Standalone inventory pack: movement-only stock changes, idempotent receive/sell/count/transfer, reservations that expire, append-only history, database balance checks, reconciliation, owner-only configuration, tenant isolation and a multi-process last-unit race.",
+        "receipt": "tests/completed/inventory-node-20261103201046837.json"
+      }
+    },
+    {
+      "path": "tests/pairs/inventory-php/behavior.test.mjs",
+      "sha256": "54244affbc6053b0141678398b2c71030a35dbbacd7db1cc0b758c97594a33ee",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "inventory-php",
+        "role": "behavior",
+        "purpose": "PHP inventory matches Node: movements applied once per key, reserved stock protected from sale and transfer, holds that expire, consume and release, counts as one difference movement, reconciliation and an append-only ledger.",
+        "receipt": "tests/completed/inventory-php-20261104102220263.json"
+      }
+    },
+    {
+      "path": "tests/pairs/inventory-php/boundaries.test.mjs",
+      "sha256": "5da98c8c2784f92cf0a884ccf2db1dedd66eac8e7fcb8f25aa7c7ba36ac1404c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "inventory-php",
+        "role": "boundaries",
+        "purpose": "PHP inventory matches Node: movements applied once per key, reserved stock protected from sale and transfer, holds that expire, consume and release, counts as one difference movement, reconciliation and an append-only ledger.",
+        "receipt": "tests/completed/inventory-php-20261104102220263.json"
+      }
+    },
+    {
+      "path": "tests/pairs/invoicing-node/behavior.test.mjs",
+      "sha256": "3afe59371d77238df08ddb876a9df3187aa277bb8321d3312fe9c4dbac870214",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "invoicing-node",
+        "role": "behavior",
+        "purpose": "Standalone invoicing pack: seller settings, drafts, gap-free numbering at issue including concurrent issues, database-enforced immutable issued snapshots, idempotent manual payments without over-payment, numbered credit notes, void without number reuse, accountant journal, export and erasure that retains issued documents.",
+        "receipt": "tests/completed/invoicing-node-20261103201932059.json"
+      }
+    },
+    {
+      "path": "tests/pairs/invoicing-node/boundaries.test.mjs",
+      "sha256": "e78f7e9a16a93fa00fe436d53a4236391236f65fd2a30126a20b1cf7e32d2ee2",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "invoicing-node",
+        "role": "boundaries",
+        "purpose": "Standalone invoicing pack: seller settings, drafts, gap-free numbering at issue including concurrent issues, database-enforced immutable issued snapshots, idempotent manual payments without over-payment, numbered credit notes, void without number reuse, accountant journal, export and erasure that retains issued documents.",
+        "receipt": "tests/completed/invoicing-node-20261103201932059.json"
+      }
+    },
+    {
+      "path": "tests/pairs/invoicing-php/behavior.test.mjs",
+      "sha256": "388d9b30ad99d217096df8c02748c5fc8d9f444ea07e6abe3c4b6d82524ddb6e",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "invoicing-php",
+        "role": "behavior",
+        "purpose": "PHP invoicing matches Node: seller settings, drafts, gap-free numbering at issue, byte-identical immutable snapshots, payments once per key, credit notes, void, overdue lists, journal, the shared journal view, export and erasure that retains issued documents.",
+        "receipt": "tests/completed/invoicing-php-20261104132718636.json"
+      }
+    },
+    {
+      "path": "tests/pairs/invoicing-php/boundaries.test.mjs",
+      "sha256": "f21cff2d0e2a4cf2a2d33030dd82cca2f95cdb997100382fa4241be0d4695e38",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "invoicing-php",
+        "role": "boundaries",
+        "purpose": "PHP invoicing matches Node: seller settings, drafts, gap-free numbering at issue, byte-identical immutable snapshots, payments once per key, credit notes, void, overdue lists, journal, the shared journal view, export and erasure that retains issued documents.",
+        "receipt": "tests/completed/invoicing-php-20261104132718636.json"
+      }
+    },
+    {
+      "path": "tests/pairs/keyword-research-php/behavior.test.mjs",
+      "sha256": "f9ed10d9dff79e9ff50ac43f2a87f4bd0c6eccebba76afd4ffa51d6570e4637a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "keyword-research-php",
+        "role": "behavior",
+        "purpose": "PHP keyword research matches Node: phrases per locale and intent, append-only observations with method and source, latest-versus-measured reporting, unknown instead of zero, clusters, history and the same refusals.",
+        "receipt": "tests/completed/keyword-research-php-20261104093013944.json"
+      }
+    },
+    {
+      "path": "tests/pairs/keyword-research-php/boundaries.test.mjs",
+      "sha256": "541b23830043ace103d95b1065bf6aefd03d15b6aca06aae4111288134f03f09",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "keyword-research-php",
+        "role": "boundaries",
+        "purpose": "PHP keyword research matches Node: phrases per locale and intent, append-only observations with method and source, latest-versus-measured reporting, unknown instead of zero, clusters, history and the same refusals.",
+        "receipt": "tests/completed/keyword-research-php-20261104093013944.json"
+      }
+    },
+    {
+      "path": "tests/pairs/ledger-refunds/behavior.test.mjs",
+      "sha256": "a890e05d4f280cf85e8f38deec5aa5c4b88839bb1507666f54534a591961dd81",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "ledger-refunds",
+        "role": "behavior",
+        "purpose": "Partial and full refunds take back the eligible share of what an activity earned (cumulative, rounded down for the member, exact when complete, once per reference) in both kits; staff can see why an order earned what it did; the PHP kit copies its database before the first migration.",
+        "receipt": "tests/completed/ledger-refunds-20261028174314281.json"
+      }
+    },
+    {
+      "path": "tests/pairs/ledger-refunds/boundaries.test.mjs",
+      "sha256": "d4066c26e4dee111aa5d953bbf6eee05ade86fd1106c7be064812d273b9467ce",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "ledger-refunds",
+        "role": "boundaries",
+        "purpose": "Partial and full refunds take back the eligible share of what an activity earned (cumulative, rounded down for the member, exact when complete, once per reference) in both kits; staff can see why an order earned what it did; the PHP kit copies its database before the first migration.",
+        "receipt": "tests/completed/ledger-refunds-20261028174314281.json"
+      }
+    },
+    {
+      "path": "tests/pairs/local-till-php/behavior.test.mjs",
+      "sha256": "7b60dac03cbe5bbe8f4faeb73d9ba927fdf19d800761388b4215c81fb036d7b0",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "local-till-php",
+        "role": "behavior",
+        "purpose": "PHP local till matches Node: one open session per register, tax-inclusive sales with computed change, gap-free receipts, void of the latest only, refunds never above what was sold, cash-up variance with a note, the day report and append-only receipts.",
+        "receipt": "tests/completed/local-till-php-20261104100524925.json"
+      }
+    },
+    {
+      "path": "tests/pairs/local-till-php/boundaries.test.mjs",
+      "sha256": "0765a2b5e56db56460d0444ebc5b5abb2a2034c01d61f587cea7e7015bc09c32",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "local-till-php",
+        "role": "boundaries",
+        "purpose": "PHP local till matches Node: one open session per register, tax-inclusive sales with computed change, gap-free receipts, void of the latest only, refunds never above what was sold, cash-up variance with a note, the day report and append-only receipts.",
+        "receipt": "tests/completed/local-till-php-20261104100524925.json"
+      }
+    },
+    {
+      "path": "tests/pairs/mail-readiness/behavior.test.mjs",
+      "sha256": "918f8a1b951a09a2acb604c969647c90a3e655f57df75b4f84b40af916628b92",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "mail-readiness",
+        "role": "behavior",
+        "purpose": "Newsletters switch on and send only after a real test message went through the newsletter service with its current settings (D4); changing the service stops sending until a new test; both kits show the owner the same launch checklist; order e-mails never depend on newsletters; later bounces and complaints have a documented manual process.",
+        "receipt": "tests/completed/mail-readiness-20261028183941852.json"
+      }
+    },
+    {
+      "path": "tests/pairs/mail-readiness/boundaries.test.mjs",
+      "sha256": "7de2aec04e0bb528fa60ac589876c1be0fbda682700a58276bd16cd89ef4ca73",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "mail-readiness",
+        "role": "boundaries",
+        "purpose": "Newsletters switch on and send only after a real test message went through the newsletter service with its current settings (D4); changing the service stops sending until a new test; both kits show the owner the same launch checklist; order e-mails never depend on newsletters; later bounces and complaints have a documented manual process.",
+        "receipt": "tests/completed/mail-readiness-20261028183941852.json"
+      }
+    },
+    {
+      "path": "tests/pairs/manual-activities/behavior.test.mjs",
+      "sha256": "f83d9e7d1c78acc5ccbec04f90ee15d6d4793dcb0a707bbf3de8746cd94f929d",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "manual-activities",
+        "role": "behavior",
+        "purpose": "Staff record completed visits, bookings, jobs, membership payments and till sales by hand in both kits: found by name, e-mail or phone; previewed; earned once per reference through the program rules; approved by a second person above the free limit; corrected by reversal; never twice for an order the kit already recorded.",
+        "receipt": "tests/completed/manual-activities-20261028180321478.json"
+      }
+    },
+    {
+      "path": "tests/pairs/manual-activities/boundaries.test.mjs",
+      "sha256": "a6d82532f99609a2e6534ed03fa252d9407f9dabcc12c5eaf32ba13e2aea89f5",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "manual-activities",
+        "role": "boundaries",
+        "purpose": "Staff record completed visits, bookings, jobs, membership payments and till sales by hand in both kits: found by name, e-mail or phone; previewed; earned once per reference through the program rules; approved by a second person above the free limit; corrected by reversal; never twice for an order the kit already recorded.",
+        "receipt": "tests/completed/manual-activities-20261028180321478.json"
+      }
+    },
+    {
+      "path": "tests/pairs/memberships-checkin-node/behavior.test.mjs",
+      "sha256": "92f4f2b8b6574fbbf6fdb4aa240ed27157bd59c33ac74470d7ad13e4b1aef55b",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "memberships-checkin-node",
+        "role": "behavior",
+        "purpose": "Memberships (visit and unlimited plans, idempotent enrolment and visits, computed expiry, pause/resume extending the term, append-only visits and events, erasure) and check-in (duplicate-scan window, member verification through the versioned memberships view, manual mode without it, overrides with a reason, append-only log).",
+        "receipt": "tests/completed/memberships-checkin-node-20261103203751580.json"
+      }
+    },
+    {
+      "path": "tests/pairs/memberships-checkin-node/boundaries.test.mjs",
+      "sha256": "555d20b5a5363ed31cd0eef3704c531f0bfcb65d95dd3a86d72e9c45343ebbde",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "memberships-checkin-node",
+        "role": "boundaries",
+        "purpose": "Memberships (visit and unlimited plans, idempotent enrolment and visits, computed expiry, pause/resume extending the term, append-only visits and events, erasure) and check-in (duplicate-scan window, member verification through the versioned memberships view, manual mode without it, overrides with a reason, append-only log).",
+        "receipt": "tests/completed/memberships-checkin-node-20261103203751580.json"
+      }
+    },
+    {
+      "path": "tests/pairs/memberships-php/behavior.test.mjs",
+      "sha256": "77b7615911070ba22eb2aeb4f95e2348eea2f2bdbbbcd09e57d59d0b75462911",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "memberships-php",
+        "role": "behavior",
+        "purpose": "PHP memberships match Node: plans with byte-identical JSON, enrolment once per key, date-computed status, pause and resume extending the term, renewal, visit use and corrections, cancellation, export, erasure and the shared entitlement view.",
+        "receipt": "tests/completed/memberships-php-20261104101213426.json"
+      }
+    },
+    {
+      "path": "tests/pairs/memberships-php/boundaries.test.mjs",
+      "sha256": "5ef0c3fc30489766ae1e66dcd00ae1846be1d12293faa25952f1887b6d05b59c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "memberships-php",
+        "role": "boundaries",
+        "purpose": "PHP memberships match Node: plans with byte-identical JSON, enrolment once per key, date-computed status, pause and resume extending the term, renewal, visit use and corrections, cancellation, export, erasure and the shared entitlement view.",
+        "receipt": "tests/completed/memberships-php-20261104101213426.json"
+      }
+    },
+    {
+      "path": "tests/pairs/merged-contact-identifiers/behavior.test.mjs",
+      "sha256": "b90e3b36e8195385aab71ae9fec9dfd91d385a5cbb4549e7aee9b867568ae9a1",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "merged-contact-identifiers",
+        "role": "behavior",
+        "purpose": "An authorized access export includes the identifying fields stored on all merged aliases while retaining business and customer isolation.",
+        "receipt": "tests/completed/merged-contact-identifiers-20261102220534806.json"
+      }
+    },
+    {
+      "path": "tests/pairs/merged-contact-identifiers/boundaries.test.mjs",
+      "sha256": "b7e85cc491a1e0bb22ea4b3dcfd38683390c424f4e2703eb82ee36a08add360c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "merged-contact-identifiers",
+        "role": "boundaries",
+        "purpose": "An authorized access export includes the identifying fields stored on all merged aliases while retaining business and customer isolation.",
+        "receipt": "tests/completed/merged-contact-identifiers-20261102220534806.json"
+      }
+    },
+    {
+      "path": "tests/pairs/merged-contact-privacy-php/behavior.test.mjs",
+      "sha256": "9e47b7cbbeec4b04953fb1f68da79921d2270a9faeceb226d1ce9bf0a8239ffe",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "merged-contact-privacy-php",
+        "role": "behavior",
+        "purpose": "Native PHP/PDO SQLite contract for complete merged-contact exports and erasure, including funded accounts, long chains and fail-closed boundaries.",
+        "receipt": "tests/completed/merged-contact-privacy-php-20261103192834427.json"
+      }
+    },
+    {
+      "path": "tests/pairs/merged-contact-privacy-php/boundaries.test.mjs",
+      "sha256": "ce2523bb2d623f2759710ce940ad5b6e2fc030e08d96126f42beaa152e899a3e",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "merged-contact-privacy-php",
+        "role": "boundaries",
+        "purpose": "Native PHP/PDO SQLite contract for complete merged-contact exports and erasure, including funded accounts, long chains and fail-closed boundaries.",
+        "receipt": "tests/completed/merged-contact-privacy-php-20261103192834427.json"
+      }
+    },
+    {
+      "path": "tests/pairs/merged-contact-privacy/behavior.test.mjs",
+      "sha256": "7c7fcf9b42399037681f9ae12251c52cc27027881b5000df74510e6ae785e5a4",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "merged-contact-privacy",
+        "role": "behavior",
+        "purpose": "Node SQLite exports and erases complete merged-contact families without losing consent history, ledger integrity, tenant isolation or all-or-nothing behavior.",
+        "receipt": "tests/completed/merged-contact-privacy-20261102215948918.json"
+      }
+    },
+    {
+      "path": "tests/pairs/merged-contact-privacy/boundaries.test.mjs",
+      "sha256": "b915c18e3a6342e0154196c42194ba0e50a9917948c09b5d2142f668faa9edd8",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "merged-contact-privacy",
+        "role": "boundaries",
+        "purpose": "Node SQLite exports and erases complete merged-contact families without losing consent history, ledger integrity, tenant isolation or all-or-nothing behavior.",
+        "receipt": "tests/completed/merged-contact-privacy-20261102215948918.json"
+      }
+    },
+    {
+      "path": "tests/pairs/messaging-node/behavior.test.mjs",
+      "sha256": "8a8a402cc2ee1f7adf2d0ab8fec8de51341070c5724e87be5142240cd99f5c18",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "messaging-node",
+        "role": "behavior",
+        "purpose": "SMS and WhatsApp: no sending before a live provider test with the current settings and owner activation, purpose-specific permission with wording evidence re-checked at send time, STOP/START suppression, segment counting and monthly caps, uncertain outcomes never auto-retried, signed Twilio and Meta callbacks applied once without downgrade, the WhatsApp 24-hour window and template purposes, and provider adapters mapping definite versus retryable failures.",
+        "receipt": "tests/completed/messaging-node-20261103205635736.json"
+      }
+    },
+    {
+      "path": "tests/pairs/messaging-node/boundaries.test.mjs",
+      "sha256": "95ee00b367ea873e5195b60bd7be5e3157ecaf553b4f035505dca4d3239599c9",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "messaging-node",
+        "role": "boundaries",
+        "purpose": "SMS and WhatsApp: no sending before a live provider test with the current settings and owner activation, purpose-specific permission with wording evidence re-checked at send time, STOP/START suppression, segment counting and monthly caps, uncertain outcomes never auto-retried, signed Twilio and Meta callbacks applied once without downgrade, the WhatsApp 24-hour window and template purposes, and provider adapters mapping definite versus retryable failures.",
+        "receipt": "tests/completed/messaging-node-20261103205635736.json"
+      }
+    },
+    {
+      "path": "tests/pairs/messaging-php/behavior.test.mjs",
+      "sha256": "43034aae9c68331873caaf925b102f2b62bb662c7fecf70d905c5283b812e433",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "messaging-php",
+        "role": "behavior",
+        "purpose": "PHP messaging matches Node: settings that deactivate on change, live provider tests before activation, purpose permissions, suppression, segments and monthly caps, dispatch with uncertain outcomes and retries, staff resolution, signed Twilio and Meta callbacks applied once, the Meta handshake, export and erasure.",
+        "receipt": "tests/completed/messaging-php-20261104143519346.json"
+      }
+    },
+    {
+      "path": "tests/pairs/messaging-php/boundaries.test.mjs",
+      "sha256": "f3143499efd41873108972b3fc65c08167a2d815fd088adb05ad7dd97d00147e",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "messaging-php",
+        "role": "boundaries",
+        "purpose": "PHP messaging matches Node: settings that deactivate on change, live provider tests before activation, purpose permissions, suppression, segments and monthly caps, dispatch with uncertain outcomes and retries, staff resolution, signed Twilio and Meta callbacks applied once, the Meta handshake, export and erasure.",
+        "receipt": "tests/completed/messaging-php-20261104143519346.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-layer-evidence/behavior.test.mjs",
+      "sha256": "780540083c9d80ed0911e479316697a6d210f8efe988ef5dc804bc20084ae337",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-layer-evidence",
+        "role": "behavior",
+        "purpose": "Scope observations by module, layer, runtime, build, plan and business without inferring client acceptance.",
+        "receipt": "tests/completed/module-layer-evidence-20261103152022859.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-layer-evidence/boundaries.test.mjs",
+      "sha256": "8a00fab4f8f09a1f47d13e06d3e7ec2514ed78311b94a1337181add94d9c0261",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-layer-evidence",
+        "role": "boundaries",
+        "purpose": "Scope observations by module, layer, runtime, build, plan and business without inferring client acceptance.",
+        "receipt": "tests/completed/module-layer-evidence-20261103152022859.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-layer-project/behavior.test.mjs",
+      "sha256": "db58ee929359e1843de0f4f69944893ecbcdcf2d171f60d4ea861029c7b89e6c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-layer-project",
+        "role": "behavior",
+        "purpose": "Persist authorized layer observations with revision, retry, identity and read-only boundaries.",
+        "receipt": "tests/completed/module-layer-project-20261103152025073.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-layer-project/boundaries.test.mjs",
+      "sha256": "aaf87e163e71d5a0351a8d0bf10cb370d9e33fcc6cd5e56a3d8bfc71588bd05b",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-layer-project",
+        "role": "boundaries",
+        "purpose": "Persist authorized layer observations with revision, retry, identity and read-only boundaries.",
+        "receipt": "tests/completed/module-layer-project-20261103152025073.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-layer-review/behavior.test.mjs",
+      "sha256": "261961e5570aa077428549639b58ea3a97ed7431f594e94409ec3295c0880309",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-layer-review",
+        "role": "behavior",
+        "purpose": "Map each original runbook card to independently reviewable layers with source and runtime limits made explicit.",
+        "receipt": "tests/completed/module-layer-review-20261103152321872.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-layer-review/boundaries.test.mjs",
+      "sha256": "33f0dfb34849899883d464ed26353b02de8f065f2b7ea616fc252804d97c2fc2",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-layer-review",
+        "role": "boundaries",
+        "purpose": "Map each original runbook card to independently reviewable layers with source and runtime limits made explicit.",
+        "receipt": "tests/completed/module-layer-review-20261103152321872.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-layer-ui/behavior.test.mjs",
+      "sha256": "c5b53e1b4c94bd3f4f748a4abf13bc61e65f1fe116bad3ac8d76982d6b4482d0",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-layer-ui",
+        "role": "behavior",
+        "purpose": "Render per-module layer plans and project evidence with honest scope and permission boundaries.",
+        "receipt": "tests/completed/module-layer-ui-20261103152026138.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-layer-ui/boundaries.test.mjs",
+      "sha256": "4eb8503414873e27de305086d2c1ae21e6f1a8f6c19c8207e40206d26d1d01a4",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-layer-ui",
+        "role": "boundaries",
+        "purpose": "Render per-module layer plans and project evidence with honest scope and permission boundaries.",
+        "receipt": "tests/completed/module-layer-ui-20261103152026138.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-pack-framework/behavior.test.mjs",
+      "sha256": "6937e28033bf854418cdeb4c5389d0108235411411e0e4bf5352527754d719da",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-pack-framework",
+        "role": "behavior",
+        "purpose": "Shared Node module kernel and pack system: command ledger replay/conflict/erasure, gap-free sequences, exact minor-unit money with real currency exponents, append-only tables, rate caps, and generic admin/public handlers; every pack registers once, maps to a solution, ships only its own files plus the kernel, compiles, and is refused on PHP unless it has a parity-tested PHP twin.",
+        "receipt": "tests/completed/module-pack-framework-20261104145839985.json"
+      }
+    },
+    {
+      "path": "tests/pairs/module-pack-framework/boundaries.test.mjs",
+      "sha256": "56dd11a9277329b67518a45032e95ed0b61a3edb0f8aaf376692fec0006fcc36",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "module-pack-framework",
+        "role": "boundaries",
+        "purpose": "Shared Node module kernel and pack system: command ledger replay/conflict/erasure, gap-free sequences, exact minor-unit money with real currency exponents, append-only tables, rate caps, and generic admin/public handlers; every pack registers once, maps to a solution, ships only its own files plus the kernel, compiles, and is refused on PHP unless it has a parity-tested PHP twin.",
+        "receipt": "tests/completed/module-pack-framework-20261104145839985.json"
+      }
+    },
+    {
+      "path": "tests/pairs/online-store-php/behavior.test.mjs",
+      "sha256": "32a126e312f88fd038dfd058bd304f1014c0dd1b1166a5585eef466c4b5a9e1c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "online-store-php",
+        "role": "behavior",
+        "purpose": "PHP online store matches Node: settings, products, server-priced tax-inclusive orders with stock and delivery fees, order replay and conflict by key, private view and cancel links, the order flow, recorded payments, restocking, export and erasure.",
+        "receipt": "tests/completed/online-store-php-20261104132725208.json"
+      }
+    },
+    {
+      "path": "tests/pairs/online-store-php/boundaries.test.mjs",
+      "sha256": "e291d738a46919596044cb05325ff9663da801c97ba7ac0b12eb5bac2808ca4f",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "online-store-php",
+        "role": "boundaries",
+        "purpose": "PHP online store matches Node: settings, products, server-priced tax-inclusive orders with stock and delivery fees, order replay and conflict by key, private view and cancel links, the order flow, recorded payments, restocking, export and erasure.",
+        "receipt": "tests/completed/online-store-php-20261104132725208.json"
+      }
+    },
+    {
+      "path": "tests/pairs/operations-node/behavior.test.mjs",
+      "sha256": "4d7d0572efbc213f158f466ef882279f9fbb89be7c5cfefad91ea42f579b35ef",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "operations-node",
+        "role": "behavior",
+        "purpose": "Operations: consistent VACUUM INTO backups with hash and row-count manifests kept by count, restore drills on a copy returned through the real async handler, detection of tampered or missing copies, health failing on stale backups and warning on failed drills or items needing a person, an ok/warn/fail-only public status, and owner-only actions.",
+        "receipt": "tests/completed/operations-node-20261103211815992.json"
+      }
+    },
+    {
+      "path": "tests/pairs/operations-node/boundaries.test.mjs",
+      "sha256": "dcbe4605ba4d157c1b2a44da31585bcf9af86cf9ca556eb3398633a0d6933e23",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "operations-node",
+        "role": "boundaries",
+        "purpose": "Operations: consistent VACUUM INTO backups with hash and row-count manifests kept by count, restore drills on a copy returned through the real async handler, detection of tampered or missing copies, health failing on stale backups and warning on failed drills or items needing a person, an ok/warn/fail-only public status, and owner-only actions.",
+        "receipt": "tests/completed/operations-node-20261103211815992.json"
+      }
+    },
+    {
+      "path": "tests/pairs/operations-php/behavior.test.mjs",
+      "sha256": "844d70dfc1d1ed2caf3fa270beb6c5e533e0def13b02fe778210779cec4009aa",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "operations-php",
+        "role": "behavior",
+        "purpose": "PHP operations matches Node: VACUUM INTO backups with manifests and retention on disk, restore drills on a copy that catch missing or tampered files, health and public status signals, and the same refusals.",
+        "receipt": "tests/completed/operations-php-20261104093036339.json"
+      }
+    },
+    {
+      "path": "tests/pairs/operations-php/boundaries.test.mjs",
+      "sha256": "ce380e2e8123feba84d97a82d9cfb4e566f0a0f6eb2186d383f3d93653789cb7",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "operations-php",
+        "role": "boundaries",
+        "purpose": "PHP operations matches Node: VACUUM INTO backups with manifests and retention on disk, restore drills on a copy that catch missing or tampered files, health and public status signals, and the same refusals.",
+        "receipt": "tests/completed/operations-php-20261104093036339.json"
+      }
+    },
+    {
+      "path": "tests/pairs/optional-integrations-selection/behavior.test.mjs",
+      "sha256": "662d97c50699c959c8aabcc57cca38c0bc4d3b73e6900cbbc0ccc03905052317",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "optional-integrations-selection",
+        "role": "behavior",
+        "purpose": "Audit P1-9: optional integrations between packs (memberships for check-in and classes, invoicing for accounting) follow the client's enabled modules in Node and PHP kits, not a leftover database view",
+        "receipt": "tests/completed/optional-integrations-selection-20261104151112740.json"
+      }
+    },
+    {
+      "path": "tests/pairs/optional-integrations-selection/boundaries.test.mjs",
+      "sha256": "6b06721b8a9f3d9cfdc939767a555774895eeb495127d16a640a74eabeceb4c2",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "optional-integrations-selection",
+        "role": "boundaries",
+        "purpose": "Audit P1-9: optional integrations between packs (memberships for check-in and classes, invoicing for accounting) follow the client's enabled modules in Node and PHP kits, not a leftover database view",
+        "receipt": "tests/completed/optional-integrations-selection-20261104151112740.json"
+      }
+    },
+    {
+      "path": "tests/pairs/owner-controls/behavior.test.mjs",
+      "sha256": "f5e7d6a750c5d7db838c5725a8e4a105aff4e8da97ef1e57381c9df5f2ff06fd",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "owner-controls",
+        "role": "behavior",
+        "purpose": "Owners of both kits get a launch checklist and health view (rewards, provider work, estimate, newsletters, approvals, things needing a person, refused program files, failed deliveries, last mail test, last backup), a sample transaction simulator that uses the store's own rules and records nothing, and an owner-only cost estimate that turns outstanding points into an estimated amount.",
+        "receipt": "tests/completed/owner-controls-20261028185749813.json"
+      }
+    },
+    {
+      "path": "tests/pairs/owner-controls/boundaries.test.mjs",
+      "sha256": "84b9e2dddec104ae6e973b7364e04bf1ab13775d64dbc16fb7b1d0ebd17e1833",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "owner-controls",
+        "role": "boundaries",
+        "purpose": "Owners of both kits get a launch checklist and health view (rewards, provider work, estimate, newsletters, approvals, things needing a person, refused program files, failed deliveries, last mail test, last backup), a sample transaction simulator that uses the store's own rules and records nothing, and an owner-only cost estimate that turns outstanding points into an estimated amount.",
+        "receipt": "tests/completed/owner-controls-20261028185749813.json"
+      }
+    },
+    {
+      "path": "tests/pairs/payment-requests-node/behavior.test.mjs",
+      "sha256": "a2aa0f7368ad5d2590f7b72881a7d344a40a2770af403a741a239e9186a6db2e",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "payment-requests-node",
+        "role": "behavior",
+        "purpose": "Payment requests: manual payments with evidence, monotonic refunds, Stripe Checkout with idempotency keys, webhook signatures verified on the raw body with tolerance and rotation, duplicate/stale/out-of-order and foreign-business events, amount mismatch kept unpaid, and an uncertain outcome resolved by replaying the identical idempotent request.",
+        "receipt": "tests/completed/payment-requests-node-20261103204626680.json"
+      }
+    },
+    {
+      "path": "tests/pairs/payment-requests-node/boundaries.test.mjs",
+      "sha256": "3708a0fed34ab391e2fca48d8ea194069d143c3364a93ee99fa2673cd090c277",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "payment-requests-node",
+        "role": "boundaries",
+        "purpose": "Payment requests: manual payments with evidence, monotonic refunds, Stripe Checkout with idempotency keys, webhook signatures verified on the raw body with tolerance and rotation, duplicate/stale/out-of-order and foreign-business events, amount mismatch kept unpaid, and an uncertain outcome resolved by replaying the identical idempotent request.",
+        "receipt": "tests/completed/payment-requests-node-20261103204626680.json"
+      }
+    },
+    {
+      "path": "tests/pairs/payment-requests-php/behavior.test.mjs",
+      "sha256": "1cbba27894098e01b5e621c88c0b376f924f155a4bb4c1606b0abf1f89e97a67",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "payment-requests-php",
+        "role": "behavior",
+        "purpose": "PHP payment requests match Node: exact amounts, manual payments, byte-identical Stripe Checkout requests with replayed idempotency keys, uncertain outcomes on timeouts and 5xx, reconciliation, signed webhook events applied once, mismatch and foreign-tenant refusal, refunds and settlement.",
+        "receipt": "tests/completed/payment-requests-php-20261104133535707.json"
+      }
+    },
+    {
+      "path": "tests/pairs/payment-requests-php/boundaries.test.mjs",
+      "sha256": "2ec59ae1fb8db182aaa3116ab021c4ce7aa38e8223ac5ef212b0039d354d6dee",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "payment-requests-php",
+        "role": "boundaries",
+        "purpose": "PHP payment requests match Node: exact amounts, manual payments, byte-identical Stripe Checkout requests with replayed idempotency keys, uncertain outcomes on timeouts and 5xx, reconciliation, signed webhook events applied once, mismatch and foreign-tenant refusal, refunds and settlement.",
+        "receipt": "tests/completed/payment-requests-php-20261104133535707.json"
+      }
+    },
+    {
+      "path": "tests/pairs/php-kernel-helpers/behavior.test.mjs",
+      "sha256": "3b9c72efbca0fea6a9977c223d44fbc289764b2156eccc830658b8c62c35417d",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "php-kernel-helpers",
+        "role": "behavior",
+        "purpose": "PHP kernel helpers match their Node twins case by case: DST-safe local time across zones, gaps and repeats; strict timestamps; money shares, totals, tax-inclusive totals, currencies and formatting; validators and Twilio/HMAC signatures. Known limitation: an empty JSON array where an object is expected is accepted in PHP.",
+        "receipt": "tests/completed/php-kernel-helpers-20261104092944859.json"
+      }
+    },
+    {
+      "path": "tests/pairs/php-kernel-helpers/boundaries.test.mjs",
+      "sha256": "3835803f1d63b9b11c7f0f47d9a26b7e9b5d49fbae6769a2d2c8845625ecf7db",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "php-kernel-helpers",
+        "role": "boundaries",
+        "purpose": "PHP kernel helpers match their Node twins case by case: DST-safe local time across zones, gaps and repeats; strict timestamps; money shares, totals, tax-inclusive totals, currencies and formatting; validators and Twilio/HMAC signatures. Known limitation: an empty JSON array where an object is expected is accepted in PHP.",
+        "receipt": "tests/completed/php-kernel-helpers-20261104092944859.json"
+      }
+    },
+    {
+      "path": "tests/pairs/php-kit-webhooks/behavior.test.mjs",
+      "sha256": "892f87b3709ab52b3de6744a1b6e776f96bf60dc718743a4921ecae4bc503a3e",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "php-kit-webhooks",
+        "role": "behavior",
+        "purpose": "A generated PHP client routes /api/<id>/webhook for webhook packs through the real kit router: signed Stripe events are applied once, the Meta handshake keeps dotted query keys, and forged, stale, oversized or unselected-pack callbacks are refused.",
+        "receipt": "tests/completed/php-kit-webhooks-20261104135930970.json"
+      }
+    },
+    {
+      "path": "tests/pairs/php-kit-webhooks/boundaries.test.mjs",
+      "sha256": "dd96e5707d0decb195d7e3a5bea5a4ed2135291ac9b4b9cbf757f37d169624bb",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "php-kit-webhooks",
+        "role": "boundaries",
+        "purpose": "A generated PHP client routes /api/<id>/webhook for webhook packs through the real kit router: signed Stripe events are applied once, the Meta handshake keeps dotted query keys, and forged, stale, oversized or unselected-pack callbacks are refused.",
+        "receipt": "tests/completed/php-kit-webhooks-20261104135930970.json"
+      }
+    },
+    {
+      "path": "tests/pairs/php-member-pages/behavior.test.mjs",
+      "sha256": "9a028486064ee68fc785321fac79daca4dda8de5e630dc5c1e8c0b66a6e98379",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "php-member-pages",
+        "role": "behavior",
+        "purpose": "The PHP kits serve the member page rebuilt from the Node source (tier, friend code, a box for a friend's code, newsletter switch): the tracked export matches its manifest and the current source, every member call has a PHP route, the builder refuses a stale export and keeps the PHP API, and a browser check walks the page on phone and desktop.",
+        "receipt": "tests/completed/php-member-pages-20261104165559832.json"
+      }
+    },
+    {
+      "path": "tests/pairs/php-member-pages/boundaries.test.mjs",
+      "sha256": "8207af8db9d13a1daee1404aacc12885541cddd005bc02588786a7ac77d95b0d",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "php-member-pages",
+        "role": "boundaries",
+        "purpose": "The PHP kits serve the member page rebuilt from the Node source (tier, friend code, a box for a friend's code, newsletter switch): the tracked export matches its manifest and the current source, every member call has a PHP route, the builder refuses a stale export and keeps the PHP API, and a browser check walks the page on phone and desktop.",
+        "receipt": "tests/completed/php-member-pages-20261104165559832.json"
+      }
+    },
+    {
+      "path": "tests/pairs/php-module-kit/behavior.test.mjs",
+      "sha256": "17d467d3eb703c74a588d52586ca6b3dfd3228dbbd6b1bc88220d4524c3c7be2",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "php-module-kit",
+        "role": "behavior",
+        "purpose": "A generated PHP client kit from the pinned Getspace kit installs the PHP module kernel and only the selected packs, routes /api/admin/<id> and /api/<id> through the real kit router with real sessions, and refuses PHP builds for packs without a parity-tested twin.",
+        "receipt": "tests/completed/php-module-kit-20261104140007680.json"
+      }
+    },
+    {
+      "path": "tests/pairs/php-module-kit/boundaries.test.mjs",
+      "sha256": "bd7ea429c25097e4fe512020a70a2174d4628da75cc1234dfcbeafc1c88c0122",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "php-module-kit",
+        "role": "boundaries",
+        "purpose": "A generated PHP client kit from the pinned Getspace kit installs the PHP module kernel and only the selected packs, routes /api/admin/<id> and /api/<id> through the real kit router with real sessions, and refuses PHP builds for packs without a parity-tested twin.",
+        "receipt": "tests/completed/php-module-kit-20261104140007680.json"
+      }
+    },
+    {
+      "path": "tests/pairs/queue-packs-node/behavior.test.mjs",
+      "sha256": "a69d2a1b1f6a4a591fba4b357cbb614d1143f4a7de9e3a459e271a73d5a24c0d",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "queue-packs-node",
+        "role": "behavior",
+        "purpose": "Nine queue packs (support inbox, feedback, expenses, onboarding, listings, content, profile changes, follow-ups, field jobs) each enforce their own rule through the real API: assignment, written responses and contact permission, owner approval and duplicates, access-removal evidence, identity-matched listings, checked claims, verification evidence and rechecks, marketing permission and opt-outs, dispatch and completion confirmation.",
+        "receipt": "tests/completed/queue-packs-node-20261103202800587.json"
+      }
+    },
+    {
+      "path": "tests/pairs/queue-packs-node/boundaries.test.mjs",
+      "sha256": "1cfee93ae1e674666b283c219e47317ff00ceecc04a50f37c47048cbcc66fca5",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "queue-packs-node",
+        "role": "boundaries",
+        "purpose": "Nine queue packs (support inbox, feedback, expenses, onboarding, listings, content, profile changes, follow-ups, field jobs) each enforce their own rule through the real API: assignment, written responses and contact permission, owner approval and duplicates, access-removal evidence, identity-matched listings, checked claims, verification evidence and rechecks, marketing permission and opt-outs, dispatch and completion confirmation.",
+        "receipt": "tests/completed/queue-packs-node-20261103202800587.json"
+      }
+    },
+    {
+      "path": "tests/pairs/queue-packs-php/behavior.test.mjs",
+      "sha256": "3b87f43c98fbc83b077cbd170baf3d20c488a0d8201f82450e83cc23049eb3d4",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "queue-packs-php",
+        "role": "behavior",
+        "purpose": "PHP twins of 14 queue-backed packs (access, accessibility, change requests, citations, content, retention, drafts, expenses, field service, local SEO, privacy, reputation, onboarding, training) match their Node packs on the lifecycle, pack rules, extra commands and every refusal class.",
+        "receipt": "tests/completed/queue-packs-php-20261104091022753.json"
+      }
+    },
+    {
+      "path": "tests/pairs/queue-packs-php/boundaries.test.mjs",
+      "sha256": "5e513ada560f213f15d6bea56e1ec94deb97ab9704ea04c18c8ebb40f5964be2",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "queue-packs-php",
+        "role": "boundaries",
+        "purpose": "PHP twins of 14 queue-backed packs (access, accessibility, change requests, citations, content, retention, drafts, expenses, field service, local SEO, privacy, reputation, onboarding, training) match their Node packs on the lifecycle, pack rules, extra commands and every refusal class.",
+        "receipt": "tests/completed/queue-packs-php-20261104091022753.json"
+      }
+    },
+    {
+      "path": "tests/pairs/queue-update-keeps-assignment/behavior.test.mjs",
+      "sha256": "435f79b2f4e4fd6b5e2389193540609a3165768fe4a9b313d3c810359b279bda",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "queue-update-keeps-assignment",
+        "role": "behavior",
+        "purpose": "Editing a queue item keeps its assignee, due date and priority unless they are sent, an explicit empty value clears them, and invalid values are refused.",
+        "receipt": "tests/completed/queue-update-keeps-assignment-20261103210157210.json"
+      }
+    },
+    {
+      "path": "tests/pairs/queue-update-keeps-assignment/boundaries.test.mjs",
+      "sha256": "44a97d514ebce62aecc4cf7b48a8af8182cef6c0501696f4a3f219285c5f71ce",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "queue-update-keeps-assignment",
+        "role": "boundaries",
+        "purpose": "Editing a queue item keeps its assignee, due date and priority unless they are sent, an explicit empty value clears them, and invalid values are refused.",
+        "receipt": "tests/completed/queue-update-keeps-assignment-20261103210157210.json"
+      }
+    },
+    {
+      "path": "tests/pairs/quotes-node/behavior.test.mjs",
+      "sha256": "44157ce0b41ed65b0c2937085325f7c48691a1dd6199744858edadae52548cb2",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "quotes-node",
+        "role": "behavior",
+        "purpose": "Standalone quotes pack: numbered versions frozen on send, private per-version customer links that stop on revision, acceptance bound to the current version and validity date, idempotent responses, offline staff responses, append-only evidence, and erasure that keeps accepted quotes.",
+        "receipt": "tests/completed/quotes-node-20261104165545838.json"
+      }
+    },
+    {
+      "path": "tests/pairs/quotes-node/boundaries.test.mjs",
+      "sha256": "80b25b90586bf70216f46f0c9482012c90380093e3b9ab036db7ee2b6f307f1c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "quotes-node",
+        "role": "boundaries",
+        "purpose": "Standalone quotes pack: numbered versions frozen on send, private per-version customer links that stop on revision, acceptance bound to the current version and validity date, idempotent responses, offline staff responses, append-only evidence, and erasure that keeps accepted quotes.",
+        "receipt": "tests/completed/quotes-node-20261104165545838.json"
+      }
+    },
+    {
+      "path": "tests/pairs/quotes-php/behavior.test.mjs",
+      "sha256": "63e1dd20e87901db7c3e4f9690314abdaa0f8980aa2115a0eff9b804ce1d0416",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "quotes-php",
+        "role": "behavior",
+        "purpose": "PHP quotes match Node: business settings, drafts, gap-free numbering, byte-identical frozen versions and hashes, private links that stop working on revision, one response per version, expiry, offline responses, export and erasure that keeps accepted quotes.",
+        "receipt": "tests/completed/quotes-php-20261104102237677.json"
+      }
+    },
+    {
+      "path": "tests/pairs/quotes-php/boundaries.test.mjs",
+      "sha256": "c5e7368afc88cb6d6705ddb5f82b851e6d06261c5a13a1097c8eb15dd63242d9",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "quotes-php",
+        "role": "boundaries",
+        "purpose": "PHP quotes match Node: business settings, drafts, gap-free numbering, byte-identical frozen versions and hashes, private links that stop working on revision, one response per version, expiry, offline responses, export and erasure that keeps accepted quotes.",
+        "receipt": "tests/completed/quotes-php-20261104102237677.json"
+      }
+    },
+    {
+      "path": "tests/pairs/referral-release/behavior.test.mjs",
+      "sha256": "86239f259b69ca33962ae74c2763928b0bb5c20805e42f7c211712f0e9e8e402",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "referral-release",
+        "role": "behavior",
+        "purpose": "Staff can ask to release a blocked referral when the owner allows that kind of block (never a self-referral); another person approves, and a qualifying order made after the referral and before its deadline then pays; unpaid referrals can be cancelled with a reason; in both kits.",
+        "receipt": "tests/completed/referral-release-20261028181108664.json"
+      }
+    },
+    {
+      "path": "tests/pairs/referral-release/boundaries.test.mjs",
+      "sha256": "5bc254f948c42e850f625c80cf0c33a3a04011ede153530a5875b115eabb7be7",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "referral-release",
+        "role": "boundaries",
+        "purpose": "Staff can ask to release a blocked referral when the owner allows that kind of block (never a self-referral); another person approves, and a qualifying order made after the referral and before its deadline then pays; unpaid referrals can be cancelled with a reason; in both kits.",
+        "receipt": "tests/completed/referral-release-20261028181108664.json"
+      }
+    },
+    {
+      "path": "tests/pairs/release-handover/behavior.test.mjs",
+      "sha256": "173acd76d1309ca78d60ad6307ca7f781d52091af88f4393aa9b1b79a297a2ad",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "release-handover",
+        "role": "behavior",
+        "purpose": "Phase 12: the handover carries the release checklist and the ten parts the plan asks for, reports CI as not run, gives every limitation an owner and status, and its capability matrix is regenerated from the coverage map and checked; every phase gate in the plan record is closed or states what is left.",
+        "receipt": "tests/completed/release-handover-20261028230556748.json"
+      }
+    },
+    {
+      "path": "tests/pairs/release-handover/boundaries.test.mjs",
+      "sha256": "852520952c7a1818de86676af5ca657e885705c580d86f2460c1bc6f40345fc0",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "release-handover",
+        "role": "boundaries",
+        "purpose": "Phase 12: the handover carries the release checklist and the ten parts the plan asks for, reports CI as not run, gives every limitation an owner and status, and its capability matrix is regenerated from the coverage map and checked; every phase gate in the plan record is closed or states what is left.",
+        "receipt": "tests/completed/release-handover-20261028230556748.json"
+      }
+    },
+    {
+      "path": "tests/pairs/review-languages/behavior.test.mjs",
+      "sha256": "9891fe30c1c200bf3b1b3066a53ee8b5373f749f2860113479cd9fef3f71eeaa",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "review-languages",
+        "role": "behavior",
+        "purpose": "The owner's review page stays English by default and can switch to Lithuanian (remembered per browser); every fixed text has a Lithuanian translation, messages from the page's own script are translated by whole text or by their start, typed text is never touched, and both kits ship the dictionary.",
+        "receipt": "tests/completed/review-languages-20261028230458412.json"
+      }
+    },
+    {
+      "path": "tests/pairs/review-languages/boundaries.test.mjs",
+      "sha256": "79bcb7c39f71a20d7e9b9c7f11fa98b214cf819914b30ca7ee1dfbb12df20747",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "review-languages",
+        "role": "boundaries",
+        "purpose": "The owner's review page stays English by default and can switch to Lithuanian (remembered per browser); every fixed text has a Lithuanian translation, messages from the page's own script are translated by whole text or by their start, typed text is never touched, and both kits ship the dictionary.",
+        "receipt": "tests/completed/review-languages-20261028230458412.json"
+      }
+    },
+    {
+      "path": "tests/pairs/scan-archive/behavior.test.mjs",
+      "sha256": "05d4df49d37d2ed072e526d1cced273cc6bd39f9ec773ef3ebdf7aceb1716368",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "scan-archive",
+        "role": "behavior",
+        "purpose": "Every DataForSEO answer is archived with its raw response (R2) and indexed by what was asked; a fresh market answer to the exact same request is reused at no cost by any business in the workspace, private data never; history keeps every dated answer; past scans are backfilled once without being changed; a business sees prior knowledge (earlier searches in its market, competitors, neighbours) and the spend ledger shows paid and reused answers.",
+        "receipt": "tests/completed/scan-archive-20261028233121264.json"
+      }
+    },
+    {
+      "path": "tests/pairs/scan-archive/boundaries.test.mjs",
+      "sha256": "5047ecb67eae0933ba0f9c76ce3c1c7b1e5dfa82e65690e68cac8943f36e2e8c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "scan-archive",
+        "role": "boundaries",
+        "purpose": "Every DataForSEO answer is archived with its raw response (R2) and indexed by what was asked; a fresh market answer to the exact same request is reused at no cost by any business in the workspace, private data never; history keeps every dated answer; past scans are backfilled once without being changed; a business sees prior knowledge (earlier searches in its market, competitors, neighbours) and the spend ledger shows paid and reused answers.",
+        "receipt": "tests/completed/scan-archive-20261028233121264.json"
+      }
+    },
+    {
+      "path": "tests/pairs/service-queue-packs-node/behavior.test.mjs",
+      "sha256": "f6ffe64904a487b0de4b1aafb9bce98540378cc33c49a58625a2330fae8e3f80",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "service-queue-packs-node",
+        "role": "behavior",
+        "purpose": "Accessibility review (journey checks, retest evidence, no accepted blockers), privacy requests (30-day due date, identity before work, owner completion or refusal with a recorded legal reason, public cannot set staff fields), access reviews, training sign-off and change requests with owner-agreed scope and verification.",
+        "receipt": "tests/completed/service-queue-packs-node-20261103210154563.json"
+      }
+    },
+    {
+      "path": "tests/pairs/service-queue-packs-node/boundaries.test.mjs",
+      "sha256": "99dc8b723f5780dafc533d2ebc990382da747f4160927e05dd415b8948d27d27",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "service-queue-packs-node",
+        "role": "boundaries",
+        "purpose": "Accessibility review (journey checks, retest evidence, no accepted blockers), privacy requests (30-day due date, identity before work, owner completion or refusal with a recorded legal reason, public cannot set staff fields), access reviews, training sign-off and change requests with owner-agreed scope and verification.",
+        "receipt": "tests/completed/service-queue-packs-node-20261103210154563.json"
+      }
+    },
+    {
+      "path": "tests/pairs/site-analytics-php/behavior.test.mjs",
+      "sha256": "ce5630b82436fc972a80794613b8e28d0674a881ba153691791699192103e135",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "site-analytics-php",
+        "role": "behavior",
+        "purpose": "PHP first-party analytics matches Node: consented allow-listed events counted once, query strings dropped, collection periods with unknown days, goals, sources, top pages, the snippet and the same refusals.",
+        "receipt": "tests/completed/site-analytics-php-20261104093028614.json"
+      }
+    },
+    {
+      "path": "tests/pairs/site-analytics-php/boundaries.test.mjs",
+      "sha256": "d5883f785bdb8ca3e7cdab4b3c1aa9c808d88ec50d400a0443b7a55a4a31ae07",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "site-analytics-php",
+        "role": "boundaries",
+        "purpose": "PHP first-party analytics matches Node: consented allow-listed events counted once, query strings dropped, collection periods with unknown days, goals, sources, top pages, the snippet and the same refusals.",
+        "receipt": "tests/completed/site-analytics-php-20261104093028614.json"
+      }
+    },
+    {
+      "path": "tests/pairs/staff-planning-node/behavior.test.mjs",
+      "sha256": "8edea2b9542a8b8f0b194fbd1c76346e3f591f4c31bb776179184ec158bd5114",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "staff-planning-node",
+        "role": "behavior",
+        "purpose": "Staff planning: overnight shifts in the business time zone, draft/published visibility, database-enforced no-overlap for shifts and time, clock in/out, reasoned manual entries, owner-only approval and an approved-hours export that lists pending time separately.",
+        "receipt": "tests/completed/staff-planning-node-20261103203757990.json"
+      }
+    },
+    {
+      "path": "tests/pairs/staff-planning-node/boundaries.test.mjs",
+      "sha256": "9f62b7a585c4af10553fde678b11e05ffff3e948f64d46cc6e1a23f0545992cb",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "staff-planning-node",
+        "role": "boundaries",
+        "purpose": "Staff planning: overnight shifts in the business time zone, draft/published visibility, database-enforced no-overlap for shifts and time, clock in/out, reasoned manual entries, owner-only approval and an approved-hours export that lists pending time separately.",
+        "receipt": "tests/completed/staff-planning-node-20261103203757990.json"
+      }
+    },
+    {
+      "path": "tests/pairs/staff-planning-php/behavior.test.mjs",
+      "sha256": "b4cb2ea667382f8ec1d76f1d9d7932b4b1de22953490fe3cf8bec15d489e6d4a",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "staff-planning-php",
+        "role": "behavior",
+        "purpose": "PHP staff planning matches Node: local-time shifts across midnight and DST, database-enforced overlap refusal, publishing, clock-in replay, breaks, manual entries, owner decisions, timesheets and approved-hours export.",
+        "receipt": "tests/completed/staff-planning-php-20261104100543383.json"
+      }
+    },
+    {
+      "path": "tests/pairs/staff-planning-php/boundaries.test.mjs",
+      "sha256": "7b21229bd5508f2b742d0f8c513944dd99eae8124e482ad27628b006ed0efd83",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "staff-planning-php",
+        "role": "boundaries",
+        "purpose": "PHP staff planning matches Node: local-time shifts across midnight and DST, database-enforced overlap refusal, publishing, clock-in replay, breaks, manual entries, owner decisions, timesheets and approved-hours export.",
+        "receipt": "tests/completed/staff-planning-php-20261104100543383.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-appointments-node/behavior.test.mjs",
+      "sha256": "2f0946e17ab8c0d12e506bd8ff5beb727ff2bcce88a1ddffd72365e540426f81",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-appointments-node",
+        "role": "behavior",
+        "purpose": "An appointments-only generated Node package contains the digest-checked standalone sources and runs its public and staff routes on real SQLite: owner configuration, single booking per key, customer view/cancel by private key, staff reschedule, owner export and erasure; disabled module, sign-in, staff limits, origin, smuggled fields and PHP are refused.",
+        "receipt": "tests/completed/standalone-appointments-node-20261103193839168.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-appointments-node/boundaries.test.mjs",
+      "sha256": "9bc10e21794835577b8312bc54f8841eef1773e4460861de6e57e3ee26ba0ba4",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-appointments-node",
+        "role": "boundaries",
+        "purpose": "An appointments-only generated Node package contains the digest-checked standalone sources and runs its public and staff routes on real SQLite: owner configuration, single booking per key, customer view/cancel by private key, staff reschedule, owner export and erasure; disabled module, sign-in, staff limits, origin, smuggled fields and PHP are refused.",
+        "receipt": "tests/completed/standalone-appointments-node-20261103193839168.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-appointments-store/behavior.test.mjs",
+      "sha256": "05384eb104040dcbfa819a6f44cacf49b6a765d6b1fc51bf8c0ebeb03e21889b",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-appointments-store",
+        "role": "behavior",
+        "purpose": "Standalone Node SQLite appointments publish local-time slots, book, replay, self-cancel, reschedule, export and erase without CRM, payment or calendar; at most one confirmed booking per resource and time under concurrent connections, buffers and daylight-saving changes.",
+        "receipt": "tests/completed/standalone-appointments-store-20261103192845224.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-appointments-store/boundaries.test.mjs",
+      "sha256": "77cbd8282e20e7ad6785e8eabc14d668e84c42362e1ed32a67e706c505be1e84",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-appointments-store",
+        "role": "boundaries",
+        "purpose": "Standalone Node SQLite appointments publish local-time slots, book, replay, self-cancel, reschedule, export and erase without CRM, payment or calendar; at most one confirmed booking per resource and time under concurrent connections, buffers and daylight-saving changes.",
+        "receipt": "tests/completed/standalone-appointments-store-20261103192845224.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-crm/behavior.test.mjs",
+      "sha256": "2c861e3085815817869e4bfe24093581865f5f7833c9158b7eb0eed3df4889f8",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-crm",
+        "role": "behavior",
+        "purpose": "Generate a CRM contact directory without orders, loyalty or push; select loyalty without restaurant orders; restrict shared customer-value actions and approvals to enabled modules.",
+        "receipt": "tests/completed/standalone-crm-20261102185018438.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-crm/boundaries.test.mjs",
+      "sha256": "ee53f629465c6e75498e55f0c61c6a783d528739f599856010b21e3aa166e7a5",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-crm",
+        "role": "boundaries",
+        "purpose": "Generate a CRM contact directory without orders, loyalty or push; select loyalty without restaurant orders; restrict shared customer-value actions and approvals to enabled modules.",
+        "receipt": "tests/completed/standalone-crm-20261102185018438.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-intake-node/behavior.test.mjs",
+      "sha256": "d6005d81e8a4ffeecb0ded5ce0445a626addee261ec5940f60a4185e3a01125c",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-intake-node",
+        "role": "behavior",
+        "purpose": "Generated Node intake-only clients expose owner-managed forms, a staff inbox and a public duplicate-safe submission flow with permissions and abuse bounds.",
+        "receipt": "tests/completed/standalone-intake-node-20261102223733655.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-intake-node/boundaries.test.mjs",
+      "sha256": "50672daf9e3944fae404e57e8ce09f2a98d6570ac0f10c3073602d1896f59cc7",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-intake-node",
+        "role": "boundaries",
+        "purpose": "Generated Node intake-only clients expose owner-managed forms, a staff inbox and a public duplicate-safe submission flow with permissions and abuse bounds.",
+        "receipt": "tests/completed/standalone-intake-node-20261102223733655.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-intake-store/behavior.test.mjs",
+      "sha256": "e422cf75870832bf17592c2ecbb28fcda32524ead79c0c5cad2ac738bb417d56",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-intake-store",
+        "role": "behavior",
+        "purpose": "Standalone Node SQLite forms and inbox preserve submissions, safe retries, business isolation, privacy removal and concurrent deduplication without CRM or external providers.",
+        "receipt": "tests/completed/standalone-intake-store-20261102222408322.json"
+      }
+    },
+    {
+      "path": "tests/pairs/standalone-intake-store/boundaries.test.mjs",
+      "sha256": "ac7d2f4b1e82c4a7fd0b26a90654e609664c0d542cca5984c14e720026ef3574",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "standalone-intake-store",
+        "role": "boundaries",
+        "purpose": "Standalone Node SQLite forms and inbox preserve submissions, safe retries, business isolation, privacy removal and concurrent deduplication without CRM or external providers.",
+        "receipt": "tests/completed/standalone-intake-store-20261102222408322.json"
+      }
+    },
+    {
+      "path": "tests/pairs/store-till-node/behavior.test.mjs",
+      "sha256": "742b959276ea8fe30872538247ca3dda4cc37cc88d363a705bf059a7ed542cce",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "store-till-node",
+        "role": "behavior",
+        "purpose": "Online store and local till: server prices with tax included, stock that cannot be oversold (including a multi-process race for the last item), idempotent orders and private customer links, payment evidence before completion, restocking on cancel; till sessions with computed change, gap-free append-only receipts, latest-only voids, refunds limited to what was sold, and explained cash variance.",
+        "receipt": "tests/completed/store-till-node-20261103205129390.json"
+      }
+    },
+    {
+      "path": "tests/pairs/store-till-node/boundaries.test.mjs",
+      "sha256": "9a0de9a8718385b5e920c23a4a73a42c1cc3f0d2ac3479730e5f440d3b1c0437",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "store-till-node",
+        "role": "boundaries",
+        "purpose": "Online store and local till: server prices with tax included, stock that cannot be oversold (including a multi-process race for the last item), idempotent orders and private customer links, payment evidence before completion, restocking on cancel; till sessions with computed change, gap-free append-only receipts, latest-only voids, refunds limited to what was sold, and explained cash variance.",
+        "receipt": "tests/completed/store-till-node-20261103205129390.json"
+      }
+    },
+    {
+      "path": "tests/pairs/tier-benefits/behavior.test.mjs",
+      "sha256": "4ffd772de93b747191022ca411bd5472cdb124ef5baa44df1fd4a82a32fb50cb",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "tier-benefits",
+        "role": "behavior",
+        "purpose": "Tier benefits as three separate owner switches in both kits — extra points by the tier held when an activity is recorded, rewards only from a tier (enforced by the server), a one-time thank-you per tier — and staff tier overrides that raise a member's tier until a date after approval by another person.",
+        "receipt": "tests/completed/tier-benefits-20261028180326321.json"
+      }
+    },
+    {
+      "path": "tests/pairs/tier-benefits/boundaries.test.mjs",
+      "sha256": "f5f2d3cd8dc09356954877f545d5c78ab07b3e8356b47f375768020b8d46b056",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "tier-benefits",
+        "role": "boundaries",
+        "purpose": "Tier benefits as three separate owner switches in both kits — extra points by the tier held when an activity is recorded, rewards only from a tier (enforced by the server), a one-time thank-you per tier — and staff tier overrides that raise a member's tier until a date after approval by another person.",
+        "receipt": "tests/completed/tier-benefits-20261028180326321.json"
+      }
+    },
+    {
+      "path": "tests/pairs/translations-php/behavior.test.mjs",
+      "sha256": "5eed1ab23909d4f5dca91fb1a4c69cb8ee1e33b4c5dd3bae560efa18df41b326",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "translations-php",
+        "role": "behavior",
+        "purpose": "PHP translations match Node: reviewed-only publishing, visible fallback, stale detection after source edits, localized paths, hreflang only for fully reviewed pages, the sitemap and the same refusals.",
+        "receipt": "tests/completed/translations-php-20261104094353570.json"
+      }
+    },
+    {
+      "path": "tests/pairs/translations-php/boundaries.test.mjs",
+      "sha256": "554510793776d50b572b1723e404fab50ac5cd215de64e9a39f3af35bb60f6e5",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "translations-php",
+        "role": "boundaries",
+        "purpose": "PHP translations match Node: reviewed-only publishing, visible fallback, stale detection after source edits, localized paths, hreflang only for fully reviewed pages, the sitemap and the same refusals.",
+        "receipt": "tests/completed/translations-php-20261104094353570.json"
+      }
+    },
+    {
+      "path": "tests/pairs/web-chat-php/behavior.test.mjs",
+      "sha256": "3c564c2e250105521c0b0347d174e5dbb6d65bcc1df1d595979e935363e14037",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "web-chat-php",
+        "role": "behavior",
+        "purpose": "PHP web chat matches Node: answers only from published approved entries with source and disclosure, refuses ties, unclear and other-language matches, escalates to a person once per key, logs gaps, prunes question text, and caps public use.",
+        "receipt": "tests/completed/web-chat-php-20261104094318214.json"
+      }
+    },
+    {
+      "path": "tests/pairs/web-chat-php/boundaries.test.mjs",
+      "sha256": "4c7f034fe0aaaf26a458abff7675b8153af8f979cb50e57b0613d5714433ebfc",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "web-chat-php",
+        "role": "boundaries",
+        "purpose": "PHP web chat matches Node: answers only from published approved entries with source and disclosure, refuses ties, unclear and other-language matches, escalates to a person once per key, logs gaps, prunes question text, and caps public use.",
+        "receipt": "tests/completed/web-chat-php-20261104094318214.json"
+      }
+    },
+    {
+      "path": "tests/pairs/work-queue-primitive/behavior.test.mjs",
+      "sha256": "74052581f9aebef7c8a44e5e49d080d399368c98ea503031600e8c995ceaca28",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "work-queue-primitive",
+        "role": "behavior",
+        "purpose": "Shared work-queue primitive: declared state machines, required assignee, owner approval, idempotent creation, public intake limited to public fields, append-only history, overdue/unassigned flags, export and erasure that removes content but keeps the history skeleton, tenant isolation.",
+        "receipt": "tests/completed/work-queue-primitive-20261103202757372.json"
+      }
+    },
+    {
+      "path": "tests/pairs/work-queue-primitive/boundaries.test.mjs",
+      "sha256": "d0fc0b3294421216918281d9196568aade3bb30b4f25197637ea80573786a288",
+      "state": "run",
+      "origin": {
+        "kind": "pair",
+        "pair": "work-queue-primitive",
+        "role": "boundaries",
+        "purpose": "Shared work-queue primitive: declared state machines, required assignee, owner approval, idempotent creation, public intake limited to public fields, append-only history, overdue/unassigned flags, export and erasure that removes content but keeps the history skeleton, tenant isolation.",
+        "receipt": "tests/completed/work-queue-primitive-20261103202757372.json"
+      }
+    }
+  ]
+}
