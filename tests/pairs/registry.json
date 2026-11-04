@@ -1351,6 +1351,22 @@
         }
       ],
       "receipt": "tests/completed/messaging-php-20261104134149646.json"
+    },
+    {
+      "id": "call-handling-php",
+      "purpose": "PHP call handling matches Node: verified Twilio Voice steps answered with identical escaped TwiML, opening-hours forwarding with a daily cap, voicemail with disclosure, one callback per recorded call with its reason, ignored foreign recordings, call log, erasure and the same refusals.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/call-handling-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/call-handling-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/call-handling-php-20261104134507545.json"
     }
   ]
 }
