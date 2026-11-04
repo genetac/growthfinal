@@ -98,6 +98,38 @@
         }
       ],
       "receipt": "tests/completed/standalone-on-kernel-20261104200420792.json"
+    },
+    {
+      "id": "php-staff-signin",
+      "purpose": "Generated PHP clients get a neutral staff sign-in at /admin on the kit's session API (owner or staff, forced first password change, links to the selected staff pages), carry no template identity, and do not link a member page they do not ship",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/php-staff-signin/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/php-staff-signin/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/php-staff-signin-20261104202259423.json"
+    },
+    {
+      "id": "resolver-matrix",
+      "purpose": "Delivery plan W1-c: CRM-only, loyalty-only, intake-only, appointments-only, none and all resolve without blockers on Node and PHP and build kits with exactly their sources; unsupported runtimes and verticals are blocked with named reasons",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/resolver-matrix/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/resolver-matrix/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/resolver-matrix-20261104202305171.json"
     }
   ]
 }

@@ -121,7 +121,7 @@ Per-area standalone result, optional connections and critical proof remain exact
 | W0-e | Make path/newline handling in tests portable (`fileURLToPath`, CRLF-safe Python output, closed SQLite handles before cleanup) | The same suite result on Windows and Linux, POSIX-mode checks scoped to POSIX hosts — **done on Windows 4 Nov** (revisions recorded in the pair registry and stage ledgers); Linux rerun not done |
 | W1-a | Standalone appointments store (Node) | **Done 3 Nov** — `standalone-appointments-store` (11 tests) |
 | W1-b | Appointments routes, pages, builder and backbone wiring | **Done 3 Nov** — `standalone-appointments-node` (5 tests); PHP refused |
-| W1-c | Kernel extraction + pack contract + resolver tests | Intake and appointments run on the kernel; resolver matrix pair |
+| W1-c | Kernel extraction + pack contract + resolver tests | Intake and appointments run on the kernel; resolver matrix pair — **done 4 Nov** (`standalone-on-kernel`, `resolver-matrix`; acceptance scenario A walked in a browser on a generated PHP client) |
 | W1-d | Bring PR #6 catalog into the pack layout | Owner-approved merge; catalog pair green on `main` |
 | W2-a | PHP kernel + intake/appointments/catalog/pipeline vectors | Same vectors pass natively on PHP — **PHP kernel and all 38 pack twins done 4 Nov on PHP 8.3.36 (request-by-request parity pairs); intake and appointments PHP twins done 4 Nov (pairs `intake-php`, `appointments-php`); catalog still open** |
 
@@ -142,7 +142,7 @@ Still open:
 - Product catalog (PR #6) waits on an owner merge decision.
 - Door access, member mobile and payroll need a named provider, device or country.
 - Claude generation needs `@anthropic-ai/sdk` in the kit lockfile.
-- The PHP member-page export was rebuilt on 4 November; a browser check of the rebuilt pages has not been run.
+- The PHP member-page export was rebuilt on 4 November and loads in a browser, but generated PHP clients do not ship it: the exported pages carry the template business's identity. PHP clients get a neutral staff sign-in instead (pair `php-staff-signin`). A member page for PHP clients needs a per-client rebuild or runtime branding — an owner decision.
 - PHP 8.1 and Linux runs, real generated-app builds, real hosts (Wave 3) and live provider tests have not been done.
 
 **Audit fixes (4 November, after the external audit of `51de890`):** the five P0 findings, the red typecheck (P1-6), the webhook body bound (P1-12) and money precision (P2-13) are fixed in both runtimes and covered by the `audit-p0-fixes` pair:

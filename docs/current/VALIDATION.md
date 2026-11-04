@@ -18,6 +18,24 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Acceptance scenario A in a browser; PHP staff sign-in; resolver matrix — 4 November 2026
+
+- **Browser journey (built-in browser, generated PHP client served by `php -S` through the real kit router; modules admin, appointments and accounts):**
+  - The home page links to "Book an appointment" and to the staff page.
+  - `appointments.html` showed Europe/Vilnius slots. A test booking at 09:00 was confirmed, stored as 07:00Z (UTC+2).
+  - The 60-minute service plus its 15-minute buffer removed 09:00, 09:30 and 10:00.
+  - "Bookings on this device" listed the booking. Cancel worked; its `confirm()` was stubbed in the page for the automated click. The slots came back.
+  - After signing in (below), `appointments-admin.html` showed the calendar and configuration.
+- **Findings from that journey:**
+  1. Generated PHP clients do not ship the kit's exported `/admin`, `/mano` and `/virtuve` pages. The builder removes them, and they would carry the template business's name and phone (counted in the page HTML and 11 shared script chunks).
+  2. Nothing replaced the sign-in, so staff pages pointed to a missing `/admin`, and the home page linked "My account" to a missing `/mano`.
+  - Fixed: PHP clients now get a neutral `public_html/admin.html` on the kit's own session API (`/api/admin/login`, `/api/admin/session`, the forced first password change through `/api/admin/settings` or `/api/admin/staff`, logout). It links the selected modules' staff pages, and the home page no longer links a member page on PHP.
+  - Still open: no member page in generated PHP clients. A per-client rebuild or runtime branding of the exported pages is an owner decision.
+  - The rebuilt member page itself loads (checked by serving it). In generated clients it is not shipped for the identity reason above.
+- **New pairs:**
+  - `php-staff-signin` (3 tests): the sign-in page, an owner session with a random test password set through `cron.php owner-password`, a staff API with that session, a refused wrong password, no template identity, and no member link on PHP while Node keeps it.
+  - `resolver-matrix` (4 tests, delivery plan W1-c): on both runtimes, CRM-only, loyalty-only (with its accounts prerequisite), intake-only, appointments-only, none and all four resolve without blockers, and every selection builds a kit with exactly its sources. Visible blockers: `runtime-adapter-required` for `social-login` on PHP and `vertical-adapter-required` for `menu` on a general business. Unknown or duplicate modules are refused, and a blocked selection does not build.
+
 ## Node intake and appointments on the module kernel — 4 November 2026
 
 - `SqliteIntake` and `SqliteAppointments` now extend the kernel's `ScopedStore`: they use its transactions and connection handling, and the overlap trigger is translated in `translate`.
