@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "staff-planning-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T10:05:43.383Z",
+  "sourceBaseCommit": "0f4c46c6a646727315e86f792be59e5511667e3a",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/staff-planning-php/behavior.test.mjs tests/pairs/staff-planning-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "f85f126ccceb62a1ac110fe5c2cf9905451aef612e99cc530043f5720803e245",
+  "testFiles": [
+    {
+      "path": "tests/pairs/staff-planning-php/behavior.test.mjs",
+      "sha256": "b4cb2ea667382f8ec1d76f1d9d7932b4b1de22953490fe3cf8bec15d489e6d4a"
+    },
+    {
+      "path": "tests/pairs/staff-planning-php/boundaries.test.mjs",
+      "sha256": "7b21229bd5508f2b742d0f8c513944dd99eae8124e482ad27628b006ed0efd83"
+    }
+  ]
+}

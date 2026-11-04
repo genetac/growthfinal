@@ -1159,6 +1159,54 @@
         }
       ],
       "receipt": "tests/completed/esign-php-20261104094419534.json"
+    },
+    {
+      "id": "local-till-php",
+      "purpose": "PHP local till matches Node: one open session per register, tax-inclusive sales with computed change, gap-free receipts, void of the latest only, refunds never above what was sold, cash-up variance with a note, the day report and append-only receipts.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/local-till-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/local-till-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/local-till-php-20261104100524925.json"
+    },
+    {
+      "id": "data-import-php",
+      "purpose": "PHP data import matches Node: RFC 4180 parsing, mapping, dry run with quarantine reasons, duplicates, missing-from-source reports, owner commit with field policy, byte-identical record JSON and views, ordered rollback and the same refusals.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/data-import-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/data-import-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/data-import-php-20261104100533866.json"
+    },
+    {
+      "id": "staff-planning-php",
+      "purpose": "PHP staff planning matches Node: local-time shifts across midnight and DST, database-enforced overlap refusal, publishing, clock-in replay, breaks, manual entries, owner decisions, timesheets and approved-hours export.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/staff-planning-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/staff-planning-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/staff-planning-php-20261104100543383.json"
     }
   ]
 }

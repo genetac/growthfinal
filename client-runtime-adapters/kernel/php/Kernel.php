@@ -10,11 +10,13 @@ final class ModuleError extends \RuntimeException {
 final class V {
  public static function bad(string $code,string $message):never{throw new ModuleError($code,$message);}
  public static function isKey(mixed $v):bool{return is_string($v)&&preg_match('/^[a-z][a-z0-9_-]{0,63}$/',$v)===1;}
- public static function isBounded(mixed $v,int $n):bool{return is_string($v)&&trim($v)!==''&&mb_strlen($v)<=$n&&preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/',$v)!==1;}
+ /** JavaScript String.prototype.trim: Unicode white space and line terminators, not only ASCII. */
+ public static function trim(string $v):string{$t=preg_replace('/^[\s\x{FEFF}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+|[\s\x{FEFF}\x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+$/u','',$v);return $t===null?trim($v):$t;}
+ public static function isBounded(mixed $v,int $n):bool{return is_string($v)&&self::trim($v)!==''&&mb_strlen($v)<=$n&&preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/',$v)!==1;}
  public static function isWhole(mixed $v,int|float $min,int|float $max):bool{return is_int($v)&&$v>=$min&&$v<=$max;}
  public static function isDate(mixed $v):bool{if(!is_string($v)||preg_match('/^(\d{4})-(\d{2})-(\d{2})$/',$v,$m)!==1)return false;return checkdate((int)$m[2],(int)$m[3],(int)$m[1]);}
- public static function isEmail(mixed $v):bool{return self::isBounded($v,254)&&preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/',trim((string)$v))===1;}
- public static function text(mixed $v,int $n,string $code='invalid_request',string $label='A value'):string{if(!self::isBounded($v,$n))self::bad($code,$label.' is missing or too long.');return trim((string)$v);}
+ public static function isEmail(mixed $v):bool{return self::isBounded($v,254)&&preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/u',self::trim((string)$v))===1;}
+ public static function text(mixed $v,int $n,string $code='invalid_request',string $label='A value'):string{if(!self::isBounded($v,$n))self::bad($code,$label.' is missing or too long.');return self::trim((string)$v);}
  public static function optionalText(mixed $v,int $n,string $code='invalid_request',string $label='A value'):?string{if($v===null||$v==='')return null;return self::text($v,$n,$code,$label);}
  public static function whole(mixed $v,int|float $min,int|float $max,string $code='invalid_request',string $label='A number'):int{if(!self::isWhole($v,$min,$max))self::bad($code,"$label must be a whole number from $min to $max.");return $v;}
  public static function id(mixed $v,string $code='invalid_request'):string{if(!self::isKey($v))self::bad($code,'An ID must be lowercase letters, digits, - or _.');return $v;}
@@ -35,7 +37,7 @@ final class V {
  }
  public static function iso(mixed $v):string{return self::isoMs(self::stamp($v));}
  public static function isoMs(int $ms):string{return gmdate('Y-m-d\TH:i:s',intdiv($ms,1000)).'.'.str_pad((string)($ms%1000),3,'0',STR_PAD_LEFT).'Z';}
- public static function actor(mixed $v):string{if(!self::isBounded($v,120))self::bad('invalid_actor','A valid staff identity is required.');return trim((string)$v);}
+ public static function actor(mixed $v):string{if(!self::isBounded($v,120))self::bad('invalid_actor','A valid staff identity is required.');return self::trim((string)$v);}
  public static function oneOf(mixed $v,array $values,string $code='invalid_request',string $label='A value'):string{if(!in_array($v,$values,true))self::bad($code,$label.' is not allowed.');return $v;}
  public static function plain(mixed $v,string $code='invalid_request'):array{if(!is_array($v)||($v!==[]&&array_is_list($v)))self::bad($code,'An object is required.');return $v;}
  public static function onlyKeys(array $v,array $allowed,string $code='invalid_request'):array{foreach(array_keys($v) as $k)if(!in_array($k,$allowed,true))self::bad($code,'Unexpected fields were supplied.');return $v;}
