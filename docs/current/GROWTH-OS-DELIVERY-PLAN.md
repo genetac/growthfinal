@@ -123,14 +123,26 @@ Per-area standalone result, optional connections and critical proof remain exact
 | W1-b | Appointments routes, pages, builder and backbone wiring | **Done 3 Nov** — `standalone-appointments-node` (5 tests); PHP refused |
 | W1-c | Kernel extraction + pack contract + resolver tests | Intake and appointments run on the kernel; resolver matrix pair |
 | W1-d | Bring PR #6 catalog into the pack layout | Owner-approved merge; catalog pair green on `main` |
-| W2-a | PHP kernel + intake/appointments/catalog/pipeline vectors | Same vectors pass natively on PHP |
+| W2-a | PHP kernel + intake/appointments/catalog/pipeline vectors | Same vectors pass natively on PHP — **PHP kernel and all 38 pack twins done 4 Nov on PHP 8.3.36 (request-by-request parity pairs); intake, appointments and catalog still open** |
 
 ## 8. Rules carried forward
 
 All safety, privacy, idempotency, money, isolation, provider and evidence rules in the 1.0 plan sections 4, 11, 12 and 13 apply unchanged. In particular: tenant scope is server-derived; disabled modules reject server calls, not just hide buttons; no exactly-once claim for external effects; marketing permission is never inferred; retention is decided per client and data class; estimates are re-made from actual elapsed work after Wave 1, not taken from the earlier 255 person-week arithmetic. No merge, push, deployment, message, payment or provider activation happens without the specific authorization.
 
-## Progress — 3 November 2026 (Node, local fixtures only)
+## Progress — 4 November 2026 (Node and PHP, local fixtures only)
 
-Module kernel, pack generator, generic console and 36 Node module packs are implemented with paired behavior/boundary tests (all completed except `call-handling-node`, which still has one failing assertion on the caller recorded for a missed-forward callback). Packs: inventory, invoicing, quotes, accounting, payment-requests (Stripe adapter), online-store, local-till, messaging (Twilio/Meta), memberships, check-in, classes, staff-planning, nine queue packs, five service/compliance queue packs, ai-budgets, web-chat, keyword-research, ad-campaigns, site-analytics, translations, esign, draft-review, operations, call-handling.
+**Node:** the module kernel, pack generator, generic console and **38 module packs** are implemented with paired behavior/boundary tests, all completed. Since 3 November: `call-handling-node` was fixed, and `automations-node` (typed rules, signed inbound/outbound webhooks, hop and hourly caps) and `data-import-node` (CSV staging, quarantine, field policy, rollback, versioned views) were added.
 
-Still open: PHP parity for every pack (Wave 2), workflow-automation, data import/sync, product catalog (PR #6 merge decision), door-access/member-mobile/payroll (need named hardware/stack/country providers), Claude generation (needs `@anthropic-ai/sdk` in the kit lockfile), stale PHP member-page export, real builds, hosts and provider tests.
+**PHP (Wave 2):** a PHP module kernel ships in `client-runtime-adapters/kernel/php/` and every one of the 38 packs has a PHP twin in `modules/<id>/php/Pack.php`. The kernel mirrors the Node kernel: command ledger, rate windows, append-only triggers, money, time and signatures, the queue engine, budgets, a cURL provider transport and a raw-body webhook route. Each pack's `contract.json` is generated from its Node API, so guards, field allow-lists and the UI schema are declared once. Parity is checked request by request: one script runs against the Node handlers and the PHP twin, and the normalized answers, stored rows and outbound provider requests must be identical. Each PHP pack has its own `<id>-php` pair, plus `queue-packs-php`, `php-kernel-helpers`, `php-module-kit` (a generated PHP client served by `php -S` through the real kit router) and `php-kit-webhooks`. The builder installs the PHP kernel, the selected packs, and the `/api/admin/<id>`, `/api/<id>` and `/api/<id>/webhook` routes. A PHP build is refused for any pack that lacks a twin.
+
+Known PHP differences, recorded in [validation](VALIDATION.md): PHP decodes an empty JSON array where an object is expected as an empty object; without the `intl` extension, web-chat and e-sign skip NFKC folding; a date-time without an offset is read as UTC.
+
+Still open:
+- The intake and appointments slices still use their standalone sources. They have not been moved onto the pack kernel and have no PHP twin yet.
+- Product catalog (PR #6) waits on an owner merge decision.
+- Door access, member mobile and payroll need a named provider, device or country.
+- Claude generation needs `@anthropic-ai/sdk` in the kit lockfile.
+- The PHP member-page export is stale.
+- PHP 8.1 and Linux runs, real generated-app builds, real hosts (Wave 3) and live provider tests have not been done.
+
+Everything above was checked against fixtures and scripted provider responses only.

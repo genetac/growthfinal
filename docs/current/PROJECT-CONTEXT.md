@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 3 November 2026. Repository: **genetac/growthfinal**, private, `main`.
+Updated: 4 November 2026. Repository: **genetac/growthfinal**, private, `main`.
 
 ## Baseline and priorities
 
@@ -23,6 +23,12 @@ Do not load every verification report or every versioned contract into context. 
 rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
 The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. Current Python stealth/error rendering fallback and robots-error allow were observed, not fixed by the planning update. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+
+## Module packs on Node and PHP (4 November 2026)
+
+38 module packs live in `client-runtime-adapters/modules/<id>/`. Each pack has `module.json`, a Node `store.ts`/`api.ts`, and a PHP twin in `php/Pack.php`. They share kernels in `client-runtime-adapters/kernel/node/` and `kernel/php/`. `scripts/generate-client-module-packs.mjs` produces the generated sources and each pack's `contract.json` (permission, command field lists, owner gating, public routes, UI schema and queue configuration) from the Node API, so PHP enforces the same declaration. The client builder installs Node packs into Node kits, and the PHP kernel, pack folders and routes into PHP kits. It refuses a PHP build for any pack without a twin.
+
+PHP parity is a tested claim, not an assumption: `tests/helpers/php-parity.mjs` and `php-pack-harness.php` run one script of requests, direct store calls, signed webhooks and scripted provider responses against both runtimes and compare normalized answers, stored rows and outbound requests. This is controlled local verification. No real host, provider account, PHP 8.1 or Linux run is behind it. The intake and appointments slices are still standalone and not yet on the pack kernel.
 
 ## Layer-by-layer module review (3 November 2026)
 

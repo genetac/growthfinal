@@ -597,8 +597,8 @@
           "path": "tests/pairs/module-pack-framework/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/module-pack-framework-20261104090959463.json",
-      "reopened": "2026-11-04: PHP twins of queue packs now exist (queue-packs-php); only packs without a parity-tested PHP twin must still be refused on PHP"
+      "receipt": "tests/completed/module-pack-framework-20261104135947338.json",
+      "reopened": "2026-11-04: all 38 packs now have PHP twins; the PHP refusal is exercised by marking one pack as not PHP-ready"
     },
     {
       "id": "inventory-node",
@@ -998,7 +998,8 @@
           "path": "tests/pairs/php-module-kit/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/php-module-kit-20261104091037719.json"
+      "receipt": "tests/completed/php-module-kit-20261104140007680.json",
+      "reopened": "2026-11-04: all 38 packs now have PHP twins; the PHP refusal is exercised by marking one pack as not PHP-ready"
     },
     {
       "id": "php-kernel-helpers",
@@ -1367,6 +1368,38 @@
         }
       ],
       "receipt": "tests/completed/call-handling-php-20261104134507545.json"
+    },
+    {
+      "id": "automations-php",
+      "purpose": "PHP automations match Node: approved public hosts, validated rules that start disabled with a once-shown secret, signed inbound events run once, conditions, hop and hourly caps, once-per-day schedules, signed idempotent deliveries with uncertain timeouts and retries, staff resolution and byte-identical rule and delivery JSON.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/automations-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/automations-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/automations-php-20261104135906778.json"
+    },
+    {
+      "id": "php-kit-webhooks",
+      "purpose": "A generated PHP client routes /api/<id>/webhook for webhook packs through the real kit router: signed Stripe events are applied once, the Meta handshake keeps dotted query keys, and forged, stale, oversized or unselected-pack callbacks are refused.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/php-kit-webhooks/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/php-kit-webhooks/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/php-kit-webhooks-20261104135930970.json"
     }
   ]
 }

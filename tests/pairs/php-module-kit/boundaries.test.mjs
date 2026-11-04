@@ -21,8 +21,10 @@ test('the served PHP kit refuses missing sign-in, cross-origin writes, bad bodie
  assert.ok(statuses.includes(429),'the public rate cap applies on the real host: '+statuses.join(','));
  assert.equal((await k.call('/api/human-handoff',{method:'POST',owner:false,body:{action:'submit',data:{customerName:'Bo',message:'Hi'},requestKey:'kit-trap-000000000001',website:'http://spam.test'}})).status,429,'still limited within the minute');
 });
+// Revision 2026-11-04: every pack now has a parity-tested PHP twin, so the refusal is exercised by marking one pack as not PHP-ready.
 test('a PHP client is refused for any selected pack that has no parity-tested PHP twin',()=>{
- const missing=clientModulePackMeta.filter(p=>!p.phpReady);assert.ok(missing.length>0);
- for(const pack of missing)assert.throws(()=>build('php',[pack.id]),/PHP/i,pack.id);
- assert.throws(()=>build('php',['human-handoff',missing[0].id]),/PHP/i,'one unready pack blocks the whole PHP build');
+ assert.deepEqual(clientModulePackMeta.filter(p=>!p.phpReady).map(p=>p.id),[],'all packs ship a PHP twin');
+ const probe=clientModulePackMeta.find(p=>p.id==='expenses'),ready=probe.phpReady;probe.phpReady=false;
+ try{assert.throws(()=>build('php',['expenses']),/PHP/i);assert.throws(()=>build('php',['human-handoff','expenses']),/PHP/i,'one unready pack blocks the whole PHP build');}
+ finally{probe.phpReady=ready;}
 });

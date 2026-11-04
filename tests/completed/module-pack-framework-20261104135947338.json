@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "module-pack-framework",
+  "status": "completed",
+  "completedAt": "2026-11-04T13:59:47.338Z",
+  "sourceBaseCommit": "1b30fb547ce727cb9b9b1d3ad8e1abf9d82d9b01",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/module-pack-framework/behavior.test.mjs tests/pairs/module-pack-framework/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "3bf583cbe85533b8476d092cef647f8cd0a1598b214b26c16338404f416569ac",
+  "testFiles": [
+    {
+      "path": "tests/pairs/module-pack-framework/behavior.test.mjs",
+      "sha256": "cbf43219ad17032ac5fbbd5e0e7886e1dc69c3027b4efc9bd9c5dbcb4de5ee38"
+    },
+    {
+      "path": "tests/pairs/module-pack-framework/boundaries.test.mjs",
+      "sha256": "56dd11a9277329b67518a45032e95ed0b61a3edb0f8aaf376692fec0006fcc36"
+    }
+  ]
+}

@@ -38,8 +38,8 @@ foreach($in->steps as $s){
   $url='https://client.test/api/'.$in->module.'/webhook'.($q?'?'.http_build_query($q):'');
   $raw=$s->raw??'';$wnow=(int)($s->nowMs??V::stamp($now));
   if(property_exists($s,'event')){$raw=json_encode($resolve($s->event),$enc);$h['content-type']??='application/json';}
-  if(($s->sign->scheme??null)==='stripe'){$t=intdiv($wnow-(int)($s->sign->ageMs??0),1000);$h['stripe-signature']='t='.$t.',v1='.hash_hmac('sha256',$t.'.'.$raw,$s->sign->secret);}
-  if(($s->sign->scheme??null)==='hmac')$h[strtolower($s->sign->header)]='sha256='.hash_hmac('sha256',$raw,$s->sign->secret);
+  if(($s->sign->scheme??null)==='stripe'){$t=intdiv($wnow-(int)($s->sign->ageMs??0),1000);$h['stripe-signature']='t='.$t.',v1='.hash_hmac('sha256',$t.'.'.$raw,(string)$resolve($s->sign->secret));}
+  if(($s->sign->scheme??null)==='hmac')$h[strtolower($s->sign->header)]='sha256='.hash_hmac('sha256',$raw,(string)$resolve($s->sign->secret));
   try{$r=$s->webhook==='GET'?($pack['webhookGet'])(['query'=>$q,'headers'=>$h,'url'=>$url],$env):($pack['webhook'])($store($tenant),['raw'=>$raw,'headers'=>$h,'url'=>$url,'query'=>$q],$env,$wnow);}catch(\Throwable $e){$r=Api::failure($e);}
   if(isset($r['text']))$r['body']=['text'=>$r['text']];$r['headers']=[];
  }elseif(isset($s->exec)){try{$db->exec($s->exec);$r=['status'=>200,'body'=>['ok'=>true],'headers'=>[]];}catch(\Throwable $e){$r=['status'=>500,'body'=>['error'=>preg_replace('/^SQLSTATE\[\w+\]: [^:]+: \d+ /','',$e->getMessage())],'headers'=>[]];}}

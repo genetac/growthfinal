@@ -39,8 +39,8 @@ export async function runNode(id,steps,sql=[],opts={}){
    if(s.exec){try{db.exec(s.exec);out.push({status:200,body:{ok:true},retryAfter:null});}catch(e){out.push({status:500,body:{error:e.message},retryAfter:null});}continue;}
    if(s.webhook){const url='https://client.test/api/'+id+'/webhook'+(s.query?'?'+new URLSearchParams(s.query):'');const headers={...(s.headers??{})};let raw=s.raw??'';
     if(s.event!==undefined){raw=JSON.stringify(resolve(s.event,out));headers['content-type']??='application/json';}
-    if(s.sign?.scheme==='stripe'){const t=Math.floor(((s.nowMs??Date.parse(now))-(s.sign.ageMs??0))/1000);headers['stripe-signature']=`t=${t},v1=${createHmac('sha256',s.sign.secret).update(t+'.'+raw).digest('hex')}`;}
-    if(s.sign?.scheme==='hmac')headers[s.sign.header]='sha256='+createHmac('sha256',s.sign.secret).update(raw).digest('hex');
+    if(s.sign?.scheme==='stripe'){const t=Math.floor(((s.nowMs??Date.parse(now))-(s.sign.ageMs??0))/1000);headers['stripe-signature']=`t=${t},v1=${createHmac('sha256',String(resolve(s.sign.secret,out))).update(t+'.'+raw).digest('hex')}`;}
+    if(s.sign?.scheme==='hmac')headers[s.sign.header]='sha256='+createHmac('sha256',String(resolve(s.sign.secret,out))).update(raw).digest('hex');
     const req=new Request(url,{method:s.webhook,headers,...(s.webhook==='POST'?{body:raw}:{})});
     const r=s.webhook==='GET'?await apiModule.webhookGet(req,opts.env??{}):await apiModule.webhook(req,store(s.tenant??'local'),opts.env??{},s.nowMs??Date.parse(now));const text=await r.text();let body;try{body=/json/.test(r.headers.get('content-type')||'')?JSON.parse(text):{text};}catch{body={text};}
     out.push({status:r.status,body,retryAfter:null});continue;}

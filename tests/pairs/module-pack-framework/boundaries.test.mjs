@@ -49,5 +49,7 @@ test('kernel validators refuse malformed lines and keys; packs are absent unless
  const none=build('node',[]);assert.ok(!none.output.has('src/lib/growth-kernel.ts'));assert.equal(none.manifest.modulePacks,undefined);
  // Revision 2026-11-04: packs with a parity-tested PHP twin are covered by queue-packs-php and php-module-kit; the rest stay refused.
  for(const pack of clientModulePackMeta.filter(p=>!p.phpReady))assert.throws(()=>build('php',[pack.id]),/not yet implemented|PHP/i,pack.id);
- assert.ok(clientModulePackIds.length>clientModulePackMeta.filter(p=>p.phpReady).length,'the refusal is still exercised');
+ // Revision 2026-11-04 (all 38 packs have PHP twins): the builder guard is exercised by marking one pack as not PHP-ready.
+ const probe=clientModulePackMeta.find(p=>p.id==='human-handoff'),ready=probe.phpReady;probe.phpReady=false;
+ try{assert.throws(()=>build('php',['human-handoff']),/no verified PHP version/,'a pack without a PHP twin is still refused on PHP');}finally{probe.phpReady=ready;}
 });

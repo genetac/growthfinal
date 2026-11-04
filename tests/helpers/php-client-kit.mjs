@@ -10,7 +10,8 @@ import {buildClientProject} from '../../lib/client-project-builder.ts';
 import {readClientZip} from '../../lib/client-project-zip.ts';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
-export async function servePhpClient(t,modules){
+/** env: extra environment for the PHP server process (provider secrets for webhook tests). */
+export async function servePhpClient(t,modules,env={}){
  const port=18000+Math.floor(Math.random()*20000),origin=`http://localhost:${port}`;
  const zip=readFileSync(join(root,'public/client-kits/Alma-Chaab-Getspace-v1.12.0-rc.15-growth1.zip'));
  const profile={schemaVersion:1,clientId:'fixture',displayName:'Sample Studio',runtime:'php',vertical:'general',origin,designId:'calm-local',market:{city:'Kaunas',country:'LT',locale:'lt-LT',timeZone:'Europe/Vilnius',currency:'EUR'},modules};
@@ -24,7 +25,7 @@ export async function servePhpClient(t,modules){
  writeFileSync(join(dir,'mint.php'),`<?php define('ALMA_APP_DIR', __DIR__.'/almachaab-app');spl_autoload_register(function($c){if(!str_starts_with($c,'Alma\\\\'))return;$f=ALMA_APP_DIR.'/src/'.str_replace('\\\\','/',substr($c,5)).'.php';if(is_file($f))require $f;});
 \\Alma\\Config::load(require ALMA_APP_DIR.'/config.php');$p=\\Alma\\Config::get('db_path');if(!is_file($p)){@mkdir(dirname($p),0700,true);(new PDO('sqlite:'.$p))->exec((string)file_get_contents(ALMA_APP_DIR.'/data/seed.sql'));}echo \\Alma\\Auth::ownerToken();`);
  const token=execFileSync('php',['mint.php'],{cwd:dir,encoding:'utf8'}).trim();
- server=spawn('php',['-S',`localhost:${port}`,'-t','../public_html','router.php'],{cwd:join(dir,'local-test'),stdio:'ignore'});
+ server=spawn('php',['-S',`localhost:${port}`,'-t','../public_html','router.php'],{cwd:join(dir,'local-test'),stdio:'ignore',env:{...process.env,...env}});
  for(let i=0;i<100;i++){try{await fetch(origin+'/api/health',{signal:AbortSignal.timeout(2000)});break;}catch{await new Promise(r=>setTimeout(r,100));}}
  const call=async(path,{method='GET',body,owner=true,headers={}}={})=>{
   const r=await fetch(origin+path,{signal:AbortSignal.timeout(15000),method,headers:{...(owner?{cookie:'alma_admin='+token}:{}),...(body!==undefined?{'content-type':'application/json',origin}:{}),...headers},body:body===undefined?undefined:typeof body==='string'?body:JSON.stringify(body)});

@@ -18,6 +18,29 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## PHP module kernel and PHP twins of all 38 packs — 4 November 2026
+
+Local Windows 10, Node 24.22.0, PHP 8.3.36 (repository-local ini via `source scripts/local-verify-env.sh`), Python 3.12.10.
+
+- `node scripts/generate-client-module-packs.mjs --check`: **current, 38 packs, 38 with PHP twins**.
+- New pairs, each run with `npm run test:pair` and recorded with `test:complete`:
+  - Kernel and harness: `php-kernel-helpers`, `human-handoff-php`, `queue-packs-php` (14 queue packs, 28 tests).
+  - One `<id>-php` pair for each of the other 23 packs.
+  - Real-kit pairs: `php-module-kit` (a generated PHP client from the pinned Getspace kit served by `php -S` through the real kit router, with real owner sessions) and `php-kit-webhooks` (signed Stripe callbacks, the Meta handshake with dotted query keys, forged, stale and oversized callbacks).
+  - Parity is request by request: identical normalized answers, stored rows (byte-identical snapshot, plan, order, import and rule JSON) and outbound provider requests (Stripe, Twilio, Meta, automation webhooks) against scripted responses.
+- Reopened with recorded revisions: `module-pack-framework` and `php-module-kit`. Their PHP-refusal checks now mark one pack as not PHP-ready, because every pack has a twin.
+- Fixed while porting: the PHP timestamp parser had accepted `""` and free text such as `tomorrow` (it is now strict ISO 8601 or RFC 2822, as Node accepts). PHP `trim` was ASCII-only (it is now JavaScript trim). Integral float JSON numbers were printed as `8.0`. The PHP webhook route now keeps dotted query keys that `$_GET` would rewrite.
+- Known PHP differences, accepted and documented:
+  - An empty JSON array where an object is expected is accepted as an empty object.
+  - Without the `intl` extension, NFKC folding is skipped in web-chat matching and e-sign name comparison.
+  - A date-time without an offset is read as UTC; Node reads it as server-local time.
+- Current stage: **339 tests, 332 passed, 7 failed**. The failures are the same known Windows-path, POSIX file-mode and stale PHP member-page export items listed below. None is in the module kernel or packs.
+- `tsc --noEmit` is red:
+  - BigInt literals in `kernel/node/kernel.ts` with the ES2017 target.
+  - Unresolved kit `@/lib` aliases in the standalone route adapters.
+  - Three typing errors: `classes/store.ts`, `memberships/store.ts` (unknown to boolean) and `automations/store.ts` (`trigger` used before assignment).
+- Not run: PHP 8.1, Linux, a full generated-app build, a real host, real provider accounts. Nothing was pushed, deployed, sent or charged.
+
 ## Complete Windows checkout, native PHP privacy and standalone appointments — 3 November 2026
 
 Local Windows 10 run at `main` `f8ed4ee` plus this change; Node 24.22.0, PHP 8.3.36 (WinGet), Python 3.12.10. `source scripts/local-verify-env.sh` (with `PYTHON_DIR` when `python3` is not on PATH) writes an ignored `.sites-runtime/php/php.ini` that loads PDO SQLite and the kit extensions and sets `PYTHONUTF8=1`. The clone needs `git config core.autocrlf false`; CRLF conversion otherwise breaks 1,621 recorded hashes.
