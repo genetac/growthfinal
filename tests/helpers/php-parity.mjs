@@ -43,11 +43,12 @@ export async function runPhp(id,steps,sql=[],opts={}){
  // PDO prefixes SQLite errors with SQLSTATE text; the trigger or constraint message itself is what both runtimes share.
  return JSON.parse(r.stdout).map(x=>x.sqlError?{sqlError:x.sqlError.replace(/^SQLSTATE\[\w+\]: [^:]+: \d+ /,'')}:x);
 }
-const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+// Generated IDs anywhere in a string (also inside references such as "reservation:<id>") become first-seen placeholders.
+const uuidAnywhere=/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/g;
 export function normalize(value,mask=[]){
  const ids=new Map();
  const walk=v=>{if(Array.isArray(v))return v.length?v.map(walk):{};if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,mask.includes(k)?'<masked>':walk(v[k])]));
-  if(typeof v==='string'&&uuid.test(v)){if(!ids.has(v))ids.set(v,'<id'+ids.size+'>');return ids.get(v);}return v;};
+  if(typeof v==='string')return v.replace(uuidAnywhere,u=>{if(!ids.has(u))ids.set(u,'<id'+ids.size+'>');return ids.get(u);});return v;};
  return walk(value);
 }
 /** Items created in one batch share a timestamp, so their list order falls to random IDs in both runtimes; a step marked

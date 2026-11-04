@@ -1239,6 +1239,38 @@
         }
       ],
       "receipt": "tests/completed/memberships-php-20261104101213426.json"
+    },
+    {
+      "id": "inventory-php",
+      "purpose": "PHP inventory matches Node: movements applied once per key, reserved stock protected from sale and transfer, holds that expire, consume and release, counts as one difference movement, reconciliation and an append-only ledger.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/inventory-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/inventory-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/inventory-php-20261104102220263.json"
+    },
+    {
+      "id": "quotes-php",
+      "purpose": "PHP quotes match Node: business settings, drafts, gap-free numbering, byte-identical frozen versions and hashes, private links that stop working on revision, one response per version, expiry, offline responses, export and erasure that keeps accepted quotes.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/quotes-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/quotes-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/quotes-php-20261104102237677.json"
     }
   ]
 }
