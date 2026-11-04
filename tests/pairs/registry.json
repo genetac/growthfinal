@@ -918,6 +918,22 @@
         }
       ],
       "receipt": "tests/completed/call-handling-node-20261104082822714.json"
+    },
+    {
+      "id": "automations-node",
+      "purpose": "Automations: signed inbound events and daily schedule triggers run once per event, conditions and templates fill tasks and signed outbound deliveries with hop and idempotency headers, rules start disabled and re-disable on edit, hop limit and hourly cap stop loops and floods, outbound goes only to approved public hosts, server errors retry three times and timeouts stay uncertain for staff.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/automations-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/automations-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/automations-node-20261104083222725.json"
     }
   ]
 }
