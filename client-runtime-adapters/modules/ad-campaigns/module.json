@@ -5,7 +5,7 @@
   "solutions": ["advertising"],
   "permission": "content",
   "node": "Generated Node source provides campaign drafts, owner approval of each monthly budget, a live state that requires the ad platform's campaign ID, pause and end, re-approval after edits, append-only daily spend lines from platform reports (recorded once), over-budget flags, and cost per result only when every day's conversions were measured. Creating or changing campaigns on ad platforms through their APIs is not included. Actual build and host acceptance remain open.",
-  "php": "Advertising plans are not yet implemented or verified in the PHP client.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/ad-campaigns-php. Actual PHP host acceptance remains open.",
   "story": {"group": "visibility", "icon": "analysis", "headline": "Advertise within an approved budget.", "plain": "Plan campaigns, approve budgets and compare real spend with what was agreed.", "benefit": "No campaign goes live without approval, and unknown results are never shown as zero.", "example": "A November campaign is approved at €300 and tracked daily", "steps": ["Draft the campaign", "The owner approves the budget", "Record spend and results from the platform"], "question": "Which platforms and monthly budget are you considering?"},
   "adminLabel": "Advertising",
   "acceptance": "Advertising: draft and approve a campaign at /growth-console.html?module=ad-campaigns, launch it on the ad platform yourself, record its campaign ID and one day of spend from the platform report.",

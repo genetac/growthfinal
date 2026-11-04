@@ -1095,6 +1095,70 @@
         }
       ],
       "receipt": "tests/completed/operations-php-20261104093036339.json"
+    },
+    {
+      "id": "web-chat-php",
+      "purpose": "PHP web chat matches Node: answers only from published approved entries with source and disclosure, refuses ties, unclear and other-language matches, escalates to a person once per key, logs gaps, prunes question text, and caps public use.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/web-chat-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/web-chat-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/web-chat-php-20261104094318214.json"
+    },
+    {
+      "id": "ad-campaigns-php",
+      "purpose": "PHP ad plans match Node: owner approval of the budget, live only with the platform campaign ID, edits only from draft, each report line recorded once, unknown conversions kept unknown, append-only spend and history, and the same refusals.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ad-campaigns-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ad-campaigns-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ad-campaigns-php-20261104094338399.json"
+    },
+    {
+      "id": "translations-php",
+      "purpose": "PHP translations match Node: reviewed-only publishing, visible fallback, stale detection after source edits, localized paths, hreflang only for fully reviewed pages, the sitemap and the same refusals.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/translations-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/translations-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/translations-php-20261104094353570.json"
+    },
+    {
+      "id": "esign-php",
+      "purpose": "PHP e-signatures match Node: frozen text and hash, private links, typed name and consent checks, completion, decline, cancel, and a hash chain that Node verifies over rows the PHP twin wrote.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/esign-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/esign-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/esign-php-20261104094419534.json"
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "translations-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T09:43:53.570Z",
+  "sourceBaseCommit": "c76304fc1e79783c76b27b3a5d4e6ef32708b191",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/translations-php/behavior.test.mjs tests/pairs/translations-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "c81aec6b6b48dc7a022f679e646ee1c61322d2cd693fb4ad0e315258ab38fe40",
+  "testFiles": [
+    {
+      "path": "tests/pairs/translations-php/behavior.test.mjs",
+      "sha256": "5eed1ab23909d4f5dca91fb1a4c69cb8ee1e33b4c5dd3bae560efa18df41b326"
+    },
+    {
+      "path": "tests/pairs/translations-php/boundaries.test.mjs",
+      "sha256": "554510793776d50b572b1723e404fab50ac5cd215de64e9a39f3af35bb60f6e5"
+    }
+  ]
+}
