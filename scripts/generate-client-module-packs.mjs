@@ -46,7 +46,7 @@ for(const id of readdirSync(modules).filter(n=>existsSync(join(modules,n,'module
  }
  const sha=digest(JSON.stringify(Object.fromEntries(Object.entries({...files,...phpFiles}).map(([p,s])=>[p,digest(s)]))));
  packs[id]={version:m.version,sha256:sha,files,phpFiles};
- meta.push({id,version:m.version,title:m.title,solutions:m.solutions,permission:m.permission,node:m.node,php:m.php,story:m.story,adminLabel:m.adminLabel,publicLabel:m.public?m.publicLabel:null,public:!!m.public,acceptance:m.acceptance,dataClasses:m.dataClasses,optional:m.optional??[],phpReady:Object.keys(phpFiles).length>0,sha256:sha});
+ meta.push({id,version:m.version,title:m.title,solutions:m.solutions,permission:m.permission,node:m.node,php:m.php,story:m.story,adminLabel:m.adminLabel,publicLabel:m.public?m.publicLabel:null,public:!!m.public,acceptance:m.acceptance,dataClasses:m.dataClasses,optional:m.optional??[],webhook:!!m.webhook,webhookGet:!!m.webhookGet,phpReady:Object.keys(phpFiles).length>0,sha256:sha});
 }
 const kernelSha=digest(JSON.stringify(Object.fromEntries(Object.entries(kernelFiles).map(([p,s])=>[p,digest(s)]))));
 const phpKernelSha=digest(JSON.stringify(Object.fromEntries(Object.entries(phpKernelFiles).map(([p,s])=>[p,digest(s)]))));

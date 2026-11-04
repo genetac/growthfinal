@@ -85,3 +85,21 @@ final class Runtime {
  }
  public static function store(string $id,callable $create):object{$f=self::file();return self::$stores[$f."\0".$id]??=(function()use($create,$f){$s=$create(self::pdo($f),'local');$s->migrate();return $s;})();}
 }
+
+/** Outbound provider calls (Stripe, Twilio, messaging, automation targets). Production uses cURL with a hard timeout; tests install a
+ * scripted fake. fetch() returns ['ok'=>bool,'status'=>int,'json'=>mixed]; a network failure throws TransportError, and a timeout
+ * throws TransportError with timeout=true, so callers can record an unknown outcome instead of retrying blindly. */
+final class TransportError extends \RuntimeException {public function __construct(string $m,public readonly bool $timeout=false){parent::__construct($m);}}
+final class Transport {
+ public static ?\Closure $fake=null;
+ public static function fetch(string $url,array $init,int $timeoutMs=20000):array{
+  if(self::$fake)return (self::$fake)($url,$init,$timeoutMs);
+  if(!function_exists('curl_init'))throw new TransportError('cURL is not available on this host.');
+  $h=[];foreach(($init['headers']??[]) as $k=>$v)$h[]=$k.': '.$v;
+  $c=curl_init($url);curl_setopt_array($c,[CURLOPT_CUSTOMREQUEST=>$init['method']??'GET',CURLOPT_HTTPHEADER=>$h,CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT_MS=>$timeoutMs,CURLOPT_CONNECTTIMEOUT_MS=>min($timeoutMs,10000),CURLOPT_FOLLOWLOCATION=>false]);
+  if(isset($init['body']))curl_setopt($c,CURLOPT_POSTFIELDS,$init['body']);
+  $raw=curl_exec($c);$errno=curl_errno($c);$status=(int)curl_getinfo($c,CURLINFO_RESPONSE_CODE);curl_close($c);
+  if($raw===false)throw new TransportError('Provider request failed.',$errno===CURLE_OPERATION_TIMEDOUT);
+  $json=json_decode((string)$raw,true);return ['ok'=>$status>=200&&$status<300,'status'=>$status,'json'=>$json];
+ }
+}
