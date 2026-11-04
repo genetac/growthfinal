@@ -1207,6 +1207,38 @@
         }
       ],
       "receipt": "tests/completed/staff-planning-php-20261104100543383.json"
+    },
+    {
+      "id": "accounting-php",
+      "purpose": "PHP accounting matches Node: approved chart, balanced double entry once per source reference, reversals instead of edits, period locks, trial balance, ledgers, journal and the invoicing-view import with mapping and locked-period reporting.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/accounting-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/accounting-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/accounting-php-20261104101148413.json"
+    },
+    {
+      "id": "memberships-php",
+      "purpose": "PHP memberships match Node: plans with byte-identical JSON, enrolment once per key, date-computed status, pause and resume extending the term, renewal, visit use and corrections, cancellation, export, erasure and the shared entitlement view.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/memberships-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/memberships-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/memberships-php-20261104101213426.json"
     }
   ]
 }

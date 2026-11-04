@@ -5,7 +5,7 @@
   "solutions": ["memberships"],
   "permission": "customers",
   "node": "Generated Node source provides plans (unlimited or visit passes), manual enrolment, computed expiry, renewal, pause/resume that extends the term, cancellation, an append-only visits ledger with corrections, history, export, erasure and a read-only entitlement view for check-in and classes. Recurring billing, customer portal and invoicing are optional and not included. Actual build and host acceptance remain open.",
-  "php": "Memberships are not yet implemented or verified in the PHP client.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/memberships-php. It publishes the same growth_member_entitlements_v1 view that check-in reads. Actual PHP host acceptance remains open.",
   "story": {"group": "retention", "icon": "authority", "headline": "Know who is a member today.", "plain": "Sell passes and memberships, pause or renew them and count visits.", "benefit": "Expired or used-up passes are caught at the door, and corrections leave a trail.", "example": "A 10-visit pass is used for the seventh time", "steps": ["The owner defines plans", "Staff enrol and renew members", "Visits are counted at each use"], "question": "Which plans, durations and visit counts do you offer?"},
   "adminLabel": "Memberships",
   "acceptance": "Memberships: as owner add a plan at /growth-console.html?module=memberships, enrol a test member and use a visit. Payments are taken and recorded outside this module unless a billing provider is separately connected.",
