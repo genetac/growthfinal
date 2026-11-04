@@ -95,6 +95,10 @@ export const paymentAsksSchema=`CREATE TABLE IF NOT EXISTS growth_payment_asks (
  * (tests, standalone use) only the view decides. */
 let integrationCheck:((module:string)=>boolean)|null=null;
 export function setIntegrationCheck(check:((module:string)=>boolean)|null){integrationCheck=check;}
+/** Sets up an enabled partner pack that has not created its tables and views yet (kits register the selected packs'
+ * stores, whose first use migrates them), so a fresh installation does not depend on someone opening each module first. */
+let integrationInit:((module:string)=>void)|null=null;
+export function setIntegrationInit(init:((module:string)=>void)|null){integrationInit=init;}
 
 /** Base for module stores: one business scope, nested-safe BEGIN IMMEDIATE transactions and shared kernel tables. */
 export class ScopedStore {
@@ -120,8 +124,10 @@ export class ScopedStore {
  /** An optional read of another pack's versioned view: the module must be enabled for this client and its view present. */
  protected integration(module:string,view:string):boolean{
   if(integrationCheck&&!integrationCheck(module))return false;
-  const present=!!this.get("SELECT 1 FROM sqlite_master WHERE type='view' AND name=?",view);
-  // In a kit an enabled partner that has not created its view yet must not be mistaken for an absent one (fail safely).
+  const exists=()=>!!this.get("SELECT 1 FROM sqlite_master WHERE type='view' AND name=?",view);
+  let present=exists();
+  if(!present&&integrationCheck&&integrationInit){try{integrationInit(module);}catch{/* reported below as not set up */}present=exists();}
+  // In a kit an enabled partner whose view still does not exist must not be mistaken for an absent one (fail safely).
   if(!present&&integrationCheck)bad('unavailable',`The ${module} module is enabled but not set up yet. Open it once, then try again.`);
   return present;
  }

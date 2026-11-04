@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "title": "Payment requests and reconciliation",
   "solutions": ["payments", "payment-security"],
+  "scheduled": [{"command": "take-asks", "every": "15 minutes", "purpose": "Turn online-store payment-link orders into payment requests, with a Stripe Checkout link when the return addresses are set.", "env": {"successUrl": "GROWTH_CHECKOUT_SUCCESS_URL", "cancelUrl": "GROWTH_CHECKOUT_CANCEL_URL"}}],
   "permission": "orders",
   "webhook": true,
   "node": "Generated Node source provides payment requests in exact minor units, manual payment records with evidence, an optional Stripe Checkout adapter with idempotent and replayable session creation, an explicit uncertain state with reconciliation, a signed-webhook endpoint with timing-safe verification and replay tolerance, duplicate and out-of-order event handling, amount/currency mismatch detection, monotonic refunds and a settlement view. No card data is stored. Stripe account setup, live keys, a real test-mode payment and disputes remain client/provider acceptance work; PHP is not included.",

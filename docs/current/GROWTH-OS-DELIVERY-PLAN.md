@@ -163,7 +163,7 @@ Later on 4 November, P1-7 to P1-11 were also fixed in both runtimes (pairs `cata
 
 Still open from the audit:
 - A whole-client restore proven on a clean host.
-- A gateway checkout for the online store — built 4 November through payment requests (shared payment-ask ledger, Stripe Checkout, pair `store-checkout`). Open: scheduling `take-asks` in the kits, and a live test with a client's Stripe test account.
+- A gateway checkout for the online store — built 4 November through payment requests (shared payment-ask ledger, Stripe Checkout, pair `store-checkout`). Scheduling followed the same day: kits with a scheduled pack get `scripts/growth-schedule.mts` or `almachaab-app/growth-schedule.php` for the host's cron, and enabled partners are set up on first need (pair `pack-schedule`). Open: a live test with a client's Stripe test account, and adding the cron entry on a real host.
 - Recommended partners in the selection UI — shown as optional buttons in the dossier solution library since 4 November (pair `solution-suggestions-ui`, server-rendered); not yet seen in a browser session with a real shared plan.
 - P2-14/15: the remaining documentation drift, and PHP, host and provider acceptance.
 

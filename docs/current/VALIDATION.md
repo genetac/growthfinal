@@ -18,6 +18,28 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Scheduled pack commands and first-need partner setup — 4 November 2026
+
+- **Scheduled commands:**
+  - A pack may declare `scheduled` commands in `module.json`. The generator refuses owner or unknown commands, and accepts body fields only from named environment variables.
+  - Payment requests schedules `take-asks` every 15 minutes, with return addresses from `GROWTH_CHECKOUT_SUCCESS_URL` and `GROWTH_CHECKOUT_CANCEL_URL`.
+  - Kits with a scheduled pack get one cron entry point, run as the actor `scheduler` for enabled modules only: `node --import tsx scripts/growth-schedule.mts` on Node (through the kernel's `growth-kernel-schedule`) and `php ~/almachaab-app/growth-schedule.php` on PHP (command line only).
+- **First-need setup (audit P1-9, initialize deterministically):**
+  - When an enabled partner has not migrated yet, `ScopedStore.integration` sets it up before reading.
+  - Node kits register the selected packs' stores in a generated `src/lib/growth-integrations.ts`, which every pack route imports. PHP kits load and migrate the partner pack through `Route` and `Runtime`.
+  - Found by the new end-to-end test: on a fresh PHP client every payment-link order had been refused until someone opened payment requests.
+  - A failed setup still fails safely, as "not set up".
+- **New pair `pack-schedule`** (stage 4, 5 tests):
+  - the Node scheduler, including disabled, owner, unknown and failing jobs;
+  - first-need setup, including a failing setup;
+  - kit outputs;
+  - a generated PHP client where an order placed over HTTP is taken by `php growth-schedule.php` exactly once.
+- Reran and passing: the 13 related pairs (integrations, commerce, checkout, kits and the affected packs).
+- Results:
+  - Stage 4: **21 tests, 21 passed**.
+  - Regression: **524 tests, 521 passed, 1 failed, 2 historical skips**. The failure is `tests/scrapling-security-f06.test.mjs` (the public egress socket matrix), which failed under load and passed when rerun alone. This is the known timing flake.
+  - `tsc --noEmit`: PASS.
+
 ## Online-store checkout through payment requests — 4 November 2026
 
 - **The flow:**

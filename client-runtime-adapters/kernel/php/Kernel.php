@@ -102,6 +102,8 @@ abstract class ScopedStore {
  /** Which modules the client has enabled; tests may set it. In a kit the client's module manifest (Alma\GrowthModules) decides,
   * so an optional integration follows the selection, not a view that a disabled module left behind. */
  public static ?\Closure $integrationCheck=null;
+ /** Sets up an enabled partner that has not migrated yet; tests may set it. In a kit the partner pack is loaded and migrated. */
+ public static ?\Closure $integrationInit=null;
  /** Shared stock-hold ledger between the online store and inventory (same DDL as Node's stockHoldsSchema). */
  /** Shared payment-ask ledger between the online store and payment requests (same DDL as Node's paymentAsksSchema). */
  public const PAYMENT_ASKS="CREATE TABLE IF NOT EXISTS growth_payment_asks (tenant_id TEXT NOT NULL, source TEXT NOT NULL, reference TEXT NOT NULL,
@@ -115,7 +117,13 @@ abstract class ScopedStore {
  protected function integration(string $module,string $view):bool{
   $check=self::$integrationCheck??(class_exists('\Alma\GrowthModules')?fn(string $m)=>\Alma\GrowthModules::enabled($m):null);
   if($check&&!$check($module))return false;
-  $present=(bool)$this->get("SELECT 1 FROM sqlite_master WHERE type='view' AND name=?",$view);
+  $exists=fn()=>(bool)$this->get("SELECT 1 FROM sqlite_master WHERE type='view' AND name=?",$view);
+  $present=$exists();
+  // An enabled partner that has not created its tables and views yet is set up first (in a kit: its pack is loaded and migrated).
+  if(!$present&&$check){
+   $init=self::$integrationInit??(class_exists('\Alma\Growth\Route')&&class_exists('\Alma\Growth\Runtime')?function(string $m){[,$pack]=Route::load($m);Runtime::store($m,$pack['store']);}:null);
+   if($init){try{$init($module);}catch(\Throwable){}$present=$exists();}
+  }
   // In a kit an enabled partner that has not created its view yet must not be mistaken for an absent one (fail safely).
   if(!$present&&$check)V::bad('unavailable',"The $module module is enabled but not set up yet. Open it once, then try again.");
   return $present;

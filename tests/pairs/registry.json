@@ -66,6 +66,22 @@
         }
       ],
       "receipt": "tests/completed/store-checkout-20261104193812684.json"
+    },
+    {
+      "id": "pack-schedule",
+      "purpose": "Scheduled pack commands and first-need partner setup: payment requests schedules take-asks; kits get a cron entry point (Node scripts/growth-schedule.mts, PHP almachaab-app/growth-schedule.php) that runs enabled packs' staff commands as scheduler with body fields from environment variables; enabled partner packs are migrated on first need instead of refusing a fresh installation",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/pack-schedule/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/pack-schedule/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/pack-schedule-20261104195102728.json"
     }
   ]
 }
