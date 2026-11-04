@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "site-analytics-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T09:30:28.614Z",
+  "sourceBaseCommit": "5251045e5177bc08e6c89a609419594e3e1f2355",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/site-analytics-php/behavior.test.mjs tests/pairs/site-analytics-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "9ee0cf3778b0f64da7380de6803f009358b7a9f407cc46d54ce52fbd8c30be59",
+  "testFiles": [
+    {
+      "path": "tests/pairs/site-analytics-php/behavior.test.mjs",
+      "sha256": "ce5630b82436fc972a80794613b8e28d0674a881ba153691791699192103e135"
+    },
+    {
+      "path": "tests/pairs/site-analytics-php/boundaries.test.mjs",
+      "sha256": "d5883f785bdb8ca3e7cdab4b3c1aa9c808d88ec50d400a0443b7a55a4a31ae07"
+    }
+  ]
+}

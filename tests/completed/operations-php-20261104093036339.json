@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "operations-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T09:30:36.339Z",
+  "sourceBaseCommit": "5251045e5177bc08e6c89a609419594e3e1f2355",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/operations-php/behavior.test.mjs tests/pairs/operations-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "eac4825cba65859b013328d7cb6cc52b57cacc5d70ce7e91bc3b31f8a5910668",
+  "testFiles": [
+    {
+      "path": "tests/pairs/operations-php/behavior.test.mjs",
+      "sha256": "844d70dfc1d1ed2caf3fa270beb6c5e533e0def13b02fe778210779cec4009aa"
+    },
+    {
+      "path": "tests/pairs/operations-php/boundaries.test.mjs",
+      "sha256": "ce380e2e8123feba84d97a82d9cfb4e566f0a0f6eb2186d383f3d93653789cb7"
+    }
+  ]
+}

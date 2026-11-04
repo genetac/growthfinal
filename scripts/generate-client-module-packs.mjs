@@ -19,7 +19,7 @@ function rewrite(source,local={}){
  });
 }
 // PHP twins: the kernel goes to almachaab-app/src/Growth (autoloaded as Alma\Growth), each pack to almachaab-app/growth-modules/<id>.
-const phpKernelFiles={...Object.fromEntries(['Kernel.php','Queue.php','Api.php','Route.php'].map(n=>['almachaab-app/src/Growth/'+n,readFileSync(join(kernel,'php',n),'utf8')])),
+const phpKernelFiles={...Object.fromEntries(['Kernel.php','Queue.php','Api.php','Route.php','Budget.php','Time.php','Signatures.php'].filter(n=>existsSync(join(kernel,'php',n))).map(n=>['almachaab-app/src/Growth/'+n,readFileSync(join(kernel,'php',n),'utf8')])),
  'almachaab-app/src/Api/GrowthModulesApi.php':readFileSync(join(kernel,'php','GrowthModulesApi.php'),'utf8'),
  'public_html/growth-console.html':readFileSync(join(kernel,'console.html'),'utf8'),'public_html/growth-document.html':readFileSync(join(kernel,'document.html'),'utf8')};
 const kernelFiles=Object.fromEntries(Object.entries(kernelTargets).map(([from,to])=>{const raw=readFileSync(join(kernel,from),'utf8');return [to,from.endsWith('.ts')?rewrite(raw):raw];}));

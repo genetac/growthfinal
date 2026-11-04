@@ -3,19 +3,7 @@ declare(strict_types=1);
 namespace Alma\Growth;
 
 require_once __DIR__.'/Kernel.php';require_once __DIR__.'/Queue.php';require_once __DIR__.'/Api.php';
-
-/** The client's module database (engagement.db beside the kit database, as in Node) and one migrated store per module. */
-final class Runtime {
- private static array $db=[];private static array $stores=[];
- public static function file():string{$env=getenv('ENGAGEMENT_DB');if($env)return $env;return dirname((string)\Alma\Config::get('db_path')).'/engagement.db';}
- public static function pdo(string $file):\PDO{
-  if(!isset(self::$db[$file])){if(!is_dir(dirname($file)))mkdir(dirname($file),0700,true);
-   $pdo=new \PDO('sqlite:'.$file,null,null,[\PDO::ATTR_ERRMODE=>\PDO::ERRMODE_EXCEPTION,\PDO::ATTR_DEFAULT_FETCH_MODE=>\PDO::FETCH_ASSOC]);
-   $pdo->exec('PRAGMA journal_mode=WAL');$pdo->exec('PRAGMA busy_timeout=5000');$pdo->exec('PRAGMA foreign_keys=ON');@chmod($file,0600);self::$db[$file]=$pdo;}
-  return self::$db[$file];
- }
- public static function store(string $id,callable $create):object{$f=self::file();return self::$stores[$f."\0".$id]??=(function()use($create,$f){$s=$create(self::pdo($f),'local');$s->migrate();return $s;})();}
-}
+foreach(['Budget','Time','Signatures'] as $k)if(is_file(__DIR__."/$k.php"))require_once __DIR__."/$k.php";
 
 /** Production routes: /api/admin/<id> and /api/<id> for every installed pack (almachaab-app/growth-modules/<id>/). */
 final class Route {

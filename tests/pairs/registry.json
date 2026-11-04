@@ -999,6 +999,102 @@
         }
       ],
       "receipt": "tests/completed/php-module-kit-20261104091037719.json"
+    },
+    {
+      "id": "php-kernel-helpers",
+      "purpose": "PHP kernel helpers match their Node twins case by case: DST-safe local time across zones, gaps and repeats; strict timestamps; money shares, totals, tax-inclusive totals, currencies and formatting; validators and Twilio/HMAC signatures. Known limitation: an empty JSON array where an object is expected is accepted in PHP.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/php-kernel-helpers/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/php-kernel-helpers/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/php-kernel-helpers-20261104092944859.json"
+    },
+    {
+      "id": "ai-budgets-php",
+      "purpose": "PHP spending budgets reserve, commit, release, expire, alert, pause and accept owner overrides exactly as the Node ledger, with the same refusals.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ai-budgets-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ai-budgets-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ai-budgets-php-20261104092955493.json"
+    },
+    {
+      "id": "check-in-php",
+      "purpose": "PHP check-in matches Node: guests and members, repeat-scan protection, membership checks through the shared read model when installed (manual otherwise), overrides with a reason, local-day lists, export, erasure and append-only history.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/check-in-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/check-in-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/check-in-php-20261104093004683.json"
+    },
+    {
+      "id": "keyword-research-php",
+      "purpose": "PHP keyword research matches Node: phrases per locale and intent, append-only observations with method and source, latest-versus-measured reporting, unknown instead of zero, clusters, history and the same refusals.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/keyword-research-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/keyword-research-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/keyword-research-php-20261104093013944.json"
+    },
+    {
+      "id": "site-analytics-php",
+      "purpose": "PHP first-party analytics matches Node: consented allow-listed events counted once, query strings dropped, collection periods with unknown days, goals, sources, top pages, the snippet and the same refusals.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/site-analytics-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/site-analytics-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/site-analytics-php-20261104093028614.json"
+    },
+    {
+      "id": "operations-php",
+      "purpose": "PHP operations matches Node: VACUUM INTO backups with manifests and retention on disk, restore drills on a copy that catch missing or tampered files, health and public status signals, and the same refusals.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/operations-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/operations-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/operations-php-20261104093036339.json"
     }
   ]
 }

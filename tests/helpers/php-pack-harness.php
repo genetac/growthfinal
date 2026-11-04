@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Alma\Growth;
 $root=dirname(__DIR__,2);
 require $root.'/client-runtime-adapters/kernel/php/Kernel.php';require $root.'/client-runtime-adapters/kernel/php/Queue.php';require $root.'/client-runtime-adapters/kernel/php/Api.php';
+foreach(['Budget','Time','Signatures'] as $k)if(is_file($root."/client-runtime-adapters/kernel/php/$k.php"))require_once $root."/client-runtime-adapters/kernel/php/$k.php";
 $enc=JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_PRESERVE_ZERO_FRACTION;
 $in=json_decode((string)stream_get_contents(STDIN),false,512,JSON_THROW_ON_ERROR);
 $arr=fn(mixed $v)=>json_decode(json_encode($v),true);
@@ -26,7 +27,10 @@ foreach($in->steps as $s){
  $query=[];foreach(get_object_vars($resolve($s->query??new \stdClass)) as $k=>$v)$query[$k]=is_string($v)?$v:json_encode($v);
  $req=['method'=>$post?'POST':'GET','query'=>$query,'contentType'=>$s->contentType??'application/json','contentLength'=>null,
   'body'=>property_exists($s,'raw')?$s->raw:($post?json_encode($resolve($s->body),$enc):null),'sameOrigin'=>!($s->crossOrigin??false)];
- $r=($s->public??false)?Api::public($contract,$pack,$req,$deps):Api::admin($contract,$pack,$req,$deps);
+ if(isset($s->exec)){try{$db->exec($s->exec);$r=['status'=>200,'body'=>['ok'=>true],'headers'=>[]];}catch(\Throwable $e){$r=['status'=>500,'body'=>['error'=>preg_replace('/^SQLSTATE\[\w+\]: [^:]+: \d+ /','',$e->getMessage())],'headers'=>[]];}}
+ elseif(isset($s->call)){ // a direct store call, for methods other packs or callbacks use
+  try{$v=$store($tenant)->{$s->call}(...array_map(fn($a)=>$arr($resolve($a)),$s->args??[]));$r=['status'=>200,'body'=>$v,'headers'=>[]];}catch(\Throwable $e){$r=Api::failure($e);}
+ }else $r=($s->public??false)?Api::public($contract,$pack,$req,$deps):Api::admin($contract,$pack,$req,$deps);
  $out[]=['status'=>$r['status'],'body'=>json_decode(json_encode($r['body'],$enc),false),'retryAfter'=>$r['headers']['Retry-After']??null];
 }
 foreach(($in->sql??[]) as $q){try{$out[]=['sql'=>$db->query($q)->fetchAll(\PDO::FETCH_ASSOC)];}catch(\Throwable $e){$out[]=['sqlError'=>$e->getMessage()];}}

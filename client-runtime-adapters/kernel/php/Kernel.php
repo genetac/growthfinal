@@ -20,7 +20,19 @@ final class V {
  public static function id(mixed $v,string $code='invalid_request'):string{if(!self::isKey($v))self::bad($code,'An ID must be lowercase letters, digits, - or _.');return $v;}
  /** Milliseconds since the epoch, like Date.parse. */
  public static function stamp(mixed $v):int{if(!is_string($v)||($t=self::parse($v))===null)self::bad('invalid_time','A valid timestamp is required.');return $t;}
- public static function parse(string $v):?int{try{$d=new \DateTimeImmutable($v,new \DateTimeZone('UTC'));}catch(\Throwable){return null;}return (int)$d->format('Uv');}
+ /** Date.parse for the forms the modules exchange: ISO 8601 (date, date-time, optional offset; day overflow as in V8) and
+  * RFC 2822. Free-form text such as "tomorrow" or "" is refused, as in Node. A date-time without an offset is read as UTC. */
+ public static function parse(string $v):?int{
+  if(preg_match('/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?(?:[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?)?([Zz]|[+-]\d{2}:?\d{2})?$/',$v,$m)===1){
+   [$y,$mo,$d,$h,$i,$sec]=[(int)$m[1],(int)(($m[2]??'')?:1),(int)(($m[3]??'')?:1),(int)($m[4]??0),(int)($m[5]??0),(int)(($m[6]??'')?:0)];$ms=(int)str_pad(substr($m[7]??'',0,3),3,'0');
+   if($mo<1||$mo>12||$d<1||$d>31||$h>24||$i>59||$sec>59||($h===24&&($i||$sec||$ms)))return null;
+   $off=0;$z=$m[8]??'';if($z!==''&&strtoupper($z)!=='Z'){$z=str_replace(':','',$z);$off=((int)substr($z,1,2)*60+(int)substr($z,3,2))*60000*($z[0]==='-'?-1:1);}
+   return gmmktime($h,$i,$sec,$mo,$d,$y)*1000+$ms-$off;
+  }
+  // RFC 2822: the weekday name is ignored (as in V8) rather than used to move the date.
+  $r=preg_replace('/^[A-Za-z]{3},\s*/','',$v);$d=\DateTimeImmutable::createFromFormat('!d M Y H:i:s O',$r)?:\DateTimeImmutable::createFromFormat('!d M Y H:i:s T',$r);
+  return $d?(int)$d->format('Uv'):null;
+ }
  public static function iso(mixed $v):string{return self::isoMs(self::stamp($v));}
  public static function isoMs(int $ms):string{return gmdate('Y-m-d\TH:i:s',intdiv($ms,1000)).'.'.str_pad((string)($ms%1000),3,'0',STR_PAD_LEFT).'Z';}
  public static function actor(mixed $v):string{if(!self::isBounded($v,120))self::bad('invalid_actor','A valid staff identity is required.');return trim((string)$v);}
@@ -31,7 +43,9 @@ final class V {
  /** JavaScript truthiness, so "if(!data.x)" rules read the same in both runtimes. */
  public static function truthy(mixed $v):bool{return !($v===null||$v===false||$v===0||$v===0.0||$v==='');}
  /** JavaScript String(body.k): a missing key is "undefined", null is "null". */
- public static function field(array $b,string $k):string{if(!array_key_exists($k,$b))return 'undefined';$v=$b[$k];return match(true){$v===null=>'null',is_bool($v)=>$v?'true':'false',is_string($v)=>$v,is_int($v)=>(string)$v,is_float($v)=>json_encode($v),default=>'[object Object]'};}
+ public static function field(array $b,string $k):string{return array_key_exists($k,$b)?self::str($b[$k]):'undefined';}
+ /** JavaScript String(v) for JSON values. */
+ public static function str(mixed $v):string{return match(true){$v===null=>'null',is_bool($v)=>$v?'true':'false',is_string($v)=>$v,is_int($v)=>(string)$v,is_float($v)=>json_encode($v),is_array($v)&&array_is_list($v)=>implode(',',array_map(fn($x)=>$x===null?'':self::str($x),$v)),default=>'[object Object]'};}
  /** Decodes stored JSON; an empty object stays an object so output matches Node. */
  public static function object(string $json):mixed{$v=json_decode($json,true);return $v===[]&&trim($json)==='{}'?new \stdClass:$v;}
  public static function sha(string $v):string{return hash('sha256',$v);}
@@ -44,6 +58,7 @@ final class Money {
  private const TWO='EUR USD GBP CHF SEK NOK DKK PLN CZK HUF RON BGN CAD AUD NZD SGD HKD CNY INR BRL MXN ZAR TRY ILS AED SAR UAH GEL RSD MDL BAM MKD ALL';
  public static function currency(mixed $v):string{if(!is_string($v)||preg_match('/^[A-Z]{3}$/',$v)!==1||(!isset(self::EXP[$v])&&!in_array($v,explode(' ',self::TWO),true)))V::bad('invalid_currency','Use a supported ISO 4217 currency code.');return $v;}
  public static function exponent(string $c):int{return self::EXP[self::currency($c)]??2;}
+ public static function format(int $amount,string $code):string{$e=self::exponent($code);$sign=$amount<0?'-':'';$s=str_pad((string)abs($amount),$e+1,'0',STR_PAD_LEFT);return $sign.($e?substr($s,0,-$e).'.'.substr($s,-$e):$s).' '.$code;}
  public static function minor(mixed $v,string $label='An amount',int $min=0):int{return V::whole($v,$min,10_000_000_000_000,'invalid_amount',$label);}
  /** Basis points of an amount, half away from zero. */
  public static function share(int $amount,int $bp):int{$n=$amount*$bp;$q=intdiv($n,10000);$r=$n%10000;return $r*2>=10000?$q+1:($r*2<=-10000?$q-1:$q);}
