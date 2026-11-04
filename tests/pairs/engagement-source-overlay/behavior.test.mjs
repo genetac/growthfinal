@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {clientEngagementOverlay,clientEngagementOverlayDigest} from '../../../lib/client-engagement-overlay.generated.ts';
@@ -14,5 +15,6 @@ test('generated CRM or loyalty kits carry the current privacy source and a sourc
 
 test('the tracked source overlay is reproducible from the canonical engine and PHP source',()=>{
  const script=new URL('../../../scripts/generate-client-engagement-overlay.mjs',import.meta.url);
- const run=spawnSync(process.execPath,[script.pathname,'--check'],{encoding:'utf8'});assert.equal(run.status,0,run.stderr||run.stdout);
+ // Revision 2026-11-04: fileURLToPath instead of URL.pathname, which is not a usable path on Windows.
+ const run=spawnSync(process.execPath,[fileURLToPath(script),'--check'],{encoding:'utf8'});assert.equal(run.status,0,run.stderr||run.stdout);
 });

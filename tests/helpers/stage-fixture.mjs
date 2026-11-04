@@ -2,8 +2,10 @@ import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../../', import.meta.url).pathname;
+// Revision 2026-11-04: fileURLToPath instead of URL.pathname, which is not a usable path on Windows.
+const root = fileURLToPath(new URL('../../', import.meta.url));
 const pass = "const test=require('node:test');test('controlled',()=>{});\n";
 /** A tiny repository (not a git checkout) with the real runner, closer and workflow, and its own tests. */
 export function fixture(sources = { behavior: pass, boundaries: pass }) {

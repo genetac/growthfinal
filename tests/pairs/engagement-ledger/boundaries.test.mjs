@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { assertAll } from '../../helpers/engine.mjs';
 
 const root = new URL('../../../', import.meta.url);
@@ -22,14 +23,14 @@ test('only the eligible part of an order earns', () => {
 });
 
 test('the kits get the engine straight from engagement/: same code, only import extensions changed, and a recorded content digest', () => {
-  const r = spawnSync('python3', [new URL('scripts/upgrade-client-kits.py', root).pathname, '--emit-engine', mkdtempSync(join(tmpdir(), 'engine-copy-'))], { encoding: 'utf8' });
+  const r = spawnSync('python3', [fileURLToPath(new URL('scripts/upgrade-client-kits.py', root)), '--emit-engine', mkdtempSync(join(tmpdir(), 'engine-copy-'))], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   const provenance = JSON.parse(r.stdout);
   assert.equal(provenance.version, JSON.parse(read('engagement/package.json')).version);
   assert.match(provenance.contentSha256, /^[0-9a-f]{64}$/);
   const scratch = mkdtempSync(join(tmpdir(), 'engine-copy-'));
   try {
-    spawnSync('python3', [new URL('scripts/upgrade-client-kits.py', root).pathname, '--emit-engine', scratch]);
+    spawnSync('python3', [fileURLToPath(new URL('scripts/upgrade-client-kits.py', root)), '--emit-engine', scratch]);
     const source = read('engagement/packages/engagement-core/src/ledger.ts');
     const copy = readFileSync(join(scratch, 'src/lib/engagement/packages/engagement-core/src/ledger.ts'), 'utf8');
     assert.equal(copy.split('\n').slice(2).join('\n'), source.replace(/((?:from|import)\s*\(?\s*['"])(\.{1,2}\/[^'"]+?)\.ts(['"])/g, '$1$2$3'));

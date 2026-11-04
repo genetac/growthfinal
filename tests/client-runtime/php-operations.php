@@ -61,7 +61,9 @@ $checks[] = 'integrity: SQLite check and every account against the ledger rules'
 // ---- backup, then a restore drill in a separate process ---------------------------------------------------------------
 $b = Operations::backup($dir . '/backups');
 check(is_file($b['path']) && $b['check']['ok'] && $b['restorable'] === true, 'the backup is written and checked');
-same((fileperms($b['path']) & 0777), 0600, 'only the owner of the files can read the backup');
+// Windows has no POSIX file modes (PHP reports 0666 whatever chmod sets); there the folder's ACL governs access, so
+// the owner-only check applies on POSIX hosts, where the kits are deployed.
+if (PHP_OS_FAMILY !== 'Windows') same((fileperms($b['path']) & 0777), 0600, 'only the owner of the files can read the backup');
 same(Settings::get('engagement:last-backup')['sha256'], hash_file('sha256', $b['path']), 'the health view sees this backup');
 $order('o2', 20); // life goes on after the backup
 same($points('u1'), 50, 'live: 50 points');

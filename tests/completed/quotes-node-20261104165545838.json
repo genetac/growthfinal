@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "quotes-node",
+  "status": "completed",
+  "completedAt": "2026-11-04T16:55:45.838Z",
+  "sourceBaseCommit": "fd754cb89092907b12180982becf61530a0c6aef",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/quotes-node/behavior.test.mjs tests/pairs/quotes-node/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "2f2dc05e9dd240bc9ec694737d11a9949ca0d32fa4edde109f3f520ef6d74b79",
+  "testFiles": [
+    {
+      "path": "tests/pairs/quotes-node/behavior.test.mjs",
+      "sha256": "44157ce0b41ed65b0c2937085325f7c48691a1dd6199744858edadae52548cb2"
+    },
+    {
+      "path": "tests/pairs/quotes-node/boundaries.test.mjs",
+      "sha256": "80b25b90586bf70216f46f0c9482012c90380093e3b9ab036db7ee2b6f307f1c"
+    }
+  ]
+}

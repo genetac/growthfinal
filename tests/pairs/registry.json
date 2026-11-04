@@ -99,7 +99,8 @@
           "path": "tests/pairs/php-member-pages/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/php-member-pages-20261028183033187.json"
+      "receipt": "tests/completed/php-member-pages-20261104165559832.json",
+      "reopened": "2026-11-04: Windows portability: CRLF from Python and fileURLToPath for the builder path; the export itself is unchanged"
     },
     {
       "id": "mail-readiness",
@@ -292,7 +293,8 @@
           "path": "tests/pairs/engagement-source-overlay/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/engagement-source-overlay-20261102220432573.json"
+      "receipt": "tests/completed/engagement-source-overlay-20261104165611951.json",
+      "reopened": "2026-11-04: the overlay check runs the script by fileURLToPath; URL.pathname is not a usable path on Windows"
     },
     {
       "id": "merged-contact-identifiers",
@@ -646,7 +648,8 @@
           "path": "tests/pairs/quotes-node/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/quotes-node-20261103201936408.json"
+      "receipt": "tests/completed/quotes-node-20261104165545838.json",
+      "reopened": "2026-11-04: the forged-key case could equal the real link when it already ended in _ (1 in 64 runs); it now always changes the last character"
     },
     {
       "id": "appointments-date-validation",

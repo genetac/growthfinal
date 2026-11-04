@@ -21,7 +21,8 @@ writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'growth-real-pri
 const schema = readFileSync(join(kit, 'prisma/schema.prisma'), 'utf8').replace(/generator client \{[^}]*\}/, 'generator client {\n  provider        = "prisma-client-js"\n  previewFeatures = ["driverAdapters", "queryCompiler"]\n  engineType      = "client"\n}');
 writeFileSync(join(dir, 'prisma/schema.prisma'), schema);
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-execFileSync(npm, ['install', '--no-audit', '--no-fund', `prisma@${version}`, `@prisma/client@${version}`, `@prisma/adapter-libsql@${version}`, '@libsql/client'], { cwd: dir, stdio: 'inherit' });
+// Node 24 on Windows starts .cmd files only through a shell; the arguments are fixed package names, never user input.
+execFileSync(npm, ['install', '--no-audit', '--no-fund', `prisma@${version}`, `@prisma/client@${version}`, `@prisma/adapter-libsql@${version}`, '@libsql/client'], { cwd: dir, stdio: 'inherit', shell: process.platform === 'win32' });
 const fake = join(dir, 'no-engine'); closeSync(openSync(fake, 'w'));
 // generate needs no schema or query engine for engineType "client"; pointing the variables at placeholders stops the CLI downloading them.
 execFileSync(process.execPath, [join(dir, 'node_modules/prisma/build/index.js'), 'generate'], { cwd: dir, stdio: 'inherit', env: { ...process.env, PRISMA_SCHEMA_ENGINE_BINARY: process.platform === 'win32' ? fake : '/bin/true', PRISMA_QUERY_ENGINE_LIBRARY: fake } });

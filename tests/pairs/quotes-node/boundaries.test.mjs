@@ -12,7 +12,7 @@ test('expired, guessed, foreign and edited quotes cannot be accepted; frozen ver
  assert.equal((await f.call(owner,{action:'send',id:d.id,revision:1})).body.code,'invalid_state','no business settings');
  await f.ok(owner,{action:'save-settings',business,revision:0});const s=await f.ok(owner,{action:'send',id:d.id,revision:1});
  assert.equal((await f.call(owner,{action:'save-draft',id:d.id,quote,revision:2})).body.code,'invalid_state','sent quotes need a revision first');
- for(const key of ['x','A'.repeat(32),s.link.slice(0,-1)+'_'])assert.equal((await f.call(pub,{action:'view',key})).status,404);
+ for(const key of ['x','A'.repeat(32),s.link.slice(0,-1)+(s.link.endsWith('_')?'-':'_')] /* Revision 2026-11-04: always a different last character */)assert.equal((await f.call(pub,{action:'view',key})).status,404);
  assert.equal((await f.call(pub,{action:'accept',key:s.link,version:1,extra:true})).status,400);
  assert.equal((await f.call(pub,{action:'send',id:d.id,revision:2})).status,400,'staff commands are not public');
  const other=f.other('business-b');assert.throws(()=>other.view(s.link,clock),{code:'not_found'},'a link is scoped to its business');

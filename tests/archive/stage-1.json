@@ -1968,7 +1968,7 @@
     },
     {
       "path": "tests/pairs/engagement-ledger/behavior.test.mjs",
-      "sha256": "0c53eee863d8f87f1fb9eba85e6b60b2bf4b119c374e50a32503747a8570c924",
+      "sha256": "937e2d7310186a7feddd1ce1a836e5036155d33e81a99d79b8c46106438be41e",
       "state": "run",
       "origin": {
         "kind": "pair",
@@ -1984,7 +1984,7 @@
     },
     {
       "path": "tests/pairs/engagement-ledger/boundaries.test.mjs",
-      "sha256": "ddcbb55468e76508a1dc2d9d888db1131d7f4930334cd3ae78acfeca86eff916",
+      "sha256": "377c87e720e1d16a4b9db239f869dca9c8f8994856e930bfe2f88b3de0ae9aed",
       "state": "run",
       "origin": {
         "kind": "pair",
@@ -2544,6 +2544,20 @@
       "previousSha256": "6e7852d8ca891c9b26c82e325d861d24cc4f2344cfa96de8080be75b3da8fd60",
       "sha256": "01564d44939cd14026a2227232217b6168715bab56657a991b6e5cf47cec925e",
       "reason": "CRM and loyalty no longer require restaurant ordering or one another; retain the original dependency, permission and boundary assertions with the new independent selection."
+    },
+    {
+      "date": "2026-11-04",
+      "path": "tests/pairs/engagement-ledger/behavior.test.mjs",
+      "previousSha256": "0c53eee863d8f87f1fb9eba85e6b60b2bf4b119c374e50a32503747a8570c924",
+      "sha256": "937e2d7310186a7feddd1ce1a836e5036155d33e81a99d79b8c46106438be41e",
+      "reason": "Windows portability: the script path is built with fileURLToPath instead of URL.pathname (which gave C:\\C:\\...%20 on Windows). The assertions are unchanged."
+    },
+    {
+      "date": "2026-11-04",
+      "path": "tests/pairs/engagement-ledger/boundaries.test.mjs",
+      "previousSha256": "ddcbb55468e76508a1dc2d9d888db1131d7f4930334cd3ae78acfeca86eff916",
+      "sha256": "377c87e720e1d16a4b9db239f869dca9c8f8994856e930bfe2f88b3de0ae9aed",
+      "reason": "Windows portability: the script path is built with fileURLToPath instead of URL.pathname (which gave C:\\C:\\...%20 on Windows). The assertions are unchanged."
     }
   ],
   "deletion": {

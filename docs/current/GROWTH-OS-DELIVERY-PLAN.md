@@ -117,8 +117,8 @@ Per-area standalone result, optional connections and critical proof remain exact
 | W0-a | Complete clone, LF checkout, inventory hash check | **Done 3 Nov** — 1,706/1,706 |
 | W0-b | Toolchain + current pairs, regression, docs, kit checks | **Partly done 3 Nov** — `scripts/local-verify-env.sh`; counts and Windows-only failures in [validation](VALIDATION.md) |
 | W0-c | Native PHP merged-contact privacy pair | **Done 3 Nov on PHP 8.3.36**; PHP 8.1 not run |
-| W0-d | Rebuild the stale PHP member-page export; resolve the `alma-kit-capabilities` CRM wording regression | Both pairs green on `main` |
-| W0-e | Make path/newline handling in tests portable (`fileURLToPath`, CRLF-safe Python output, closed SQLite handles before cleanup) | The same suite result on Windows and Linux, POSIX-mode checks scoped to POSIX hosts |
+| W0-d | Rebuild the stale PHP member-page export; resolve the `alma-kit-capabilities` CRM wording regression | Both pairs green on `main` — **export rebuilt and kits regenerated 4 Nov (`php-member-pages` green)**; the CRM wording check no longer fails in the regression run |
+| W0-e | Make path/newline handling in tests portable (`fileURLToPath`, CRLF-safe Python output, closed SQLite handles before cleanup) | The same suite result on Windows and Linux, POSIX-mode checks scoped to POSIX hosts — **done on Windows 4 Nov** (revisions recorded in the pair registry and stage ledgers); Linux rerun not done |
 | W1-a | Standalone appointments store (Node) | **Done 3 Nov** — `standalone-appointments-store` (11 tests) |
 | W1-b | Appointments routes, pages, builder and backbone wiring | **Done 3 Nov** — `standalone-appointments-node` (5 tests); PHP refused |
 | W1-c | Kernel extraction + pack contract + resolver tests | Intake and appointments run on the kernel; resolver matrix pair |
@@ -142,7 +142,7 @@ Still open:
 - Product catalog (PR #6) waits on an owner merge decision.
 - Door access, member mobile and payroll need a named provider, device or country.
 - Claude generation needs `@anthropic-ai/sdk` in the kit lockfile.
-- The PHP member-page export is stale.
+- The PHP member-page export was rebuilt on 4 November; a browser check of the rebuilt pages has not been run.
 - PHP 8.1 and Linux runs, real generated-app builds, real hosts (Wave 3) and live provider tests have not been done.
 
 **Audit fixes (4 November, after the external audit of `51de890`):** the five P0 findings, the red typecheck (P1-6), the webhook body bound (P1-12) and money precision (P2-13) are fixed in both runtimes and covered by the `audit-p0-fixes` pair:

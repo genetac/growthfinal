@@ -80,6 +80,14 @@ if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db
   // build-static.mjs assembles dist-php/ from php/public and php/app; the PHP side is not taken from here.
   mkdirSync(join(work, 'php/public'), { recursive: true });
   mkdirSync(join(work, 'php/app'), { recursive: true });
+  // Windows: creating a directory symlink needs Developer Mode or administrator rights, a junction does not. Only the
+  // scratch copy of the kit's build script is changed, and it fails closed if that line is ever different.
+  if (process.platform === 'win32') {
+    const file = join(work, 'scripts/build-static.mjs'), line = 'fs.symlinkSync(path.join(root, "node_modules"), path.join(work, "node_modules"), "dir");';
+    const script = readFileSync(file, 'utf8');
+    if (script.split(line).length !== 2) throw Error('Review the kit build script: its node_modules link changed.');
+    writeFileSync(file, script.replace(line, line.replace('"dir"', '"junction"')));
+  }
   // 3. The kit's own static build.
   log('next build (static export)');
   execFileSync(process.execPath, ['scripts/build-static.mjs'], {

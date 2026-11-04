@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { fixture } from '../../helpers/stage-fixture.mjs';
 
 const require = createRequire(import.meta.url);
-const root = new URL('../../../', import.meta.url).pathname;
+// Revision 2026-11-04: fileURLToPath instead of URL.pathname, which is not a usable path on Windows.
+const root = fileURLToPath(new URL('../../../', import.meta.url));
 const workflow = require('../../test-workflow.cjs');
 
 test('everyday runs cover the current stage; restored stage-1 tests run as regression tests (decision D2)', () => {

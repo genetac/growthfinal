@@ -118,7 +118,7 @@
     },
     {
       "path": "tests/pairs/test-stages/behavior.test.mjs",
-      "sha256": "ae6070e756b2fb273e2401a98691c8a8eeb6a5faf950f0491489c379faafaee3",
+      "sha256": "6730e50bdf43f323eb638dacd94d42749c1cc0e3ea82e3f813d605f4331ff035",
       "state": "run",
       "origin": {
         "kind": "pair",
@@ -179,6 +179,13 @@
       "to": "bd4ea5332831b60eb7eed67f2a099025e73ef99f6610835802e752b39d1d5298",
       "at": "2026-10-28",
       "why": "Phase 6 added tier benefits; the assertion that the unit text names the old gap was replaced by one that the unit describes its benefits and its deployment state."
+    },
+    {
+      "path": "tests/pairs/test-stages/behavior.test.mjs",
+      "from": "ae6070e756b2fb273e2401a98691c8a8eeb6a5faf950f0491489c379faafaee3",
+      "to": "6730e50bdf43f323eb638dacd94d42749c1cc0e3ea82e3f813d605f4331ff035",
+      "at": "2026-11-04",
+      "why": "Windows portability: the script path is built with fileURLToPath instead of URL.pathname (which gave C:\\C:\\...%20 on Windows). The assertions are unchanged."
     }
   ]
 }

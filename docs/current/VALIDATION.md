@@ -18,6 +18,30 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Stage fully green on Windows; PHP member pages rebuilt — 4 November 2026
+
+Local Windows 10, Node 24.22.0, PHP 8.3.36, Python 3.12.10, with `source scripts/local-verify-env.sh`.
+
+- **Current stage: 361 tests, 361 passed, 0 failed.** The 7 earlier failures were fixed as follows:
+  - Portable paths: `fileURLToPath` instead of `URL.pathname`.
+  - CRLF-safe parsing of Python output.
+  - The intake test helper closes its SQLite handles on Windows paths before cleanup.
+  - The PHP backup's owner-only `0600` check now runs on POSIX hosts only (`tests/client-runtime/php-operations.php`). Windows has no POSIX modes.
+  - The PHP member-page export was rebuilt.
+- **PHP member pages rebuilt** with `node scripts/build-php-member-pages.mjs`:
+  - The tracked Node kit was extracted to a scratch folder and installed with `npm ci`.
+  - The Rust-free Prisma client was prepared with `scripts/prepare-real-prisma.mjs`, which now starts `npm.cmd` through a shell on Windows.
+  - On Windows the build script patches only its scratch copy of the kit's `build-static.mjs` to use a directory junction instead of a symlink. It fails closed if that line changes.
+  - The new `sourceSha256` is `66687648…`, the current Node and engine digest.
+  - `python3 scripts/upgrade-client-kits.py` rebuilt the three adapter 4 archives. The Node kit now also carries the 3 November engine changes. `npm run verify:client-kits`: PASS. The engagement source overlay was regenerated.
+- Reopened with recorded revisions and completed again:
+  - `engagement-source-overlay`, `php-member-pages`: Windows paths and CRLF.
+  - `quotes-node`: its forged-key case equalled the real link about 1 run in 64.
+  - Kept regression files were revised in the stage ledgers (`tests/archive/stage-1.json`, `stage-2.json`): `engagement-ledger` behavior and boundaries, and `test-stages` behavior.
+- **Regression: 163 tests, 160 passed, 1 failed, 2 historical skips.** The failure is `test-stages`: it expects the current stage to hold fewer than 50 files, and stage 3 now has 182. This is the signal to close the stage with `npm run test:close-stage`, which is left to the owner.
+- `npm run typecheck`: PASS. `generate-client-module-packs.mjs --check`: current.
+- Not run: Linux, PHP 8.1, a browser check of the rebuilt member pages, a real host. Nothing was pushed, deployed, sent or charged.
+
 ## Audit fixes P1-7 to P1-11 — 4 November 2026
 
 Same machine and runtimes as below. Each pair was run with `npm run test:pair` and recorded with `test:complete`.
