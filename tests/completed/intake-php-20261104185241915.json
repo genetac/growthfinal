@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "intake-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T18:52:41.915Z",
+  "sourceBaseCommit": "c05c7217008bf180b73f833922c3dec0a2036fd1",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/intake-php/behavior.test.mjs tests/pairs/intake-php/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "02151addeba767ffbdffb55f43617ecabbf8a2cf612ac56218de60f7b0987421",
+  "testFiles": [
+    {
+      "path": "tests/pairs/intake-php/behavior.test.mjs",
+      "sha256": "60c41b84743d3e565e58a3135327b4124bafa4e321fbdb9491007d32b376e7ec"
+    },
+    {
+      "path": "tests/pairs/intake-php/boundaries.test.mjs",
+      "sha256": "32e78910b093e420112dc05931a9f8b929e0e2b93a21f5e8a88ab7ca63693e06"
+    }
+  ]
+}

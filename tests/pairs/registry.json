@@ -2,5 +2,22 @@
   "schemaVersion": 1,
   "stage": 4,
   "openedAt": "2026-11-04T18:37:22.504Z",
-  "pairs": []
+  "pairs": [
+    {
+      "id": "intake-php",
+      "purpose": "Standalone intake on PHP: a PHP twin on the PHP module kernel serves the same routes and pages as the Node kit, answers the same request scripts as the Node routes (forms, publishing, replay, inbox paging, owner rules, states, erasure tombstones, guards, size bounds, the public rate cap) and runs in a generated PHP client",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/intake-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/intake-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/intake-php-20261104185241915.json"
+    }
+  ]
 }

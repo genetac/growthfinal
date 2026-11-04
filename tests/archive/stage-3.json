@@ -2038,7 +2038,7 @@
     },
     {
       "path": "tests/pairs/standalone-intake-node/behavior.test.mjs",
-      "sha256": "d6005d81e8a4ffeecb0ded5ce0445a626addee261ec5940f60a4185e3a01125c",
+      "sha256": "5cf17550546852c1dff4dfec9b7f444539c6cdaaeb7c2ed5a4371cff4d6be047",
       "state": "run",
       "origin": {
         "kind": "pair",
@@ -2203,6 +2203,15 @@
         "purpose": "Shared work-queue primitive: declared state machines, required assignee, owner approval, idempotent creation, public intake limited to public fields, append-only history, overdue/unassigned flags, export and erasure that removes content but keeps the history skeleton, tenant isolation.",
         "receipt": "tests/completed/work-queue-primitive-20261103202757372.json"
       }
+    }
+  ],
+  "revisions": [
+    {
+      "path": "tests/pairs/standalone-intake-node/behavior.test.mjs",
+      "from": "d6005d81e8a4ffeecb0ded5ce0445a626addee261ec5940f60a4185e3a01125c",
+      "to": "5cf17550546852c1dff4dfec9b7f444539c6cdaaeb7c2ed5a4371cff4d6be047",
+      "at": "2026-11-04",
+      "why": "PHP intake was implemented (PHP twin on the PHP module kernel, pair intake-php), so the check that a PHP build refuses intake now checks that the PHP kit ships the twin and no Node route."
     }
   ]
 }
