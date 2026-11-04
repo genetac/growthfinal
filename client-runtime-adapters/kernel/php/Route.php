@@ -36,8 +36,8 @@ final class Webhook {
   $headers=[];foreach((function_exists('getallheaders')?getallheaders():[]) as $k=>$v)$headers[strtolower((string)$k)]=(string)$v;
   if(!$headers)foreach($_SERVER as $k=>$v)if(str_starts_with($k,'HTTP_'))$headers[strtolower(str_replace('_','-',substr($k,5)))]=(string)$v;
   $scheme=(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')?'https':'http';$url=$scheme.'://'.($_SERVER['HTTP_HOST']??'localhost').($_SERVER['REQUEST_URI']??'/');
-  $raw=$method==='GET'?'':(string)file_get_contents('php://input',false,null,0,262145);
-  $store=Runtime::store($id,$p['store']);$r=$method==='GET'?($p[$key])(['query'=>$_GET,'headers'=>$headers,'url'=>$url],getenv()):($p[$key])($store,['raw'=>$raw,'headers'=>$headers,'url'=>$url,'query'=>$_GET],getenv(),(int)floor(microtime(true)*1000));
+  $raw=$method==='GET'?'':(string)file_get_contents('php://input',false,null,0,262145);$query=V::parseForm((string)($_SERVER['QUERY_STRING']??''));
+  $store=Runtime::store($id,$p['store']);$r=$method==='GET'?($p[$key])(['query'=>$query,'headers'=>$headers,'url'=>$url],getenv()):($p[$key])($store,['raw'=>$raw,'headers'=>$headers,'url'=>$url,'query'=>$query],getenv(),(int)floor(microtime(true)*1000));
   if(isset($r['text'])){http_response_code($r['status']);header('Content-Type: '.($r['contentType']??'text/plain; charset=utf-8'));header('Cache-Control: no-store');echo $r['text'];exit;}
   \Alma\Http::send($r['status'],$r['body'],['Cache-Control'=>'no-store']);
  }

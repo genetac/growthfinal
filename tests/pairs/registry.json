@@ -1335,6 +1335,22 @@
         }
       ],
       "receipt": "tests/completed/payment-requests-php-20261104133535707.json"
+    },
+    {
+      "id": "messaging-php",
+      "purpose": "PHP messaging matches Node: settings that deactivate on change, live provider tests before activation, purpose permissions, suppression, segments and monthly caps, dispatch with uncertain outcomes and retries, staff resolution, signed Twilio and Meta callbacks applied once, the Meta handshake, export and erasure.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/messaging-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/messaging-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/messaging-php-20261104134149646.json"
     }
   ]
 }

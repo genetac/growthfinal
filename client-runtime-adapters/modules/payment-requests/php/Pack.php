@@ -7,9 +7,6 @@ use Alma\Growth\{Money,ScopedStore,Transport,TransportError,V};
  * Checkout adapter. Card data never reaches this app; an unknown provider outcome is recorded as uncertain and reconciled, never
  * retried blindly or shown as paid. */
 const PAID=['succeeded','partially_refunded','refunded'];
-/** application/x-www-form-urlencoded exactly as URLSearchParams.toString() writes it. */
-function form(array $pairs):string{$enc=fn(string $s)=>preg_replace_callback('/[^A-Za-z0-9*\-._ ]/',fn($m)=>implode('',array_map(fn($b)=>'%'.strtoupper(bin2hex($b)),str_split($m[0]))),$s);
- $o=[];foreach($pairs as $k=>$v)$o[]=str_replace(' ','+',$enc((string)$k)).'='.str_replace(' ','+',$enc((string)$v));return implode('&',$o);}
 /** Stripe-Signature: t=<unix>,v1=<hex HMAC-SHA256 of "t.body">; several v1 values may be present during secret rotation. */
 function verifyStripe(string $raw,?string $header,string $secret,int $nowSec,int $tolerance=300):bool{
  if(!$header||$secret==='')return false;$t=null;$sigs=[];
@@ -51,7 +48,7 @@ final class Store extends ScopedStore {
   $at=V::iso($now);if(empty($env['STRIPE_SECRET_KEY']))V::bad('unavailable','Stripe is not configured for this business.');
   foreach([$urls['successUrl']??null,$urls['cancelUrl']??null] as $u)if(strtolower((string)parse_url(V::str($u),PHP_URL_SCHEME))!=='https'||!parse_url(V::str($u),PHP_URL_HOST))V::bad('invalid_request','Return addresses must be https.');
   $r=$this->row($id);if($r['state']==='pending'&&$r['checkout_url'])return ['state'=>'pending','checkoutUrl'=>$r['checkout_url']];if($r['state']!=='open')V::bad('invalid_state','This payment is '.$r['state'].'.');
-  $body=form(['mode'=>'payment','success_url'=>$urls['successUrl'],'cancel_url'=>$urls['cancelUrl'],'line_items[0][quantity]'=>'1','line_items[0][price_data][currency]'=>strtolower($r['currency']),'line_items[0][price_data][unit_amount]'=>(string)$r['amount_minor'],'line_items[0][price_data][product_data][name]'=>(string)($r['description']??$r['reference']),'metadata[growth_intent_id]'=>$id,'metadata[growth_tenant]'=>$this->tenant,'client_reference_id'=>$id]);
+  $body=V::form(['mode'=>'payment','success_url'=>$urls['successUrl'],'cancel_url'=>$urls['cancelUrl'],'line_items[0][quantity]'=>'1','line_items[0][price_data][currency]'=>strtolower($r['currency']),'line_items[0][price_data][unit_amount]'=>(string)$r['amount_minor'],'line_items[0][price_data][product_data][name]'=>(string)($r['description']??$r['reference']),'metadata[growth_intent_id]'=>$id,'metadata[growth_tenant]'=>$this->tenant,'client_reference_id'=>$id]);
   $attempt=(int)($r['attempt']??0)+1;
   $this->tx(fn()=>$this->set($id,['state'=>'uncertain','provider'=>'stripe','checkout_params'=>$body,'attempt'=>$attempt,'problem'=>'Checkout requested; outcome not yet confirmed'],$at));
   return $this->sendCheckout($id,$body,'growth-'.$id.'-'.$attempt,$env,$at);

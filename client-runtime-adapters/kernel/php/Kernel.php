@@ -48,6 +48,11 @@ final class V {
  public static function field(array $b,string $k):string{return array_key_exists($k,$b)?self::str($b[$k]):'undefined';}
  /** JavaScript String(v) for JSON values. */
  public static function str(mixed $v):string{return match(true){$v===null=>'null',is_bool($v)=>$v?'true':'false',is_string($v)=>$v,is_int($v)=>(string)$v,is_float($v)=>json_encode($v),is_array($v)&&array_is_list($v)=>implode(',',array_map(fn($x)=>$x===null?'':self::str($x),$v)),default=>'[object Object]'};}
+ /** application/x-www-form-urlencoded exactly as URLSearchParams.toString() writes it (UTF-8, space as +, *-._ unescaped). */
+ public static function form(array $pairs):string{$enc=fn(string $s)=>str_replace(' ','+',(string)preg_replace_callback('/[^A-Za-z0-9*\-._ ]/',fn($m)=>implode('',array_map(fn($b)=>'%'.strtoupper(bin2hex($b)),str_split($m[0]))),$s));
+  $o=[];foreach($pairs as $k=>$v)$o[]=$enc((string)$k).'='.$enc((string)$v);return implode('&',$o);}
+ /** new URLSearchParams(raw): pairs in order, + as space, percent-decoded; a later duplicate wins, as in Object.fromEntries. Keys keep dots. */
+ public static function parseForm(string $raw):array{$o=[];if($raw==='')return $o;foreach(explode('&',ltrim($raw,'?')) as $part){if($part==='')continue;$kv=explode('=',$part,2);$o[urldecode($kv[0])]=urldecode($kv[1]??'');}return $o;}
  /** Decodes stored JSON; an empty object stays an object so output matches Node. */
  public static function object(string $json):mixed{$v=json_decode($json,true);return $v===[]&&trim($json)==='{}'?new \stdClass:$v;}
  public static function sha(string $v):string{return hash('sha256',$v);}

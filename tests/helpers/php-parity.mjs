@@ -42,7 +42,7 @@ export async function runNode(id,steps,sql=[],opts={}){
     if(s.sign?.scheme==='stripe'){const t=Math.floor(((s.nowMs??Date.parse(now))-(s.sign.ageMs??0))/1000);headers['stripe-signature']=`t=${t},v1=${createHmac('sha256',s.sign.secret).update(t+'.'+raw).digest('hex')}`;}
     if(s.sign?.scheme==='hmac')headers[s.sign.header]='sha256='+createHmac('sha256',s.sign.secret).update(raw).digest('hex');
     const req=new Request(url,{method:s.webhook,headers,...(s.webhook==='POST'?{body:raw}:{})});
-    const r=s.webhook==='GET'?await apiModule.webhookGet(req,opts.env??{}):await apiModule.webhook(req,store(s.tenant??'local'),opts.env??{},s.nowMs??Date.parse(now));const text=await r.text();let body;try{body=JSON.parse(text);}catch{body={text};}
+    const r=s.webhook==='GET'?await apiModule.webhookGet(req,opts.env??{}):await apiModule.webhook(req,store(s.tenant??'local'),opts.env??{},s.nowMs??Date.parse(now));const text=await r.text();let body;try{body=/json/.test(r.headers.get('content-type')||'')?JSON.parse(text):{text};}catch{body={text};}
     out.push({status:r.status,body,retryAfter:null});continue;}
    if(s.call){let r;try{r=Response.json(await store(s.tenant??'local')[s.call](...resolve(s.args??[],out)));}catch(e){r=moduleFailure(e);}out.push({status:r.status,body:await r.json(),retryAfter:null});continue;}
    const h=s.public?publicHandlers(api,deps):adminHandlers(api,deps),post='body' in s||'raw' in s;

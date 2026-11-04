@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "messaging-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T13:41:49.646Z",
+  "sourceBaseCommit": "5c3f6c97c69d61c778c28ec5ca0df42e372b602f",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/messaging-php/behavior.test.mjs tests/pairs/messaging-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "2b84a140f4289c9f1f3c74bc2823cfee2aa300fabfb9862f8b559f205ccc4c4c",
+  "testFiles": [
+    {
+      "path": "tests/pairs/messaging-php/behavior.test.mjs",
+      "sha256": "d6a451894a1062458623c015bb327f05f24e305538f302542acf04b4b9eb133a"
+    },
+    {
+      "path": "tests/pairs/messaging-php/boundaries.test.mjs",
+      "sha256": "f3143499efd41873108972b3fc65c08167a2d815fd088adb05ad7dd97d00147e"
+    }
+  ]
+}
