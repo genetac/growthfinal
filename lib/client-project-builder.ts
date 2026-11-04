@@ -125,7 +125,8 @@ INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('orders','{"prefix":"
   if(enabled.includes('intake')){
    for(const [name,source] of Object.entries(clientIntakeSources)){if(files.has(name))throw Error('The selected kit already has an intake source file; review it before generation: '+name);set(name,source);}
   }
-  if(packs.length){
+  // The Node module kernel serves the packs and the standalone intake and appointments stores; it is installed once.
+  if(packs.length||enabled.includes('intake')||enabled.includes('appointments')){
    for(const [name,source] of Object.entries(clientModuleKernelFiles)){if(files.has(name))throw Error('The selected kit already has a module kernel file; review it before generation: '+name);set(name,source);}
    for(const pack of packs)for(const [name,source] of Object.entries(clientModulePackSources[pack.id].files)){if(files.has(name))throw Error('The selected kit already has a '+pack.id+' source file; review it before generation: '+name);set(name,source);}
    // Selected partner packs are set up on first need (setIntegrationInit), so a fresh installation never depends on

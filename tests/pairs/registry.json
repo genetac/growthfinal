@@ -82,6 +82,22 @@
         }
       ],
       "receipt": "tests/completed/pack-schedule-20261104195102728.json"
+    },
+    {
+      "id": "standalone-on-kernel",
+      "purpose": "Node intake and appointments run on the module kernel: kernel ScopedStores with ModuleError-based errors and unchanged codes, kernel transactions with rollback and overlap translation, and Node kits that select them ship the kernel",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/standalone-on-kernel/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/standalone-on-kernel/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/standalone-on-kernel-20261104200420792.json"
     }
   ]
 }

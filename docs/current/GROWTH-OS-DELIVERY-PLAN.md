@@ -138,7 +138,7 @@ All safety, privacy, idempotency, money, isolation, provider and evidence rules 
 Known PHP differences, recorded in [validation](VALIDATION.md): PHP decodes an empty JSON array where an object is expected as an empty object; without the `intl` extension, web-chat and e-sign skip NFKC folding; a date-time without an offset is read as UTC.
 
 Still open:
-- Intake and appointments now run on PHP: PHP twins on the PHP module kernel (`client-runtime-adapters/standalone/php/`) serve the same routes and pages as the Node kits, checked request by request against the Node routes and in a generated PHP client (pairs `intake-php`, `appointments-php`). Their Node side is still the standalone source, not a generic pack: kept tests pin the Node file layout and its bespoke pages, so turning them into packs is a separate, optional step.
+- Intake and appointments now run on PHP: PHP twins on the PHP module kernel (`client-runtime-adapters/standalone/php/`) serve the same routes and pages as the Node kits, checked request by request against the Node routes and in a generated PHP client (pairs `intake-php`, `appointments-php`). On Node they now run on the module kernel too (4 November, pair `standalone-on-kernel`): both stores are kernel `ScopedStore`s whose errors are `ModuleError`s with unchanged codes, and Node kits that select them ship the kernel. They keep their own files, routes, tables and bespoke pages rather than the generic pack console, which kept tests pin.
 - Product catalog (PR #6) waits on an owner merge decision.
 - Door access, member mobile and payroll need a named provider, device or country.
 - Claude generation needs `@anthropic-ai/sdk` in the kit lockfile.

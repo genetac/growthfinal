@@ -14,7 +14,7 @@ const paths={
  'public/intake.html':'intake-public.html',
  'public/intake-admin.html':'intake-admin.html',
 };
-const sources=Object.fromEntries(Object.entries(paths).map(([target,origin])=>[target,readFileSync(resolve(root,'client-runtime-adapters/standalone',origin),'utf8').replace("'./intake-node.ts'","'./growth-intake-store'")]));
+const sources=Object.fromEntries(Object.entries(paths).map(([target,origin])=>[target,readFileSync(resolve(root,'client-runtime-adapters/standalone',origin),'utf8').replace("'./intake-node.ts'","'./growth-intake-store'").replace("'../kernel/node/kernel.ts'","'./growth-kernel'")]));
 const digest=value=>createHash('sha256').update(value).digest('hex');
 const sha=digest(JSON.stringify(Object.fromEntries(Object.entries(sources).map(([path,source])=>[path,digest(source)]))));
 // PHP kits: the PHP twin on the PHP module kernel serves the same routes and the same two pages.

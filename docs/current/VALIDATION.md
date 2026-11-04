@@ -18,6 +18,17 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Node intake and appointments on the module kernel — 4 November 2026
+
+- `SqliteIntake` and `SqliteAppointments` now extend the kernel's `ScopedStore`: they use its transactions and connection handling, and the overlap trigger is translated in `translate`.
+- `IntakeError` and `AppointmentError` extend `ModuleError`, with the same names and codes.
+- Their files, routes, tables, pages and HTTP answers are unchanged. The generated kit store imports `./growth-kernel`, and Node kits that select either slice ship the kernel.
+- New pair `standalone-on-kernel` (4 tests).
+- Reran and passing, with no test revision needed:
+  - every kept intake and appointments pair (11 pairs);
+  - `intake-php` and `appointments-php`, so parity still holds;
+  - `module-pack-framework`.
+
 ## Scheduled pack commands and first-need partner setup — 4 November 2026
 
 - **Scheduled commands:**
