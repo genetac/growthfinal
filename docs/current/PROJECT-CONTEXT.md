@@ -55,6 +55,7 @@ What remains is listed in the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md).
 - **Health alerts** (pair `ue-health-alerts`). Health problems and missing reports open one routed alert per incident (email, webhook, escalation), marked healthy again when the installation recovers; people still acknowledge and resolve. Checked locally only.
 - **Installation setup** (pair `ue-installations`). Administrators register each site in the engine console, get its token and settings once, rotate with an overlap and revoke; a registered token can only speak for its own installation. Checked locally only.
 - **Expiry reminders** (pair `ue-expiry-reminders`). Credential alerts 14 days before and at token expiry, routed like other alerts and settled by rotation or revocation. The engine worker's own token still needs operator renewal. Checked locally only.
+- **Worker heartbeat** (pair `ue-worker-heartbeat`). The engine worker records liveness and its token expiry; the health view and public `/health` show a stopped worker or an expiring worker token. An external uptime monitor is still needed to alert when the worker stops. Checked locally only.
 - **All 22 capabilities now exist as native packs.** They are verified locally only and remain provisional: no independent review, browser walk-through, real host, PHP 8.1/Linux run or client acceptance yet. Open gaps: inventory posting of supplier receipts, and a local-till link. Status, ownership and evidence per capability: [expansion record](EXPANSION-CAPABILITY-RECORD.md).
 
 ## Layer-by-layer module review (3 November 2026)

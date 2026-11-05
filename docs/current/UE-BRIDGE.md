@@ -157,7 +157,17 @@ Operator thresholds go in `configuration.json` `health` (`reportStaleMinutes`, `
 - Rotation or revocation marks open credential alerts closed with the reason ("the token was rotated" / "the installation was revoked"); people still acknowledge and resolve them. Checks for a replaced token do nothing. A repeated check raises nothing new.
 - The operator worker registers the job (`bin/worker.mjs`).
 
-**Operator note.** The engine worker's own token is also limited to 90 days (`owner.token` or `UE_WORKER_TOKEN_FILE`). Reminders for installation tokens do not cover it: the operator must renew the worker token, or no reminder, email or escalation is sent.
+**Operator note.** The engine worker's own token is also limited to 90 days (`owner.token` or `UE_WORKER_TOKEN_FILE`). Reminders for installation tokens do not cover it; the worker heartbeat below shows its expiry, and the operator must renew it.
+
+## Worker heartbeat (pair `ue-worker-heartbeat`, local verification)
+
+- `bin/worker.mjs` sends `worker.heartbeat` (system business; grant `worker.heartbeat`) about every 30 seconds, with a worker ID (`UE_WORKER_ID`, default `worker-1`) and the job kinds it handles. It logs a warning when its token expires within 14 days; a failed heartbeat is logged and job processing continues.
+- Each worker has one record that is overwritten in place (`Store.touch`, a portable upsert): heartbeats add no command or event rows. The upsert is tested on SQLite only; PostgreSQL is not run here.
+- The health view's UE service dimension adds two components once any heartbeat exists: **worker** (HEALTHY if a worker beat within `workerStaleMinutes`, default 5; otherwise UNAVAILABLE, "no alert, email or escalation is being sent") and **worker credential** (under 14 days DEGRADED, expired UNAVAILABLE). Before any heartbeat, the dimension says liveness is unknown.
+- The public `GET /health` adds `worker` (`alive`, `stopped`, `unknown`) and `workerCredential` (`valid`, `expires-soon`, `expired`), with no names, kinds or times.
+- **A stopped worker cannot raise its own alert.** An external uptime monitor must watch `/health` for `worker: "stopped"`; that monitor is not part of this repository.
+
+**Not run.** A real host with an external uptime monitor, PostgreSQL, and a browser check of the two new components (the Health card lists components generically and was checked earlier).
 
 **Not run.** A real mail provider; a reminder for the worker's or staff members' own tokens; a browser check of the credential alert card (its wording follows the health alert card, which was checked).
 

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "ue-worker-heartbeat",
+  "status": "completed",
+  "completedAt": "2026-11-05T15:54:03.566Z",
+  "sourceBaseCommit": "b606430c9c708cd9af1ea9669dce128c62d63860",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/ue-worker-heartbeat/behavior.test.mjs tests/pairs/ue-worker-heartbeat/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "0b1f3caba6c14e7d7ff2b62326a6bb22f381751cc3ddf113b85aafdeffe15bb4",
+  "testFiles": [
+    {
+      "path": "tests/pairs/ue-worker-heartbeat/behavior.test.mjs",
+      "sha256": "ae5f6ac7bab3bcaeba2d97226bf2392cdfb1508ea5438e8ed6d573c9b448b0eb"
+    },
+    {
+      "path": "tests/pairs/ue-worker-heartbeat/boundaries.test.mjs",
+      "sha256": "199cce48f4ae701db5cc7f50c067a34aa733a454790bb78c0d58a92a420c388b"
+    }
+  ]
+}

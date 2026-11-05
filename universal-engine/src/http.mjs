@@ -17,6 +17,7 @@ export function createService({
   applications,
   bridge = null,
   expansion = null,
+  config = null,
   allowedOrigins = [],
 }) {
   const commands = {
@@ -85,6 +86,12 @@ export function createService({
     commands["installation.register"] = (t, b, k, i) => bridge.installations.register(t, b, k, i);
     commands["installation.rotate"] = (t, b, k, i) => bridge.installations.rotate(t, b, k, i);
     commands["installation.revoke"] = (t, b, k, i) => bridge.installations.revoke(t, b, k, i);
+    // Not idempotent by key: a heartbeat overwrites the worker's record in place.
+    commands["worker.heartbeat"] = (t, b, k, i) => {
+      if (b !== "system") fail("forbidden", "Heartbeats are recorded on the system business", 403);
+      fields(i, ["worker", "kinds"], ["worker", "kinds"]);
+      return bridge.heartbeats.beat(t, i);
+    };
   }
   if (expansion)
     commands["expansion.execute"] = (t, b, k, i) =>
@@ -124,10 +131,19 @@ export function createService({
         return;
       }
       if (req.method === "GET" && u.pathname === "/health") {
+        // Public liveness for uptime monitors: the API, and whether a worker is beating (alerts depend on it).
+        let worker = {};
+        if (bridge && config?.tenant)
+          try {
+            worker = await bridge.heartbeats.status(config.tenant);
+          } catch {
+            worker = { worker: "unknown" };
+          }
         send(200, {
           status: "alive",
           readiness: "review-candidate",
           independentApproval: "pending",
+          ...worker,
         });
         return;
       }

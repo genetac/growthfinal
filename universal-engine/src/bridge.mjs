@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import { fail, id, str, int, fields, digest } from "./core.mjs";
 import { Installations, view as registrationView } from "./installations.mjs";
+import { Heartbeats } from "./heartbeat.mjs";
 /** Growthfinal ↔ UE bridge, engine side (contracts/ue-bridge-v1.json in the Growthfinal repository).
  * Installations send care-finding events as idempotent "bridge.event" commands: the event ID is the command key, and the
  * business comes from the installation token's grant, never from the payload alone. Each finding becomes one alert,
@@ -152,7 +153,8 @@ export class Bridge {
     this.installations = new Installations(engine);
     this.webhookTargets = webhookTargets;
     // Thresholds for the health view; an operator may tighten them for a host whose cron runs more often.
-    this.health = { reportStaleMinutes: 90, backlogMinutes: 60, careCheckHours: 48, jobOverdueMinutes: 15, resourceStaleHours: 24, ...health };
+    this.health = { reportStaleMinutes: 90, backlogMinutes: 60, careCheckHours: 48, jobOverdueMinutes: 15, resourceStaleHours: 24, workerStaleMinutes: 5, ...health };
+    this.heartbeats = new Heartbeats(engine, this.health);
   }
   targetsFor(business) {
     return Object.entries(this.webhookTargets)
@@ -698,11 +700,13 @@ export class Bridge {
             ? component("job processing", "HEALTHY", "No overdue or failed jobs. This measures the backlog, not whether a worker is running now.")
             : component("job processing", "UNKNOWN", "No jobs yet, so worker activity cannot be confirmed.");
     }
+    const workerParts = await this.heartbeats.components(s.tenant, now);
     const service = [
       component("API", "HEALTHY", "Answered this request."),
       db,
       jobState,
       component("secrets", "UNKNOWN", "Not checked by this view."),
+      ...workerParts,
     ];
     // 3. Resources: the last direct check of each registered connection.
     const conns = await this.listAll(token, business, "connection");
@@ -772,7 +776,13 @@ export class Bridge {
       business,
       generatedMs: now,
       dimensions: [
-        { id: "ue-service", title: "UE service", state: worst(service.map((c) => c.state)), components: service },
+        {
+          id: "ue-service",
+          title: "UE service",
+          state: worst(service.map((c) => c.state)),
+          ...(workerParts.length ? {} : { note: "No worker heartbeat has been recorded, so whether a worker is running is unknown." }),
+          components: service,
+        },
         {
           id: "provider-api",
           title: "Provider API",

@@ -293,6 +293,22 @@ export class Store {
   _scope(tenant, business, type, recordId) {
     return scopeOf(tenant, business, type, recordId);
   }
+  /** Overwrites one record in place without a command or event row (worker heartbeats only). The session guard still
+   * checks the tenant and the caller's token. Portable upsert: SQLite 3.24+ and PostgreSQL. */
+  async touch(tenant, session, business, type, recordId, data) {
+    id(business);
+    id(type);
+    id(recordId);
+    const now = this.now(),
+      body = this.codec.seal(this._scope(tenant, business, type, recordId), data);
+    await this.driver.batch(tenant, [
+      ...this.guard(tenant, session, true),
+      {
+        sql: "INSERT INTO ue_entities VALUES(?,?,?,?,1,?,?,0) ON CONFLICT(tenant,business,type,id) DO UPDATE SET revision=ue_entities.revision+1,body=excluded.body,updated_ms=excluded.updated_ms,deleted=0",
+        params: [tenant, business, type, recordId, body, now],
+      },
+    ]);
+  }
   async get(tenant, business, type, recordId, { includeDeleted = false } = {}) {
     [tenant, business, type, recordId].forEach((x) => id(x));
     const r = await this.read(

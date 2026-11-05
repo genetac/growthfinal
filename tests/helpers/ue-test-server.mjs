@@ -15,12 +15,12 @@ export async function startUe({now='2027-05-01T10:00:00.000Z',webhookTargets={},
  const engine=new Engine(store),bridge=new Bridge(engine,{webhookTargets,health}),issue=(actor,actions,businesses)=>engine.security.issue({tenant:'growthfinal',actor,grant:{actions,businesses},expiresAt:clock.now+30*86_400_000}).then(r=>r.token);
  const tokens={alphaInstall:await issue('install-alpha',['bridge.event'],['alpha']),betaInstall:await issue('install-beta',['bridge.event'],['beta']),
   alphaManager:await issue('mira',['data.read','alert.*'],['alpha']),betaManager:await issue('ben',['data.read','alert.*'],['beta']),
-  worker:await issue('alert-worker',['alert.delivery'],'all'),
+  worker:await issue('alert-worker',['alert.delivery','worker.heartbeat'],'all'),
   alphaAdmin:await issue('ada',['data.read','installation.*'],['alpha']),betaAdmin:await issue('bo',['data.read','installation.*'],['beta'])};
  let server=null;
  // Like the real server, the console's own origin is allowed to send commands.
  const origins=[];
- const listen=async()=>{server=createService({engine,bridge,allowedOrigins:origins});await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;origins.push(url);return url;};
+ const listen=async()=>{server=createService({engine,bridge,allowedOrigins:origins,config:{tenant:'growthfinal'}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;origins.push(url);return url;};
  const stop=async()=>{if(server){await new Promise(r=>server.close(r));server=null;}};
  return {clock,store,engine,bridge,tokens,listen,stop,close:async()=>{await stop();await store.close();}};
 }

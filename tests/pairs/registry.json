@@ -371,6 +371,22 @@
         }
       ],
       "receipt": "tests/completed/ue-expiry-reminders-20261105154218407.json"
+    },
+    {
+      "id": "ue-worker-heartbeat",
+      "purpose": "UE worker heartbeat: workers record liveness and their own token expiry in one record each, overwritten in place without command or event rows; the health view shows worker liveness (stopped after the stale window, five minutes by default) and the worker credential (expiring within 14 days, expired), and says liveness is unknown before any heartbeat; the public /health endpoint gives uptime monitors worker alive/stopped and credential state without names or times; the real worker process records a heartbeat when it starts; only the worker grant on the system business may beat, inputs and thresholds are checked",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ue-worker-heartbeat/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ue-worker-heartbeat/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ue-worker-heartbeat-20261105155403566.json"
     }
   ]
 }

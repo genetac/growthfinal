@@ -99,7 +99,7 @@ export async function openRuntime(directory, { migrate = false } = {}) {
 }
 /** Optional health-view thresholds from configuration.json "health" (whole minutes or hours, each within a sane range). */
 export function healthThresholds(h = {}) {
-  const limits = { reportStaleMinutes: [5, 10080], backlogMinutes: [5, 10080], careCheckHours: [1, 720], jobOverdueMinutes: [1, 1440], resourceStaleHours: [1, 720] };
+  const limits = { reportStaleMinutes: [5, 10080], backlogMinutes: [5, 10080], careCheckHours: [1, 720], jobOverdueMinutes: [1, 1440], resourceStaleHours: [1, 720], workerStaleMinutes: [1, 1440] };
   const out = {};
   for (const [k, v] of Object.entries(h ?? {})) {
     if (!limits[k]) fail("invalid_configuration", `Unknown health setting ${k}`, 500);

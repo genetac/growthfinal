@@ -37,8 +37,24 @@ const worker = new Worker(r.store, {
     },
   },
 });
+// Heartbeat about every 30 seconds so the health view and /health can tell that alerts are being processed. A failed
+// heartbeat (for example an expired worker token) is logged, and the next one is tried; job processing continues.
+const kinds = [...worker.handlers.keys()];
+let lastBeat = 0;
+const beat = async () => {
+  if (Date.now() - lastBeat < 30000) return;
+  lastBeat = Date.now();
+  try {
+    const b = await r.bridge.heartbeats.beat(token, { worker: process.env.UE_WORKER_ID ?? "worker-1", kinds });
+    if (b.tokenExpiresMs - Date.now() < 14 * 86400000)
+      console.warn(JSON.stringify({ warning: "worker token expires soon", expiresAt: new Date(b.tokenExpiresMs).toISOString() }));
+  } catch (e) {
+    console.error(JSON.stringify({ heartbeat: "failed", ...safeError(e) }));
+  }
+};
 try {
   while (!stop) {
+    await beat();
     await worker.once();
     await setTimeout(1000);
   }

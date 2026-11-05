@@ -18,6 +18,13 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## UE worker heartbeat — 5 November 2026
+
+- **New:** `src/heartbeat.mjs`, `Store.touch`, `worker.heartbeat` command, heartbeat loop in `bin/worker.mjs`, worker and worker-credential health components, `/health` worker fields, `workerStaleMinutes` threshold; the shared test helper's worker token gains `worker.heartbeat` and its server passes the tenant.
+- **New pair `ue-worker-heartbeat`** (3 tests), including the real worker process recording its heartbeat. Reran all UE pairs (29/29 with the new pair).
+- **Runs here:** current stage 112/112; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because only engine code changed. No browser check.
+- **Not run:** PostgreSQL upsert, external uptime monitoring.
+
 ## UE credential expiry reminders — 5 November 2026
 
 - **New:** `installation.expiry` jobs scheduled on register and rotate; `Bridge.credentialCheck` opening routed credential alerts; rotation and revocation settle them; worker handler; console wording.
