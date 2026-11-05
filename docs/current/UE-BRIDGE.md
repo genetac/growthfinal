@@ -46,6 +46,34 @@ The protocol itself is the machine-readable [bridge contract](../../contracts/ue
   - **Alert list:** `GET /v1/alerts?business=…` needs `data.read` for that business.
   - **Records:** `ue-installation` holds the installation's last-seen time; `ue-alert` holds the alert's lifecycle.
 
+## Alerts screen and email (pair `ue-alert-email`, local verification)
+
+**Console.** The engine console has a **Care alerts** section.
+- It shows a business's alerts, newest first, filtered by state, and is reachable at `#alerts`.
+- Each alert shows the reason, installation, record, dashboard delivery and email state.
+- Each alert has an acknowledge form (note optional), then a resolve form (note required).
+- Text from alerts is only ever set as text.
+- If the module catalog cannot load, alerts still load.
+
+**Recipients.**
+- Managers with `alert.configure` for a business set up to 10 email addresses for that business only, with a revision check (`alert.configure`, `GET /v1/alert-route`).
+- Installations and other businesses cannot change them.
+
+**Email delivery.**
+- **Queuing:** a new alert queues one `alert.email` job in the same commit when recipients are enabled.
+- **Sending:** the engine worker sends it over SMTP with nodemailer 10.2.1, the version the client kits pin, then records `sent`, `skipped` (recipients removed) or keeps the job's failure state visible.
+- **Content:** the email carries module, rule, reason, opening time, installation and a link to `#alerts`, and no amounts. It says that email is not acknowledgement.
+- **Duplicates:** a duplicate event sends nothing more.
+
+**Operator configuration.** `alertEmail` in the engine's private `configuration.json`: `host`, `port`, `secure`, `from`, `consoleUrl` (https) and an optional private `credentialsFile` with `user` and `pass`.
+- TLS is required and certificates are verified.
+- Plain SMTP is allowed only for a loopback test server with `allowPlaintextLoopback`.
+- The worker token needs `alert.delivery`.
+
+**Browser check (5 November 2026).** On a local engine with synthetic alerts: open the workspace, list alerts, acknowledge with a note, resolve with a note, and see who did each and when.
+
+**Not run.** A real mail provider, deliverability checks (SPF, DKIM), a remote engine host, and escalation when nobody acknowledges.
+
 ## What v0.1 proves (pair `ue-bridge`, local verification)
 
 Against a live engine HTTP server on loopback:
@@ -65,8 +93,9 @@ Against a live engine HTTP server on loopback:
 | Item | Gate | Status |
 |---|---|---|
 | Browser walk-through of the 22 modules with two staff accounts on a served client | 1 | Not started |
-| UE console screen for alerts (the API exists) | 2, 6 | Not started |
-| Email and webhook alert channels; escalation rules | 2 | Not started; the engine's signed-webhook `Notifications` can be reused |
+| UE console screen for alerts | 2, 6 | Locally tested and browser checked (local) |
+| Email alert channel | 2 | Locally tested against a loopback SMTP server; a real provider is not tested |
+| Webhook channel; escalation when an alert is not acknowledged in time | 2 | Not started; the engine's signed-webhook `Notifications` can be reused |
 | Installation registration flow and credential rotation in the console (tokens are issued with `auth.issue` today) | 3 | Partly implemented |
 | Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Not started |
 | Served Node kit run of the cron delivery (Node is verified in-process) | 3 | Not run |

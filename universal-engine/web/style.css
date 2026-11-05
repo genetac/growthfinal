@@ -1,3 +1,60 @@
+.alert-list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.alert {
+  border: 1px solid #cbdcdb;
+  border-left: 5px solid #b3322f;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+}
+.alert[data-state="acknowledged"] {
+  border-left-color: #a06a00;
+}
+.alert[data-state="resolved"] {
+  border-left-color: #2e7d4f;
+}
+.alert-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: baseline;
+}
+.alert-head strong {
+  font-size: 1.05rem;
+}
+.chip {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #eef3f2;
+}
+.alert dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 14px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+.alert dt {
+  color: #4f6a73;
+}
+.alert dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.alert form {
+  gap: 10px;
+}
+.muted {
+  color: #4f6a73;
+}
 :root {
   font:
     16px/1.55 system-ui,

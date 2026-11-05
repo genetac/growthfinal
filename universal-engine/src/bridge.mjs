@@ -96,6 +96,9 @@ export class Bridge {
           : { type: "ue-installation", id: e.installationId, expected: 0, data: instData },
       );
       const prior = await this.e.store.get(s.tenant, business, "ue-alert", alertId);
+      const route = await this.e.store.get(s.tenant, business, "ue-alert-route", "route");
+      const emailTo = route?.data.enabled ? route.data.email : [];
+      const jobs = [];
       let result;
       if (e.eventType === "care.finding.opened") {
         if (prior) result = { alert: alertId, created: false, state: prior.data.state };
@@ -116,11 +119,18 @@ export class Bridge {
               openedAt: e.payload.openedAt,
               eventId: e.eventId,
               assignedTo: "business-owners",
-              delivery: { channel: "dashboard", state: "delivered", atMs: now },
+              delivery: {
+                channel: "dashboard",
+                state: "delivered",
+                atMs: now,
+                ...(emailTo.length ? { email: { state: "queued", recipients: emailTo.length, job: "email-" + alertId } } : {}),
+              },
               receivedMs: now,
             },
           });
-          result = { alert: alertId, created: true, state: "open" };
+          if (emailTo.length)
+            jobs.push({ id: "email-" + alertId, kind: "alert.email", data: { alert: alertId } });
+          result = { alert: alertId, created: true, state: "open", ...(emailTo.length ? { emailQueued: true } : {}) };
         }
       } else if (prior) {
         changes.push({
@@ -133,6 +143,7 @@ export class Bridge {
       } else result = { alert: null, created: false, ignored: "no open alert for this finding" };
       return {
         changes,
+        jobs,
         events: [
           { kind: "bridge.event.accepted", subject: e.eventId, data: { type: e.eventType, alert: result.alert } },
         ],
@@ -184,14 +195,112 @@ export class Bridge {
       };
     });
   }
+  /** Who receives alert emails for this business. Only people with alert.configure for the business may change it. */
+  async configure(token, business, key, input) {
+    fields(input, ["email", "enabled", "expected"], ["email", "enabled", "expected"]);
+    if (!Array.isArray(input.email) || input.email.length > 10)
+      fail("invalid_input", "List up to 10 email addresses");
+    const email = [
+      ...new Set(
+        input.email.map((x) => {
+          str(x, "email", 254);
+          if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(x.trim()))
+            fail("invalid_input", "Invalid email address");
+          return x.trim().toLowerCase();
+        }),
+      ),
+    ];
+    if (typeof input.enabled !== "boolean")
+      fail("invalid_input", "enabled must be true or false");
+    if (input.enabled && !email.length)
+      fail("invalid_input", "Add at least one address to enable email");
+    int(input.expected, "expected revision", 0);
+    return this.e.execute(token, "alert.configure", business, key, input, async (s) => {
+      const prior = await this.e.store.get(s.tenant, business, "ue-alert-route", "route");
+      if ((prior?.revision ?? 0) !== input.expected)
+        fail("conflict", "The recipients changed; reload them", 409);
+      const data = { email, enabled: input.enabled, updatedBy: s.actor, updatedMs: this.e.store.now() };
+      return {
+        changes: [{ type: "ue-alert-route", id: "route", expected: prior ? prior.revision : 0, data }],
+        events: [{ kind: "alert.route.changed", subject: "route", data: { recipients: email.length, enabled: input.enabled } }],
+        result: { revision: input.expected + 1, ...data },
+      };
+    });
+  }
+  async route(token, business) {
+    const s = await this.e.session(token, "data.read", business);
+    const r = await this.e.store.get(s.tenant, business, "ue-alert-route", "route");
+    return r ? { revision: r.revision, ...r.data } : { revision: 0, email: [], enabled: false };
+  }
+  /** Worker step for an "alert.email" job: send one message, then record it on the alert. A failure throws, so the
+   * worker retries with backoff and finally marks the job dead; the alert list shows the job's state. */
+  async sendEmail(job, token, { mailer, from, consoleUrl } = {}) {
+    if (!mailer || !from) fail("destination_denied", "Alert email is not configured", 503);
+    const tenant = job.tenant,
+      business = job.business;
+    const a = await this.e.store.get(tenant, business, "ue-alert", job.data.alert);
+    if (!a) fail("not_found", "Alert unavailable", 404);
+    if (["sent", "skipped"].includes(a.data.delivery?.email?.state)) return { skipped: "already recorded" };
+    const route = await this.e.store.get(tenant, business, "ue-alert-route", "route");
+    if (!route?.data.enabled || !route.data.email.length) {
+      await this.recordEmail(token, business, job, { state: "skipped", reason: "recipients removed" });
+      return { skipped: "no recipients" };
+    }
+    const d = a.data;
+    const info = await mailer.sendMail({
+      from,
+      to: route.data.email,
+      subject: `Care alert: ${d.module} - ${d.rule}`,
+      text: [
+        `Business: ${business}`,
+        `Module: ${d.module}`,
+        `Check: ${d.rule} (${d.reason})`,
+        `Opened: ${d.openedAt}`,
+        `Installation: ${d.installationId} (${d.runtime})`,
+        "",
+        consoleUrl ? `Open the alert to acknowledge it: ${consoleUrl}#alerts` : "Open the UE console to acknowledge it.",
+        "",
+        "This email is a notification only. Acknowledging and resolving happen in the console, by a person.",
+      ].join("\n"),
+      headers: { "X-UE-Alert": job.data.alert },
+    });
+    await this.recordEmail(token, business, job, {
+      state: "sent",
+      messageId: String(info?.messageId ?? "").slice(0, 200),
+      accepted: Array.isArray(info?.accepted) ? info.accepted.length : 0,
+    });
+    return { sent: true };
+  }
+  async recordEmail(token, business, job, outcome) {
+    return this.e.execute(token, "alert.delivery", business, "email-result-" + job.id, { alert: job.data.alert, ...outcome }, async (s) => {
+      const a = await this.e.required(s, business, "ue-alert", job.data.alert);
+      return {
+        changes: [
+          {
+            type: "ue-alert",
+            id: job.data.alert,
+            expected: a.revision,
+            data: { ...a.data, delivery: { ...a.data.delivery, email: { ...(a.data.delivery?.email ?? {}), ...outcome, atMs: this.e.store.now() } } },
+          },
+        ],
+        events: [{ kind: "alert.email." + outcome.state, subject: job.data.alert }],
+        result: { alert: job.data.alert, ...outcome },
+      };
+    });
+  }
   async alerts(token, business, { state, limit = 100 } = {}) {
     int(limit, "limit", 1, 500);
+    const s = await this.e.session(token, "data.read", business);
     const page = await this.e.list(token, business, "ue-alert", { limit });
-    return {
-      items: page.items
-        .filter((x) => !state || x.data.state === state)
-        .map((x) => ({ id: x.id, revision: x.revision, ...x.data })),
-      next: page.next ?? null,
-    };
+    const items = [];
+    for (const x of page.items.filter((x) => !state || x.data.state === state)) {
+      const email = x.data.delivery?.email;
+      if (email?.job && email.state === "queued") {
+        const j = await this.e.store.read(s.tenant, "SELECT state,attempt,error FROM ue_jobs WHERE tenant=? AND id=? AND business=?", [s.tenant, email.job, business]);
+        if (j) email.jobState = { state: j.state, attempts: Number(j.attempt), error: j.error || null };
+      }
+      items.push({ id: x.id, revision: x.revision, ...x.data });
+    }
+    return { items, next: page.next ?? null };
   }
 }

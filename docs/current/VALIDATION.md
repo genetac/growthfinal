@@ -18,6 +18,18 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## UE alerts screen and alert email — 5 November 2026
+
+- **New:**
+  - engine console Care alerts section, with list, acknowledge, resolve and recipients;
+  - `alert.configure`, `/v1/alert-route` and alert email jobs, sent by the worker over SMTP (nodemailer 10.2.1, pinned in `universal-engine/package.json`; run `npm --prefix universal-engine ci --ignore-scripts`);
+  - `alertMailer` operator configuration;
+  - shared test helper `tests/helpers/ue-test-server.mjs`.
+- **New pair `ue-alert-email`** (4 tests). Recipients, queuing, delivery to a loopback SMTP server, duplicates, retries to failure, skipped sends, refusals, transport settings, screen safety and kit exclusion. Reran: `ue-bridge`, `universal-engine-component` (engine 57/57, kit 184/184).
+- **Browser check** on a local engine with synthetic alerts: list, acknowledge with a note, resolve with a note. A missing catalog no longer stops alerts loading.
+- **Runs here:** current stage 94/94; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because no client code changed.
+- **Not run:** a real mail provider, a remote engine host, escalation rules.
+
 ## UE Bridge v0.1 — 5 November 2026
 
 - **New code:**

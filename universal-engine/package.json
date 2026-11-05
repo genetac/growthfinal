@@ -23,6 +23,7 @@
     "format:check": "prettier --check src bin test web"
   },
   "dependencies": {
+    "nodemailer": "10.2.1",
     "pg": "8.23.1"
   },
   "devDependencies": {

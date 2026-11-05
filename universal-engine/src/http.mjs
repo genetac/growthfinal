@@ -81,6 +81,7 @@ export function createService({
     commands["bridge.event"] = (t, b, k, i) => bridge.ingest(t, b, k, i);
     commands["alert.acknowledge"] = (t, b, k, i) => bridge.acknowledge(t, b, k, i);
     commands["alert.resolve"] = (t, b, k, i) => bridge.resolve(t, b, k, i);
+    commands["alert.configure"] = (t, b, k, i) => bridge.configure(t, b, k, i);
   }
   if (expansion)
     commands["expansion.execute"] = (t, b, k, i) =>
@@ -186,6 +187,11 @@ export function createService({
               state: u.searchParams.get("state") ?? undefined,
             }),
           );
+          return;
+        }
+        if (u.pathname === "/v1/alert-route") {
+          if (!bridge) fail("unsupported");
+          send(200, await bridge.route(token, business));
           return;
         }
         if (u.pathname === "/v1/audit") {

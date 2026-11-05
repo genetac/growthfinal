@@ -70,8 +70,14 @@ $("access-form").addEventListener("submit", (e) => {
   run(async () => {
     token = $("token").value;
     business = $("business").value;
-    const data = await request("/v1/catalog");
-    catalog = data.modules ?? [];
+    let catalogNote = "";
+    try {
+      const data = await request("/v1/catalog");
+      catalog = data.modules ?? [];
+    } catch (e) {
+      catalog = [];
+      catalogNote = " The module catalog is unavailable: " + e.message;
+    }
     selected = new Set();
     selectionRevision = 0;
     try {
@@ -88,8 +94,15 @@ $("access-form").addEventListener("submit", (e) => {
     } catch {}
     $("business-node").textContent = business;
     showModules();
+    try {
+      await loadAlerts();
+      await loadRoute();
+    } catch (e) {
+      $("alert-summary").textContent = "Alerts are not available with this token: " + e.message;
+    }
     status(
-      "Private workspace opened. Source scope and live acceptance are shown separately.",
+      "Private workspace opened. Source scope and live acceptance are shown separately." +
+        catalogNote,
     );
   });
 });
@@ -109,6 +122,107 @@ $("business-form").addEventListener("submit", (e) => {
     $("records").textContent = JSON.stringify(x, null, 2);
     $("business-node").textContent = $("business-name").value;
     status("Business identity recorded.");
+  });
+});
+const when = (ms) => (ms ? new Date(ms).toLocaleString() : "—");
+function emailLine(e) {
+  if (!e) return "Not sent (no recipients were set when it opened)";
+  if (e.state === "sent") return `Sent to ${e.recipients} recipient(s) · ${when(e.atMs)}`;
+  if (e.state === "skipped") return "Not sent: " + (e.reason ?? "skipped");
+  const j = e.jobState;
+  if (!j) return `Queued for ${e.recipients} recipient(s)`;
+  if (j.state === "dead") return `Failed after ${j.attempts} attempt(s) (${j.error ?? "error"}); check the mail settings`;
+  if (!j.attempts) return `Waiting to be sent to ${e.recipients} recipient(s)`;
+  return `Not sent yet · attempt ${j.attempts}${j.error ? " · last error " + j.error : ""}`;
+}
+function row(dl, term, value) {
+  const dt = document.createElement("dt"),
+    dd = document.createElement("dd");
+  dt.textContent = term;
+  dd.textContent = value;
+  dl.append(dt, dd);
+}
+function alertCard(a) {
+  const li = document.createElement("li");
+  li.className = "alert";
+  li.dataset.state = a.state;
+  const head = document.createElement("div"),
+    title = document.createElement("strong"),
+    chip = document.createElement("span");
+  head.className = "alert-head";
+  title.textContent = `${a.module} · ${a.rule}`;
+  chip.className = "chip";
+  chip.textContent = a.state + (a.findingState === "closed" ? " · check passing again" : "");
+  head.append(title, chip);
+  const dl = document.createElement("dl");
+  row(dl, "Reason", a.reason);
+  row(dl, "Opened", new Date(a.openedAt).toLocaleString());
+  row(dl, "Installation", `${a.installationId} (${a.runtime})`);
+  row(dl, "Record", a.recordId);
+  row(dl, "Assigned to", a.assignedTo === "business-owners" ? "Business owners" : a.assignedTo);
+  row(dl, "Dashboard", "Delivered " + when(a.delivery?.atMs));
+  row(dl, "Email", emailLine(a.delivery?.email));
+  if (a.acknowledgedBy) row(dl, "Acknowledged", `${a.acknowledgedBy} · ${when(a.acknowledgedMs)}${a.acknowledgementNote ? " · " + a.acknowledgementNote : ""}`);
+  if (a.resolvedBy) row(dl, "Resolved", `${a.resolvedBy} · ${when(a.resolvedMs)} · ${a.resolutionNote}`);
+  li.append(head, dl);
+  if (a.state === "open" || a.state === "acknowledged") {
+    const form = document.createElement("form"),
+      label = document.createElement("label"),
+      note = document.createElement("input"),
+      button = document.createElement("button");
+    const ack = a.state === "open";
+    note.id = "note-" + a.id;
+    note.maxLength = 500;
+    note.required = !ack;
+    label.htmlFor = note.id;
+    label.textContent = ack ? "Note (optional)" : "What was done (required)";
+    label.append(note);
+    button.textContent = ack ? "Acknowledge" : "Resolve";
+    form.append(label, button);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      run(async () => {
+        const input = { alert: a.id, ...(note.value.trim() ? { note: note.value.trim() } : {}) };
+        await command(ack ? "alert.acknowledge" : "alert.resolve", input);
+        status(ack ? "Alert acknowledged." : "Alert resolved.");
+        await loadAlerts();
+      });
+    });
+    li.append(form);
+  }
+  return li;
+}
+async function loadAlerts() {
+  const state = $("alert-state").value;
+  const x = await request("/v1/alerts?" + new URLSearchParams({ business, ...(state ? { state } : {}) }));
+  const items = [...x.items].sort((a, b) => String(b.openedAt).localeCompare(String(a.openedAt)));
+  $("alert-list").replaceChildren(...items.map(alertCard));
+  $("alert-summary").textContent = x.items.length
+    ? `${x.items.length} alert(s) shown for ${business}.`
+    : "No alerts in this view.";
+}
+let routeRevision = 0;
+async function loadRoute() {
+  const r = await request("/v1/alert-route?" + new URLSearchParams({ business }));
+  routeRevision = r.revision;
+  $("recipient-email").value = r.email.join(", ");
+  $("recipient-enabled").checked = r.enabled;
+  $("recipient-status").textContent = r.revision
+    ? `Last changed by ${r.updatedBy} · ${when(r.updatedMs)}.`
+    : "No recipients yet; alerts appear here only.";
+}
+$("alerts-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  run(loadAlerts);
+});
+$("recipients-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  run(async () => {
+    const email = $("recipient-email").value.split(",").map((x) => x.trim()).filter(Boolean);
+    const x = await command("alert.configure", { email, enabled: $("recipient-enabled").checked, expected: routeRevision });
+    routeRevision = x.revision;
+    status("Recipients saved.");
+    await loadRoute();
   });
 });
 $("filter").addEventListener("input", showModules);

@@ -275,6 +275,22 @@
         }
       ],
       "receipt": "tests/completed/ue-bridge-20261105114406495.json"
+    },
+    {
+      "id": "ue-alert-email",
+      "purpose": "UE alert email and the console alerts screen: business managers set validated email recipients for their own business only; a new alert queues one email job in the same commit; the engine worker sends it over SMTP (TLS required except an explicit loopback test) with rule and reason but no amounts and a link to the alerts screen, then records it on the alert; duplicate events send nothing, a failing mail server is retried and shown as failed, removed recipients are skipped; email is never acknowledgement; the console lists alerts with delivery state and lets a person acknowledge and resolve them using text-only rendering; mail settings stay out of client kits",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ue-alert-email/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ue-alert-email/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ue-alert-email-20261105121138851.json"
     }
   ]
 }

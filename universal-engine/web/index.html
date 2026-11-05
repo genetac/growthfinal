@@ -38,6 +38,42 @@
           Start with the operator init command to generate a private token.
         </p>
       </section>
+      <section aria-labelledby="alerts" id="alerts-section">
+        <h2 id="alerts">Care alerts</h2>
+        <p>
+          Findings sent by this business's Growthfinal installations. Seeing an
+          alert or receiving its email is not acknowledgement: a person
+          acknowledges it here, then resolves it separately.
+        </p>
+        <form id="alerts-form">
+          <label
+            >Show<select id="alert-state">
+              <option value="open">Open</option>
+              <option value="acknowledged">Acknowledged</option>
+              <option value="resolved">Resolved</option>
+              <option value="">All</option>
+            </select></label
+          ><button>Load alerts</button>
+        </form>
+        <p id="alert-summary" class="muted">Open a workspace to see alerts.</p>
+        <ul id="alert-list" class="alert-list" aria-live="polite"></ul>
+        <details id="recipients">
+          <summary>Email recipients for this business</summary>
+          <form id="recipients-form">
+            <label
+              >Addresses (comma separated, up to 10)<input
+                id="recipient-email"
+                type="text"
+                autocomplete="off"
+                placeholder="owner@example.com, manager@example.com" /></label
+            ><label class="check"
+              ><input id="recipient-enabled" type="checkbox" />Send an email
+              when a new alert opens</label
+            ><button>Save recipients</button>
+          </form>
+          <p id="recipient-status" class="muted"></p>
+        </details>
+      </section>
       <section>
         <h2>Confirm business identity</h2>
         <form id="business-form">

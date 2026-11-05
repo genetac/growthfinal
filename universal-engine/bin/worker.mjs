@@ -16,6 +16,9 @@ const worker = new Worker(r.store, {
   tenant: r.config.tenant,
   id: "recorded-evidence-worker",
   handlers: {
+    ...(r.alertEmail
+      ? { "alert.email": (job) => r.bridge.sendEmail(job, token, r.alertEmail) }
+      : {}),
     "care.inspect": async (job) => {
       const s = await r.engine.session(token, "care.observe", job.business);
       await r.care.observe(token, job.business, "scheduled-" + job.id, {
