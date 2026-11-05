@@ -307,6 +307,22 @@
         }
       ],
       "receipt": "tests/completed/ue-alert-escalation-20261105122220565.json"
+    },
+    {
+      "id": "ue-health",
+      "purpose": "UE installation health: after each cron run a CONNECTED installation sends a health snapshot of counts and times only (installation.health_reported, Node and PHP identical, generated PHP client end to end); the engine keeps the latest report per installation, ignores older ones, and shows five separate dimensions (UE service, provider API, resources, application, data integrity) with no single overall state; unknown, stale and not-configured are never shown as healthy; backlog, dead letters and failed jobs show degraded; a missing report turns stale; extra fields, error text, wrong entities and other businesses are refused; LOCAL mode and broken settings send nothing",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ue-health/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ue-health/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ue-health-20261105143053848.json"
     }
   ]
 }

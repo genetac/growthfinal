@@ -16,7 +16,33 @@ export const BRIDGE_EVENTS = Object.freeze({
     entity: "care-finding",
     payload: ["recordId", "rule", "reason", "openedAt", "closedAt"],
   },
+  "installation.health_reported": {
+    schemaVersion: 1,
+    entity: "installation",
+    payload: ["reportedAt", "scheduled", "outbox", "oldestPendingAt", "deliveryFailed", "care"],
+  },
 });
+/** Health state vocabulary (spec 14.2). UNKNOWN, STALE and NOT_CONFIGURED are never shown as HEALTHY. */
+export const HEALTH_STATES = Object.freeze(["HEALTHY", "DEGRADED", "UNAVAILABLE", "UNKNOWN", "NOT_CONFIGURED", "NOT_AUTHORIZED", "MAINTENANCE", "STALE"]);
+const RANK = { HEALTHY: 0, NOT_CONFIGURED: 1, MAINTENANCE: 1, UNKNOWN: 2, STALE: 3, DEGRADED: 4, NOT_AUTHORIZED: 5, UNAVAILABLE: 6 };
+const worst = (states, empty = "NOT_CONFIGURED") =>
+  states.length ? states.reduce((a, b) => (RANK[b] > RANK[a] ? b : a)) : empty;
+const count = (x, name) => int(x, name, 0, 1_000_000_000);
+const maybeInstant = (x, name) => (x === null ? null : instant(x, name));
+/** Counts and times only: no records, amounts, names or error text leave the installation. */
+function healthPayload(p) {
+  instant(p.reportedAt, "reportedAt");
+  fields(p.scheduled, ["jobs", "failed", "skipped"], ["jobs", "failed", "skipped"]);
+  for (const k of ["jobs", "failed", "skipped"]) count(p.scheduled[k], "scheduled." + k);
+  fields(p.outbox, ["pending", "leased", "retry", "dead"], ["pending", "leased", "retry", "dead"]);
+  for (const k of ["pending", "leased", "retry", "dead"]) count(p.outbox[k], "outbox." + k);
+  maybeInstant(p.oldestPendingAt, "oldestPendingAt");
+  if (typeof p.deliveryFailed !== "boolean") fail("invalid_input", "Invalid deliveryFailed");
+  fields(p.care, ["lastCheckAt", "modules", "openFindings"], ["lastCheckAt", "modules", "openFindings"]);
+  maybeInstant(p.care.lastCheckAt, "care.lastCheckAt");
+  count(p.care.modules, "care.modules");
+  count(p.care.openFindings, "care.openFindings");
+}
 const uuid =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const instant = (x, name) => {
@@ -52,6 +78,12 @@ function envelope(e, business) {
   if (e.classification !== "internal")
     fail("invalid_input", "Only internal events are accepted in v1");
   fields(e.payload, def.payload, def.payload);
+  if (def.entity === "installation") {
+    if (e.entity.id !== e.installationId || e.source.moduleId !== "kernel")
+      fail("invalid_input", "A health report describes its own installation");
+    healthPayload(e.payload);
+    return e;
+  }
   if (typeof e.payload.recordId !== "string" || !uuid.test(e.payload.recordId))
     fail("invalid_input", "Invalid recordId");
   id(e.payload.rule, "rule");
@@ -77,9 +109,11 @@ const emailList = (list, name) => {
 export class Bridge {
   /** webhookTargets: operator-defined destinations { id: { businesses: [..] | "all", label } }. Their URLs and signing
    * secrets stay in the operator runtime; a business may only choose a target granted to it. */
-  constructor(engine, { webhookTargets = {} } = {}) {
+  constructor(engine, { webhookTargets = {}, health = {} } = {}) {
     this.e = engine;
     this.webhookTargets = webhookTargets;
+    // Thresholds for the health view; an operator may tighten them for a host whose cron runs more often.
+    this.health = { reportStaleMinutes: 90, backlogMinutes: 60, careCheckHours: 48, jobOverdueMinutes: 15, resourceStaleHours: 24, ...health };
   }
   targetsFor(business) {
     return Object.entries(this.webhookTargets)
@@ -116,6 +150,18 @@ export class Bridge {
           ? { type: "ue-installation", id: e.installationId, expected: inst.revision, data: instData }
           : { type: "ue-installation", id: e.installationId, expected: 0, data: instData },
       );
+      if (e.eventType === "installation.health_reported") {
+        const old = await this.e.store.get(s.tenant, business, "ue-installation-health", e.installationId);
+        if (old && Date.parse(old.data.reportedAt) >= Date.parse(e.payload.reportedAt))
+          return { changes, result: { installation: e.installationId, stored: false, ignored: "older than the stored report" } };
+        changes.push({
+          type: "ue-installation-health",
+          id: e.installationId,
+          expected: old ? old.revision : 0,
+          data: { installationId: e.installationId, runtime: e.source.runtime, eventId: e.eventId, receivedMs: now, ...e.payload },
+        });
+        return { changes, result: { installation: e.installationId, stored: true } };
+      }
       const prior = await this.e.store.get(s.tenant, business, "ue-alert", alertId);
       const route = await this.e.store.get(s.tenant, business, "ue-alert-route", "route");
       const r = route?.data ?? {};
@@ -412,6 +458,156 @@ export class Bridge {
         result: { alert: job.data.alert, channel, ...outcome },
       };
     });
+  }
+  async listAll(token, business, type) {
+    const out = [];
+    let after;
+    do {
+      const page = await this.e.list(token, business, type, { limit: 200, ...(after ? { after } : {}) });
+      out.push(...page.items);
+      after = page.next;
+    } while (after && out.length < 2000);
+    return out;
+  }
+  /** Separate health dimensions for one business (spec 14.1); there is deliberately no single overall state. */
+  async healthView(token, business) {
+    const s = await this.e.session(token, "data.read", business),
+      now = this.e.store.now(),
+      h = this.health,
+      component = (name, state, detail) => ({ name, state, detail });
+    // 1. UE service: this answer proves the API; the job table shows backlog, not worker liveness.
+    let db = component("control database", "HEALTHY", "Read succeeded for this view."),
+      jobs;
+    try {
+      jobs = await this.e.store.read(
+        s.tenant,
+        "SELECT state,count(*) AS n,min(available_ms) AS oldest FROM ue_jobs WHERE tenant=? AND business=? GROUP BY state",
+        [s.tenant, business],
+        "all",
+      );
+    } catch {
+      db = component("control database", "UNAVAILABLE", "The job table could not be read.");
+      jobs = null;
+    }
+    let jobState;
+    if (!jobs) jobState = component("job processing", "UNKNOWN", "The job table could not be read.");
+    else {
+      const by = Object.fromEntries(jobs.map((j) => [j.state, { n: Number(j.n), oldest: Number(j.oldest) }]));
+      const pending = by.pending,
+        overdue = pending && now - pending.oldest > h.jobOverdueMinutes * 60000,
+        dead = by.dead?.n ?? 0,
+        total = jobs.reduce((a, j) => a + Number(j.n), 0);
+      jobState = overdue
+        ? component("job processing", "DEGRADED", `A job has waited since ${new Date(pending.oldest).toISOString()}; the worker may be stopped.`)
+        : dead
+          ? component("job processing", "DEGRADED", `${dead} job(s) failed after their last attempt.`)
+          : total
+            ? component("job processing", "HEALTHY", "No overdue or failed jobs. This measures the backlog, not whether a worker is running now.")
+            : component("job processing", "UNKNOWN", "No jobs yet, so worker activity cannot be confirmed.");
+    }
+    const service = [
+      component("API", "HEALTHY", "Answered this request."),
+      db,
+      jobState,
+      component("secrets", "UNKNOWN", "Not checked by this view."),
+    ];
+    // 3. Resources: the last direct check of each registered connection.
+    const conns = await this.listAll(token, business, "connection");
+    const resources = conns.map((c) => {
+      const t = c.data.testedAt,
+        st =
+          c.data.status === "failed"
+            ? "UNAVAILABLE"
+            : c.data.status !== "verified" || !t
+              ? "UNKNOWN"
+              : now - t > h.resourceStaleHours * 3600000
+                ? "STALE"
+                : "HEALTHY";
+      return {
+        id: c.id,
+        provider: c.data.provider,
+        ownership: c.data.ownership,
+        state: st,
+        checkedMs: t ?? null,
+        ...(c.data.status === "failed" ? { reason: c.data.health?.reason ?? "connection_failed" } : {}),
+      };
+    });
+    // 4. Application: the latest report of each installation that has contacted the engine.
+    const insts = await this.listAll(token, business, "ue-installation");
+    const installations = [];
+    for (const i of insts) {
+      const r = (await this.e.store.get(s.tenant, business, "ue-installation-health", i.id))?.data;
+      if (!r) {
+        installations.push({ id: i.id, runtime: i.data.runtime, state: "UNKNOWN", lastSeenMs: i.data.lastSeenMs, components: [component("health report", "UNKNOWN", "No health report received.")] });
+        continue;
+      }
+      const ago = (iso) => now - Date.parse(iso);
+      const bridge =
+        r.outbox.dead > 0
+          ? component("bridge delivery", "DEGRADED", `${r.outbox.dead} event(s) could not be delivered and wait for an operator.`)
+          : r.oldestPendingAt && ago(r.oldestPendingAt) > h.backlogMinutes * 60000
+            ? component("bridge delivery", "DEGRADED", `Events have waited since ${r.oldestPendingAt}.`)
+            : r.deliveryFailed
+              ? component("bridge delivery", "DEGRADED", "The last delivery run stopped with an error.")
+              : component("bridge delivery", "HEALTHY", `${r.outbox.pending + r.outbox.leased + r.outbox.retry} event(s) waiting.`);
+      const scheduled =
+        r.scheduled.failed > 0
+          ? component("scheduled jobs", "DEGRADED", `${r.scheduled.failed} of ${r.scheduled.jobs} scheduled job(s) failed in the last run.`)
+          : r.scheduled.jobs - r.scheduled.skipped > 0
+            ? component("scheduled jobs", "HEALTHY", `${r.scheduled.jobs - r.scheduled.skipped} job(s) ran.`)
+            : component("scheduled jobs", "UNKNOWN", "No scheduled job ran for an enabled module.");
+      const care = !r.care.lastCheckAt
+        ? component("care checks", "UNKNOWN", "No care check has run.")
+        : ago(r.care.lastCheckAt) > h.careCheckHours * 3600000
+          ? component("care checks", "STALE", `Care checks last ran at ${r.care.lastCheckAt}.`)
+          : component("care checks", "HEALTHY", `${r.care.modules} module(s) checked; ${r.care.openFindings} open finding(s).`);
+      const stale = now - r.receivedMs > h.reportStaleMinutes * 60000;
+      const components = [bridge, scheduled, care];
+      installations.push({
+        id: i.id,
+        runtime: r.runtime,
+        reportedAt: r.reportedAt,
+        receivedMs: r.receivedMs,
+        state: stale ? "STALE" : worst(components.map((c) => c.state)),
+        ...(stale ? { staleReason: `No report since ${new Date(r.receivedMs).toISOString()}; the details below are from then.` } : {}),
+        components,
+      });
+    }
+    return {
+      business,
+      generatedMs: now,
+      dimensions: [
+        { id: "ue-service", title: "UE service", state: worst(service.map((c) => c.state)), components: service },
+        {
+          id: "provider-api",
+          title: "Provider API",
+          state: "NOT_CONFIGURED",
+          note: "No provider management API adapters exist yet; databases and buckets are checked directly under Resources.",
+          components: [],
+        },
+        {
+          id: "resources",
+          title: "Resources",
+          state: worst(resources.map((r) => r.state)),
+          ...(resources.length ? {} : { note: "No connections are registered for this business." }),
+          resources,
+        },
+        {
+          id: "application",
+          title: "Application",
+          state: worst(installations.map((i) => i.state)),
+          ...(installations.length ? {} : { note: "No Growthfinal installation has contacted the engine for this business." }),
+          installations,
+        },
+        {
+          id: "data-integrity",
+          title: "Data integrity",
+          state: "UNKNOWN",
+          note: "Backups, migrations and checksums are not reported to this view yet.",
+          components: [],
+        },
+      ],
+    };
   }
   async alerts(token, business, { state, limit = 100 } = {}) {
     int(limit, "limit", 1, 500);

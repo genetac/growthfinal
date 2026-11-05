@@ -96,6 +96,29 @@ The protocol itself is the machine-readable [bridge contract](../../contracts/ue
 
 **Not run.** A real webhook receiver or mail provider, a remote engine host, repeated or multi-level escalation, and webhook secret rotation.
 
+## Installation health (pair `ue-health`, local verification)
+
+**Report.** After each cron run, a CONNECTED installation sends `installation.health_reported` (Node `reportUeHealth`, PHP `UeBridge::reportHealth`; the kit's cron output shows it as `ueHealth`).
+- It is sent directly, not queued: only the latest snapshot matters, so an outage leaves the last report to turn STALE instead of replaying old ones. A failed send never fails the cron run.
+- It carries counts and times only: scheduled jobs (ran, failed, skipped), outbox counts and the oldest waiting event, whether the delivery run stopped with an error, and the last care check, module count and open findings. No records, amounts, names or error text.
+- The engine refuses extra fields, other installations, non-kernel sources, negative or fractional counts and bad times. A report older than the stored one is ignored.
+
+**View.** `GET /v1/health?business=…` (staff token with `data.read`) and the console's **Health** section return five separate dimensions and no single overall state. States follow spec 14.2; UNKNOWN, STALE and NOT_CONFIGURED are never shown as HEALTHY.
+
+| Dimension | What it shows today |
+|---|---|
+| UE service | API (answered), control database (read succeeded), job processing (overdue or dead jobs → DEGRADED; no jobs → UNKNOWN; this measures backlog, not worker liveness), secrets (UNKNOWN, not checked) |
+| Provider API | NOT_CONFIGURED: no provider management API adapters exist yet |
+| Resources | Each registered connection's last direct check: verified (HEALTHY), failed (UNAVAILABLE), verified more than 24 hours ago (STALE), untested (UNKNOWN). No configuration or secret reference is shown |
+| Application | Each installation's latest report: bridge delivery, scheduled jobs and care checks; no report for 90 minutes → STALE; never reported → UNKNOWN |
+| Data integrity | UNKNOWN: backups, migrations and checksums are not reported yet |
+
+Operator thresholds go in `configuration.json` `health` (`reportStaleMinutes`, `backlogMinutes`, `careCheckHours`, `jobOverdueMinutes`, `resourceStaleHours`), each range-checked.
+
+**Browser check (5 November 2026).** On a local engine with synthetic reports from two installations, the five cards display, with one installation healthy and one degraded with its reasons.
+
+**Not run.** A real host's cron, PHP 8.1/Linux, alerts raised from health changes, a worker heartbeat, provider API checks, and data-integrity reporting.
+
 ## What v0.1 proves (pair `ue-bridge`, local verification)
 
 Against a live engine HTTP server on loopback:
@@ -119,7 +142,7 @@ Against a live engine HTTP server on loopback:
 | Email alert channel | 2 | Locally tested against a loopback SMTP server; a real provider is not tested |
 | Webhook channel; escalation when an alert is not acknowledged in time | 2 | Locally tested against a loopback receiver; one escalation level; real receivers not tested |
 | Installation registration flow and credential rotation in the console (tokens are issued with `auth.issue` today) | 3 | Partly implemented |
-| Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Not started |
+| Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Locally tested; provider API and data integrity are shown as not configured / unknown; no health alerts or worker heartbeat yet |
 | Served Node kit run of the cron delivery (Node is verified in-process) | 3 | Not run |
 | Real hosted PostgreSQL and Cloudflare R2 accounts | 4 | Not run; needs owner credentials |
 | Migration manager (inventory, backup, compare, writer fence, switch, retention) and the first synthetic cutover | 5 | Not started |

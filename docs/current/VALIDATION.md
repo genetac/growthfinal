@@ -18,6 +18,14 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## UE installation health — 5 November 2026
+
+- **New:** `installation.health_reported` (contract updated) sent by the Node and PHP kernels from the kit cron scripts; engine storage of the latest report per installation; `GET /v1/health` with five separate dimensions; `health` operator thresholds; console Health section; PHP helper `tests/helpers/php-ue-health.php`.
+- **New pair `ue-health`** (4 tests). Unknown-first view, healthy, stale, degraded, ignored older reports, overdue jobs, synthetic connection states, Node/PHP snapshot parity, a generated PHP client reporting from cron, payload refusals, business isolation, LOCAL mode and broken settings, failed sends, thresholds and kit wiring.
+- **Browser check** on a local engine with synthetic reports: five cards, one healthy and one degraded installation.
+- **Runs here:** current stage 101/101; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. Client kernel code changed, so the finished-stage regression suite was rerun: 521 of 524 passed, with 1 failure and 2 not counted as passes. The failure, `tests/scrapling-security-f06.test.mjs` (Python egress matrix, unrelated to UE), passed when rerun alone; it has failed intermittently before.
+- **Not run:** a real host's cron, PHP 8.1/Linux, health alerts, provider API and data-integrity checks.
+
 ## UE alert escalation and webhook — 5 November 2026
 
 - **New:** operator `alertWebhooks` targets (private secret files, allowlisted https hosts), signed `alert.webhook` jobs, delayed `alert.escalate` checks with escalation email and `alert.escalated` webhook, route fields `webhook`, `escalateAfterMinutes` and `escalationEmail`, and console display and settings.

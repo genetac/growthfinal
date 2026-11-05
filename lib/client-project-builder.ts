@@ -122,7 +122,11 @@ const report=await runScheduled([
 let ue:unknown;
 try{const {deliverUeOutbox}=await import('../src/lib/growth-kernel-bridge');const {moduleDatabase}=await import('../src/lib/growth-kernel-runtime');ue=await deliverUeOutbox(moduleDatabase(),{env:process.env});}
 catch(e){ue={error:e instanceof Error?e.message:String(e)};}
-console.log(JSON.stringify({...report,ue},null,2));
+// UE bridge: a health snapshot (counts and times only) after delivery; failure to send never fails the run.
+let ueHealth:unknown;
+try{const {reportUeHealth}=await import('../src/lib/growth-kernel-bridge');const {moduleDatabase}=await import('../src/lib/growth-kernel-runtime');ueHealth=await reportUeHealth(moduleDatabase(),{scheduled:report,delivery:ue},{env:process.env});}
+catch(e){ueHealth={sent:false,error:e instanceof Error?e.message:String(e)};}
+console.log(JSON.stringify({...report,ue,ueHealth},null,2));
 if(!report.ok)process.exitCode=1;
 `;
 }
@@ -154,7 +158,9 @@ foreach($jobs as $job){
 }
 // UE bridge: deliver queued events when GROWTH_UE_MODE=CONNECTED. A UE outage only delays delivery; it never fails the run.
 try{$ue=\\Alma\\Growth\\UeBridge::deliver(\\Alma\\Growth\\Runtime::pdo(\\Alma\\Growth\\Runtime::file()));}catch(\\Throwable $e){$ue=['error'=>$e->getMessage()];}
-echo json_encode(['ok'=>$ok,'results'=>$results,'ue'=>$ue],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE),"\\n";
+// UE bridge: a health snapshot (counts and times only) after delivery; failure to send never fails the run.
+try{$ueHealth=\\Alma\\Growth\\UeBridge::reportHealth(\\Alma\\Growth\\Runtime::pdo(\\Alma\\Growth\\Runtime::file()),['scheduled'=>['results'=>$results],'delivery'=>$ue]);}catch(\\Throwable $e){$ueHealth=['sent'=>false,'error'=>$e->getMessage()];}
+echo json_encode(['ok'=>$ok,'results'=>$results,'ue'=>$ue,'ueHealth'=>$ueHealth],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE),"\\n";
 exit($ok?0:1);
 `;
 }

@@ -92,6 +92,17 @@
           <p id="recipient-status" class="muted"></p>
         </details>
       </section>
+      <section aria-labelledby="health" id="health-section">
+        <h2 id="health">Health</h2>
+        <p>
+          Each dimension is shown on its own; there is no single overall
+          status. Unknown, stale or not configured is never shown as healthy.
+          Installations report counts and times only.
+        </p>
+        <form id="health-form"><button>Refresh health</button></form>
+        <p id="health-summary" class="muted">Open a workspace to see health.</p>
+        <ul id="health-list" class="health-list" aria-live="polite"></ul>
+      </section>
       <section>
         <h2>Confirm business identity</h2>
         <form id="business-form">

@@ -5,7 +5,12 @@
   "transport": {
     "endpoint": "POST {UE_URL}/v1/command",
     "authentication": "Authorization: Bearer <installation token>. The token's grant fixes the tenant and the businesses it may act for; the request body never chooses the tenant.",
-    "body": {"business": "businessId", "operation": "bridge.event", "key": "eventId", "input": "<envelope>"},
+    "body": {
+      "business": "businessId",
+      "operation": "bridge.event",
+      "key": "eventId",
+      "input": "<envelope>"
+    },
     "idempotency": "The event ID is the command key. Replaying the same event returns the first result; the same key with a different envelope is refused with 409 idempotency_conflict.",
     "maxBytes": 300000
   },
@@ -22,15 +27,34 @@
     "GROWTH_UE_INSTALLATION": "stable installation ID"
   },
   "envelope": {
-    "required": ["eventId", "eventType", "schemaVersion", "businessId", "installationId", "source", "entity", "occurredAt", "correlationId", "classification", "payload"],
+    "required": [
+      "eventId",
+      "eventType",
+      "schemaVersion",
+      "businessId",
+      "installationId",
+      "source",
+      "entity",
+      "occurredAt",
+      "correlationId",
+      "classification",
+      "payload"
+    ],
     "fields": {
       "eventId": "UUID v4, stable across retries",
       "eventType": "one of events below",
       "schemaVersion": "integer, the event's schemaVersion",
       "businessId": "must equal the command's business",
       "installationId": "UE identifier",
-      "source": {"application": "growthfinal", "moduleId": "module pack ID", "runtime": "node | php"},
-      "entity": {"type": "string", "id": "string"},
+      "source": {
+        "application": "growthfinal",
+        "moduleId": "module pack ID",
+        "runtime": "node | php"
+      },
+      "entity": {
+        "type": "string",
+        "id": "string"
+      },
       "occurredAt": "ISO-8601 UTC",
       "correlationId": "string",
       "classification": "internal",
@@ -38,12 +62,49 @@
     }
   },
   "events": {
-    "care.finding.opened": {"schemaVersion": 1, "entity": "care-finding", "payload": ["recordId", "rule", "reason", "openedAt"]},
-    "care.finding.closed": {"schemaVersion": 1, "entity": "care-finding", "payload": ["recordId", "rule", "reason", "openedAt", "closedAt"]}
+    "care.finding.opened": {
+      "schemaVersion": 1,
+      "entity": "care-finding",
+      "payload": [
+        "recordId",
+        "rule",
+        "reason",
+        "openedAt"
+      ]
+    },
+    "care.finding.closed": {
+      "schemaVersion": 1,
+      "entity": "care-finding",
+      "payload": [
+        "recordId",
+        "rule",
+        "reason",
+        "openedAt",
+        "closedAt"
+      ]
+    },
+    "installation.health_reported": {
+      "schemaVersion": 1,
+      "entity": "installation",
+      "payload": [
+        "reportedAt",
+        "scheduled",
+        "outbox",
+        "oldestPendingAt",
+        "deliveryFailed",
+        "care"
+      ]
+    }
   },
   "outbox": {
     "table": "growth_ue_outbox",
-    "states": ["pending", "leased", "acknowledged", "retry", "dead"],
+    "states": [
+      "pending",
+      "leased",
+      "acknowledged",
+      "retry",
+      "dead"
+    ],
     "rules": [
       "2xx: acknowledged.",
       "Network failure, timeout or 5xx: retry with backoff 1, 2, 4 … minutes, at most 6 hours; the event ID makes a retry safe even when the first attempt reached UE.",
@@ -54,12 +115,46 @@
   },
   "ue": {
     "operations": {
-      "bridge.event": "Installation token. Records the installation and creates or updates one alert per care finding.",
+      "bridge.event": "Installation token. Records the installation; creates or updates one alert per care finding; stores the latest health report.",
       "alert.acknowledge": "Staff token for the business. Delivery is not acknowledgement.",
       "alert.resolve": "Staff token for the business, after acknowledgement. Acknowledgement is not resolution."
     },
     "read": "GET /v1/alerts?business=… with a token holding data.read for that business",
-    "alertStates": ["open", "acknowledged", "resolved"],
+    "alertStates": [
+      "open",
+      "acknowledged",
+      "resolved"
+    ],
     "delivery": "v0.1 delivers to the UE dashboard list for the business owners; email and webhook channels are later work."
+  },
+  "health": {
+    "event": "installation.health_reported, sent directly after each cron delivery run (not queued: only the latest snapshot matters). source.moduleId is \"kernel\"; entity is {type:\"installation\", id: installationId}.",
+    "payload": {
+      "reportedAt": "ISO-8601 UTC",
+      "scheduled": {
+        "jobs": "int",
+        "failed": "int",
+        "skipped": "int"
+      },
+      "outbox": {
+        "pending": "int",
+        "leased": "int",
+        "retry": "int",
+        "dead": "int"
+      },
+      "oldestPendingAt": "ISO-8601 UTC or null",
+      "deliveryFailed": "boolean",
+      "care": {
+        "lastCheckAt": "ISO-8601 UTC or null",
+        "modules": "int",
+        "openFindings": "int"
+      }
+    },
+    "rules": [
+      "Counts and times only: no records, amounts, names or error text.",
+      "An older report than the stored one is ignored.",
+      "GET /v1/health?business=… (data.read) returns five separate dimensions: UE service, provider API, resources, application, data integrity; there is no single overall state.",
+      "States: HEALTHY, DEGRADED, UNAVAILABLE, UNKNOWN, NOT_CONFIGURED, NOT_AUTHORIZED, MAINTENANCE, STALE. UNKNOWN, STALE and NOT_CONFIGURED are never shown as HEALTHY."
+    ]
   }
 }

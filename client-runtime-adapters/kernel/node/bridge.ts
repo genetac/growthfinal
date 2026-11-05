@@ -60,3 +60,34 @@ export function requeueUeEvent(db:DatabaseSync,eventId:string,by:string,now:stri
  const r=db.prepare("UPDATE growth_ue_outbox SET status='pending',next_attempt_at=?,last_error=? WHERE tenant_id=? AND event_id=? AND status IN ('dead','retry')").run(iso(now),'requeued by '+String(by).slice(0,120),tenant,eventId);
  return {requeued:Number(r.changes)===1};
 }
+
+/** Health snapshot of this installation for UE (installation.health_reported): counts and times only, never records,
+ * amounts, names or error text. It is sent directly after each delivery run rather than queued, because only the latest
+ * snapshot matters: during an outage the engine shows the last report as STALE instead of replaying old ones. */
+export type UeHealthInput={scheduled:{results:{error?:string;skipped?:string}[]};delivery:{error?:string}|UeDeliveryReport|unknown};
+export type UeHealthResult={sent:boolean;skipped?:string;status?:number|null;error?:string;eventId?:string};
+const hasTable=(db:DatabaseSync,name:string)=>!!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(name);
+export function ueHealthPayload(db:DatabaseSync,input:UeHealthInput,now:string,tenant='local'){
+ const st=ueOutboxStatus(db,tenant),r=input.scheduled.results;
+ const care=hasTable(db,'growth_care_checks')?db.prepare('SELECT max(at) t,count(DISTINCT module) m FROM growth_care_checks WHERE tenant_id=?').get(tenant) as Row:{t:null,m:0};
+ const open=hasTable(db,'growth_care_findings')?Number((db.prepare("SELECT count(*) n FROM growth_care_findings WHERE tenant_id=? AND state='open'").get(tenant) as Row).n):0;
+ const d=input.delivery as {error?:unknown}|null;
+ return {reportedAt:iso(now),scheduled:{jobs:r.length,failed:r.filter(x=>x.error!==undefined).length,skipped:r.filter(x=>x.skipped!==undefined).length},
+  outbox:{pending:st.outbox.pending??0,leased:st.outbox.leased??0,retry:st.outbox.retry??0,dead:st.outbox.dead??0},oldestPendingAt:st.oldestPendingAt?iso(st.oldestPendingAt):null,
+  deliveryFailed:!d||d.error!==undefined,care:{lastCheckAt:care?.t?iso(String(care.t)):null,modules:Number(care?.m??0),openFindings:open}};
+}
+export async function reportUeHealth(db:DatabaseSync,input:UeHealthInput,opts:{tenant?:string;env?:Record<string,string|undefined>;fetcher?:UeFetch;now?:()=>string;timeoutMs?:number}={}):Promise<UeHealthResult>{
+ const s=ueSettings(opts.env??process.env),fetcher=opts.fetcher??(globalThis.fetch as unknown as UeFetch);
+ if(s.mode!=='CONNECTED')return {sent:false,skipped:'LOCAL mode'};
+ if(s.problem)return {sent:false,skipped:'configuration problem'};
+ const now=(opts.now??(()=>new Date().toISOString()))(),eventId=newId();
+ const envelope={eventId,eventType:'installation.health_reported',schemaVersion:1,businessId:s.business,installationId:s.installation,source:{application:'growthfinal',moduleId:'kernel',runtime:'node'},
+  entity:{type:'installation',id:s.installation},occurredAt:iso(now),correlationId:eventId,classification:'internal',payload:ueHealthPayload(db,input,now,opts.tenant)};
+ try{
+  const res=await fetcher(s.url.replace(/\/+$/,'')+'/v1/command',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+s.token},
+   body:JSON.stringify({business:s.business,operation:'bridge.event',key:eventId,input:envelope}),signal:AbortSignal.timeout(opts.timeoutMs??15_000)});
+  if(res.status>=200&&res.status<300)return {sent:true,status:res.status,eventId};
+  let code='';try{const j=await res.json() as {error?:{code?:string}};code=String(j?.error?.code??'');}catch{}
+  return {sent:false,status:res.status,error:res.status===401||res.status===403?'credential_rejected':(code||'http_'+res.status)};
+ }catch{return {sent:false,status:null,error:'network_or_timeout'};}
+}

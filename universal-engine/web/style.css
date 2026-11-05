@@ -52,6 +52,43 @@
 .alert form {
   gap: 10px;
 }
+.health-list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+.health {
+  border: 1px solid #cbdcdb;
+  border-top: 5px solid #8a9ba0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.health[data-health="HEALTHY"] {
+  border-top-color: #2e7d4f;
+}
+.health[data-health="DEGRADED"],
+.health[data-health="STALE"] {
+  border-top-color: #a06a00;
+}
+.health[data-health="UNAVAILABLE"],
+.health[data-health="NOT_AUTHORIZED"] {
+  border-top-color: #b3322f;
+}
+.health ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.92rem;
+}
+.health h3 {
+  margin: 0;
+  font-size: 1rem;
+}
 .muted {
   color: #4f6a73;
 }

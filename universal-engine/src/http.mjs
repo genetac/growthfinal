@@ -189,6 +189,11 @@ export function createService({
           );
           return;
         }
+        if (u.pathname === "/v1/health") {
+          if (!bridge) fail("unsupported");
+          send(200, await bridge.healthView(token, business));
+          return;
+        }
         if (u.pathname === "/v1/alert-route") {
           if (!bridge) fail("unsupported");
           send(200, await bridge.route(token, business));

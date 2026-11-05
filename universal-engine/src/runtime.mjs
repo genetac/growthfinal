@@ -90,12 +90,23 @@ export async function openRuntime(directory, { migrate = false } = {}) {
     }),
     intelligence: new Intelligence(engine),
     catalog: new Catalog(engine),
-    bridge: new Bridge(engine, { webhookTargets: alertWebhooks.public }),
+    bridge: new Bridge(engine, { webhookTargets: alertWebhooks.public, health: healthThresholds(config.health) }),
     alertEmail,
     alertWebhooks,
     telemetry: new Telemetry(),
     close: () => store.close(),
   };
+}
+/** Optional health-view thresholds from configuration.json "health" (whole minutes or hours, each within a sane range). */
+export function healthThresholds(h = {}) {
+  const limits = { reportStaleMinutes: [5, 10080], backlogMinutes: [5, 10080], careCheckHours: [1, 720], jobOverdueMinutes: [1, 1440], resourceStaleHours: [1, 720] };
+  const out = {};
+  for (const [k, v] of Object.entries(h ?? {})) {
+    if (!limits[k]) fail("invalid_configuration", `Unknown health setting ${k}`, 500);
+    if (!Number.isSafeInteger(v) || v < limits[k][0] || v > limits[k][1]) fail("invalid_configuration", `health.${k} is out of range`, 500);
+    out[k] = v;
+  }
+  return out;
 }
 /** Operator-defined webhook targets for alerts: { id: { url, secretFile, businesses: [..] | "all", label } }. URLs must
  * be https on allowlisted public hosts (loopback http only with allowLoopbackWebhooks for tests); each signing secret

@@ -52,4 +52,32 @@ final class UeBridge {
   $db->exec(Ue::OUTBOX);$s=$db->prepare("UPDATE growth_ue_outbox SET status='pending',next_attempt_at=?,last_error=? WHERE tenant_id=? AND event_id=? AND status IN ('dead','retry')");
   $s->execute([V::iso($now),'requeued by '.mb_substr($by,0,120),$tenant,$eventId]);return ['requeued'=>$s->rowCount()===1];
  }
+ /** Health snapshot for UE (twin of ueHealthPayload in ../node/bridge.ts): counts and times only. */
+ public static function healthPayload(\PDO $db,array $input,string $now,string $tenant='local'):array{
+  $st=self::status($db,$tenant);$r=$input['scheduled']['results']??[];
+  $has=function(string $t)use($db):bool{$q=$db->prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?");$q->execute([$t]);return (bool)$q->fetchColumn();};
+  $care=['t'=>null,'m'=>0];if($has('growth_care_checks')){$q=$db->prepare('SELECT max(at) t,count(DISTINCT module) m FROM growth_care_checks WHERE tenant_id=?');$q->execute([$tenant]);$care=$q->fetch(\PDO::FETCH_ASSOC);}
+  $open=0;if($has('growth_care_findings')){$q=$db->prepare("SELECT count(*) FROM growth_care_findings WHERE tenant_id=? AND state='open'");$q->execute([$tenant]);$open=(int)$q->fetchColumn();}
+  $d=$input['delivery']??null;
+  return ['reportedAt'=>V::iso($now),'scheduled'=>['jobs'=>count($r),'failed'=>count(array_filter($r,fn($x)=>array_key_exists('error',$x))),'skipped'=>count(array_filter($r,fn($x)=>array_key_exists('skipped',$x)))],
+   'outbox'=>['pending'=>$st['outbox']['pending']??0,'leased'=>$st['outbox']['leased']??0,'retry'=>$st['outbox']['retry']??0,'dead'=>$st['outbox']['dead']??0],'oldestPendingAt'=>$st['oldestPendingAt']?V::iso($st['oldestPendingAt']):null,
+   'deliveryFailed'=>!is_array($d)||array_key_exists('error',$d),'care'=>['lastCheckAt'=>!empty($care['t'])?V::iso((string)$care['t']):null,'modules'=>(int)($care['m']??0),'openFindings'=>$open]];
+ }
+ /** Sends the snapshot directly (not queued: only the latest matters; the engine marks a missing report STALE). */
+ public static function reportHealth(\PDO $db,array $input,array $opts=[]):array{
+  $s=Ue::settings();
+  if($s['mode']!=='CONNECTED')return ['sent'=>false,'skipped'=>'LOCAL mode'];
+  if(isset($s['problem']))return ['sent'=>false,'skipped'=>'configuration problem'];
+  $now=($opts['now']??fn()=>V::isoMs((int)floor(microtime(true)*1000)))();$eventId=V::newId();
+  $envelope=['eventId'=>$eventId,'eventType'=>'installation.health_reported','schemaVersion'=>1,'businessId'=>$s['business'],'installationId'=>$s['installation'],'source'=>['application'=>'growthfinal','moduleId'=>'kernel','runtime'=>'php'],
+   'entity'=>['type'=>'installation','id'=>$s['installation']],'occurredAt'=>V::iso($now),'correlationId'=>$eventId,'classification'=>'internal','payload'=>self::healthPayload($db,$input,$now,$opts['tenant']??'local')];
+  try{
+   $res=Transport::fetch(rtrim($s['url'],'/').'/v1/command',['method'=>'POST','headers'=>['content-type'=>'application/json','authorization'=>'Bearer '.$s['token']],
+    'body'=>V::json(['business'=>$s['business'],'operation'=>'bridge.event','key'=>$eventId,'input'=>$envelope])],$opts['timeoutMs']??15000);
+  }catch(TransportError){return ['sent'=>false,'status'=>null,'error'=>'network_or_timeout'];}
+  $status=(int)$res['status'];
+  if($status>=200&&$status<300)return ['sent'=>true,'status'=>$status,'eventId'=>$eventId];
+  $code=(string)($res['json']['error']['code']??'');
+  return ['sent'=>false,'status'=>$status,'error'=>in_array($status,[401,403],true)?'credential_rejected':($code!==''?$code:'http_'.$status)];
+ }
 }

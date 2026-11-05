@@ -100,6 +100,11 @@ $("access-form").addEventListener("submit", (e) => {
     } catch (e) {
       $("alert-summary").textContent = "Alerts are not available with this token: " + e.message;
     }
+    try {
+      await loadHealth();
+    } catch (e) {
+      $("health-summary").textContent = "Health is not available with this token: " + e.message;
+    }
     status(
       "Private workspace opened. Source scope and live acceptance are shown separately." +
         catalogNote,
@@ -211,6 +216,64 @@ function alertCard(a) {
   }
   return li;
 }
+const HEALTH_WORDS = {
+  HEALTHY: "Healthy",
+  DEGRADED: "Degraded",
+  UNAVAILABLE: "Unavailable",
+  UNKNOWN: "Unknown",
+  NOT_CONFIGURED: "Not configured",
+  NOT_AUTHORIZED: "Not authorised",
+  MAINTENANCE: "Maintenance",
+  STALE: "Stale",
+};
+const word = (s) => HEALTH_WORDS[s] ?? "Unknown";
+function line(ul, text) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  ul.append(li);
+}
+function healthCard(d) {
+  const li = document.createElement("li"),
+    head = document.createElement("div"),
+    title = document.createElement("h3"),
+    chip = document.createElement("span"),
+    ul = document.createElement("ul");
+  li.className = "health";
+  li.dataset.health = d.state;
+  head.className = "alert-head";
+  title.textContent = d.title;
+  chip.className = "chip";
+  chip.textContent = word(d.state);
+  head.append(title, chip);
+  li.append(head);
+  if (d.note) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = d.note;
+    li.append(p);
+  }
+  for (const c of d.components ?? []) line(ul, `${c.name}: ${word(c.state)} · ${c.detail}`);
+  for (const r of d.resources ?? [])
+    line(ul, `${r.id} (${r.provider}, ${r.ownership}): ${word(r.state)} · checked ${when(r.checkedMs)}${r.reason ? " · " + r.reason : ""}`);
+  for (const i of d.installations ?? []) {
+    line(ul, `${i.id} (${i.runtime}): ${word(i.state)} · reported ${i.reportedAt ? when(Date.parse(i.reportedAt)) : "never"}`);
+    const sub = document.createElement("ul");
+    if (i.staleReason) line(sub, i.staleReason);
+    for (const c of i.components) line(sub, `${c.name}: ${word(c.state)} · ${c.detail}`);
+    ul.lastElementChild.append(sub);
+  }
+  if (ul.childElementCount) li.append(ul);
+  return li;
+}
+async function loadHealth() {
+  const x = await request("/v1/health?" + new URLSearchParams({ business }));
+  $("health-list").replaceChildren(...x.dimensions.map(healthCard));
+  $("health-summary").textContent = `Health for ${business} as of ${when(x.generatedMs)}.`;
+}
+$("health-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  run(loadHealth);
+});
 async function loadAlerts() {
   const state = $("alert-state").value;
   const x = await request("/v1/alerts?" + new URLSearchParams({ business, ...(state ? { state } : {}) }));
