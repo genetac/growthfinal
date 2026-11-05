@@ -1,0 +1,15 @@
+{
+  "ready": false,
+  "failures": [
+    "Exact code and configuration fingerprints required",
+    "independent-code-review",
+    "current-host-build",
+    "actor-and-tenant-isolation",
+    "runtime-and-provider-acceptance",
+    "domain-calculations",
+    "recovery-and-current-erasures",
+    "care-alert-delivery",
+    "client-scope-and-rights"
+  ],
+  "approval": "No approval is bundled; references must be independently checked for authenticity. This evaluator does not deploy or certify."
+}

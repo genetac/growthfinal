@@ -1,0 +1,148 @@
+{
+  "id": "order-operations",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "accepted"
+  ],
+  "configFields": [
+    "lines"
+  ],
+  "actions": [
+    {
+      "action": "accept",
+      "from": [
+        "draft"
+      ],
+      "to": "accepted",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "fulfill",
+      "from": [
+        "accepted",
+        "partial"
+      ],
+      "to": "partial",
+      "inputFields": [
+        "fulfillmentId",
+        "lineId",
+        "units"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "complete",
+      "from": [
+        "fulfilled"
+      ],
+      "to": "complete",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "cancel",
+      "from": [
+        "draft",
+        "accepted"
+      ],
+      "to": "cancelled",
+      "inputFields": [
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "request-return",
+      "from": [
+        "partial",
+        "fulfilled",
+        "complete"
+      ],
+      "to": "return_pending",
+      "inputFields": [
+        "returnId",
+        "fulfillmentId",
+        "units",
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": true
+    },
+    {
+      "action": "approve-return",
+      "from": [
+        "return_pending"
+      ],
+      "to": "return_authorized",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "deny-return",
+      "from": [
+        "return_pending"
+      ],
+      "to": "complete",
+      "inputFields": [
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-return",
+      "from": [
+        "return_authorized"
+      ],
+      "to": "return_authorized",
+      "inputFields": [
+        "receiptId",
+        "units",
+        "returnedAt"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "csv",
+  "kind": "offline-import-adapter",
+  "status": "bounded-offline-import-candidate",
+  "externalActionsEnabled": false,
+  "providerVerified": false,
+  "requirements": [
+    "review real file mapping, encoding, units and identities",
+    "approve create-only whole-module scope",
+    "accept 30kB and 100-record limits",
+    "test actual source files; no provider certification implied"
+  ],
+  "configurationExample": {
+    "accountReference": "replace-with-non-secret-reference",
+    "mode": "read",
+    "enabled": false
+  },
+  "implementation": "../../src/csv-import.mjs"
+}

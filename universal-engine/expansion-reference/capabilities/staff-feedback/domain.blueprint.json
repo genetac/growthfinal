@@ -1,0 +1,32 @@
+{
+  "id": "staff-feedback",
+  "record": "Survey",
+  "fields": {
+    "surveyId": "id",
+    "title": "short-text",
+    "privacyMode": "enum:anonymous,identified",
+    "minimumGroupSize": "positive"
+  },
+  "events": [
+    "feedback.action-due"
+  ],
+  "checks": [
+    "small-group-suppression",
+    "response-coverage"
+  ],
+  "invariants": [
+    "Anonymity claims require actual design verification.",
+    "No individual turnover-risk scoring."
+  ],
+  "proof": [
+    "small cohort",
+    "re-identification",
+    "voluntary participation"
+  ],
+  "calculations": [
+    "C18"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

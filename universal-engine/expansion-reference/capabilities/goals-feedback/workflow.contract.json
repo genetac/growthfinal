@@ -1,0 +1,98 @@
+{
+  "id": "goals-feedback",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "active",
+    "reviewed"
+  ],
+  "configFields": [
+    "milestones"
+  ],
+  "actions": [
+    {
+      "action": "start",
+      "from": [
+        "draft"
+      ],
+      "to": "active",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-progress",
+      "from": [
+        "active"
+      ],
+      "to": "active",
+      "inputFields": [
+        "milestoneId",
+        "observationId",
+        "actual",
+        "observedAt"
+      ],
+      "requiredEvidenceKinds": [
+        "measurement"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "request-review",
+      "from": [
+        "active"
+      ],
+      "to": "reviewed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "approve",
+      "from": [
+        "reviewed"
+      ],
+      "to": "complete",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "revise-target",
+      "from": [
+        "active"
+      ],
+      "to": "active",
+      "inputFields": [
+        "milestoneId",
+        "target",
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

@@ -1,0 +1,85 @@
+{
+  "packageVersion": "0.4.0-candidate",
+  "date": "2026-11-04",
+  "evidenceClass": "controlled-local",
+  "runtime": {
+    "node": "v24.22.1",
+    "sqlite": "3.53.4",
+    "icu": "78.3",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "tests": {
+    "tests": 184,
+    "pass": 184,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "testFiles": 62,
+  "pairs": 30,
+  "sourceDigest": {
+    "algorithm": "sha256",
+    "sourceSha256": "82df4c4573fe00480869c9c66e665d9cecbf1905e1f904a42148f7935c84dad7",
+    "files": 286,
+    "scope": "src, bin, capabilities, frameworks, adapters, data, integration, deploy, scripts and package.json; docs, fixtures, tests and distribution manifest are independently covered by MANIFEST.sha256"
+  },
+  "packageChecks": {
+    "result": "pass",
+    "planSha256": "504c3b4499c5412d7931694e5bc9b52d285992b35b5763c0a12962bc441a805b",
+    "existingAreas": 61,
+    "engineCards": 38,
+    "candidateContracts": 22,
+    "manualRecordScopes": 22,
+    "evidenceWorkflows": 22,
+    "offlineCsvImporter": 1,
+    "authenticatedRuntime": true,
+    "internalReferenceConnections": 14,
+    "typedBlueprints": 22,
+    "foundationContracts": 7,
+    "adapterDescriptors": 36,
+    "calculationContracts": 20,
+    "careItems": 12,
+    "initialTickets": 16,
+    "integrationRecipes": 8
+  },
+  "baseline": {
+    "version": "0.3.0-candidate",
+    "cases": 137,
+    "retainedTestFiles": 52,
+    "changedTestFiles": [
+      "test/pairs/catalog/behavior.test.mjs",
+      "test/pairs/encryption/behavior.test.mjs",
+      "test/pairs/monitoring/boundary.test.mjs",
+      "test/pairs/operator/service.test.mjs"
+    ],
+    "addedCases": 47,
+    "addedTestFiles": 10
+  },
+  "additionalEvidence": [
+    "22 independent source-correction flows",
+    "partial invoices, credit bounds and shared care projection",
+    "authorized partial returns and replacement fulfillment",
+    "quality rework and continuity retests",
+    "sequence-bound fresh recovery proof",
+    "durable intent before application deletion",
+    "process exit at the deletion boundary and receipt reconstruction",
+    "registered ledger identity, missing-file and chain rejection",
+    "restored-snapshot ledger binding and key rotation",
+    "source dimension and per-record monitoring permission checks",
+    "actual version-2 schema/checksum upgrade preserving source/receipt bytes",
+    "nested host payload and actor snapshots"
+  ],
+  "demos": {
+    "legacyCare": "passed-synthetic-in-memory",
+    "manualConnections": "passed-synthetic-in-memory",
+    "evidenceWorkflows": {
+      "passed": 22,
+      "externalEffects": false
+    }
+  },
+  "typescript": "declaration/integration-example syntax parsed; actual host type compilation not run",
+  "productionAcceptance": "blocked; actual host, offsite recovery, specialist and selected-provider acceptance remain open",
+  "planSha256": "504c3b4499c5412d7931694e5bc9b52d285992b35b5763c0a12962bc441a805b"
+}

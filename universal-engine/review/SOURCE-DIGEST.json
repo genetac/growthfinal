@@ -1,0 +1,294 @@
+{
+  "algorithm": "SHA-256 over sorted per-file SHA-256 rows",
+  "codeDigest": "b0be69074eaed5fa26b6f98c2cdcf8450328fd5ab2e15cb3cff331839b2777db",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "7b62d289bed48515bb71c1a0a48591f968952d7574dd9bd24879ff639c907de8"
+    },
+    {
+      "path": ".github/workflows/review.yml",
+      "sha256": "c234eb3c5554dfb856221e713e81d69c45f45ea8dc46b258b3ee4bf68b8935ce"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "4baec7428298b7e6cf51739dd352e608ab9e7c582bf5a170f0612b297a90ed32"
+    },
+    {
+      "path": "deploy/Dockerfile",
+      "sha256": "55c79d738f82f8a3d9f3231d4b3ece3ee9227a9a922fb36c189f2a971489196d"
+    },
+    {
+      "path": "deploy/compose.yaml",
+      "sha256": "cbe1abfaa5903d44f656d403de7250d4be44c78ad56c146e172ee2c5581294b4"
+    },
+    {
+      "path": "deploy/example.env",
+      "sha256": "3d19a6bb61ebc6c851b0ccf08977ad331baac9c285b81a9efc57fa98378abc5e"
+    },
+    {
+      "path": "examples/postgres-schema.mjs",
+      "sha256": "e482f2614b622905de239da6019627ca78b989a7dc7ade0403394c53b9b06f75"
+    },
+    {
+      "path": "examples/r2-roundtrip.mjs",
+      "sha256": "9998fd59d535c73fbeb9672c14ac3b8c1981cd6d7e2ea8536cf372fa48119d6f"
+    },
+    {
+      "path": "examples/stage-migration.mjs",
+      "sha256": "8896c6687dfa415fb9068221b718255f0aa3d11d674f102ab8700993bb05016f"
+    },
+    {
+      "path": "integration/expansion-bridge.mjs",
+      "sha256": "1743058a7f61f96feda14215c28131a55b4cbb0084174ecbe9fee6785fbc8a55"
+    },
+    {
+      "path": "integration/growthfinal-host.example.mjs",
+      "sha256": "14f724b61dd9ccdc80f14d2c08dae7cb07ab4173ee1bf80389b91e1e35188517"
+    },
+    {
+      "path": "package.json",
+      "sha256": "cf2ed91da31433e5d0638cc825a4be3f37b9bc08daf5055e9adc9ad1642404c7"
+    },
+    {
+      "path": "review/browser-check.mjs",
+      "sha256": "caf94fd7d1f5b6d5c97facb9b7322f4f7e388dc5ca26e5af6b58a0698b77bfe6"
+    },
+    {
+      "path": "review/build-archive.py",
+      "sha256": "a528ec5d2e8b4c254b0e4d67c49ee634679f808bd3ae0fd36417b342a89aa82e"
+    },
+    {
+      "path": "review/portable-browser.mjs",
+      "sha256": "155ad71484b660edd96411376cc246c970aa05b2a609b0d9339d331139e6f484"
+    },
+    {
+      "path": "review/run-tests.mjs",
+      "sha256": "cf493d9b66b1c6773972e11333a64047cd3a6f115111e0811d4975cfb6793192"
+    },
+    {
+      "path": "review/verify.mjs",
+      "sha256": "56192705a4743fbba134ad890d8d5f95ea21de1d89cd4e43e30e9b192780e7d9"
+    },
+    {
+      "path": "universal-engine/bin/check.mjs",
+      "sha256": "5774087bd73bd73686dd25e188b56fc66d0897b2d8be6d27d64a7fb6ef876369"
+    },
+    {
+      "path": "universal-engine/bin/demo.mjs",
+      "sha256": "60965f0d55fccb588f3965d0fd8fb1aa85d242bbf1ba79fdf99746f3e2e4b8ad"
+    },
+    {
+      "path": "universal-engine/bin/operator.mjs",
+      "sha256": "446afcd1eabbfdd45bf688cee402fca39f1833d20debda51609281d39847ea7b"
+    },
+    {
+      "path": "universal-engine/bin/server.mjs",
+      "sha256": "b52d3645700705b1a409b4c7fa9f6f00cf13bb97e1e4022d07da3b176be7afcf"
+    },
+    {
+      "path": "universal-engine/bin/worker.mjs",
+      "sha256": "542a7a0950ae07e49a2833fe712df6841d2c44dfb035bf23a5500af85e9b84d4"
+    },
+    {
+      "path": "universal-engine/package-lock.json",
+      "sha256": "2844f69c6a35f58ab7e46e15c1cce5daa852085b7fa15b907ffd917715728097"
+    },
+    {
+      "path": "universal-engine/package.json",
+      "sha256": "7d31c9da97a0f72cde11bec89ac9dfed71d824f933ea7e8411daeca3daf4f3b0"
+    },
+    {
+      "path": "universal-engine/src/analytics.mjs",
+      "sha256": "b225306b26fb15bc51319ff9a53766e7445133bc8c2c7f38f2abe42a304c350f"
+    },
+    {
+      "path": "universal-engine/src/applications.mjs",
+      "sha256": "143eeb82bfb25655eff6c9dfed66b92e8ab7c56a1b7107f591f39c513170fe9f"
+    },
+    {
+      "path": "universal-engine/src/assets.mjs",
+      "sha256": "8c555300151ae65c32f8daf7f30a1f9ca9174c47450f2935eaac4b977b96d04d"
+    },
+    {
+      "path": "universal-engine/src/calculations.mjs",
+      "sha256": "8bece17e005741f1db4598e479855de7f0b9702753a151b59b1ba8e5b9bd352c"
+    },
+    {
+      "path": "universal-engine/src/care.mjs",
+      "sha256": "dbc797e15d32091192956a50eb118b1bb29104edffaae7a4812ab20d94a6a6f5"
+    },
+    {
+      "path": "universal-engine/src/catalog-data.json",
+      "sha256": "484c0197a8b864772b836e258f16abe823dc2cc8b1852ed55c5d4cf18dfcff13"
+    },
+    {
+      "path": "universal-engine/src/catalog.mjs",
+      "sha256": "4236e6b4f23d987ffdf976e021f76bd825acb658ae84621ae35dc5c2bb55315e"
+    },
+    {
+      "path": "universal-engine/src/client.d.mts",
+      "sha256": "3a99dd820569f3557310d1771b78f284a162b12ef89ed01a782ab1bd64870e2c"
+    },
+    {
+      "path": "universal-engine/src/client.mjs",
+      "sha256": "c7f6c60cae2017b324d355bef6dded76c77bb4b07360233d7dc08ad68c03ad31"
+    },
+    {
+      "path": "universal-engine/src/collectors.mjs",
+      "sha256": "13e4f00b1a3912b003580c2a0acd83a625bd7676ee289e7ed088780c93378ae5"
+    },
+    {
+      "path": "universal-engine/src/core.mjs",
+      "sha256": "829f1e22d28e484fb9c765734dcca30c793a7f005c4f0af9460afc45d0f3ad4c"
+    },
+    {
+      "path": "universal-engine/src/data.mjs",
+      "sha256": "25de63581e0599ac4bc6a2d5ab527edb49f6c27415da1f254b9850f2f0d0cc6b"
+    },
+    {
+      "path": "universal-engine/src/engine.mjs",
+      "sha256": "fcd6106560b80968427b9890696bd40efe8b11816858db88b0c91ee111e5b767"
+    },
+    {
+      "path": "universal-engine/src/http.mjs",
+      "sha256": "36ed67644077591d9b137cdb58eddcc6e12e3c9995b0d050041da9cb9a1b058a"
+    },
+    {
+      "path": "universal-engine/src/index.d.mts",
+      "sha256": "0074455a1785adc4673a8186d1d4daea1c110b9e1a02161f651556b70f856346"
+    },
+    {
+      "path": "universal-engine/src/index.mjs",
+      "sha256": "1d7bb67a2c9f51c3489c2961fe4c9172fdaaada4a1aaeb3cc00854e2e2db5bf5"
+    },
+    {
+      "path": "universal-engine/src/integrations.mjs",
+      "sha256": "0c38282d2303eb4e545110dc771472192bfd416e5c29f6277641b09396a947fc"
+    },
+    {
+      "path": "universal-engine/src/intelligence.mjs",
+      "sha256": "af21f1878f2b7c014f4aac6e54f3c1e42690ca35a5bfb76ba787e91687eb8770"
+    },
+    {
+      "path": "universal-engine/src/maintenance.mjs",
+      "sha256": "4069a9763688a23b7c565c8fa01587058e8078527ea0bd204ef0674e3ecd7d0f"
+    },
+    {
+      "path": "universal-engine/src/network.mjs",
+      "sha256": "bad94ca2e8cea9481f4e9e8e357fc60acf4f613593f3efa2b1f22b98db4d0b62"
+    },
+    {
+      "path": "universal-engine/src/notifications.mjs",
+      "sha256": "4c213dff853125539b07ff1c5b91fb7210fa66ca04b4b36544abb9b394a780e1"
+    },
+    {
+      "path": "universal-engine/src/observe.mjs",
+      "sha256": "dee26ddf09127674efc66f0ccb9588a70bb75a5588a27d928247db222fdab71f"
+    },
+    {
+      "path": "universal-engine/src/r2.mjs",
+      "sha256": "0c970beaa610f8cdc9f2bcf130cf84e13ea2a479a50a1f7483689d2d2ba419a3"
+    },
+    {
+      "path": "universal-engine/src/readiness.mjs",
+      "sha256": "893b5e7aa62ebf318b6346fcfaaa0edffd0fc66e2d2d10471b9fadf3a0f3dc47"
+    },
+    {
+      "path": "universal-engine/src/runtime.mjs",
+      "sha256": "11aeb84741d5528e4e00142642e9e394826768f9c21b6a43c8bdbb16e3e3ef9f"
+    },
+    {
+      "path": "universal-engine/src/security.mjs",
+      "sha256": "1f0098b2f3afc66f92ec91f0e195cf46411774641f71bff6e0a4d9661761a356"
+    },
+    {
+      "path": "universal-engine/src/store.mjs",
+      "sha256": "abfc0aa3b0f65440cd4abafaabc050f466256e8dfb0597aed5ba94a0e59b6986"
+    },
+    {
+      "path": "universal-engine/test/applications.test.mjs",
+      "sha256": "ddf34167dadce011f515d4911c98e60c1be499ca19888f4e5060db13039718ac"
+    },
+    {
+      "path": "universal-engine/test/calculations-behavior.test.mjs",
+      "sha256": "b62dec64a5bc2fce40a74a0b86403fb6c5aef9a4d8773b7e8ecd359d5ae88e42"
+    },
+    {
+      "path": "universal-engine/test/calculations-boundary.test.mjs",
+      "sha256": "d29701039486499d69cd44fd3e38d95f147f1e1e050eab7646ba42296c8a86d0"
+    },
+    {
+      "path": "universal-engine/test/collectors.test.mjs",
+      "sha256": "b6c52d0c9e15292f269fa2d92b4d14e24ed4f4e7428d1aad7fa87c476fa85f21"
+    },
+    {
+      "path": "universal-engine/test/contracts.mts",
+      "sha256": "08740c4a654088642d65ec058094b96e146306640ba7cce968cc31e77a935cb7"
+    },
+    {
+      "path": "universal-engine/test/core.test.mjs",
+      "sha256": "22747adb5dbf6b1deb6fa67870a1253518d5e052d1ab7ae2f8219bb1f8d26727"
+    },
+    {
+      "path": "universal-engine/test/expansion.test.mjs",
+      "sha256": "6560ff2c0d6567bd9549af2900d111759773bb7e8ca68623119c9c63c06769fc"
+    },
+    {
+      "path": "universal-engine/test/helpers.mjs",
+      "sha256": "e129a8571f8d27cdb2eb76c7405b84b4f29ce7dff97c3232a101e9e2e3b79997"
+    },
+    {
+      "path": "universal-engine/test/http.test.mjs",
+      "sha256": "347cccdea026716d295052123c990fc958b96c77a761081c7df91cc9ffccc171"
+    },
+    {
+      "path": "universal-engine/test/integrations.test.mjs",
+      "sha256": "d8aca162e56947de927869a03b340a33a36de9624bcb0b0b03621016371818fe"
+    },
+    {
+      "path": "universal-engine/test/intelligence.test.mjs",
+      "sha256": "e808a9a4f6b3144421aacc9813f2148ac1428907b81d63cf5fbd9d563bdc0023"
+    },
+    {
+      "path": "universal-engine/test/journey.test.mjs",
+      "sha256": "8aff02e51c4c398a6be4b4890acdf7e8590138696ff2d417d9ac5fdbe672ac0e"
+    },
+    {
+      "path": "universal-engine/test/migration.test.mjs",
+      "sha256": "1d7410bea1bf0e7dec71f222ca178dba1f9a47260725ea18bf5029d534e166b4"
+    },
+    {
+      "path": "universal-engine/test/notifications.test.mjs",
+      "sha256": "8c0b07fc4bf504db15c5e5e8d20c886a8cb9503d1bb7be4e344fa02c542e113c"
+    },
+    {
+      "path": "universal-engine/test/recovery.test.mjs",
+      "sha256": "96a64d6f4e2edab6e267888ea370963098dca02d32737faa24213e532c6e5c0c"
+    },
+    {
+      "path": "universal-engine/test/runtime.test.mjs",
+      "sha256": "239928914d9a645dd89e74dfeeea57d9835b922cdafcc007f4a62007740a130e"
+    },
+    {
+      "path": "universal-engine/test/storage.test.mjs",
+      "sha256": "6766f7e2c0def4d681d351ffd5164c6d281bc4f5d665aca83b4277aca49639cf"
+    },
+    {
+      "path": "universal-engine/tsconfig.contracts.json",
+      "sha256": "6a5472c1aee705569a0ee0de6d42db85c6d3217de89761251cb388193e3bf042"
+    },
+    {
+      "path": "universal-engine/web/app.js",
+      "sha256": "687d22c75556d11baebb712c3526b7cdd94e64067edfeb743b8a15b8aea1c1e0"
+    },
+    {
+      "path": "universal-engine/web/index.html",
+      "sha256": "89a3b2881dc90abb325e1017a0601fdfd51cdc13bd70437b95a76e6ab8836e16"
+    },
+    {
+      "path": "universal-engine/web/style.css",
+      "sha256": "7225845bb7979de04f6740bd51cba114319b6bac42cbaeb08b59b4ac3a2c120e"
+    }
+  ]
+}

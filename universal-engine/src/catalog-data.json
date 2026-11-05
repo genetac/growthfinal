@@ -1,0 +1,595 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "public-research",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "local-seo",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "keyword-research",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "content-program",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "reputation",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "advertising",
+      "group": "original-61",
+      "sourceMarker": "X \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "citations",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "website",
+      "group": "original-61",
+      "sourceMarker": "I \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "visual-editor",
+      "group": "original-61",
+      "sourceMarker": "I \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "multilingual",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "accessibility",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M7/M9",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "online-intake",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M2",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "customer-portal",
+      "group": "original-61",
+      "sourceMarker": "I \u00b7 M6",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "crm",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M1",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "quotes",
+      "group": "original-61",
+      "sourceMarker": "X \u00b7 M4",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "esign",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M4",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "payments",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M4",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "invoicing",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M4",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "transactional-email",
+      "group": "original-61",
+      "sourceMarker": "I \u00b7 M5",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "email-marketing",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M5",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "sms-marketing",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M5",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "whatsapp",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M5",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "web-chat",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "voice-receptionist",
+      "group": "original-61",
+      "sourceMarker": "X \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "back-office-ai",
+      "group": "original-61",
+      "sourceMarker": "X \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "campaign-ai",
+      "group": "original-61",
+      "sourceMarker": "X \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "human-handoff",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M5",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "ai-budgets",
+      "group": "original-61",
+      "sourceMarker": "X \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "product-catalog",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M3",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "ecommerce",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M3/M4",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "point-of-sale",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M3/M4",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "inventory",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M3",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "restaurant-menu",
+      "group": "original-61",
+      "sourceMarker": "I \u00b7 M3",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "pickup-delivery",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M3",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "table-reservations",
+      "group": "original-61",
+      "sourceMarker": "I \u00b7 M2/M3",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "appointments",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M2",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "classes",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M6",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "field-service",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M6",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "memberships",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M6",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "check-in",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M6",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "door-access",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "member-mobile",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "loyalty",
+      "group": "original-61",
+      "sourceMarker": "I \u00b7 M1",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "staff-planning",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M6",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "staff-onboarding",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M6",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "payroll",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "accounting",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M4",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "expenses",
+      "group": "original-61",
+      "sourceMarker": "N \u00b7 M4",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "migration",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M0/M9",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "workflow-automation",
+      "group": "original-61",
+      "sourceMarker": "X \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "analytics",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M7",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "customer-retention",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M5",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "data-sync",
+      "group": "original-61",
+      "sourceMarker": "X \u00b7 M8",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "hosting",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M9",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "backups",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M0/M9",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "access-security",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 continuous",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "payment-security",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 M4/M9",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "consent",
+      "group": "original-61",
+      "sourceMarker": "P \u00b7 continuous",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "monitoring",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M9",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "training",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M9",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "engineering-support",
+      "group": "original-61",
+      "sourceMarker": "S \u00b7 M9",
+      "status": "existing-scope-reference",
+      "hostAccepted": false
+    },
+    {
+      "id": "cash-flow",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "tax-workspace",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "fx-exposure",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "spend-control",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "order-operations",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "delivery-quality",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "process-insights",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "supplier-management",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "logistics",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "demand-planning",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "recruiting",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "staff-feedback",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "goals-feedback",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "security-events",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "compliance-workspace",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "contract-lifecycle",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "dispute-casework",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "policy-register",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "sustainability-records",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "risk-register",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "continuity",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    },
+    {
+      "id": "trade-watch",
+      "group": "expansion-22",
+      "status": "manual-workflow-candidate",
+      "hostAccepted": false,
+      "connected": false
+    }
+  ],
+  "foundations": [
+    "identity-access",
+    "domain-data-quality",
+    "workflow-rules",
+    "deterministic-calculations",
+    "events-jobs-reconciliation",
+    "integration-adapters",
+    "observability-recovery"
+  ]
+}

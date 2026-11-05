@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Worker} from 'node:worker_threads';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {harness} from '../../../fixtures/workflow-harness.mjs';
+import {createEncryptedCodec} from '../../../src/storage-codec.mjs';
+import {ModuleWorkspace} from '../../../src/module-workspace.mjs';
+import {WorkflowStore} from '../../../src/workflow-store.mjs';
+const codec=()=>createEncryptedCodec({keyId:'test',keys:{test:Buffer.alloc(32,1)},fingerprintKey:Buffer.alloc(32,2)});
+const worker=data=>new Promise((resolve,reject)=>{const w=new Worker(new URL('../../../fixtures/workflow-worker.mjs',import.meta.url),{workerData:data});let result;w.once('message',r=>{result=r;});w.once('error',reject);w.once('exit',code=>code===0?resolve(result):reject(new Error('worker exit '+code)));});
+test('independent workers cannot both advance the same workflow revision',async()=>{const dir=mkdtempSync(join(tmpdir(),'gf-workflow-race-')),path=join(dir,'shared.sqlite');try{const h=harness('delivery-quality',{path,codec:codec()});h.start();const now=h.now();h.w.close();const results=await Promise.all(['worker1','worker2'].map(key=>worker({path,now,key})));assert.equal(results.filter(x=>x.result).length,1);assert.equal(results.filter(x=>x.error==='stale workflow revision').length,1);const w=new ModuleWorkspace(path,{codec:codec()});try{const f=new WorkflowStore(w);assert.equal(f.getWorkflow({tenant:'tenant',installationId:'site',moduleId:'delivery-quality',recordId:'sample'}).revision,2);assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM mw_workflow_events').get().n,2);}finally{w.close();}}finally{rmSync(dir,{recursive:true,force:true});}});

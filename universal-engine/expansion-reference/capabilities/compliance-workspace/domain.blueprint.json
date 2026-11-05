@@ -1,0 +1,31 @@
+{
+  "id": "compliance-workspace",
+  "record": "Obligation",
+  "fields": {
+    "obligationId": "id",
+    "jurisdiction": "short-text",
+    "ownerId": "id",
+    "reviewDate": "date"
+  },
+  "events": [
+    "control-evidence.expired",
+    "obligation.review-due"
+  ],
+  "checks": [
+    "evidence-expiry",
+    "applicability-review"
+  ],
+  "invariants": [
+    "A template does not prove compliance.",
+    "Execution belongs to the relevant authority."
+  ],
+  "proof": [
+    "expired evidence",
+    "changed law",
+    "unassigned obligation"
+  ],
+  "calculations": [],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

@@ -1,0 +1,33 @@
+{
+  "id": "spend-control",
+  "record": "SpendBudget",
+  "fields": {
+    "budgetId": "id",
+    "currency": "currency",
+    "budgetMinor": "minor",
+    "actualMinor": "minor",
+    "commitmentsMinor": "minor"
+  },
+  "events": [
+    "spend.variance-detected"
+  ],
+  "checks": [
+    "duplicate-commitment",
+    "comparable-units"
+  ],
+  "invariants": [
+    "Invoices replace matching commitments for reporting.",
+    "Estimates and realized savings are distinct."
+  ],
+  "proof": [
+    "duplicate invoice",
+    "credit note",
+    "different pack sizes"
+  ],
+  "calculations": [
+    "C06"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

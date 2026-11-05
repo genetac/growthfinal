@@ -1,0 +1,31 @@
+{
+  "id": "trade-watch",
+  "record": "ExternalObservation",
+  "fields": {
+    "observationId": "id",
+    "sourceId": "id",
+    "jurisdiction": "short-text",
+    "observedDate": "date",
+    "reviewerId": "id"
+  },
+  "events": [
+    "external-change.review-required"
+  ],
+  "checks": [
+    "source-freshness",
+    "identity-match"
+  ],
+  "invariants": [
+    "A name match is not a sanctions determination.",
+    "Applicable rules require a current authoritative source."
+  ],
+  "proof": [
+    "lookalike entity",
+    "superseded rule",
+    "irrelevant country"
+  ],
+  "calculations": [],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

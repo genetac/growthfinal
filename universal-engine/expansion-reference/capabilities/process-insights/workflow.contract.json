@@ -1,0 +1,39 @@
+{
+  "id": "process-insights",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "open",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "open"
+  ],
+  "configFields": [
+    "stages"
+  ],
+  "actions": [
+    {
+      "action": "record-stage",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "stage",
+        "occurredAt",
+        "eventId"
+      ],
+      "requiredEvidenceKinds": [
+        "execution"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

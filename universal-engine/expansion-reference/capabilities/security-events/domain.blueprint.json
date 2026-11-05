@@ -1,0 +1,34 @@
+{
+  "id": "security-events",
+  "record": "SecurityFinding",
+  "fields": {
+    "findingId": "id",
+    "assetId": "id",
+    "sourceId": "id",
+    "severity": "enum:critical,high,medium,low",
+    "ownerId": "id"
+  },
+  "events": [
+    "security-incident.opened",
+    "containment.review-required"
+  ],
+  "checks": [
+    "detector-heartbeat",
+    "unassigned-critical"
+  ],
+  "invariants": [
+    "Suspicion and confirmed breach are different states.",
+    "Disruptive containment needs authority."
+  ],
+  "proof": [
+    "missing log feed",
+    "false positive",
+    "no responder"
+  ],
+  "calculations": [
+    "C18"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

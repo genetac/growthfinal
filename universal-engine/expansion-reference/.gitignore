@@ -1,0 +1,9 @@
+node_modules/
+*.sqlite*
+*.db*
+*.gfb
+*.key
+.env
+private/
+credentials/
+*.partial

@@ -1,0 +1,34 @@
+{
+  "id": "contract-lifecycle",
+  "record": "ContractRecord",
+  "fields": {
+    "contractId": "id",
+    "partyRef": "id",
+    "effectiveDate": "date",
+    "expiryDate": "date",
+    "ownerId": "id"
+  },
+  "events": [
+    "contract.notice-window-open",
+    "contract.obligation-due"
+  ],
+  "checks": [
+    "notice-window",
+    "amendment-review"
+  ],
+  "invariants": [
+    "Executed versions are immutable.",
+    "Clause extraction is a proposal requiring review."
+  ],
+  "proof": [
+    "auto-renewal",
+    "amendment",
+    "restricted document"
+  ],
+  "calculations": [
+    "C12"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

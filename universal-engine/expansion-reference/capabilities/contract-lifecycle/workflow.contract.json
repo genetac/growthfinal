@@ -1,0 +1,92 @@
+{
+  "id": "contract-lifecycle",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "prepared"
+  ],
+  "configFields": [
+    "requiredSignatories"
+  ],
+  "actions": [
+    {
+      "action": "prepare",
+      "from": [
+        "draft"
+      ],
+      "to": "prepared",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "document"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-signature",
+      "from": [
+        "prepared",
+        "signing"
+      ],
+      "to": "signing",
+      "inputFields": [
+        "partyRef",
+        "signedAt"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "review-execution",
+      "from": [
+        "executed"
+      ],
+      "to": "active",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-renewal",
+      "from": [
+        "active"
+      ],
+      "to": "renewal_recorded",
+      "inputFields": [
+        "newContractId"
+      ],
+      "requiredEvidenceKinds": [
+        "document"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "expire",
+      "from": [
+        "active"
+      ],
+      "to": "expired",
+      "inputFields": [],
+      "requiredEvidenceKinds": [],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

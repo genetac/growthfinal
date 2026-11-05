@@ -1,0 +1,184 @@
+{
+  "version": "0.1.0-review",
+  "productionApproval": "pending",
+  "frameworks": [
+    {
+      "id": "UE-CORE",
+      "code": [
+        "universal-engine/src/core.mjs",
+        "universal-engine/src/engine.mjs"
+      ],
+      "scope": "Typed JSON validation, scoped identity and command coordination",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-API",
+      "code": [
+        "universal-engine/src/http.mjs",
+        "universal-engine/src/client.mjs",
+        "universal-engine/src/index.d.mts"
+      ],
+      "scope": "Authenticated API, SDK and public contracts",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-DATA",
+      "code": [
+        "universal-engine/src/data.mjs",
+        "universal-engine/src/engine.mjs"
+      ],
+      "scope": "Registered scoped records and source classification",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-STORE",
+      "code": [
+        "universal-engine/src/store.mjs",
+        "universal-engine/src/assets.mjs",
+        "universal-engine/src/r2.mjs"
+      ],
+      "scope": "Distinct relational and object APIs",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-QUERY",
+      "code": [
+        "universal-engine/src/data.mjs",
+        "universal-engine/src/engine.mjs"
+      ],
+      "scope": "Bounded typed filtering with page semantics",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-INDEX",
+      "code": [
+        "universal-engine/src/store.mjs"
+      ],
+      "scope": "Relational metadata indexes; no custom query optimizer",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-RELATE",
+      "code": [
+        "universal-engine/src/engine.mjs"
+      ],
+      "scope": "Explicit same-business record relationships",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-EVENT",
+      "code": [
+        "universal-engine/src/store.mjs",
+        "universal-engine/src/care.mjs"
+      ],
+      "scope": "Atomic event/job enqueue, leases and fences",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-WORKFLOW",
+      "code": [
+        "universal-engine/src/engine.mjs"
+      ],
+      "scope": "Proposal, independent approval and execution",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-INTEL",
+      "code": [
+        "universal-engine/src/intelligence.mjs"
+      ],
+      "scope": "Scoped lexical context, prompts, local/optional model routing and call allowance",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-ANALYTICS",
+      "code": [
+        "universal-engine/src/analytics.mjs",
+        "universal-engine/src/calculations.mjs"
+      ],
+      "scope": "C01\u2013C20 calculations and classified usage totals",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-SECURITY",
+      "code": [
+        "universal-engine/src/security.mjs",
+        "universal-engine/src/core.mjs"
+      ],
+      "scope": "Scoped tokens, revocation, delegation and encryption",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-CACHE",
+      "code": [
+        "universal-engine/src/intelligence.mjs"
+      ],
+      "scope": "Bounded scoped TTL/LRU cache",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-SEARCH",
+      "code": [
+        "universal-engine/src/intelligence.mjs"
+      ],
+      "scope": "Bounded authorized lexical document search",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-INTEGRATION",
+      "code": [
+        "universal-engine/src/integrations.mjs",
+        "universal-engine/src/network.mjs",
+        "universal-engine/src/notifications.mjs",
+        "universal-engine/src/collectors.mjs",
+        "universal-engine/src/applications.mjs"
+      ],
+      "scope": "Real adapter code, explicit destinations and narrow operations",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    },
+    {
+      "id": "UE-OBSERVE",
+      "code": [
+        "universal-engine/src/observe.mjs",
+        "universal-engine/src/maintenance.mjs"
+      ],
+      "scope": "Operational telemetry, durable business audit, erasure journal and staged recovery",
+      "status": "implemented-review-candidate",
+      "liveHostAccepted": false
+    }
+  ],
+  "existing61": "historical scopes preserved; not 61 reimplemented applications",
+  "expansion22": "original finite workflows preserved; new actor-scoped bridge checked; kit persistence remains SQLite",
+  "providers": {
+    "postgresql": "core driver and local embedded PostgreSQL protocol tests; native hosted acceptance open",
+    "r2": "SigV4 and object operations implemented; local protocol tests; real account acceptance open",
+    "others": "original descriptors remain unimplemented unless separately identified in original kit"
+  },
+  "deferred": [
+    "actual Growthfinal registration and generated client",
+    "SSO/MFA host integration",
+    "all 61 complete domain backends",
+    "all 38 full connected engine products",
+    "all provider-specific APIs",
+    "production key rotation and offsite whole-service recovery",
+    "PHP/Windows/Workers acceptance",
+    "custom database and distributed replication",
+    "automatic provisioning and private-network agents"
+  ],
+  "applicationBindings": "Prepared primary relational resource is enforced; assets consume the selected real object adapter. Other relational resources need migration; no automatic cutover."
+}

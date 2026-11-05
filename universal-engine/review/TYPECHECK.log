@@ -1,0 +1,10 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> growthfinal-engine-implementation-review@0.1.0 typecheck
+> npm --prefix universal-engine run typecheck
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> @growthfinal/universal-engine@0.1.0-review typecheck
+> tsc -p tsconfig.contracts.json
+

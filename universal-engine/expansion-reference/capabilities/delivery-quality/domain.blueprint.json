@@ -1,0 +1,33 @@
+{
+  "id": "delivery-quality",
+  "record": "ServiceJob",
+  "fields": {
+    "jobId": "id",
+    "ownerId": "id",
+    "status": "enum:draft,assigned,in_progress,blocked,complete",
+    "targetDate": "date"
+  },
+  "events": [
+    "job.overdue",
+    "quality.defect-recorded"
+  ],
+  "checks": [
+    "checkpoint-evidence",
+    "overdue"
+  ],
+  "invariants": [
+    "Completion requires configured quality checkpoints.",
+    "Rework preserves previous completion history."
+  ],
+  "proof": [
+    "double assignment",
+    "reopened job",
+    "missing evidence"
+  ],
+  "calculations": [
+    "C12"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

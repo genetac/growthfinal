@@ -1,0 +1,8 @@
+{
+  "id": "domain-data-quality",
+  "planId": "PF-02",
+  "scope": "shared-foundation",
+  "prototype": "strict source/workflow/evidence schemas, reviewed initial-source amendments, immutable source history and explicit references",
+  "productionStatus": "not-verified",
+  "referencePlan": "../../source-plan.md"
+}

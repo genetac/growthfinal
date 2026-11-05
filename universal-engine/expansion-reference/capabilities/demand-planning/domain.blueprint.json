@@ -1,0 +1,33 @@
+{
+  "id": "demand-planning",
+  "record": "DemandSeries",
+  "fields": {
+    "seriesId": "id",
+    "itemId": "id",
+    "period": "short-text",
+    "history": "nonempty-array"
+  },
+  "events": [
+    "forecast.review-ready",
+    "forecast.drift-detected"
+  ],
+  "checks": [
+    "history-completeness",
+    "forecast-bias"
+  ],
+  "invariants": [
+    "Stockout sales are not automatically full demand.",
+    "No order placement follows a forecast alone."
+  ],
+  "proof": [
+    "zero series",
+    "missing periods",
+    "promotion outlier"
+  ],
+  "calculations": [
+    "C09"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

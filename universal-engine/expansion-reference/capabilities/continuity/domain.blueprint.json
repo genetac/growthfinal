@@ -1,0 +1,33 @@
+{
+  "id": "continuity",
+  "record": "ContinuityProcess",
+  "fields": {
+    "processId": "id",
+    "ownerId": "id",
+    "criticality": "enum:critical,high,medium,low",
+    "reviewDate": "date"
+  },
+  "events": [
+    "continuity.exercise-due",
+    "critical-dependency.unavailable"
+  ],
+  "checks": [
+    "drill-recency",
+    "alternate-owner"
+  ],
+  "invariants": [
+    "Technical backup alone is not a complete continuity plan.",
+    "Failover requires its own authorization."
+  ],
+  "proof": [
+    "missing key person",
+    "unavailable recovery key",
+    "failed supplier"
+  ],
+  "calculations": [
+    "C15"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

@@ -1,0 +1,32 @@
+{
+  "id": "sustainability-records",
+  "record": "ActivityMeasurement",
+  "fields": {
+    "measurementId": "id",
+    "metric": "short-text",
+    "unit": "short-text",
+    "quantity": "signed-minor",
+    "methodRef": "id",
+    "periodEnd": "date"
+  },
+  "events": [
+    "sustainability-input.incomplete"
+  ],
+  "checks": [
+    "input-coverage",
+    "factor-freshness"
+  ],
+  "invariants": [
+    "Unit, factor version and boundary must be reviewable.",
+    "No unsupported certification claim."
+  ],
+  "proof": [
+    "duplicate bill",
+    "mixed units",
+    "stale factor"
+  ],
+  "calculations": [],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

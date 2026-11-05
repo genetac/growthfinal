@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluateReleaseReadiness} from '../../../src/release-readiness.mjs';
+const context={codeSha256:'a'.repeat(64),hostBuildSha256:'b'.repeat(64),configurationSha256:'c'.repeat(64),runtimeProfile:'node24-linux-local-sqlite',jurisdictionRef:'reviewed-client-jurisdiction'},nowMs=Date.parse('2026-11-04T12:00:00Z');
+test('release evaluation requires matching dated acceptance for every finite-scope gate and never activates anything',()=>{const base={moduleId:'cash-flow',mode:'manual',context,nowMs},required=evaluateReleaseReadiness(base).gates,receipts=required.map(({gateId})=>({gateId,moduleId:'cash-flow',mode:'manual',context,reviewerRef:'qualified-reviewer',evidenceRef:'operator-receipt-reference',recordedAt:'2026-11-04T11:00:00Z',validUntil:'2026-12-01T00:00:00Z',result:'pass',evidenceClass:'live-operator-reported'}));const result=evaluateReleaseReadiness({...base,receipts});assert.equal(result.readyForSelectedFiniteScope,true);assert.equal(result.activationPerformed,false);assert.equal(result.fullBusinessCapabilityImplemented,false);});

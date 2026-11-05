@@ -18,6 +18,13 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Universal Engine component imported and isolated — 5 November 2026
+
+- The review package `Growthfinal-Universal-Engine-Implementation-v0.1-review.zip` is in `universal-engine/` (operator-side infrastructure, its own `package.json`, excluded from the root typecheck). Install its pinned dependencies before its pair: `npm --prefix universal-engine ci --ignore-scripts`.
+- Package audit reproduced on Windows 10, Node 24.22.0: the kit had 6 and the engine 3 Windows-only failures (directory `fsync`, read-only `fsync` handle, `URL.pathname` as a file path, POSIX file-mode and `SIGTERM` assertions). Repaired; now engine 57/57 and kit 184/184 here. Component contract typecheck passes.
+- **New pair `universal-engine-component`** (3 tests): both suites inside the repository; Node and PHP client kits with every module selected contain no engine files, imports or dependencies; builders and generators never refer to it.
+- **Not run:** the engine against a real PostgreSQL or R2 store, Linux, or a hosted deployment. Capability status is in [the expansion record](EXPANSION-CAPABILITY-RECORD.md).
+
 ## Stripe and PayPal in the admin panel; PayPal adapter — 5 November 2026
 
 - **Payment providers view (owner)** in the payments console:

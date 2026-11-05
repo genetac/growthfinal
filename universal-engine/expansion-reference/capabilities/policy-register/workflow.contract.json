@@ -1,0 +1,78 @@
+{
+  "id": "policy-register",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "reviewed"
+  ],
+  "configFields": [
+    "acknowledgementScope"
+  ],
+  "actions": [
+    {
+      "action": "review",
+      "from": [
+        "draft"
+      ],
+      "to": "reviewed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "document"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "publish",
+      "from": [
+        "reviewed"
+      ],
+      "to": "published",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "acknowledge",
+      "from": [
+        "published"
+      ],
+      "to": "published",
+      "inputFields": [
+        "subjectRef"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "retire",
+      "from": [
+        "published",
+        "acknowledged"
+      ],
+      "to": "retired",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

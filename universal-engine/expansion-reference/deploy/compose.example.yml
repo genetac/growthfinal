@@ -1,0 +1,38 @@
+services:
+  expansion:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    init: true
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1
+    environment:
+      GF_DB_PATH: /data/modules.sqlite
+      GF_KEYFILE: /run/keys/growthfinal.json
+      GF_ERASURE_LEDGER: /privacy/erasures.sqlite
+      GF_BIND_HOST: 0.0.0.0
+      GF_PRIVATE_PROXY: configured
+      GF_PORT: 4178
+    ports: ["127.0.0.1:4178:4178"]
+    volumes:
+      - type: bind
+        source: ${GF_PRIVATE_DATA_DIRECTORY}
+        target: /data
+      - type: bind
+        source: ${GF_PRIVACY_LEDGER_DIRECTORY}
+        target: /privacy
+      - type: bind
+        source: ${GF_PRIVATE_KEYFILE}
+        target: /run/keys/growthfinal.json
+        read_only: true
+    tmpfs: ["/tmp:size=32m,noexec,nosuid"]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4178/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

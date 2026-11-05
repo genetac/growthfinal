@@ -1,0 +1,35 @@
+{
+  "id": "dispute-casework",
+  "record": "DisputeCase",
+  "fields": {
+    "caseId": "id",
+    "providerRef": "id",
+    "currency": "currency",
+    "amountMinor": "minor",
+    "deadline": "date",
+    "ownerId": "id"
+  },
+  "events": [
+    "dispute.deadline-near",
+    "dispute.response-ready"
+  ],
+  "checks": [
+    "deadline",
+    "evidence-completeness"
+  ],
+  "invariants": [
+    "No fabricated evidence.",
+    "Unknown submission remains unresolved."
+  ],
+  "proof": [
+    "changed deadline",
+    "duplicate case",
+    "lost submission response"
+  ],
+  "calculations": [
+    "C02"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

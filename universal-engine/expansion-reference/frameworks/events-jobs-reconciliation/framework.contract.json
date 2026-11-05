@@ -1,0 +1,8 @@
+{
+  "id": "events-jobs-reconciliation",
+  "planId": "PF-03",
+  "scope": "shared-foundation",
+  "prototype": "atomic application receipts/events, optimistic revisions, durable erasure intents and local recovery, transactional internal monitor scheduler; remote reconciliation remains unimplemented",
+  "productionStatus": "not-verified",
+  "referencePlan": "../../source-plan.md"
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "universal-engine-component",
+  "status": "completed",
+  "completedAt": "2026-11-05T03:47:35.373Z",
+  "sourceBaseCommit": "abca7248f8254854343be8fd95de55784f64d529",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/universal-engine-component/behavior.test.mjs tests/pairs/universal-engine-component/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "bdb8477362030621d83c779793620e71cfdb5e8ffae5ecc3109c5a952fc9d7be",
+  "testFiles": [
+    {
+      "path": "tests/pairs/universal-engine-component/behavior.test.mjs",
+      "sha256": "f8472ef59125cf232017f391767cb893e05e90f43e1b2c2e46fb7af8ed0038cc"
+    },
+    {
+      "path": "tests/pairs/universal-engine-component/boundaries.test.mjs",
+      "sha256": "8a512dae4d4d2c6abbaeb783bde0143cf64d246b80bbe80cc2fa60a61a60bb82"
+    }
+  ]
+}

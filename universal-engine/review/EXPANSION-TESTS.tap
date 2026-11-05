@@ -1,0 +1,1114 @@
+TAP version 13
+# Subtest: cash-flow: independent correction preserves the old source/workflow and starts a fresh generation
+ok 1 - cash-flow: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 35.348492
+  type: 'test'
+  ...
+# Subtest: tax-workspace: independent correction preserves the old source/workflow and starts a fresh generation
+ok 2 - tax-workspace: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 17.948085
+  type: 'test'
+  ...
+# Subtest: fx-exposure: independent correction preserves the old source/workflow and starts a fresh generation
+ok 3 - fx-exposure: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 8.33019
+  type: 'test'
+  ...
+# Subtest: spend-control: independent correction preserves the old source/workflow and starts a fresh generation
+ok 4 - spend-control: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 7.674305
+  type: 'test'
+  ...
+# Subtest: order-operations: independent correction preserves the old source/workflow and starts a fresh generation
+ok 5 - order-operations: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 7.651031
+  type: 'test'
+  ...
+# Subtest: delivery-quality: independent correction preserves the old source/workflow and starts a fresh generation
+ok 6 - delivery-quality: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 7.336287
+  type: 'test'
+  ...
+# Subtest: process-insights: independent correction preserves the old source/workflow and starts a fresh generation
+ok 7 - process-insights: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 7.488215
+  type: 'test'
+  ...
+# Subtest: supplier-management: independent correction preserves the old source/workflow and starts a fresh generation
+ok 8 - supplier-management: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 8.213769
+  type: 'test'
+  ...
+# Subtest: logistics: independent correction preserves the old source/workflow and starts a fresh generation
+ok 9 - logistics: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 13.065431
+  type: 'test'
+  ...
+# Subtest: demand-planning: independent correction preserves the old source/workflow and starts a fresh generation
+ok 10 - demand-planning: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 9.180866
+  type: 'test'
+  ...
+# Subtest: recruiting: independent correction preserves the old source/workflow and starts a fresh generation
+ok 11 - recruiting: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 7.091698
+  type: 'test'
+  ...
+# Subtest: staff-feedback: independent correction preserves the old source/workflow and starts a fresh generation
+ok 12 - staff-feedback: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 5.930829
+  type: 'test'
+  ...
+# Subtest: goals-feedback: independent correction preserves the old source/workflow and starts a fresh generation
+ok 13 - goals-feedback: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 6.928872
+  type: 'test'
+  ...
+# Subtest: security-events: independent correction preserves the old source/workflow and starts a fresh generation
+ok 14 - security-events: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 6.790114
+  type: 'test'
+  ...
+# Subtest: compliance-workspace: independent correction preserves the old source/workflow and starts a fresh generation
+ok 15 - compliance-workspace: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 6.935992
+  type: 'test'
+  ...
+# Subtest: contract-lifecycle: independent correction preserves the old source/workflow and starts a fresh generation
+ok 16 - contract-lifecycle: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 5.353278
+  type: 'test'
+  ...
+# Subtest: dispute-casework: independent correction preserves the old source/workflow and starts a fresh generation
+ok 17 - dispute-casework: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 6.874621
+  type: 'test'
+  ...
+# Subtest: policy-register: independent correction preserves the old source/workflow and starts a fresh generation
+ok 18 - policy-register: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 8.061129
+  type: 'test'
+  ...
+# Subtest: sustainability-records: independent correction preserves the old source/workflow and starts a fresh generation
+ok 19 - sustainability-records: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 11.279479
+  type: 'test'
+  ...
+# Subtest: risk-register: independent correction preserves the old source/workflow and starts a fresh generation
+ok 20 - risk-register: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 21.690379
+  type: 'test'
+  ...
+# Subtest: continuity: independent correction preserves the old source/workflow and starts a fresh generation
+ok 21 - continuity: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 6.935602
+  type: 'test'
+  ...
+# Subtest: trade-watch: independent correction preserves the old source/workflow and starts a fresh generation
+ok 22 - trade-watch: independent correction preserves the old source/workflow and starts a fresh generation
+  ---
+  duration_ms: 8.047028
+  type: 'test'
+  ...
+# Subtest: proposer cannot approve and an old same-millisecond proof does not count as a post-proposal approval
+ok 23 - proposer cannot approve and an old same-millisecond proof does not count as a post-proposal approval
+  ---
+  duration_ms: 17.635418
+  type: 'test'
+  ...
+# Subtest: source changes and business actions invalidate pending corrections without altering approved history
+ok 24 - source changes and business actions invalidate pending corrections without altering approved history
+  ---
+  duration_ms: 15.44776
+  type: 'test'
+  ...
+# Subtest: encrypted restore reapplies later erasures, revokes restored credentials and preserves unaffected records
+ok 25 - encrypted restore reapplies later erasures, revokes restored credentials and preserves unaffected records
+  ---
+  duration_ms: 1091.922551
+  type: 'test'
+  ...
+# Subtest: restore rejects missing journals, stale review watermarks, wrong keys and altered archives without publishing a database
+ok 26 - restore rejects missing journals, stale review watermarks, wrong keys and altered archives without publishing a database
+  ---
+  duration_ms: 609.57921
+  type: 'test'
+  ...
+# Subtest: each proposed business capability has a separate data and review contract
+ok 27 - each proposed business capability has a separate data and review contract
+  ---
+  duration_ms: 1.733733
+  type: 'test'
+  ...
+# Subtest: cash flow and supplier draft types are reviewable without executing a provider
+ok 28 - cash flow and supplier draft types are reviewable without executing a provider
+  ---
+  duration_ms: 1.116964
+  type: 'test'
+  ...
+# Subtest: unknown fields, invalid money and inverted dates fail before a draft is considered valid
+ok 29 - unknown fields, invalid money and inverted dates fail before a draft is considered valid
+  ---
+  duration_ms: 1.83147
+  type: 'test'
+  ...
+# Subtest: host context supplies tenant and actor; authorized review flows work
+ok 30 - host context supplies tenant and actor; authorized review flows work
+  ---
+  duration_ms: 6.040764
+  type: 'test'
+  ...
+# Subtest: host must permit every operation, disabled module and spoofed scope fail closed
+ok 31 - host must permit every operation, disabled module and spoofed scope fail closed
+  ---
+  duration_ms: 2.652307
+  type: 'test'
+  ...
+# Subtest: care authorization sees check identity and snapshots input before async permission
+ok 32 - care authorization sees check identity and snapshots input before async permission
+  ---
+  duration_ms: 4.430648
+  type: 'test'
+  ...
+# Subtest: partial invoices replace only their matching reserved amount and credits affect previews and monitors exactly
+ok 33 - partial invoices replace only their matching reserved amount and credits affect previews and monitors exactly
+  ---
+  duration_ms: 53.542638
+  type: 'test'
+  ...
+# Subtest: completed orders support reviewed partial return receipts and replacement fulfillment without losing gross history
+ok 34 - completed orders support reviewed partial return receipts and replacement fulfillment without losing gross history
+  ---
+  duration_ms: 31.418619
+  type: 'test'
+  ...
+# Subtest: quality rework keeps previous checkpoints but requires all new inspections before accepting completion again
+ok 35 - quality rework keeps previous checkpoints but requires all new inspections before accepting completion again
+  ---
+  duration_ms: 54.207475
+  type: 'test'
+  ...
+# Subtest: a failed continuity exercise can be rescheduled and approved only after a passing retest
+ok 36 - a failed continuity exercise can be rescheduled and approved only after a passing retest
+  ---
+  duration_ms: 23.86053
+  type: 'test'
+  ...
+# Subtest: a manually disproven suspicion can be dismissed by an independent reviewer
+ok 37 - a manually disproven suspicion can be dismissed by an independent reviewer
+  ---
+  duration_ms: 11.345799
+  type: 'test'
+  ...
+# Subtest: duplicate invoices, over-invoicing and credits beyond an invoice cannot create money
+ok 38 - duplicate invoices, over-invoicing and credits beyond an invoice cannot create money
+  ---
+  duration_ms: 27.310659
+  type: 'test'
+  ...
+# Subtest: returns cannot exceed the original fulfillment or reuse a receipt
+ok 39 - returns cannot exceed the original fulfillment or reuse a receipt
+  ---
+  duration_ms: 32.27531
+  type: 'test'
+  ...
+# Subtest: a confirmed security incident cannot be dismissed as a false positive
+ok 40 - a confirmed security incident cannot be dismissed as a false positive
+  ---
+  duration_ms: 10.56959
+  type: 'test'
+  ...
+# Subtest: pre-existing same-millisecond recovery evidence cannot close a later incident recovery request
+ok 41 - pre-existing same-millisecond recovery evidence cannot close a later incident recovery request
+  ---
+  duration_ms: 18.596797
+  type: 'test'
+  ...
+# Subtest: C01–C03: document, balance and settlement examples
+ok 42 - C01–C03: document, balance and settlement examples
+  ---
+  duration_ms: 1.890148
+  type: 'test'
+  ...
+# Subtest: C04–C08: cash, FX, spend, stock and purchase proposal
+ok 43 - C04–C08: cash, FX, spend, stock and purchase proposal
+  ---
+  duration_ms: 2.331734
+  type: 'test'
+  ...
+# Subtest: C09–C15: evidence, time, SLO, risk and recovery
+ok 44 - C09–C15: evidence, time, SLO, risk and recovery
+  ---
+  duration_ms: 62.355549
+  type: 'test'
+  ...
+# Subtest: C16–C20: care economics, coverage, SMS and staffed time
+ok 45 - C16–C20: care economics, coverage, SMS and staffed time
+  ---
+  duration_ms: 87.592268
+  type: 'test'
+  ...
+# Subtest: daylight saving counts actual elapsed minutes
+ok 46 - daylight saving counts actual elapsed minutes
+  ---
+  duration_ms: 2.228999
+  type: 'test'
+  ...
+# Subtest: exact aggregates exceed Number safe range without losing cents
+ok 47 - exact aggregates exceed Number safe range without losing cents
+  ---
+  duration_ms: 2.114637
+  type: 'test'
+  ...
+# Subtest: unknown cash, duplicate events and mixed currencies do not become invented balances
+ok 48 - unknown cash, duplicate events and mixed currencies do not become invented balances
+  ---
+  duration_ms: 6.194115
+  type: 'test'
+  ...
+# Subtest: zero denominators, impossible stock and invalid calendar fail visibly
+ok 49 - zero denominators, impossible stock and invalid calendar fail visibly
+  ---
+  duration_ms: 1.586341
+  type: 'test'
+  ...
+# Subtest: SMS custom provider profile is explicit, and encoding is labeled estimate
+ok 50 - SMS custom provider profile is explicit, and encoding is labeled estimate
+  ---
+  duration_ms: 0.881979
+  type: 'test'
+  ...
+# Subtest: failure is assigned, worked, independently re-observed, verified, and reopened on recurrence
+ok 51 - failure is assigned, worked, independently re-observed, verified, and reopened on recurrence
+  ---
+  duration_ms: 9.93342
+  type: 'test'
+  ...
+# Subtest: tenant separation, idempotency conflict, stale pass and out-of-order data
+ok 52 - tenant separation, idempotency conflict, stale pass and out-of-order data
+  ---
+  duration_ms: 8.010432
+  type: 'test'
+  ...
+# Subtest: two database connections cannot claim the same event; expired send becomes uncertain
+ok 53 - two database connections cannot claim the same event; expired send becomes uncertain
+  ---
+  duration_ms: 345.365195
+  type: 'test'
+  ...
+# Subtest: a once-passing observation becomes stale when no new evidence arrives
+ok 54 - a once-passing observation becomes stale when no new evidence arrives
+  ---
+  duration_ms: 4.898222
+  type: 'test'
+  ...
+# Subtest: complete source mapping and standalone planning remain separate from installation
+ok 55 - complete source mapping and standalone planning remain separate from installation
+  ---
+  duration_ms: 2.359876
+  type: 'test'
+  ...
+# Subtest: optional connection requires both explicit selections
+ok 56 - optional connection requires both explicit selections
+  ---
+  duration_ms: 0.222275
+  type: 'test'
+  ...
+# Subtest: two selected manual candidates can plan an optional internal reference without a provider dependency
+ok 57 - two selected manual candidates can plan an optional internal reference without a provider dependency
+  ---
+  duration_ms: 0.198479
+  type: 'test'
+  ...
+# Subtest: invalid, duplicate and implicit connections cannot be represented as ready
+ok 58 - invalid, duplicate and implicit connections cannot be represented as ready
+  ---
+  duration_ms: 2.194187
+  type: 'test'
+  ...
+# Subtest: two real workers racing on the same revision apply at most one update
+ok 59 - two real workers racing on the same revision apply at most one update
+  ---
+  duration_ms: 452.664773
+  type: 'test'
+  ...
+# Subtest: bridge enforces host permission, enabled state and host-derived scope
+ok 60 - bridge enforces host permission, enabled state and host-derived scope
+  ---
+  duration_ms: 10.652204
+  type: 'test'
+  ...
+# Subtest: bridge captures payload before awaiting asynchronous authorization
+ok 61 - bridge captures payload before awaiting asynchronous authorization
+  ---
+  duration_ms: 9.759898
+  type: 'test'
+  ...
+# Subtest: authorization sees the actual object and collection scope
+ok 62 - authorization sees the actual object and collection scope
+  ---
+  duration_ms: 5.451015
+  type: 'test'
+  ...
+# Subtest: a child-flow list remains a collection even when its parent scenario is identified
+ok 63 - a child-flow list remains a collection even when its parent scenario is identified
+  ---
+  duration_ms: 3.25127
+  type: 'test'
+  ...
+# Subtest: durable erasure commits an encrypted intent first and exports the current ledger automatically
+ok 64 - durable erasure commits an encrypted intent first and exports the current ledger automatically
+  ---
+  duration_ms: 218.740843
+  type: 'test'
+  ...
+# Subtest: a database failure after intent commit is reconciled before data can resume and the same command can finish
+ok 65 - a database failure after intent commit is reconciled before data can resume and the same command can finish
+  ---
+  duration_ms: 168.589485
+  type: 'test'
+  ...
+# Subtest: process termination after durable intent cannot resurrect private data or lose the reserved command key
+ok 66 - process termination after durable intent cannot resurrect private data or lose the reserved command key
+  ---
+  duration_ms: 466.715469
+  type: 'test'
+  ...
+# Subtest: restoring an older snapshot requires its registered current ledger and replays later deletion receipts
+ok 67 - restoring an older snapshot requires its registered current ledger and replays later deletion receipts
+  ---
+  duration_ms: 307.653761
+  type: 'test'
+  ...
+# Subtest: ledger encryption can rotate without changing its signed erasure chain
+ok 68 - ledger encryption can rotate without changing its signed erasure chain
+  ---
+  duration_ms: 51.642289
+  type: 'test'
+  ...
+# Subtest: missing registered ledgers, foreign ledgers and chain damage cannot be silently replaced or ignored
+ok 69 - missing registered ledgers, foreign ledgers and chain damage cannot be silently replaced or ignored
+  ---
+  duration_ms: 227.067312
+  type: 'test'
+  ...
+# Subtest: authenticated erasure is unavailable without a durable ledger and holds prevent any intent from being written
+ok 70 - authenticated erasure is unavailable without a durable ledger and holds prevent any intent from being written
+  ---
+  duration_ms: 114.906262
+  type: 'test'
+  ...
+# Subtest: encrypted records, command receipts, evidence and workflow histories survive rotation and reopen
+ok 71 - encrypted records, command receipts, evidence and workflow histories survive rotation and reopen
+  ---
+  duration_ms: 547.616522
+  type: 'test'
+  ...
+# Subtest: legacy version 1 is migrated without losing records and conversion disables unsafe legacy receipt replays
+ok 72 - legacy version 1 is migrated without losing records and conversion disables unsafe legacy receipt replays
+  ---
+  duration_ms: 503.563801
+  type: 'test'
+  ...
+# Subtest: GCM authentication rejects altered ciphertext, wrong keys and a copied record under another scope
+ok 73 - GCM authentication rejects altered ciphertext, wrong keys and a copied record under another scope
+  ---
+  duration_ms: 5.626139
+  type: 'test'
+  ...
+# Subtest: mismatched storage profiles and fingerprint rotation are refused
+ok 74 - mismatched storage profiles and fingerprint rotation are refused
+  ---
+  duration_ms: 128.178584
+  type: 'test'
+  ...
+# Subtest: migration checksum changes are refused without mutating business state
+ok 75 - migration checksum changes are refused without mutating business state
+  ---
+  duration_ms: 133.929417
+  type: 'test'
+  ...
+# Subtest: ModuleApi-compatible adapter binds host actor and selected module to real domain operations
+ok 76 - ModuleApi-compatible adapter binds host actor and selected module to real domain operations
+  ---
+  duration_ms: 79.153765
+  type: 'test'
+  ...
+# Subtest: host adapter rejects another actor credential and payload-supplied module or installation
+ok 77 - host adapter rejects another actor credential and payload-supplied module or installation
+  ---
+  duration_ms: 26.928843
+  type: 'test'
+  ...
+# Subtest: private HTTP service authenticates real JSON requests and returns a scoped record
+ok 78 - private HTTP service authenticates real JSON requests and returns a scoped record
+  ---
+  duration_ms: 99.22532
+  type: 'test'
+  ...
+# Subtest: HTTP rejects cross-origin calls, spoofed scope, invalid JSON and unexpected media without logging payloads
+ok 79 - HTTP rejects cross-origin calls, spoofed scope, invalid JSON and unexpected media without logging payloads
+  ---
+  duration_ms: 154.653715
+  type: 'test'
+  ...
+# Subtest: actual streaming body limit applies without Content-Length
+ok 80 - actual streaming body limit applies without Content-Length
+  ---
+  duration_ms: 19.401789
+  type: 'test'
+  ...
+# Subtest: private service enforces a bounded peer request rate
+ok 81 - private service enforces a bounded peer request rate
+  ---
+  duration_ms: 66.31346
+  type: 'test'
+  ...
+# Subtest: CSV parser handles quoting, escaped quotes, semicolon choices and exact minor-unit strings
+ok 82 - CSV parser handles quoting, escaped quotes, semicolon choices and exact minor-unit strings
+  ---
+  duration_ms: 3.481017
+  type: 'test'
+  ...
+# Subtest: CSV import is all-or-nothing and identical retry cannot duplicate imported records
+ok 83 - CSV import is all-or-nothing and identical retry cannot duplicate imported records
+  ---
+  duration_ms: 29.63357
+  type: 'test'
+  ...
+# Subtest: CSV rejects mismatched headers, malformed quoting, fractional quantities and oversized files
+ok 84 - CSV rejects mismatched headers, malformed quoting, fractional quantities and oversized files
+  ---
+  duration_ms: 2.84047
+  type: 'test'
+  ...
+# Subtest: an existing identity rolls back every earlier row of an import and leaves no batch receipt
+ok 85 - an existing identity rolls back every earlier row of an import and leaves no batch receipt
+  ---
+  duration_ms: 16.722521
+  type: 'test'
+  ...
+# Subtest: read-only compatibility inspection reports changed files without changing the checkout
+ok 86 - read-only compatibility inspection reports changed files without changing the checkout
+  ---
+  duration_ms: 127.340878
+  type: 'test'
+  ...
+# Subtest: missing checkout files and missing arguments have clear nonzero results
+ok 87 - missing checkout files and missing arguments have clear nonzero results
+  ---
+  duration_ms: 369.443169
+  type: 'test'
+  ...
+# Subtest: all declared candidate-to-candidate connections require and preserve both selected module records
+ok 88 - all declared candidate-to-candidate connections require and preserve both selected module records
+  ---
+  duration_ms: 47.093744
+  type: 'test'
+  ...
+# Subtest: reviewed spend projection can become a care finding and be verified after a correction
+ok 89 - reviewed spend projection can become a care finding and be verified after a correction
+  ---
+  duration_ms: 9.931277
+  type: 'test'
+  ...
+# Subtest: incomplete cash inputs become unknown and no care write happens implicitly
+ok 90 - incomplete cash inputs become unknown and no care write happens implicitly
+  ---
+  duration_ms: 42.271873
+  type: 'test'
+  ...
+# Subtest: all 22 individual entry points bind only their selected capability
+ok 91 - all 22 individual entry points bind only their selected capability
+  ---
+  duration_ms: 65.443408
+  type: 'test'
+  ...
+# Subtest: unknown modules and incomplete host bridges are rejected
+ok 92 - unknown modules and incomplete host bridges are rejected
+  ---
+  duration_ms: 1.560662
+  type: 'test'
+  ...
+# Subtest: all 22 candidate capabilities support independently selected manual record slices
+ok 93 - all 22 candidate capabilities support independently selected manual record slices
+  ---
+  duration_ms: 157.91857
+  type: 'test'
+  ...
+# Subtest: manual cash scenario combines classified inputs, exact amounts and a reviewed spend projection
+ok 94 - manual cash scenario combines classified inputs, exact amounts and a reviewed spend projection
+  ---
+  duration_ms: 14.857572
+  type: 'test'
+  ...
+# Subtest: explicit module connection links authoritative records and can be safely disabled
+ok 95 - explicit module connection links authoritative records and can be safely disabled
+  ---
+  duration_ms: 11.690818
+  type: 'test'
+  ...
+# Subtest: data remains available after database reopen and records can be paginated
+ok 96 - data remains available after database reopen and records can be paginated
+  ---
+  duration_ms: 34.477149
+  type: 'test'
+  ...
+# Subtest: tenant isolation, disabled modules, replay conflicts and stale revisions fail
+ok 97 - tenant isolation, disabled modules, replay conflicts and stale revisions fail
+  ---
+  duration_ms: 20.188246
+  type: 'test'
+  ...
+# Subtest: connections and unsupported completion cannot be faked through a record
+ok 98 - connections and unsupported completion cannot be faked through a record
+  ---
+  duration_ms: 4.181702
+  type: 'test'
+  ...
+# Subtest: cash input rejects duplicate economic events, mixed currency and stale amounts
+ok 99 - cash input rejects duplicate economic events, mixed currency and stale amounts
+  ---
+  duration_ms: 7.021372
+  type: 'test'
+  ...
+# Subtest: external order and policy revisions must move forward
+ok 100 - external order and policy revisions must move forward
+  ---
+  duration_ms: 6.435909
+  type: 'test'
+  ...
+# Subtest: unversioned or newer workspace schema is refused without automatic migration
+ok 101 - unversioned or newer workspace schema is refused without automatic migration
+  ---
+  duration_ms: 25.252967
+  type: 'test'
+  ...
+# Subtest: durable monitoring raises a finding, requires independent re-verification and reopens a recurrence
+ok 102 - durable monitoring raises a finding, requires independent re-verification and reopens a recurrence
+  ---
+  duration_ms: 15.261471
+  type: 'test'
+  ...
+# Subtest: a stale source or disabled module never closes an existing finding
+ok 103 - a stale source or disabled module never closes an existing finding
+  ---
+  duration_ms: 13.029827
+  type: 'test'
+  ...
+# Subtest: a changed threshold cannot manufacture a pass for an old finding
+ok 104 - a changed threshold cannot manufacture a pass for an old finding
+  ---
+  duration_ms: 6.766798
+  type: 'test'
+  ...
+# Subtest: verification needs a subsequent pass event and a distinct actor, even within the same clock millisecond
+ok 105 - verification needs a subsequent pass event and a distinct actor, even within the same clock millisecond
+  ---
+  duration_ms: 8.039987
+  type: 'test'
+  ...
+# Subtest: a currency or reporting-period change never silently reuses a check threshold
+ok 106 - a currency or reporting-period change never silently reuses a check threshold
+  ---
+  duration_ms: 8.174329
+  type: 'test'
+  ...
+# Subtest: documented operator commands produce a private installation, selected module, actor-bound host runtime and encrypted recovery
+ok 107 - documented operator commands produce a private installation, selected module, actor-bound host runtime and encrypted recovery
+  ---
+  duration_ms: 2242.855578
+  type: 'test'
+  ...
+# Subtest: operator secrets cannot be overwritten and insecure secret file permissions fail
+ok 108 - operator secrets cannot be overwritten and insecure secret file permissions fail
+  ---
+  duration_ms: 95.816954
+  type: 'test'
+  ...
+# Subtest: real service process starts against private storage, handles an authenticated request and drains on SIGTERM
+ok 109 - real service process starts against private storage, handles an authenticated request and drains on SIGTERM
+  ---
+  duration_ms: 273.400395
+  type: 'test'
+  ...
+# Subtest: registered records export by section and erasure removes evidence, workflows and replayable personal responses
+ok 110 - registered records export by section and erasure removes evidence, workflows and replayable personal responses
+  ---
+  duration_ms: 29.755563
+  type: 'test'
+  ...
+# Subtest: privacy exports continue to work for disabled modules without enabling them
+ok 111 - privacy exports continue to work for disabled modules without enabling them
+  ---
+  duration_ms: 7.269215
+  type: 'test'
+  ...
+# Subtest: a retention hold or changed review set blocks the entire erasure transaction
+ok 112 - a retention hold or changed review set blocks the entire erasure transaction
+  ---
+  duration_ms: 12.830176
+  type: 'test'
+  ...
+# Subtest: a journal from another installation instance or a modified journal cannot be applied
+ok 113 - a journal from another installation instance or a modified journal cannot be applied
+  ---
+  duration_ms: 9.006974
+  type: 'test'
+  ...
+# Subtest: single prototype database can be backed up and reopened with records and relationships
+ok 114 - single prototype database can be backed up and reopened with records and relationships
+  ---
+  duration_ms: 76.186368
+  type: 'test'
+  ...
+# Subtest: release evaluation requires matching dated acceptance for every finite-scope gate and never activates anything
+ok 115 - release evaluation requires matching dated acceptance for every finite-scope gate and never activates anything
+  ---
+  duration_ms: 2.883826
+  type: 'test'
+  ...
+# Subtest: controlled tests, changed configuration and expired receipts cannot become production acceptance
+ok 116 - controlled tests, changed configuration and expired receipts cannot become production acceptance
+  ---
+  duration_ms: 2.799019
+  type: 'test'
+  ...
+# Subtest: unimplemented connected mode and runtimes remain blocked despite operator references
+ok 117 - unimplemented connected mode and runtimes remain blocked despite operator references
+  ---
+  duration_ms: 0.457981
+  type: 'test'
+  ...
+# Subtest: a threshold can propose review but cannot execute an action
+ok 118 - a threshold can propose review but cannot execute an action
+  ---
+  duration_ms: 0.885865
+  type: 'test'
+  ...
+# Subtest: provider descriptors and simulations never activate a connection
+ok 119 - provider descriptors and simulations never activate a connection
+  ---
+  duration_ms: 0.231209
+  type: 'test'
+  ...
+# Subtest: unknown, stale and unit mismatch never display a successful evaluation
+ok 120 - unknown, stale and unit mismatch never display a successful evaluation
+  ---
+  duration_ms: 2.176611
+  type: 'test'
+  ...
+# Subtest: unknown providers and untrusted account data cannot be registered
+ok 121 - unknown providers and untrusted account data cannot be registered
+  ---
+  duration_ms: 0.482547
+  type: 'test'
+  ...
+# Subtest: authenticated service binds tenant, actor, installation and exact workflow actions
+ok 122 - authenticated service binds tenant, actor, installation and exact workflow actions
+  ---
+  duration_ms: 27.421015
+  type: 'test'
+  ...
+# Subtest: per-capability host bridge exposes workflow authorization resource and cannot inject another module
+ok 123 - per-capability host bridge exposes workflow authorization resource and cannot inject another module
+  ---
+  duration_ms: 8.671498
+  type: 'test'
+  ...
+# Subtest: forged or revoked credentials and exact expiry fail even for a previously replayable command
+ok 124 - forged or revoked credentials and exact expiry fail even for a previously replayable command
+  ---
+  duration_ms: 23.252263
+  type: 'test'
+  ...
+# Subtest: spoofed context and another installation cannot enter a trusted runtime call
+ok 125 - spoofed context and another installation cannot enter a trusted runtime call
+  ---
+  duration_ms: 6.189077
+  type: 'test'
+  ...
+# Subtest: record-only grants cannot enumerate the module, use a different record or add a connection
+ok 126 - record-only grants cannot enumerate the module, use a different record or add a connection
+  ---
+  duration_ms: 10.306253
+  type: 'test'
+  ...
+# Subtest: module disablement rejects reads and writes after authentication and a failed write leaves no command receipt
+ok 127 - module disablement rejects reads and writes after authentication and a failed write leaves no command receipt
+  ---
+  duration_ms: 9.736308
+  type: 'test'
+  ...
+# Subtest: plaintext storage cannot be mounted as the authenticated service
+ok 128 - plaintext storage cannot be mounted as the authenticated service
+  ---
+  duration_ms: 4.189764
+  type: 'test'
+  ...
+# Subtest: a reviewed supplier and daily demand series produce a bounded purchase suggestion
+ok 129 - a reviewed supplier and daily demand series produce a bounded purchase suggestion
+  ---
+  duration_ms: 28.202122
+  type: 'test'
+  ...
+# Subtest: a purchase proposal requires an explicit active connection and reviewed mapping
+ok 130 - a purchase proposal requires an explicit active connection and reviewed mapping
+  ---
+  duration_ms: 10.184949
+  type: 'test'
+  ...
+# Subtest: the real v0.3 version-2 schema/checksums upgrade to version 3 without changing source records or command receipts
+ok 131 - the real v0.3 version-2 schema/checksums upgrade to version 3 without changing source records or command receipts
+  ---
+  duration_ms: 851.516006
+  type: 'test'
+  ...
+# Subtest: a changed version-2 migration checksum blocks version-3 DDL and preserves its old version
+ok 132 - a changed version-2 migration checksum blocks version-3 DDL and preserves its old version
+  ---
+  duration_ms: 771.583105
+  type: 'test'
+  ...
+# Subtest: authenticated amendment, component export and durable erasure cover every retained source and proposal version
+ok 133 - authenticated amendment, component export and durable erasure cover every retained source and proposal version
+  ---
+  duration_ms: 208.796506
+  type: 'test'
+  ...
+# Subtest: host adapter snapshots nested payload and actor before awaiting its credential resolver
+ok 134 - host adapter snapshots nested payload and actor before awaiting its credential resolver
+  ---
+  duration_ms: 17.726896
+  type: 'test'
+  ...
+# Subtest: record-scoped care views cannot enumerate another record or the full module
+ok 135 - record-scoped care views cannot enumerate another record or the full module
+  ---
+  duration_ms: 85.236393
+  type: 'test'
+  ...
+# Subtest: independent workers cannot both advance the same workflow revision
+ok 136 - independent workers cannot both advance the same workflow revision
+  ---
+  duration_ms: 439.726204
+  type: 'test'
+  ...
+# Subtest: process termination inside a transaction restores the last committed workflow with no partial receipt
+ok 137 - process termination inside a transaction restores the last committed workflow with no partial receipt
+  ---
+  duration_ms: 339.33743
+  type: 'test'
+  ...
+# Subtest: cash-flow: evidence-backed domain workflow reaches closed
+ok 138 - cash-flow: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 42.632225
+  type: 'test'
+  ...
+# Subtest: tax-workspace: evidence-backed domain workflow reaches closed
+ok 139 - tax-workspace: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 34.042098
+  type: 'test'
+  ...
+# Subtest: fx-exposure: evidence-backed domain workflow reaches closed
+ok 140 - fx-exposure: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 44.570141
+  type: 'test'
+  ...
+# Subtest: spend-control: evidence-backed domain workflow reaches closed
+ok 141 - spend-control: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 47.609471
+  type: 'test'
+  ...
+# Subtest: order-operations: evidence-backed domain workflow reaches complete
+ok 142 - order-operations: evidence-backed domain workflow reaches complete
+  ---
+  duration_ms: 8.910319
+  type: 'test'
+  ...
+# Subtest: delivery-quality: evidence-backed domain workflow reaches complete
+ok 143 - delivery-quality: evidence-backed domain workflow reaches complete
+  ---
+  duration_ms: 8.401673
+  type: 'test'
+  ...
+# Subtest: process-insights: evidence-backed domain workflow reaches complete
+ok 144 - process-insights: evidence-backed domain workflow reaches complete
+  ---
+  duration_ms: 7.06011
+  type: 'test'
+  ...
+# Subtest: supplier-management: evidence-backed domain workflow reaches closed
+ok 145 - supplier-management: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 24.202034
+  type: 'test'
+  ...
+# Subtest: logistics: evidence-backed domain workflow reaches closed
+ok 146 - logistics: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 32.404892
+  type: 'test'
+  ...
+# Subtest: demand-planning: evidence-backed domain workflow reaches closed
+ok 147 - demand-planning: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 60.99273
+  type: 'test'
+  ...
+# Subtest: recruiting: evidence-backed domain workflow reaches closed
+ok 148 - recruiting: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 39.02251
+  type: 'test'
+  ...
+# Subtest: staff-feedback: evidence-backed domain workflow reaches closed
+ok 149 - staff-feedback: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 35.470001
+  type: 'test'
+  ...
+# Subtest: goals-feedback: evidence-backed domain workflow reaches complete
+ok 150 - goals-feedback: evidence-backed domain workflow reaches complete
+  ---
+  duration_ms: 17.368906
+  type: 'test'
+  ...
+# Subtest: security-events: evidence-backed domain workflow reaches closed
+ok 151 - security-events: evidence-backed domain workflow reaches closed
+  ---
+  duration_ms: 22.618547
+  type: 'test'
+  ...
+# Subtest: compliance-workspace: evidence-backed domain workflow reaches active
+ok 152 - compliance-workspace: evidence-backed domain workflow reaches active
+  ---
+  duration_ms: 17.523049
+  type: 'test'
+  ...
+# Subtest: contract-lifecycle: evidence-backed domain workflow reaches active
+ok 153 - contract-lifecycle: evidence-backed domain workflow reaches active
+  ---
+  duration_ms: 13.809753
+  type: 'test'
+  ...
+# Subtest: dispute-casework: evidence-backed domain workflow reaches resolved
+ok 154 - dispute-casework: evidence-backed domain workflow reaches resolved
+  ---
+  duration_ms: 15.781383
+  type: 'test'
+  ...
+# Subtest: policy-register: evidence-backed domain workflow reaches acknowledged
+ok 155 - policy-register: evidence-backed domain workflow reaches acknowledged
+  ---
+  duration_ms: 9.948644
+  type: 'test'
+  ...
+# Subtest: sustainability-records: evidence-backed domain workflow reaches approved
+ok 156 - sustainability-records: evidence-backed domain workflow reaches approved
+  ---
+  duration_ms: 21.659422
+  type: 'test'
+  ...
+# Subtest: risk-register: evidence-backed domain workflow reaches accepted
+ok 157 - risk-register: evidence-backed domain workflow reaches accepted
+  ---
+  duration_ms: 28.554765
+  type: 'test'
+  ...
+# Subtest: continuity: evidence-backed domain workflow reaches approved
+ok 158 - continuity: evidence-backed domain workflow reaches approved
+  ---
+  duration_ms: 39.42423
+  type: 'test'
+  ...
+# Subtest: trade-watch: evidence-backed domain workflow reaches watching
+ok 159 - trade-watch: evidence-backed domain workflow reaches watching
+  ---
+  duration_ms: 25.580141
+  type: 'test'
+  ...
+# Subtest: evidence cannot self-verify, move to another record, or silently remain valid after revocation
+ok 160 - evidence cannot self-verify, move to another record, or silently remain valid after revocation
+  ---
+  duration_ms: 105.55882
+  type: 'test'
+  ...
+# Subtest: approval is independent, source records are immutable, and reviewed cash inputs cannot change
+ok 161 - approval is independent, source records are immutable, and reviewed cash inputs cannot change
+  ---
+  duration_ms: 57.563182
+  type: 'test'
+  ...
+# Subtest: workflow commands replay exactly once and invalid transitions roll back without a receipt
+ok 162 - workflow commands replay exactly once and invalid transitions roll back without a receipt
+  ---
+  duration_ms: 22.174418
+  type: 'test'
+  ...
+# Subtest: tax filing cannot bypass its assigned reviewer
+ok 163 - tax filing cannot bypass its assigned reviewer
+  ---
+  duration_ms: 32.026667
+  type: 'test'
+  ...
+# Subtest: FX plans cannot approve a stale quote
+ok 164 - FX plans cannot approve a stale quote
+  ---
+  duration_ms: 23.796803
+  type: 'test'
+  ...
+# Subtest: spend reservations enforce remaining money and invoices cannot consume a commitment twice
+ok 165 - spend reservations enforce remaining money and invoices cannot consume a commitment twice
+  ---
+  duration_ms: 29.40162
+  type: 'test'
+  ...
+# Subtest: orders reject duplicate fulfillment and excess quantity before completion
+ok 166 - orders reject duplicate fulfillment and excess quantity before completion
+  ---
+  duration_ms: 23.3766
+  type: 'test'
+  ...
+# Subtest: quality jobs cannot finish without every verified checkpoint
+ok 167 - quality jobs cannot finish without every verified checkpoint
+  ---
+  duration_ms: 9.14366
+  type: 'test'
+  ...
+# Subtest: process timestamps and configured stage order cannot be invented
+ok 168 - process timestamps and configured stage order cannot be invented
+  ---
+  duration_ms: 11.57196
+  type: 'test'
+  ...
+# Subtest: supplier receipts preserve partial state and reject excess units and duplicate receipts
+ok 169 - supplier receipts preserve partial state and reject excess units and duplicate receipts
+  ---
+  duration_ms: 24.058858
+  type: 'test'
+  ...
+# Subtest: shipment delivery cannot precede dispatch or exceed quantity
+ok 170 - shipment delivery cannot precede dispatch or exceed quantity
+  ---
+  duration_ms: 36.407364
+  type: 'test'
+  ...
+# Subtest: forecast review cannot replace a tested baseline with an untested number
+ok 171 - forecast review cannot replace a tested baseline with an untested number
+  ---
+  duration_ms: 11.570537
+  type: 'test'
+  ...
+# Subtest: recruiting cannot hire an applicant without a reviewed offer
+ok 172 - recruiting cannot hire an applicant without a reviewed offer
+  ---
+  duration_ms: 7.888639
+  type: 'test'
+  ...
+# Subtest: feedback suppresses small cohorts and never accepts individual responses
+ok 173 - feedback suppresses small cohorts and never accepts individual responses
+  ---
+  duration_ms: 12.475982
+  type: 'test'
+  ...
+# Subtest: goals cannot complete while milestone proof is missing
+ok 174 - goals cannot complete while milestone proof is missing
+  ---
+  duration_ms: 7.311549
+  type: 'test'
+  ...
+# Subtest: incident recovery requires evidence observed after the recovery request
+ok 175 - incident recovery requires evidence observed after the recovery request
+  ---
+  duration_ms: 17.681246
+  type: 'test'
+  ...
+# Subtest: obligations require the configured evidence classes
+ok 176 - obligations require the configured evidence classes
+  ---
+  duration_ms: 7.717321
+  type: 'test'
+  ...
+# Subtest: contract activation requires every configured signatory
+ok 177 - contract activation requires every configured signatory
+  ---
+  duration_ms: 13.992998
+  type: 'test'
+  ...
+# Subtest: dispute outcomes and recovered amounts must agree
+ok 178 - dispute outcomes and recovered amounts must agree
+  ---
+  duration_ms: 13.714289
+  type: 'test'
+  ...
+# Subtest: policy acknowledgements cannot impersonate a member of staff
+ok 179 - policy acknowledgements cannot impersonate a member of staff
+  ---
+  duration_ms: 13.817373
+  type: 'test'
+  ...
+# Subtest: expired sustainability factors cannot support an approved measurement
+ok 180 - expired sustainability factors cannot support an approved measurement
+  ---
+  duration_ms: 9.173285
+  type: 'test'
+  ...
+# Subtest: risk acceptance cannot exceed the recorded appetite
+ok 181 - risk acceptance cannot exceed the recorded appetite
+  ---
+  duration_ms: 15.640432
+  type: 'test'
+  ...
+# Subtest: a recovery drill that misses RTO cannot pass continuity approval
+ok 182 - a recovery drill that misses RTO cannot pass continuity approval
+  ---
+  duration_ms: 28.65846
+  type: 'test'
+  ...
+# Subtest: trade observations expire rather than turning stale information into approval
+ok 183 - trade observations expire rather than turning stale information into approval
+  ---
+  duration_ms: 21.979284
+  type: 'test'
+  ...
+# Subtest: executed contract evidence cannot be replaced under the existing signatures
+ok 184 - executed contract evidence cannot be replaced under the existing signatures
+  ---
+  duration_ms: 30.216427
+  type: 'test'
+  ...
+1..184
+# tests 184
+# suites 0
+# pass 184
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4874.515682

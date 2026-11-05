@@ -1,0 +1,84 @@
+{
+  "id": "dispute-casework",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "compiled",
+    "reviewed"
+  ],
+  "configFields": [
+    "deadlineAt",
+    "schemeRef"
+  ],
+  "actions": [
+    {
+      "action": "compile",
+      "from": [
+        "draft"
+      ],
+      "to": "compiled",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "document",
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "review",
+      "from": [
+        "compiled"
+      ],
+      "to": "reviewed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-submission",
+      "from": [
+        "reviewed"
+      ],
+      "to": "submitted",
+      "inputFields": [
+        "submissionReference",
+        "submittedAt"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-decision",
+      "from": [
+        "submitted"
+      ],
+      "to": "resolved",
+      "inputFields": [
+        "outcome",
+        "recoveredMinor"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

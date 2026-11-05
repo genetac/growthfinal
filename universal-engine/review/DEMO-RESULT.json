@@ -1,0 +1,18 @@
+{
+  "classification": "synthetic demonstration",
+  "business": "restaurant",
+  "work": "done",
+  "finding": "closed",
+  "care": {
+    "check": "instructions",
+    "owner": "operator",
+    "status": "passed",
+    "reason": null,
+    "lastObservation": "obs-after",
+    "nextDue": 1793793661000,
+    "scope": "recorded evidence only; no implied live collection"
+  },
+  "auditEvents": 15,
+  "liveProvidersUsed": false,
+  "independentProductionApproval": "pending"
+}

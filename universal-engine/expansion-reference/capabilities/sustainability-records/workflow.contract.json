@@ -1,0 +1,70 @@
+{
+  "id": "sustainability-records",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "calculated",
+    "reviewed"
+  ],
+  "configFields": [
+    "factorSource",
+    "factorVersion",
+    "inputUnit",
+    "outputUnit",
+    "factorNumerator",
+    "factorDenominator",
+    "boundaryRef",
+    "factorValidUntil"
+  ],
+  "actions": [
+    {
+      "action": "calculate",
+      "from": [
+        "draft"
+      ],
+      "to": "calculated",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "measurement"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "review",
+      "from": [
+        "calculated"
+      ],
+      "to": "reviewed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "approve",
+      "from": [
+        "reviewed"
+      ],
+      "to": "approved",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

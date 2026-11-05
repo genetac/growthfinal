@@ -1,0 +1,98 @@
+{
+  "id": "recruiting",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "open",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "open"
+  ],
+  "configFields": [
+    "candidateRefs",
+    "positions"
+  ],
+  "actions": [
+    {
+      "action": "advance",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "candidateRef",
+        "stage"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "offer",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "candidateRef"
+      ],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "hire",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "candidateRef"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "reject",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "candidateRef",
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "close",
+      "from": [
+        "open"
+      ],
+      "to": "closed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

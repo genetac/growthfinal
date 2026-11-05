@@ -1,0 +1,19 @@
+{
+  "id": "n8n",
+  "kind": "external-integration-candidate",
+  "status": "not-implemented",
+  "externalActionsEnabled": false,
+  "providerVerified": false,
+  "requirements": [
+    "review provider terms and account scope",
+    "define typed operations and data ownership",
+    "store credentials in the host secret manager",
+    "test sandbox, retries and uncertainty",
+    "record actual named-account acceptance"
+  ],
+  "configurationExample": {
+    "accountReference": "replace-with-non-secret-reference",
+    "mode": "read",
+    "enabled": false
+  }
+}

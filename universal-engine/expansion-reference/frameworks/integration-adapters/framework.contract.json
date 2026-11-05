@@ -1,0 +1,8 @@
+{
+  "id": "integration-adapters",
+  "planId": "PF-04",
+  "scope": "shared-foundation",
+  "prototype": "bounded offline CSV import and ModuleApi-compatible Node BFF adapter; all remote transports remain unimplemented",
+  "productionStatus": "not-verified",
+  "referencePlan": "../../source-plan.md"
+}

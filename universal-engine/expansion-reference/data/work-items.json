@@ -1,0 +1,314 @@
+{
+  "care": [
+    [
+      "CARE-01",
+      "Managed-installation and agreement registry",
+      "Exact module/build/asset and contract scope; authorization and historical versions preserved"
+    ],
+    [
+      "CARE-02",
+      "Versioned check/threshold catalog",
+      "Applicability, freshness, units, calculation version and runbook validated; unknown never defaults to pass"
+    ],
+    [
+      "CARE-03",
+      "Collectors and independent heartbeat",
+      "Real scheduled observations; collector failure itself raises a visible issue"
+    ],
+    [
+      "CARE-04",
+      "Reconciliation jobs",
+      "Full pagination and source totals; duplicates/ordering/partial failures produce correct exceptions"
+    ],
+    [
+      "CARE-05",
+      "Deduplicated findings and alert routing",
+      "Repeated samples update one issue; P0/P1 routing and fallback verified without alert storms"
+    ],
+    [
+      "CARE-06",
+      "Assignment, acknowledgment and coverage clocks",
+      "Assigned responder, explicit calendar, gross/adjusted times and outside-hours behavior"
+    ],
+    [
+      "CARE-07",
+      "Authorized change/runbook executor",
+      "Exact approval/policy, bounded effects, kill switch, safe crash recovery and audit"
+    ],
+    [
+      "CARE-08",
+      "Independent verification and recurrence",
+      "Work completion alone cannot close a failed check; recurrence reopens with prior evidence"
+    ],
+    [
+      "CARE-09",
+      "Usage, allowances and cost reconciliation",
+      "Concurrent reservations, bill comparisons and overage approvals; no duplicate billing"
+    ],
+    [
+      "CARE-10",
+      "Client report/status projection",
+      "Only approved client-safe content, source dates and coverage; no other client's identifiers"
+    ],
+    [
+      "CARE-11",
+      "Maintenance, upgrade and recovery schedule",
+      "Real tested update/rollback and full restore; erase/suppression policy survives restoration"
+    ],
+    [
+      "CARE-12",
+      "Access, handover and service exit",
+      "Revocation, export, ownership transfer and end-of-care behavior tested and documented"
+    ]
+  ],
+  "initialExpansion": [
+    [
+      "EXP-001",
+      "Reconcile this mapping with current module registry/source and accepted decisions",
+      "None",
+      "All 38 engine entries link to source, extension or proposed ID; collisions/overlaps resolved"
+    ],
+    [
+      "EXP-002",
+      "Record W0 acceptance state for first pilot installation",
+      "EXP-001",
+      "Exact blocked/passed checks with actual receipts; gaps stay open"
+    ],
+    [
+      "EXP-003",
+      "Extend manifest/resolver with modes and monitor/evidence obligations",
+      "W0 selection contract",
+      "Unsupported paths blocked; foundation/optional/product distinction enforced"
+    ],
+    [
+      "EXP-004",
+      "Add durable event/job contract and audit existing Node/PHP outboxes",
+      "PF-03 inventory",
+      "Reuse valid existing work; real-store commit/crash/uncertain behavior tested"
+    ],
+    [
+      "EXP-005",
+      "Implement calculation registry and reference vectors",
+      "EXP-003",
+      "C01–C20 assigned to relevant domains; needed vectors pass independently"
+    ],
+    [
+      "EXP-006",
+      "Create managed-installation and care agreement registry",
+      "EXP-002/003",
+      "Historical agreements, client scoping and effective service scope preserved"
+    ],
+    [
+      "EXP-007",
+      "Implement first check adapters and independent heartbeat",
+      "EXP-004/006",
+      "Application and monitor/executor failures are visible separately"
+    ],
+    [
+      "EXP-008",
+      "Add findings, assignment, severity, coverage clocks and escalation",
+      "EXP-007",
+      "Repeated failures deduplicate; no unassigned hidden critical issue"
+    ],
+    [
+      "EXP-009",
+      "Add work/change/verification lifecycle and client-safe report",
+      "EXP-008",
+      "Failed post-fix check prevents closure; client sees truthful coverage"
+    ],
+    [
+      "EXP-010",
+      "Complete full-installation backup/restore and service exit",
+      "EXP-002/006",
+      "Recover on isolated host; rights/suppression replay and credential transfer verified"
+    ],
+    [
+      "EXP-011",
+      "Add one financial/stock reconciliation slice",
+      "EXP-004/005/008",
+      "Full pagination, duplicate-safe effects and explained differences"
+    ],
+    [
+      "EXP-012",
+      "Pilot care against a controlled failure set",
+      "EXP-007…011",
+      "Detection, assigned response, bounded action, verification and report demonstrated"
+    ],
+    [
+      "EXP-013",
+      "Implement cash-flow manual/import vertical slice",
+      "EXP-003/005 and accepted source contracts",
+      "C04, no double counting, real auth/UI/privacy/restore and missing-data behavior"
+    ],
+    [
+      "EXP-014",
+      "Implement spend-control and supplier vertical slices",
+      "EXP-013 patterns; actual demand",
+      "C06, comparable units, approved proposals and reviewed outcome tracking"
+    ],
+    [
+      "EXP-015",
+      "Measure operating capacity and review care prices",
+      "EXP-012 + actual work logs",
+      "Evidence-based allowance/cost model; owner-reviewed published scope/prices"
+    ],
+    [
+      "EXP-016",
+      "Select one additional business domain",
+      "Prior slice accepted",
+      "A demanded E-card has its own complete standalone contract and implementation plan"
+    ]
+  ],
+  "integrations": [
+    [
+      "INT-01 — revenue to cash",
+      "Quote → approved order/document → invoice → payment allocation → settlement → accounting",
+      "Issue rules belong to document authority; payment is not revenue recognition; settlement/fees use provider evidence",
+      "Partial payment, credit note, repeated webhook, refund and accountant-reviewed export reconcile exact values"
+    ],
+    [
+      "INT-02 — order to delivery",
+      "Origin order → hold stock → acknowledge work → fulfill/ship → consume/release → verify completion",
+      "Origin owns order facts; inventory owns stock; failed workflow compensates only its own valid hold",
+      "Last-unit race plus cancellation/crash cannot oversell or release another order's stock"
+    ],
+    [
+      "INT-03 — replenish to receive",
+      "Inventory/demand signal → supplier proposal → approved purchase → receipt → inventory movement → spend",
+      "Proposal is not purchase authorization; incoming and received stock are different",
+      "Duplicate alert creates one proposal; partial receipt/return reconciles units and spend"
+    ],
+    [
+      "INT-04 — inquiry to retained customer",
+      "Intake → scoped contact → assigned response → accepted outcome → optional retention queue",
+      "Explicit identity/linking; purpose/channel eligibility rechecked at send; no mandatory loyalty",
+      "Merge/opt-out during queued follow-up cannot leak data or trigger a suppressed send"
+    ],
+    [
+      "INT-05 — booking to service",
+      "Request → capacity reservation → optional verified entitlement/deposit → attendance/service → completion",
+      "Scheduling owns capacity; typed email is not membership proof; payment uncertainty stays visible",
+      "DST, last-slot race, expired entitlement, cancellation and refund policy behave as agreed"
+    ],
+    [
+      "INT-06 — evidence to content outcome",
+      "Confirmed business → permitted findings → source-grounded brief → approved revision → optional publish → recheck",
+      "Research input is untrusted; publication has separate authorization",
+      "Wrong identity stops attachment; edited draft loses approval; actual live revision is verified"
+    ],
+    [
+      "INT-07 — incident to verified resolution",
+      "Observation → finding → assigned operator → authorized fix → independent check → recurrence review",
+      "Monitoring and responder can fail independently; work completion cannot manufacture pass evidence",
+      "Stop worker, lose heartbeat, restore and recheck; failed remedy reopens; client report retains the outage"
+    ],
+    [
+      "INT-08 — obligation to evidence",
+      "Reviewed obligation/contract → due check → assigned work → professional approval if needed → evidence → recheck",
+      "Templates are not fulfillment; dates/source versions and responsibility are explicit",
+      "Changed rule, expired evidence and absent owner remain visible; no unapproved filing or legal notice"
+    ]
+  ],
+  "calculations": [
+    [
+      "C01",
+      "**Document totals.** `raw = quantity × unit price`; apply the approved discount-allocation policy; round net/tax at the declared line or document boundary; gross = net + tax",
+      "EUR unit 19.99 × 3 = 59.97; illustrative 10% discount rounded to 6.00; net 53.97; illustrative 21% tax rounded to 11.33; gross **65.30** under this stated policy"
+    ],
+    [
+      "C02",
+      "**Remaining due.** issued debit amount − applicable credit notes − confirmed allocated payments, with overpayment tracked separately",
+      "Invoice 121.00, credit 12.10, confirmed allocation 100.00 → due **8.90**; no mutation of issued invoice"
+    ],
+    [
+      "C03",
+      "**Settlement.** reconcile provider balance movements by currency and cut-off; capture − refunds − fees ± provider adjustments = expected net movement",
+      "121.00 captured − 24.20 refunded − 2.42 confirmed nonreturned fee = **94.38**; payout timing/reserves reconciled separately"
+    ],
+    [
+      "C04",
+      "**Cash scenario.** reconciled opening cash + dated external inflows − dated external outflows, under an explicit scenario",
+      "Opening 5,000 + expected inflow 2,500 − outflows 4,000 = **3,500**; inflow delayed outside horizon → **1,000**; both are scenario values until observed"
+    ],
+    [
+      "C05",
+      "**FX conversion.** define quote units first. With USD per EUR rate `r`, USD exposure converted to EUR = USD / r",
+      "USD 1,000 at 1.10 USD/EUR → **EUR 909.09**; at 1.05 → **952.38**, difference **43.29** after defined rounding"
+    ],
+    [
+      "C06",
+      "**Budget availability.** approved budget − nonduplicated actual spend − outstanding approved commitments",
+      "Budget 1,000 − actual 600 − still-uninvoiced commitments 250 → **150** available; an invoiced commitment moves class, it is not added again"
+    ],
+    [
+      "C07",
+      "**Inventory.** on-hand = opening + receipts − consumption ± adjustments; available = on-hand − active reservations − unusable stock, according to explicit stock-state model",
+      "100 + 40 − 15 − 5 = **120** on hand; 20 reserved and 5 unusable → **95** available"
+    ],
+    [
+      "C08",
+      "**Replenishment.** reorder point = expected lead-time demand + approved safety stock; trigger compares declared inventory position; order quantity respects target/MOQ/pack size",
+      "12 units/day × 5 days + safety 20 → point **80**; position 75 triggers review; target 140 requires 65, rounded up to pack 10 → **70** proposed units"
+    ],
+    [
+      "C09",
+      "**Forecast accuracy.** WAPE = Σ absolute error / Σ actual, if denominator > 0; also report MAE, bias and segment/window",
+      "Actual [100,120], forecast [90,130] → WAPE **9.09%**, MAE **10**, bias Σ(forecast−actual) **0**; all-zero actuals make WAPE undefined"
+    ],
+    [
+      "C10",
+      "**Resource utilization.** occupied eligible capacity units / available eligible capacity units in the same period",
+      "420 booked resource-minutes / 600 available resource-minutes = **70%**; exclude closures and prevent overlapping capacity double-count"
+    ],
+    [
+      "C11",
+      "**On-time/in-full.** eligible deliveries meeting both approved original/accepted promise and quantity criteria / eligible deliveries",
+      "8 of 10 completed eligible deliveries meet both → **80%**; moving a promise date retrospectively cannot silently improve the figure"
+    ],
+    [
+      "C12",
+      "**Process durations.** end − start using a declared elapsed/business-time calendar; report median/p95 and exclusions",
+      "Friday 16:00 → Monday 10:00 under Mon–Fri 09:00–17:00 calendar without holidays = **2 business hours**, **66 elapsed hours**"
+    ],
+    [
+      "C13",
+      "**Service objective.** good eligible events / all eligible events; error-budget burn = observed bad-event ratio / allowed bad-event ratio",
+      "12 bad of 10,000 → **99.88%** success; target 99.9% allows 10 bad, budget **2 events exceeded**, burn **1.2×** for that window; do not mix request and time denominators"
+    ],
+    [
+      "C14",
+      "**Risk.** ordinal likelihood × impact may order work; quantitative expected loss = justified probability × justified loss, with a stated period",
+      "Ordinal 4×5 = **20 ranking points**, not euros or probability. Hypothetical annual probability 0.1 × loss EUR 10,000 = **EUR 1,000 annual expected loss** under those assumptions"
+    ],
+    [
+      "C15",
+      "**Recovery.** measured data-loss gap = incident/reference time − newest recoverable business checkpoint; recovery duration = verified restoration time − agreed start",
+      "Incident 15:00; newest fully reconciled checkpoint 12:00; verified service 18:00 → **3-hour data gap** and **3-hour recovery**; report unknown checkpoints honestly"
+    ],
+    [
+      "C16",
+      "**Care price floor.** direct monthly delivery cost / (1 − target gross-margin fraction), with comparable revenue/cost/tax definitions",
+      "Direct cost 130, margin target 55% → 130 / 0.45 = **288.888…**; minimum cent-rounded price **288.89**; a chosen public price is a separate decision"
+    ],
+    [
+      "C17",
+      "**Realized value/ROI.** (verified incremental contribution + realized comparable savings − program cost) / program cost; avoid overlapping benefits",
+      "Incremental contribution 400 + verified cash savings 100 − cost 200 → benefit net **300**, ROI **150%**. Unused staff capacity and hypothetical avoided incidents are reported separately"
+    ],
+    [
+      "C18",
+      "**Monitoring coverage.** fresh applicable observations / due applicable checks, with separate pass/fail/unknown counts",
+      "10 due, 7 pass, 1 fail, 2 missing → **80% observed coverage**, **7 pass / 1 fail / 2 unknown**; never display this as 80% business health"
+    ],
+    [
+      "C19",
+      "**SMS units and spend.** provider-compatible GSM septets or Unicode encoding units; provider-specific concatenation limits/fees; reserve before dispatch and reconcile actual charges",
+      "Typical profile: 160 plain GSM units → **1** segment; 161 → **2**; 160 carets use 320 septets → **3**; 70 non-BMP emoji use 140 UTF-16 units → **3** under the validated 67-unit concatenated profile [R12]"
+    ],
+    [
+      "C20",
+      "**Staffed response clock.** duration within agreed staffed intervals, with explicit holidays, daylight saving and contractual pause rules",
+      "Same business calendar as C12: alert Fri 16:00, acknowledgment Mon 10:00 → **2 staffed hours** and **66 elapsed hours**; continuous monitoring does not imply staffed weekend response"
+    ]
+  ]
+}

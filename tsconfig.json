@@ -53,6 +53,7 @@
     "tests/client-runtime",
     "engagement/adapters",
     "engagement/**/test",
-    "engagement/scripts"
+    "engagement/scripts",
+    "universal-engine"
   ]
 }

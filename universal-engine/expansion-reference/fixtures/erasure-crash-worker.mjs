@@ -1,0 +1,11 @@
+import {workerData} from 'node:worker_threads';
+import {ModuleWorkspace} from '../src/module-workspace.mjs';
+import {createEncryptedCodec} from '../src/storage-codec.mjs';
+import {ErasureLedger} from '../src/erasure-ledger.mjs';
+import {PrivacyService} from '../src/privacy-service.mjs';
+const codec=createEncryptedCodec({keyId:'test',keys:{test:Buffer.alloc(32,1)},fingerprintKey:Buffer.alloc(32,2)});
+const w=new ModuleWorkspace(workerData.path,{codec,clock:()=>workerData.now}),ledger=new ErasureLedger(w,workerData.ledgerPath);
+w.db.function('fixture_crash',()=>process.exit(23));
+w.db.exec('CREATE TEMP TRIGGER fixture_crash_before_delete BEFORE DELETE ON mw_records BEGIN SELECT fixture_crash(); END;');
+new PrivacyService(w,{ledger,requireDurable:true}).eraseSubject(workerData.request);
+throw new Error('fixture failed to terminate at the deletion boundary');

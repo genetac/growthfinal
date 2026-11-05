@@ -1,0 +1,37 @@
+{
+  "id": "cash-flow",
+  "record": "CashScenario",
+  "fields": {
+    "scenarioId": "id",
+    "currency": "currency",
+    "openingMinor": "signed-minor",
+    "asOf": "date",
+    "horizon": "date"
+  },
+  "events": [
+    "cash-scenario.revised",
+    "cash-floor.projected-breach"
+  ],
+  "checks": [
+    "input-freshness",
+    "duplicate-economic-event",
+    "currency"
+  ],
+  "invariants": [
+    "Dated flows have one economic event identity.",
+    "Missing sources make the scenario incomplete."
+  ],
+  "proof": [
+    "duplicate imports",
+    "stale balance",
+    "partial payment",
+    "mixed currency"
+  ],
+  "calculations": [
+    "C04",
+    "C05"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

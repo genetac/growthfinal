@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {harness} from '../../../fixtures/workflow-harness.mjs';
+import {createEncryptedCodec} from '../../../src/storage-codec.mjs';
+import {SecureRuntime,allOperatorGrants} from '../../../src/secure-runtime.mjs';
+const codec=()=>createEncryptedCodec({keyId:'test',keys:{test:Buffer.alloc(32,1)},fingerprintKey:Buffer.alloc(32,2)});
+test('record-scoped care views cannot enumerate another record or the full module',()=>{const h=harness('cash-flow',{codec:codec()});try{const runtime=new SecureRuntime({workspace:h.w}),m=runtime.targets.monitors;h.w.putRecord({...h.command(),moduleId:'cash-flow',record:{...h.w.getRecord(h.scope).record,scenarioId:'other'},expectedRevision:0});for(const recordId of ['sample','other'])m.configureMonitor({...h.command(),...h.scope,recordId,monitorId:recordId,enabled:true,rule:{kind:'cash_reserve',floorMinor:'100'},intervalMinutes:1,freshnessMinutes:60,dueAt:new Date(h.now()).toISOString(),expectedRevision:0});const grants=allOperatorGrants();grants.modules=['cash-flow'];grants.workflowActions={};grants.records={'cash-flow':['sample']};grants.installationAdmin=false;const token=runtime.access.issueToken({...h.scope,actor:'reader',grants,expiresAtMs:h.now()+60000}).token,call=input=>runtime.handle(token,{operation:'listMonitors',commandKey:null,input:{moduleId:'cash-flow',...input}});assert.equal(call({recordId:'sample'}).items.length,1);assert.throws(()=>call({}),/forbidden/);assert.throws(()=>call({recordId:'other'}),/forbidden/);}finally{h.w.close();}});

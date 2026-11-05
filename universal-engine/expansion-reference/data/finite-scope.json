@@ -1,0 +1,90 @@
+{
+  "cash-flow": {
+    "implemented": "Dated classified flows, economic-event deduplication, reserve preview, independent approval and actual closing variance.",
+    "excluded": "Live bank balances, full cash reconciliation, accounting journals, automatic transfers and source amendments."
+  },
+  "tax-workspace": {
+    "implemented": "Effective rule-version reference, assigned reviewer, document preparation, manual filing receipt and reconciliation review.",
+    "excluded": "Country tax calculation, tax advice, legal rule database, automatic returns, e-filing and payment."
+  },
+  "fx-exposure": {
+    "implemented": "Explicit rate direction/exponents, quote-age checks, exact scenario conversion and actual outcome variance.",
+    "excluded": "Live FX feeds, hedging models, trades, treasury accounting and execution reconciliation."
+  },
+  "spend-control": {
+    "implemented": "Exact remaining budget; reservations and increases; partial/final invoices; bounded credit notes; release, independent close and reviewed reopening. Previews and care share this ledger.",
+    "excluded": "Card feeds, automatic payments/refunds, opening-balance reconciliation, tax treatment and full purchasing/accounting."
+  },
+  "order-operations": {
+    "implemented": "Authoritative source reference, line quantities, partial fulfillment, reviewed completion/cancellation, authorized partial returns and replacement fulfillment with preserved gross history.",
+    "excluded": "Payment/refund execution, stock holds, commercial source amendments after execution, automatic returns/commerce synchronization and distributed compensation."
+  },
+  "delivery-quality": {
+    "implemented": "Assignment, independently verified checkpoints, reviewed completion and explicit rework with preserved earlier inspections and a fresh evidence cycle.",
+    "excluded": "Dispatch capacity, route planning, mobile proof collection and full field service."
+  },
+  "process-insights": {
+    "implemented": "Configured ordered stages, duplicate/out-of-order rejection and complete-case elapsed duration.",
+    "excluded": "Missing-event reconstruction, arbitrary process mining, causal claims, aggregate bottleneck analysis and business-calendar SLA calculation."
+  },
+  "supplier-management": {
+    "implemented": "Comparable-unit/quote-expiry checks, exact proposed total, approval, manual purchase receipt and deduplicated partial receipts.",
+    "excluded": "Supplier bank/identity verification, actual purchase sending, price amendments, credits, returns and authoritative stock updates."
+  },
+  "logistics": {
+    "implemented": "Manual carrier reference, dispatch, exception/resume, bounded delivery quantities, on-time/in-full observation and reviewed closure.",
+    "excluded": "Carrier transport/webhooks, real booking/labels, returns, shipping charge reconciliation and automatic inventory updates."
+  },
+  "demand-planning": {
+    "implemented": "Rolling-origin holdout comparison of naive, moving-average and seasonal baselines; explicit selected forecast and outcome accuracy.",
+    "excluded": "Automatic stockout/promotion correction, probabilistic demand models, automatic orders and proof that sales equal demand."
+  },
+  "recruiting": {
+    "implemented": "Opaque candidate references, manual stage sequence, reviewed offers/hires, position capacity, rejection and retention-review date.",
+    "excluded": "Resume ingestion, interview scheduling, applicant identity service, automated ranking, employment decisions and automatic retention deletion."
+  },
+  "staff-feedback": {
+    "implemented": "Aggregate-only configured questions, 1\u20135 score bounds, minimum group size of five, suppressed small groups and reviewed closure.",
+    "excluded": "Individual-response collection, identity anonymity guarantees, differential privacy, fine-grained cohort slicing and employee scoring."
+  },
+  "goals-feedback": {
+    "implemented": "Named units/milestones, ordered unique observations, independently reviewed target revisions, achievement checks and reviewed completion.",
+    "excluded": "Private employee feedback, performance ranking, source adapters and ongoing HR review cycles."
+  },
+  "security-events": {
+    "implemented": "Manual incident triage, independent false-positive disposition, containment approval, recorded execution and sequence-bound fresh recovery proof.",
+    "excluded": "SIEM/EDR feeds, guaranteed detection, automated containment, forensic tooling and incident certification."
+  },
+  "compliance-workspace": {
+    "implemented": "Rule/applicability reference, required evidence classes, reviewer acceptance, expiry and revocation.",
+    "excluded": "Automatic legal applicability, complete obligation catalog, regulator execution, certification and continuous live control collection."
+  },
+  "contract-lifecycle": {
+    "implemented": "Immutable source facts, required signatory receipts, effective-date activation, renewal reference and expiry.",
+    "excluded": "Cryptographic signature verification, legal enforceability determination, contract amendments, automatic notice sending and full clause analysis."
+  },
+  "dispute-casework": {
+    "implemented": "Evidence packet, independent review, explicit UTC deadline, manual submission receipt and consistent recorded recovery outcome.",
+    "excluded": "Provider filing APIs, uncertain-send reconciliation, scheme deadline discovery, legal case strategy and payment settlement."
+  },
+  "policy-register": {
+    "implemented": "Version-bound reviewed publication, authenticated self-acknowledgment, scope coverage and retirement.",
+    "excluded": "Actual staff notification delivery, identity provisioning, proof of staff behavior and policy-content legal approval."
+  },
+  "sustainability-records": {
+    "implemented": "Explicit boundary, factor/source/version/validity/unit checks, exact rational output and reviewed approval.",
+    "excluded": "Carbon certification, current licensed factor sourcing, negative correction workflows, full emissions boundaries and external reporting."
+  },
+  "risk-register": {
+    "implemented": "Ordinal initial/residual scores, mitigation proof, fresh control review, appetite limits and time-bounded acceptance or escalation.",
+    "excluded": "Quantified enterprise risk models, actuarial assurance, automatic expected-loss estimates and proof that controls reduce actual loss."
+  },
+  "continuity": {
+    "implemented": "Named dependencies, documented plan, scheduled drill, preserved failed exercises, explicit retesting and RTO/RPO pass requirements.",
+    "excluded": "Full dependency graph validation, actual failover, staff/supplier recovery execution and complete business continuity certification."
+  },
+  "trade-watch": {
+    "implemented": "Public HTTPS source reference, date/jurisdiction checks, freshness, assigned applicability review and expiry.",
+    "excluded": "Actual source collection, sanctions screening/determinations, identity matching, legal interpretation and trade execution."
+  }
+}

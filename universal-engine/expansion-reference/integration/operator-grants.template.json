@@ -1,0 +1,247 @@
+{
+  "operations": [
+    "listRecordHistory",
+    "proposeAmendment",
+    "approveAmendment",
+    "rejectAmendment",
+    "getAmendment",
+    "listAmendments",
+    "configureModule",
+    "listModules",
+    "importCsv",
+    "putRecord",
+    "archiveRecord",
+    "getRecord",
+    "listRecords",
+    "configureConnection",
+    "getConnection",
+    "linkRecords",
+    "getLinked",
+    "unlinkRecords",
+    "listLinks",
+    "saveCashFlow",
+    "voidCashFlow",
+    "listCashFlows",
+    "preview",
+    "listEvents",
+    "createWorkflow",
+    "actWorkflow",
+    "getWorkflow",
+    "listWorkflowEvents",
+    "addEvidence",
+    "verifyEvidence",
+    "revokeEvidence",
+    "getEvidence",
+    "listEvidence",
+    "registerSubject",
+    "setRetentionHold",
+    "exportSubject",
+    "exportRecord",
+    "eraseSubject",
+    "listMonitors",
+    "configureMonitor",
+    "getMonitor",
+    "requestFindingVerification",
+    "verifyFinding",
+    "listMonitorEvents"
+  ],
+  "modules": [
+    "cash-flow",
+    "tax-workspace",
+    "fx-exposure",
+    "spend-control",
+    "order-operations",
+    "delivery-quality",
+    "process-insights",
+    "supplier-management",
+    "logistics",
+    "demand-planning",
+    "recruiting",
+    "staff-feedback",
+    "goals-feedback",
+    "security-events",
+    "compliance-workspace",
+    "contract-lifecycle",
+    "dispute-casework",
+    "policy-register",
+    "sustainability-records",
+    "risk-register",
+    "continuity",
+    "trade-watch"
+  ],
+  "records": "all",
+  "installationAdmin": true,
+  "workflowActions": {
+    "cash-flow": [
+      "review",
+      "approve",
+      "close",
+      "replace-evidence"
+    ],
+    "tax-workspace": [
+      "prepare",
+      "review",
+      "record-filing",
+      "reconcile",
+      "replace-evidence"
+    ],
+    "fx-exposure": [
+      "review",
+      "approve-plan",
+      "record-outcome",
+      "replace-evidence"
+    ],
+    "spend-control": [
+      "reserve",
+      "release",
+      "record-expense",
+      "submit-close",
+      "approve-close",
+      "invoice-part",
+      "increase-reservation",
+      "record-credit",
+      "reopen",
+      "replace-evidence"
+    ],
+    "order-operations": [
+      "accept",
+      "fulfill",
+      "complete",
+      "cancel",
+      "request-return",
+      "approve-return",
+      "deny-return",
+      "record-return",
+      "replace-evidence"
+    ],
+    "delivery-quality": [
+      "assign",
+      "start",
+      "verify-checkpoint",
+      "finish",
+      "accept",
+      "reopen",
+      "replace-evidence"
+    ],
+    "process-insights": [
+      "record-stage",
+      "replace-evidence"
+    ],
+    "supplier-management": [
+      "review-offer",
+      "approve-proposal",
+      "record-purchase",
+      "record-receipt",
+      "close",
+      "replace-evidence"
+    ],
+    "logistics": [
+      "book",
+      "dispatch",
+      "exception",
+      "resume",
+      "deliver",
+      "close",
+      "replace-evidence"
+    ],
+    "demand-planning": [
+      "backtest",
+      "review-forecast",
+      "approve",
+      "close",
+      "replace-evidence"
+    ],
+    "recruiting": [
+      "advance",
+      "offer",
+      "hire",
+      "reject",
+      "close",
+      "replace-evidence"
+    ],
+    "staff-feedback": [
+      "open",
+      "record-aggregate",
+      "review",
+      "close",
+      "replace-evidence"
+    ],
+    "goals-feedback": [
+      "start",
+      "record-progress",
+      "request-review",
+      "approve",
+      "revise-target",
+      "replace-evidence"
+    ],
+    "security-events": [
+      "triage",
+      "propose-containment",
+      "approve-containment",
+      "record-containment",
+      "request-recovery",
+      "verify-recovery",
+      "dismiss",
+      "replace-evidence"
+    ],
+    "compliance-workspace": [
+      "submit-evidence",
+      "review",
+      "accept",
+      "expire",
+      "revoke",
+      "replace-evidence"
+    ],
+    "contract-lifecycle": [
+      "prepare",
+      "record-signature",
+      "review-execution",
+      "record-renewal",
+      "expire",
+      "replace-evidence"
+    ],
+    "dispute-casework": [
+      "compile",
+      "review",
+      "record-submission",
+      "record-decision",
+      "replace-evidence"
+    ],
+    "policy-register": [
+      "review",
+      "publish",
+      "acknowledge",
+      "retire",
+      "replace-evidence"
+    ],
+    "sustainability-records": [
+      "calculate",
+      "review",
+      "approve",
+      "replace-evidence"
+    ],
+    "risk-register": [
+      "assess",
+      "plan-mitigation",
+      "verify-controls",
+      "accept",
+      "escalate",
+      "replace-evidence"
+    ],
+    "continuity": [
+      "document",
+      "schedule-drill",
+      "record-drill",
+      "approve",
+      "plan-retest",
+      "replace-evidence"
+    ],
+    "trade-watch": [
+      "verify-source",
+      "assess-applicability",
+      "accept-watch",
+      "expire",
+      "replace-evidence"
+    ]
+  }
+}

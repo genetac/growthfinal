@@ -1,0 +1,11 @@
+{
+  "source": "Growthfinal-Universal-Engine-Implementation-v0.1-review.zip",
+  "sourceSha256": "bcc68f7a8eec613e4ef83cc76d6cb0f213afaed0e6d8edc28f67a316203cc02a",
+  "importedOn": "2026-11-05",
+  "files": 502,
+  "excluded": {
+    "plans/ORIGINAL-EXPANSION.zip": "b741579104e8169ed455c27480e09a89cde76d197ddf5db7ed544bb1c4a382f9",
+    ".github": "package CI workflow not imported; the repository CI covers this component through its stage pair",
+    "README.md (package root)": "8396568d16caeae4d1eea76398393d9a6ceb3f85ab9193b43819db458add6310"
+  }
+}

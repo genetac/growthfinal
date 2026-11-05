@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync,unlinkSync,readFileSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {harness} from '../../../fixtures/workflow-harness.mjs';
+import {createEncryptedCodec} from '../../../src/storage-codec.mjs';
+import {ErasureLedger} from '../../../src/erasure-ledger.mjs';
+import {PrivacyService} from '../../../src/privacy-service.mjs';
+import {SecureRuntime} from '../../../src/secure-runtime.mjs';
+const codec=()=>createEncryptedCodec({keyId:'test',keys:{test:Buffer.alloc(32,1)},fingerprintKey:Buffer.alloc(32,2)});
+test('missing registered ledgers, foreign ledgers and chain damage cannot be silently replaced or ignored',()=>{const dir=mkdtempSync(join(tmpdir(),'gf-erasure-boundary-')),h=harness('cash-flow',{codec:codec()}),other=harness('cash-flow',{codec:codec()}),path=join(dir,'journal.sqlite');let ledger;try{ledger=new ErasureLedger(h.w,path);assert.throws(()=>new ErasureLedger(other.w,path),/identity/);const p=new PrivacyService(h.w,{ledger});p.registerSubject({...h.command(),...h.scope,subjectRef:'p1'});p.eraseSubject({...h.command(),...h.scope,subjectRef:'p1',requestRef:'r1',expectedRecords:p.exportSubject({...h.scope,subjectRef:'p1'}).items});ledger.db.prepare('UPDATE ej_entries SET previous_hash=? WHERE seq=1').run('damaged');assert.throws(()=>ledger.exportJournal(),/chain integrity/);ledger.close();ledger=null;unlinkSync(path);assert.throws(()=>new ErasureLedger(h.w,path),/missing/);}finally{ledger?.close();h.w.close();other.w.close();rmSync(dir,{recursive:true,force:true});}});
+test('authenticated erasure is unavailable without a durable ledger and holds prevent any intent from being written',()=>{const dir=mkdtempSync(join(tmpdir(),'gf-erasure-hold-')),h=harness('cash-flow',{codec:codec()});let ledger;try{const runtime=new SecureRuntime({workspace:h.w});assert.equal(runtime.targets.privacy.requireDurable,true);assert.throws(()=>runtime.targets.privacy.eraseSubject({}),/durable/);ledger=new ErasureLedger(h.w,join(dir,'journal.sqlite'));const p=new PrivacyService(h.w,{ledger});p.registerSubject({...h.command(),...h.scope,subjectRef:'p1'});p.setRetentionHold({...h.command(),...h.scope,until:'2026-12-01T00:00:00Z',reasonRef:'lawful-review',expectedRevision:0});assert.throws(()=>p.eraseSubject({...h.command(),...h.scope,subjectRef:'p1',requestRef:'r1',expectedRecords:p.exportSubject({...h.scope,subjectRef:'p1'}).items}),/retention hold/);assert.equal(ledger.head().sequence,0);}finally{ledger?.close();h.w.close();rmSync(dir,{recursive:true,force:true});}});

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Growthfinal engine review workspace</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">GROWTHFINAL · UNIVERSAL ENGINE</p>
+      <h1>Business workspace</h1>
+      <p>
+        A private operator console for the separate engine. Independent review
+        and real host acceptance are pending.
+      </p>
+    </header>
+    <main>
+      <section aria-labelledby="access">
+        <h2 id="access">Connect your private workspace</h2>
+        <form id="access-form">
+          <label
+            >Access token<input
+              id="token"
+              type="password"
+              autocomplete="off"
+              required /></label
+          ><label
+            >Business identifier<input
+              id="business"
+              value="biz"
+              required
+              pattern="[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}" /></label
+          ><button>Open workspace</button>
+        </form>
+        <p id="status" role="status" aria-live="polite">
+          Start with the operator init command to generate a private token.
+        </p>
+      </section>
+      <section>
+        <h2>Confirm business identity</h2>
+        <form id="business-form">
+          <label>Business name<input id="business-name" required /></label
+          ><label>Location<input id="location" required /></label
+          ><label
+            >Identity evidence or source<input
+              id="identity-source"
+              required /></label
+          ><label class="check"
+            ><input id="confirmed" type="checkbox" required />I have confirmed
+            the exact business and location.</label
+          ><button>Record identity</button>
+        </form>
+      </section>
+      <section>
+        <h2>Business and module map</h2>
+        <p>
+          Choose relevant scopes. Saving a selection records a proposal; each
+          module still needs implementation and host acceptance.
+        </p>
+        <div id="business-node" class="business-node">Select a business</div>
+        <label
+          >Find a module<input
+            id="filter"
+            type="search"
+            placeholder="CRM, cash-flow, reservations…"
+        /></label>
+        <div
+          id="module-grid"
+          class="module-grid"
+          aria-label="Selectable business scopes"
+        ></div>
+        <button id="save-selection" type="button">
+          Save proposed selection
+        </button>
+        <p id="selection-status"></p>
+      </section>
+      <section>
+        <h2>Records and evidence</h2>
+        <form id="records-form">
+          <label
+            >Record type<select id="record-type">
+              <option>business</option>
+              <option>contact</option>
+              <option>website</option>
+              <option>intake</option>
+              <option>evidence</option>
+              <option>proposal</option>
+              <option>workflow-run</option>
+              <option>finding</option>
+              <option>check</option>
+              <option>document</option>
+              <option>connection</option>
+              <option>resource</option>
+              <option>usage</option>
+            </select></label
+          ><button>Load records</button>
+        </form>
+        <pre id="records" tabindex="0">No records loaded.</pre>
+      </section>
+      <section>
+        <h2>Audit history</h2>
+        <button id="audit" type="button">Load actual business events</button>
+        <pre id="audit-output" tabindex="0">No events loaded.</pre>
+      </section>
+      <details>
+        <summary>Reviewer command console</summary>
+        <p>
+          Commands run through the same permissions, validation and retry
+          controls as the API. Use synthetic data for review.
+        </p>
+        <form id="command-form">
+          <label
+            >Operation<input
+              id="operation"
+              value="data.create"
+              required /></label
+          ><label>Command key<input id="command-key" required /></label
+          ><label
+            >Input JSON<textarea id="command-input" rows="9">
+{"type":"contact","id":"synthetic-contact","data":{"name":"Synthetic contact","purpose":"service"}}</textarea></label
+          ><button>Submit command</button>
+        </form>
+        <pre id="command-output" tabindex="0"></pre>
+      </details>
+    </main>
+    <footer>
+      Local review candidate · verified facts, manual inputs, estimates and
+      unknowns must remain distinguishable.
+    </footer>
+  </body>
+</html>

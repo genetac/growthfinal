@@ -1,0 +1,429 @@
+{
+  "engines": [
+    {
+      "id": "E01",
+      "title": "Payments",
+      "treatment": "Extend",
+      "mapping": "`payments`, `payment-security`: reconciliation, refunds, dunning and explicit gateway adapters",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E02",
+      "title": "Invoicing and billing",
+      "treatment": "Extend",
+      "mapping": "`invoicing`: recurring schedules/credit notes; optional payments/accounting; memberships not required",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E03",
+      "title": "Accounting sync",
+      "treatment": "Extend",
+      "mapping": "`accounting`, `data-sync`: accountant-approved mappings and connector operations",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E04",
+      "title": "Cash-flow forecaster",
+      "treatment": "New",
+      "mapping": "`cash-flow`; manual/import inputs valid",
+      "finiteKitCandidates": [
+        "cash-flow"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E05",
+      "title": "Tax/compliance assistant",
+      "treatment": "New",
+      "mapping": "`tax-workspace`; effective-dated country/activity rule packs",
+      "finiteKitCandidates": [
+        "tax-workspace"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E06",
+      "title": "FX and treasury",
+      "treatment": "New",
+      "mapping": "`fx-exposure`; analysis and alerts first",
+      "finiteKitCandidates": [
+        "fx-exposure"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E07",
+      "title": "Cost control",
+      "treatment": "New",
+      "mapping": "`spend-control`; optional expenses/invoice inputs",
+      "finiteKitCandidates": [
+        "spend-control"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E08",
+      "title": "Orders",
+      "treatment": "New orchestration layer",
+      "mapping": "`order-operations`; preserve originating `ecommerce`/`pickup-delivery`/external order authority",
+      "finiteKitCandidates": [
+        "order-operations"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E09",
+      "title": "Inventory",
+      "treatment": "Extend",
+      "mapping": "`inventory`; optional catalog, purchase and channel connections",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E10",
+      "title": "Fulfillment/service delivery",
+      "treatment": "New",
+      "mapping": "`delivery-quality`; optional field-service/order connections",
+      "finiteKitCandidates": [
+        "delivery-quality"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E11",
+      "title": "Legacy bridge",
+      "treatment": "Extend",
+      "mapping": "`migration`, `data-sync`; per-source file/API adapters",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E12",
+      "title": "Process mining/workflow builder",
+      "treatment": "New analysis + existing execution",
+      "mapping": "`process-insights`; execution remains `workflow-automation`",
+      "finiteKitCandidates": [
+        "process-insights"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E13",
+      "title": "Internal communications",
+      "treatment": "Extend",
+      "mapping": "`human-handoff`, `workflow-automation`; optional approved communication adapters",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E14",
+      "title": "Supplier management",
+      "treatment": "New",
+      "mapping": "`supplier-management`",
+      "finiteKitCandidates": [
+        "supplier-management"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E15",
+      "title": "Logistics orchestration",
+      "treatment": "New",
+      "mapping": "`logistics`",
+      "finiteKitCandidates": [
+        "logistics"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E16",
+      "title": "Demand forecasting",
+      "treatment": "New",
+      "mapping": "`demand-planning`",
+      "finiteKitCandidates": [
+        "demand-planning"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E17",
+      "title": "Competitive intelligence",
+      "treatment": "Extend",
+      "mapping": "`public-research`, `keyword-research`, `analytics`; price/offer-watch mode",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E18",
+      "title": "CRM and retention",
+      "treatment": "Extend",
+      "mapping": "`crm`, `customer-retention`, optional `loyalty`/channels",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E19",
+      "title": "SEO/GEO scanner",
+      "treatment": "Extend",
+      "mapping": "`public-research`, `local-seo`, `keyword-research`, `analytics`",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E20",
+      "title": "Researched articles",
+      "treatment": "Extend",
+      "mapping": "`content-program`, optional approved publishing adapter",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E21",
+      "title": "Recruiting",
+      "treatment": "New",
+      "mapping": "`recruiting`; workflow/manual assessment first",
+      "finiteKitCandidates": [
+        "recruiting"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E22",
+      "title": "Onboarding and training",
+      "treatment": "Extend",
+      "mapping": "`staff-onboarding`, `training`, `access-security`",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E23",
+      "title": "Workforce scheduling",
+      "treatment": "Extend",
+      "mapping": "`staff-planning`; optional demand/payroll connections",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E24",
+      "title": "Staff engagement/retention",
+      "treatment": "New",
+      "mapping": "`staff-feedback`; aggregate feedback, not hidden employee scoring",
+      "finiteKitCandidates": [
+        "staff-feedback"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E25",
+      "title": "Performance and culture",
+      "treatment": "New",
+      "mapping": "`goals-feedback`; explicit goals and feedback permissions",
+      "finiteKitCandidates": [
+        "goals-feedback"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E26",
+      "title": "Security baseline",
+      "treatment": "Extend",
+      "mapping": "`access-security`, `hosting`; minimum platform safeguards remain mandatory",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E27",
+      "title": "Threat monitoring",
+      "treatment": "New",
+      "mapping": "`security-events`; ingest selected monitoring/security sources",
+      "finiteKitCandidates": [
+        "security-events"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E28",
+      "title": "Backup and disaster recovery",
+      "treatment": "Extend",
+      "mapping": "`backups`, `hosting`, `monitoring`; whole-installation recovery",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E29",
+      "title": "Uptime and performance",
+      "treatment": "Extend",
+      "mapping": "`monitoring`, `hosting`; critical journey checks and explicit failover modes",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E30",
+      "title": "Migration toolkit",
+      "treatment": "Extend",
+      "mapping": "`migration`, `data-sync`; dry run, cutover and reconciliation",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E31",
+      "title": "Compliance workspace",
+      "treatment": "New orchestration layer",
+      "mapping": "`compliance-workspace`; execution remains in consent/security/retention domains",
+      "finiteKitCandidates": [
+        "compliance-workspace"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E32",
+      "title": "Contract management",
+      "treatment": "New",
+      "mapping": "`contract-lifecycle`; `esign` is optional",
+      "finiteKitCandidates": [
+        "contract-lifecycle"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E33",
+      "title": "Disputes and chargebacks",
+      "treatment": "New",
+      "mapping": "`dispute-casework`; optional payment-provider adapter",
+      "finiteKitCandidates": [
+        "dispute-casework"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E34",
+      "title": "Policy and ESG",
+      "treatment": "Two independent new scopes",
+      "mapping": "`policy-register`, `sustainability-records`; no forced ESG purchase for policy management",
+      "finiteKitCandidates": [
+        "policy-register",
+        "sustainability-records"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E35",
+      "title": "Risk register",
+      "treatment": "New",
+      "mapping": "`risk-register`",
+      "finiteKitCandidates": [
+        "risk-register"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E36",
+      "title": "Reputation",
+      "treatment": "Extend",
+      "mapping": "`reputation`; optional approved review-source/channel adapters",
+      "finiteKitCandidates": [],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E37",
+      "title": "Business continuity",
+      "treatment": "New",
+      "mapping": "`continuity`; complements technical backup recovery",
+      "finiteKitCandidates": [
+        "continuity"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    },
+    {
+      "id": "E38",
+      "title": "Geopolitical/news watch",
+      "treatment": "New",
+      "mapping": "`trade-watch`; sourced watchlists and human impact review",
+      "finiteKitCandidates": [
+        "trade-watch"
+      ],
+      "fullBusinessCapabilityComplete": false,
+      "currentHostAccepted": false,
+      "newCoreScope": "shared foundations and explicit integration ports; no automatic implementation of this business domain"
+    }
+  ],
+  "count": 38,
+  "note": "The complete per-engine plans remain in the supplied Markdown and original kit; absence of a finite kit candidate means no new standalone domain backend is claimed."
+}
