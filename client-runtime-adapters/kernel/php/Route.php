@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Alma\Growth;
 
 require_once __DIR__.'/Kernel.php';require_once __DIR__.'/Queue.php';require_once __DIR__.'/Api.php';
-foreach(['Budget','Time','Signatures'] as $k)if(is_file(__DIR__."/$k.php"))require_once __DIR__."/$k.php";
+foreach(['Budget','Time','Signatures','Workflow'] as $k)if(is_file(__DIR__."/$k.php"))require_once __DIR__."/$k.php";
 
 /** Production routes: /api/admin/<id> and /api/<id> for every installed pack (almachaab-app/growth-modules/<id>/). */
 final class Route {

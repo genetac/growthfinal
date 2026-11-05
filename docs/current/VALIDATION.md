@@ -18,6 +18,22 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Kernel evidence workflows and the cash-flow pack — 5 November 2026
+
+- **Kernel service:** `kernel/node/workflow.ts` and `kernel/php/Workflow.php`.
+- **New pack `cash-flow`** (Node and PHP), 39 packs in total.
+- **New pair `cash-flow`** (6 tests):
+  - the C04 projection port against the expansion kit's own function on five vectors;
+  - a full scenario life, request by request alike on Node and PHP, with append-only history checked by SQL;
+  - refusals and guards alike on both runtimes;
+  - an operations backup, restore drill and restored copy;
+  - a generated PHP client served by `php -S`, whose `growth-schedule.php` runs the care check;
+  - generated Node and PHP kit contents.
+- **Reran and passing:** universal-engine-component boundaries, module-pack-framework, php-module-kit, pack-schedule, php-kernel-helpers, queue-packs-php (53 tests with cash-flow); `tsc --noEmit`.
+- **Browser check** in a generated PHP client, owner signed in. Creating a scenario and adding a flow work through the console forms. The projected end of 2500.00 EUR shows as below the 3000.00 EUR reserve. Running the care check opens the `cash_reserve` finding with its amounts. The independent steps need a second staff account; the parity tests cover them, not the browser check.
+- **Console fix (all packs):** a view with an empty required parameter now asks for it instead of sending the query (the cash-flow views showed "The scenario is invalid." on load).
+- **Not run:** a served Node kit, PHP 8.1 or Linux, a real host.
+
 ## Universal Engine component imported and isolated — 5 November 2026
 
 - The review package `Growthfinal-Universal-Engine-Implementation-v0.1-review.zip` is in `universal-engine/` (operator-side infrastructure, its own `package.json`, excluded from the root typecheck). Install its pinned dependencies before its pair: `npm --prefix universal-engine ci --ignore-scripts`.

@@ -6,7 +6,7 @@
 declare(strict_types=1);
 namespace Alma\Growth;
 $root=dirname(__DIR__,2);
-foreach(['Kernel','Queue','Api','Budget','Time','Signatures'] as $k)require_once $root."/client-runtime-adapters/kernel/php/$k.php";
+foreach(['Kernel','Queue','Api','Budget','Time','Signatures','Workflow'] as $k)require_once $root."/client-runtime-adapters/kernel/php/$k.php";
 $in=json_decode((string)stream_get_contents(STDIN),false,512,JSON_THROW_ON_ERROR);
 $module=$in->module;
 require_once $root.'/client-runtime-adapters/standalone/php/'.ucfirst($module).'.php';

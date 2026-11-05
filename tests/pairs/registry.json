@@ -179,6 +179,22 @@
         }
       ],
       "receipt": "tests/completed/universal-engine-component-20261105034735373.json"
+    },
+    {
+      "id": "cash-flow",
+      "purpose": "Representative expansion capability on the kernel evidence-workflow service (Node workflow.ts, PHP Workflow.php): the C04 projection port matches the expansion kit's calculation; one scenario runs draft to closed request by request alike on Node and PHP (inputs with economic-event de-duplication, incomplete projection, evidence verified by another person, independent approval, scheduled care findings opened and closed only by a passing check, close with a receipt, owner export, erasure, append-only history); refusals and guards match; an operations backup, drill and restore carry it; a generated PHP client serves it and its cron script runs the care check",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/cash-flow/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/cash-flow/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/cash-flow-20261105041253871.json"
     }
   ]
 }

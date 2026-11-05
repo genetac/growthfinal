@@ -11,13 +11,38 @@ Living record of the 22 expansion capabilities from the Universal Engine review 
 - **Each capability pack** supplies its record model, its calculations (ported to both languages, checked against the package's calculation vectors) and its action rules.
 - **The Universal Engine** (PostgreSQL/R2 operator infrastructure) stays an isolated component for Growthfinal's hosted service. Client kits never contain it; a packaging check proves this.
 
+## Who owns what across the two sides
+
+| Concern | Client installation (Growthfinal kernel) | Universal Engine (operator side) |
+|---|---|---|
+| Business records of a capability | Authoritative: the pack's tables in the client's module database | None. It does not keep a second copy. |
+| Identity and sign-in | The kit's own staff accounts and sessions; actors are recorded by name | Its own operator staff accounts only; never client staff or customers |
+| Permissions | The pack's permission, owner gating and the workflow's independent-actor rule | Operator roles for the hosted service |
+| Secrets | The client server environment; never stored in the database | Its own key files and environment; never copied into kits |
+| Scheduled jobs | `growth-schedule` (Node) and `growth-schedule.php` (PHP) run the pack's declared commands | Its own job runner for hosted features |
+| Audit history | Append-only workflow and finding history in the client database | Its own event log for operator actions |
+| Backups and restore | The operations pack (`VACUUM INTO`, hash manifest, restore drill) | Its own encrypted backups of operator data |
+| Export and erasure | The pack's owner export and erasure; erasure keeps amounts, states and hashes and clears text | Applies only to operator data it holds |
+
+No hosted engine feature is connected to a client pack yet. When one is, it must use an authenticated, business-scoped interface. It must have explicit unavailable and failure behaviour, and the client pack stays the record of truth.
+
+## Verified pattern (from cash-flow), to repeat for each capability
+
+1. **Pack.** `module.json`, store and API on Node, a PHP twin, the kit's workflow contract and its record model. Ported calculations are checked against the kit's own functions.
+2. **Selection.** Module ID selectable in kits. The solution mapping is a partial slice unless the pack covers the whole service.
+3. **Permissions.** The pack's permission. Owner-only for export and erasure. Evidence is verified by another person, and approval steps need another person.
+4. **Workflow.** Real work through the kernel service, with every refusal identical on both runtimes (`tests/helpers/php-parity.mjs`).
+5. **Jobs.** A scheduled `care-check`, run by the kit's cron script in a generated client.
+6. **Care.** Findings open on a failing result and close only on a later passing result. Unknown results change nothing.
+7. **Export, erasure, recovery.** Owner export; erasure; an operations backup, drill and restore of the module database.
+
 ## Classification against current Growthfinal modules (5 November 2026)
 
 Legend: **new**: no current module covers it; it becomes its own pack. **consolidate**: an existing module is the authority, and the capability extends it instead of duplicating records. All 22 are **reusable with changes**: the contracts and calculations port; the storage, identity and erasure parts are replaced by the kernel's.
 
 | Capability | Classification | Growthfinal home / authority | Related existing modules | Native status |
 |---|---|---|---|---|
-| cash-flow | new | own pack | invoicing, accounting, payment-requests | **in progress (representative module)** |
+| cash-flow | new | own pack (partial slice of the accounting solution) | invoicing, accounting, payment-requests | **native pack on Node and PHP, local verification passed; provisional** (pair `cash-flow`) |
 | tax-workspace | new | own pack | accounting, invoicing | not started |
 | fx-exposure | new | own pack | cash-flow, accounting | not started |
 | spend-control | new, linked | own pack (budgets) | expenses (claims), accounting | not started |
@@ -60,4 +85,6 @@ Repairs (5 November 2026): directory sync skipped on Windows only (`src/assets.m
 
 | Date | Capability / component | Change | Evidence | Remaining |
 |---|---|---|---|---|
+| 2026-11-05 | kernel evidence-workflow service | `kernel/node/workflow.ts`, `kernel/php/Workflow.php`; workflow contract carried in `contract.json`; generator and harnesses load it. | pair `cash-flow` | Second capability on the service; review of the service by an independent reviewer |
+| 2026-11-05 | cash-flow | Native pack: scenarios, flows, C04 projection, review, approve and close with evidence, care checks (reserve floor, review date, overdue close, evidence validity), export, erasure. | pair `cash-flow` (Node/PHP parity, C04 vectors against the kit, backup/drill/restore, generated PHP client with cron) | Browser check done for create, flow, projection and care finding (PHP client); independent steps in a browser with two staff accounts; Node kit served end to end; independent review; client acceptance. Bank or accounting connections stay unavailable. |
 | 2026-11-05 | universal-engine component | Imported as an isolated top-level component; Windows defects repaired; excluded from the root typecheck. | `IMPORT-RECORD.json`; pair `universal-engine-component` (receipt `tests/completed/universal-engine-component-20261105034735373.json`) | PostgreSQL/R2, Linux and hosted runs; authenticated tenant-scoped interface to client sites |

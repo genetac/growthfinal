@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "cash-flow",
+  "status": "completed",
+  "completedAt": "2026-11-05T04:12:53.871Z",
+  "sourceBaseCommit": "8247991bcae5ce2446ae47d2d2ee3c166688e697",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/cash-flow/behavior.test.mjs tests/pairs/cash-flow/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "3a61c3906b67537c6c9a811831a6cdac83c8456b681f8154acfbb428cdba84a1",
+  "testFiles": [
+    {
+      "path": "tests/pairs/cash-flow/behavior.test.mjs",
+      "sha256": "22bb8438e0d4cc926df97bc5bdc177ea4afa491c0ca67d3e26a8f37f3bc78c2e"
+    },
+    {
+      "path": "tests/pairs/cash-flow/boundaries.test.mjs",
+      "sha256": "9ee76419786a8d2ea647eca9a86a172bb951cbdb3385d02c04efe703c1a9320f"
+    }
+  ]
+}

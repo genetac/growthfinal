@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Alma\Growth;
 $root=dirname(__DIR__,2);
 require $root.'/client-runtime-adapters/kernel/php/Kernel.php';require $root.'/client-runtime-adapters/kernel/php/Queue.php';require $root.'/client-runtime-adapters/kernel/php/Api.php';
-foreach(['Budget','Time','Signatures'] as $k)if(is_file($root."/client-runtime-adapters/kernel/php/$k.php"))require_once $root."/client-runtime-adapters/kernel/php/$k.php";
+foreach(['Budget','Time','Signatures','Workflow'] as $k)if(is_file($root."/client-runtime-adapters/kernel/php/$k.php"))require_once $root."/client-runtime-adapters/kernel/php/$k.php";
 $enc=JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_PRESERVE_ZERO_FRACTION;
 $in=json_decode((string)stream_get_contents(STDIN),false,512,JSON_THROW_ON_ERROR);
 $arr=fn(mixed $v)=>json_decode(json_encode($v),true);

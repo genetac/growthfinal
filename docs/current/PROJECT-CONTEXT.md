@@ -39,6 +39,13 @@ Audit fixes of 4 November (pair `audit-p0-fixes`, both runtimes): complete messa
 
 What remains is listed in the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md).
 
+## Expansion capabilities and the Universal Engine (5 November 2026, branch `feature/universal-engine-expansion`)
+
+- The Universal Engine review package is imported as the isolated operator-side component `universal-engine/` (own package, excluded from the root typecheck, never in client kits; pair `universal-engine-component`). Its Windows defects are repaired.
+- The kernel now has an **evidence-workflow service** (`kernel/node/workflow.ts`, `kernel/php/Workflow.php`). It runs a pack's language-neutral workflow contract and handles evidence verified by another person, validity windows, revocation, the independent-actor rule, append-only history, and care findings that only a passing check closes. `contract.json` carries the workflow contract to PHP.
+- **cash-flow** is the first of the 22 capabilities rebuilt as a native pack (39 packs now), end to end on Node and PHP (pair `cash-flow`). It is provisional and mapped as a partial slice of the accounting solution.
+- The other 21 capabilities are not started. Status, ownership and evidence per capability: [expansion record](EXPANSION-CAPABILITY-RECORD.md).
+
 ## Layer-by-layer module review (3 November 2026)
 
 The user's [61-area runbook](MODULE-IMPLEMENTATION-RUNBOOK.md) is preserved as a historical snapshot; its "current queue" describes the time it was written. The module implementation library now separates each card into scope, data, behavior, security, Node, PHP, optional connections, design binding, tests and operations. The original standalone result, three build steps and critical proof remain visible. The ten categories are an inspection framework, not evidence that 610 checks passed or that every backend exists.
