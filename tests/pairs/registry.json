@@ -195,6 +195,22 @@
         }
       ],
       "receipt": "tests/completed/cash-flow-20261105041253871.json"
+    },
+    {
+      "id": "expansion-batch-1",
+      "purpose": "Expansion capabilities tax-workspace, fx-exposure, risk-register and policy-register as native packs on the kernel record-workflow service: each kit workflow runs start to finish request by request alike on Node and PHP (evidence verified by another person, independent actors, pack rules such as the assigned tax reviewer, fresh FX rates, control tests after the plan and per-person policy acknowledgements, care findings, export and erasure); the C05 port matches the kit; shared record rules, refusals and guards match; generated kits carry the packs and a generated PHP client's cron runs their care checks",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/expansion-batch-1/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/expansion-batch-1/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/expansion-batch-1-20261105073900757.json"
     }
   ]
 }

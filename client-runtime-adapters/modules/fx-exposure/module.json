@@ -1,0 +1,44 @@
+{
+  "id": "fx-exposure",
+  "version": "1.0.0",
+  "title": "Foreign-currency exposures",
+  "solutions": [
+    "accounting"
+  ],
+  "partialSolutions": {
+    "accounting": "Foreign-currency exposures with an exact estimate at an observed rate, approval and outcome. No rate feed, trading or conversion."
+  },
+  "permission": "settings",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's fx-exposure workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-1. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "chart",
+    "headline": "Know what a foreign invoice will cost.",
+    "plain": "Estimate amounts in other currencies at a checked rate and compare with what you actually paid.",
+    "benefit": "Currency surprises show up as a recorded variance, not a mystery.",
+    "example": "A USD supplier invoice is estimated at the day’s rate and later closed with the bank’s actual EUR debit",
+    "steps": [
+      "Record the amount and the rate you saw",
+      "Review the estimate while the rate is fresh",
+      "Someone else approves; record the actual amount"
+    ],
+    "question": "Which payments or receipts are in other currencies?"
+  },
+  "adminLabel": "Foreign-currency exposures",
+  "acceptance": "FX exposures: create an exposure at /growth-console.html?module=fx-exposure with a fresh rate, review it with verified measurement evidence, have another person approve it, then record the actual amount with a receipt. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-finance"
+  ],
+  "optional": [
+    "accounting",
+    "cash-flow"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Rate freshness and evidence validity for every open exposure."
+    }
+  ]
+}

@@ -26,6 +26,15 @@ Living record of the 22 expansion capabilities from the Universal Engine review 
 
 No hosted engine feature is connected to a client pack yet. When one is, it must use an authenticated, business-scoped interface. It must have explicit unavailable and failure behaviour, and the client pack stays the record of truth.
 
+## Record-workflow layer (5 November 2026)
+
+Most capabilities keep one typed record per case: an obligation, an exposure, a risk or a policy revision. For these, the kernel's **record-workflow layer** does the shared work: `RecordWorkflowStore` and `recordWorkflowModule` in `workflow.ts`, `RecordWorkflowStore::handlers` in `Workflow.php`.
+
+- **Pack declares:** its fields and workflow settings (`RecordSchema`, carried to PHP as `records` in `contract.json`), its record checks, action inputs, action rules and care rules.
+- **Kernel provides:** validation with the same messages on both runtimes, record edits only before the workflow starts, list, detail, owner export, erasure, and the standard API and console.
+- **Kernel workflow additions:** an action may end in a computed, declared state (policy acknowledgements). An action may also check when its evidence was observed and submitted (risk control tests).
+- **Ordering:** rows with equal times are ordered by insertion, so both runtimes list them identically.
+
 ## Verified pattern (from cash-flow), to repeat for each capability
 
 1. **Pack.** `module.json`, store and API on Node, a PHP twin, the kit's workflow contract and its record model. Ported calculations are checked against the kit's own functions.
@@ -43,8 +52,8 @@ Legend: **new**: no current module covers it; it becomes its own pack. **consoli
 | Capability | Classification | Growthfinal home / authority | Related existing modules | Native status |
 |---|---|---|---|---|
 | cash-flow | new | own pack (partial slice of the accounting solution) | invoicing, accounting, payment-requests | **native pack on Node and PHP, local verification passed; provisional** (pair `cash-flow`) |
-| tax-workspace | new | own pack | accounting, invoicing | not started |
-| fx-exposure | new | own pack | cash-flow, accounting | not started |
+| tax-workspace | new | own pack (partial slice of accounting) | accounting, invoicing | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-1`) |
+| fx-exposure | new | own pack (partial slice of accounting) | cash-flow, accounting | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-1`) |
 | spend-control | new, linked | own pack (budgets) | expenses (claims), accounting | not started |
 | order-operations | consolidate | online-store / local-till orders | inventory, payment-requests | not started |
 | delivery-quality | consolidate | field-service jobs | change-requests | not started |
@@ -59,9 +68,9 @@ Legend: **new**: no current module covers it; it becomes its own pack. **consoli
 | compliance-workspace | new | own pack | privacy-requests, policy-register | not started |
 | contract-lifecycle | new, linked | own pack | esign (signatory receipts), quotes | not started |
 | dispute-casework | new, linked | own pack | payment-requests, online-store | not started |
-| policy-register | new, linked | own pack | staff-onboarding, training-plan | not started |
+| policy-register | new, linked | own pack (partial slice of staff-onboarding) | staff-onboarding, training-plan | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-1`) |
 | sustainability-records | new | own pack | expenses, accounting | not started |
-| risk-register | new | own pack | compliance-workspace, continuity | not started |
+| risk-register | new | own pack (partial slice of access-security) | compliance-workspace, continuity | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-1`) |
 | continuity | new, linked | own pack | operations (backups, restore drills) | not started |
 | trade-watch | new | own pack | supplier-management, risk-register | not started |
 
@@ -85,6 +94,8 @@ Repairs (5 November 2026): directory sync skipped on Windows only (`src/assets.m
 
 | Date | Capability / component | Change | Evidence | Remaining |
 |---|---|---|---|---|
+| 2026-11-05 | tax-workspace, fx-exposure, risk-register, policy-register | Native packs on the record-workflow layer with each kit workflow contract; C05 FX estimate ported exactly (PHP uses decimal-string arithmetic, no bcmath or GMP); pack rules for the assigned tax reviewer, rate freshness, control tests after the plan, appetite and review dates, per-person policy acknowledgements; care checks for filing due, stale rates, review dates, expired acceptance and overdue acknowledgements. | pair `expansion-batch-1` (Node/PHP parity of each full workflow and of refusals, C05 vectors against the kit, generated PHP client cron for all four) | Browser walk-through; independent review; client and accountant acceptance. Rate feeds and tax filing stay unavailable. |
+| 2026-11-05 | kernel record-workflow layer | Generic typed records with edit-before-start, export, erasure and console; dynamic action states; evidence timing in action rules; insertion-order tie-breaks. | pairs `expansion-batch-1`, `cash-flow` | Review of the layer by an independent reviewer |
 | 2026-11-05 | kernel evidence-workflow service | `kernel/node/workflow.ts`, `kernel/php/Workflow.php`; workflow contract carried in `contract.json`; generator and harnesses load it. | pair `cash-flow` | Second capability on the service; review of the service by an independent reviewer |
 | 2026-11-05 | cash-flow | Native pack: scenarios, flows, C04 projection, review, approve and close with evidence, care checks (reserve floor, review date, overdue close, evidence validity), export, erasure. | pair `cash-flow` (Node/PHP parity, C04 vectors against the kit, backup/drill/restore, generated PHP client with cron) | Browser check done for create, flow, projection and care finding (PHP client); independent steps in a browser with two staff accounts; Node kit served end to end; independent review; client acceptance. Bank or accounting connections stay unavailable. |
 | 2026-11-05 | universal-engine component | Imported as an isolated top-level component; Windows defects repaired; excluded from the root typecheck. | `IMPORT-RECORD.json`; pair `universal-engine-component` (receipt `tests/completed/universal-engine-component-20261105034735373.json`) | PostgreSQL/R2, Linux and hosted runs; authenticated tenant-scoped interface to client sites |

@@ -54,7 +54,9 @@ abstract class WorkflowStore extends ScopedStore {
  protected function recordLive(string $recordId):bool{return false;}
  protected function validateConfig(array $config):array{return $config;}
  protected function validateInput(string $action,array $input):array{return $input;}
- protected function onAction(array &$c):void{}
+ /** Runs an action's rule or calculation; may change facts and may return the state to move to (a declared state). */
+ protected function onAction(array &$c):?string{return null;}
+ public function states():array{$s=[$this->contract['initialState']];foreach($this->contract['actions'] as $a)array_push($s,...$a['from'],...[$a['to']]);return array_values(array_unique($s));}
  protected function careRules(array $view,string $now):array{return [];}
 
  private function requireLive(string $id):void{if(!$this->recordLive($id))V::bad('not_found','Record not found.');}
@@ -96,7 +98,7 @@ abstract class WorkflowStore extends ScopedStore {
  }
  public function workflowDetail(string $id,string $now):array{
   $view=$this->workflowView($id,$now);
-  $evidence=array_map(fn($e)=>$this->evidenceView($e,$now,true),$this->all('SELECT * FROM growth_evidence WHERE tenant_id=? AND module=? AND record_id=? ORDER BY submitted_at,id',$this->tenant,$this->module(),$id));
+  $evidence=array_map(fn($e)=>$this->evidenceView($e,$now,true),$this->all('SELECT * FROM growth_evidence WHERE tenant_id=? AND module=? AND record_id=? ORDER BY submitted_at,rowid',$this->tenant,$this->module(),$id));
   $history=array_map(fn($h)=>['seq'=>(int)$h['seq'],'action'=>$h['action'],'from'=>$h['from_state'],'to'=>$h['to_state'],'revision'=>(int)$h['revision'],'actor'=>$h['actor'],'at'=>$h['at'],'detail'=>$h['detail_json']===null?null:self::decode($h['detail_json'])],
    $this->all('SELECT seq,action,from_state,to_state,revision,actor,at,detail_json FROM growth_workflow_events WHERE tenant_id=? AND module=? AND record_id=? ORDER BY seq',$this->tenant,$this->module(),$id));
   return $view+['evidence'=>$evidence,'history'=>$history,'findings'=>$this->findings(['recordId'=>$id])];
@@ -144,7 +146,7 @@ abstract class WorkflowStore extends ScopedStore {
    $this->requireLive($id);$r=$this->raw($id);if(!$r)V::bad('not_found','Workflow not found.');
    if((int)$r['revision']!==$expected)V::bad('stale_revision','This workflow changed; reload it.');
    $view=$this->workflowView($id,$at);$state=$view['state'];
-   $evidence=[];foreach($ids as $e){$row=$this->evidenceRow($e);if(!$row||$row['record_id']!==$id||!$this->evidenceCurrent($row,$at))V::bad('invalid_evidence','Each piece of evidence must belong to this record, be verified by another person and be valid now.');$evidence[]=['id'=>$e,'kind'=>$row['kind']];}
+   $evidence=[];foreach($ids as $e){$row=$this->evidenceRow($e);if(!$row||$row['record_id']!==$id||!$this->evidenceCurrent($row,$at))V::bad('invalid_evidence','Each piece of evidence must belong to this record, be verified by another person and be valid now.');$evidence[]=['id'=>$e,'kind'=>$row['kind'],'observedAt'=>$row['observed_at'],'submittedAt'=>$row['submitted_at'],'verifiedAt'=>$row['verified_at']];}
    $facts=$view['facts'];$applied=$view['appliedEvidence'];$retired=$view['retiredEvidenceCycles'];
    if($name==='replace-evidence'){
     $v=V::onlyKeys($raw,['replacedEvidenceId','replacementEvidenceId'],'invalid_input');$old=Workflow::refId($v['replacedEvidenceId']??null,'The replaced evidence');$fresh=Workflow::refId($v['replacementEvidenceId']??null,'The replacement evidence');
@@ -162,10 +164,11 @@ abstract class WorkflowStore extends ScopedStore {
     if($def['independentActor']&&$who===$view['createdBy'])V::bad('forbidden','Another person must take this step on a workflow they started.');
     if($def['independentActor']&&!$def['startsEvidenceCycle']&&!$view['assurance']['evidenceCurrent'])V::bad('invalid_evidence','Earlier evidence must still be current before an independent step.');
     foreach($def['requiredEvidenceKinds'] as $k)if(!in_array($k,array_column($evidence,'kind'),true))V::bad('invalid_evidence','This step needs verified evidence of kind: '.implode(', ',$def['requiredEvidenceKinds']).'.');
-    $c=['recordId'=>$id,'action'=>$name,'state'=>$state,'actor'=>$who,'author'=>$view['createdBy'],'config'=>$view['config'],'facts'=>$facts,'input'=>$clean,'now'=>$at,'evidence'=>$evidence];
-    $this->onAction($c);$facts=$c['facts'];
+    $c=['recordId'=>$id,'action'=>$name,'state'=>$state,'actor'=>$who,'author'=>$view['createdBy'],'config'=>$view['config'],'facts'=>$facts,'input'=>$clean,'now'=>$at,'transitionedAt'=>$view['updatedAt'],'evidence'=>$evidence];
+    $dynamic=$this->onAction($c);$facts=$c['facts'];
+    if($dynamic!==null&&!in_array($dynamic,$this->states(),true))throw new \LogicException('Workflow '.$this->module().' returned an undeclared state.');
     if($def['startsEvidenceCycle']){$retired[]=['revision'=>$view['revision'],'state'=>$state,'evidenceIds'=>$applied];$applied=[];}
-    $applied=array_values(array_unique([...$applied,...$ids]));$next=$def['to'];$detail=['input'=>(object)$clean,'evidenceIds'=>$ids];
+    $applied=array_values(array_unique([...$applied,...$ids]));$next=$dynamic??$def['to'];$detail=['input'=>(object)$clean,'evidenceIds'=>$ids];
    }
    $revision=$view['revision']+1;
    if(strlen(V::json((object)$facts))+strlen(V::json($retired))>250000)V::bad('invalid_state','This workflow is full; start a new reviewed record.');
@@ -178,7 +181,7 @@ abstract class WorkflowStore extends ScopedStore {
   $who=V::actor($by);$at=V::iso($now);V::whole($limit,1,1000,'invalid_request','The limit');
   return $this->tx(function()use($who,$at,$limit){
    $checked=0;$opened=0;$closed=0;
-   foreach($this->all('SELECT record_id FROM growth_workflows WHERE tenant_id=? AND module=? ORDER BY updated_at,record_id LIMIT ?',$this->tenant,$this->module(),$limit) as $w){
+   foreach($this->all('SELECT record_id FROM growth_workflows WHERE tenant_id=? AND module=? ORDER BY updated_at,rowid LIMIT ?',$this->tenant,$this->module(),$limit) as $w){
     $id=$w['record_id'];if(!$this->recordLive($id))continue;
     $view=$this->workflowView($id,$at);$checked++;$ok=$view['assurance']['evidenceCurrent'];
     $evidence=$view['appliedEvidence']?['rule'=>'workflow_evidence','result'=>$ok?'pass':'fail','reason'=>'manual_evidence_validity']+($ok?[]:['detail'=>['invalidEvidenceIds'=>$view['assurance']['invalidEvidenceIds']]]):['rule'=>'workflow_evidence','result'=>'unknown','reason'=>'no_workflow_evidence'];
@@ -202,7 +205,7 @@ abstract class WorkflowStore extends ScopedStore {
   $where=['tenant_id=?','module=?'];$p=[$this->tenant,$this->module()];
   if(!empty($filter['recordId'])){$where[]='record_id=?';$p[]=$filter['recordId'];}if(!empty($filter['open']))$where[]="state='open'";
   return array_map(fn($f)=>['recordId'=>$f['record_id'],'rule'=>$f['rule'],'state'=>$f['state'],'openedAt'=>$f['opened_at'],'closedAt'=>$f['closed_at']?:null,'lastResult'=>$f['last_result'],'lastReason'=>$f['last_reason'],'lastCheckedAt'=>$f['last_checked_at'],'detail'=>$f['detail_json']===null?null:self::decode($f['detail_json'])],
-   $this->all('SELECT * FROM growth_care_findings WHERE '.implode(' AND ',$where).' ORDER BY opened_at DESC,rule LIMIT 500',...$p));
+   $this->all('SELECT * FROM growth_care_findings WHERE '.implode(' AND ',$where).' ORDER BY opened_at DESC,rowid DESC LIMIT 500',...$p));
  }
  protected function eraseWorkflow(string $id,string $by,string $now):array{
   $who=V::actor($by);$at=V::iso($now);
@@ -215,5 +218,106 @@ abstract class WorkflowStore extends ScopedStore {
    $this->history($id,'erased',null,$r['state'],(int)$r['revision'],$who,$at,null,false);
    return ['erased'=>true];
   });
+ }
+}
+
+/** Record workflows (PHP twin of RecordWorkflowStore and recordWorkflowModule in ../node/workflow.ts): the same fields,
+ * validation messages, table, edit rule, export and erasure. The pack's contract.json carries the schema as "records". */
+final class RecordFields {
+ public const LIMIT=10_000_000_000_000;
+ public static function value(array $f,mixed $v,string $code='invalid_record'):mixed{
+  if($v===null||$v===''){if(($f['required']??true)!==false)V::bad($code,$f['label'].' is required.');return null;}
+  switch($f['kind']){
+   case 'text':case 'textarea':return V::text($v,$f['max']??($f['kind']==='textarea'?4000:200),$code,$f['label']);
+   case 'date':if(!V::isDate($v))V::bad($code,$f['label'].' must be a date.');return $v;
+   case 'instant':return V::iso($v);
+   case 'currency':return Money::currency($v);
+   case 'signedMinor':return V::whole($v,-self::LIMIT,self::LIMIT,'invalid_amount',$f['label']);
+   case 'whole':return V::whole($v,$f['min']??0,$f['max']??1_000_000_000,$code,$f['label']);
+   case 'list':$max=$f['max']??50;if(!is_array($v)||!array_is_list($v)||count($v)<1||count($v)>$max)V::bad($code,$f['label']." must list 1–$max names.");
+    $out=array_map(fn($x)=>V::text($x,120,$code,$f['label']),$v);if(count(array_unique($out))!==count($out))V::bad($code,$f['label'].' lists a name twice.');return $out;
+  }
+  return null;
+ }
+ public static function values(array $fields,mixed $raw,string $code='invalid_record'):array{
+  $r=V::onlyKeys(V::plain($raw??[],$code),array_column($fields,'key'),$code);$out=[];
+  foreach($fields as $f){$v=self::value($f,$r[$f['key']]??null,$code);if($v!==null)$out[$f['key']]=$v;}
+  return $out;
+ }
+}
+
+abstract class RecordWorkflowStore extends WorkflowStore {
+ public readonly array $schema;
+ public function __construct(\PDO $db,string $tenant,array $contract,array $schema){
+  parent::__construct($db,$tenant,$contract);
+  $a=array_column($schema['config'],'key');$b=$contract['configFields'];sort($a);sort($b);if($a!==$b)throw new \LogicException('Record schema of '.$contract['id'].' must declare every workflow setting.');
+  $this->schema=$schema;
+ }
+ public function migrate():void{
+  $this->migrateWorkflow();
+  $this->db->exec("CREATE TABLE IF NOT EXISTS growth_workflow_records (tenant_id TEXT NOT NULL, module TEXT NOT NULL, id TEXT NOT NULL, title TEXT NOT NULL, data_json TEXT NOT NULL,
+   revision INTEGER NOT NULL, created_at TEXT NOT NULL, created_by TEXT NOT NULL, updated_at TEXT NOT NULL, erased INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(tenant_id,module,id));");
+ }
+ protected function checkRecord(array $data,array $config):void{}
+ protected function validateConfig(array $c):array{return RecordFields::values($this->schema['config'],$c,'invalid_config');}
+ protected function recordLive(string $id):bool{$r=$this->recordRow($id);return $r&&!(int)$r['erased'];}
+ private function recordRow(string $id):?array{return $this->get('SELECT * FROM growth_workflow_records WHERE tenant_id=? AND module=? AND id=?',$this->tenant,$this->module(),$id);}
+ protected function record(string $id):array{$r=$this->recordRow(Workflow::refId($id,'The record'));if(!$r||(int)$r['erased'])V::bad('not_found','Record not found.');
+  return ['id'=>$r['id'],'title'=>$r['title'],'data'=>V::object($r['data_json']),'revision'=>(int)$r['revision'],'createdAt'=>$r['created_at'],'createdBy'=>$r['created_by'],'updatedAt'=>$r['updated_at']];}
+ public function createRecord(mixed $input,string $by,string $now,mixed $key=null):array{
+  $who=V::actor($by);$at=V::iso($now);$i=V::onlyKeys(V::plain($input,'invalid_record'),['title','data','config'],'invalid_record');
+  $title=V::text($i['title']??null,200,'invalid_record','A title');$data=RecordFields::values($this->schema['fields'],$i['data']??null);
+  $config=$this->validateConfig(V::onlyKeys(V::plain($i['config']??[],'invalid_config'),$this->contract['configFields'],'invalid_config'));
+  $this->checkRecord($data,$config);
+  $make=function()use($title,$data,$config,$who,$at){$id=V::newId();
+   $this->run('INSERT INTO growth_workflow_records(tenant_id,module,id,title,data_json,revision,created_at,created_by,updated_at) VALUES(?,?,?,?,?,1,?,?,?)',$this->tenant,$this->module(),$id,$title,V::json((object)$data),$at,$who,$at);
+   $w=$this->startWorkflow($id,$config,$who,$at);return ['id'=>$id,'state'=>$w['state'],'revision'=>$w['revision']];};
+  return $key!==null&&$key!==''?$this->command($this->module().':record',$key,['title'=>$title,'data'=>(object)$data,'config'=>(object)$config],$now,$make):$this->tx($make);
+ }
+ public function updateRecord(string $id,mixed $input,mixed $expected,string $by,string $now):array{
+  V::actor($by);$at=V::iso($now);$i=V::onlyKeys(V::plain($input,'invalid_record'),['title','data'],'invalid_record');$title=V::text($i['title']??null,200,'invalid_record','A title');$data=RecordFields::values($this->schema['fields'],$i['data']??null);
+  return $this->tx(function()use($id,$expected,$title,$data,$at){
+   $r=$this->record($id);if($r['revision']!==$expected)V::bad('stale_revision','This record changed; reload it.');
+   if($this->workflowState($r['id'])!==$this->contract['initialState'])V::bad('invalid_state','The record is fixed once its workflow has started.');
+   $this->checkRecord($data,$this->workflowView($r['id'],$at)['config']);
+   $this->run('UPDATE growth_workflow_records SET title=?,data_json=?,revision=revision+1,updated_at=? WHERE tenant_id=? AND module=? AND id=?',$title,V::json((object)$data),$at,$this->tenant,$this->module(),$r['id']);
+   return ['id'=>$r['id'],'revision'=>$r['revision']+1];
+  });
+ }
+ private function summary(string $id,string $now):array{
+  $r=$this->record($id);$w=$this->workflowView($id,$now);
+  return ['id'=>$r['id'],'title'=>$r['title']]+(array)$r['data']+['recordRevision'=>$r['revision'],'state'=>$w['state'],'revision'=>$w['revision'],'evidenceCurrent'=>$w['assurance']['evidenceCurrent'],'nextActions'=>array_column($w['nextActions'],'action'),'openFindings'=>count($this->findings(['recordId'=>$id,'open'=>true])),'createdBy'=>$r['createdBy'],'updatedAt'=>$w['updatedAt']];
+ }
+ public function list(string $now):array{return array_map(fn($r)=>$this->summary($r['id'],$now),$this->all('SELECT id FROM growth_workflow_records WHERE tenant_id=? AND module=? AND erased=0 ORDER BY created_at DESC,rowid DESC LIMIT 200',$this->tenant,$this->module()));}
+ public function detail(string $id,string $now):array{$r=$this->record($id);return ['record'=>$r,'workflow'=>$this->workflowDetail($r['id'],$now)];}
+ public function exportRecord(string $id,string $now):array{return ['format'=>'growth-'.$this->module().'-v1','exportedAt'=>V::iso($now)]+$this->detail($id,$now);}
+ public function erase(string $id,string $by,string $now):array{
+  $who=V::actor($by);
+  return $this->tx(function()use($id,$who,$now){
+   $r=$this->recordRow(Workflow::refId($id,'The record'));if(!$r)V::bad('not_found','Record not found.');if((int)$r['erased'])return ['erased'=>false];
+   $data=json_decode($r['data_json'],true)?:[];
+   foreach($this->schema['fields'] as $f)if(array_key_exists($f['key'],$data)&&(in_array($f['kind'],['text','textarea','list'],true)||!empty($f['personal'])))$data[$f['key']]=$f['kind']==='list'?['[erased]']:'[erased]';
+   $this->run("UPDATE growth_workflow_records SET title='[erased]',data_json=?,erased=1,revision=revision+1 WHERE tenant_id=? AND module=? AND id=?",V::json((object)$data),$this->tenant,$this->module(),$r['id']);
+   $this->eraseWorkflow($r['id'],$who,$now);return ['erased'=>true];
+  });
+ }
+ /** The standard handlers of a record-workflow pack (PHP twin of recordWorkflowModule). */
+ public static function handlers(callable $store):array{
+  $id=fn(array $p)=>(string)($p['id']??'');
+  return ['store'=>$store,
+   'queries'=>[
+    'records'=>fn($c,$p)=>['records'=>$c['store']->list($c['now'])],
+    'record'=>fn($c,$p)=>$c['store']->detail($id($p),$c['now']),
+    'evidence'=>function($c,$p)use($id){$w=$c['store']->detail($id($p),$c['now'])['workflow'];return ['state'=>$w['state'],'revision'=>$w['revision'],'evidenceCurrent'=>$w['assurance']['evidenceCurrent'],'evidence'=>array_map(fn($e)=>$e+['applied'=>in_array($e['id'],$w['appliedEvidence'],true)],$w['evidence'])];},
+    'history'=>fn($c,$p)=>['history'=>$c['store']->detail($id($p),$c['now'])['workflow']['history']],
+    'findings'=>fn($c,$p)=>['findings'=>$c['store']->findings(['open'=>($p['open']??'')==='1'])],
+    'export'=>fn($c,$p)=>$c['store']->exportRecord($id($p),$c['now']),
+   ],
+   'commands'=>[
+    'create-record'=>fn($c,$b)=>$c['store']->createRecord($b['record']??null,$c['actor'],$c['now'],$b['requestKey']??null),
+    'update-record'=>fn($c,$b)=>$c['store']->updateRecord(V::field($b,'recordId'),$b['record']??null,$b['revision']??null,$c['actor'],$c['now']),
+   ]+Workflow::commands('recordId')+[
+    'erase'=>fn($c,$b)=>$c['store']->erase(V::field($b,'recordId'),$c['actor'],$c['now']),
+   ]];
  }
 }

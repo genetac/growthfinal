@@ -48,10 +48,10 @@ final class Store extends WorkflowStore {
  }
  private function flows(string $id):array{
   return array_map(fn($f)=>['id'=>$f['id'],'economicEventId'=>$f['economic_event_id'],'date'=>$f['date'],'direction'=>$f['direction'],'kind'=>$f['kind'],'quality'=>$f['quality'],'amountMinor'=>(int)$f['amount_minor']],
-   $this->all('SELECT * FROM cash_flows WHERE tenant_id=? AND scenario_id=? AND voided=0 ORDER BY date,id',$this->tenant,$id));
+   $this->all('SELECT * FROM cash_flows WHERE tenant_id=? AND scenario_id=? AND voided=0 ORDER BY date,rowid',$this->tenant,$id));
  }
  public function preview(string $id):array{$s=$this->live($id);return Calc::scenario(['currency'=>$s['currency'],'openingMinor'=>(int)$s['opening_minor'],'asOf'=>$s['as_of'],'horizon'=>$s['horizon'],'flows'=>$this->flows($s['id'])]);}
- protected function onAction(array &$c):void{
+ protected function onAction(array &$c):?string{
   $s=$this->live($c['recordId']);
   if($c['action']==='review'){
    $p=$this->preview($c['recordId']);if($p['status']!=='scenario')V::bad('invalid_state','Some flows in the period are stale or unknown; refresh them before the review.');
@@ -62,6 +62,7 @@ final class Store extends WorkflowStore {
    if(strcmp($s['horizon'],substr($c['now'],0,10))>0)V::bad('invalid_state','A future horizon cannot be closed yet.');
    $c['facts']['actualClosingMinor']=$c['input']['actualClosingMinor'];$c['facts']['varianceMinor']=Calc::safe($c['input']['actualClosingMinor']-(int)$c['facts']['projection']['endingMinor']);
   }
+  return null;
  }
  protected function careRules(array $view,string $now):array{
   $s=$this->live($view['recordId']);$today=substr($now,0,10);$reserve=(int)$view['config']['minimumReserveMinor'];$out=[];
@@ -124,11 +125,11 @@ final class Store extends WorkflowStore {
    'state'=>$w['state'],'revision'=>$w['revision'],'minimumReserveMinor'=>$reserve,'preview'=>$p['status'],'endingMinor'=>$ok?$p['endingMinor']:null,'belowReserve'=>$ok?$p['endingMinor']<$reserve:null,
    'evidenceCurrent'=>$w['assurance']['evidenceCurrent'],'openFindings'=>count($this->findings(['recordId'=>$s['id'],'open'=>true])),'createdBy'=>$s['created_by'],'createdAt'=>$s['created_at']];
  }
- public function list(string $now):array{return array_map(fn($s)=>$this->summary($s,$now),$this->all('SELECT * FROM cash_scenarios WHERE tenant_id=? AND erased=0 ORDER BY horizon DESC,created_at DESC,id LIMIT 200',$this->tenant));}
+ public function list(string $now):array{return array_map(fn($s)=>$this->summary($s,$now),$this->all('SELECT * FROM cash_scenarios WHERE tenant_id=? AND erased=0 ORDER BY horizon DESC,created_at DESC,rowid DESC LIMIT 200',$this->tenant));}
  public function detail(string $id,string $now):array{
   $s=$this->live($id);
   $flows=array_map(fn($f)=>['id'=>$f['id'],'economicEventId'=>$f['economic_event_id'],'label'=>$f['label'],'date'=>$f['date'],'direction'=>$f['direction'],'kind'=>$f['kind'],'quality'=>$f['quality'],'amountMinor'=>(int)$f['amount_minor'],'revision'=>(int)$f['revision'],'voided'=>(bool)(int)$f['voided'],'voidReason'=>$f['void_reason']?:null,'updatedAt'=>$f['updated_at'],'updatedBy'=>$f['updated_by']],
-   $this->all('SELECT * FROM cash_flows WHERE tenant_id=? AND scenario_id=? ORDER BY date,id',$this->tenant,$s['id']));
+   $this->all('SELECT * FROM cash_flows WHERE tenant_id=? AND scenario_id=? ORDER BY date,rowid',$this->tenant,$s['id']));
   return ['scenario'=>$this->summary($s,$now),'flows'=>$flows,'projection'=>$this->preview($s['id']),'workflow'=>$this->workflowDetail($s['id'],$now)];
  }
  public function exportScenario(string $id,string $now):array{return ['format'=>'growth-cash-flow-v1','exportedAt'=>V::iso($now)]+$this->detail($id,$now);}

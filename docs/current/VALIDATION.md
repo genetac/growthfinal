@@ -18,6 +18,19 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Expansion batch 1: tax, FX, risk and policy packs — 5 November 2026
+
+- **Kernel record-workflow layer** and four new packs: `tax-workspace`, `fx-exposure`, `risk-register`, `policy-register` (43 packs, all with PHP twins).
+- **New pair `expansion-batch-1`** (8 tests):
+  - the C05 port against the kit's `convertFx`;
+  - the full kit workflow of each pack, request by request alike on Node and PHP;
+  - the shared record rules, pack refusals and guards alike on both runtimes;
+  - generated Node and PHP kit contents;
+  - a generated PHP client whose `growth-schedule.php` runs all four care checks.
+- **Parity fix:** rows with equal times were ordered by random IDs, so Node and PHP could list evidence differently. Insertion order now breaks ties (cash-flow included).
+- **Runs here:** current stage 56/56; `tsc --noEmit`; `verify:client-kits` and `verify:schema` pass.
+- **Not run:** a browser walk-through of these four packs, a served Node kit, PHP 8.1 or Linux, a real host.
+
 ## Kernel evidence workflows and the cash-flow pack — 5 November 2026
 
 - **Kernel service:** `kernel/node/workflow.ts` and `kernel/php/Workflow.php`.

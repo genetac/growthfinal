@@ -55,7 +55,7 @@ export class CashFlowStore extends WorkflowStore {
   return {actualClosingMinor:signed(i.actualClosingMinor,'The actual closing balance'),closingDate:i.closingDate};
  }
  private flows(id:string):Flow[]{
-  return this.all('SELECT * FROM cash_flows WHERE tenant_id=? AND scenario_id=? AND voided=0 ORDER BY date,id',this.tenant,id).map(f=>({id:String(f.id),economicEventId:String(f.economic_event_id),date:String(f.date),direction:f.direction as Flow['direction'],kind:f.kind as Flow['kind'],quality:f.quality as Flow['quality'],amountMinor:Number(f.amount_minor)}));
+  return this.all('SELECT * FROM cash_flows WHERE tenant_id=? AND scenario_id=? AND voided=0 ORDER BY date,rowid',this.tenant,id).map(f=>({id:String(f.id),economicEventId:String(f.economic_event_id),date:String(f.date),direction:f.direction as Flow['direction'],kind:f.kind as Flow['kind'],quality:f.quality as Flow['quality'],amountMinor:Number(f.amount_minor)}));
  }
  preview(id:string){const s=this.live(id);return cashScenario({currency:String(s.currency),openingMinor:Number(s.opening_minor),asOf:String(s.as_of),horizon:String(s.horizon),flows:this.flows(String(s.id))});}
  protected onAction(c:ActionContext){
@@ -133,9 +133,9 @@ export class CashFlowStore extends WorkflowStore {
    state:w.state,revision:w.revision,minimumReserveMinor:reserve,preview:p.status,endingMinor:p.status==='scenario'?p.endingMinor:null,belowReserve:p.status==='scenario'?p.endingMinor<reserve:null,
    evidenceCurrent:w.assurance.evidenceCurrent,openFindings:this.findings({recordId:String(s.id),open:true}).length,createdBy:String(s.created_by),createdAt:String(s.created_at)};
  }
- list(now:string){return this.all('SELECT * FROM cash_scenarios WHERE tenant_id=? AND erased=0 ORDER BY horizon DESC,created_at DESC,id LIMIT 200',this.tenant).map(s=>this.summary(s,now));}
+ list(now:string){return this.all('SELECT * FROM cash_scenarios WHERE tenant_id=? AND erased=0 ORDER BY horizon DESC,created_at DESC,rowid DESC LIMIT 200',this.tenant).map(s=>this.summary(s,now));}
  detail(id:string,now:string){
-  const s=this.live(id),flows=this.all('SELECT * FROM cash_flows WHERE tenant_id=? AND scenario_id=? ORDER BY date,id',this.tenant,s.id).map(f=>({id:String(f.id),economicEventId:String(f.economic_event_id),label:String(f.label),date:String(f.date),direction:String(f.direction),kind:String(f.kind),quality:String(f.quality),amountMinor:Number(f.amount_minor),revision:Number(f.revision),voided:!!Number(f.voided),voidReason:f.void_reason?String(f.void_reason):null,updatedAt:String(f.updated_at),updatedBy:String(f.updated_by)}));
+  const s=this.live(id),flows=this.all('SELECT * FROM cash_flows WHERE tenant_id=? AND scenario_id=? ORDER BY date,rowid',this.tenant,s.id).map(f=>({id:String(f.id),economicEventId:String(f.economic_event_id),label:String(f.label),date:String(f.date),direction:String(f.direction),kind:String(f.kind),quality:String(f.quality),amountMinor:Number(f.amount_minor),revision:Number(f.revision),voided:!!Number(f.voided),voidReason:f.void_reason?String(f.void_reason):null,updatedAt:String(f.updated_at),updatedBy:String(f.updated_by)}));
   return {scenario:this.summary(s,now),flows,projection:this.preview(String(s.id)),workflow:this.workflowDetail(String(s.id),now)};
  }
  /** The owner's portable copy of one scenario: inputs, workflow, evidence, history and findings. */

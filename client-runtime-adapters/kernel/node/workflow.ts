@@ -5,13 +5,14 @@
  * A pack supplies its language-neutral workflow contract (the kit's workflow.contract.json) and its record rules. Evidence
  * is a human attestation; it never stands for a provider result (providerVerified stays false). */
 import type {DatabaseSync} from 'node:sqlite';
-import {ScopedStore,bad,text,iso,stamp,actor,plain,onlyKeys,oneOf,sha,newId,whole,type Row} from './kernel.ts';
+import {ScopedStore,bad,text,iso,stamp,actor,plain,onlyKeys,oneOf,sha,newId,whole,isDate,currency,type Row} from './kernel.ts';
+import type {ModuleApi,UiField} from './http.ts';
 
 export type WorkflowAction={action:string;from:string[];to:string;inputFields:string[];requiredEvidenceKinds:string[];independentActor:boolean;startsEvidenceCycle:boolean};
 export type WorkflowContract={id:string;version:number;mode:'manual-evidence-workflow';initialState:string;evidenceReplacementStates:string[];configFields:string[];actions:WorkflowAction[];externalEffectsEnabled:false;providerVerified:false};
 export const evidenceKinds=['document','measurement','checklist','execution','receipt','approval','recovery-test'] as const;
 export type CareResult={rule:string;result:'pass'|'fail'|'unknown';reason:string;detail?:Record<string,unknown>};
-export type ActionContext={recordId:string;action:string;state:string;actor:string;author:string;config:Record<string,unknown>;facts:Record<string,unknown>;input:Record<string,unknown>;now:string;evidence:{id:string;kind:string}[]};
+export type ActionContext={recordId:string;action:string;state:string;actor:string;author:string;config:Record<string,unknown>;facts:Record<string,unknown>;input:Record<string,unknown>;now:string;transitionedAt:string;evidence:{id:string;kind:string;observedAt:string;submittedAt:string;verifiedAt:string}[]};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 export const refId=(v:unknown,label='An ID')=>{if(typeof v!=='string'||!uuid.test(v))bad('invalid_request',label+' is invalid.');return v as string;};
 
@@ -51,9 +52,11 @@ export class WorkflowStore extends ScopedStore {
  protected recordLive(_recordId:string):boolean{return false;}
  protected validateConfig(config:Record<string,unknown>):Record<string,unknown>{return config;}
  protected validateInput(_action:string,input:Record<string,unknown>):Record<string,unknown>{return input;}
- protected onAction(_c:ActionContext):void{}
+ /** Runs an action's rule or calculation; may change facts and may return the state to move to (a declared state). */
+ protected onAction(_c:ActionContext):string|void{}
  protected careRules(_view:ReturnType<WorkflowStore['workflowView']>,_now:string):CareResult[]{return [];}
 
+ states(){return [...new Set([this.contract.initialState,...this.contract.actions.flatMap(a=>[...a.from,a.to])])];}
  private requireLive(recordId:string){if(!this.recordLive(recordId))bad('not_found','Record not found.');}
  private raw(recordId:string){return this.get('SELECT * FROM growth_workflows WHERE tenant_id=? AND module=? AND record_id=?',this.tenant,this.module,recordId);}
  private evidenceRow(id:string){return this.get('SELECT * FROM growth_evidence WHERE tenant_id=? AND module=? AND id=?',this.tenant,this.module,id);}
@@ -94,7 +97,7 @@ export class WorkflowStore extends ScopedStore {
  }
  workflowDetail(recordId:string,now:string){
   const view=this.workflowView(recordId,now);
-  const evidence=this.all('SELECT * FROM growth_evidence WHERE tenant_id=? AND module=? AND record_id=? ORDER BY submitted_at,id',this.tenant,this.module,recordId).map(e=>this.evidenceView(e,now,true));
+  const evidence=this.all('SELECT * FROM growth_evidence WHERE tenant_id=? AND module=? AND record_id=? ORDER BY submitted_at,rowid',this.tenant,this.module,recordId).map(e=>this.evidenceView(e,now,true));
   const history=this.all('SELECT seq,action,from_state,to_state,revision,actor,at,detail_json FROM growth_workflow_events WHERE tenant_id=? AND module=? AND record_id=? ORDER BY seq',this.tenant,this.module,recordId)
    .map(h=>({seq:Number(h.seq),action:String(h.action),from:h.from_state===null?null:String(h.from_state),to:String(h.to_state),revision:Number(h.revision),actor:String(h.actor),at:String(h.at),detail:h.detail_json===null?null:JSON.parse(String(h.detail_json))}));
   return {...view,evidence,history,findings:this.findings({recordId})};
@@ -142,7 +145,7 @@ export class WorkflowStore extends ScopedStore {
    this.requireLive(recordId);const r=this.raw(recordId);if(!r)bad('not_found','Workflow not found.');
    if(Number(r!.revision)!==expectedRevision)bad('stale_revision','This workflow changed; reload it.');
    const view=this.workflowView(recordId,at),state=view.state;
-   const evidence=ids.map(id=>{const e=this.evidenceRow(id);if(!e||e.record_id!==recordId||!this.evidenceCurrent(e,at))bad('invalid_evidence','Each piece of evidence must belong to this record, be verified by another person and be valid now.');return {id,kind:String(e!.kind)};});
+   const evidence=ids.map(id=>{const e=this.evidenceRow(id);if(!e||e.record_id!==recordId||!this.evidenceCurrent(e,at))bad('invalid_evidence','Each piece of evidence must belong to this record, be verified by another person and be valid now.');return {id,kind:String(e!.kind),observedAt:String(e!.observed_at),submittedAt:String(e!.submitted_at),verifiedAt:String(e!.verified_at)};});
    let next:string,facts=view.facts,applied=view.appliedEvidence,retired=view.retiredEvidenceCycles,detail:Record<string,unknown>;
    if(name==='replace-evidence'){
     const v=onlyKeys(raw,['replacedEvidenceId','replacementEvidenceId'],'invalid_input'),old=refId(v.replacedEvidenceId,'The replaced evidence'),fresh=refId(v.replacementEvidenceId,'The replacement evidence');
@@ -160,9 +163,10 @@ export class WorkflowStore extends ScopedStore {
     if(def!.independentActor&&!def!.startsEvidenceCycle&&!view.assurance.evidenceCurrent)bad('invalid_evidence','Earlier evidence must still be current before an independent step.');
     if(!def!.requiredEvidenceKinds.every(k=>evidence.some(e=>e.kind===k)))bad('invalid_evidence','This step needs verified evidence of kind: '+def!.requiredEvidenceKinds.join(', ')+'.');
     facts=structuredClone(view.facts);
-    this.onAction({recordId,action:name,state,actor:who,author:view.createdBy,config:view.config,facts,input:clean,now:at,evidence});
+    const dynamic=this.onAction({recordId,action:name,state,actor:who,author:view.createdBy,config:view.config,facts,input:clean,now:at,transitionedAt:view.updatedAt,evidence});
+    if(dynamic!==undefined&&!this.states().includes(dynamic))throw Error('Workflow '+this.module+' returned an undeclared state.');
     if(def!.startsEvidenceCycle){retired=[...retired,{revision:view.revision,state,evidenceIds:applied}];applied=[];}
-    applied=[...new Set([...applied,...ids])];next=def!.to;detail={input:clean,evidenceIds:ids};
+    applied=[...new Set([...applied,...ids])];next=dynamic??def!.to;detail={input:clean,evidenceIds:ids};
    }
    const revision=view.revision+1;
    if(JSON.stringify(facts).length+JSON.stringify(retired).length>250_000)bad('invalid_state','This workflow is full; start a new reviewed record.');
@@ -177,7 +181,7 @@ export class WorkflowStore extends ScopedStore {
   const who=actor(by),at=iso(now);whole(limit,1,1000,'invalid_request','The limit');
   return this.tx(()=>{
    let checked=0,opened=0,closed=0;
-   for(const w of this.all('SELECT record_id FROM growth_workflows WHERE tenant_id=? AND module=? ORDER BY updated_at,record_id LIMIT ?',this.tenant,this.module,limit)){
+   for(const w of this.all('SELECT record_id FROM growth_workflows WHERE tenant_id=? AND module=? ORDER BY updated_at,rowid LIMIT ?',this.tenant,this.module,limit)){
     const recordId=String(w.record_id);if(!this.recordLive(recordId))continue;
     const view=this.workflowView(recordId,at);checked++;
     const evidence:CareResult=view.appliedEvidence.length?{rule:'workflow_evidence',result:view.assurance.evidenceCurrent?'pass':'fail',reason:'manual_evidence_validity',...(view.assurance.evidenceCurrent?{}:{detail:{invalidEvidenceIds:view.assurance.invalidEvidenceIds}})}:{rule:'workflow_evidence',result:'unknown',reason:'no_workflow_evidence'};
@@ -198,7 +202,7 @@ export class WorkflowStore extends ScopedStore {
  findings(filter:{recordId?:string;open?:boolean}={}){
   const where=['tenant_id=?','module=?'],p:unknown[]=[this.tenant,this.module];
   if(filter.recordId){where.push('record_id=?');p.push(filter.recordId);}if(filter.open)where.push("state='open'");
-  return this.all(`SELECT * FROM growth_care_findings WHERE ${where.join(' AND ')} ORDER BY opened_at DESC,rule LIMIT 500`,...p).map(f=>({recordId:String(f.record_id),rule:String(f.rule),state:String(f.state),openedAt:String(f.opened_at),closedAt:f.closed_at?String(f.closed_at):null,
+  return this.all(`SELECT * FROM growth_care_findings WHERE ${where.join(' AND ')} ORDER BY opened_at DESC,rowid DESC LIMIT 500`,...p).map(f=>({recordId:String(f.record_id),rule:String(f.rule),state:String(f.state),openedAt:String(f.opened_at),closedAt:f.closed_at?String(f.closed_at):null,
    lastResult:String(f.last_result),lastReason:String(f.last_reason),lastCheckedAt:String(f.last_checked_at),detail:f.detail_json===null?null:JSON.parse(String(f.detail_json))}));
  }
  /** Erasure keeps the workflow skeleton (states, actors, times, hashes) and clears evidence text and history detail. */
@@ -225,5 +229,125 @@ export function workflowCommands(record:string){
   'revoke-evidence':{fields:['evidenceId','revision','reason'],run:(c:C,b:Record<string,unknown>)=>c.store.revokeEvidence(String(b.evidenceId),b.revision,b.reason,c.actor,c.now)},
   act:{fields:[record,'workflowAction','revision','evidenceIds','input'],run:(c:C,b:Record<string,unknown>)=>c.store.act(refId(b[record],'The record'),b.workflowAction,b.revision,b.evidenceIds,b.input,c.actor,c.now)},
   'care-check':{fields:[],run:(c:C)=>c.store.careCheck(c.actor,c.now)},
+ };
+}
+
+/** Record workflows: a pack whose records are one typed form (a tax obligation, a risk, a policy revision) declares its
+ * fields and workflow settings once; the kernel stores, validates, lists, exports and erases them, and gives them the
+ * standard admin API and console. Records can be changed only while the workflow is in its initial state. */
+export type RecordField={key:string;label:string;kind:'text'|'textarea'|'date'|'instant'|'currency'|'signedMinor'|'whole'|'list';required?:boolean;max?:number;min?:number;money?:string;column?:boolean;hint?:string;personal?:boolean};
+export type RecordSchema={kind:'workflow-records';record:string;fields:RecordField[];config:RecordField[]};
+const LIMIT=10_000_000_000_000;
+export function fieldValue(f:RecordField,v:unknown,code='invalid_record'):unknown{
+ if(v===undefined||v===null||v===''){if(f.required!==false)bad(code,f.label+' is required.');return undefined;}
+ switch(f.kind){
+  case 'text':case 'textarea':return text(v,f.max??(f.kind==='textarea'?4000:200),code,f.label);
+  case 'date':if(!isDate(v))bad(code,f.label+' must be a date.');return v;
+  case 'instant':return iso(v);
+  case 'currency':return currency(v);
+  case 'signedMinor':return whole(v,-LIMIT,LIMIT,'invalid_amount',f.label);
+  case 'whole':return whole(v,f.min??0,f.max??1_000_000_000,code,f.label);
+  case 'list':{const max=f.max??50;if(!Array.isArray(v)||v.length<1||v.length>max)bad(code,`${f.label} must list 1–${max} names.`);
+   const out=(v as unknown[]).map(x=>text(x,120,code,f.label));if(new Set(out).size!==out.length)bad(code,f.label+' lists a name twice.');return out;}
+ }
+ return undefined;
+}
+export function fieldValues(fields:RecordField[],raw:unknown,code='invalid_record'):Record<string,unknown>{
+ const r=onlyKeys(plain(raw===undefined||raw===null?{}:raw,code),fields.map(f=>f.key),code),out:Record<string,unknown>={};
+ for(const f of fields){const v=fieldValue(f,r[f.key],code);if(v!==undefined)out[f.key]=v;}
+ return out;
+}
+
+export class RecordWorkflowStore extends WorkflowStore {
+ readonly schema:RecordSchema;
+ constructor(db:DatabaseSync,tenant:string,contract:WorkflowContract,schema:RecordSchema){
+  super(db,tenant,contract);
+  if(schema.config.map(f=>f.key).sort().join()!==[...contract.configFields].sort().join())throw Error('Record schema of '+contract.id+' must declare every workflow setting.');
+  this.schema=schema;
+ }
+ migrate(){
+  this.migrateWorkflow();
+  this.db.exec(`CREATE TABLE IF NOT EXISTS growth_workflow_records (tenant_id TEXT NOT NULL, module TEXT NOT NULL, id TEXT NOT NULL, title TEXT NOT NULL, data_json TEXT NOT NULL,
+   revision INTEGER NOT NULL, created_at TEXT NOT NULL, created_by TEXT NOT NULL, updated_at TEXT NOT NULL, erased INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(tenant_id,module,id));`);
+ }
+ /** Pack rules on a new or changed record and its settings (for example: the reviewer in the settings is the record's reviewer). */
+ protected checkRecord(_data:Record<string,unknown>,_config:Record<string,unknown>):void{}
+ protected validateConfig(c:Record<string,unknown>){return fieldValues(this.schema.config,c,'invalid_config');}
+ protected recordLive(id:string){const r=this.recordRow(id);return !!r&&!Number(r.erased);}
+ private recordRow(id:string){return this.get('SELECT * FROM growth_workflow_records WHERE tenant_id=? AND module=? AND id=?',this.tenant,this.module,id);}
+ protected record(id:string){const r=this.recordRow(refId(id,'The record'));if(!r||Number(r.erased))bad('not_found','Record not found.');return {id:String(r!.id),title:String(r!.title),data:JSON.parse(String(r!.data_json)) as Record<string,unknown>,revision:Number(r!.revision),createdAt:String(r!.created_at),createdBy:String(r!.created_by),updatedAt:String(r!.updated_at)};}
+ createRecord(input:unknown,by:string,now:string,key?:unknown){
+  const who=actor(by),at=iso(now),i=onlyKeys(plain(input,'invalid_record'),['title','data','config'],'invalid_record');
+  const title=text(i.title,200,'invalid_record','A title'),data=fieldValues(this.schema.fields,i.data),config=this.validateConfig(onlyKeys(plain(i.config===undefined||i.config===null?{}:i.config,'invalid_config'),this.contract.configFields,'invalid_config'));
+  this.checkRecord(data,config);
+  const make=()=>{const id=newId();
+   this.run('INSERT INTO growth_workflow_records(tenant_id,module,id,title,data_json,revision,created_at,created_by,updated_at) VALUES(?,?,?,?,?,1,?,?,?)',this.tenant,this.module,id,title,JSON.stringify(data),at,who,at);
+   const w=this.startWorkflow(id,config,who,at);return {id,state:w.state,revision:w.revision};};
+  return key!==undefined&&key!==null&&key!==''?this.command(this.module+':record',key as string,{title,data,config},now,make):this.tx(make);
+ }
+ updateRecord(id:string,input:unknown,expectedRevision:unknown,by:string,now:string){
+  actor(by);const at=iso(now),i=onlyKeys(plain(input,'invalid_record'),['title','data'],'invalid_record'),title=text(i.title,200,'invalid_record','A title'),data=fieldValues(this.schema.fields,i.data);
+  return this.tx(()=>{
+   const r=this.record(id);if(r.revision!==expectedRevision)bad('stale_revision','This record changed; reload it.');
+   if(this.workflowState(r.id)!==this.contract.initialState)bad('invalid_state','The record is fixed once its workflow has started.');
+   this.checkRecord(data,this.workflowView(r.id,at).config);
+   this.run('UPDATE growth_workflow_records SET title=?,data_json=?,revision=revision+1,updated_at=? WHERE tenant_id=? AND module=? AND id=?',title,JSON.stringify(data),at,this.tenant,this.module,r.id);
+   return {id:r.id,revision:r.revision+1};
+  });
+ }
+ private summary(id:string,now:string){
+  const r=this.record(id),w=this.workflowView(id,now);
+  return {id:r.id,title:r.title,...r.data,recordRevision:r.revision,state:w.state,revision:w.revision,evidenceCurrent:w.assurance.evidenceCurrent,nextActions:w.nextActions.map(a=>a.action),openFindings:this.findings({recordId:id,open:true}).length,createdBy:r.createdBy,updatedAt:w.updatedAt};
+ }
+ list(now:string){return this.all('SELECT id FROM growth_workflow_records WHERE tenant_id=? AND module=? AND erased=0 ORDER BY created_at DESC,rowid DESC LIMIT 200',this.tenant,this.module).map(r=>this.summary(String(r.id),now));}
+ detail(id:string,now:string){const r=this.record(id);return {record:r,workflow:this.workflowDetail(r.id,now)};}
+ exportRecord(id:string,now:string){return {format:'growth-'+this.module+'-v1',exportedAt:iso(now),...this.detail(id,now)};}
+ /** Erasure clears the title, text fields and evidence text; dates, amounts, scores, states and hashes stay for audit. */
+ erase(id:string,by:string,now:string){
+  const who=actor(by);
+  return this.tx(()=>{
+   const r=this.recordRow(refId(id,'The record'));if(!r)bad('not_found','Record not found.');if(Number(r!.erased))return {erased:false};
+   const data=JSON.parse(String(r!.data_json)) as Record<string,unknown>;
+   for(const f of this.schema.fields)if(data[f.key]!==undefined&&(['text','textarea','list'].includes(f.kind)||f.personal))data[f.key]=f.kind==='list'?['[erased]']:'[erased]';
+   this.run("UPDATE growth_workflow_records SET title='[erased]',data_json=?,erased=1,revision=revision+1 WHERE tenant_id=? AND module=? AND id=?",JSON.stringify(data),this.tenant,this.module,r!.id);
+   this.eraseWorkflow(String(r!.id),who,now);return {erased:true};
+  });
+ }
+}
+
+const uiKinds={text:'text',textarea:'textarea',date:'date',instant:'datetime',currency:'text',signedMinor:'money',whole:'number',list:'list'} as const;
+const uiField=(prefix:string,f:RecordField):UiField=>({name:prefix+f.key,label:f.label,kind:uiKinds[f.kind],...(f.required!==false?{required:true}:{}),...(f.hint?{hint:f.hint}:{})});
+/** The standard admin module of a record-workflow pack: records, evidence, history, findings, export, erasure and the console. */
+export function recordWorkflowModule<S extends RecordWorkflowStore>(module:string,permission:string,schema:RecordSchema,contract:WorkflowContract,store:()=>S,labels:{title:string;intro:string;itemLabel:string}):ModuleApi<S>{
+ const id=(p:URLSearchParams)=>String(p.get('id')||'');
+ const actionNames=[...contract.actions.map(a=>a.action),'replace-evidence'];
+ const inputHint=contract.actions.filter(a=>a.inputFields.length).map(a=>a.action+': '+a.inputFields.join(', ')).join('; ');
+ return {module,permission,
+  queries:{
+   records:{run:({store,now})=>({records:store.list(now)})},
+   record:{run:({store,now},p)=>store.detail(id(p),now)},
+   evidence:{run:({store,now},p)=>{const w=store.detail(id(p),now).workflow;return {state:w.state,revision:w.revision,evidenceCurrent:w.assurance.evidenceCurrent,evidence:w.evidence.map(e=>({...e,applied:w.appliedEvidence.includes(e.id)}))};}},
+   history:{run:({store,now},p)=>({history:store.detail(id(p),now).workflow.history})},
+   findings:{run:({store},p)=>({findings:store.findings({open:p.get('open')==='1'})})},
+   export:{owner:true,run:({store,now},p)=>store.exportRecord(id(p),now)},
+  },
+  commands:{
+   'create-record':{fields:['record','requestKey'],run:({store,actor,now},b)=>store.createRecord(b.record,actor,now,b.requestKey)},
+   'update-record':{fields:['recordId','record','revision'],run:({store,actor,now},b)=>store.updateRecord(String(b.recordId),b.record,b.revision,actor,now)},
+   ...workflowCommands('recordId'),
+   erase:{owner:true,fields:['recordId'],run:({store,actor,now},b)=>store.erase(String(b.recordId),actor,now)},
+  } as ModuleApi<S>['commands'],
+  ui:{title:labels.title,intro:labels.intro,
+   views:[
+    {query:'records',title:labels.title,columns:[{key:'title',label:labels.itemLabel},{key:'state',label:'State'},...schema.fields.filter(f=>f.column).map(f=>({key:f.key,label:f.label,...(f.money?{money:f.money}:{})})),{key:'nextActions',label:'Next steps'},{key:'evidenceCurrent',label:'Evidence current'},{key:'openFindings',label:'Open findings'},{key:'id',label:'ID'}],
+     rowActions:[{command:'act',label:'Workflow step',fields:[{name:'workflowAction',label:'Step',kind:'select',options:actionNames,required:true},{name:'evidenceIds',label:'Evidence IDs (comma separated)',kind:'list'},{name:'input',label:'Input (JSON)'+(inputHint?' — '+inputHint:''),kind:'json'}],map:{recordId:'id',revision:'revision'}},
+      {command:'add-evidence',label:'Add evidence',fields:[{name:'kind',label:'Kind',kind:'select',options:[...evidenceKinds],required:true},{name:'description',label:'Description',kind:'text',required:true},{name:'content',label:'What was checked (no passwords or card numbers)',kind:'textarea',required:true},{name:'observedAt',label:'Observed at',kind:'datetime',required:true},{name:'validUntil',label:'Valid until',kind:'datetime',required:true},{name:'requestKey',label:'',kind:'key'}],map:{recordId:'id'}},
+      {command:'erase',label:'Erase',owner:true,confirm:'Erase this record’s text and evidence text? Dates, amounts, states and hashes stay for audit.',map:{recordId:'id'}}]},
+    {query:'evidence',title:'Evidence of a record',params:[{name:'id',label:labels.itemLabel+' ID',kind:'text',required:true}],columns:[{key:'kind',label:'Kind'},{key:'description',label:'Description'},{key:'submittedBy',label:'Submitted by'},{key:'verifiedBy',label:'Verified by'},{key:'validUntil',label:'Valid until'},{key:'current',label:'Current'},{key:'applied',label:'Used'},{key:'revoked',label:'Revoked'},{key:'id',label:'ID'}],
+     rowActions:[{command:'verify-evidence',label:'Verify',confirm:'Confirm you checked this evidence yourself.',map:{evidenceId:'id',revision:'revision'}},{command:'revoke-evidence',label:'Revoke',fields:[{name:'reason',label:'Reason',kind:'text',required:true}],map:{evidenceId:'id',revision:'revision'}}]},
+    {query:'history',title:'Workflow history',params:[{name:'id',label:labels.itemLabel+' ID',kind:'text',required:true}],columns:[{key:'seq',label:'#'},{key:'at',label:'When'},{key:'actor',label:'Who'},{key:'action',label:'Step'},{key:'from',label:'From'},{key:'to',label:'To'},{key:'detail',label:'Detail'}]},
+    {query:'findings',title:'Care findings',params:[{name:'open',label:'Open only',kind:'checkbox'}],columns:[{key:'recordId',label:labels.itemLabel},{key:'rule',label:'Rule'},{key:'state',label:'State'},{key:'openedAt',label:'Opened'},{key:'closedAt',label:'Closed'},{key:'lastResult',label:'Last check'},{key:'lastReason',label:'Reason'},{key:'detail',label:'Detail'}]}],
+   forms:[{command:'create-record',title:'New '+labels.itemLabel.toLowerCase(),fields:[{name:'record.title',label:labels.itemLabel,kind:'text',required:true},...schema.fields.map(f=>uiField('record.data.',f)),...schema.config.map(f=>uiField('record.config.',f)),{name:'requestKey',label:'',kind:'key'}],submit:'Create',done:'Created'},
+    {command:'care-check',title:'Run care checks now',intro:'Also runs on the schedule. A failing check opens a finding; only a later passing check closes it.',fields:[],submit:'Check',done:'Checked'}]},
  };
 }

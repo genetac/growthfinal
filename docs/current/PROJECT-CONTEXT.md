@@ -44,7 +44,8 @@ What remains is listed in the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md).
 - The Universal Engine review package is imported as the isolated operator-side component `universal-engine/` (own package, excluded from the root typecheck, never in client kits; pair `universal-engine-component`). Its Windows defects are repaired.
 - The kernel now has an **evidence-workflow service** (`kernel/node/workflow.ts`, `kernel/php/Workflow.php`). It runs a pack's language-neutral workflow contract and handles evidence verified by another person, validity windows, revocation, the independent-actor rule, append-only history, and care findings that only a passing check closes. `contract.json` carries the workflow contract to PHP.
 - **cash-flow** is the first of the 22 capabilities rebuilt as a native pack (39 packs now), end to end on Node and PHP (pair `cash-flow`). It is provisional and mapped as a partial slice of the accounting solution.
-- The other 21 capabilities are not started. Status, ownership and evidence per capability: [expansion record](EXPANSION-CAPABILITY-RECORD.md).
+- Batch 1 adds **tax-workspace, fx-exposure, risk-register and policy-register** (43 packs) on the kernel's record-workflow layer, which handles typed records, edits before the workflow starts, export, erasure and the console (pair `expansion-batch-1`).
+- The other 17 capabilities are not started. Status, ownership and evidence per capability: [expansion record](EXPANSION-CAPABILITY-RECORD.md).
 
 ## Layer-by-layer module review (3 November 2026)
 
