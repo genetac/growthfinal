@@ -323,6 +323,22 @@
         }
       ],
       "receipt": "tests/completed/ue-health-20261105143053848.json"
+    },
+    {
+      "id": "ue-health-alerts",
+      "purpose": "UE health alerts: a health report with problems (degraded or stale components) opens one alert per incident, routed like care alerts (email, signed webhook, escalation) with health wording; repeated problem reports add nothing; a healthy report marks the alert healthy again while people still acknowledge and resolve it; a scheduled check opens a missing-report alert when no newer report arrives within the stale window, and the next report closes it; installation times are judged against the report's own time so client clock skew raises nothing; unknown components raise nothing; incidents stay inside their business; ignored older reports change nothing; the check needs the worker grant and the operator worker registers it",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ue-health-alerts/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ue-health-alerts/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ue-health-alerts-20261105144830184.json"
     }
   ]
 }

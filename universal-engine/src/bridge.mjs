@@ -94,6 +94,43 @@ function envelope(e, business) {
     fail("invalid_input", "Entity does not match the finding");
   return e;
 }
+/** A new open alert plus its delivery and escalation jobs, from the business's routing settings. */
+function newAlert({ alertId, ...fields }, r, now) {
+  const emailTo = r.enabled ? r.email : [],
+    webhook = r.webhook ?? null,
+    escalateMs = r.escalateAfterMinutes ? r.escalateAfterMinutes * 60000 : null;
+  const jobs = [];
+  if (emailTo.length) jobs.push({ id: "email-" + alertId, kind: "alert.email", data: { alert: alertId } });
+  if (webhook) jobs.push({ id: "webhook-" + alertId, kind: "alert.webhook", data: { alert: alertId, event: "alert.opened" } });
+  if (escalateMs)
+    jobs.push({ id: "escalate-" + alertId, kind: "alert.escalate", data: { alert: alertId }, availableAt: now + escalateMs });
+  return {
+    change: {
+      type: "ue-alert",
+      id: alertId,
+      expected: 0,
+      data: {
+        state: "open",
+        findingState: "open",
+        ...fields,
+        assignedTo: "business-owners",
+        delivery: {
+          channel: "dashboard",
+          state: "delivered",
+          atMs: now,
+          ...(emailTo.length ? { email: { state: "queued", recipients: emailTo.length, job: "email-" + alertId } } : {}),
+          ...(webhook ? { webhook: { state: "queued", target: webhook, job: "webhook-" + alertId } } : {}),
+        },
+        ...(escalateMs ? { escalation: { state: "scheduled", dueMs: now + escalateMs, job: "escalate-" + alertId } } : {}),
+        receivedMs: now,
+      },
+    },
+    jobs,
+    emailQueued: emailTo.length > 0,
+  };
+}
+const slug = (name) => name.replace(/[^a-z0-9]+/gi, "_").toLowerCase();
+const PROBLEM = new Set(["DEGRADED", "STALE", "UNAVAILABLE"]);
 const emailList = (list, name) => {
   if (!Array.isArray(list) || list.length > 10) fail("invalid_input", `List up to 10 ${name}`);
   return [
@@ -150,36 +187,18 @@ export class Bridge {
           ? { type: "ue-installation", id: e.installationId, expected: inst.revision, data: instData }
           : { type: "ue-installation", id: e.installationId, expected: 0, data: instData },
       );
-      if (e.eventType === "installation.health_reported") {
-        const old = await this.e.store.get(s.tenant, business, "ue-installation-health", e.installationId);
-        if (old && Date.parse(old.data.reportedAt) >= Date.parse(e.payload.reportedAt))
-          return { changes, result: { installation: e.installationId, stored: false, ignored: "older than the stored report" } };
-        changes.push({
-          type: "ue-installation-health",
-          id: e.installationId,
-          expected: old ? old.revision : 0,
-          data: { installationId: e.installationId, runtime: e.source.runtime, eventId: e.eventId, receivedMs: now, ...e.payload },
-        });
-        return { changes, result: { installation: e.installationId, stored: true } };
-      }
+      if (e.eventType === "installation.health_reported") return this.healthReport(s, business, e, changes, now);
       const prior = await this.e.store.get(s.tenant, business, "ue-alert", alertId);
       const route = await this.e.store.get(s.tenant, business, "ue-alert-route", "route");
       const r = route?.data ?? {};
-      const emailTo = r.enabled ? r.email : [],
-        webhook = r.webhook ?? null,
-        escalateMs = r.escalateAfterMinutes ? r.escalateAfterMinutes * 60000 : null;
       const jobs = [];
       let result;
       if (e.eventType === "care.finding.opened") {
         if (prior) result = { alert: alertId, created: false, state: prior.data.state };
         else {
-          changes.push({
-            type: "ue-alert",
-            id: alertId,
-            expected: 0,
-            data: {
-              state: "open",
-              findingState: "open",
+          const made = newAlert(
+            {
+              alertId,
               installationId: e.installationId,
               module: e.source.moduleId,
               runtime: e.source.runtime,
@@ -188,25 +207,13 @@ export class Bridge {
               reason: e.payload.reason,
               openedAt: e.payload.openedAt,
               eventId: e.eventId,
-              assignedTo: "business-owners",
-              delivery: {
-                channel: "dashboard",
-                state: "delivered",
-                atMs: now,
-                ...(emailTo.length ? { email: { state: "queued", recipients: emailTo.length, job: "email-" + alertId } } : {}),
-                ...(webhook ? { webhook: { state: "queued", target: webhook, job: "webhook-" + alertId } } : {}),
-              },
-              ...(escalateMs ? { escalation: { state: "scheduled", dueMs: now + escalateMs, job: "escalate-" + alertId } } : {}),
-              receivedMs: now,
             },
-          });
-          if (emailTo.length)
-            jobs.push({ id: "email-" + alertId, kind: "alert.email", data: { alert: alertId } });
-          if (webhook)
-            jobs.push({ id: "webhook-" + alertId, kind: "alert.webhook", data: { alert: alertId, event: "alert.opened" } });
-          if (escalateMs)
-            jobs.push({ id: "escalate-" + alertId, kind: "alert.escalate", data: { alert: alertId }, availableAt: now + escalateMs });
-          result = { alert: alertId, created: true, state: "open", ...(emailTo.length ? { emailQueued: true } : {}) };
+            r,
+            now,
+          );
+          changes.push(made.change);
+          jobs.push(...made.jobs);
+          result = { alert: alertId, created: true, state: "open", ...(made.emailQueued ? { emailQueued: true } : {}) };
         }
       } else if (prior) {
         changes.push({
@@ -335,9 +342,12 @@ export class Bridge {
     const info = await mailer.sendMail({
       from,
       to,
-      subject: escalation
-        ? `Escalated: care alert not acknowledged - ${d.module} - ${d.rule}`
-        : `Care alert: ${d.module} - ${d.rule}`,
+      subject:
+        d.kind === "health"
+          ? `${escalation ? "Escalated: health alert not acknowledged" : "Health alert"} - ${d.installationId} - ${d.rule}`
+          : escalation
+            ? `Escalated: care alert not acknowledged - ${d.module} - ${d.rule}`
+            : `Care alert: ${d.module} - ${d.rule}`,
       text: [
         ...(escalation ? [`Nobody has acknowledged this alert after ${waited} minutes.`, ""] : []),
         `Business: ${business}`,
@@ -469,6 +479,141 @@ export class Bridge {
     } while (after && out.length < 2000);
     return out;
   }
+  /** One installation's state from its latest report: bridge delivery, scheduled jobs and care checks, or STALE. */
+  assess(r, now) {
+    const h = this.health,
+      component = (name, state, detail) => ({ name, state, detail }),
+      // Installation times are compared with the report's own time, so a skewed client clock cannot fake a backlog;
+      // only the arrival of reports is judged by the engine's clock.
+      ago = (iso) => Date.parse(r.reportedAt) - Date.parse(iso);
+    const bridge =
+      r.outbox.dead > 0
+        ? component("bridge delivery", "DEGRADED", `${r.outbox.dead} event(s) could not be delivered and wait for an operator.`)
+        : r.oldestPendingAt && ago(r.oldestPendingAt) > h.backlogMinutes * 60000
+          ? component("bridge delivery", "DEGRADED", `Events have waited since ${r.oldestPendingAt}.`)
+          : r.deliveryFailed
+            ? component("bridge delivery", "DEGRADED", "The last delivery run stopped with an error.")
+            : component("bridge delivery", "HEALTHY", `${r.outbox.pending + r.outbox.leased + r.outbox.retry} event(s) waiting.`);
+    const scheduled =
+      r.scheduled.failed > 0
+        ? component("scheduled jobs", "DEGRADED", `${r.scheduled.failed} of ${r.scheduled.jobs} scheduled job(s) failed in the last run.`)
+        : r.scheduled.jobs - r.scheduled.skipped > 0
+          ? component("scheduled jobs", "HEALTHY", `${r.scheduled.jobs - r.scheduled.skipped} job(s) ran.`)
+          : component("scheduled jobs", "UNKNOWN", "No scheduled job ran for an enabled module.");
+    const care = !r.care.lastCheckAt
+      ? component("care checks", "UNKNOWN", "No care check has run.")
+      : ago(r.care.lastCheckAt) > h.careCheckHours * 3600000
+        ? component("care checks", "STALE", `Care checks last ran at ${r.care.lastCheckAt}.`)
+        : component("care checks", "HEALTHY", `${r.care.modules} module(s) checked; ${r.care.openFindings} open finding(s).`);
+    const components = [bridge, scheduled, care],
+      stale = now - r.receivedMs > h.reportStaleMinutes * 60000;
+    return {
+      state: stale ? "STALE" : worst(components.map((c) => c.state)),
+      components,
+      ...(stale ? { staleReason: `No report since ${new Date(r.receivedMs).toISOString()}; the details below are from then.` } : {}),
+    };
+  }
+  /** Stores a newer health report. A report with problems opens one health alert per incident (routed like care alerts);
+   * a report without problems marks that alert "healthy again" (people still acknowledge and resolve it); any fresh report
+   * ends a missing-report incident. Each report schedules a check that raises an alert if no newer report arrives in time. */
+  async healthReport(s, business, e, changes, now) {
+    const old = await this.e.store.get(s.tenant, business, "ue-installation-health", e.installationId);
+    if (old && Date.parse(old.data.reportedAt) >= Date.parse(e.payload.reportedAt))
+      return { changes, result: { installation: e.installationId, stored: false, ignored: "older than the stored report" } };
+    const route = (await this.e.store.get(s.tenant, business, "ue-alert-route", "route"))?.data ?? {};
+    const data = { installationId: e.installationId, runtime: e.source.runtime, eventId: e.eventId, receivedMs: now, ...e.payload },
+      jobs = [],
+      events = [];
+    let incident = old?.data.incident ?? null;
+    const close = async (why) => {
+      const a = await this.e.store.get(s.tenant, business, "ue-alert", incident.alert);
+      if (a && a.data.findingState === "open")
+        changes.push({ type: "ue-alert", id: incident.alert, expected: a.revision, data: { ...a.data, findingState: "closed", closedAt: e.payload.reportedAt, closedReason: why } });
+      events.push({ kind: "health.incident.closed", subject: incident.alert });
+      incident = null;
+    };
+    if (incident?.rule === "report_stale") await close("a new health report arrived");
+    const problems = this.assess(data, now).components.filter((c) => PROBLEM.has(c.state));
+    let opened = null;
+    if (problems.length && !incident) {
+      const alertId = "alert-" + digest([e.installationId, "health", e.payload.reportedAt].join("\u0000")).slice(0, 32);
+      const made = newAlert(
+        {
+          alertId,
+          kind: "health",
+          installationId: e.installationId,
+          module: "installation-health",
+          runtime: e.source.runtime,
+          recordId: null,
+          rule: slug(problems[0].name),
+          reason: problems.map((c) => `${c.name}: ${c.detail}`).join(" "),
+          openedAt: e.payload.reportedAt,
+          eventId: e.eventId,
+        },
+        route,
+        now,
+      );
+      changes.push(made.change);
+      jobs.push(...made.jobs);
+      incident = { alert: alertId, rule: made.change.data.rule, openedAt: e.payload.reportedAt };
+      opened = alertId;
+      events.push({ kind: "health.incident.opened", subject: alertId });
+    } else if (!problems.length && incident) await close("the installation reported healthy again");
+    jobs.push({
+      id: "stale-" + e.eventId,
+      kind: "health.stale",
+      data: { installation: e.installationId, eventId: e.eventId },
+      availableAt: now + this.health.reportStaleMinutes * 60000,
+    });
+    changes.push({
+      type: "ue-installation-health",
+      id: e.installationId,
+      expected: old ? old.revision : 0,
+      data: { ...data, ...(incident ? { incident } : {}) },
+    });
+    return {
+      changes,
+      jobs,
+      events,
+      result: { installation: e.installationId, stored: true, ...(opened ? { alert: opened } : {}), incident: incident?.alert ?? null },
+    };
+  }
+  /** Worker: if no newer report arrived since this one, open a missing-report alert (unless an incident is already open). */
+  async staleCheck(job, token) {
+    const { business } = job;
+    return this.e.execute(token, "alert.delivery", business, "stale-check-" + job.id, job.data, async (s) => {
+      const h = await this.e.store.get(s.tenant, business, "ue-installation-health", job.data.installation);
+      if (!h || h.data.eventId !== job.data.eventId) return { result: { skipped: "a newer report arrived" } };
+      if (h.data.incident) return { result: { skipped: "an incident is already open", alert: h.data.incident.alert } };
+      const now = this.e.store.now(),
+        openedAt = new Date(now).toISOString();
+      const route = (await this.e.store.get(s.tenant, business, "ue-alert-route", "route"))?.data ?? {};
+      const alertId = "alert-" + digest([job.data.installation, "health-stale", job.data.eventId].join("\u0000")).slice(0, 32);
+      const made = newAlert(
+        {
+          alertId,
+          kind: "health",
+          installationId: job.data.installation,
+          module: "installation-health",
+          runtime: h.data.runtime,
+          recordId: null,
+          rule: "report_stale",
+          reason: `No health report since ${h.data.reportedAt}.`,
+          openedAt,
+          eventId: job.data.eventId,
+        },
+        route,
+        now,
+      );
+      const incident = { alert: alertId, rule: "report_stale", openedAt };
+      return {
+        changes: [made.change, { type: "ue-installation-health", id: job.data.installation, expected: h.revision, data: { ...h.data, incident } }],
+        jobs: made.jobs,
+        events: [{ kind: "health.incident.opened", subject: alertId }],
+        result: { alert: alertId },
+      };
+    });
+  }
   /** Separate health dimensions for one business (spec 14.1); there is deliberately no single overall state. */
   async healthView(token, business) {
     const s = await this.e.session(token, "data.read", business),
@@ -541,36 +686,16 @@ export class Bridge {
         installations.push({ id: i.id, runtime: i.data.runtime, state: "UNKNOWN", lastSeenMs: i.data.lastSeenMs, components: [component("health report", "UNKNOWN", "No health report received.")] });
         continue;
       }
-      const ago = (iso) => now - Date.parse(iso);
-      const bridge =
-        r.outbox.dead > 0
-          ? component("bridge delivery", "DEGRADED", `${r.outbox.dead} event(s) could not be delivered and wait for an operator.`)
-          : r.oldestPendingAt && ago(r.oldestPendingAt) > h.backlogMinutes * 60000
-            ? component("bridge delivery", "DEGRADED", `Events have waited since ${r.oldestPendingAt}.`)
-            : r.deliveryFailed
-              ? component("bridge delivery", "DEGRADED", "The last delivery run stopped with an error.")
-              : component("bridge delivery", "HEALTHY", `${r.outbox.pending + r.outbox.leased + r.outbox.retry} event(s) waiting.`);
-      const scheduled =
-        r.scheduled.failed > 0
-          ? component("scheduled jobs", "DEGRADED", `${r.scheduled.failed} of ${r.scheduled.jobs} scheduled job(s) failed in the last run.`)
-          : r.scheduled.jobs - r.scheduled.skipped > 0
-            ? component("scheduled jobs", "HEALTHY", `${r.scheduled.jobs - r.scheduled.skipped} job(s) ran.`)
-            : component("scheduled jobs", "UNKNOWN", "No scheduled job ran for an enabled module.");
-      const care = !r.care.lastCheckAt
-        ? component("care checks", "UNKNOWN", "No care check has run.")
-        : ago(r.care.lastCheckAt) > h.careCheckHours * 3600000
-          ? component("care checks", "STALE", `Care checks last ran at ${r.care.lastCheckAt}.`)
-          : component("care checks", "HEALTHY", `${r.care.modules} module(s) checked; ${r.care.openFindings} open finding(s).`);
-      const stale = now - r.receivedMs > h.reportStaleMinutes * 60000;
-      const components = [bridge, scheduled, care];
+      const a = this.assess(r, now);
       installations.push({
         id: i.id,
         runtime: r.runtime,
         reportedAt: r.reportedAt,
         receivedMs: r.receivedMs,
-        state: stale ? "STALE" : worst(components.map((c) => c.state)),
-        ...(stale ? { staleReason: `No report since ${new Date(r.receivedMs).toISOString()}; the details below are from then.` } : {}),
-        components,
+        state: a.state,
+        ...(a.staleReason ? { staleReason: a.staleReason } : {}),
+        components: a.components,
+        ...(r.incident ? { incident: r.incident } : {}),
       });
     }
     return {

@@ -18,6 +18,14 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## UE health alerts — 5 November 2026
+
+- **New:** health incidents open routed alerts (email, webhook, escalation) and are marked healthy again; the `health.stale` worker job raises missing-report alerts; installation times judged against the report time; console wording; shared helper `tests/helpers/ue-health-report.mjs`.
+- **New pair `ue-health-alerts`** (3 tests). Reran: `ue-bridge`, `ue-alert-email`, `ue-alert-escalation`, `ue-health` (18/18).
+- **Browser check** on a local engine with synthetic reports.
+- **Runs here:** current stage 104/104; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because only engine and console code changed.
+- **Not run:** a real host, mail provider or webhook receiver; job pruning.
+
 ## UE installation health — 5 November 2026
 
 - **New:** `installation.health_reported` (contract updated) sent by the Node and PHP kernels from the kit cron scripts; engine storage of the latest report per installation; `GET /v1/health` with five separate dimensions; `health` operator thresholds; console Health section; PHP helper `tests/helpers/php-ue-health.php`.

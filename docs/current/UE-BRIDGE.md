@@ -117,7 +117,20 @@ Operator thresholds go in `configuration.json` `health` (`reportStaleMinutes`, `
 
 **Browser check (5 November 2026).** On a local engine with synthetic reports from two installations, the five cards display, with one installation healthy and one degraded with its reasons.
 
-**Not run.** A real host's cron, PHP 8.1/Linux, alerts raised from health changes, a worker heartbeat, provider API checks, and data-integrity reporting.
+**Not run.** A real host's cron, PHP 8.1/Linux, a worker heartbeat, provider API checks, and data-integrity reporting.
+
+## Health alerts (pair `ue-health-alerts`, local verification)
+
+- **Incidents.** A stored report whose bridge delivery, scheduled jobs or care checks are DEGRADED, STALE or UNAVAILABLE opens one alert (`kind: "health"`, module `installation-health`, rule named after the first problem, for example `bridge_delivery`). UNKNOWN components (nothing ran yet) open nothing.
+- **One alert per incident.** Further reports with problems add nothing. A report without problems marks the alert "healthy again" (`findingState: closed`, with a reason); the alert stays open until a person acknowledges and resolves it.
+- **Routing.** Health alerts use the business's existing routing: email (subject "Health alert - <installation> - <rule>"), signed webhook and escalation.
+- **Missing reports.** Each stored report schedules a `health.stale` job due after `reportStaleMinutes` (90 by default). If no newer report has arrived and no incident is open, it opens a `report_stale` alert; the next report closes it. The operator worker registers this job.
+- **Clock skew.** Installation times (oldest waiting event, last care check) are compared with the report's own `reportedAt`; only the arrival of reports is judged by the engine clock. An installation whose clock is wrong cannot fake or hide a backlog this way.
+- **Console.** Health alerts appear under Care alerts as "Installation health · <installation> · <rule>"; the Health section points to an open incident.
+
+**Browser check (5 November 2026).** On a local engine with synthetic reports: one open health alert and one marked healthy again, and the Health card pointing to the open incident.
+
+**Not run.** A real host, a real mail provider or webhook receiver, and an engine worker running on a schedule. One `health.stale` job is stored per report; finished jobs are not pruned yet.
 
 ## What v0.1 proves (pair `ue-bridge`, local verification)
 
@@ -142,7 +155,7 @@ Against a live engine HTTP server on loopback:
 | Email alert channel | 2 | Locally tested against a loopback SMTP server; a real provider is not tested |
 | Webhook channel; escalation when an alert is not acknowledged in time | 2 | Locally tested against a loopback receiver; one escalation level; real receivers not tested |
 | Installation registration flow and credential rotation in the console (tokens are issued with `auth.issue` today) | 3 | Partly implemented |
-| Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Locally tested; provider API and data integrity are shown as not configured / unknown; no health alerts or worker heartbeat yet |
+| Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Locally tested, with health alerts and missing-report alerts; provider API and data integrity are shown as not configured / unknown; no worker heartbeat yet |
 | Served Node kit run of the cron delivery (Node is verified in-process) | 3 | Not run |
 | Real hosted PostgreSQL and Cloudflare R2 accounts | 4 | Not run; needs owner credentials |
 | Migration manager (inventory, backup, compare, writer fence, switch, retention) and the first synthetic cutover | 5 | Not started |

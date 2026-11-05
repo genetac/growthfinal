@@ -172,15 +172,17 @@ function alertCard(a) {
     title = document.createElement("strong"),
     chip = document.createElement("span");
   head.className = "alert-head";
-  title.textContent = `${a.module} · ${a.rule}`;
+  title.textContent = a.kind === "health" ? `Installation health · ${a.installationId} · ${a.rule}` : `${a.module} · ${a.rule}`;
   chip.className = "chip";
-  chip.textContent = a.state + (a.findingState === "closed" ? " · check passing again" : "");
+  chip.textContent =
+    a.state + (a.findingState === "closed" ? (a.kind === "health" ? " · healthy again" : " · check passing again") : "");
   head.append(title, chip);
   const dl = document.createElement("dl");
   row(dl, "Reason", a.reason);
   row(dl, "Opened", new Date(a.openedAt).toLocaleString());
   row(dl, "Installation", `${a.installationId} (${a.runtime})`);
-  row(dl, "Record", a.recordId);
+  if (a.recordId) row(dl, "Record", a.recordId);
+  if (a.closedReason) row(dl, "Closed", `${a.closedReason} · ${when(Date.parse(a.closedAt))}`);
   row(dl, "Assigned to", a.assignedTo === "business-owners" ? "Business owners" : a.assignedTo);
   row(dl, "Dashboard", "Delivered " + when(a.delivery?.atMs));
   row(dl, "Email", emailLine(a.delivery?.email));
@@ -260,6 +262,7 @@ function healthCard(d) {
     const sub = document.createElement("ul");
     if (i.staleReason) line(sub, i.staleReason);
     for (const c of i.components) line(sub, `${c.name}: ${word(c.state)} · ${c.detail}`);
+    if (i.incident) line(sub, `Open health alert since ${when(Date.parse(i.incident.openedAt))} (${i.incident.rule}); see Care alerts.`);
     ul.lastElementChild.append(sub);
   }
   if (ul.childElementCount) li.append(ul);
