@@ -132,6 +132,24 @@ Operator thresholds go in `configuration.json` `health` (`reportStaleMinutes`, `
 
 **Not run.** A real host, a real mail provider or webhook receiver, and an engine worker running on a schedule. One `health.stale` job is stored per report; finished jobs are not pruned yet.
 
+## Installation setup and credential rotation (pair `ue-installations`, local verification)
+
+**Who.** A staff token with `installation.*` (or the specific `installation.register`, `installation.rotate`, `installation.revoke`) for the business. Alert managers (`alert.*`) and installation tokens cannot do this. The console's **Installations** section does all three; `GET /v1/installations?business=…` lists them.
+
+**Register.** The administrator gives an installation ID, a name, the runtime and a token lifetime (1 to 90 days; 90 is the engine's token limit). The reply contains the token and the environment settings (`GROWTH_UE_MODE`, `GROWTH_UE_BUSINESS`, `GROWTH_UE_INSTALLATION`, `GROWTH_UE_TOKEN`; the operator adds `GROWTH_UE_URL`). The console shows them once, in a box the person closes after storing them. Records keep only the token ID and expiry; `ue_tokens` keeps a hash. As with `auth.issue`, the sealed command result keeps the reply so that a retried request returns the same answer instead of a second token.
+
+**Binding.** The token may only send `bridge.event` for that business. Once an installation ID is registered, only its own tokens are accepted for it, and a registered token cannot speak for any other ID. Tokens issued earlier with `auth.issue` still work for unregistered IDs, and the health view marks those installations "not registered".
+
+**Rotate.** A new token is issued. The old one keeps working for 0 to 72 hours (default 24; 0 ends it at once, and an already expired token gets no overlap). A token still in an overlap from an earlier rotation ends immediately.
+
+**Revoke.** A reason is required. Every token of the installation ends, and a revoked installation is not reactivated (register a new ID instead). In the health view it is listed as retired (NOT_CONFIGURED) and no longer counts towards the application state.
+
+**Health.** Each registered installation has a credential component: valid (HEALTHY), under 14 days to expiry (DEGRADED, "rotate it"), expired (UNAVAILABLE). Registered installations that have not reported yet are listed as UNKNOWN.
+
+**Browser check (5 November 2026).** On a local engine: register (settings shown once), rotate with a two-hour overlap (both expiry times shown), revoke (the settings box clears and the health card updates).
+
+**Not run.** A real host using a registered token, rotation without downtime on a live site, and a reminder before tokens expire (the health view shows it; no alert or email is sent yet).
+
 ## What v0.1 proves (pair `ue-bridge`, local verification)
 
 Against a live engine HTTP server on loopback:
@@ -154,7 +172,7 @@ Against a live engine HTTP server on loopback:
 | UE console screen for alerts | 2, 6 | Locally tested and browser checked (local) |
 | Email alert channel | 2 | Locally tested against a loopback SMTP server; a real provider is not tested |
 | Webhook channel; escalation when an alert is not acknowledged in time | 2 | Locally tested against a loopback receiver; one escalation level; real receivers not tested |
-| Installation registration flow and credential rotation in the console (tokens are issued with `auth.issue` today) | 3 | Partly implemented |
+| Installation registration flow and credential rotation in the console | 3 | Locally tested and browser checked; no expiry reminder alert yet; not used on a real host |
 | Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Locally tested, with health alerts and missing-report alerts; provider API and data integrity are shown as not configured / unknown; no worker heartbeat yet |
 | Served Node kit run of the cron delivery (Node is verified in-process) | 3 | Not run |
 | Real hosted PostgreSQL and Cloudflare R2 accounts | 4 | Not run; needs owner credentials |

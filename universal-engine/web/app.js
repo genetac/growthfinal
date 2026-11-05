@@ -101,6 +101,11 @@ $("access-form").addEventListener("submit", (e) => {
       $("alert-summary").textContent = "Alerts are not available with this token: " + e.message;
     }
     try {
+      await loadInstallations();
+    } catch (e) {
+      $("install-summary").textContent = "Installations are not available with this token: " + e.message;
+    }
+    try {
       await loadHealth();
     } catch (e) {
       $("health-summary").textContent = "Health is not available with this token: " + e.message;
@@ -218,6 +223,121 @@ function alertCard(a) {
   }
   return li;
 }
+const CREDENTIAL_WORDS = {
+  valid: "Token valid",
+  "expires-soon": "Token expires soon: rotate it",
+  expired: "Token expired: rotate it",
+  revoked: "Revoked",
+};
+function showSecret(x) {
+  const s = x.setup;
+  $("install-secret-text").textContent = [
+    `GROWTH_UE_MODE=${s.GROWTH_UE_MODE}`,
+    `GROWTH_UE_BUSINESS=${s.GROWTH_UE_BUSINESS}`,
+    `GROWTH_UE_INSTALLATION=${s.GROWTH_UE_INSTALLATION}`,
+    `GROWTH_UE_TOKEN=${s.GROWTH_UE_TOKEN}`,
+    `GROWTH_UE_URL=<this engine's https address>`,
+    "",
+    `Valid until ${when(x.expiresMs)}.` + (x.previousTokenEndsMs ? ` The previous token stops working at ${when(x.previousTokenEndsMs)}.` : ""),
+  ].join("\n");
+  $("install-secret").hidden = false;
+  $("install-secret").scrollIntoView({ block: "nearest" });
+}
+$("install-secret-hide").addEventListener("click", () => {
+  $("install-secret-text").textContent = "";
+  $("install-secret").hidden = true;
+});
+function installCard(i) {
+  const li = document.createElement("li"),
+    head = document.createElement("div"),
+    title = document.createElement("strong"),
+    chip = document.createElement("span"),
+    dl = document.createElement("dl");
+  li.className = "alert";
+  li.dataset.credential = i.credential;
+  head.className = "alert-head";
+  title.textContent = `${i.label} · ${i.installationId}`;
+  chip.className = "chip";
+  chip.textContent = CREDENTIAL_WORDS[i.credential] ?? i.credential;
+  head.append(title, chip);
+  row(dl, "Runtime", i.runtime);
+  row(dl, "Token", `${i.token.id}… · issued ${when(i.token.issuedMs)} · expires ${when(i.token.expiresMs)}`);
+  if (i.previousTokenEndsMs) row(dl, "Previous token", `works until ${when(i.previousTokenEndsMs)}`);
+  row(dl, "Registered", `${i.registeredBy} · ${when(i.registeredMs)}`);
+  if (i.rotatedMs) row(dl, "Last rotation", `${i.rotatedBy} · ${when(i.rotatedMs)} (${i.rotations} in total)`);
+  if (i.state === "revoked") row(dl, "Revoked", `${i.revokedBy} · ${when(i.revokedMs)} · ${i.revokedReason}`);
+  li.append(head, dl);
+  if (i.state === "active") {
+    const rotate = document.createElement("form"),
+      grace = document.createElement("input"),
+      gl = document.createElement("label"),
+      rb = document.createElement("button");
+    grace.type = "number";
+    grace.min = "0";
+    grace.max = "72";
+    grace.value = "24";
+    gl.textContent = "Old token keeps working for (hours, 0 ends it now)";
+    gl.append(grace);
+    rb.textContent = "Rotate token";
+    rotate.append(gl, rb);
+    rotate.addEventListener("submit", (e) => {
+      e.preventDefault();
+      run(async () => {
+        const x = await command("installation.rotate", { installation: i.installationId, graceHours: Number(grace.value) });
+        showSecret(x);
+        await loadInstallations();
+        await loadHealth().catch(() => {});
+        status("New token issued for " + i.installationId + ".");
+      });
+    });
+    const revoke = document.createElement("form"),
+      reason = document.createElement("input"),
+      rl = document.createElement("label"),
+      vb = document.createElement("button");
+    reason.required = true;
+    reason.maxLength = 500;
+    rl.textContent = "Reason for revoking";
+    rl.append(reason);
+    vb.textContent = "Revoke installation";
+    revoke.append(rl, vb);
+    revoke.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!confirm(`Revoke ${i.installationId}? Its tokens stop working at once and it cannot be re-activated.`)) return;
+      run(async () => {
+        await command("installation.revoke", { installation: i.installationId, reason: reason.value });
+        $("install-secret-text").textContent = "";
+        $("install-secret").hidden = true;
+        await loadInstallations();
+        await loadHealth().catch(() => {});
+        status(i.installationId + " revoked.");
+      });
+    });
+    li.append(rotate, revoke);
+  }
+  return li;
+}
+async function loadInstallations() {
+  const x = await request("/v1/installations?" + new URLSearchParams({ business }));
+  $("install-list").replaceChildren(...x.items.map(installCard));
+  $("install-summary").textContent = x.items.length
+    ? `${x.items.length} registered installation(s) for ${business}.`
+    : "No registered installations. Installations using older tokens still appear under Health as not registered.";
+}
+$("register-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  run(async () => {
+    const x = await command("installation.register", {
+      installation: $("install-id").value.trim(),
+      label: $("install-label").value.trim(),
+      runtime: $("install-runtime").value,
+      days: Number($("install-days").value),
+    });
+    showSecret(x);
+    await loadInstallations();
+    await loadHealth().catch(() => {});
+    status("Installation registered. Copy its settings now.");
+  });
+});
 const HEALTH_WORDS = {
   HEALTHY: "Healthy",
   DEGRADED: "Degraded",
@@ -258,7 +378,7 @@ function healthCard(d) {
   for (const r of d.resources ?? [])
     line(ul, `${r.id} (${r.provider}, ${r.ownership}): ${word(r.state)} · checked ${when(r.checkedMs)}${r.reason ? " · " + r.reason : ""}`);
   for (const i of d.installations ?? []) {
-    line(ul, `${i.id} (${i.runtime}): ${word(i.state)} · reported ${i.reportedAt ? when(Date.parse(i.reportedAt)) : "never"}`);
+    line(ul, `${i.label ? i.label + " · " : ""}${i.id} (${i.runtime}${i.registered === false ? ", not registered" : ""}): ${word(i.state)} · reported ${i.reportedAt ? when(Date.parse(i.reportedAt)) : "never"}`);
     const sub = document.createElement("ul");
     if (i.staleReason) line(sub, i.staleReason);
     for (const c of i.components) line(sub, `${c.name}: ${word(c.state)} · ${c.detail}`);

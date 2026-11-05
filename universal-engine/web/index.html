@@ -93,6 +93,50 @@
           <p id="recipient-status" class="muted"></p>
         </details>
       </section>
+      <section aria-labelledby="installations" id="installations-section">
+        <h2 id="installations">Installations</h2>
+        <p>
+          Register each Growthfinal site that sends events for this business.
+          Its token is shown once, can only send events for this business and
+          this installation, and lasts at most 90 days: rotate it before it
+          expires. Revoking ends every token of the installation.
+        </p>
+        <form id="register-form">
+          <label
+            >Installation ID<input
+              id="install-id"
+              required
+              pattern="[A-Za-z0-9][A-Za-z0-9_.:\-]{0,95}"
+              placeholder="gf-shop-main" /></label
+          ><label
+            >Name<input id="install-label" required maxlength="120"
+              placeholder="Main shop site" /></label
+          ><label
+            >Runtime<select id="install-runtime">
+              <option value="php">PHP</option>
+              <option value="node">Node</option>
+            </select></label
+          ><label
+            >Token lifetime (days, 1-90)<input
+              id="install-days"
+              type="number"
+              min="1"
+              max="90"
+              value="90" /></label
+          ><button>Register installation</button>
+        </form>
+        <div id="install-secret" class="secret" hidden>
+          <p>
+            <strong>Copy these settings now.</strong> The token is not shown
+            again. Put them in the installation's server environment (not in
+            the site files), together with GROWTH_UE_URL.
+          </p>
+          <pre id="install-secret-text"></pre>
+          <button id="install-secret-hide" type="button">I have stored it</button>
+        </div>
+        <p id="install-summary" class="muted">Open a workspace to see installations.</p>
+        <ul id="install-list" class="alert-list" aria-live="polite"></ul>
+      </section>
       <section aria-labelledby="health" id="health-section">
         <h2 id="health">Health</h2>
         <p>

@@ -117,7 +117,10 @@
     "operations": {
       "bridge.event": "Installation token. Records the installation; creates or updates one alert per care finding; stores the latest health report.",
       "alert.acknowledge": "Staff token for the business. Delivery is not acknowledgement.",
-      "alert.resolve": "Staff token for the business, after acknowledgement. Acknowledgement is not resolution."
+      "alert.resolve": "Staff token for the business, after acknowledgement. Acknowledgement is not resolution.",
+      "installation.register": "Staff token with installation.register for the business. Registers an installation ID and returns its token once (bridge.event for that business only, at most 90 days) with the environment settings to install.",
+      "installation.rotate": "Issues a new token; the previous one keeps working for graceHours (0 to 72, default 24; 0 ends it at once). A token left over from an earlier rotation ends immediately.",
+      "installation.revoke": "Ends every token of the installation and marks it revoked; a reason is required. A revoked installation is not reactivated."
     },
     "read": "GET /v1/alerts?business=… with a token holding data.read for that business",
     "alertStates": [
@@ -155,6 +158,15 @@
       "An older report than the stored one is ignored.",
       "GET /v1/health?business=… (data.read) returns five separate dimensions: UE service, provider API, resources, application, data integrity; there is no single overall state.",
       "States: HEALTHY, DEGRADED, UNAVAILABLE, UNKNOWN, NOT_CONFIGURED, NOT_AUTHORIZED, MAINTENANCE, STALE. UNKNOWN, STALE and NOT_CONFIGURED are never shown as HEALTHY."
+    ]
+  },
+  "installations": {
+    "read": "GET /v1/installations?business=… (data.read): registrations with shortened token IDs and expiry; never a token secret.",
+    "rules": [
+      "A token registered to one installation cannot send events for another installation.",
+      "A registered installation accepts only its own tokens; a revoked one accepts none.",
+      "Tokens issued before registration existed (auth.issue) still work for installation IDs that are not registered; the health view marks those installations as not registered.",
+      "Each registered installation's credential appears in the health view: under 14 days to expiry is DEGRADED; expired or revoked is UNAVAILABLE."
     ]
   }
 }

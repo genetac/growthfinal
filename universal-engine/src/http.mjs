@@ -82,6 +82,9 @@ export function createService({
     commands["alert.acknowledge"] = (t, b, k, i) => bridge.acknowledge(t, b, k, i);
     commands["alert.resolve"] = (t, b, k, i) => bridge.resolve(t, b, k, i);
     commands["alert.configure"] = (t, b, k, i) => bridge.configure(t, b, k, i);
+    commands["installation.register"] = (t, b, k, i) => bridge.installations.register(t, b, k, i);
+    commands["installation.rotate"] = (t, b, k, i) => bridge.installations.rotate(t, b, k, i);
+    commands["installation.revoke"] = (t, b, k, i) => bridge.installations.revoke(t, b, k, i);
   }
   if (expansion)
     commands["expansion.execute"] = (t, b, k, i) =>
@@ -187,6 +190,11 @@ export function createService({
               state: u.searchParams.get("state") ?? undefined,
             }),
           );
+          return;
+        }
+        if (u.pathname === "/v1/installations") {
+          if (!bridge) fail("unsupported");
+          send(200, await bridge.installations.list(token, business));
           return;
         }
         if (u.pathname === "/v1/health") {

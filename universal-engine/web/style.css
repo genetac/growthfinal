@@ -89,6 +89,18 @@
   margin: 0;
   font-size: 1rem;
 }
+.secret {
+  border: 2px solid #ca8b31;
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #fff8ec;
+}
+.alert[data-credential="valid"] {
+  border-left-color: #2e7d4f;
+}
+.alert[data-credential="expires-soon"] {
+  border-left-color: #a06a00;
+}
 .muted {
   color: #4f6a73;
 }

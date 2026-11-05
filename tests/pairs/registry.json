@@ -339,6 +339,22 @@
         }
       ],
       "receipt": "tests/completed/ue-health-alerts-20261105144830184.json"
+    },
+    {
+      "id": "ue-installations",
+      "purpose": "UE installation setup: an administrator with installation.* for a business registers an installation and receives its token and environment settings once; the token sends bridge events for that business and installation only; registered installations refuse other tokens and older tokens keep working for unregistered IDs; rotation issues a new token with a 0-72 hour overlap, a later rotation ends any earlier overlap, and an expired token gets no overlap; credentials near expiry or expired show in the health view; revocation ends every token and retires the installation from the application state; lists never show a token secret or full token ID; commands are scoped to the business, validated and idempotent",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ue-installations/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ue-installations/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ue-installations-20261105150603249.json"
     }
   ]
 }

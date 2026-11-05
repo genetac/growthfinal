@@ -18,6 +18,14 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## UE installation setup — 5 November 2026
+
+- **New:** `src/installations.mjs` (register, rotate, revoke, list, token binding for bridge events); `GET /v1/installations`; credential component in the health view; revoked installations retired from the application state; console Installations section; contract update; test tokens `alphaAdmin` and `betaAdmin` in the shared helper.
+- **New pair `ue-installations`** (2 tests). Reran all UE pairs (`ue-bridge`, `ue-alert-email`, `ue-alert-escalation`, `ue-health`, `ue-health-alerts`).
+- **Browser check** on a local engine: register, rotate with overlap, revoke.
+- **Runs here:** current stage 106/106; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because only engine and console code changed.
+- **Not run:** a real host using a registered token; expiry reminders.
+
 ## UE health alerts — 5 November 2026
 
 - **New:** health incidents open routed alerts (email, webhook, escalation) and are marked healthy again; the `health.stale` worker job raises missing-report alerts; installation times judged against the report time; console wording; shared helper `tests/helpers/ue-health-report.mjs`.

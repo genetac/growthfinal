@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { fail, id, str, int, fields, digest } from "./core.mjs";
+import { Installations, view as registrationView } from "./installations.mjs";
 /** Growthfinal ↔ UE bridge, engine side (contracts/ue-bridge-v1.json in the Growthfinal repository).
  * Installations send care-finding events as idempotent "bridge.event" commands: the event ID is the command key, and the
  * business comes from the installation token's grant, never from the payload alone. Each finding becomes one alert,
@@ -148,6 +149,7 @@ export class Bridge {
    * secrets stay in the operator runtime; a business may only choose a target granted to it. */
   constructor(engine, { webhookTargets = {}, health = {} } = {}) {
     this.e = engine;
+    this.installations = new Installations(engine);
     this.webhookTargets = webhookTargets;
     // Thresholds for the health view; an operator may tighten them for a host whose cron runs more often.
     this.health = { reportStaleMinutes: 90, backlogMinutes: 60, careCheckHours: 48, jobOverdueMinutes: 15, resourceStaleHours: 24, ...health };
@@ -174,9 +176,11 @@ export class Bridge {
       const changes = [],
         alertId = this.alertId(e),
         now = this.e.store.now();
+      const reg = await this.installations.check(s, business, e.installationId);
       const inst = await this.e.store.get(s.tenant, business, "ue-installation", e.installationId);
       const instData = {
         installationId: e.installationId,
+        registered: !!reg,
         runtime: e.source.runtime,
         lastEventAt: e.occurredAt,
         lastSeenMs: now,
@@ -679,22 +683,44 @@ export class Bridge {
     });
     // 4. Application: the latest report of each installation that has contacted the engine.
     const insts = await this.listAll(token, business, "ue-installation");
+    const regs = new Map((await this.listAll(token, business, "ue-installation-registration")).map((x) => [x.id, registrationView(x.data, now, x.revision)]));
+    for (const id of regs.keys()) if (!insts.some((i) => i.id === id)) insts.push({ id, data: { runtime: regs.get(id).runtime } });
+    // A registered installation's credential is its own component: revoked or expired is UNAVAILABLE, under 14 days DEGRADED.
+    const credential = (reg) =>
+      !reg
+        ? []
+        : [
+            reg.credential === "valid"
+              ? component("credential", "HEALTHY", `Token valid until ${new Date(reg.token.expiresMs).toISOString()}.`)
+              : reg.credential === "expires-soon"
+                ? component("credential", "DEGRADED", `Token expires at ${new Date(reg.token.expiresMs).toISOString()}; rotate it.`)
+                : reg.credential === "revoked"
+                  ? component("credential", "NOT_CONFIGURED", "The installation was revoked; it is no longer expected to report.")
+                  : component("credential", "UNAVAILABLE", "The token has expired; rotate it."),
+          ];
     const installations = [];
     for (const i of insts) {
-      const r = (await this.e.store.get(s.tenant, business, "ue-installation-health", i.id))?.data;
+      const reg = regs.get(i.id),
+        cred = credential(reg),
+        r = (await this.e.store.get(s.tenant, business, "ue-installation-health", i.id))?.data;
+      const label = reg ? { label: reg.label, registered: true } : { registered: false };
       if (!r) {
-        installations.push({ id: i.id, runtime: i.data.runtime, state: "UNKNOWN", lastSeenMs: i.data.lastSeenMs, components: [component("health report", "UNKNOWN", "No health report received.")] });
+        const components = [component("health report", "UNKNOWN", "No health report received."), ...cred];
+        installations.push({ id: i.id, runtime: i.data.runtime, ...label, state: reg?.state === "revoked" ? "NOT_CONFIGURED" : worst(components.map((c) => c.state)), ...(i.data.lastSeenMs ? { lastSeenMs: i.data.lastSeenMs } : {}), ...(reg?.state === "revoked" ? { retired: true } : {}), components });
         continue;
       }
-      const a = this.assess(r, now);
+      const a = this.assess(r, now),
+        components = [...a.components, ...cred];
       installations.push({
         id: i.id,
         runtime: r.runtime,
+        ...label,
         reportedAt: r.reportedAt,
         receivedMs: r.receivedMs,
-        state: a.state,
+        state: reg?.state === "revoked" ? "NOT_CONFIGURED" : a.staleReason ? "STALE" : worst(components.map((c) => c.state)),
+        ...(reg?.state === "revoked" ? { retired: true } : {}),
         ...(a.staleReason ? { staleReason: a.staleReason } : {}),
-        components: a.components,
+        components,
         ...(r.incident ? { incident: r.incident } : {}),
       });
     }
@@ -720,8 +746,9 @@ export class Bridge {
         {
           id: "application",
           title: "Application",
-          state: worst(installations.map((i) => i.state)),
-          ...(installations.length ? {} : { note: "No Growthfinal installation has contacted the engine for this business." }),
+          // Revoked (retired) installations are listed but do not count towards the dimension's state.
+          state: worst(installations.filter((i) => !i.retired).map((i) => i.state)),
+          ...(installations.some((i) => !i.retired) ? {} : { note: "No active Growthfinal installation has contacted the engine or been registered for this business." }),
           installations,
         },
         {
