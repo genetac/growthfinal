@@ -18,6 +18,13 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## UE credential expiry reminders — 5 November 2026
+
+- **New:** `installation.expiry` jobs scheduled on register and rotate; `Bridge.credentialCheck` opening routed credential alerts; rotation and revocation settle them; worker handler; console wording.
+- **New pair `ue-expiry-reminders`** (3 tests).
+- **Runs here:** current stage 109/109; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because only engine and console code changed. No browser check this time.
+- **Found:** the engine worker's own token expires within 90 days and needs operator renewal (recorded in the bridge record).
+
 ## UE installation setup — 5 November 2026
 
 - **New:** `src/installations.mjs` (register, rotate, revoke, list, token binding for bridge events); `GET /v1/installations`; credential component in the health view; revoked installations retired from the application state; console Installations section; contract update; test tokens `alphaAdmin` and `betaAdmin` in the shared helper.

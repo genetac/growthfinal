@@ -355,6 +355,22 @@
         }
       ],
       "receipt": "tests/completed/ue-installations-20261105150603249.json"
+    },
+    {
+      "id": "ue-expiry-reminders",
+      "purpose": "UE credential expiry reminders: registering or rotating an installation token schedules a check 14 days before expiry (at once for shorter tokens) and one at expiry; if the token is still current, a credential alert opens and is routed like any alert (email, escalation); rotation or revocation marks open reminder alerts closed with the reason, and checks for replaced tokens raise nothing; checks need the worker grant, are idempotent, stay inside their business, and the operator worker registers them",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ue-expiry-reminders/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ue-expiry-reminders/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ue-expiry-reminders-20261105154218407.json"
     }
   ]
 }

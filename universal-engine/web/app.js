@@ -177,10 +177,22 @@ function alertCard(a) {
     title = document.createElement("strong"),
     chip = document.createElement("span");
   head.className = "alert-head";
-  title.textContent = a.kind === "health" ? `Installation health · ${a.installationId} · ${a.rule}` : `${a.module} · ${a.rule}`;
+  title.textContent =
+    a.kind === "health"
+      ? `Installation health · ${a.installationId} · ${a.rule}`
+      : a.kind === "credential"
+        ? `Installation credential · ${a.installationId} · ${a.rule}`
+        : `${a.module} · ${a.rule}`;
   chip.className = "chip";
   chip.textContent =
-    a.state + (a.findingState === "closed" ? (a.kind === "health" ? " · healthy again" : " · check passing again") : "");
+    a.state +
+    (a.findingState === "closed"
+      ? a.kind === "health"
+        ? " · healthy again"
+        : a.kind === "credential"
+          ? " · token replaced or revoked"
+          : " · check passing again"
+      : "");
   head.append(title, chip);
   const dl = document.createElement("dl");
   row(dl, "Reason", a.reason);

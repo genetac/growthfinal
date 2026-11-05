@@ -7,6 +7,12 @@ import { fail, id, int, str, fields } from "./core.mjs";
 const DAY = 86400000,
   HOUR = 3600000;
 const RUNTIMES = ["node", "php"];
+/** Reminder 14 days before a token expires (at once for a shorter-lived token), and a second check at expiry. */
+export const REMIND_BEFORE_MS = 14 * DAY;
+const expiryJobs = (installation, tokenId, expiresMs, now) => [
+  { id: "cred-remind-" + tokenId, kind: "installation.expiry", data: { installation, tokenId, stage: "reminder" }, availableAt: Math.max(now, expiresMs - REMIND_BEFORE_MS) },
+  { id: "cred-expired-" + tokenId, kind: "installation.expiry", data: { installation, tokenId, stage: "expired" }, availableAt: expiresMs },
+];
 export class Installations {
   constructor(engine) {
     this.e = engine;
@@ -19,6 +25,17 @@ export class Installations {
       grant: { actions: ["bridge.event"], businesses: [business] },
       expiresAt: this.e.store.now() + days * DAY,
     });
+  }
+  /** Rotation or revocation settles open reminder alerts: marked closed with the reason; people still acknowledge them. */
+  async settleReminders(s, business, reg, why) {
+    const changes = [],
+      at = new Date(this.e.store.now()).toISOString();
+    for (const alertId of reg.data.credentialAlerts ?? []) {
+      const a = await this.e.store.get(s.tenant, business, "ue-alert", alertId);
+      if (a && a.data.findingState === "open")
+        changes.push({ type: "ue-alert", id: alertId, expected: a.revision, data: { ...a.data, findingState: "closed", closedAt: at, closedReason: why } });
+    }
+    return changes;
   }
   setup(business, installationId, token) {
     return {
@@ -62,6 +79,7 @@ export class Installations {
           },
           { type: "ue-installation-token", id: issued.tokenId, expected: 0, data: { installationId: input.installation } },
         ],
+        jobs: expiryJobs(input.installation, issued.tokenId, issued.expiresAt, now),
         events: [{ kind: "installation.registered", subject: input.installation }],
         result: { installation: input.installation, tokenId: issued.tokenId, expiresMs: issued.expiresAt, setup: this.setup(business, input.installation, issued.token) },
       };
@@ -91,15 +109,19 @@ export class Installations {
           ? revoke(s.tenant, old.id)
           : { sql: "UPDATE ue_tokens SET expires_ms=? WHERE tenant=? AND id=? AND expires_ms>?", params: [until, s.tenant, old.id, until] },
       );
+      const settled = await this.settleReminders(s, business, reg, "the token was rotated");
       return {
         controlSteps,
+        jobs: expiryJobs(input.installation, issued.tokenId, issued.expiresAt, now),
         changes: [
+          ...settled,
           {
             type: "ue-installation-registration",
             id: input.installation,
             expected: reg.revision,
             data: {
               ...reg.data,
+              credentialAlerts: [],
               token: { id: issued.tokenId, issuedMs: now, expiresMs: issued.expiresAt },
               previous: overlap ? { id: old.id, expiresMs: Math.min(until, old.expiresMs) } : null,
               rotations: reg.data.rotations + 1,
@@ -128,14 +150,16 @@ export class Installations {
       const reg = await this.e.required(s, business, "ue-installation-registration", input.installation);
       if (reg.data.state !== "active") fail("invalid_state", "Already revoked", 409);
       const ids = [reg.data.token.id, ...(reg.data.previous ? [reg.data.previous.id] : [])];
+      const settled = await this.settleReminders(s, business, reg, "the installation was revoked");
       return {
         controlSteps: ids.map((x) => revoke(s.tenant, x)),
         changes: [
+          ...settled,
           {
             type: "ue-installation-registration",
             id: input.installation,
             expected: reg.revision,
-            data: { ...reg.data, state: "revoked", previous: null, revokedBy: s.actor, revokedMs: this.e.store.now(), revokedReason: input.reason },
+            data: { ...reg.data, credentialAlerts: [], state: "revoked", previous: null, revokedBy: s.actor, revokedMs: this.e.store.now(), revokedReason: input.reason },
           },
         ],
         events: [{ kind: "installation.revoked", subject: input.installation }],

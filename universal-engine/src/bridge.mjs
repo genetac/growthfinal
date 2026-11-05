@@ -347,8 +347,8 @@ export class Bridge {
       from,
       to,
       subject:
-        d.kind === "health"
-          ? `${escalation ? "Escalated: health alert not acknowledged" : "Health alert"} - ${d.installationId} - ${d.rule}`
+        d.kind === "health" || d.kind === "credential"
+          ? `${escalation ? `Escalated: ${d.kind} alert not acknowledged` : d.kind === "health" ? "Health alert" : "Credential alert"} - ${d.installationId} - ${d.rule}`
           : escalation
             ? `Escalated: care alert not acknowledged - ${d.module} - ${d.rule}`
             : `Care alert: ${d.module} - ${d.rule}`,
@@ -581,6 +581,50 @@ export class Bridge {
       events,
       result: { installation: e.installationId, stored: true, ...(opened ? { alert: opened } : {}), incident: incident?.alert ?? null },
     };
+  }
+  /** Worker: 14 days before a token expires, and again at expiry, open a credential alert if that token is still the
+   * installation's current one (a rotation or revocation since then means nothing is due). */
+  async credentialCheck(job, token) {
+    const { business } = job,
+      { installation, tokenId, stage } = job.data;
+    return this.e.execute(token, "alert.delivery", business, "credential-check-" + job.id, job.data, async (s) => {
+      const reg = await this.e.store.get(s.tenant, business, "ue-installation-registration", installation);
+      if (!reg || reg.data.state !== "active" || reg.data.token.id !== tokenId)
+        return { result: { skipped: "the token was rotated or the installation revoked" } };
+      const now = this.e.store.now(),
+        expires = new Date(reg.data.token.expiresMs).toISOString(),
+        route = (await this.e.store.get(s.tenant, business, "ue-alert-route", "route"))?.data ?? {};
+      const alertId = "alert-" + digest([installation, tokenId, stage].join("\u0000")).slice(0, 32);
+      if (await this.e.store.get(s.tenant, business, "ue-alert", alertId)) return { result: { skipped: "already raised", alert: alertId } };
+      const made = newAlert(
+        {
+          alertId,
+          kind: "credential",
+          installationId: installation,
+          module: "installation-credential",
+          runtime: reg.data.runtime,
+          recordId: null,
+          rule: stage === "expired" ? "token_expired" : "token_expiring",
+          reason:
+            stage === "expired"
+              ? `The token of ${reg.data.label} expired at ${expires}; the site can no longer send events. Rotate it in Installations.`
+              : `The token of ${reg.data.label} expires at ${expires}. Rotate it in Installations before then.`,
+          openedAt: new Date(now).toISOString(),
+          eventId: null,
+        },
+        route,
+        now,
+      );
+      return {
+        changes: [
+          made.change,
+          { type: "ue-installation-registration", id: installation, expected: reg.revision, data: { ...reg.data, credentialAlerts: [...(reg.data.credentialAlerts ?? []), alertId] } },
+        ],
+        jobs: made.jobs,
+        events: [{ kind: "installation.credential_" + (stage === "expired" ? "expired" : "expiring"), subject: alertId }],
+        result: { alert: alertId },
+      };
+    });
   }
   /** Worker: if no newer report arrived since this one, open a missing-report alert (unless an incident is already open). */
   async staleCheck(job, token) {

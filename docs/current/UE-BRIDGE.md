@@ -148,7 +148,18 @@ Operator thresholds go in `configuration.json` `health` (`reportStaleMinutes`, `
 
 **Browser check (5 November 2026).** On a local engine: register (settings shown once), rotate with a two-hour overlap (both expiry times shown), revoke (the settings box clears and the health card updates).
 
-**Not run.** A real host using a registered token, rotation without downtime on a live site, and a reminder before tokens expire (the health view shows it; no alert or email is sent yet).
+**Not run.** A real host using a registered token, and rotation without downtime on a live site.
+
+## Credential expiry reminders (pair `ue-expiry-reminders`, local verification)
+
+- Registering or rotating a token schedules two `installation.expiry` jobs: a reminder 14 days before expiry (at once for a token that lasts 14 days or less) and a check at expiry.
+- If that token is still the installation's current one, the job opens a credential alert (`kind: "credential"`, module `installation-credential`, rule `token_expiring` or `token_expired`), routed like every alert: email ("Credential alert - <installation> - <rule>"), webhook and escalation.
+- Rotation or revocation marks open credential alerts closed with the reason ("the token was rotated" / "the installation was revoked"); people still acknowledge and resolve them. Checks for a replaced token do nothing. A repeated check raises nothing new.
+- The operator worker registers the job (`bin/worker.mjs`).
+
+**Operator note.** The engine worker's own token is also limited to 90 days (`owner.token` or `UE_WORKER_TOKEN_FILE`). Reminders for installation tokens do not cover it: the operator must renew the worker token, or no reminder, email or escalation is sent.
+
+**Not run.** A real mail provider; a reminder for the worker's or staff members' own tokens; a browser check of the credential alert card (its wording follows the health alert card, which was checked).
 
 ## What v0.1 proves (pair `ue-bridge`, local verification)
 
@@ -172,7 +183,7 @@ Against a live engine HTTP server on loopback:
 | UE console screen for alerts | 2, 6 | Locally tested and browser checked (local) |
 | Email alert channel | 2 | Locally tested against a loopback SMTP server; a real provider is not tested |
 | Webhook channel; escalation when an alert is not acknowledged in time | 2 | Locally tested against a loopback receiver; one escalation level; real receivers not tested |
-| Installation registration flow and credential rotation in the console | 3 | Locally tested and browser checked; no expiry reminder alert yet; not used on a real host |
+| Installation registration flow and credential rotation in the console | 3 | Locally tested and browser checked, with expiry reminder alerts; not used on a real host; the worker's own token needs operator renewal |
 | Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Locally tested, with health alerts and missing-report alerts; provider API and data integrity are shown as not configured / unknown; no worker heartbeat yet |
 | Served Node kit run of the cron delivery (Node is verified in-process) | 3 | Not run |
 | Real hosted PostgreSQL and Cloudflare R2 accounts | 4 | Not run; needs owner credentials |

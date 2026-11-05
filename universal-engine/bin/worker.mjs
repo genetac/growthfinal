@@ -24,6 +24,7 @@ const worker = new Worker(r.store, {
       : {}),
     "alert.escalate": (job) => r.bridge.escalate(job, token),
     "health.stale": (job) => r.bridge.staleCheck(job, token),
+    "installation.expiry": (job) => r.bridge.credentialCheck(job, token),
     "care.inspect": async (job) => {
       const s = await r.engine.session(token, "care.observe", job.business);
       await r.care.observe(token, job.business, "scheduled-" + job.id, {
