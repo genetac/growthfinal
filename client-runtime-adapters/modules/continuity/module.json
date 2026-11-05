@@ -1,0 +1,44 @@
+{
+  "id": "continuity",
+  "version": "1.0.0",
+  "title": "Continuity plans",
+  "solutions": [
+    "backups"
+  ],
+  "partialSolutions": {
+    "backups": "Continuity plans with recovery targets, scheduled drills, measured recovery and independent approval. It does not run backups or restores itself (see the operations module)."
+  },
+  "permission": "settings",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's continuity workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "settings",
+    "headline": "Know you can recover, because you tried.",
+    "plain": "Plan how each critical process is recovered and prove it with timed drills.",
+    "benefit": "Recovery targets are tested, not assumed, and failed drills lead to a retest.",
+    "example": "The booking system is restored from backup in a drill in 40 minutes, inside the one-hour target",
+    "steps": [
+      "Document the recovery and set targets",
+      "Schedule and run a drill",
+      "Someone else approves it, or plan a retest"
+    ],
+    "question": "Which processes would hurt most if they stopped for a day?"
+  },
+  "adminLabel": "Continuity plans",
+  "acceptance": "Continuity: create a plan at /growth-console.html?module=continuity, document it with verified document and checklist evidence, schedule a drill, record it with a recovery test after recovery, and have another person approve it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-operational"
+  ],
+  "optional": [
+    "operations",
+    "risk-register"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Review dates, overdue drills and evidence validity for every plan."
+    }
+  ]
+}

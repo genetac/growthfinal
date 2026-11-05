@@ -18,6 +18,20 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Expansion batch 2: security, compliance, contracts, disputes and continuity — 5 November 2026
+
+- **New packs:** `security-events`, `compliance-workspace`, `contract-lifecycle`, `dispute-casework`, `continuity` (48 packs, all with PHP twins).
+- **Record layer additions:** choice fields, lists that may be empty, and record checks that see the current time.
+- **New pair `expansion-batch-2`** (8 tests):
+  - the C15 port against the kit's `recovery()`;
+  - the full kit workflow of each pack, request by request alike on Node and PHP;
+  - refusals and guards alike on both runtimes;
+  - generated kit contents;
+  - a generated PHP client whose `growth-schedule.php` runs all five care checks.
+- **Parity fix:** in PHP, a list-length message read the UTF-8 dash after `$min` as part of the variable name, so it lost its range. The kernel now uses braces.
+- **Runs here:** current stage 64/64; `tsc --noEmit`; `verify:client-kits` and `verify:schema` pass.
+- **Not run:** a browser walk-through of these packs, a served Node kit, PHP 8.1 or Linux, a real host.
+
 ## Expansion batch 1: tax, FX, risk and policy packs — 5 November 2026
 
 - **Kernel record-workflow layer** and four new packs: `tax-workspace`, `fx-exposure`, `risk-register`, `policy-register` (43 packs, all with PHP twins).

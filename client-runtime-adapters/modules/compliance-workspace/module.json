@@ -1,0 +1,44 @@
+{
+  "id": "compliance-workspace",
+  "version": "1.0.0",
+  "title": "Compliance obligations",
+  "solutions": [
+    "access-security"
+  ],
+  "partialSolutions": {
+    "access-security": "Compliance obligations with required evidence, independent review and acceptance, expiry and revocation. It is not legal advice or certification."
+  },
+  "permission": "users",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's compliance-workspace workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "authority",
+    "headline": "Licences and inspections never lapse unnoticed.",
+    "plain": "Keep each obligation, the evidence it needs and when that evidence expires.",
+    "benefit": "Expiring evidence opens a finding before an inspector finds it.",
+    "example": "The fire safety certificate is accepted with the inspection report and flagged a month before it expires",
+    "steps": [
+      "Add the obligation and the evidence it needs",
+      "Submit the evidence; someone else reviews and accepts it",
+      "Renew before it expires"
+    ],
+    "question": "Which licences, inspections or certificates must the business keep current?"
+  },
+  "adminLabel": "Compliance obligations",
+  "acceptance": "Compliance obligations: create an obligation at /growth-console.html?module=compliance-workspace with its required evidence kinds, submit verified evidence, have another person review and accept it, and run care checks. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-operational"
+  ],
+  "optional": [
+    "privacy-requests",
+    "policy-register"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Evidence expiry, review dates and evidence validity for every obligation."
+    }
+  ]
+}

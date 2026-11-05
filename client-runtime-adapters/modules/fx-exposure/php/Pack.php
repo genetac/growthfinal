@@ -26,7 +26,7 @@ final class Exact {
 }
 /** FX exposure (PHP twin of ../store.ts). Runs with $contract (contract.json) in scope. */
 final class Store extends RecordWorkflowStore {
- protected function checkRecord(array $d,array $c):void{
+ protected function checkRecord(array $d,array $c,string $now):void{
   if($d['sourceCurrency']===$d['targetCurrency'])V::bad('invalid_record','The two currencies must differ.');
   if(($c['sourceExponent']??null)!==Money::exponent($d['sourceCurrency'])||($c['targetExponent']??null)!==Money::exponent($d['targetCurrency']))V::bad('invalid_config','The decimals must match the currencies.');
  }

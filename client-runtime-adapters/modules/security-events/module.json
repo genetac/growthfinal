@@ -1,0 +1,44 @@
+{
+  "id": "security-events",
+  "version": "1.0.0",
+  "title": "Security events",
+  "solutions": [
+    "access-security"
+  ],
+  "partialSolutions": {
+    "access-security": "Security findings with triage, approved containment, recovery verified by another person and false-positive review. No scanning or monitoring of systems."
+  },
+  "permission": "users",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's security-events workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "identity",
+    "headline": "Handle security problems the same careful way every time.",
+    "plain": "Track each security finding from report to verified recovery.",
+    "benefit": "Nothing is closed without a second person checking that recovery worked.",
+    "example": "A suspicious admin login is triaged within the hour, the account is locked with the owner’s approval and access is restored after a check",
+    "steps": [
+      "Record the finding and its severity",
+      "Triage it and contain it with approval",
+      "Recover; someone else verifies"
+    ],
+    "question": "Who should be told when something looks wrong with a system?"
+  },
+  "adminLabel": "Security events",
+  "acceptance": "Security events: record a finding at /growth-console.html?module=security-events, triage it with verified measurement evidence, propose and (as another person) approve containment, record containment and recovery, and have another person verify recovery with a later recovery test. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "security-record"
+  ],
+  "optional": [
+    "access-review",
+    "change-requests"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Triage deadlines by severity and evidence validity for every finding."
+    }
+  ]
+}

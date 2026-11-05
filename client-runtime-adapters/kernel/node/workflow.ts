@@ -235,11 +235,11 @@ export function workflowCommands(record:string){
 /** Record workflows: a pack whose records are one typed form (a tax obligation, a risk, a policy revision) declares its
  * fields and workflow settings once; the kernel stores, validates, lists, exports and erases them, and gives them the
  * standard admin API and console. Records can be changed only while the workflow is in its initial state. */
-export type RecordField={key:string;label:string;kind:'text'|'textarea'|'date'|'instant'|'currency'|'signedMinor'|'whole'|'list';required?:boolean;max?:number;min?:number;money?:string;column?:boolean;hint?:string;personal?:boolean};
+export type RecordField={key:string;label:string;kind:'text'|'textarea'|'date'|'instant'|'currency'|'signedMinor'|'whole'|'list'|'choice';options?:string[];required?:boolean;max?:number;min?:number;money?:string;column?:boolean;hint?:string;personal?:boolean};
 export type RecordSchema={kind:'workflow-records';record:string;fields:RecordField[];config:RecordField[]};
 const LIMIT=10_000_000_000_000;
 export function fieldValue(f:RecordField,v:unknown,code='invalid_record'):unknown{
- if(v===undefined||v===null||v===''){if(f.required!==false)bad(code,f.label+' is required.');return undefined;}
+ if(v===undefined||v===null||v===''){if(f.required!==false)bad(code,f.label+' is required.');return f.kind==='list'?[]:undefined;}
  switch(f.kind){
   case 'text':case 'textarea':return text(v,f.max??(f.kind==='textarea'?4000:200),code,f.label);
   case 'date':if(!isDate(v))bad(code,f.label+' must be a date.');return v;
@@ -247,7 +247,8 @@ export function fieldValue(f:RecordField,v:unknown,code='invalid_record'):unknow
   case 'currency':return currency(v);
   case 'signedMinor':return whole(v,-LIMIT,LIMIT,'invalid_amount',f.label);
   case 'whole':return whole(v,f.min??0,f.max??1_000_000_000,code,f.label);
-  case 'list':{const max=f.max??50;if(!Array.isArray(v)||v.length<1||v.length>max)bad(code,`${f.label} must list 1–${max} names.`);
+  case 'choice':return oneOf(v,f.options??[],code,f.label);
+  case 'list':{const min=f.min??1,max=f.max??50;if(!Array.isArray(v)||v.length<min||v.length>max)bad(code,`${f.label} must list ${min}–${max} names.`);
    const out=(v as unknown[]).map(x=>text(x,120,code,f.label));if(new Set(out).size!==out.length)bad(code,f.label+' lists a name twice.');return out;}
  }
  return undefined;
@@ -271,7 +272,7 @@ export class RecordWorkflowStore extends WorkflowStore {
    revision INTEGER NOT NULL, created_at TEXT NOT NULL, created_by TEXT NOT NULL, updated_at TEXT NOT NULL, erased INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(tenant_id,module,id));`);
  }
  /** Pack rules on a new or changed record and its settings (for example: the reviewer in the settings is the record's reviewer). */
- protected checkRecord(_data:Record<string,unknown>,_config:Record<string,unknown>):void{}
+ protected checkRecord(_data:Record<string,unknown>,_config:Record<string,unknown>,_now:string):void{}
  protected validateConfig(c:Record<string,unknown>){return fieldValues(this.schema.config,c,'invalid_config');}
  protected recordLive(id:string){const r=this.recordRow(id);return !!r&&!Number(r.erased);}
  private recordRow(id:string){return this.get('SELECT * FROM growth_workflow_records WHERE tenant_id=? AND module=? AND id=?',this.tenant,this.module,id);}
@@ -279,7 +280,7 @@ export class RecordWorkflowStore extends WorkflowStore {
  createRecord(input:unknown,by:string,now:string,key?:unknown){
   const who=actor(by),at=iso(now),i=onlyKeys(plain(input,'invalid_record'),['title','data','config'],'invalid_record');
   const title=text(i.title,200,'invalid_record','A title'),data=fieldValues(this.schema.fields,i.data),config=this.validateConfig(onlyKeys(plain(i.config===undefined||i.config===null?{}:i.config,'invalid_config'),this.contract.configFields,'invalid_config'));
-  this.checkRecord(data,config);
+  this.checkRecord(data,config,at);
   const make=()=>{const id=newId();
    this.run('INSERT INTO growth_workflow_records(tenant_id,module,id,title,data_json,revision,created_at,created_by,updated_at) VALUES(?,?,?,?,?,1,?,?,?)',this.tenant,this.module,id,title,JSON.stringify(data),at,who,at);
    const w=this.startWorkflow(id,config,who,at);return {id,state:w.state,revision:w.revision};};
@@ -290,7 +291,7 @@ export class RecordWorkflowStore extends WorkflowStore {
   return this.tx(()=>{
    const r=this.record(id);if(r.revision!==expectedRevision)bad('stale_revision','This record changed; reload it.');
    if(this.workflowState(r.id)!==this.contract.initialState)bad('invalid_state','The record is fixed once its workflow has started.');
-   this.checkRecord(data,this.workflowView(r.id,at).config);
+   this.checkRecord(data,this.workflowView(r.id,at).config,at);
    this.run('UPDATE growth_workflow_records SET title=?,data_json=?,revision=revision+1,updated_at=? WHERE tenant_id=? AND module=? AND id=?',title,JSON.stringify(data),at,this.tenant,this.module,r.id);
    return {id:r.id,revision:r.revision+1};
   });
@@ -315,8 +316,8 @@ export class RecordWorkflowStore extends WorkflowStore {
  }
 }
 
-const uiKinds={text:'text',textarea:'textarea',date:'date',instant:'datetime',currency:'text',signedMinor:'money',whole:'number',list:'list'} as const;
-const uiField=(prefix:string,f:RecordField):UiField=>({name:prefix+f.key,label:f.label,kind:uiKinds[f.kind],...(f.required!==false?{required:true}:{}),...(f.hint?{hint:f.hint}:{})});
+const uiKinds={text:'text',textarea:'textarea',date:'date',instant:'datetime',currency:'text',signedMinor:'money',whole:'number',list:'list',choice:'select'} as const;
+const uiField=(prefix:string,f:RecordField):UiField=>({name:prefix+f.key,label:f.label,kind:uiKinds[f.kind],...(f.options?{options:f.options}:{}),...(f.required!==false?{required:true}:{}),...(f.hint?{hint:f.hint}:{})});
 /** The standard admin module of a record-workflow pack: records, evidence, history, findings, export, erasure and the console. */
 export function recordWorkflowModule<S extends RecordWorkflowStore>(module:string,permission:string,schema:RecordSchema,contract:WorkflowContract,store:()=>S,labels:{title:string;intro:string;itemLabel:string}):ModuleApi<S>{
  const id=(p:URLSearchParams)=>String(p.get('id')||'');

@@ -64,14 +64,14 @@ Legend: **new**: no current module covers it; it becomes its own pack. **consoli
 | recruiting | new | own pack (personal data) | staff-onboarding, appointments | not started |
 | staff-feedback | new | own pack (aggregate only) | staff-planning | not started |
 | goals-feedback | new | own pack | staff-feedback | not started |
-| security-events | new, linked | own pack | access-review, change-requests (security requests) | not started |
-| compliance-workspace | new | own pack | privacy-requests, policy-register | not started |
-| contract-lifecycle | new, linked | own pack | esign (signatory receipts), quotes | not started |
-| dispute-casework | new, linked | own pack | payment-requests, online-store | not started |
+| security-events | new, linked | own pack (partial slice of access-security) | access-review, change-requests (security requests) | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-2`) |
+| compliance-workspace | new | own pack (partial slice of access-security) | privacy-requests, policy-register | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-2`) |
+| contract-lifecycle | new, linked | own pack (partial slice of esign) | esign (signatory receipts), quotes | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-2`) |
+| dispute-casework | new, linked | own pack (partial slice of payment-security) | payment-requests, online-store | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-2`) |
 | policy-register | new, linked | own pack (partial slice of staff-onboarding) | staff-onboarding, training-plan | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-1`) |
 | sustainability-records | new | own pack | expenses, accounting | not started |
 | risk-register | new | own pack (partial slice of access-security) | compliance-workspace, continuity | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-1`) |
-| continuity | new, linked | own pack | operations (backups, restore drills) | not started |
+| continuity | new, linked | own pack (partial slice of backups) | operations (backups, restore drills) | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-2`) |
 | trade-watch | new | own pack | supplier-management, risk-register | not started |
 
 None is **blocked** in the manual, evidence-workflow mode. Connected modes (bank feeds, tax filing, FX feeds, carriers, sanctions screening, signature verification) are blocked on named providers and specialist decisions. They stay visibly unavailable.
@@ -94,6 +94,7 @@ Repairs (5 November 2026): directory sync skipped on Windows only (`src/assets.m
 
 | Date | Capability / component | Change | Evidence | Remaining |
 |---|---|---|---|---|
+| 2026-11-05 | security-events, compliance-workspace, contract-lifecycle, dispute-casework, continuity | Native packs with each kit workflow contract, including the kit's extra actions: security dismissal after an independent false-positive review, and a continuity retest that starts a new evidence cycle. C15 recovery port. Record layer gains choice fields, optional lists and time-aware record checks. Care checks: triage deadlines by severity, evidence expiry, contract renewal notice windows, dispute deadlines within 48 hours, overdue drills and review dates. Fixed: a PHP list-length message lost its range (UTF-8 dash read as part of the variable name). | pair `expansion-batch-2` (Node/PHP parity of each full workflow and of refusals, C15 against the kit, generated PHP client cron for all five) | Browser walk-through; independent review; client acceptance. Signing, provider dispute submission and system scanning stay unavailable. |
 | 2026-11-05 | tax-workspace, fx-exposure, risk-register, policy-register | Native packs on the record-workflow layer with each kit workflow contract; C05 FX estimate ported exactly (PHP uses decimal-string arithmetic, no bcmath or GMP); pack rules for the assigned tax reviewer, rate freshness, control tests after the plan, appetite and review dates, per-person policy acknowledgements; care checks for filing due, stale rates, review dates, expired acceptance and overdue acknowledgements. | pair `expansion-batch-1` (Node/PHP parity of each full workflow and of refusals, C05 vectors against the kit, generated PHP client cron for all four) | Browser walk-through; independent review; client and accountant acceptance. Rate feeds and tax filing stay unavailable. |
 | 2026-11-05 | kernel record-workflow layer | Generic typed records with edit-before-start, export, erasure and console; dynamic action states; evidence timing in action rules; insertion-order tie-breaks. | pairs `expansion-batch-1`, `cash-flow` | Review of the layer by an independent reviewer |
 | 2026-11-05 | kernel evidence-workflow service | `kernel/node/workflow.ts`, `kernel/php/Workflow.php`; workflow contract carried in `contract.json`; generator and harnesses load it. | pair `cash-flow` | Second capability on the service; review of the service by an independent reviewer |

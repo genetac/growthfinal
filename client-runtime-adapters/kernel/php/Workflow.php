@@ -226,7 +226,7 @@ abstract class WorkflowStore extends ScopedStore {
 final class RecordFields {
  public const LIMIT=10_000_000_000_000;
  public static function value(array $f,mixed $v,string $code='invalid_record'):mixed{
-  if($v===null||$v===''){if(($f['required']??true)!==false)V::bad($code,$f['label'].' is required.');return null;}
+  if($v===null||$v===''){if(($f['required']??true)!==false)V::bad($code,$f['label'].' is required.');return $f['kind']==='list'?[]:null;}
   switch($f['kind']){
    case 'text':case 'textarea':return V::text($v,$f['max']??($f['kind']==='textarea'?4000:200),$code,$f['label']);
    case 'date':if(!V::isDate($v))V::bad($code,$f['label'].' must be a date.');return $v;
@@ -234,7 +234,8 @@ final class RecordFields {
    case 'currency':return Money::currency($v);
    case 'signedMinor':return V::whole($v,-self::LIMIT,self::LIMIT,'invalid_amount',$f['label']);
    case 'whole':return V::whole($v,$f['min']??0,$f['max']??1_000_000_000,$code,$f['label']);
-   case 'list':$max=$f['max']??50;if(!is_array($v)||!array_is_list($v)||count($v)<1||count($v)>$max)V::bad($code,$f['label']." must list 1–$max names.");
+   case 'choice':return V::oneOf($v,$f['options']??[],$code,$f['label']);
+   case 'list':$min=$f['min']??1;$max=$f['max']??50;if(!is_array($v)||!array_is_list($v)||count($v)<$min||count($v)>$max)V::bad($code,$f['label']." must list {$min}–{$max} names.");
     $out=array_map(fn($x)=>V::text($x,120,$code,$f['label']),$v);if(count(array_unique($out))!==count($out))V::bad($code,$f['label'].' lists a name twice.');return $out;
   }
   return null;
@@ -258,7 +259,7 @@ abstract class RecordWorkflowStore extends WorkflowStore {
   $this->db->exec("CREATE TABLE IF NOT EXISTS growth_workflow_records (tenant_id TEXT NOT NULL, module TEXT NOT NULL, id TEXT NOT NULL, title TEXT NOT NULL, data_json TEXT NOT NULL,
    revision INTEGER NOT NULL, created_at TEXT NOT NULL, created_by TEXT NOT NULL, updated_at TEXT NOT NULL, erased INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(tenant_id,module,id));");
  }
- protected function checkRecord(array $data,array $config):void{}
+ protected function checkRecord(array $data,array $config,string $now):void{}
  protected function validateConfig(array $c):array{return RecordFields::values($this->schema['config'],$c,'invalid_config');}
  protected function recordLive(string $id):bool{$r=$this->recordRow($id);return $r&&!(int)$r['erased'];}
  private function recordRow(string $id):?array{return $this->get('SELECT * FROM growth_workflow_records WHERE tenant_id=? AND module=? AND id=?',$this->tenant,$this->module(),$id);}
@@ -268,7 +269,7 @@ abstract class RecordWorkflowStore extends WorkflowStore {
   $who=V::actor($by);$at=V::iso($now);$i=V::onlyKeys(V::plain($input,'invalid_record'),['title','data','config'],'invalid_record');
   $title=V::text($i['title']??null,200,'invalid_record','A title');$data=RecordFields::values($this->schema['fields'],$i['data']??null);
   $config=$this->validateConfig(V::onlyKeys(V::plain($i['config']??[],'invalid_config'),$this->contract['configFields'],'invalid_config'));
-  $this->checkRecord($data,$config);
+  $this->checkRecord($data,$config,$at);
   $make=function()use($title,$data,$config,$who,$at){$id=V::newId();
    $this->run('INSERT INTO growth_workflow_records(tenant_id,module,id,title,data_json,revision,created_at,created_by,updated_at) VALUES(?,?,?,?,?,1,?,?,?)',$this->tenant,$this->module(),$id,$title,V::json((object)$data),$at,$who,$at);
    $w=$this->startWorkflow($id,$config,$who,$at);return ['id'=>$id,'state'=>$w['state'],'revision'=>$w['revision']];};
@@ -279,7 +280,7 @@ abstract class RecordWorkflowStore extends WorkflowStore {
   return $this->tx(function()use($id,$expected,$title,$data,$at){
    $r=$this->record($id);if($r['revision']!==$expected)V::bad('stale_revision','This record changed; reload it.');
    if($this->workflowState($r['id'])!==$this->contract['initialState'])V::bad('invalid_state','The record is fixed once its workflow has started.');
-   $this->checkRecord($data,$this->workflowView($r['id'],$at)['config']);
+   $this->checkRecord($data,$this->workflowView($r['id'],$at)['config'],$at);
    $this->run('UPDATE growth_workflow_records SET title=?,data_json=?,revision=revision+1,updated_at=? WHERE tenant_id=? AND module=? AND id=?',$title,V::json((object)$data),$at,$this->tenant,$this->module(),$r['id']);
    return ['id'=>$r['id'],'revision'=>$r['revision']+1];
   });

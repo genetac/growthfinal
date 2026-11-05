@@ -211,6 +211,22 @@
         }
       ],
       "receipt": "tests/completed/expansion-batch-1-20261105073900757.json"
+    },
+    {
+      "id": "expansion-batch-2",
+      "purpose": "Expansion capabilities security-events, compliance-workspace, contract-lifecycle, dispute-casework and continuity as native packs on the kernel record-workflow service (with choice fields, optional lists and time-aware record checks): each kit workflow runs start to finish request by request alike on Node and PHP (computed contract execution, recovery tests after the request, a continuity retest in a new evidence cycle, deadline and expiry care findings, export and erasure); the C15 port matches the kit; refusals and guards match; generated kits carry the packs and a generated PHP client's cron runs their care checks",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/expansion-batch-2/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/expansion-batch-2/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/expansion-batch-2-20261105090816893.json"
     }
   ]
 }

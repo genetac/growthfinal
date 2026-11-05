@@ -5,7 +5,7 @@ use Alma\Growth\{V,RecordWorkflowStore};
 
 /** Policy register (PHP twin of ../store.ts). Runs with $contract (contract.json) in scope. */
 final class Store extends RecordWorkflowStore {
- protected function checkRecord(array $d,array $c):void{
+ protected function checkRecord(array $d,array $c,string $now):void{
   if(strcmp((string)$d['acknowledgeBy'],(string)$d['effectiveDate'])<0)V::bad('invalid_record','Acknowledgements cannot be due before the policy takes effect.');
   if(strcmp((string)$d['nextReview'],(string)$d['effectiveDate'])<=0)V::bad('invalid_record','The next review must be after the effective date.');
  }

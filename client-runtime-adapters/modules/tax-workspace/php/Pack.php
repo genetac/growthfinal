@@ -5,7 +5,7 @@ use Alma\Growth\{V,RecordWorkflowStore};
 
 /** Tax workspace (PHP twin of ../store.ts). Runs with $contract (contract.json) in scope. */
 final class Store extends RecordWorkflowStore {
- protected function checkRecord(array $d,array $c):void{
+ protected function checkRecord(array $d,array $c,string $now):void{
   if(strcmp((string)$d['periodEnd'],(string)$d['periodStart'])<0)V::bad('invalid_record','The period ends before it starts.');
   if(strcmp((string)$d['dueDate'],(string)$d['periodEnd'])<0)V::bad('invalid_record','The filing is due before the period ends.');
   if(($c['qualifiedReviewerRef']??null)!==($d['reviewerId']??null))V::bad('invalid_config','The qualified reviewer must be the reviewer named on the obligation.');

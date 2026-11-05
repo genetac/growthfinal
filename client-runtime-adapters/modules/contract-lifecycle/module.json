@@ -1,0 +1,44 @@
+{
+  "id": "contract-lifecycle",
+  "version": "1.0.0",
+  "title": "Contract lifecycle",
+  "solutions": [
+    "esign"
+  ],
+  "partialSolutions": {
+    "esign": "Contract records with signatures recorded as evidence, independent review, renewal by a new record and notice-window reminders. It does not collect signatures."
+  },
+  "permission": "orders",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's contract-lifecycle workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "content",
+    "headline": "Know every contract’s dates before they bite.",
+    "plain": "Keep contracts, their signatures and renewal dates in one place.",
+    "benefit": "Renewals are decided in the notice window, not after an automatic rollover.",
+    "example": "The cleaning contract opens a reminder 60 days before it renews, and the new terms are recorded as a new contract",
+    "steps": [
+      "Add the contract and who must sign",
+      "Record each signature; someone else reviews it",
+      "Renew with a new record or let it expire"
+    ],
+    "question": "Which supplier, lease or service contracts does the business have?"
+  },
+  "adminLabel": "Contracts",
+  "acceptance": "Contracts: create a contract at /growth-console.html?module=contract-lifecycle, prepare it with a document, record each signature with a verified receipt, have another person review the executed contract, and run care checks. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "agreement-record"
+  ],
+  "optional": [
+    "esign",
+    "quotes"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Renewal notice windows and evidence validity for every active contract."
+    }
+  ]
+}
