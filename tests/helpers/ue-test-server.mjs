@@ -9,10 +9,10 @@ import {Engine} from '../../universal-engine/src/engine.mjs';
 import {Bridge} from '../../universal-engine/src/bridge.mjs';
 import {createService} from '../../universal-engine/src/http.mjs';
 
-export async function startUe({now='2027-05-01T10:00:00.000Z'}={}){
+export async function startUe({now='2027-05-01T10:00:00.000Z',webhookTargets={}}={}){
  const clock={now:Date.parse(now)},store=new Store(new SQLiteDriver(),codec(randomBytes(32)),{clock:()=>clock.now});
  await store.initialize();await store.bootstrap('growthfinal','Growthfinal clients');
- const engine=new Engine(store),bridge=new Bridge(engine),issue=(actor,actions,businesses)=>engine.security.issue({tenant:'growthfinal',actor,grant:{actions,businesses},expiresAt:clock.now+30*86_400_000}).then(r=>r.token);
+ const engine=new Engine(store),bridge=new Bridge(engine,{webhookTargets}),issue=(actor,actions,businesses)=>engine.security.issue({tenant:'growthfinal',actor,grant:{actions,businesses},expiresAt:clock.now+30*86_400_000}).then(r=>r.token);
  const tokens={alphaInstall:await issue('install-alpha',['bridge.event'],['alpha']),betaInstall:await issue('install-beta',['bridge.event'],['beta']),
   alphaManager:await issue('mira',['data.read','alert.*'],['alpha']),betaManager:await issue('ben',['data.read','alert.*'],['beta']),
   worker:await issue('alert-worker',['alert.delivery'],'all')};
@@ -48,4 +48,12 @@ export async function startSmtp(){
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  return {port:server.address().port,messages,state,close:()=>new Promise(r=>server.close(r))};
+}
+
+/** Records signed webhook calls; `status` sets the reply code. */
+export async function startHookReceiver(){
+ const {createServer:http}=await import('node:http');const calls=[],state={status:200};
+ const server=http((req,res)=>{const chunks=[];req.on('data',c=>chunks.push(c));req.on('end',()=>{calls.push({method:req.method,path:req.url,headers:req.headers,body:Buffer.concat(chunks).toString('utf8')});res.writeHead(state.status,{'content-type':'application/json'});res.end('{}');});});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ return {url:'http://127.0.0.1:'+server.address().port+'/hook',calls,state,close:()=>new Promise(r=>server.close(r))};
 }

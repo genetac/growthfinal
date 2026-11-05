@@ -18,6 +18,14 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## UE alert escalation and webhook — 5 November 2026
+
+- **New:** operator `alertWebhooks` targets (private secret files, allowlisted https hosts), signed `alert.webhook` jobs, delayed `alert.escalate` checks with escalation email and `alert.escalated` webhook, route fields `webhook`, `escalateAfterMinutes` and `escalationEmail`, and console display and settings.
+- **New pair `ue-alert-escalation`** (3 tests). Granted targets only, signature verification, escalation once when unacknowledged, not-needed when acknowledged, retries to failure, skipped and refused webhooks, operator settings and network-policy refusals. Reran: `ue-alert-email`, `ue-bridge`, `universal-engine-component`.
+- **Browser check** on a local engine with synthetic alerts: escalation states and the recipients panel.
+- **Runs here:** current stage 97/97; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because no client code changed.
+- **Not run:** a real webhook receiver or mail provider, a remote engine host, multi-level escalation.
+
 ## UE alerts screen and alert email — 5 November 2026
 
 - **New:**

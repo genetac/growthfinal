@@ -135,6 +135,23 @@ function emailLine(e) {
   if (!j.attempts) return `Waiting to be sent to ${e.recipients} recipient(s)`;
   return `Not sent yet · attempt ${j.attempts}${j.error ? " · last error " + j.error : ""}`;
 }
+function channelLine(c, noun) {
+  if (!c) return null;
+  if (c.state === "sent") return `${noun} sent · ${when(c.atMs)}`;
+  if (c.state === "skipped") return `${noun} not sent: ${c.reason ?? "skipped"}`;
+  const j = c.jobState;
+  if (j?.state === "dead") return `${noun} failed after ${j.attempts} attempt(s) (${j.error ?? "error"})`;
+  if (j?.attempts) return `${noun} not sent yet · attempt ${j.attempts}${j.error ? " · last error " + j.error : ""}`;
+  return `${noun} waiting to be sent`;
+}
+function escalationLine(x) {
+  if (!x) return null;
+  if (x.state === "scheduled") return `Escalates at ${when(x.dueMs)} if nobody acknowledges`;
+  if (x.state === "not-needed") return "Not needed: acknowledged in time";
+  if (x.state === "escalated")
+    return [`Escalated ${when(x.atMs)}`, channelLine(x.email, "escalation email"), channelLine(x.webhook, "escalation webhook")].filter(Boolean).join(" · ");
+  return x.state;
+}
 function row(dl, term, value) {
   const dt = document.createElement("dt"),
     dd = document.createElement("dd");
@@ -162,6 +179,8 @@ function alertCard(a) {
   row(dl, "Assigned to", a.assignedTo === "business-owners" ? "Business owners" : a.assignedTo);
   row(dl, "Dashboard", "Delivered " + when(a.delivery?.atMs));
   row(dl, "Email", emailLine(a.delivery?.email));
+  if (a.delivery?.webhook) row(dl, "Webhook", channelLine(a.delivery.webhook, a.delivery.webhook.target));
+  if (a.escalation) row(dl, "Escalation", escalationLine(a.escalation));
   if (a.acknowledgedBy) row(dl, "Acknowledged", `${a.acknowledgedBy} · ${when(a.acknowledgedMs)}${a.acknowledgementNote ? " · " + a.acknowledgementNote : ""}`);
   if (a.resolvedBy) row(dl, "Resolved", `${a.resolvedBy} · ${when(a.resolvedMs)} · ${a.resolutionNote}`);
   li.append(head, dl);
@@ -207,6 +226,22 @@ async function loadRoute() {
   routeRevision = r.revision;
   $("recipient-email").value = r.email.join(", ");
   $("recipient-enabled").checked = r.enabled;
+  const select = $("recipient-webhook"),
+    none = document.createElement("option");
+  none.value = "";
+  none.textContent = "None";
+  select.replaceChildren(
+    none,
+    ...(r.webhookTargets ?? []).map((t) => {
+      const o = document.createElement("option");
+      o.value = t.id;
+      o.textContent = t.label;
+      return o;
+    }),
+  );
+  select.value = r.webhook ?? "";
+  $("escalate-minutes").value = r.escalateAfterMinutes ?? "";
+  $("escalation-email").value = (r.escalationEmail ?? []).join(", ");
   $("recipient-status").textContent = r.revision
     ? `Last changed by ${r.updatedBy} · ${when(r.updatedMs)}.`
     : "No recipients yet; alerts appear here only.";
@@ -219,7 +254,16 @@ $("recipients-form").addEventListener("submit", (e) => {
   e.preventDefault();
   run(async () => {
     const email = $("recipient-email").value.split(",").map((x) => x.trim()).filter(Boolean);
-    const x = await command("alert.configure", { email, enabled: $("recipient-enabled").checked, expected: routeRevision });
+    const list = (v) => v.split(",").map((x) => x.trim()).filter(Boolean);
+    const minutes = $("escalate-minutes").value.trim();
+    const x = await command("alert.configure", {
+      email,
+      enabled: $("recipient-enabled").checked,
+      expected: routeRevision,
+      webhook: $("recipient-webhook").value || null,
+      escalateAfterMinutes: minutes ? Number(minutes) : null,
+      escalationEmail: list($("escalation-email").value),
+    });
     routeRevision = x.revision;
     status("Recipients saved.");
     await loadRoute();

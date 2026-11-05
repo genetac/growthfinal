@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { fail, id, str, int, fields, digest } from "./core.mjs";
 /** Growthfinal ↔ UE bridge, engine side (contracts/ue-bridge-v1.json in the Growthfinal repository).
  * Installations send care-finding events as idempotent "bridge.event" commands: the event ID is the command key, and the
@@ -61,9 +62,29 @@ function envelope(e, business) {
     fail("invalid_input", "Entity does not match the finding");
   return e;
 }
+const emailList = (list, name) => {
+  if (!Array.isArray(list) || list.length > 10) fail("invalid_input", `List up to 10 ${name}`);
+  return [
+    ...new Set(
+      list.map((x) => {
+        str(x, "email", 254);
+        if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(x.trim())) fail("invalid_input", "Invalid email address");
+        return x.trim().toLowerCase();
+      }),
+    ),
+  ];
+};
 export class Bridge {
-  constructor(engine) {
+  /** webhookTargets: operator-defined destinations { id: { businesses: [..] | "all", label } }. Their URLs and signing
+   * secrets stay in the operator runtime; a business may only choose a target granted to it. */
+  constructor(engine, { webhookTargets = {} } = {}) {
     this.e = engine;
+    this.webhookTargets = webhookTargets;
+  }
+  targetsFor(business) {
+    return Object.entries(this.webhookTargets)
+      .filter(([, t]) => t.businesses === "all" || (Array.isArray(t.businesses) && t.businesses.includes(business)))
+      .map(([id, t]) => ({ id, label: t.label ?? id }));
   }
   /** One alert per finding: installation, module, record, rule and opening time. */
   alertId(e) {
@@ -97,7 +118,10 @@ export class Bridge {
       );
       const prior = await this.e.store.get(s.tenant, business, "ue-alert", alertId);
       const route = await this.e.store.get(s.tenant, business, "ue-alert-route", "route");
-      const emailTo = route?.data.enabled ? route.data.email : [];
+      const r = route?.data ?? {};
+      const emailTo = r.enabled ? r.email : [],
+        webhook = r.webhook ?? null,
+        escalateMs = r.escalateAfterMinutes ? r.escalateAfterMinutes * 60000 : null;
       const jobs = [];
       let result;
       if (e.eventType === "care.finding.opened") {
@@ -124,12 +148,18 @@ export class Bridge {
                 state: "delivered",
                 atMs: now,
                 ...(emailTo.length ? { email: { state: "queued", recipients: emailTo.length, job: "email-" + alertId } } : {}),
+                ...(webhook ? { webhook: { state: "queued", target: webhook, job: "webhook-" + alertId } } : {}),
               },
+              ...(escalateMs ? { escalation: { state: "scheduled", dueMs: now + escalateMs, job: "escalate-" + alertId } } : {}),
               receivedMs: now,
             },
           });
           if (emailTo.length)
             jobs.push({ id: "email-" + alertId, kind: "alert.email", data: { alert: alertId } });
+          if (webhook)
+            jobs.push({ id: "webhook-" + alertId, kind: "alert.webhook", data: { alert: alertId, event: "alert.opened" } });
+          if (escalateMs)
+            jobs.push({ id: "escalate-" + alertId, kind: "alert.escalate", data: { alert: alertId }, availableAt: now + escalateMs });
           result = { alert: alertId, created: true, state: "open", ...(emailTo.length ? { emailQueued: true } : {}) };
         }
       } else if (prior) {
@@ -195,34 +225,33 @@ export class Bridge {
       };
     });
   }
-  /** Who receives alert emails for this business. Only people with alert.configure for the business may change it. */
+  /** Alert routing for this business: email recipients, an operator-defined webhook target and escalation. Only people
+   * with alert.configure for the business may change it. */
   async configure(token, business, key, input) {
-    fields(input, ["email", "enabled", "expected"], ["email", "enabled", "expected"]);
-    if (!Array.isArray(input.email) || input.email.length > 10)
-      fail("invalid_input", "List up to 10 email addresses");
-    const email = [
-      ...new Set(
-        input.email.map((x) => {
-          str(x, "email", 254);
-          if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(x.trim()))
-            fail("invalid_input", "Invalid email address");
-          return x.trim().toLowerCase();
-        }),
-      ),
-    ];
-    if (typeof input.enabled !== "boolean")
-      fail("invalid_input", "enabled must be true or false");
-    if (input.enabled && !email.length)
-      fail("invalid_input", "Add at least one address to enable email");
+    fields(input, ["email", "enabled", "expected", "webhook", "escalateAfterMinutes", "escalationEmail"], ["email", "enabled", "expected"]);
+    const email = emailList(input.email, "email addresses");
+    if (typeof input.enabled !== "boolean") fail("invalid_input", "enabled must be true or false");
+    if (input.enabled && !email.length) fail("invalid_input", "Add at least one address to enable email");
     int(input.expected, "expected revision", 0);
+    const webhook = input.webhook ?? null;
+    if (webhook !== null) {
+      id(webhook, "webhook target");
+      if (!this.targetsFor(business).some((t) => t.id === webhook))
+        fail("invalid_input", "That webhook target is not available for this business");
+    }
+    const escalateAfterMinutes = input.escalateAfterMinutes ?? null;
+    if (escalateAfterMinutes !== null) int(escalateAfterMinutes, "escalateAfterMinutes", 5, 10080);
+    const escalationEmail = emailList(input.escalationEmail ?? [], "escalation addresses");
+    if (escalateAfterMinutes !== null && !escalationEmail.length && !webhook)
+      fail("invalid_input", "Escalation needs escalation addresses or a webhook");
     return this.e.execute(token, "alert.configure", business, key, input, async (s) => {
       const prior = await this.e.store.get(s.tenant, business, "ue-alert-route", "route");
       if ((prior?.revision ?? 0) !== input.expected)
         fail("conflict", "The recipients changed; reload them", 409);
-      const data = { email, enabled: input.enabled, updatedBy: s.actor, updatedMs: this.e.store.now() };
+      const data = { email, enabled: input.enabled, webhook, escalateAfterMinutes, escalationEmail, updatedBy: s.actor, updatedMs: this.e.store.now() };
       return {
         changes: [{ type: "ue-alert-route", id: "route", expected: prior ? prior.revision : 0, data }],
-        events: [{ kind: "alert.route.changed", subject: "route", data: { recipients: email.length, enabled: input.enabled } }],
+        events: [{ kind: "alert.route.changed", subject: "route", data: { recipients: email.length, enabled: input.enabled, webhook: !!webhook, escalation: escalateAfterMinutes } }],
         result: { revision: input.expected + 1, ...data },
       };
     });
@@ -230,28 +259,41 @@ export class Bridge {
   async route(token, business) {
     const s = await this.e.session(token, "data.read", business);
     const r = await this.e.store.get(s.tenant, business, "ue-alert-route", "route");
-    return r ? { revision: r.revision, ...r.data } : { revision: 0, email: [], enabled: false };
+    const targets = this.targetsFor(business);
+    return {
+      ...(r ? { revision: r.revision, ...r.data } : { revision: 0, email: [], enabled: false }),
+      ...(targets.length ? { webhookTargets: targets } : {}),
+    };
   }
   /** Worker step for an "alert.email" job: send one message, then record it on the alert. A failure throws, so the
-   * worker retries with backoff and finally marks the job dead; the alert list shows the job's state. */
+   * worker retries with backoff and finally marks the job dead; the alert list shows the job's state. An escalation
+   * email goes to the escalation addresses and says how long the alert has waited. */
   async sendEmail(job, token, { mailer, from, consoleUrl } = {}) {
     if (!mailer || !from) fail("destination_denied", "Alert email is not configured", 503);
     const tenant = job.tenant,
-      business = job.business;
+      business = job.business,
+      escalation = job.data.escalation === true,
+      channel = escalation ? "escalationEmail" : "email";
     const a = await this.e.store.get(tenant, business, "ue-alert", job.data.alert);
     if (!a) fail("not_found", "Alert unavailable", 404);
-    if (["sent", "skipped"].includes(a.data.delivery?.email?.state)) return { skipped: "already recorded" };
+    const done = escalation ? a.data.escalation?.email?.state : a.data.delivery?.email?.state;
+    if (["sent", "skipped"].includes(done)) return { skipped: "already recorded" };
     const route = await this.e.store.get(tenant, business, "ue-alert-route", "route");
-    if (!route?.data.enabled || !route.data.email.length) {
-      await this.recordEmail(token, business, job, { state: "skipped", reason: "recipients removed" });
+    const to = escalation ? route?.data.escalationEmail ?? [] : route?.data.enabled ? route.data.email : [];
+    if (!to.length) {
+      await this.recordChannel(token, business, job, channel, { state: "skipped", reason: "recipients removed" });
       return { skipped: "no recipients" };
     }
-    const d = a.data;
+    const d = a.data,
+      waited = Math.round((this.e.store.now() - d.receivedMs) / 60000);
     const info = await mailer.sendMail({
       from,
-      to: route.data.email,
-      subject: `Care alert: ${d.module} - ${d.rule}`,
+      to,
+      subject: escalation
+        ? `Escalated: care alert not acknowledged - ${d.module} - ${d.rule}`
+        : `Care alert: ${d.module} - ${d.rule}`,
       text: [
+        ...(escalation ? [`Nobody has acknowledged this alert after ${waited} minutes.`, ""] : []),
         `Business: ${business}`,
         `Module: ${d.module}`,
         `Check: ${d.rule} (${d.reason})`,
@@ -264,27 +306,110 @@ export class Bridge {
       ].join("\n"),
       headers: { "X-UE-Alert": job.data.alert },
     });
-    await this.recordEmail(token, business, job, {
+    await this.recordChannel(token, business, job, channel, {
       state: "sent",
       messageId: String(info?.messageId ?? "").slice(0, 200),
       accepted: Array.isArray(info?.accepted) ? info.accepted.length : 0,
     });
     return { sent: true };
   }
-  async recordEmail(token, business, job, outcome) {
-    return this.e.execute(token, "alert.delivery", business, "email-result-" + job.id, { alert: job.data.alert, ...outcome }, async (s) => {
+  /** Worker step for an "alert.webhook" job: a signed POST to the operator-defined target, through the network policy
+   * (operator allowlist, HTTPS, public addresses). Signature: HMAC-SHA256 of "timestamp.body" with the target secret. */
+  async sendWebhook(job, token, { targets = {}, network, consoleUrl } = {}) {
+    const tenant = job.tenant,
+      business = job.business,
+      escalated = job.data.event === "alert.escalated",
+      channel = escalated ? "escalationWebhook" : "webhook";
+    const a = await this.e.store.get(tenant, business, "ue-alert", job.data.alert);
+    if (!a) fail("not_found", "Alert unavailable", 404);
+    const route = await this.e.store.get(tenant, business, "ue-alert-route", "route");
+    const targetId = route?.data.webhook;
+    const target = targetId ? targets[targetId] : null;
+    if (!targetId || !this.targetsFor(business).some((t) => t.id === targetId)) {
+      await this.recordChannel(token, business, job, channel, { state: "skipped", reason: "webhook removed" });
+      return { skipped: "no webhook" };
+    }
+    if (!target || !network) fail("destination_denied", "Webhook target is not configured", 503);
+    const d = a.data,
+      body = Buffer.from(
+        JSON.stringify({
+          type: job.data.event,
+          alert: job.data.alert,
+          business,
+          module: d.module,
+          rule: d.rule,
+          reason: d.reason,
+          state: d.state,
+          openedAt: d.openedAt,
+          installationId: d.installationId,
+          ...(consoleUrl ? { link: consoleUrl + "#alerts" } : {}),
+          note: "Notification only; acknowledgement happens in the UE console.",
+        }),
+      ),
+      timestamp = String(this.e.store.now()),
+      signature = createHmac("sha256", target.secret).update(timestamp + ".").update(body).digest("hex");
+    const r = await network.send(target.url, {
+      method: "POST",
+      body,
+      headers: {
+        "content-type": "application/json",
+        "x-ue-delivery-id": job.id,
+        "x-ue-timestamp": timestamp,
+        "x-ue-signature": "sha256=" + signature,
+      },
+    });
+    if (r.status < 200 || r.status >= 300) fail("delivery_rejected", "Webhook receiver rejected delivery", 502);
+    await this.recordChannel(token, business, job, channel, { state: "sent", status: r.status });
+    return { sent: true };
+  }
+  /** Worker step for an "alert.escalate" job, due escalateAfterMinutes after the alert opened. If nobody has
+   * acknowledged it, the alert is marked escalated and the escalation email and webhook are queued in the same commit. */
+  async escalate(job, token) {
+    const business = job.business;
+    return this.e.execute(token, "alert.delivery", business, "escalation-" + job.id, { alert: job.data.alert }, async (s) => {
       const a = await this.e.required(s, business, "ue-alert", job.data.alert);
+      const route = await this.e.store.get(s.tenant, business, "ue-alert-route", "route");
+      const now = this.e.store.now();
+      if (a.data.state !== "open") {
+        return {
+          changes: [{ type: "ue-alert", id: job.data.alert, expected: a.revision, data: { ...a.data, escalation: { ...a.data.escalation, state: "not-needed", reason: "acknowledged in time", atMs: now } } }],
+          events: [{ kind: "alert.escalation.not-needed", subject: job.data.alert }],
+          result: { escalated: false },
+        };
+      }
+      const r = route?.data ?? {},
+        jobs = [],
+        escalation = { ...a.data.escalation, state: "escalated", atMs: now };
+      if (r.escalationEmail?.length) {
+        jobs.push({ id: "escalation-email-" + job.data.alert, kind: "alert.email", data: { alert: job.data.alert, escalation: true } });
+        escalation.email = { state: "queued", recipients: r.escalationEmail.length, job: "escalation-email-" + job.data.alert };
+      }
+      if (r.webhook) {
+        jobs.push({ id: "escalation-webhook-" + job.data.alert, kind: "alert.webhook", data: { alert: job.data.alert, event: "alert.escalated" } });
+        escalation.webhook = { state: "queued", target: r.webhook, job: "escalation-webhook-" + job.data.alert };
+      }
       return {
-        changes: [
-          {
-            type: "ue-alert",
-            id: job.data.alert,
-            expected: a.revision,
-            data: { ...a.data, delivery: { ...a.data.delivery, email: { ...(a.data.delivery?.email ?? {}), ...outcome, atMs: this.e.store.now() } } },
-          },
-        ],
-        events: [{ kind: "alert.email." + outcome.state, subject: job.data.alert }],
-        result: { alert: job.data.alert, ...outcome },
+        changes: [{ type: "ue-alert", id: job.data.alert, expected: a.revision, data: { ...a.data, escalation } }],
+        jobs,
+        events: [{ kind: "alert.escalated", subject: job.data.alert }],
+        result: { escalated: true, queued: jobs.length },
+      };
+    });
+  }
+  /** Records a channel outcome on the alert. Delivery channels live under delivery; escalation channels under escalation. */
+  async recordChannel(token, business, job, channel, outcome) {
+    return this.e.execute(token, "alert.delivery", business, `${channel}-result-${job.id}`, { alert: job.data.alert, channel, ...outcome }, async (s) => {
+      const a = await this.e.required(s, business, "ue-alert", job.data.alert);
+      const at = this.e.store.now(),
+        data = { ...a.data };
+      if (channel === "escalationEmail" || channel === "escalationWebhook") {
+        const k = channel === "escalationEmail" ? "email" : "webhook";
+        data.escalation = { ...data.escalation, [k]: { ...(data.escalation?.[k] ?? {}), ...outcome, atMs: at } };
+      } else data.delivery = { ...data.delivery, [channel]: { ...(data.delivery?.[channel] ?? {}), ...outcome, atMs: at } };
+      return {
+        changes: [{ type: "ue-alert", id: job.data.alert, expected: a.revision, data }],
+        events: [{ kind: `alert.${channel}.${outcome.state}`.toLowerCase(), subject: job.data.alert }],
+        result: { alert: job.data.alert, channel, ...outcome },
       };
     });
   }
@@ -294,10 +419,10 @@ export class Bridge {
     const page = await this.e.list(token, business, "ue-alert", { limit });
     const items = [];
     for (const x of page.items.filter((x) => !state || x.data.state === state)) {
-      const email = x.data.delivery?.email;
-      if (email?.job && email.state === "queued") {
-        const j = await this.e.store.read(s.tenant, "SELECT state,attempt,error FROM ue_jobs WHERE tenant=? AND id=? AND business=?", [s.tenant, email.job, business]);
-        if (j) email.jobState = { state: j.state, attempts: Number(j.attempt), error: j.error || null };
+      for (const c of [x.data.delivery?.email, x.data.delivery?.webhook, x.data.escalation, x.data.escalation?.email, x.data.escalation?.webhook]) {
+        if (!c?.job || !["queued", "scheduled"].includes(c.state)) continue;
+        const j = await this.e.store.read(s.tenant, "SELECT state,attempt,error FROM ue_jobs WHERE tenant=? AND id=? AND business=?", [s.tenant, c.job, business]);
+        if (j) c.jobState = { state: j.state, attempts: Number(j.attempt), error: j.error || null };
       }
       items.push({ id: x.id, revision: x.revision, ...x.data });
     }

@@ -19,6 +19,10 @@ const worker = new Worker(r.store, {
     ...(r.alertEmail
       ? { "alert.email": (job) => r.bridge.sendEmail(job, token, r.alertEmail) }
       : {}),
+    ...(Object.keys(r.alertWebhooks.targets).length
+      ? { "alert.webhook": (job) => r.bridge.sendWebhook(job, token, r.alertWebhooks) }
+      : {}),
+    "alert.escalate": (job) => r.bridge.escalate(job, token),
     "care.inspect": async (job) => {
       const s = await r.engine.session(token, "care.observe", job.business);
       await r.care.observe(token, job.business, "scheduled-" + job.id, {

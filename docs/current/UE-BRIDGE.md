@@ -72,7 +72,29 @@ The protocol itself is the machine-readable [bridge contract](../../contracts/ue
 
 **Browser check (5 November 2026).** On a local engine with synthetic alerts: open the workspace, list alerts, acknowledge with a note, resolve with a note, and see who did each and when.
 
-**Not run.** A real mail provider, deliverability checks (SPF, DKIM), a remote engine host, and escalation when nobody acknowledges.
+**Not run.** A real mail provider, deliverability checks (SPF, DKIM) and a remote engine host. Escalation is covered in the next section.
+
+## Escalation and webhook (pair `ue-alert-escalation`, local verification)
+
+**Webhook targets are operator-defined.** `alertWebhooks` in the engine's private `configuration.json` maps a target id to `url`, `secretFile`, `businesses` (a list, or `"all"`) and `label`.
+- URLs must be https on a public, allowlisted address; they carry no credentials or fragment. Plain loopback http is allowed only with `allowLoopbackWebhooks` for tests.
+- Each signing secret lives in its own private file `{ "secret": "..." }` of at least 32 characters.
+- Businesses see only the id and label of targets granted to them, and choose one by id. A URL is never accepted from a business.
+
+**Routing settings.** `alert.configure` also takes `webhook` (a granted target id or none), `escalateAfterMinutes` (5 to 10080, or none) and `escalationEmail` (up to 10 addresses). Escalation needs escalation addresses or a webhook.
+
+**Delivery.**
+- A new alert queues, in the same commit, the email, an `alert.webhook` job (`alert.opened`) and a delayed `alert.escalate` job due after the window.
+- Webhook requests are JSON with `x-ue-delivery-id`, `x-ue-timestamp` and `x-ue-signature: sha256=<HMAC-SHA256 of timestamp + "." + body>`. They carry module, rule, reason, state, times, installation and a console link, and no amounts.
+- A non-2xx reply fails the job; the worker retries with backoff and the alert shows the failure after the last attempt. A webhook removed from the route is recorded as skipped; a target that is not configured on the server is refused (`destination_denied`).
+
+**Escalation.** When the check is due, an alert that is still open is marked escalated once and queues the escalation email (subject "Escalated: care alert not acknowledged") and an `alert.escalated` webhook. An alert acknowledged or resolved in time is marked not-needed. Escalation does not acknowledge the alert.
+
+**Console.** Each alert card shows the webhook state and the escalation state (scheduled time, escalated with each channel's state, or not needed). The recipients panel has the webhook choice, the window and the escalation addresses.
+
+**Browser check (5 November 2026).** On a local engine with synthetic alerts: scheduled and escalated alerts display their states, and the recipients panel shows the granted target, the window and the escalation address.
+
+**Not run.** A real webhook receiver or mail provider, a remote engine host, repeated or multi-level escalation, and webhook secret rotation.
 
 ## What v0.1 proves (pair `ue-bridge`, local verification)
 
@@ -95,7 +117,7 @@ Against a live engine HTTP server on loopback:
 | Browser walk-through of the 22 modules with two staff accounts on a served client | 1 | Not started |
 | UE console screen for alerts | 2, 6 | Locally tested and browser checked (local) |
 | Email alert channel | 2 | Locally tested against a loopback SMTP server; a real provider is not tested |
-| Webhook channel; escalation when an alert is not acknowledged in time | 2 | Not started; the engine's signed-webhook `Notifications` can be reused |
+| Webhook channel; escalation when an alert is not acknowledged in time | 2 | Locally tested against a loopback receiver; one escalation level; real receivers not tested |
 | Installation registration flow and credential rotation in the console (tokens are issued with `auth.issue` today) | 3 | Partly implemented |
 | Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Not started |
 | Served Node kit run of the cron delivery (Node is verified in-process) | 3 | Not run |

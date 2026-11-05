@@ -69,6 +69,24 @@
             ><label class="check"
               ><input id="recipient-enabled" type="checkbox" />Send an email
               when a new alert opens</label
+            ><label
+              >Webhook<select id="recipient-webhook">
+                <option value="">None</option>
+              </select></label
+            ><label
+              >Escalate if not acknowledged after (minutes, blank for
+              never)<input
+                id="escalate-minutes"
+                type="number"
+                min="5"
+                max="10080"
+                step="1" /></label
+            ><label
+              >Escalation addresses (comma separated, up to 10)<input
+                id="escalation-email"
+                type="text"
+                autocomplete="off"
+                placeholder="director@example.com" /></label
             ><button>Save recipients</button>
           </form>
           <p id="recipient-status" class="muted"></p>

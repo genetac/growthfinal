@@ -15,6 +15,7 @@ import { Applications } from "./applications.mjs";
 import { Telemetry } from "./observe.mjs";
 import { Bridge } from "./bridge.mjs";
 import nodemailer from "nodemailer";
+import { NetworkPolicy } from "./network.mjs";
 export async function privateRead(path) {
   const info = await stat(path);
   if (process.platform !== "win32" && info.mode & 0o077)
@@ -69,6 +70,7 @@ export async function openRuntime(directory, { migrate = false } = {}) {
     });
   await maintenance.recover(config.tenant);
   const alertEmail = config.alertEmail ? await alertMailer(directory, config.alertEmail) : null;
+  const alertWebhooks = await webhookTargets(directory, config);
   const integrations = new Integrations(engine, {
     allowedHosts: config.allowedProviderHosts ?? [],
   });
@@ -88,10 +90,38 @@ export async function openRuntime(directory, { migrate = false } = {}) {
     }),
     intelligence: new Intelligence(engine),
     catalog: new Catalog(engine),
-    bridge: new Bridge(engine),
+    bridge: new Bridge(engine, { webhookTargets: alertWebhooks.public }),
     alertEmail,
+    alertWebhooks,
     telemetry: new Telemetry(),
     close: () => store.close(),
+  };
+}
+/** Operator-defined webhook targets for alerts: { id: { url, secretFile, businesses: [..] | "all", label } }. URLs must
+ * be https on allowlisted public hosts (loopback http only with allowLoopbackWebhooks for tests); each signing secret
+ * lives in a private file { "secret": "...at least 32 characters..." }. Businesses only ever see the id and label. */
+export async function webhookTargets(directory, config) {
+  const targets = {},
+    pub = {},
+    hosts = [];
+  for (const [tid, t] of Object.entries(config.alertWebhooks ?? {})) {
+    id(tid, "webhook target");
+    const u = new URL(String(t.url));
+    if (u.username || u.password || u.hash) fail("invalid_configuration", "Webhook URLs carry no credentials or fragments", 500);
+    if (t.businesses !== "all" && (!Array.isArray(t.businesses) || !t.businesses.length))
+      fail("invalid_configuration", "Each webhook target names its businesses", 500);
+    if (Array.isArray(t.businesses)) t.businesses.forEach((b) => id(b, "business"));
+    const secret = JSON.parse(await privateRead(resolve(directory, String(t.secretFile)))).secret;
+    if (typeof secret !== "string" || secret.length < 32) fail("invalid_configuration", "Webhook secrets need at least 32 characters", 500);
+    targets[tid] = { url: u.href, secret, businesses: t.businesses };
+    pub[tid] = { businesses: t.businesses, label: typeof t.label === "string" ? t.label.slice(0, 80) : tid };
+    hosts.push(u.hostname.replace(/^\[|\]$/g, ""));
+  }
+  return {
+    targets,
+    public: pub,
+    network: new NetworkPolicy({ allowHosts: hosts, allowLoopbackForTests: config.allowLoopbackWebhooks === true }),
+    consoleUrl: config.alertEmail?.consoleUrl,
   };
 }
 /** Alert email over SMTP (operator configuration only). TLS is required and certificates are verified; plain SMTP is

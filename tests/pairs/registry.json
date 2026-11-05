@@ -291,6 +291,22 @@
         }
       ],
       "receipt": "tests/completed/ue-alert-email-20261105121138851.json"
+    },
+    {
+      "id": "ue-alert-escalation",
+      "purpose": "UE alert escalation and webhook: businesses pick only operator-granted webhook targets (never a URL) and set an escalation window with escalation addresses or a webhook; a new alert queues email, a signed webhook (HMAC-SHA256 of timestamp.body, verifiable by the receiver, no amounts) and a delayed escalation check in one commit; an unacknowledged alert escalates exactly once with an escalation email and an alert.escalated webhook, while an acknowledged one does not; a failing receiver is retried and shown as failed; removed webhooks are skipped and unconfigured targets refused; operator target settings and the network policy refuse credentials, short secrets, missing grants and unlisted, plaintext or private destinations",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ue-alert-escalation/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ue-alert-escalation/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ue-alert-escalation-20261105122220565.json"
     }
   ]
 }

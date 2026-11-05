@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "ue-alert-escalation",
+  "status": "completed",
+  "completedAt": "2026-11-05T12:22:20.565Z",
+  "sourceBaseCommit": "499bd971a8bbc71191f81723e3fa2a4bee7ce1e9",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/ue-alert-escalation/behavior.test.mjs tests/pairs/ue-alert-escalation/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "d0fb542aa5ce235c219a14c45b9fcd777e53899e38cd6dbbe9fad405da4046b5",
+  "testFiles": [
+    {
+      "path": "tests/pairs/ue-alert-escalation/behavior.test.mjs",
+      "sha256": "285cbd2d75524d318aacce579b06d6593e4b70dbc28850efacfcc2f2bacd9591"
+    },
+    {
+      "path": "tests/pairs/ue-alert-escalation/boundaries.test.mjs",
+      "sha256": "33a1ad2897a0a74607d2026c0c8d030f167f2cf12641bb0d1bd22767e068882e"
+    }
+  ]
+}
