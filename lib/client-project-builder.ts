@@ -118,7 +118,11 @@ const {runScheduled}=await import('../src/lib/growth-kernel-schedule');
 const report=await runScheduled([
  ${list}
 ] as never,{enabled:clientModuleEnabled,env:process.env});
-console.log(JSON.stringify(report,null,2));
+// UE bridge: deliver queued events when GROWTH_UE_MODE=CONNECTED. A UE outage only delays delivery; it never fails the run.
+let ue:unknown;
+try{const {deliverUeOutbox}=await import('../src/lib/growth-kernel-bridge');const {moduleDatabase}=await import('../src/lib/growth-kernel-runtime');ue=await deliverUeOutbox(moduleDatabase(),{env:process.env});}
+catch(e){ue={error:e instanceof Error?e.message:String(e)};}
+console.log(JSON.stringify({...report,ue},null,2));
 if(!report.ok)process.exitCode=1;
 `;
 }
@@ -148,7 +152,9 @@ foreach($jobs as $job){
   $results[]=['module'=>$job['module'],'command'=>$job['command'],'result'=>($pack['commands'][$job['command']])(['store'=>$store,'actor'=>'scheduler','now'=>$now,'owner'=>false],$body)];
  }catch(\\Throwable $e){$ok=false;$results[]=['module'=>$job['module'],'command'=>$job['command'],'error'=>$e->getMessage()];}
 }
-echo json_encode(['ok'=>$ok,'results'=>$results],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE),"\\n";
+// UE bridge: deliver queued events when GROWTH_UE_MODE=CONNECTED. A UE outage only delays delivery; it never fails the run.
+try{$ue=\\Alma\\Growth\\UeBridge::deliver(\\Alma\\Growth\\Runtime::pdo(\\Alma\\Growth\\Runtime::file()));}catch(\\Throwable $e){$ue=['error'=>$e->getMessage()];}
+echo json_encode(['ok'=>$ok,'results'=>$results,'ue'=>$ue],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE),"\\n";
 exit($ok?0:1);
 `;
 }

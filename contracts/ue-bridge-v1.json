@@ -1,0 +1,65 @@
+{
+  "contract": "growthfinal-ue-bridge",
+  "version": 1,
+  "status": "v0.1 local verification; provisional",
+  "transport": {
+    "endpoint": "POST {UE_URL}/v1/command",
+    "authentication": "Authorization: Bearer <installation token>. The token's grant fixes the tenant and the businesses it may act for; the request body never chooses the tenant.",
+    "body": {"business": "businessId", "operation": "bridge.event", "key": "eventId", "input": "<envelope>"},
+    "idempotency": "The event ID is the command key. Replaying the same event returns the first result; the same key with a different envelope is refused with 409 idempotency_conflict.",
+    "maxBytes": 300000
+  },
+  "modes": {
+    "LOCAL": "Default. The client's SQLite database is authoritative and nothing is queued or sent.",
+    "CONNECTED": "The client's SQLite database stays authoritative. Selected events are written to growth_ue_outbox in the same transaction as the change and delivered later; UE outages never block local writes.",
+    "UE_MANAGED": "Not available in v0.1. Requires an accepted migration; configuring it is refused."
+  },
+  "environment": {
+    "GROWTH_UE_MODE": "LOCAL | CONNECTED",
+    "GROWTH_UE_URL": "https URL of the UE API (http only for loopback test hosts)",
+    "GROWTH_UE_TOKEN": "installation token issued by UE (server environment only)",
+    "GROWTH_UE_BUSINESS": "business ID registered in UE for this installation",
+    "GROWTH_UE_INSTALLATION": "stable installation ID"
+  },
+  "envelope": {
+    "required": ["eventId", "eventType", "schemaVersion", "businessId", "installationId", "source", "entity", "occurredAt", "correlationId", "classification", "payload"],
+    "fields": {
+      "eventId": "UUID v4, stable across retries",
+      "eventType": "one of events below",
+      "schemaVersion": "integer, the event's schemaVersion",
+      "businessId": "must equal the command's business",
+      "installationId": "UE identifier",
+      "source": {"application": "growthfinal", "moduleId": "module pack ID", "runtime": "node | php"},
+      "entity": {"type": "string", "id": "string"},
+      "occurredAt": "ISO-8601 UTC",
+      "correlationId": "string",
+      "classification": "internal",
+      "payload": "event-specific, identifiers and minimal metadata only"
+    }
+  },
+  "events": {
+    "care.finding.opened": {"schemaVersion": 1, "entity": "care-finding", "payload": ["recordId", "rule", "reason", "openedAt"]},
+    "care.finding.closed": {"schemaVersion": 1, "entity": "care-finding", "payload": ["recordId", "rule", "reason", "openedAt", "closedAt"]}
+  },
+  "outbox": {
+    "table": "growth_ue_outbox",
+    "states": ["pending", "leased", "acknowledged", "retry", "dead"],
+    "rules": [
+      "2xx: acknowledged.",
+      "Network failure, timeout or 5xx: retry with backoff 1, 2, 4 … minutes, at most 6 hours; the event ID makes a retry safe even when the first attempt reached UE.",
+      "401 or 403: retry with backoff and record credential_rejected; repair the credential.",
+      "Other 4xx: dead (permanent); an operator may requeue.",
+      "After 20 attempts: dead."
+    ]
+  },
+  "ue": {
+    "operations": {
+      "bridge.event": "Installation token. Records the installation and creates or updates one alert per care finding.",
+      "alert.acknowledge": "Staff token for the business. Delivery is not acknowledgement.",
+      "alert.resolve": "Staff token for the business, after acknowledgement. Acknowledgement is not resolution."
+    },
+    "read": "GET /v1/alerts?business=… with a token holding data.read for that business",
+    "alertStates": ["open", "acknowledged", "resolved"],
+    "delivery": "v0.1 delivers to the UE dashboard list for the business owners; email and webhook channels are later work."
+  }
+}

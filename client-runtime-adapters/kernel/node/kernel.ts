@@ -59,13 +59,36 @@ export function inclusiveTotals(items:LineInput[]){
  return {lines:out,netMinor:gross-tax,taxMinor:tax,totalMinor:gross,taxIncluded:true};
 }
 
+/** UE bridge outbox (contracts/ue-bridge-v1.json). In CONNECTED mode an event is written here in the same transaction as the
+ * change it reports, and delivered later by deliverUeOutbox (bridge.ts); the local database stays authoritative. */
+export const ueOutboxSchema=`CREATE TABLE IF NOT EXISTS growth_ue_outbox (tenant_id TEXT NOT NULL, event_id TEXT NOT NULL, event_type TEXT NOT NULL, schema_version INTEGER NOT NULL,
+  business_id TEXT NOT NULL, installation_id TEXT NOT NULL, envelope_json TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('pending','leased','acknowledged','retry','dead')),
+  attempts INTEGER NOT NULL DEFAULT 0, next_attempt_at TEXT NOT NULL, lease_owner TEXT, lease_expires_at TEXT, last_error TEXT, created_at TEXT NOT NULL, delivered_at TEXT,
+  PRIMARY KEY(tenant_id,event_id));
+ CREATE INDEX IF NOT EXISTS growth_ue_outbox_due ON growth_ue_outbox(tenant_id,status,next_attempt_at);`;
+export type UeSettings={mode:'LOCAL'|'CONNECTED';problem?:string;url:string;token:string;business:string;installation:string};
+const ueId=(v:unknown)=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(v);
+/** Operating mode from the server environment. LOCAL is the default; UE_MANAGED is refused until a migration exists.
+ * A problem never stops local work: events are still queued in CONNECTED mode and delivery reports the problem. */
+export function ueSettings(env:Record<string,string|undefined>=process.env):UeSettings{
+ const raw=(env.GROWTH_UE_MODE||'LOCAL').trim().toUpperCase(),url=env.GROWTH_UE_URL||'',token=env.GROWTH_UE_TOKEN||'',business=env.GROWTH_UE_BUSINESS||'',installation=env.GROWTH_UE_INSTALLATION||'';
+ const base={url,token,business,installation};
+ if(raw==='LOCAL')return {mode:'LOCAL',...base};
+ if(raw==='UE_MANAGED')return {mode:'LOCAL',problem:'UE_MANAGED needs an accepted migration and is not available yet; the local database stays authoritative.',...base};
+ if(raw!=='CONNECTED')return {mode:'LOCAL',problem:'Unknown GROWTH_UE_MODE; use LOCAL or CONNECTED.',...base};
+ let okUrl=false;try{const u=new URL(url);okUrl=u.protocol==='https:'||(u.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(u.hostname));}catch{}
+ const problem=!okUrl?'GROWTH_UE_URL must be an https address.':!/^[A-Za-z0-9._-]{20,400}$/.test(token)?'GROWTH_UE_TOKEN is missing or invalid.':!ueId(business)?'GROWTH_UE_BUSINESS is missing or invalid.':!ueId(installation)?'GROWTH_UE_INSTALLATION is missing or invalid.':undefined;
+ return {mode:'CONNECTED',...(problem?{problem}:{}),...base};
+}
+
 const kernelSchema=`CREATE TABLE IF NOT EXISTS growth_commands (
   tenant_id TEXT NOT NULL, scope TEXT NOT NULL, key_hash TEXT NOT NULL, payload_hash TEXT, result_json TEXT, created_at TEXT NOT NULL,
   PRIMARY KEY(tenant_id,scope,key_hash));
  CREATE TABLE IF NOT EXISTS growth_rate_windows (
   tenant_id TEXT NOT NULL, scope TEXT NOT NULL, minute INTEGER NOT NULL, attempts INTEGER NOT NULL, PRIMARY KEY(tenant_id,scope,minute));
  CREATE TABLE IF NOT EXISTS growth_sequences (
-  tenant_id TEXT NOT NULL, name TEXT NOT NULL, next_value INTEGER NOT NULL, PRIMARY KEY(tenant_id,name));`;
+  tenant_id TEXT NOT NULL, name TEXT NOT NULL, next_value INTEGER NOT NULL, PRIMARY KEY(tenant_id,name));
+ ${ueOutboxSchema}`;
 
 /** Rejects UPDATE and DELETE on a table, so history cannot be rewritten through the store or around it. */
 export function appendOnly(db:DatabaseSync,table:string){
@@ -130,6 +153,13 @@ export class ScopedStore {
   // In a kit an enabled partner whose view still does not exist must not be mistaken for an absent one (fail safely).
   if(!present&&integrationCheck)bad('unavailable',`The ${module} module is enabled but not set up yet. Open it once, then try again.`);
   return present;
+ }
+ /** Queues a UE bridge event in the caller's transaction when the installation is CONNECTED; returns its ID, or null in LOCAL mode. */
+ protected ueEmit(eventType:string,moduleId:string,entity:{type:string;id:string},payload:Record<string,unknown>,now:string):string|null{
+  const s=ueSettings();if(s.mode!=='CONNECTED')return null;
+  const eventId=newId(),at=iso(now),envelope={eventId,eventType,schemaVersion:1,businessId:s.business,installationId:s.installation,source:{application:'growthfinal',moduleId,runtime:'node'},entity,occurredAt:at,correlationId:eventId,classification:'internal',payload};
+  this.run("INSERT INTO growth_ue_outbox(tenant_id,event_id,event_type,schema_version,business_id,installation_id,envelope_json,status,attempts,next_attempt_at,created_at) VALUES(?,?,?,?,?,?,?,'pending',0,?,?)",this.tenant,eventId,eventType,1,s.business,s.installation,JSON.stringify(envelope),at,at);
+  return eventId;
  }
  /** Same key + same payload returns the first result; same key + different payload is a conflict; an erased key stays refused. */
  protected command<T>(scope:string,key:string,payload:unknown,now:string,fn:()=>T):T & {replayed?:boolean} {

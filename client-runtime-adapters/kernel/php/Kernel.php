@@ -82,13 +82,33 @@ final class Money {
  /** Tax-inclusive lines: the net is the gross divided by 1+rate, rounded half up, computed in parts so it never overflows. */
  public static function inclusiveTotals(array $items):array{$gross=0;$tax=0;$out=[];foreach($items as $l){$g=$l['quantity']*$l['unitMinor'];self::safe($g);$d=10000+$l['taxBasisPoints'];$hi=intdiv($g,$d);$lo=$g%$d;$n=$lo*10000;$q=intdiv($n,$d);$net=$hi*10000+(($n%$d)*2>=$d?$q+1:$q);$t=$g-$net;$gross+=$g;$tax+=$t;self::safe($gross,$tax,$gross-$tax);$out[]=$l+['netMinor'=>$net,'taxMinor'=>$t,'totalMinor'=>$g];}return ['lines'=>$out,'netMinor'=>$gross-$tax,'taxMinor'=>$tax,'totalMinor'=>$gross,'taxIncluded'=>true];}
 }
+/** UE bridge settings and outbox (twin of ueSettings/ueOutboxSchema in ../node/kernel.ts; contracts/ue-bridge-v1.json). */
+final class Ue {
+ public const OUTBOX="CREATE TABLE IF NOT EXISTS growth_ue_outbox (tenant_id TEXT NOT NULL, event_id TEXT NOT NULL, event_type TEXT NOT NULL, schema_version INTEGER NOT NULL,
+  business_id TEXT NOT NULL, installation_id TEXT NOT NULL, envelope_json TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('pending','leased','acknowledged','retry','dead')),
+  attempts INTEGER NOT NULL DEFAULT 0, next_attempt_at TEXT NOT NULL, lease_owner TEXT, lease_expires_at TEXT, last_error TEXT, created_at TEXT NOT NULL, delivered_at TEXT,
+  PRIMARY KEY(tenant_id,event_id));
+ CREATE INDEX IF NOT EXISTS growth_ue_outbox_due ON growth_ue_outbox(tenant_id,status,next_attempt_at);";
+ private static function env(string $k):string{$v=getenv($k);return $v===false?'':(string)$v;}
+ private static function okId(string $v):bool{return preg_match('/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/',$v)===1;}
+ public static function settings():array{
+  $raw=strtoupper(trim(self::env('GROWTH_UE_MODE')?:'LOCAL'));$base=['url'=>self::env('GROWTH_UE_URL'),'token'=>self::env('GROWTH_UE_TOKEN'),'business'=>self::env('GROWTH_UE_BUSINESS'),'installation'=>self::env('GROWTH_UE_INSTALLATION')];
+  if($raw==='LOCAL')return ['mode'=>'LOCAL']+$base;
+  if($raw==='UE_MANAGED')return ['mode'=>'LOCAL','problem'=>'UE_MANAGED needs an accepted migration and is not available yet; the local database stays authoritative.']+$base;
+  if($raw!=='CONNECTED')return ['mode'=>'LOCAL','problem'=>'Unknown GROWTH_UE_MODE; use LOCAL or CONNECTED.']+$base;
+  $u=parse_url($base['url']);$scheme=strtolower((string)($u['scheme']??''));$host=strtolower((string)($u['host']??''));
+  $okUrl=($scheme==='https'&&$host!=='')||($scheme==='http'&&in_array($host,['127.0.0.1','localhost','[::1]','::1'],true));
+  $problem=!$okUrl?'GROWTH_UE_URL must be an https address.':(preg_match('/^[A-Za-z0-9._-]{20,400}$/',$base['token'])!==1?'GROWTH_UE_TOKEN is missing or invalid.':(!self::okId($base['business'])?'GROWTH_UE_BUSINESS is missing or invalid.':(!self::okId($base['installation'])?'GROWTH_UE_INSTALLATION is missing or invalid.':null)));
+  return ['mode'=>'CONNECTED']+($problem?['problem'=>$problem]:[])+$base;
+ }
+}
 abstract class ScopedStore {
  private int $depth=0;
  public function __construct(protected \PDO $db,protected string $tenant){if(!V::isBounded($tenant,120))V::bad('invalid_tenant','A business scope is required.');$db->setAttribute(\PDO::ATTR_ERRMODE,\PDO::ERRMODE_EXCEPTION);}
  abstract public function migrate():void;
  protected function migrateKernel():void{$this->db->exec("CREATE TABLE IF NOT EXISTS growth_commands (tenant_id TEXT NOT NULL, scope TEXT NOT NULL, key_hash TEXT NOT NULL, payload_hash TEXT, result_json TEXT, created_at TEXT NOT NULL, PRIMARY KEY(tenant_id,scope,key_hash));
   CREATE TABLE IF NOT EXISTS growth_rate_windows (tenant_id TEXT NOT NULL, scope TEXT NOT NULL, minute INTEGER NOT NULL, attempts INTEGER NOT NULL, PRIMARY KEY(tenant_id,scope,minute));
-  CREATE TABLE IF NOT EXISTS growth_sequences (tenant_id TEXT NOT NULL, name TEXT NOT NULL, next_value INTEGER NOT NULL, PRIMARY KEY(tenant_id,name));");}
+  CREATE TABLE IF NOT EXISTS growth_sequences (tenant_id TEXT NOT NULL, name TEXT NOT NULL, next_value INTEGER NOT NULL, PRIMARY KEY(tenant_id,name));");$this->db->exec(Ue::OUTBOX);}
  public static function appendOnly(\PDO $db,string $table):void{if(preg_match('/^[a-z_]+$/',$table)!==1)V::bad('invalid_table','Invalid table.');
   $db->exec("CREATE TRIGGER IF NOT EXISTS {$table}_no_update BEFORE UPDATE ON $table BEGIN SELECT RAISE(ABORT,'append_only'); END; CREATE TRIGGER IF NOT EXISTS {$table}_no_delete BEFORE DELETE ON $table BEGIN SELECT RAISE(ABORT,'append_only'); END;");}
  protected function translate(\Throwable $e):\Throwable{return str_contains($e->getMessage(),'append_only')?new ModuleError('append_only','History cannot be changed.'):$e;}
@@ -127,6 +147,14 @@ abstract class ScopedStore {
   // In a kit an enabled partner that has not created its view yet must not be mistaken for an absent one (fail safely).
   if(!$present&&$check)V::bad('unavailable',"The $module module is enabled but not set up yet. Open it once, then try again.");
   return $present;
+ }
+ /** Queues a UE bridge event in the caller's transaction when the installation is CONNECTED; returns its ID, or null in LOCAL mode. */
+ protected function ueEmit(string $eventType,string $moduleId,array $entity,array $payload,string $now):?string{
+  $s=Ue::settings();if($s['mode']!=='CONNECTED')return null;
+  $eventId=V::newId();$at=V::iso($now);
+  $envelope=['eventId'=>$eventId,'eventType'=>$eventType,'schemaVersion'=>1,'businessId'=>$s['business'],'installationId'=>$s['installation'],'source'=>['application'=>'growthfinal','moduleId'=>$moduleId,'runtime'=>'php'],'entity'=>$entity,'occurredAt'=>$at,'correlationId'=>$eventId,'classification'=>'internal','payload'=>$payload];
+  $this->run("INSERT INTO growth_ue_outbox(tenant_id,event_id,event_type,schema_version,business_id,installation_id,envelope_json,status,attempts,next_attempt_at,created_at) VALUES(?,?,?,?,?,?,?,'pending',0,?,?)",$this->tenant,$eventId,$eventType,1,$s['business'],$s['installation'],V::json($envelope),$at,$at);
+  return $eventId;
  }
  /** Same key + same payload returns the first result; a different payload is a conflict; an erased key stays refused. */
  protected function command(string $scope,mixed $key,mixed $payload,string $now,callable $fn):array{

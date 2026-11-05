@@ -24,7 +24,7 @@ Living record of the 22 expansion capabilities from the Universal Engine review 
 | Backups and restore | The operations pack (`VACUUM INTO`, hash manifest, restore drill) | Its own encrypted backups of operator data |
 | Export and erasure | The pack's owner export and erasure; erasure keeps amounts, states and hashes and clears text | Applies only to operator data it holds |
 
-No hosted engine feature is connected to a client pack yet. When one is, it must use an authenticated, business-scoped interface. It must have explicit unavailable and failure behaviour, and the client pack stays the record of truth.
+Since 5 November 2026 the [bridge](UE-BRIDGE.md) connects client installations to the engine in CONNECTED mode for care alerts (v0.1, local verification). When one is, it must use an authenticated, business-scoped interface. It must have explicit unavailable and failure behaviour, and the client pack stays the record of truth.
 
 ## Record-workflow layer (5 November 2026)
 

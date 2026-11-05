@@ -1,0 +1,80 @@
+# Growthfinal ↔ Universal Engine bridge
+
+Living record for connecting Growthfinal client installations to the Universal Engine (UE): what the code shows today, the decisions taken, the protocol, what Bridge v0.1 proves and what remains. It follows the 5 November 2026 master specification. Status words follow its evidence levels: *implemented*, *locally tested*, *integration tested*, *browser verified*, *production verified*, *deferred*. **Nothing here is production verified.**
+
+The protocol itself is the machine-readable [bridge contract](../../contracts/ue-bridge-v1.json). Capability status for the 22 expansion modules is in the [expansion record](EXPANSION-CAPABILITY-RECORD.md); the engine component is described in its [component guide](../../universal-engine/README.md).
+
+## Gate 0: what the repository shows (5 November 2026)
+
+| Question | Finding (code-evidenced) |
+|---|---|
+| Where do modules open their database? | **Node.** One shared opener, `moduleStore()` in `kernel/node/runtime.ts`, gives every pack one connection to the client's `engagement.db`. The only other openers are the standalone intake and appointments runtimes, the overlay's engagement runtime and the operations backup drill (a read-only copy). **PHP.** One opener, `Runtime::pdo()` / `Runtime::store()` in `kernel/php/Api.php`, plus `container-init.php`. |
+| Do modules bypass the kernel? | No pack opens its own connection. 59 of 60 packs extend the kernel's `ScopedStore` (directly or through the queue, workflow or record layers); the remaining one, `ai-budgets`, extends the kernel's `BudgetLedger`. |
+| How are businesses represented? | Each client installation is one business: every pack store runs with tenant `local`. **Two businesses therefore means two installations with separate SQLite files.** |
+| Where are care findings produced? | One kernel function: `WorkflowStore.careCheck` (Node `workflow.ts`, PHP `Workflow.php`). All 22 expansion capabilities and `cash-flow` use it, so one hook reaches all of them. |
+| How do background tasks run? | Packs declare scheduled commands; the generated kit's `growth-schedule` script (Node `.mts`, PHP `.php`) runs them from the host's cron. |
+| Does UE already have identity, idempotency and jobs? | Yes. Tokens carry the tenant plus granted actions and businesses (`security.mjs`); commands are idempotent by key with payload fingerprints (`engine.execute`, `store.commit`); records, events and leased jobs commit together. These are reused, not rebuilt. |
+| Can the old expansion bridge be reused? | No. `universal-engine/integration/expansion-bridge.mjs` forwards actor-scoped calls to the original expansion kit's own workflow store. The native modules replaced that kit, so it reaches none of them. |
+
+## Decisions (architecture decision records)
+
+| ID | Decision | Status |
+|---|---|---|
+| ADR-1 | Reuse the existing UE host (Node HTTP server, worker, console) and the Growthfinal kit runtimes. No new framework until a documented limitation needs one. | Recommended default, awaiting owner approval |
+| ADR-2 | Three operating modes. **LOCAL** is the default: SQLite is authoritative and nothing is queued. **CONNECTED:** SQLite stays authoritative and selected events go through an outbox. **UE_MANAGED** is refused until a migration manager exists and a migration is accepted. | Implemented |
+| ADR-3 | The bridge lives in the shared kernel, not in modules: `ScopedStore.ueEmit`, kernel `bridge.ts` / `Bridge.php`, and the kit cron scripts. | Implemented |
+| ADR-4 | Business scope comes from the installation token's grant. The event's `businessId` must equal the command's business, and the token must grant it. | Implemented |
+| ADR-5 | The event ID is the UE command key, so duplicate delivery returns the first result. The same ID with different content is refused (409). | Implemented |
+| ADR-6 | One alert per finding. Delivery (v0.1: the business owners' dashboard list), acknowledgement and resolution are separate, and the last two are attributed to a person. A passing check closes the *finding*, not the alert. | Implemented |
+| ADR-7 | No fallback writes, no dual writes and no database switch in v0.1. | Implemented as refusals |
+| ADR-8 | Catalog areas keep auto-including their modules for now; explicit bundles and dependency kinds come later (spec section 16). | Deferred |
+
+## Bridge v0.1 protocol summary
+
+- **Settings (server environment only).** `GROWTH_UE_MODE`, `GROWTH_UE_URL` (https; http only for loopback), `GROWTH_UE_TOKEN`, `GROWTH_UE_BUSINESS` and `GROWTH_UE_INSTALLATION`. Invalid settings never stop local work. Events are still queued, and delivery reports the problem without sending.
+- **Outbox.** Table `growth_ue_outbox`, in the kernel schema of both runtimes. A row is written in the same transaction as the finding change, so a rolled-back change leaves no event.
+- **Delivery.** The kit cron runs it after the scheduled pack commands.
+  - Due rows are claimed under a two-minute lease, and outcomes are recorded only while the lease is still held.
+  - **2xx:** acknowledged.
+  - **Network failure, timeout, 5xx or 429:** retry with backoff of 1, 2, 4 … minutes, capped at 6 hours.
+  - **401 or 403:** retry, recorded as `credential_rejected`.
+  - **Other 4xx:** dead letter. After 20 attempts the event is also dead.
+  - **Operator requeue:** `requeueUeEvent` / `UeBridge::requeue`.
+- **Events (v1).** `care.finding.opened` and `care.finding.closed`. Payloads carry identifiers and the rule and reason only, never finding detail such as amounts.
+- **Engine (`universal-engine/src/bridge.mjs`).**
+  - **Commands:** `bridge.event`, `alert.acknowledge` and `alert.resolve`. Each needs its granted action.
+  - **Alert list:** `GET /v1/alerts?business=…` needs `data.read` for that business.
+  - **Records:** `ue-installation` holds the installation's last-seen time; `ue-alert` holds the alert's lifecycle.
+
+## What v0.1 proves (pair `ue-bridge`, local verification)
+
+Against a live engine HTTP server on loopback:
+
+1. LOCAL mode runs care checks and queues nothing.
+2. In CONNECTED mode the finding and its outbox event commit together, and two simultaneous deliveries send it once.
+3. The engine creates one alert for the business owners. Resolving before acknowledging is refused. A person acknowledges, the local finding later closes, and the person then resolves the alert, all with attribution.
+4. With the engine stopped, local care continues and the event waits under backoff. With the engine back, it is delivered with the same ID.
+5. Re-sending a delivered event changes nothing.
+6. Business Beta's installation and manager cannot read, acknowledge or write Business Alpha's alerts or events.
+7. `UE_MANAGED` is refused and nothing is sent.
+8. Node and PHP write identical outbox rows and classify delivery outcomes identically.
+9. A generated PHP client in CONNECTED mode delivers its finding from its cron script over real HTTP (cURL), and a second run sends nothing.
+
+## Not yet done (with the spec's gate)
+
+| Item | Gate | Status |
+|---|---|---|
+| Browser walk-through of the 22 modules with two staff accounts on a served client | 1 | Not started |
+| UE console screen for alerts (the API exists) | 2, 6 | Not started |
+| Email and webhook alert channels; escalation rules | 2 | Not started; the engine's signed-webhook `Notifications` can be reused |
+| Installation registration flow and credential rotation in the console (tokens are issued with `auth.issue` today) | 3 | Partly implemented |
+| Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Not started |
+| Served Node kit run of the cron delivery (Node is verified in-process) | 3 | Not run |
+| Real hosted PostgreSQL and Cloudflare R2 accounts | 4 | Not run; needs owner credentials |
+| Migration manager (inventory, backup, compare, writer fence, switch, retention) and the first synthetic cutover | 5 | Not started |
+| Erasure journal replay after a client restore | 5 | Not started for client installations; the engine keeps its own journal |
+| Routing policies, bindings UI, connection wizard, provider capability matrix | 6 | Not started |
+| Bundles and dependency kinds in the catalog | 7 | Deferred (ADR-8) |
+| Supplier receipts to inventory; till to fulfilment | 7 | Open module gaps |
+| Packages, payer model, quotas | 8 | Owner decision |
+| Proprietary storage research | 9 | Deferred |

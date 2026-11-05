@@ -12,6 +12,12 @@ export function moduleDatabaseFile():string{
  return process.env.ENGAGEMENT_DB?path.resolve(process.env.ENGAGEMENT_DB):path.join(dir,'engagement.db');
 }
 
+/** The client's module database connection, shared with every pack (for the UE bridge delivery and operations). */
+export function moduleDatabase():DatabaseSync{
+ moduleStore('__kernel',(db,_tenant)=>({migrate(){},db}));
+ return (state.__growthModules!.get(moduleDatabaseFile())!).db;
+}
+
 /** One connection per file, one migrated store per module. */
 export function moduleStore<S extends {migrate():void}>(name:string,create:(db:DatabaseSync,tenant:string)=>S):S{
  const file=moduleDatabaseFile(),cache=state.__growthModules??=new Map<string,Holder>();

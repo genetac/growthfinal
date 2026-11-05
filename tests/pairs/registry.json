@@ -259,6 +259,22 @@
         }
       ],
       "receipt": "tests/completed/expansion-batch-4-20261105100014682.json"
+    },
+    {
+      "id": "ue-bridge",
+      "purpose": "Growthfinal-UE Bridge v0.1 (contracts/ue-bridge-v1.json): LOCAL mode queues nothing; CONNECTED mode writes care-finding events to growth_ue_outbox in the finding's transaction (Node and PHP alike) and delivers them with leases, backoff, dead letters and requeue (classification alike on both runtimes) as idempotent bridge.event commands; the engine derives business scope from the installation token, keeps one alert per finding, separates acknowledgement and resolution by a person, survives an outage and duplicate delivery, isolates two businesses and refuses malformed or mis-scoped events; UE_MANAGED is refused; a generated PHP client's cron delivers over real HTTP",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/ue-bridge/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/ue-bridge/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/ue-bridge-20261105114406495.json"
     }
   ]
 }

@@ -13,6 +13,7 @@ import { ErasureJournal, Maintenance } from "./maintenance.mjs";
 import { Catalog } from "./catalog.mjs";
 import { Applications } from "./applications.mjs";
 import { Telemetry } from "./observe.mjs";
+import { Bridge } from "./bridge.mjs";
 export async function privateRead(path) {
   const info = await stat(path);
   if (process.platform !== "win32" && info.mode & 0o077)
@@ -85,6 +86,7 @@ export async function openRuntime(directory, { migrate = false } = {}) {
     }),
     intelligence: new Intelligence(engine),
     catalog: new Catalog(engine),
+    bridge: new Bridge(engine),
     telemetry: new Telemetry(),
     close: () => store.close(),
   };

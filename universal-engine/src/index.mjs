@@ -1,4 +1,5 @@
 export * from "./core.mjs";
+export * from "./bridge.mjs";
 export * from "./store.mjs";
 export * from "./security.mjs";
 export * from "./data.mjs";

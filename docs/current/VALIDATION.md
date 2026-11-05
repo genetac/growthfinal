@@ -18,6 +18,26 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## UE Bridge v0.1 — 5 November 2026
+
+- **New code:**
+  - kernel `ueSettings`, `growth_ue_outbox` and `ueEmit` (Node `kernel.ts`, PHP `Kernel.php`);
+  - delivery in `bridge.ts` and `Bridge.php`;
+  - care hooks in `Workflow.php` and `workflow.ts`;
+  - kit cron delivery in both runtimes;
+  - engine `src/bridge.mjs` with `/v1/alerts` and the `bridge.event`, `alert.acknowledge` and `alert.resolve` commands;
+  - [contract](../../contracts/ue-bridge-v1.json).
+- **New pair `ue-bridge`** (7 tests):
+  - the full Node demonstration against a live engine HTTP server;
+  - Node/PHP outbox parity;
+  - a generated PHP client delivering from its cron over real HTTP;
+  - contract and engine refusals;
+  - settings parity;
+  - delivery classification parity using scripted responses;
+  - rollback atomicity and kit contents.
+- **Runs here:** current stage 90/90. Regression of finished stages: 521 of 524 passed and 1 failed, `public egress Python socket/security matrix` (`tests/scrapling-security-f06.test.mjs`). It has failed intermittently before, and it passes when rerun alone. `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass.
+- **Not run:** a served Node kit, a remote engine host with TLS, email or webhook alert channels, browser checks.
+
 ## Expansion batch 4: linked capabilities; all 22 built locally — 5 November 2026
 
 - **New packs:** `spend-control`, `order-operations`, `delivery-quality`, `process-insights`, `supplier-management`, `logistics`, `demand-planning` (60 packs, all with PHP twins).

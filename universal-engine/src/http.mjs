@@ -15,6 +15,7 @@ export function createService({
   telemetry,
   catalog,
   applications,
+  bridge = null,
   expansion = null,
   allowedOrigins = [],
 }) {
@@ -76,6 +77,11 @@ export function createService({
       return engine.security.revokeCommand(engine, t, k, i);
     },
   };
+  if (bridge) {
+    commands["bridge.event"] = (t, b, k, i) => bridge.ingest(t, b, k, i);
+    commands["alert.acknowledge"] = (t, b, k, i) => bridge.acknowledge(t, b, k, i);
+    commands["alert.resolve"] = (t, b, k, i) => bridge.resolve(t, b, k, i);
+  }
   if (expansion)
     commands["expansion.execute"] = (t, b, k, i) =>
       expansion.execute(t, b, k, i);
@@ -169,6 +175,16 @@ export function createService({
               u.searchParams.get("type"),
               u.searchParams.get("id"),
             ),
+          );
+          return;
+        }
+        if (u.pathname === "/v1/alerts") {
+          if (!bridge) fail("unsupported");
+          send(
+            200,
+            await bridge.alerts(token, business, {
+              state: u.searchParams.get("state") ?? undefined,
+            }),
           );
           return;
         }

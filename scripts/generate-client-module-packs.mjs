@@ -7,8 +7,8 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {moduleContract} from '../client-runtime-adapters/kernel/contract.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),modules=join(root,'client-runtime-adapters/modules'),kernel=join(root,'client-runtime-adapters/kernel');
 const digest=v=>createHash('sha256').update(v).digest('hex');
-const kernelTargets={'node/kernel.ts':'src/lib/growth-kernel.ts','node/time.ts':'src/lib/growth-kernel-time.ts','node/http.ts':'src/lib/growth-kernel-http.ts','node/runtime.ts':'src/lib/growth-kernel-runtime.ts','node/queue.ts':'src/lib/growth-kernel-queue.ts','node/budget.ts':'src/lib/growth-kernel-budget.ts','node/signatures.ts':'src/lib/growth-kernel-signatures.ts','node/schedule.ts':'src/lib/growth-kernel-schedule.ts','node/workflow.ts':'src/lib/growth-kernel-workflow.ts','console.html':'public/growth-console.html','document.html':'public/growth-document.html'};
-const kernelSpecifiers={'kernel.ts':'./growth-kernel','time.ts':'./growth-kernel-time','http.ts':'./growth-kernel-http','runtime.ts':'./growth-kernel-runtime','queue.ts':'./growth-kernel-queue','budget.ts':'./growth-kernel-budget','signatures.ts':'./growth-kernel-signatures','schedule.ts':'./growth-kernel-schedule','workflow.ts':'./growth-kernel-workflow'};
+const kernelTargets={'node/kernel.ts':'src/lib/growth-kernel.ts','node/time.ts':'src/lib/growth-kernel-time.ts','node/http.ts':'src/lib/growth-kernel-http.ts','node/runtime.ts':'src/lib/growth-kernel-runtime.ts','node/queue.ts':'src/lib/growth-kernel-queue.ts','node/budget.ts':'src/lib/growth-kernel-budget.ts','node/signatures.ts':'src/lib/growth-kernel-signatures.ts','node/schedule.ts':'src/lib/growth-kernel-schedule.ts','node/workflow.ts':'src/lib/growth-kernel-workflow.ts','node/bridge.ts':'src/lib/growth-kernel-bridge.ts','console.html':'public/growth-console.html','document.html':'public/growth-document.html'};
+const kernelSpecifiers={'kernel.ts':'./growth-kernel','time.ts':'./growth-kernel-time','http.ts':'./growth-kernel-http','runtime.ts':'./growth-kernel-runtime','queue.ts':'./growth-kernel-queue','budget.ts':'./growth-kernel-budget','signatures.ts':'./growth-kernel-signatures','schedule.ts':'./growth-kernel-schedule','workflow.ts':'./growth-kernel-workflow','bridge.ts':'./growth-kernel-bridge'};
 function rewrite(source,local={}){
  return source.replace(/((?:from|import)\s*\(?\s*')([^']+)(')/g,(all,a,spec,b)=>{
   const k=spec.match(/^(?:\.\.\/\.\.\/kernel\/node\/|\.\/)([a-z]+\.ts)$/);
@@ -19,7 +19,7 @@ function rewrite(source,local={}){
  });
 }
 // PHP twins: the kernel goes to almachaab-app/src/Growth (autoloaded as Alma\Growth), each pack to almachaab-app/growth-modules/<id>.
-const phpKernelFiles={...Object.fromEntries(['Kernel.php','Queue.php','Api.php','Route.php','Budget.php','Time.php','Signatures.php','Workflow.php'].filter(n=>existsSync(join(kernel,'php',n))).map(n=>['almachaab-app/src/Growth/'+n,readFileSync(join(kernel,'php',n),'utf8')])),
+const phpKernelFiles={...Object.fromEntries(['Kernel.php','Queue.php','Api.php','Route.php','Budget.php','Time.php','Signatures.php','Workflow.php','Bridge.php'].filter(n=>existsSync(join(kernel,'php',n))).map(n=>['almachaab-app/src/Growth/'+n,readFileSync(join(kernel,'php',n),'utf8')])),
  'almachaab-app/src/Api/GrowthModulesApi.php':readFileSync(join(kernel,'php','GrowthModulesApi.php'),'utf8'),
  'public_html/growth-console.html':readFileSync(join(kernel,'console.html'),'utf8'),'public_html/growth-document.html':readFileSync(join(kernel,'document.html'),'utf8')};
 // In a kit the kernel follows the client's module selection for optional integrations (see setIntegrationCheck).

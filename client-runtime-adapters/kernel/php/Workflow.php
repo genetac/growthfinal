@@ -192,12 +192,14 @@ abstract class WorkflowStore extends ScopedStore {
      $detail=array_key_exists('detail',$res)?V::json($res['detail']):null;
      $this->run('INSERT INTO growth_care_checks(tenant_id,module,record_id,rule,result,reason,at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(tenant_id,module,record_id,rule) DO UPDATE SET result=excluded.result,reason=excluded.reason,at=excluded.at',$this->tenant,$this->module(),$id,$res['rule'],$res['result'],$res['reason'],$at);
      $open=$this->get("SELECT opened_at FROM growth_care_findings WHERE tenant_id=? AND module=? AND record_id=? AND rule=? AND state='open'",$this->tenant,$this->module(),$id,$res['rule']);
-     if($res['result']==='fail'&&!$open){$this->run("INSERT INTO growth_care_findings(tenant_id,module,record_id,rule,state,opened_at,last_result,last_reason,last_checked_at,detail_json) VALUES(?,?,?,?,'open',?,?,?,?,?)",$this->tenant,$this->module(),$id,$res['rule'],$at,$res['result'],$res['reason'],$at,$detail);$opened++;$this->history($id,'finding-opened',null,$view['state'],$view['revision'],$who,$at,['rule'=>$res['rule'],'reason'=>$res['reason']]);}
+     if($res['result']==='fail'&&!$open){$this->run("INSERT INTO growth_care_findings(tenant_id,module,record_id,rule,state,opened_at,last_result,last_reason,last_checked_at,detail_json) VALUES(?,?,?,?,'open',?,?,?,?,?)",$this->tenant,$this->module(),$id,$res['rule'],$at,$res['result'],$res['reason'],$at,$detail);$opened++;$this->history($id,'finding-opened',null,$view['state'],$view['revision'],$who,$at,['rule'=>$res['rule'],'reason'=>$res['reason']]);
+      $this->ueEmit('care.finding.opened',$this->module(),['type'=>'care-finding','id'=>$id.':'.$res['rule']],['recordId'=>$id,'rule'=>$res['rule'],'reason'=>$res['reason'],'openedAt'=>$at],$at);}
      elseif($open){
       $close=$res['result']==='pass';
       if($close)$this->run("UPDATE growth_care_findings SET last_result=?,last_reason=?,last_checked_at=?,detail_json=?,state='closed',closed_at=? WHERE tenant_id=? AND module=? AND record_id=? AND rule=? AND opened_at=?",$res['result'],$res['reason'],$at,$detail,$at,$this->tenant,$this->module(),$id,$res['rule'],$open['opened_at']);
       else $this->run('UPDATE growth_care_findings SET last_result=?,last_reason=?,last_checked_at=?,detail_json=? WHERE tenant_id=? AND module=? AND record_id=? AND rule=? AND opened_at=?',$res['result'],$res['reason'],$at,$detail,$this->tenant,$this->module(),$id,$res['rule'],$open['opened_at']);
-      if($close){$closed++;$this->history($id,'finding-closed',null,$view['state'],$view['revision'],$who,$at,['rule'=>$res['rule'],'reason'=>$res['reason']]);}
+      if($close){$closed++;$this->history($id,'finding-closed',null,$view['state'],$view['revision'],$who,$at,['rule'=>$res['rule'],'reason'=>$res['reason']]);
+       $this->ueEmit('care.finding.closed',$this->module(),['type'=>'care-finding','id'=>$id.':'.$res['rule']],['recordId'=>$id,'rule'=>$res['rule'],'reason'=>$res['reason'],'openedAt'=>$open['opened_at'],'closedAt'=>$at],$at);}
      }
     }
    }
