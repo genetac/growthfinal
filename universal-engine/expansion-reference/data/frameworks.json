@@ -1,0 +1,257 @@
+{
+  "core": [
+    {
+      "id": "identity-access",
+      "plan": "PF-01",
+      "status": "prototype-or-design-see-status-matrix"
+    },
+    {
+      "id": "domain-data-quality",
+      "plan": "PF-02",
+      "status": "prototype-or-design-see-status-matrix"
+    },
+    {
+      "id": "events-jobs-reconciliation",
+      "plan": "PF-03",
+      "status": "prototype-or-design-see-status-matrix"
+    },
+    {
+      "id": "integration-adapters",
+      "plan": "PF-04",
+      "status": "prototype-or-design-see-status-matrix"
+    },
+    {
+      "id": "workflow-rules",
+      "plan": "PF-05",
+      "status": "prototype-or-design-see-status-matrix"
+    },
+    {
+      "id": "deterministic-calculations",
+      "plan": "PF-06",
+      "status": "prototype-or-design-see-status-matrix"
+    },
+    {
+      "id": "observability-recovery",
+      "plan": "PF-07",
+      "status": "prototype-or-design-see-status-matrix"
+    }
+  ],
+  "externalOptions": [
+    {
+      "id": "stripe",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "adyen",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "paypal",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "paysera",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "montonio",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "sepa",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "xero",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "quickbooks",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "twilio",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "meta-whatsapp",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "smtp",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "sftp",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "csv",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "n8n",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "temporal",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "opentelemetry",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "postgresql",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "redis",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "rabbitmq",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "sqs",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "dataforseo",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "semrush",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "ahrefs",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "google-search-console",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "google-business-profile",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "google-analytics",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "google-pagespeed-crux",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "google-places",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "shopify",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "woocommerce",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "generic-carrier",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "tax-authority",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "bank-statement",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "peppol",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "exchange-rates",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    },
+    {
+      "id": "scrapling",
+      "status": "not-installed",
+      "activation": "disabled",
+      "providerAcceptance": "required-if-chosen"
+    }
+  ]
+}

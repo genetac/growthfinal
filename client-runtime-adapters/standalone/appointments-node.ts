@@ -1,6 +1,7 @@
 /** Standalone appointment booking; the caller owns authentication, notices and host operations. No CRM, payment, calendar or reminder is required. */
-import {createHash,randomUUID} from 'node:crypto';
+import {randomUUID} from 'node:crypto';
 import type {DatabaseSync} from 'node:sqlite';
+import {ScopedStore,ModuleError,isKey,isBounded,sha} from '../kernel/node/kernel.ts';
 
 export type Weekday='mon'|'tue'|'wed'|'thu'|'fri'|'sat'|'sun';
 export type AppointmentSettingsInput={timeZone:string;slotStepMin:number;minNoticeMin:number;horizonDays:number;notice:string;published:boolean};
@@ -10,17 +11,15 @@ export type AppointmentCustomer={name:string;email:string;phone?:string;note?:st
 export type AppointmentState='confirmed'|'cancelled'|'erased';
 type Row=Record<string,unknown>;
 
-export class AppointmentError extends Error {
- code:string;
- constructor(code:string,message:string){super(message);this.name='AppointmentError';this.code=code;}
+/** Appointment failures are module errors (same codes); the class name stays for the appointment routes. */
+export class AppointmentError extends ModuleError {
+ constructor(code:string,message:string){super(code,message);this.name='AppointmentError';}
 }
 const bad=(code:string,message:string):never=>{throw new AppointmentError(code,message);};
-const key=(v:unknown)=>typeof v==='string'&&/^[a-z][a-z0-9_-]{0,63}$/.test(v);
-const bounded=(v:unknown,n:number)=>typeof v==='string'&&v.trim().length>0&&v.length<=n&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v);
+const key=isKey,bounded=isBounded;
 const whole=(v:unknown,min:number,max:number)=>Number.isSafeInteger(v)&&(v as number)>=min&&(v as number)<=max;
 const stamp=(v:string)=>{if(typeof v!=='string'||!Number.isFinite(Date.parse(v)))bad('invalid_time','A valid timestamp is required.');return Date.parse(v);};
 const actor=(v:string)=>{if(!bounded(v,120))bad('invalid_actor','A valid staff identity is required.');return v.trim();};
-const sha=(v:string)=>createHash('sha256').update(v).digest('hex');
 const days:Weekday[]=['sun','mon','tue','wed','thu','fri','sat'];
 const MIN=60_000,DAY=86_400_000;
 
@@ -75,11 +74,8 @@ function customerDefinition(value:unknown):AppointmentCustomer {
 }
 
 /** A connection is supplied by the client runtime. Booking is serialised by BEGIN IMMEDIATE and an overlap trigger. */
-export class SqliteAppointments {
- private depth=0;
- private db:DatabaseSync;
- private tenant:string;
- constructor(db:DatabaseSync,tenant:string){if(!bounded(tenant,120))bad('invalid_tenant','A business scope is required.');this.db=db;this.tenant=tenant;}
+export class SqliteAppointments extends ScopedStore {
+ constructor(db:DatabaseSync,tenant:string){if(!bounded(tenant,120))bad('invalid_tenant','A business scope is required.');super(db,tenant);}
  migrate():void {
   this.db.exec(`CREATE TABLE IF NOT EXISTS appointment_settings (
     tenant_id TEXT PRIMARY KEY, revision INTEGER NOT NULL, definition_json TEXT NOT NULL, updated_at TEXT NOT NULL, updated_by TEXT NOT NULL);
@@ -107,12 +103,8 @@ export class SqliteAppointments {
    CREATE TABLE IF NOT EXISTS appointment_rate_windows (
     tenant_id TEXT NOT NULL, minute INTEGER NOT NULL, attempts INTEGER NOT NULL, PRIMARY KEY(tenant_id,minute));`);
  }
- private tx<T>(fn:()=>T):T {
-  if(this.depth)return fn();this.db.exec('BEGIN IMMEDIATE');this.depth++;
-  try{const result=fn();this.db.exec('COMMIT');return result;}
-  catch(e){this.db.exec('ROLLBACK');if(e instanceof Error&&/appointment_overlap/.test(e.message))bad('slot_taken','That time is no longer available.');throw e;}
-  finally{this.depth--;}
- }
+ /** The overlap triggers' message becomes slot_taken after the kernel transaction rolls back. */
+ protected translate(e:unknown):unknown{return e instanceof Error&&/appointment_overlap/.test(e.message)?new AppointmentError('slot_taken','That time is no longer available.'):e;}
  private read(table:'appointment_resources'|'appointment_services',column:'resource_id'|'service_id',id:string):Row|undefined{return this.db.prepare(`SELECT * FROM ${table} WHERE tenant_id=? AND ${column}=?`).get(this.tenant,id) as Row|undefined;}
  private settingsRow():Row|undefined{return this.db.prepare('SELECT * FROM appointment_settings WHERE tenant_id=?').get(this.tenant) as Row|undefined;}
  private booking(id:string):Row|undefined{return this.db.prepare('SELECT * FROM appointment_bookings WHERE tenant_id=? AND id=?').get(this.tenant,id) as Row|undefined;}

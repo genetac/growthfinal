@@ -1,0 +1,31 @@
+{
+  "id": "order-operations",
+  "record": "OrderReference",
+  "fields": {
+    "sourceOrderId": "id",
+    "sourceSystem": "id",
+    "sourceRevision": "positive",
+    "status": "enum:pending,accepted,cancelled,complete"
+  },
+  "events": [
+    "order.exception-opened",
+    "order.status-observed"
+  ],
+  "checks": [
+    "origin-authority",
+    "orphan-stock-hold"
+  ],
+  "invariants": [
+    "Origin owns commercial order facts.",
+    "Payment and fulfillment remain separate states."
+  ],
+  "proof": [
+    "duplicate order",
+    "out-of-order cancellation",
+    "failed compensation"
+  ],
+  "calculations": [],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

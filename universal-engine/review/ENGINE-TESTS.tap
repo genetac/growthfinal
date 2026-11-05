@@ -1,0 +1,352 @@
+TAP version 13
+# Subtest: two bound applications share one business while relational and object operations use their selected paths
+ok 1 - two bound applications share one business while relational and object operations use their selected paths
+  ---
+  duration_ms: 1918.505976
+  type: 'test'
+  ...
+# Subtest: C01–C03: document, balance and settlement examples
+ok 2 - C01–C03: document, balance and settlement examples
+  ---
+  duration_ms: 1.06871
+  type: 'test'
+  ...
+# Subtest: C04–C08: cash, FX, spend, stock and purchase proposal
+ok 3 - C04–C08: cash, FX, spend, stock and purchase proposal
+  ---
+  duration_ms: 1.36674
+  type: 'test'
+  ...
+# Subtest: C09–C15: evidence, time, SLO, risk and recovery
+ok 4 - C09–C15: evidence, time, SLO, risk and recovery
+  ---
+  duration_ms: 33.447556
+  type: 'test'
+  ...
+# Subtest: C16–C20: care economics, coverage, SMS and staffed time
+ok 5 - C16–C20: care economics, coverage, SMS and staffed time
+  ---
+  duration_ms: 19.659998
+  type: 'test'
+  ...
+# Subtest: daylight saving counts actual elapsed minutes
+ok 6 - daylight saving counts actual elapsed minutes
+  ---
+  duration_ms: 1.326649
+  type: 'test'
+  ...
+# Subtest: exact aggregates exceed Number safe range without losing cents
+ok 7 - exact aggregates exceed Number safe range without losing cents
+  ---
+  duration_ms: 1.734143
+  type: 'test'
+  ...
+# Subtest: unknown cash, duplicate events and mixed currencies do not become invented balances
+ok 8 - unknown cash, duplicate events and mixed currencies do not become invented balances
+  ---
+  duration_ms: 1.219818
+  type: 'test'
+  ...
+# Subtest: zero denominators, impossible stock and invalid calendar fail visibly
+ok 9 - zero denominators, impossible stock and invalid calendar fail visibly
+  ---
+  duration_ms: 1.470256
+  type: 'test'
+  ...
+# Subtest: SMS custom provider profile is explicit, and encoding is labeled estimate
+ok 10 - SMS custom provider profile is explicit, and encoding is labeled estimate
+  ---
+  duration_ms: 0.720446
+  type: 'test'
+  ...
+# Subtest: HTTP collector records scoped status evidence and treats a controlled transport failure as unknown
+ok 11 - HTTP collector records scoped status evidence and treats a controlled transport failure as unknown
+  ---
+  duration_ms: 15.941344
+  type: 'test'
+  ...
+# Subtest: sqlite: tenant isolation, receipts, optimistic conflicts and encrypted fields
+ok 12 - sqlite: tenant isolation, receipts, optimistic conflicts and encrypted fields
+  ---
+  duration_ms: 14.092969
+  type: 'test'
+  ...
+# Subtest: postgresql: tenant isolation, receipts, optimistic conflicts and encrypted fields
+ok 13 - postgresql: tenant isolation, receipts, optimistic conflicts and encrypted fields
+  ---
+  duration_ms: 1966.582729
+  type: 'test'
+  ...
+# Subtest: encryption binds data to tenant and row, and rejects tampering
+ok 14 - encryption binds data to tenant and row, and rejects tampering
+  ---
+  duration_ms: 0.691181
+  type: 'test'
+  ...
+# Subtest: delegation cannot expand authority; revoked tokens cannot replay receipts
+ok 15 - delegation cannot expand authority; revoked tokens cannot replay receipts
+  ---
+  duration_ms: 2.780129
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: cash-flow retains tenant, actor and workflow receipts
+ok 16 - separate expansion bridge: cash-flow retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 37.184189
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: tax-workspace retains tenant, actor and workflow receipts
+ok 17 - separate expansion bridge: tax-workspace retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 23.93407
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: fx-exposure retains tenant, actor and workflow receipts
+ok 18 - separate expansion bridge: fx-exposure retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 16.619449
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: spend-control retains tenant, actor and workflow receipts
+ok 19 - separate expansion bridge: spend-control retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 18.213561
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: order-operations retains tenant, actor and workflow receipts
+ok 20 - separate expansion bridge: order-operations retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 16.884688
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: delivery-quality retains tenant, actor and workflow receipts
+ok 21 - separate expansion bridge: delivery-quality retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 13.006719
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: process-insights retains tenant, actor and workflow receipts
+ok 22 - separate expansion bridge: process-insights retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 11.171154
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: supplier-management retains tenant, actor and workflow receipts
+ok 23 - separate expansion bridge: supplier-management retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 14.837216
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: logistics retains tenant, actor and workflow receipts
+ok 24 - separate expansion bridge: logistics retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 12.939057
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: demand-planning retains tenant, actor and workflow receipts
+ok 25 - separate expansion bridge: demand-planning retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 13.952113
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: recruiting retains tenant, actor and workflow receipts
+ok 26 - separate expansion bridge: recruiting retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 14.20243
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: staff-feedback retains tenant, actor and workflow receipts
+ok 27 - separate expansion bridge: staff-feedback retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 14.486392
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: goals-feedback retains tenant, actor and workflow receipts
+ok 28 - separate expansion bridge: goals-feedback retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 13.850149
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: security-events retains tenant, actor and workflow receipts
+ok 29 - separate expansion bridge: security-events retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 15.394645
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: compliance-workspace retains tenant, actor and workflow receipts
+ok 30 - separate expansion bridge: compliance-workspace retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 11.326708
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: contract-lifecycle retains tenant, actor and workflow receipts
+ok 31 - separate expansion bridge: contract-lifecycle retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 12.035977
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: dispute-casework retains tenant, actor and workflow receipts
+ok 32 - separate expansion bridge: dispute-casework retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 12.431292
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: policy-register retains tenant, actor and workflow receipts
+ok 33 - separate expansion bridge: policy-register retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 11.134359
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: sustainability-records retains tenant, actor and workflow receipts
+ok 34 - separate expansion bridge: sustainability-records retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 10.410989
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: risk-register retains tenant, actor and workflow receipts
+ok 35 - separate expansion bridge: risk-register retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 12.08435
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: continuity retains tenant, actor and workflow receipts
+ok 36 - separate expansion bridge: continuity retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 10.745352
+  type: 'test'
+  ...
+# Subtest: separate expansion bridge: trade-watch retains tenant, actor and workflow receipts
+ok 37 - separate expansion bridge: trade-watch retains tenant, actor and workflow receipts
+  ---
+  duration_ms: 11.834804
+  type: 'test'
+  ...
+# Subtest: HTTP service and SDK preserve scope, origins, authentication, immutable assets and actual catalog
+ok 38 - HTTP service and SDK preserve scope, origins, authentication, immutable assets and actual catalog
+  ---
+  duration_ms: 93.810056
+  type: 'test'
+  ...
+# Subtest: real bucket probe, scoped resources and explicit bindings retain ownership and usage classifications
+ok 39 - real bucket probe, scoped resources and explicit bindings retain ownership and usage classifications
+  ---
+  duration_ms: 52.291437
+  type: 'test'
+  ...
+# Subtest: independent production readiness fails closed without exact evidence and fingerprints
+ok 40 - independent production readiness fails closed without exact evidence and fingerprints
+  ---
+  duration_ms: 0.963892
+  type: 'test'
+  ...
+# Subtest: permission-scoped lexical context, prompt versions and durable call allowance
+ok 41 - permission-scoped lexical context, prompt versions and durable call allowance
+  ---
+  duration_ms: 28.02698
+  type: 'test'
+  ...
+# Subtest: parallel inference retries cannot cause a duplicate model effect
+ok 42 - parallel inference retries cannot cause a duplicate model effect
+  ---
+  duration_ms: 20.843881
+  type: 'test'
+  ...
+# Subtest: cache enforces tenant, business, expiry, cloning and maximum entries
+ok 43 - cache enforces tenant, business, expiry, cloning and maximum entries
+  ---
+  duration_ms: 0.639412
+  type: 'test'
+  ...
+# Subtest: business journey requires independent approval and fresh independent verification
+ok 44 - business journey requires independent approval and fresh independent verification
+  ---
+  duration_ms: 36.724519
+  type: 'test'
+  ...
+# Subtest: unconfirmed identity and generated evidence cannot masquerade as verified health
+ok 45 - unconfirmed identity and generated evidence cannot masquerade as verified health
+  ---
+  duration_ms: 8.306359
+  type: 'test'
+  ...
+# Subtest: job leases fence old workers and preserve uncertain outcomes
+ok 46 - job leases fence old workers and preserve uncertain outcomes
+  ---
+  duration_ms: 9.293972
+  type: 'test'
+  ...
+# Subtest: SQLite to PostgreSQL staging preserves domain records, revokes credentials and fences the source
+ok 47 - SQLite to PostgreSQL staging preserves domain records, revokes credentials and fences the source
+  ---
+  duration_ms: 2042.468665
+  type: 'test'
+  ...
+# Subtest: queued notification delivers to an explicitly configured local receiver and needs separate acknowledgment
+ok 48 - queued notification delivers to an explicitly configured local receiver and needs separate acknowledgment
+  ---
+  duration_ms: 35.71085
+  type: 'test'
+  ...
+# Subtest: reviewed erasure, stale-journal rejection and encrypted restore prevent resurrection
+ok 49 - reviewed erasure, stale-journal rejection and encrypted restore prevent resurrection
+  ---
+  duration_ms: 31.293909
+  type: 'test'
+  ...
+# Subtest: declared dependent records block erasure before durable intent is appended
+ok 50 - declared dependent records block erasure before durable intent is appended
+  ---
+  duration_ms: 6.94337
+  type: 'test'
+  ...
+# Subtest: migration fencing blocks source writes and restoration does not activate live bindings
+ok 51 - migration fencing blocks source writes and restoration does not activate live bindings
+  ---
+  duration_ms: 7.219189
+  type: 'test'
+  ...
+# Subtest: private disk installation survives cold reopen and rejects insecure key-file permissions
+ok 52 - private disk installation survives cold reopen and rejects insecure key-file permissions
+  ---
+  duration_ms: 29.102688
+  type: 'test'
+  ...
+# Subtest: host bridge requires enabled module, matching trusted identity and actual authorization hooks
+ok 53 - host bridge requires enabled module, matching trusted identity and actual authorization hooks
+  ---
+  duration_ms: 3.465751
+  type: 'test'
+  ...
+# Subtest: AWS published GET range signature vector
+ok 54 - AWS published GET range signature vector
+  ---
+  duration_ms: 2.404774
+  type: 'test'
+  ...
+# Subtest: local private assets are encrypted, immutable, retriable and tenant-scoped
+ok 55 - local private assets are encrypted, immutable, retriable and tenant-scoped
+  ---
+  duration_ms: 186.97898
+  type: 'test'
+  ...
+# Subtest: R2 adapter performs real HTTP against a loopback protocol fixture and denies redirects
+ok 56 - R2 adapter performs real HTTP against a loopback protocol fixture and denies redirects
+  ---
+  duration_ms: 29.422923
+  type: 'test'
+  ...
+# Subtest: network policy blocks metadata, private addresses, userinfo, unlisted hosts and implicit HTTP
+ok 57 - network policy blocks metadata, private addresses, userinfo, unlisted hosts and implicit HTTP
+  ---
+  duration_ms: 1.246619
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8626.370065

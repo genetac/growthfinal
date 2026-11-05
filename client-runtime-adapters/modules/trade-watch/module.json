@@ -1,0 +1,44 @@
+{
+  "id": "trade-watch",
+  "version": "1.0.0",
+  "title": "Trade watch",
+  "solutions": [
+    "public-research"
+  ],
+  "partialSolutions": {
+    "public-research": "Observations from public authoritative trade sources with freshness, reviewer applicability decisions and acceptance. No sanctions screening or automatic source fetching."
+  },
+  "permission": "settings",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's trade-watch workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "research",
+    "headline": "Notice trade rule changes that affect you.",
+    "plain": "Record changes in sanctions, customs or tariffs and decide whether they apply.",
+    "benefit": "Each change has a reviewer’s decision and goes stale on schedule.",
+    "example": "A tariff change on imported coffee machines is reviewed and added to the watch list before the next order",
+    "steps": [
+      "Record the observation and its source",
+      "Verify it; the reviewer decides if it applies",
+      "Someone else accepts it onto the watch list"
+    ],
+    "question": "Does the business import, export or trade with other countries?"
+  },
+  "adminLabel": "Trade watch",
+  "acceptance": "Trade watch: record an observation at /growth-console.html?module=trade-watch with a public https source, verify it with a document while current, have the assigned reviewer assess it and another person accept it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-public"
+  ],
+  "optional": [
+    "supplier-management",
+    "risk-register"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Source freshness and evidence validity for every observation."
+    }
+  ]
+}

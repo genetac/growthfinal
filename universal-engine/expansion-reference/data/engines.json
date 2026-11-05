@@ -1,0 +1,446 @@
+{
+  "planSha256": "504c3b4499c5412d7931694e5bc9b52d285992b35b5763c0a12962bc441a805b",
+  "engines": [
+    {
+      "id": "E01",
+      "title": "Payments",
+      "treatment": "Extend",
+      "mapping": "`payments`, `payment-security`: reconciliation, refunds, dunning and explicit gateway adapters",
+      "referencedIds": [
+        "payments",
+        "payment-security"
+      ],
+      "reviewCard": "docs/engines/E01.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E02",
+      "title": "Invoicing and billing",
+      "treatment": "Extend",
+      "mapping": "`invoicing`: recurring schedules/credit notes; optional payments/accounting; memberships not required",
+      "referencedIds": [
+        "invoicing"
+      ],
+      "reviewCard": "docs/engines/E02.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E03",
+      "title": "Accounting sync",
+      "treatment": "Extend",
+      "mapping": "`accounting`, `data-sync`: accountant-approved mappings and connector operations",
+      "referencedIds": [
+        "accounting",
+        "data-sync"
+      ],
+      "reviewCard": "docs/engines/E03.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E04",
+      "title": "Cash-flow forecaster",
+      "treatment": "New",
+      "mapping": "`cash-flow`; manual/import inputs valid",
+      "referencedIds": [
+        "cash-flow"
+      ],
+      "reviewCard": "docs/engines/E04.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E05",
+      "title": "Tax/compliance assistant",
+      "treatment": "New",
+      "mapping": "`tax-workspace`; effective-dated country/activity rule packs",
+      "referencedIds": [
+        "tax-workspace"
+      ],
+      "reviewCard": "docs/engines/E05.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E06",
+      "title": "FX and treasury",
+      "treatment": "New",
+      "mapping": "`fx-exposure`; analysis and alerts first",
+      "referencedIds": [
+        "fx-exposure"
+      ],
+      "reviewCard": "docs/engines/E06.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E07",
+      "title": "Cost control",
+      "treatment": "New",
+      "mapping": "`spend-control`; optional expenses/invoice inputs",
+      "referencedIds": [
+        "spend-control"
+      ],
+      "reviewCard": "docs/engines/E07.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E08",
+      "title": "Orders",
+      "treatment": "New orchestration layer",
+      "mapping": "`order-operations`; preserve originating `ecommerce`/`pickup-delivery`/external order authority",
+      "referencedIds": [
+        "order-operations",
+        "ecommerce",
+        "pickup-delivery"
+      ],
+      "reviewCard": "docs/engines/E08.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E09",
+      "title": "Inventory",
+      "treatment": "Extend",
+      "mapping": "`inventory`; optional catalog, purchase and channel connections",
+      "referencedIds": [
+        "inventory"
+      ],
+      "reviewCard": "docs/engines/E09.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E10",
+      "title": "Fulfillment/service delivery",
+      "treatment": "New",
+      "mapping": "`delivery-quality`; optional field-service/order connections",
+      "referencedIds": [
+        "delivery-quality"
+      ],
+      "reviewCard": "docs/engines/E10.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E11",
+      "title": "Legacy bridge",
+      "treatment": "Extend",
+      "mapping": "`migration`, `data-sync`; per-source file/API adapters",
+      "referencedIds": [
+        "migration",
+        "data-sync"
+      ],
+      "reviewCard": "docs/engines/E11.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E12",
+      "title": "Process mining/workflow builder",
+      "treatment": "New analysis + existing execution",
+      "mapping": "`process-insights`; execution remains `workflow-automation`",
+      "referencedIds": [
+        "process-insights",
+        "workflow-automation"
+      ],
+      "reviewCard": "docs/engines/E12.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E13",
+      "title": "Internal communications",
+      "treatment": "Extend",
+      "mapping": "`human-handoff`, `workflow-automation`; optional approved communication adapters",
+      "referencedIds": [
+        "human-handoff",
+        "workflow-automation"
+      ],
+      "reviewCard": "docs/engines/E13.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E14",
+      "title": "Supplier management",
+      "treatment": "New",
+      "mapping": "`supplier-management`",
+      "referencedIds": [
+        "supplier-management"
+      ],
+      "reviewCard": "docs/engines/E14.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E15",
+      "title": "Logistics orchestration",
+      "treatment": "New",
+      "mapping": "`logistics`",
+      "referencedIds": [
+        "logistics"
+      ],
+      "reviewCard": "docs/engines/E15.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E16",
+      "title": "Demand forecasting",
+      "treatment": "New",
+      "mapping": "`demand-planning`",
+      "referencedIds": [
+        "demand-planning"
+      ],
+      "reviewCard": "docs/engines/E16.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E17",
+      "title": "Competitive intelligence",
+      "treatment": "Extend",
+      "mapping": "`public-research`, `keyword-research`, `analytics`; price/offer-watch mode",
+      "referencedIds": [
+        "public-research",
+        "keyword-research",
+        "analytics"
+      ],
+      "reviewCard": "docs/engines/E17.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E18",
+      "title": "CRM and retention",
+      "treatment": "Extend",
+      "mapping": "`crm`, `customer-retention`, optional `loyalty`/channels",
+      "referencedIds": [
+        "crm",
+        "customer-retention",
+        "loyalty"
+      ],
+      "reviewCard": "docs/engines/E18.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E19",
+      "title": "SEO/GEO scanner",
+      "treatment": "Extend",
+      "mapping": "`public-research`, `local-seo`, `keyword-research`, `analytics`",
+      "referencedIds": [
+        "public-research",
+        "local-seo",
+        "keyword-research",
+        "analytics"
+      ],
+      "reviewCard": "docs/engines/E19.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E20",
+      "title": "Researched articles",
+      "treatment": "Extend",
+      "mapping": "`content-program`, optional approved publishing adapter",
+      "referencedIds": [
+        "content-program"
+      ],
+      "reviewCard": "docs/engines/E20.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E21",
+      "title": "Recruiting",
+      "treatment": "New",
+      "mapping": "`recruiting`; workflow/manual assessment first",
+      "referencedIds": [
+        "recruiting"
+      ],
+      "reviewCard": "docs/engines/E21.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E22",
+      "title": "Onboarding and training",
+      "treatment": "Extend",
+      "mapping": "`staff-onboarding`, `training`, `access-security`",
+      "referencedIds": [
+        "staff-onboarding",
+        "training",
+        "access-security"
+      ],
+      "reviewCard": "docs/engines/E22.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E23",
+      "title": "Workforce scheduling",
+      "treatment": "Extend",
+      "mapping": "`staff-planning`; optional demand/payroll connections",
+      "referencedIds": [
+        "staff-planning"
+      ],
+      "reviewCard": "docs/engines/E23.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E24",
+      "title": "Staff engagement/retention",
+      "treatment": "New",
+      "mapping": "`staff-feedback`; aggregate feedback, not hidden employee scoring",
+      "referencedIds": [
+        "staff-feedback"
+      ],
+      "reviewCard": "docs/engines/E24.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E25",
+      "title": "Performance and culture",
+      "treatment": "New",
+      "mapping": "`goals-feedback`; explicit goals and feedback permissions",
+      "referencedIds": [
+        "goals-feedback"
+      ],
+      "reviewCard": "docs/engines/E25.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E26",
+      "title": "Security baseline",
+      "treatment": "Extend",
+      "mapping": "`access-security`, `hosting`; minimum platform safeguards remain mandatory",
+      "referencedIds": [
+        "access-security",
+        "hosting"
+      ],
+      "reviewCard": "docs/engines/E26.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E27",
+      "title": "Threat monitoring",
+      "treatment": "New",
+      "mapping": "`security-events`; ingest selected monitoring/security sources",
+      "referencedIds": [
+        "security-events"
+      ],
+      "reviewCard": "docs/engines/E27.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E28",
+      "title": "Backup and disaster recovery",
+      "treatment": "Extend",
+      "mapping": "`backups`, `hosting`, `monitoring`; whole-installation recovery",
+      "referencedIds": [
+        "backups",
+        "hosting",
+        "monitoring"
+      ],
+      "reviewCard": "docs/engines/E28.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E29",
+      "title": "Uptime and performance",
+      "treatment": "Extend",
+      "mapping": "`monitoring`, `hosting`; critical journey checks and explicit failover modes",
+      "referencedIds": [
+        "monitoring",
+        "hosting"
+      ],
+      "reviewCard": "docs/engines/E29.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E30",
+      "title": "Migration toolkit",
+      "treatment": "Extend",
+      "mapping": "`migration`, `data-sync`; dry run, cutover and reconciliation",
+      "referencedIds": [
+        "migration",
+        "data-sync"
+      ],
+      "reviewCard": "docs/engines/E30.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E31",
+      "title": "Compliance workspace",
+      "treatment": "New orchestration layer",
+      "mapping": "`compliance-workspace`; execution remains in consent/security/retention domains",
+      "referencedIds": [
+        "compliance-workspace"
+      ],
+      "reviewCard": "docs/engines/E31.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E32",
+      "title": "Contract management",
+      "treatment": "New",
+      "mapping": "`contract-lifecycle`; `esign` is optional",
+      "referencedIds": [
+        "contract-lifecycle",
+        "esign"
+      ],
+      "reviewCard": "docs/engines/E32.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E33",
+      "title": "Disputes and chargebacks",
+      "treatment": "New",
+      "mapping": "`dispute-casework`; optional payment-provider adapter",
+      "referencedIds": [
+        "dispute-casework"
+      ],
+      "reviewCard": "docs/engines/E33.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E34",
+      "title": "Policy and ESG",
+      "treatment": "Two independent new scopes",
+      "mapping": "`policy-register`, `sustainability-records`; no forced ESG purchase for policy management",
+      "referencedIds": [
+        "policy-register",
+        "sustainability-records"
+      ],
+      "reviewCard": "docs/engines/E34.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E35",
+      "title": "Risk register",
+      "treatment": "New",
+      "mapping": "`risk-register`",
+      "referencedIds": [
+        "risk-register"
+      ],
+      "reviewCard": "docs/engines/E35.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E36",
+      "title": "Reputation",
+      "treatment": "Extend",
+      "mapping": "`reputation`; optional approved review-source/channel adapters",
+      "referencedIds": [
+        "reputation"
+      ],
+      "reviewCard": "docs/engines/E36.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E37",
+      "title": "Business continuity",
+      "treatment": "New",
+      "mapping": "`continuity`; complements technical backup recovery",
+      "referencedIds": [
+        "continuity"
+      ],
+      "reviewCard": "docs/engines/E37.md",
+      "status": "planned-or-existing-unverified"
+    },
+    {
+      "id": "E38",
+      "title": "Geopolitical/news watch",
+      "treatment": "New",
+      "mapping": "`trade-watch`; sourced watchlists and human impact review",
+      "referencedIds": [
+        "trade-watch"
+      ],
+      "reviewCard": "docs/engines/E38.md",
+      "status": "planned-or-existing-unverified"
+    }
+  ]
+}

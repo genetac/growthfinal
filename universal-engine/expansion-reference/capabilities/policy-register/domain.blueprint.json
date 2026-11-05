@@ -1,0 +1,31 @@
+{
+  "id": "policy-register",
+  "record": "PolicyRevision",
+  "fields": {
+    "policyId": "id",
+    "revision": "positive",
+    "effectiveDate": "date",
+    "ownerId": "id"
+  },
+  "events": [
+    "policy.review-due",
+    "acknowledgment.overdue"
+  ],
+  "checks": [
+    "review-date",
+    "required-acknowledgment"
+  ],
+  "invariants": [
+    "Acknowledgment applies to a specific revision.",
+    "Acknowledgment alone does not prove behavior."
+  ],
+  "proof": [
+    "new policy revision",
+    "departed staff",
+    "unacknowledged update"
+  ],
+  "calculations": [],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

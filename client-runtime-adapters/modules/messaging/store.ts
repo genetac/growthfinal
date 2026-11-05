@@ -8,11 +8,19 @@ import {ScopedStore,appendOnly,bad,text,optionalText,whole,iso,actor,stamp,curre
 export type Channel='sms'|'whatsapp';
 export type Purpose='service'|'marketing';
 type ChannelConfig={provider:'twilio'|'meta';sender:string;monthlyCapMinor:number;unitCostMinor:number;currency:string;templates?:{name:string;language:string;purpose:Purpose}[]};
-export type Send=(msg:{channel:Channel;to:string;sender:string;body?:string;template?:{name:string;language:string}},config:ChannelConfig)=>Promise<{ok:true;providerId:string}|{ok:false;definite:boolean;error:string}>;
+export type Send=(msg:{channel:Channel;to:string;sender:string;body?:string;template?:{name:string;language:string}},config:ChannelConfig)=>Promise<{ok:true;providerId:string}|{ok:false;definite:boolean;error:string;status?:number}>;
 const stopWords=new Set(['stop','stopall','unsubscribe','cancel','end','quit','atsisakyti']),startWords=new Set(['start','unstop']);
 const e164=(v:unknown)=>{const s=String(v??'').replace(/[\s()-]/g,'');if(!/^\+[1-9]\d{6,14}$/.test(s))bad('invalid_recipient','Use an international phone number like +37060000000.');return s;};
-/** SMS segments: GSM-7 160/153, otherwise UCS-2 70/67. */
-export function smsSegments(body:string){const gsm=/^[A-Za-z0-9 \r\n@£$¥èéùìòÇØøÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ!"#¤%&'()*+,\-./:;<=>?¡ÄÖÑÜ§¿äöñüà^{}\\[~\]|€]*$/.test(body),n=[...body].length;return gsm?(n<=160?1:Math.ceil(n/153)):(n<=70?1:Math.ceil(n/67));}
+/** SMS segments as carriers bill them. GSM-7: basic characters cost one septet, extension characters (^{}\[~]|€ and form feed)
+ * two; 160 septets fit one message, 153 per part otherwise. Anything else is UCS-2: UTF-16 code units, so an emoji costs two;
+ * 70 units fit one message, 67 per part otherwise. Parts are packed greedily and never split an escape pair or surrogate pair. */
+const gsmBasic=/^[A-Za-z0-9 \r\n@£$¥èéùìòÇØøÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ!"#¤%&'()*+,\-./:;<=>?¡ÄÖÑÜ§¿äöñüà]$/u,gsmExtension=new Set(['^','{','}','\\','[','~',']','|','€','\f']);
+export function smsSegments(body:string){
+ const chars=[...body],gsm=chars.every(c=>gsmBasic.test(c)||gsmExtension.has(c));
+ const cost=(c:string)=>gsm?(gsmExtension.has(c)?2:1):c.length,single=gsm?160:70,part=gsm?153:67;
+ const total=chars.reduce((n,c)=>n+cost(c),0);if(total<=single)return 1;
+ let parts=1,used=0;for(const c of chars){const k=cost(c);if(used+k>part){parts++;used=0;}used+=k;}return parts;
+}
 
 /** Twilio: base64 HMAC-SHA1 of the full URL followed by the POST params sorted by name, concatenated as name+value. */
 export function verifyTwilio(url:string,params:Record<string,string>,signature:string|null,authToken:string){
@@ -102,14 +110,22 @@ export class MessagingStore extends ScopedStore {
  }
  /** Send queued messages. Permission is re-checked at send time; a lost response becomes uncertain, not a retry. */
  async dispatch(send:Send,now:string,limit=20){
-  const at=iso(now),rows=this.all("SELECT * FROM msg_outbox WHERE tenant_id=? AND state='queued' ORDER BY created_at LIMIT ?",this.tenant,whole(limit,1,200,'invalid_request','Batch size'));const out:Record<string,number>={};
+  const at=iso(now),n=whole(limit,1,200,'invalid_request','Batch size'),out:Record<string,number>={};
+  // A message left in "sending" by a process that stopped mid-call may have reached the provider: it becomes uncertain, never queued again.
+  const stuck=Number(this.tx(()=>this.run("UPDATE msg_outbox SET state='uncertain',error='Interrupted while sending; check the provider log before resending.',updated_at=? WHERE tenant_id=? AND state='sending' AND updated_at<?",at,this.tenant,new Date(stamp(now)-10*60000).toISOString())).changes);
+  if(stuck)out.interrupted=stuck;
+  const rows=this.all("SELECT * FROM msg_outbox WHERE tenant_id=? AND state='queued' ORDER BY created_at LIMIT ?",this.tenant,n);
   for(const r of rows){
    const claimed=this.tx(()=>Number(this.run("UPDATE msg_outbox SET state='sending',attempts=attempts+1,updated_at=? WHERE tenant_id=? AND id=? AND state='queued'",at,this.tenant,String(r.id)).changes));if(!claimed)continue;
    const channel=String(r.channel) as Channel,ch=this.channel(channel),reason=ch.active?this.permitted(String(r.phone),channel,String(r.purpose) as Purpose):'The channel was deactivated.';
    if(reason){this.tx(()=>this.run("UPDATE msg_outbox SET state='suppressed',cost_minor=0,error=?,updated_at=? WHERE tenant_id=? AND id=?",reason,at,this.tenant,String(r.id)));out.suppressed=(out.suppressed??0)+1;continue;}
    let res;try{res=await send({channel,to:String(r.phone),sender:ch.config.sender,...(r.template_json?{template:JSON.parse(String(r.template_json))}:{body:String(r.body)})},ch.config);}catch{res=null;}
-   const state=res===null?'uncertain':res.ok?'sent':res.definite?'failed':Number(r.attempts)+1>=3?'failed':'queued';
-   this.tx(()=>this.run('UPDATE msg_outbox SET state=?,provider_id=?,error=?,cost_minor=CASE WHEN ?=\'failed\' THEN 0 ELSE cost_minor END,updated_at=? WHERE tenant_id=? AND id=?',state,res&&res.ok?res.providerId:null,res===null?'No response from the provider; check before resending.':res.ok?null:res.error.slice(0,300),state,at,this.tenant,String(r.id)));
+   // Only a definite refusal fails and only a rate limit (429, not accepted) is retried; any other non-success may have been accepted,
+   // so it is uncertain and waits for staff instead of risking a duplicate message and charge.
+   const throttled=!!res&&!res.ok&&res.status===429;
+   const state=res===null?'uncertain':res.ok?'sent':res.definite?'failed':throttled?(Number(r.attempts)+1>=3?'failed':'queued'):'uncertain';
+   const error=res===null?'No response from the provider; check before resending.':res.ok?null:state==='uncertain'?('Ambiguous provider response: '+res.error).slice(0,300)+'; check the provider log before resending.':res.error.slice(0,300);
+   this.tx(()=>this.run('UPDATE msg_outbox SET state=?,provider_id=?,error=?,cost_minor=CASE WHEN ?=\'failed\' THEN 0 ELSE cost_minor END,updated_at=? WHERE tenant_id=? AND id=?',state,res&&res.ok?res.providerId:null,error,state,at,this.tenant,String(r.id)));
    out[state]=(out[state]??0)+1;
   }
   return out;
@@ -147,7 +163,10 @@ export class MessagingStore extends ScopedStore {
   const test=this.get("SELECT ok,transport,at FROM msg_tests WHERE tenant_id=? AND channel=? AND config_hash=? ORDER BY at DESC LIMIT 1",this.tenant,c,String(r.config_hash));
   return {channel:c,configured:true,active:!!Number(r.active),provider:cfg.provider,currency:cfg.currency,spentThisMonthMinor:this.spent(c as Channel,month),monthlyCapMinor:cfg.monthlyCapMinor,lastTest:test?{ok:!!Number(test.ok),transport:String(test.transport),at:String(test.at)}:null,revision:Number(r.revision)};});}
  inboundLog(){return this.all('SELECT channel,phone,body,at FROM msg_inbound WHERE tenant_id=? ORDER BY at DESC,rowid DESC LIMIT 200',this.tenant).map(r=>({channel:String(r.channel),phone:String(r.phone),body:r.body?String(r.body):'',at:String(r.at)}));}
- exportFor(phone:string){const p=e164(phone);return {permissions:this.all('SELECT channel,purpose,state,source,wording,at FROM msg_permissions WHERE tenant_id=? AND phone=? ORDER BY at',this.tenant,p),messages:this.outbox().filter(m=>m.phone===p),inbound:this.inboundLog().filter(i=>i.phone===p)};}
+ /** Every record for this person, selected by subject (not filtered from a capped list), so an access request is complete. */
+ exportFor(phone:string){const p=e164(phone);return {permissions:this.all('SELECT channel,purpose,state,source,wording,at FROM msg_permissions WHERE tenant_id=? AND phone=? ORDER BY at,rowid',this.tenant,p),
+  messages:this.all('SELECT * FROM msg_outbox WHERE tenant_id=? AND phone=? ORDER BY created_at DESC,rowid DESC',this.tenant,p).map((r:Row)=>({id:String(r.id),channel:String(r.channel),phone:String(r.phone),purpose:String(r.purpose),state:String(r.state),segments:Number(r.segments),costMinor:Number(r.cost_minor),attempts:Number(r.attempts),error:r.error?String(r.error):null,createdAt:String(r.created_at)})),
+  inbound:this.all('SELECT channel,phone,body,at FROM msg_inbound WHERE tenant_id=? AND phone=? ORDER BY at DESC,rowid DESC',this.tenant,p).map(r=>({channel:String(r.channel),phone:String(r.phone),body:r.body?String(r.body):'',at:String(r.at)}))};}
  /** Erasure removes message content and inbound text; suppression and permission history stay so the person is not contacted again. */
  erase(phone:string){const p=e164(phone);return this.tx(()=>{this.run('UPDATE msg_outbox SET body=NULL,template_json=NULL WHERE tenant_id=? AND phone=?',this.tenant,p);this.run('UPDATE msg_inbound SET body=NULL WHERE tenant_id=? AND phone=?',this.tenant,p);this.run('UPDATE msg_recipients SET name=NULL WHERE tenant_id=? AND phone=?',this.tenant,p);return {erased:true,retained:'Opt-out and permission history are kept to prevent further contact.'};});}
 }

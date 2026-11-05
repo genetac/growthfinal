@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "accounting-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T10:11:48.413Z",
+  "sourceBaseCommit": "b63e4c0dc2d236ad618e2113e2becac31f3cf750",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/accounting-php/behavior.test.mjs tests/pairs/accounting-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "3ce5535b9d18d0ae804c5663626d5e0cb542f8c4e7363f53b1486a2dcef9f6dc",
+  "testFiles": [
+    {
+      "path": "tests/pairs/accounting-php/behavior.test.mjs",
+      "sha256": "8b3bd7dd72f9823718741c50781bdbd697fd7e31ea65da8b91fa47141d16e587"
+    },
+    {
+      "path": "tests/pairs/accounting-php/boundaries.test.mjs",
+      "sha256": "a8b035ca0b8109ae30f02d2afbc5dec0967793e61cc897d69e13bd6274a4a929"
+    }
+  ]
+}

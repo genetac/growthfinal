@@ -30,7 +30,8 @@ test('owner publishes a form; the public submits once; staff update and owner ex
  assert.equal((await admin.POST(request('/api/admin/intake',{action:'erase',id:initial.id}))).status,200);assert.equal((await admin.GET(request('/api/admin/intake?submission='+initial.id))).status,404);
  assert.equal((await submit.POST(request('/api/intake/submit',payload))).status,409);
 });
-test('unselected packages omit intake files and PHP refuses the unimplemented adapter',()=>{
+test('unselected packages omit intake files, and a PHP kit ships the PHP twin instead of Node routes',()=>{
  const none=build('node',[]);assert.ok(!none.output.has('public/intake.html'));assert.ok(!none.output.has('src/app/api/intake/submit/route.ts'));
- assert.throws(()=>build('php',['intake']),/not yet implemented|intake/i);
+ // Revision 2026-11-04: PHP intake now exists (PHP twin, tests/pairs/intake-php), so the PHP kit ships it instead of refusing.
+ const php=build('php',['intake']);assert.ok(php.output.has('almachaab-app/src/Growth/Intake.php')&&php.output.has('public_html/intake.html'));assert.ok(!php.output.has('src/app/api/intake/submit/route.ts'),'no Node route in a PHP kit');
 });

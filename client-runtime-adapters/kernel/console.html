@@ -44,6 +44,7 @@ body{margin:0;background:#f5f8f5;color:#20332c;font:16px/1.5 system-ui}main{max-
   fieldsInto(params,v.params||[]);const go=el('button','Show');go.type='submit';params.append(go);
   async function load(){
    const q=new URLSearchParams({query:v.query});for(const f of v.params||[]){const n=params.elements.namedItem(f.name),x=f.kind==='checkbox'?(n.checked?'1':''):n.value;if(x)q.set(f.name,x);}
+   const missing=(v.params||[]).filter(f=>f.required&&!q.has(f.name));if(missing.length){out.replaceChildren(el('p','Fill in '+missing.map(f=>f.label).join(', ')+' to show this.','muted'));return;}
    try{const data=await api(q.toString());out.replaceChildren();const arrayKey=Object.keys(data).find(k=>Array.isArray(data[k]));const rows=arrayKey?data[arrayKey]:[];
     for(const [k,val] of Object.entries(data))if(k!==arrayKey&&val!==null&&typeof val!=='object'||(k!==arrayKey&&val&&!Array.isArray(val)&&typeof val==='object'&&Object.keys(val).length<=12&&Object.values(val).every(x=>typeof x!=='object')))out.append(el('p',k+': '+(typeof val==='object'?Object.entries(val).map(([a,b])=>a+' '+b).join(' · '):val),'muted'));
     if(!rows.length){out.append(el('p','Nothing to show.','muted'));return;}

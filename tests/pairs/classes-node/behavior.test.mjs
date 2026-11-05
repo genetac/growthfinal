@@ -33,7 +33,11 @@ test('members-only classes check the memberships view when installed',async t=>{
  const s=(await f.query(pub,'timetable',{from:'2026-11-09'})).body.sessions[0].id;
  const m=new MembershipsStore(f.db,'local');m.migrate();m.savePlan('m',{title:'Monthly',kind:'unlimited',durationDays:30,active:true},0,'2026-11-03T10:00:00.000Z');
  m.enrol({name:'Ada',email:'ada@example.test',planId:'m',startsOn:'2026-11-01',requestKey:key()},'owner','2026-11-03T10:00:00.000Z');
- assert.equal((await f.ok(pub,{action:'book',sessionId:s,name:'Ada',email:'ADA@example.test',key:key()})).state,'booked');
- assert.equal((await f.call(pub,{action:'book',sessionId:s,name:'Bo',email:'bo@example.test',key:key()})).body.code,'not_entitled');
+ // Revision 2026-11-04 (audit P0-3): a typed email is not proof of membership, so public booking of a members-only session is refused;
+ // staff book it after checking the person, and the membership is still checked.
+ assert.equal((await f.call(pub,{action:'book',sessionId:s,name:'Someone else',email:'ada@example.test',key:key()})).body.code,'unavailable');
+ const staff=f.admin({owner:false});
+ assert.equal((await f.ok(staff,{action:'book',sessionId:s,name:'Ada',email:'ADA@example.test',key:key()})).state,'booked');
+ assert.equal((await f.call(staff,{action:'book',sessionId:s,name:'Bo',email:'bo@example.test',key:key()})).body.code,'not_entitled');
  void owner;
 });

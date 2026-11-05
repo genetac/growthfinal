@@ -17,7 +17,7 @@ export const api:ModuleApi<ClassesStore>={
   schedule:{owner:true,fields:['typeId','weekdays','time','from','to','capacity','instructor'],run:({store,now},b:B)=>{const {action:_a,...rest}=b;return store.schedule(rest as never,now);}},
   'set-capacity':{fields:['sessionId','capacity','revision'],run:({store,now},b:B)=>store.setCapacity(String(b.sessionId),b.capacity as number,b.revision as number,now)},
   'cancel-session':{owner:true,fields:['sessionId','revision'],run:({store,now},b:B)=>store.cancelSession(String(b.sessionId),b.revision as number,now)},
-  book:{fields:['sessionId','name','email','key'],run:({store,now},b:B)=>{const {action:_a,...rest}=b;return store.book(rest as never,now);}},
+  book:{fields:['sessionId','name','email','key'],run:({store,actor,now},b:B)=>{const {action:_a,...rest}=b;return store.book(rest as never,now,actor);}},
   cancel:{fields:['id'],run:({store,actor,now},b:B)=>store.staffCancel(String(b.id),actor,now)},
   mark:{fields:['id','state'],run:({store,actor,now},b:B)=>store.mark(String(b.id),b.state as 'attended',actor,now)},
   'erase-person':{owner:true,fields:['email'],run:({store,now},b:B)=>store.eraseFor(String(b.email),now)},

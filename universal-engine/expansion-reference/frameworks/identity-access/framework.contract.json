@@ -1,0 +1,8 @@
+{
+  "id": "identity-access",
+  "planId": "PF-01",
+  "scope": "shared-foundation",
+  "prototype": "opaque bearer credentials, operation/action grants, transactional tenant-installation-module-record checks, per-actor host seam",
+  "productionStatus": "not-verified",
+  "referencePlan": "../../source-plan.md"
+}

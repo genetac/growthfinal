@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {adminHandlers,publicHandlers} from '../../../client-runtime-adapters/kernel/node/http.ts';
 import {ModuleError,lines,requestKey} from '../../../client-runtime-adapters/kernel/node/kernel.ts';
-import {clientModulePackIds} from '../../../lib/client-module-packs-meta.generated.ts';
+import {clientModulePackIds,clientModulePackMeta} from '../../../lib/client-module-packs-meta.generated.ts';
 import {build} from '../../helpers/standalone-crm.mjs';
 
 const calls=[];
@@ -43,9 +43,13 @@ test('public handlers apply the durable rate cap, honeypot and allow-list and ac
  assert.equal((await publicHandlers(api,deps({disabled:true})).GET(new Request('https://c.test/api/probe?query=open'))).status,404);
 });
 
-test('kernel validators refuse malformed lines and keys; packs are absent unless selected and PHP refuses them',()=>{
+test('kernel validators refuse malformed lines and keys; packs are absent unless selected and PHP refuses packs without a PHP twin',()=>{
  for(const bad of [[],[{description:'',quantity:1,unitMinor:1,taxBasisPoints:0}],[{description:'a',quantity:0,unitMinor:1,taxBasisPoints:0}],[{description:'a',quantity:1,unitMinor:-1,taxBasisPoints:0}],[{description:'a',quantity:1,unitMinor:1,taxBasisPoints:10001}],[{description:'a',quantity:1,unitMinor:1,taxBasisPoints:0,extra:1}]])assert.throws(()=>lines(bad));
  assert.throws(()=>requestKey('short'));assert.throws(()=>requestKey('has spaces in it!!'));
  const none=build('node',[]);assert.ok(!none.output.has('src/lib/growth-kernel.ts'));assert.equal(none.manifest.modulePacks,undefined);
- for(const id of clientModulePackIds)assert.throws(()=>build('php',[id]),/not yet implemented|PHP/i,id);
+ // Revision 2026-11-04: packs with a parity-tested PHP twin are covered by queue-packs-php and php-module-kit; the rest stay refused.
+ for(const pack of clientModulePackMeta.filter(p=>!p.phpReady))assert.throws(()=>build('php',[pack.id]),/not yet implemented|PHP/i,pack.id);
+ // Revision 2026-11-04 (all 38 packs have PHP twins): the builder guard is exercised by marking one pack as not PHP-ready.
+ const probe=clientModulePackMeta.find(p=>p.id==='human-handoff'),ready=probe.phpReady;probe.phpReady=false;
+ try{assert.throws(()=>build('php',['human-handoff']),/no verified PHP version/,'a pack without a PHP twin is still refused on PHP');}finally{probe.phpReady=ready;}
 });

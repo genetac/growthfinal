@@ -1,0 +1,46 @@
+{
+  "repository": "genetac/growthfinal",
+  "referenceCommit": "51de89019245b27addf8a016a237dc6b162d8978",
+  "inspectedOn": "2026-11-04",
+  "readOnly": true,
+  "modulePackDescriptors": 36,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "gitBlobSha1": "b1bee9b6cc34cd868c28090c9cc7e7b65e1a7a68",
+      "size": 3630,
+      "url": "https://github.com/genetac/growthfinal/blob/51de89019245b27addf8a016a237dc6b162d8978/AGENTS.md"
+    },
+    {
+      "path": "client-runtime-adapters/kernel/node/http.ts",
+      "gitBlobSha1": "ce164630b8bbf75a701fda47efd0098b373e6adf",
+      "size": 7544,
+      "url": "https://github.com/genetac/growthfinal/blob/51de89019245b27addf8a016a237dc6b162d8978/client-runtime-adapters/kernel/node/http.ts"
+    },
+    {
+      "path": "client-runtime-adapters/kernel/console.html",
+      "gitBlobSha1": "0c23bb2745639a8747357595e57fcce0f3ddfa65",
+      "size": 9388,
+      "url": "https://github.com/genetac/growthfinal/blob/51de89019245b27addf8a016a237dc6b162d8978/client-runtime-adapters/kernel/console.html"
+    },
+    {
+      "path": "scripts/generate-client-module-packs.mjs",
+      "gitBlobSha1": "a5e0f4498e3aed0c0de0621f09b941aea423b426",
+      "size": 6866,
+      "url": "https://github.com/genetac/growthfinal/blob/51de89019245b27addf8a016a237dc6b162d8978/scripts/generate-client-module-packs.mjs"
+    },
+    {
+      "path": "lib/client-module-packs-meta.generated.ts",
+      "gitBlobSha1": "758ba6478206b220b8f6b729ec6b552ebc3fccde",
+      "size": 61028,
+      "url": "https://github.com/genetac/growthfinal/blob/51de89019245b27addf8a016a237dc6b162d8978/lib/client-module-packs-meta.generated.ts"
+    },
+    {
+      "path": "client-runtime-adapters/kernel/node/runtime.ts",
+      "gitBlobSha1": "721c038531c6cf9b59f0aa94f476594cecb96962",
+      "size": 1754,
+      "url": "https://github.com/genetac/growthfinal/blob/51de89019245b27addf8a016a237dc6b162d8978/client-runtime-adapters/kernel/node/runtime.ts"
+    }
+  ],
+  "acceptance": "Source inspection and object-shape contract only. No repository changes, registered client build, TypeScript compilation, browser qualification or deployment."
+}

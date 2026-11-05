@@ -1,6 +1,7 @@
 /** Standalone intake persistence; the caller owns authentication, notices and host operations. */
-import {createHash,randomUUID} from 'node:crypto';
+import {randomUUID} from 'node:crypto';
 import type {DatabaseSync} from 'node:sqlite';
+import {ScopedStore,ModuleError,isKey,isBounded,sha} from '../kernel/node/kernel.ts';
 
 export type IntakeField={key:string;label:string;kind:'text'|'email'|'textarea'|'select'|'checkbox';required:boolean;maxLength?:number;options?:string[]};
 export type IntakeFormInput={title:string;notice:string;fields:IntakeField[];published:boolean};
@@ -8,16 +9,14 @@ export type IntakeSubmissionState='new'|'in_progress'|'closed';
 type Row=Record<string,unknown>;
 type Answer=string|boolean;
 
-export class IntakeError extends Error {
- code:string;
- constructor(code:string,message:string){super(message);this.name='IntakeError';this.code=code;}
+/** Intake failures are module errors (same codes); the class name stays for the intake routes. */
+export class IntakeError extends ModuleError {
+ constructor(code:string,message:string){super(code,message);this.name='IntakeError';}
 }
 const bad=(code:string,message:string):never=>{throw new IntakeError(code,message);};
-const key=(v:unknown)=>typeof v==='string'&&/^[a-z][a-z0-9_-]{0,63}$/.test(v);
-const bounded=(v:unknown,n:number)=>typeof v==='string'&&v.trim().length>0&&v.length<=n&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v);
+const key=isKey,bounded=isBounded;
 const stamp=(v:string)=>{if(typeof v!=='string'||!Number.isFinite(Date.parse(v)))bad('invalid_time','A valid timestamp is required.');return v;};
 const actor=(v:string)=>{if(!bounded(v,120))bad('invalid_actor','A valid staff identity is required.');return v.trim();};
-const sha=(v:string)=>createHash('sha256').update(v).digest('hex');
 
 function formDefinition(input:IntakeFormInput):IntakeFormInput {
  if(!input||typeof input!=='object'||!bounded(input.title,120)||typeof input.notice!=='string'||input.notice.length>2000||!Array.isArray(input.fields)||input.fields.length<1||input.fields.length>20||typeof input.published!=='boolean')bad('invalid_form','Provide a title and 1–20 valid fields.');
@@ -63,12 +62,9 @@ function validateAnswers(fields:IntakeField[],raw:Record<string,Answer>):Record<
  return out;
 }
 
-/** A connection is supplied by the client runtime; no CRM, loyalty or provider is required. */
-export class SqliteIntake {
- private depth=0;
- private db:DatabaseSync;
- private tenant:string;
- constructor(db:DatabaseSync,tenant:string){if(!bounded(tenant,120))bad('invalid_tenant','A business scope is required.');this.db=db;this.tenant=tenant;}
+/** A connection is supplied by the client runtime; no CRM, loyalty or provider is required. Transactions come from the module kernel. */
+export class SqliteIntake extends ScopedStore {
+ constructor(db:DatabaseSync,tenant:string){if(!bounded(tenant,120))bad('invalid_tenant','A business scope is required.');super(db,tenant);}
  migrate():void {
   this.db.exec(`CREATE TABLE IF NOT EXISTS intake_forms (
     tenant_id TEXT NOT NULL, form_id TEXT NOT NULL, revision INTEGER NOT NULL, definition_json TEXT NOT NULL,
@@ -83,12 +79,6 @@ export class SqliteIntake {
    CREATE TABLE IF NOT EXISTS intake_rate_windows (
     tenant_id TEXT NOT NULL, minute INTEGER NOT NULL, attempts INTEGER NOT NULL,
     PRIMARY KEY(tenant_id,minute));`);
- }
- private tx<T>(fn:()=>T):T {
-  if(this.depth)return fn();this.db.exec('BEGIN IMMEDIATE');this.depth++;
-  try{const result=fn();this.db.exec('COMMIT');return result;}
-  catch(e){this.db.exec('ROLLBACK');throw e;}
-  finally{this.depth--;}
  }
  private form(id:string):Row|undefined{return this.db.prepare('SELECT * FROM intake_forms WHERE tenant_id=? AND form_id=?').get(this.tenant,id) as Row|undefined;}
  private submission(id:string):Row|undefined{return this.db.prepare('SELECT * FROM intake_submissions WHERE tenant_id=? AND id=?').get(this.tenant,id) as Row|undefined;}

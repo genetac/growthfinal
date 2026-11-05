@@ -43,7 +43,7 @@ z=zipfile.ZipFile('client-runtime-adapters/php-member-pages/public_html.zip')
 s=set()
 for n in z.namelist():
   if n.endswith('.js'):s|=set(re.findall(r'"(/api/me/[a-z/-]+)',z.read(n).decode('utf8','ignore')))
-print('\\n'.join(sorted(s)))`).trim().split('\n');
+print('\\n'.join(sorted(s)))`).trim().split(/\r?\n/); // Revision 2026-11-04: Python prints CRLF on Windows.
   assert.ok(used.length >= 5);
   for (const u of used) assert.ok(routes.includes(`'#^${u}$#'`), `PHP route for ${u}`);
 });

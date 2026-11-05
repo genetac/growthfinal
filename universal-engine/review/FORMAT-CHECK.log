@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> @growthfinal/universal-engine@0.1.0-review format:check
+> prettier --check src bin test web
+
+Checking formatting...
+All matched files use Prettier code style!

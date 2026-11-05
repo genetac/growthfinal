@@ -1,5 +1,5 @@
 import {moduleStore} from '../../kernel/node/runtime.ts';
-import type {ModuleApi} from '../../kernel/node/http.ts';
+import {readRawBody,type ModuleApi} from '../../kernel/node/http.ts';
 import {MessagingStore,verifyTwilio,verifyMeta,type Send,type Channel} from './store.ts';
 
 export const store=()=>moduleStore('messaging',(db,tenant)=>new MessagingStore(db,tenant));
@@ -18,19 +18,19 @@ export function providerSend(e:Env,fetcher:Fetch=transport):Send{
    const body=new URLSearchParams({To:msg.to,From:msg.sender,Body:msg.body??'',...(e.TWILIO_STATUS_CALLBACK?{StatusCallback:e.TWILIO_STATUS_CALLBACK}:{})}).toString();
    const r=await fetcher(`https://api.twilio.com/2010-04-01/Accounts/${encodeURIComponent(e.TWILIO_ACCOUNT_SID)}/Messages.json`,{method:'POST',headers:{authorization:'Basic '+Buffer.from(e.TWILIO_ACCOUNT_SID+':'+e.TWILIO_AUTH_TOKEN).toString('base64'),'content-type':'application/x-www-form-urlencoded'},body});
    const v=await r.json().catch(()=>({})) as {sid?:string;message?:string};
-   return r.ok&&v.sid?{ok:true,providerId:v.sid}:{ok:false,definite:r.status>=400&&r.status<500&&r.status!==429,error:v.message??('Twilio status '+r.status)};
+   return r.ok&&v.sid?{ok:true,providerId:v.sid}:{ok:false,definite:r.status>=400&&r.status<500&&r.status!==429,status:r.status,error:v.message??('Twilio status '+r.status)};
   }
   if(!e.WHATSAPP_TOKEN)return {ok:false,definite:true,error:'WhatsApp credentials are not configured.'};
   const payload=msg.template?{messaging_product:'whatsapp',to:msg.to.replace('+',''),type:'template',template:{name:msg.template.name,language:{code:msg.template.language}}}:{messaging_product:'whatsapp',to:msg.to.replace('+',''),type:'text',text:{body:msg.body}};
   const r=await fetcher(`https://graph.facebook.com/v20.0/${encodeURIComponent(msg.sender)}/messages`,{method:'POST',headers:{authorization:'Bearer '+e.WHATSAPP_TOKEN,'content-type':'application/json'},body:JSON.stringify(payload)});
   const v=await r.json().catch(()=>({})) as {messages?:{id:string}[];error?:{message?:string}};
-  return r.ok&&v.messages?.[0]?.id?{ok:true,providerId:v.messages[0].id}:{ok:false,definite:r.status>=400&&r.status<500&&r.status!==429,error:v.error?.message??('WhatsApp status '+r.status)};
+  return r.ok&&v.messages?.[0]?.id?{ok:true,providerId:v.messages[0].id}:{ok:false,definite:r.status>=400&&r.status<500&&r.status!==429,status:r.status,error:v.error?.message??('WhatsApp status '+r.status)};
  };
 }
 const headers={'Cache-Control':'no-store'};
 /** Signed provider callbacks: Twilio (form, X-Twilio-Signature) or Meta (JSON, X-Hub-Signature-256). Nothing is applied unless verified. */
 export async function webhook(req:Request,s:MessagingStore,e:Env,nowMs=Date.now()):Promise<Response>{
- const raw=await req.text();if(raw.length>262_144)return Response.json({error:'Too large.'},{status:413,headers});
+ const raw=await readRawBody(req,262_144);if(raw===null)return Response.json({error:'Too large.'},{status:413,headers});
  const provider=new URL(req.url).searchParams.get('provider'),now=new Date(nowMs).toISOString();
  try{
   if(provider==='twilio'){

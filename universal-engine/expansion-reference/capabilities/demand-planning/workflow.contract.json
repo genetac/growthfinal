@@ -1,0 +1,84 @@
+{
+  "id": "demand-planning",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "tested",
+    "reviewed"
+  ],
+  "configFields": [
+    "holdoutPeriods",
+    "seasonLength",
+    "movingWindow"
+  ],
+  "actions": [
+    {
+      "action": "backtest",
+      "from": [
+        "draft"
+      ],
+      "to": "tested",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "measurement"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "review-forecast",
+      "from": [
+        "tested"
+      ],
+      "to": "reviewed",
+      "inputFields": [
+        "model",
+        "forecastUnits",
+        "justification"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "approve",
+      "from": [
+        "reviewed"
+      ],
+      "to": "approved",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "close",
+      "from": [
+        "approved"
+      ],
+      "to": "closed",
+      "inputFields": [
+        "actualUnits"
+      ],
+      "requiredEvidenceKinds": [
+        "measurement"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

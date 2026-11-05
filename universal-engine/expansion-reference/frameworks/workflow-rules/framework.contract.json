@@ -1,0 +1,8 @@
+{
+  "id": "workflow-rules",
+  "planId": "PF-05",
+  "scope": "shared-foundation",
+  "prototype": "22 evidence workflows, independent corrections and approvals, explicit business exception paths and bounded monitor rules",
+  "productionStatus": "not-verified",
+  "referencePlan": "../../source-plan.md"
+}

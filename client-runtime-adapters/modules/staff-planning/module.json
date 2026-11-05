@@ -5,7 +5,7 @@
   "solutions": ["staff-planning"],
   "permission": "users",
   "node": "Generated Node source provides staff, shifts in the business time zone (including overnight), draft and published rotas, clock in/out, missed-clocking entries with a reason, owner approval, database-enforced no-overlap per person and an approved-hours export with pending time listed separately. Payroll and accounting are optional and not included; labour-law rules are not evaluated. Actual build and host acceptance remain open.",
-  "php": "Rota and time records are not yet implemented or verified in the PHP client.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/staff-planning-php. Overlap triggers and DST-safe local times behave identically; payroll stays a separate module. Actual PHP host acceptance remains open.",
   "story": {"group": "operations", "icon": "clock", "headline": "Plan the week and pay for real hours.", "plain": "Publish shifts, record time worked and approve it before payroll.", "benefit": "Nobody is double-booked, and only approved time reaches payroll.", "example": "A week's rota is published and Friday's hours are approved", "steps": ["The owner plans shifts", "Staff clock in and out", "The owner approves time"], "question": "How are shifts planned today, and who approves hours?"},
   "adminLabel": "Rota",
   "acceptance": "Rota: set the time zone, add staff and a week of shifts at /growth-console.html?module=staff-planning, then clock a test shift and approve it. Working-time rules, overtime and pay rates must be checked with your payroll adviser; this module does not calculate pay.",

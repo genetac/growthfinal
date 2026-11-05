@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "php-staff-signin",
+  "status": "completed",
+  "completedAt": "2026-11-04T23:25:45.563Z",
+  "sourceBaseCommit": "57ac7c0b7e0febe9c4fd1b65254fbf15f4edacb2",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/php-staff-signin/behavior.test.mjs tests/pairs/php-staff-signin/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "336fcccc44e132a6b756697be1d0e2f58664162a4950ecaa62defb7a95b5b024",
+  "testFiles": [
+    {
+      "path": "tests/pairs/php-staff-signin/behavior.test.mjs",
+      "sha256": "35848263a18684da0ee97e077acde4fa1b3f3c3412c3e2d5a9a4db1808f61fc1"
+    },
+    {
+      "path": "tests/pairs/php-staff-signin/boundaries.test.mjs",
+      "sha256": "7e7a74b7e78e92a783702d10a641c05b9ff10856cf4a027ebee7c34d1b12596b"
+    }
+  ]
+}

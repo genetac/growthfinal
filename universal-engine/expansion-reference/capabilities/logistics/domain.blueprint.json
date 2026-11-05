@@ -1,0 +1,33 @@
+{
+  "id": "logistics",
+  "record": "Shipment",
+  "fields": {
+    "shipmentId": "id",
+    "orderRef": "id",
+    "ownerId": "id",
+    "status": "enum:draft,booked,in_transit,delivered,exception"
+  },
+  "events": [
+    "shipment.booked",
+    "shipment.delayed"
+  ],
+  "checks": [
+    "tracking-freshness",
+    "unmatched-charge"
+  ],
+  "invariants": [
+    "Uncertain booking cannot silently trigger duplicate purchase.",
+    "Actual billed fees remain separate from quotes."
+  ],
+  "proof": [
+    "lost label response",
+    "duplicate carrier event",
+    "partial return"
+  ],
+  "calculations": [
+    "C11"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

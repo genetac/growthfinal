@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "pack-schedule",
+  "status": "completed",
+  "completedAt": "2026-11-04T19:51:02.728Z",
+  "sourceBaseCommit": "0b31d4ea25c8fb977dde3957849f9fa1245b8ecd",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/pack-schedule/behavior.test.mjs tests/pairs/pack-schedule/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "912745cc02dfdeed5d12e25f512e2d5e3bce6612c481bc94b93219bca156898f",
+  "testFiles": [
+    {
+      "path": "tests/pairs/pack-schedule/behavior.test.mjs",
+      "sha256": "2012b7c5418585c1835b513f7f950926536d4cfce19727c567003fa0c29f5aae"
+    },
+    {
+      "path": "tests/pairs/pack-schedule/boundaries.test.mjs",
+      "sha256": "02b863db40ee833006a062bc4138fc93fb2722c12577548c58d62ff4e7acaae0"
+    }
+  ]
+}

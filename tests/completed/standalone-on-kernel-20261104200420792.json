@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "standalone-on-kernel",
+  "status": "completed",
+  "completedAt": "2026-11-04T20:04:20.792Z",
+  "sourceBaseCommit": "5491fffc5e6eaf359acc32ad159d3e3c1a817321",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/standalone-on-kernel/behavior.test.mjs tests/pairs/standalone-on-kernel/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "6bc9bbf6f2ea573ef86ff005313707895f62f7997237b7d36690052f5cf180b4",
+  "testFiles": [
+    {
+      "path": "tests/pairs/standalone-on-kernel/behavior.test.mjs",
+      "sha256": "c2d62a11a9fef3b707fb8b945253b91fab1d39429ccf9058e569264262833d92"
+    },
+    {
+      "path": "tests/pairs/standalone-on-kernel/boundaries.test.mjs",
+      "sha256": "5c88313e9daaa1a3846cbcc3f5d01753917279efe5fff79938aad8855f56ad51"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "web-chat-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T09:43:18.214Z",
+  "sourceBaseCommit": "c76304fc1e79783c76b27b3a5d4e6ef32708b191",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/web-chat-php/behavior.test.mjs tests/pairs/web-chat-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "709b02316d655d0e936867bfb0f037274eaa813006abd8c5a867dbab1920753b",
+  "testFiles": [
+    {
+      "path": "tests/pairs/web-chat-php/behavior.test.mjs",
+      "sha256": "3c564c2e250105521c0b0347d174e5dbb6d65bcc1df1d595979e935363e14037"
+    },
+    {
+      "path": "tests/pairs/web-chat-php/boundaries.test.mjs",
+      "sha256": "4c7f034fe0aaaf26a458abff7675b8153af8f979cb50e57b0613d5714433ebfc"
+    }
+  ]
+}

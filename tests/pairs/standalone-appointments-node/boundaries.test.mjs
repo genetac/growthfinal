@@ -30,8 +30,9 @@ test('public booking refuses honeypots, smuggled fields, oversized bodies and ta
  assert.equal((await reader.GET(request('/api/appointments?service=consult&from=bad&days=1'))).status,400);
 });
 
-test('unselected packages omit appointment files and PHP refuses the unimplemented adapter',()=>{
+test('unselected packages omit appointment files, and a PHP kit ships the PHP twin instead of Node routes',()=>{
  const none=build('node',[]);for(const path of ['public/appointments.html','src/app/api/appointments/book/route.ts','src/lib/growth-appointments-store.ts'])assert.ok(!none.output.has(path),path);
  const intake=build('node',['intake']);assert.ok(!intake.output.has('public/appointments.html'));assert.doesNotMatch(intake.text('src/app/page.tsx'),/appointments\.html/);
- assert.throws(()=>build('php',['appointments']),/not yet implemented|appointments/i);
+ // Revision 2026-11-04: PHP appointments now exist (PHP twin, tests/pairs/appointments-php), so the PHP kit ships them instead of refusing.
+ const php=build('php',['appointments']);assert.ok(php.output.has('almachaab-app/src/Growth/Appointments.php')&&php.output.has('public_html/appointments.html'));assert.ok(!php.output.has('src/app/api/appointments/book/route.ts'),'no Node route in a PHP kit');
 });

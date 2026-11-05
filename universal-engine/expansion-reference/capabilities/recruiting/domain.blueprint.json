@@ -1,0 +1,31 @@
+{
+  "id": "recruiting",
+  "record": "Vacancy",
+  "fields": {
+    "vacancyId": "id",
+    "title": "short-text",
+    "ownerId": "id",
+    "retentionDays": "positive"
+  },
+  "events": [
+    "application.received",
+    "candidate-retention.expiring"
+  ],
+  "checks": [
+    "authorized-access",
+    "retention-review"
+  ],
+  "invariants": [
+    "Manual review is the initial assessment mode.",
+    "No automated ranking or employment decision."
+  ],
+  "proof": [
+    "withdrawal",
+    "restricted recruiter access",
+    "document retention"
+  ],
+  "calculations": [],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

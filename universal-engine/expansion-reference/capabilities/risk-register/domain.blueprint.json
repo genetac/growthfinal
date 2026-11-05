@@ -1,0 +1,35 @@
+{
+  "id": "risk-register",
+  "record": "Risk",
+  "fields": {
+    "riskId": "id",
+    "ownerId": "id",
+    "likelihood": "score",
+    "impact": "score",
+    "reviewDate": "date"
+  },
+  "events": [
+    "risk.trigger-observed",
+    "risk.mitigation-overdue"
+  ],
+  "checks": [
+    "owner",
+    "stale-assumption",
+    "mitigation"
+  ],
+  "invariants": [
+    "Ordinal ranking is not monetary expected loss.",
+    "Close only after verifying the chosen control."
+  ],
+  "proof": [
+    "unowned risk",
+    "unverified mitigation",
+    "changed exposure"
+  ],
+  "calculations": [
+    "C14"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

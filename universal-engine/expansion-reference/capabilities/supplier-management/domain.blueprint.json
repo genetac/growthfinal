@@ -1,0 +1,37 @@
+{
+  "id": "supplier-management",
+  "record": "SupplierOffer",
+  "fields": {
+    "supplierId": "id",
+    "offerId": "id",
+    "unit": "short-text",
+    "currency": "currency",
+    "unitPriceMinor": "minor",
+    "leadDays": "whole"
+  },
+  "events": [
+    "supplier.delay-detected",
+    "purchase-proposal.ready"
+  ],
+  "checks": [
+    "lead-time",
+    "offer-comparability",
+    "qualification"
+  ],
+  "invariants": [
+    "Proposals are not purchase orders.",
+    "Comparable offers use the same unit and cost basis."
+  ],
+  "proof": [
+    "partial receipt",
+    "changed pack size",
+    "forged bank change"
+  ],
+  "calculations": [
+    "C08",
+    "C11"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

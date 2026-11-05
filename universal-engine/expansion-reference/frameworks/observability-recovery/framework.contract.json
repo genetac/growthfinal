@@ -1,0 +1,8 @@
+{
+  "id": "observability-recovery",
+  "planId": "PF-07",
+  "scope": "shared-foundation",
+  "prototype": "durable internal findings, source-dimension/freshness checks, encrypted snapshots, durable erasure-ledger recovery and credential revocation; offsite and host acceptance remain open",
+  "productionStatus": "not-verified",
+  "referencePlan": "../../source-plan.md"
+}

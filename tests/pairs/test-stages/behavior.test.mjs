@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { fixture } from '../../helpers/stage-fixture.mjs';
 
 const require = createRequire(import.meta.url);
-const root = new URL('../../../', import.meta.url).pathname;
+// Revision 2026-11-04: fileURLToPath instead of URL.pathname, which is not a usable path on Windows.
+const root = fileURLToPath(new URL('../../../', import.meta.url));
 const workflow = require('../../test-workflow.cjs');
 
 test('everyday runs cover the current stage; restored stage-1 tests run as regression tests (decision D2)', () => {
@@ -14,7 +16,10 @@ test('everyday runs cover the current stage; restored stage-1 tests run as regre
   assert.ok(plan.stage >= 2);
   const current = workflow.selectTestFiles(plan);
   assert.ok(current.every((f) => f.startsWith('tests/pairs/')));
-  assert.ok(current.length < 50, `${current.length} files in the current stage`);
+  // Revision 2026-11-04: the everyday run is exactly the current registry's pairs and none of the kept regression files,
+  // instead of a file-count proxy that a long stage outgrows and that then blocks closing that very stage.
+  assert.deepEqual([...current].sort(), plan.pairs.flatMap((p) => p.tests.map((t) => t.path)).sort());
+  assert.ok(!current.some((f) => plan.archivedFiles.includes?.(f) ?? [...plan.archivedFiles].includes(f)), 'no regression file runs in the everyday selection');
   const stage1 = JSON.parse(readFileSync(join(root, 'tests/archive/stage-1.json'), 'utf8'));
   assert.equal(stage1.files.length, 250);
   const kept = stage1.files.filter((f) => f.state === 'run');

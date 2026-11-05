@@ -1,0 +1,44 @@
+{
+  "id": "delivery-quality",
+  "version": "1.0.0",
+  "title": "Job quality checks",
+  "solutions": [
+    "field-service"
+  ],
+  "partialSolutions": {
+    "field-service": "Quality checkpoints, independent verification and rework for field-service jobs. Scheduling and dispatch stay in field service."
+  },
+  "permission": "orders",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's delivery-quality workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "evidence",
+    "headline": "Jobs done right the first time, checked by a second person.",
+    "plain": "Check each job against its quality checkpoints before it is accepted.",
+    "benefit": "Rework is caught before the customer finds it, and every check is verified by someone else.",
+    "example": "A boiler install is accepted only after the leak test and the customer walkthrough are verified",
+    "steps": [
+      "Pick the job and its checkpoints",
+      "Do the work; someone verifies each checkpoint",
+      "Someone else accepts it"
+    ],
+    "question": "What must be checked before a job is called done?"
+  },
+  "adminLabel": "Job quality checks",
+  "acceptance": "Job quality: create a check at /growth-console.html?module=delivery-quality for a requested field-service job, assign and start it, have another person verify each checkpoint, finish it and have another person accept it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-operational"
+  ],
+  "optional": [
+    "field-service",
+    "change-requests"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Target dates, cancelled source jobs and evidence validity for every check."
+    }
+  ]
+}

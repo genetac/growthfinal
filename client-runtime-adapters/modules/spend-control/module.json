@@ -1,0 +1,44 @@
+{
+  "id": "spend-control",
+  "version": "1.0.0",
+  "title": "Budgets and commitments",
+  "solutions": [
+    "expenses"
+  ],
+  "partialSolutions": {
+    "expenses": "Budgets with approved commitments, expenses linked to approved claims, credit notes and an independent close. Claims themselves stay in the expenses module."
+  },
+  "permission": "orders",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's spend-control workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "chart",
+    "headline": "Spend inside the budget, on purpose.",
+    "plain": "Reserve budget before buying and see what is left after every expense.",
+    "benefit": "Overspending shows up when it is committed, not at the end of the month.",
+    "example": "The marketing budget reserves 600.00 for print, and the approved claim for 540.00 is recorded against it",
+    "steps": [
+      "Set the budget",
+      "Reserve money before buying",
+      "Record expenses and close the period"
+    ],
+    "question": "Which budgets does the business manage, and who approves spending?"
+  },
+  "adminLabel": "Budgets",
+  "acceptance": "Budgets: create a budget at /growth-console.html?module=spend-control, reserve a commitment with verified approval evidence, record an approved expense claim against it with a receipt, submit the close and have another person approve it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "financial-record"
+  ],
+  "optional": [
+    "expenses",
+    "accounting"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Overspending, unclosed periods and evidence validity for every budget."
+    }
+  ]
+}

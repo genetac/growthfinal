@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "appointments-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T19:08:19.202Z",
+  "sourceBaseCommit": "24139f2264d4f35b4728f6545c7b07fc8c33ec05",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/appointments-php/behavior.test.mjs tests/pairs/appointments-php/boundaries.test.mjs",
+  "result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "128d46bd242efffc6ff7e383c761ae155318b2f371168bce1a94679d813412a2",
+  "testFiles": [
+    {
+      "path": "tests/pairs/appointments-php/behavior.test.mjs",
+      "sha256": "20fc44bd4256a05274c1491dc6f1599a7a0896be56a45d1980da324080e4e30f"
+    },
+    {
+      "path": "tests/pairs/appointments-php/boundaries.test.mjs",
+      "sha256": "bf911b5f5219ca824e54c2629f32156a275491302fcd81c533030a471020ba3e"
+    }
+  ]
+}

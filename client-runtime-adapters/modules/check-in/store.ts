@@ -17,7 +17,7 @@ export class CheckInStore extends ScopedStore {
  }
  /** Membership read model, when the memberships pack is installed in the same client database. */
  private entitlement(email:string,date:string):{available:boolean;row?:Entitlement}{
-  const view=this.get("SELECT 1 FROM sqlite_master WHERE type='view' AND name='growth_member_entitlements_v1'");if(!view)return {available:false};
+  if(!this.integration('memberships','growth_member_entitlements_v1'))return {available:false};
   const rows=this.all<Entitlement>('SELECT * FROM growth_member_entitlements_v1 WHERE tenant_id=? AND email=? ORDER BY ends_on DESC',this.tenant,email);
   const ok=rows.find(r=>r.state==='active'&&r.starts_on<=date&&r.ends_on>=date&&(r.visits_left===null||r.visits_left>0));
   return {available:true,row:ok??rows[0]};

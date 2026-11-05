@@ -117,20 +117,59 @@ Per-area standalone result, optional connections and critical proof remain exact
 | W0-a | Complete clone, LF checkout, inventory hash check | **Done 3 Nov** — 1,706/1,706 |
 | W0-b | Toolchain + current pairs, regression, docs, kit checks | **Partly done 3 Nov** — `scripts/local-verify-env.sh`; counts and Windows-only failures in [validation](VALIDATION.md) |
 | W0-c | Native PHP merged-contact privacy pair | **Done 3 Nov on PHP 8.3.36**; PHP 8.1 not run |
-| W0-d | Rebuild the stale PHP member-page export; resolve the `alma-kit-capabilities` CRM wording regression | Both pairs green on `main` |
-| W0-e | Make path/newline handling in tests portable (`fileURLToPath`, CRLF-safe Python output, closed SQLite handles before cleanup) | The same suite result on Windows and Linux, POSIX-mode checks scoped to POSIX hosts |
+| W0-d | Rebuild the stale PHP member-page export; resolve the `alma-kit-capabilities` CRM wording regression | Both pairs green on `main` — **export rebuilt and kits regenerated 4 Nov (`php-member-pages` green)**; the CRM wording check no longer fails in the regression run |
+| W0-e | Make path/newline handling in tests portable (`fileURLToPath`, CRLF-safe Python output, closed SQLite handles before cleanup) | The same suite result on Windows and Linux, POSIX-mode checks scoped to POSIX hosts — **done on Windows 4 Nov** (revisions recorded in the pair registry and stage ledgers); Linux rerun not done |
 | W1-a | Standalone appointments store (Node) | **Done 3 Nov** — `standalone-appointments-store` (11 tests) |
 | W1-b | Appointments routes, pages, builder and backbone wiring | **Done 3 Nov** — `standalone-appointments-node` (5 tests); PHP refused |
-| W1-c | Kernel extraction + pack contract + resolver tests | Intake and appointments run on the kernel; resolver matrix pair |
+| W1-c | Kernel extraction + pack contract + resolver tests | Intake and appointments run on the kernel; resolver matrix pair — **done 4 Nov** (`standalone-on-kernel`, `resolver-matrix`; acceptance scenario A walked in a browser on a generated PHP client) |
 | W1-d | Bring PR #6 catalog into the pack layout | Owner-approved merge; catalog pair green on `main` |
-| W2-a | PHP kernel + intake/appointments/catalog/pipeline vectors | Same vectors pass natively on PHP |
+| W2-a | PHP kernel + intake/appointments/catalog/pipeline vectors | Same vectors pass natively on PHP — **PHP kernel and all 38 pack twins done 4 Nov on PHP 8.3.36 (request-by-request parity pairs); intake and appointments PHP twins done 4 Nov (pairs `intake-php`, `appointments-php`); catalog still open** |
 
 ## 8. Rules carried forward
 
 All safety, privacy, idempotency, money, isolation, provider and evidence rules in the 1.0 plan sections 4, 11, 12 and 13 apply unchanged. In particular: tenant scope is server-derived; disabled modules reject server calls, not just hide buttons; no exactly-once claim for external effects; marketing permission is never inferred; retention is decided per client and data class; estimates are re-made from actual elapsed work after Wave 1, not taken from the earlier 255 person-week arithmetic. No merge, push, deployment, message, payment or provider activation happens without the specific authorization.
 
-## Progress — 3 November 2026 (Node, local fixtures only)
+## Progress — 4 November 2026 (Node and PHP, local fixtures only)
 
-Module kernel, pack generator, generic console and 36 Node module packs are implemented with paired behavior/boundary tests (all completed except `call-handling-node`, which still has one failing assertion on the caller recorded for a missed-forward callback). Packs: inventory, invoicing, quotes, accounting, payment-requests (Stripe adapter), online-store, local-till, messaging (Twilio/Meta), memberships, check-in, classes, staff-planning, nine queue packs, five service/compliance queue packs, ai-budgets, web-chat, keyword-research, ad-campaigns, site-analytics, translations, esign, draft-review, operations, call-handling.
+**Node:** the module kernel, pack generator, generic console and **38 module packs** are implemented with paired behavior/boundary tests, all completed. Since 3 November: `call-handling-node` was fixed, and `automations-node` (typed rules, signed inbound/outbound webhooks, hop and hourly caps) and `data-import-node` (CSV staging, quarantine, field policy, rollback, versioned views) were added.
 
-Still open: PHP parity for every pack (Wave 2), workflow-automation, data import/sync, product catalog (PR #6 merge decision), door-access/member-mobile/payroll (need named hardware/stack/country providers), Claude generation (needs `@anthropic-ai/sdk` in the kit lockfile), stale PHP member-page export, real builds, hosts and provider tests.
+**PHP (Wave 2):** a PHP module kernel ships in `client-runtime-adapters/kernel/php/` and every one of the 38 packs has a PHP twin in `modules/<id>/php/Pack.php`. The kernel mirrors the Node kernel: command ledger, rate windows, append-only triggers, money, time and signatures, the queue engine, budgets, a cURL provider transport and a raw-body webhook route. Each pack's `contract.json` is generated from its Node API, so guards, field allow-lists and the UI schema are declared once. Parity is checked request by request: one script runs against the Node handlers and the PHP twin, and the normalized answers, stored rows and outbound provider requests must be identical. Each PHP pack has its own `<id>-php` pair, plus `queue-packs-php`, `php-kernel-helpers`, `php-module-kit` (a generated PHP client served by `php -S` through the real kit router) and `php-kit-webhooks`. The builder installs the PHP kernel, the selected packs, and the `/api/admin/<id>`, `/api/<id>` and `/api/<id>/webhook` routes. A PHP build is refused for any pack that lacks a twin.
+
+Known PHP differences, recorded in [validation](VALIDATION.md): PHP decodes an empty JSON array where an object is expected as an empty object; without the `intl` extension, web-chat and e-sign skip NFKC folding; a date-time without an offset is read as UTC.
+
+Still open:
+- Intake and appointments now run on PHP: PHP twins on the PHP module kernel (`client-runtime-adapters/standalone/php/`) serve the same routes and pages as the Node kits, checked request by request against the Node routes and in a generated PHP client (pairs `intake-php`, `appointments-php`). On Node they now run on the module kernel too (4 November, pair `standalone-on-kernel`): both stores are kernel `ScopedStore`s whose errors are `ModuleError`s with unchanged codes, and Node kits that select them ship the kernel. They keep their own files, routes, tables and bespoke pages rather than the generic pack console, which kept tests pin.
+- Product catalog (PR #6) waits on an owner merge decision. Review of 5 November (branch `pr-6` at `ba20d68`, base `f8ed4ee`):
+  - It adds 60 files and about 1,660 lines: an independent Node catalog (`client-runtime-adapters/standalone/catalog-*`, a 100-line store with revisioned publishing and reserved SKUs, two pages, a builder and backbone wire-up) and, separately, module-evidence and project-evidence visibility changes (`app/admin/module-evidence-panel.tsx`, `lib/module-delivery-evidence.ts`, `lib/project-evidence-visibility.ts`).
+  - It no longer merges cleanly: 6 files conflict with `main` (`VALIDATION.md`, `client-backbone.ts`, `client-project-builder.ts`, `solution-catalog.ts`, `build-verified.sh`, `registry.json`).
+  - Its pairs are registered for a stage that has since been closed.
+  - The catalog predates the module kernel, has no PHP version, and would be a second product list beside the online store's (audit P1-11).
+  - Recommendation: do not merge as is. Port the catalog as a kernel module with a PHP twin, as the stock authority for the online store and till. Take the evidence-visibility changes as their own change.
+- Door access, member mobile and payroll need a named provider, device or country.
+- Claude generation needs `@anthropic-ai/sdk` in the kit lockfile.
+- The PHP member-page export was rebuilt on 4 November and loads in a browser, but generated PHP clients do not ship it: the exported pages carry the template business's identity. PHP clients get a neutral staff sign-in instead (pair `php-staff-signin`) and, since 5 November, a neutral member page at `/mano` on the kit's customer API (pair `php-member-page`).
+- PHP 8.1 and Linux runs, real generated-app builds, real hosts (Wave 3) and live provider tests have not been done.
+
+**Audit fixes (4 November, after the external audit of `51de890`):** the five P0 findings, the red typecheck (P1-6), the webhook body bound (P1-12) and money precision (P2-13) are fixed in both runtimes and covered by the `audit-p0-fixes` pair:
+- Messaging access requests export every record for the phone number, with no list cap.
+- Caller erasure reaches every callback, not only the first 500.
+- A members-only class is no longer booked on a typed member email. Until member sign-in exists, only staff book it, after checking the person.
+- An ambiguous SMS provider answer (any non-2xx other than 429, or an interrupted send) becomes `uncertain` and is never retried automatically.
+- SMS segments count GSM extension characters as two septets and UCS-2 in UTF-16 units.
+- Money totals beyond 2^53−1 minor units are refused.
+- Node webhooks stop reading a body as soon as it passes its limit.
+
+Later on 4 November, P1-7 to P1-11 were also fixed in both runtimes (pairs `catalog-scope-honesty`, `optional-integrations-selection`, `commerce-authorities`):
+- The resolver adds only technical and safety prerequisites; optional partners are suggested.
+- Partial pack slices no longer read as whole services.
+- Optional integrations follow the client's enabled modules and fail safely when a partner is not set up.
+- The operations pack says it covers the module database only.
+- Inventory can be the online store's stock authority through a shared hold ledger, and paid payment requests are applied to orders only on an exact match.
+
+Still open from the audit:
+- A whole-client restore proven on a clean host.
+- A gateway checkout for the online store — built 4 November through payment requests (shared payment-ask ledger, Stripe Checkout, pair `store-checkout`). Scheduling followed the same day: kits with a scheduled pack get `scripts/growth-schedule.mts` or `almachaab-app/growth-schedule.php` for the host's cron, and enabled partners are set up on first need (pair `pack-schedule`). Since 5 November PayPal (Orders v2) is a second checkout provider, and the payments console has a Payment providers setup view (pair `payment-providers`). Open: live tests with a Stripe test account and a PayPal sandbox account, and adding the cron entry on a real host.
+- Recommended partners in the selection UI — shown as optional buttons in the dossier solution library since 4 November (pair `solution-suggestions-ui`, server-rendered); not yet seen in a browser session with a real shared plan.
+- P2-14/15: the remaining documentation drift, and PHP, host and provider acceptance.
+
+Everything above was checked against fixtures and scripted provider responses only.

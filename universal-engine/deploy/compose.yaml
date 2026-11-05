@@ -1,0 +1,29 @@
+services:
+  init:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    profiles: [initialize]
+    command: [node, bin/operator.mjs, init, /state, private-organization]
+    volumes: [ue-state:/state]
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      UE_BIND: 0.0.0.0
+      UE_ALLOW_REMOTE: explicitly-configured-behind-TLS
+      UE_ALLOWED_ORIGINS: ${UE_ALLOWED_ORIGINS:-http://127.0.0.1:4188}
+    ports: [127.0.0.1:4188:4188]
+    volumes: [ue-state:/state]
+    restart: unless-stopped
+    stop_grace_period: 20s
+  worker:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: [node, bin/worker.mjs]
+    volumes: [ue-state:/state]
+    restart: unless-stopped
+volumes:
+  ue-state:

@@ -18,6 +18,403 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## UE worker heartbeat — 5 November 2026
+
+- **New:** `src/heartbeat.mjs`, `Store.touch`, `worker.heartbeat` command, heartbeat loop in `bin/worker.mjs`, worker and worker-credential health components, `/health` worker fields, `workerStaleMinutes` threshold; the shared test helper's worker token gains `worker.heartbeat` and its server passes the tenant.
+- **New pair `ue-worker-heartbeat`** (3 tests), including the real worker process recording its heartbeat. Reran all UE pairs (29/29 with the new pair).
+- **Runs here:** current stage 112/112; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because only engine code changed. No browser check.
+- **Not run:** PostgreSQL upsert, external uptime monitoring.
+
+## UE credential expiry reminders — 5 November 2026
+
+- **New:** `installation.expiry` jobs scheduled on register and rotate; `Bridge.credentialCheck` opening routed credential alerts; rotation and revocation settle them; worker handler; console wording.
+- **New pair `ue-expiry-reminders`** (3 tests).
+- **Runs here:** current stage 109/109; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because only engine and console code changed. No browser check this time.
+- **Found:** the engine worker's own token expires within 90 days and needs operator renewal (recorded in the bridge record).
+
+## UE installation setup — 5 November 2026
+
+- **New:** `src/installations.mjs` (register, rotate, revoke, list, token binding for bridge events); `GET /v1/installations`; credential component in the health view; revoked installations retired from the application state; console Installations section; contract update; test tokens `alphaAdmin` and `betaAdmin` in the shared helper.
+- **New pair `ue-installations`** (2 tests). Reran all UE pairs (`ue-bridge`, `ue-alert-email`, `ue-alert-escalation`, `ue-health`, `ue-health-alerts`).
+- **Browser check** on a local engine: register, rotate with overlap, revoke.
+- **Runs here:** current stage 106/106; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because only engine and console code changed.
+- **Not run:** a real host using a registered token; expiry reminders.
+
+## UE health alerts — 5 November 2026
+
+- **New:** health incidents open routed alerts (email, webhook, escalation) and are marked healthy again; the `health.stale` worker job raises missing-report alerts; installation times judged against the report time; console wording; shared helper `tests/helpers/ue-health-report.mjs`.
+- **New pair `ue-health-alerts`** (3 tests). Reran: `ue-bridge`, `ue-alert-email`, `ue-alert-escalation`, `ue-health` (18/18).
+- **Browser check** on a local engine with synthetic reports.
+- **Runs here:** current stage 104/104; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because only engine and console code changed.
+- **Not run:** a real host, mail provider or webhook receiver; job pruning.
+
+## UE installation health — 5 November 2026
+
+- **New:** `installation.health_reported` (contract updated) sent by the Node and PHP kernels from the kit cron scripts; engine storage of the latest report per installation; `GET /v1/health` with five separate dimensions; `health` operator thresholds; console Health section; PHP helper `tests/helpers/php-ue-health.php`.
+- **New pair `ue-health`** (4 tests). Unknown-first view, healthy, stale, degraded, ignored older reports, overdue jobs, synthetic connection states, Node/PHP snapshot parity, a generated PHP client reporting from cron, payload refusals, business isolation, LOCAL mode and broken settings, failed sends, thresholds and kit wiring.
+- **Browser check** on a local engine with synthetic reports: five cards, one healthy and one degraded installation.
+- **Runs here:** current stage 101/101; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. Client kernel code changed, so the finished-stage regression suite was rerun: 521 of 524 passed, with 1 failure and 2 not counted as passes. The failure, `tests/scrapling-security-f06.test.mjs` (Python egress matrix, unrelated to UE), passed when rerun alone; it has failed intermittently before.
+- **Not run:** a real host's cron, PHP 8.1/Linux, health alerts, provider API and data-integrity checks.
+
+## UE alert escalation and webhook — 5 November 2026
+
+- **New:** operator `alertWebhooks` targets (private secret files, allowlisted https hosts), signed `alert.webhook` jobs, delayed `alert.escalate` checks with escalation email and `alert.escalated` webhook, route fields `webhook`, `escalateAfterMinutes` and `escalationEmail`, and console display and settings.
+- **New pair `ue-alert-escalation`** (3 tests). Granted targets only, signature verification, escalation once when unacknowledged, not-needed when acknowledged, retries to failure, skipped and refused webhooks, operator settings and network-policy refusals. Reran: `ue-alert-email`, `ue-bridge`, `universal-engine-component`.
+- **Browser check** on a local engine with synthetic alerts: escalation states and the recipients panel.
+- **Runs here:** current stage 97/97; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because no client code changed.
+- **Not run:** a real webhook receiver or mail provider, a remote engine host, multi-level escalation.
+
+## UE alerts screen and alert email — 5 November 2026
+
+- **New:**
+  - engine console Care alerts section, with list, acknowledge, resolve and recipients;
+  - `alert.configure`, `/v1/alert-route` and alert email jobs, sent by the worker over SMTP (nodemailer 10.2.1, pinned in `universal-engine/package.json`; run `npm --prefix universal-engine ci --ignore-scripts`);
+  - `alertMailer` operator configuration;
+  - shared test helper `tests/helpers/ue-test-server.mjs`.
+- **New pair `ue-alert-email`** (4 tests). Recipients, queuing, delivery to a loopback SMTP server, duplicates, retries to failure, skipped sends, refusals, transport settings, screen safety and kit exclusion. Reran: `ue-bridge`, `universal-engine-component` (engine 57/57, kit 184/184).
+- **Browser check** on a local engine with synthetic alerts: list, acknowledge with a note, resolve with a note. A missing catalog no longer stops alerts loading.
+- **Runs here:** current stage 94/94; `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass. The finished-stage regression suite was not rerun, because no client code changed.
+- **Not run:** a real mail provider, a remote engine host, escalation rules.
+
+## UE Bridge v0.1 — 5 November 2026
+
+- **New code:**
+  - kernel `ueSettings`, `growth_ue_outbox` and `ueEmit` (Node `kernel.ts`, PHP `Kernel.php`);
+  - delivery in `bridge.ts` and `Bridge.php`;
+  - care hooks in `Workflow.php` and `workflow.ts`;
+  - kit cron delivery in both runtimes;
+  - engine `src/bridge.mjs` with `/v1/alerts` and the `bridge.event`, `alert.acknowledge` and `alert.resolve` commands;
+  - [contract](../../contracts/ue-bridge-v1.json).
+- **New pair `ue-bridge`** (7 tests):
+  - the full Node demonstration against a live engine HTTP server;
+  - Node/PHP outbox parity;
+  - a generated PHP client delivering from its cron over real HTTP;
+  - contract and engine refusals;
+  - settings parity;
+  - delivery classification parity using scripted responses;
+  - rollback atomicity and kit contents.
+- **Runs here:** current stage 90/90. Regression of finished stages: 521 of 524 passed and 1 failed, `public egress Python socket/security matrix` (`tests/scrapling-security-f06.test.mjs`). It has failed intermittently before, and it passes when rerun alone. `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass.
+- **Not run:** a served Node kit, a remote engine host with TLS, email or webhook alert channels, browser checks.
+
+## Expansion batch 4: linked capabilities; all 22 built locally — 5 November 2026
+
+- **New packs:** `spend-control`, `order-operations`, `delivery-quality`, `process-insights`, `supplier-management`, `logistics`, `demand-planning` (60 packs, all with PHP twins).
+- **Existing packs gained read views:** `expenses`, `field-service`, `online-store`, each with its PHP twin.
+- **New pair `expansion-batch-4`** (11 tests):
+  - C09 against the kit;
+  - each full kit workflow with its exception actions, request by request alike on Node and PHP;
+  - links with the real partner stores in one database, plus the manual and fail-safe modes;
+  - refusals alike on both runtimes;
+  - a generated PHP client whose partner modules create the same views and whose cron runs the seven care checks.
+- **Runs here:** current stage 83/83. Regression of finished stages: 521 of 524 passed and 1 failed. The failure was `catalog-scope-honesty`: logistics was first mapped as a slice of `pickup-delivery`, which the restaurant kit already delivers, so it was remapped to `ecommerce`. After the fix, the full regression rerun has 0 failures out of 524 tests: 522 passed; the other 2 counted as neither passed nor failed. `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass.
+- **Not run:** a browser walk-through of batches 1 to 4, a served Node kit, PHP 8.1 or Linux, a real host.
+
+## Expansion batch 3: recruiting, surveys, goals, sustainability and trade watch — 5 November 2026
+
+- **New packs:** `recruiting`, `staff-feedback`, `goals-feedback`, `sustainability-records`, `trade-watch` (53 packs, all with PHP twins).
+- **Kernel additions:** starting facts and table-like fields in the record layer, and exact decimal-string arithmetic in PHP (now shared with FX).
+- **New pair `expansion-batch-3`** (8 tests):
+  - exact conversion beyond 64-bit products;
+  - the full kit workflow of each pack, request by request alike on Node and PHP;
+  - refusals alike on both runtimes, including numeric-looking milestone keys;
+  - generated kit contents;
+  - a generated PHP client whose `growth-schedule.php` runs all five care checks.
+- **Runs here:** current stage 72/72; `tsc --noEmit`; `verify:client-kits` and `verify:schema` pass.
+- **Not run:** a browser walk-through of these packs, a served Node kit, PHP 8.1 or Linux, a real host.
+
+## Expansion batch 2: security, compliance, contracts, disputes and continuity — 5 November 2026
+
+- **New packs:** `security-events`, `compliance-workspace`, `contract-lifecycle`, `dispute-casework`, `continuity` (48 packs, all with PHP twins).
+- **Record layer additions:** choice fields, lists that may be empty, and record checks that see the current time.
+- **New pair `expansion-batch-2`** (8 tests):
+  - the C15 port against the kit's `recovery()`;
+  - the full kit workflow of each pack, request by request alike on Node and PHP;
+  - refusals and guards alike on both runtimes;
+  - generated kit contents;
+  - a generated PHP client whose `growth-schedule.php` runs all five care checks.
+- **Parity fix:** in PHP, a list-length message read the UTF-8 dash after `$min` as part of the variable name, so it lost its range. The kernel now uses braces.
+- **Runs here:** current stage 64/64; `tsc --noEmit`; `verify:client-kits` and `verify:schema` pass.
+- **Not run:** a browser walk-through of these packs, a served Node kit, PHP 8.1 or Linux, a real host.
+
+## Expansion batch 1: tax, FX, risk and policy packs — 5 November 2026
+
+- **Kernel record-workflow layer** and four new packs: `tax-workspace`, `fx-exposure`, `risk-register`, `policy-register` (43 packs, all with PHP twins).
+- **New pair `expansion-batch-1`** (8 tests):
+  - the C05 port against the kit's `convertFx`;
+  - the full kit workflow of each pack, request by request alike on Node and PHP;
+  - the shared record rules, pack refusals and guards alike on both runtimes;
+  - generated Node and PHP kit contents;
+  - a generated PHP client whose `growth-schedule.php` runs all four care checks.
+- **Parity fix:** rows with equal times were ordered by random IDs, so Node and PHP could list evidence differently. Insertion order now breaks ties (cash-flow included).
+- **Runs here:** current stage 56/56; `tsc --noEmit`; `verify:client-kits` and `verify:schema` pass.
+- **Not run:** a browser walk-through of these four packs, a served Node kit, PHP 8.1 or Linux, a real host.
+
+## Kernel evidence workflows and the cash-flow pack — 5 November 2026
+
+- **Kernel service:** `kernel/node/workflow.ts` and `kernel/php/Workflow.php`.
+- **New pack `cash-flow`** (Node and PHP), 39 packs in total.
+- **New pair `cash-flow`** (6 tests):
+  - the C04 projection port against the expansion kit's own function on five vectors;
+  - a full scenario life, request by request alike on Node and PHP, with append-only history checked by SQL;
+  - refusals and guards alike on both runtimes;
+  - an operations backup, restore drill and restored copy;
+  - a generated PHP client served by `php -S`, whose `growth-schedule.php` runs the care check;
+  - generated Node and PHP kit contents.
+- **Reran and passing:** universal-engine-component boundaries, module-pack-framework, php-module-kit, pack-schedule, php-kernel-helpers, queue-packs-php (53 tests with cash-flow); `tsc --noEmit`.
+- **Browser check** in a generated PHP client, owner signed in. Creating a scenario and adding a flow work through the console forms. The projected end of 2500.00 EUR shows as below the 3000.00 EUR reserve. Running the care check opens the `cash_reserve` finding with its amounts. The independent steps need a second staff account; the parity tests cover them, not the browser check.
+- **Console fix (all packs):** a view with an empty required parameter now asks for it instead of sending the query (the cash-flow views showed "The scenario is invalid." on load).
+- **Not run:** a served Node kit, PHP 8.1 or Linux, a real host.
+
+## Universal Engine component imported and isolated — 5 November 2026
+
+- The review package `Growthfinal-Universal-Engine-Implementation-v0.1-review.zip` is in `universal-engine/` (operator-side infrastructure, its own `package.json`, excluded from the root typecheck). Install its pinned dependencies before its pair: `npm --prefix universal-engine ci --ignore-scripts`.
+- Package audit reproduced on Windows 10, Node 24.22.0: the kit had 6 and the engine 3 Windows-only failures (directory `fsync`, read-only `fsync` handle, `URL.pathname` as a file path, POSIX file-mode and `SIGTERM` assertions). Repaired; now engine 57/57 and kit 184/184 here. Component contract typecheck passes.
+- **New pair `universal-engine-component`** (3 tests): both suites inside the repository; Node and PHP client kits with every module selected contain no engine files, imports or dependencies; builders and generators never refer to it.
+- **Not run:** the engine against a real PostgreSQL or R2 store, Linux, or a hosted deployment. Capability status is in [the expansion record](EXPANSION-CAPABILITY-RECORD.md).
+
+## Stripe and PayPal in the admin panel; PayPal adapter — 5 November 2026
+
+- **Payment providers view (owner)** in the payments console:
+  - Rows for Stripe and PayPal: status, mode (Stripe test or live from the key prefix; PayPal sandbox or live), default provider, missing server settings by environment variable name, the webhook address, the last connection test and the last provider event.
+  - Secret values are never returned. Keys stay in the server environment: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`.
+- **Owner commands:**
+  - `save-setup`: default provider, PayPal mode, and https return addresses, revisioned.
+  - `test-provider`: a read-only call, either Stripe's balance or a PayPal access token. With keys missing it records which ones and makes no call.
+- **PayPal adapter (Orders v2):**
+  - `start-paypal` creates an order with a `PayPal-Request-Id`, so a retry returns the same order, and an exact decimal amount. It stores the approval link.
+  - `reconcile` dispatches by provider. For PayPal it replays an unknown create, captures an approved order once (`growth-capture-<id>`), or applies a completed capture, only on an exact amount and currency.
+  - Webhooks with `paypal-transmission-*` headers are verified by PayPal's `verify-webhook-signature` against `PAYPAL_WEBHOOK_ID` before anything is applied, and each event applies once. The handled events are capture completed or denied, order approved (captured then) and refunds.
+  - `take-asks` uses the default provider and the saved return addresses.
+  - Node and PHP twins.
+- **New pair `payment-providers`** (4 tests), request-by-request Node/PHP parity against scripted Stripe and PayPal responses: provider overview and owner-only access, settings validation, connection tests, a PayPal create, replay and capture flow, verified, refused, duplicate, mismatched and refunded webhooks, `take-asks` through PayPal, and missing keys making no calls.
+- Reran and passing: payment-requests (Node and PHP), store-checkout, pack-schedule, commerce-authorities, module-pack-framework, php-module-kit, php-kit-webhooks, audit-p0-fixes.
+- **Browser check (generated PHP client, owner signed in):** the providers table, saving PayPal as the default, and a PayPal connection test without keys reporting the missing names.
+- **Not run:** a real Stripe test account or PayPal sandbox account. That needs the owner's credentials in the server environment.
+
+## Neutral member page for PHP clients — 5 November 2026
+
+- **What PHP clients with `accounts` now get:**
+  - `public_html/mano.html`, built on the kit's customer API: registration, sign-in, sign-out and account deletion. It adds the newsletter switch with CRM, and the loyalty card and joining with loyalty.
+  - A generated `GET /api/auth/me` route to the overlay's `PublicApi::me`.
+  - The home page links "My account" again.
+- **Found in the browser:** on an accounts-only client the engine's `/api/me/erase` answers "Module not enabled", because it needs CRM or loyalty. Such clients now get the generated `POST /api/me/delete-account` (`GrowthMemberApi`). It requires `confirm: true` and, in one transaction, deletes the user's push subscriptions and linked accounts, clears the user link on orders, and deletes the `User` row. The signed session cookie then no longer resolves.
+- **Browser check (generated PHP client served by `php -S`):** register, session shown, sign out and in, refusal without confirmation, deletion, signed out.
+- **New pair `php-member-page`** (3 tests): the same flow over HTTP on a generated client, including the old session no longer resolving and the deleted account's sign-in being refused; deletion without a session refused; the page following the selected modules; no member page or routes without accounts; no template identity.
+- **`php-staff-signin` reopened and revised:** the member link now points at a page that exists.
+- **Limit:** the test kit helper builds from the growth1 archive, which has no customer-value engine, so the newsletter and loyalty parts were checked only in the generated source, not run.
+
+## Acceptance scenario A in a browser; PHP staff sign-in; resolver matrix — 4 November 2026
+
+- **Browser journey (built-in browser, generated PHP client served by `php -S` through the real kit router; modules admin, appointments and accounts):**
+  - The home page links to "Book an appointment" and to the staff page.
+  - `appointments.html` showed Europe/Vilnius slots. A test booking at 09:00 was confirmed, stored as 07:00Z (UTC+2).
+  - The 60-minute service plus its 15-minute buffer removed 09:00, 09:30 and 10:00.
+  - "Bookings on this device" listed the booking. Cancel worked; its `confirm()` was stubbed in the page for the automated click. The slots came back.
+  - After signing in (below), `appointments-admin.html` showed the calendar and configuration.
+- **Findings from that journey:**
+  1. Generated PHP clients do not ship the kit's exported `/admin`, `/mano` and `/virtuve` pages. The builder removes them, and they would carry the template business's name and phone (counted in the page HTML and 11 shared script chunks).
+  2. Nothing replaced the sign-in, so staff pages pointed to a missing `/admin`, and the home page linked "My account" to a missing `/mano`.
+  - Fixed: PHP clients now get a neutral `public_html/admin.html` on the kit's own session API (`/api/admin/login`, `/api/admin/session`, the forced first password change through `/api/admin/settings` or `/api/admin/staff`, logout). It links the selected modules' staff pages, and the home page no longer links a member page on PHP.
+  - Still open: no member page in generated PHP clients. A per-client rebuild or runtime branding of the exported pages is an owner decision.
+  - The rebuilt member page itself loads (checked by serving it). In generated clients it is not shipped for the identity reason above.
+- **New pairs:**
+  - `php-staff-signin` (3 tests): the sign-in page, an owner session with a random test password set through `cron.php owner-password`, a staff API with that session, a refused wrong password, no template identity, and no member link on PHP while Node keeps it.
+  - `resolver-matrix` (4 tests, delivery plan W1-c): on both runtimes, CRM-only, loyalty-only (with its accounts prerequisite), intake-only, appointments-only, none and all four resolve without blockers, and every selection builds a kit with exactly its sources. Visible blockers: `runtime-adapter-required` for `social-login` on PHP and `vertical-adapter-required` for `menu` on a general business. Unknown or duplicate modules are refused, and a blocked selection does not build.
+
+## Node intake and appointments on the module kernel — 4 November 2026
+
+- `SqliteIntake` and `SqliteAppointments` now extend the kernel's `ScopedStore`: they use its transactions and connection handling, and the overlap trigger is translated in `translate`.
+- `IntakeError` and `AppointmentError` extend `ModuleError`, with the same names and codes.
+- Their files, routes, tables, pages and HTTP answers are unchanged. The generated kit store imports `./growth-kernel`, and Node kits that select either slice ship the kernel.
+- New pair `standalone-on-kernel` (4 tests).
+- Reran and passing, with no test revision needed:
+  - every kept intake and appointments pair (11 pairs);
+  - `intake-php` and `appointments-php`, so parity still holds;
+  - `module-pack-framework`.
+
+## Scheduled pack commands and first-need partner setup — 4 November 2026
+
+- **Scheduled commands:**
+  - A pack may declare `scheduled` commands in `module.json`. The generator refuses owner or unknown commands, and accepts body fields only from named environment variables.
+  - Payment requests schedules `take-asks` every 15 minutes, with return addresses from `GROWTH_CHECKOUT_SUCCESS_URL` and `GROWTH_CHECKOUT_CANCEL_URL`.
+  - Kits with a scheduled pack get one cron entry point, run as the actor `scheduler` for enabled modules only: `node --import tsx scripts/growth-schedule.mts` on Node (through the kernel's `growth-kernel-schedule`) and `php ~/almachaab-app/growth-schedule.php` on PHP (command line only).
+- **First-need setup (audit P1-9, initialize deterministically):**
+  - When an enabled partner has not migrated yet, `ScopedStore.integration` sets it up before reading.
+  - Node kits register the selected packs' stores in a generated `src/lib/growth-integrations.ts`, which every pack route imports. PHP kits load and migrate the partner pack through `Route` and `Runtime`.
+  - Found by the new end-to-end test: on a fresh PHP client every payment-link order had been refused until someone opened payment requests.
+  - A failed setup still fails safely, as "not set up".
+- **New pair `pack-schedule`** (stage 4, 5 tests):
+  - the Node scheduler, including disabled, owner, unknown and failing jobs;
+  - first-need setup, including a failing setup;
+  - kit outputs;
+  - a generated PHP client where an order placed over HTTP is taken by `php growth-schedule.php` exactly once.
+- Reran and passing: the 13 related pairs (integrations, commerce, checkout, kits and the affected packs).
+- Results:
+  - Stage 4: **21 tests, 21 passed**.
+  - Regression: **524 tests, 521 passed, 1 failed, 2 historical skips**. The failure is `tests/scrapling-security-f06.test.mjs` (the public egress socket matrix), which failed under load and passed when rerun alone. This is the known timing flake.
+  - `tsc --noEmit`: PASS.
+
+## Online-store checkout through payment requests — 4 November 2026
+
+- **The flow:**
+  - An online-store order placed with the `payment-link` mode records a payment ask in the kernel-owned `growth_payment_asks` ledger (order number, total, currency). This happens only when payment requests is enabled.
+  - The payment requests command `take-asks` turns each ask into one payment request; its idempotent request key comes from the ask. When Stripe is configured and return addresses are given, it also starts a Checkout session.
+  - The customer's order view shows the payment state and checkout link through `growth_payment_status_v1`, which now includes `checkout_url`.
+  - A verified Stripe event marks the payment paid, and the store's `reconcile-payments` then marks the order paid on the exact match.
+  - Cancelling an order withdraws its ask. The next `take-asks` cancels an unpaid payment, or lists a paid one for a refund.
+- **New pair `store-checkout`** (stage 4, 4 tests), with scripted provider responses only:
+  - Node with both packs in one database: placing, the checkout link, a paid event and reconciliation.
+  - Node/PHP parity per pack: asking, withdrawing, a refused checkout, take-once, cancel and refund attention.
+- Reran, all passing:
+  - online-store-php, payment-requests (Node and PHP), commerce-authorities, store-till-node;
+  - module-pack-framework, php-module-kit, php-kit-webhooks.
+  - `tsc --noEmit`: PASS.
+- Limits:
+  - `take-asks` is a staff command meant to run on a schedule; the kits do not schedule it yet.
+  - No real Stripe account was used. Live use needs the client's Stripe keys and a webhook secret.
+
+## Intake and appointments on PHP; optional partners in the selection screen — 4 November 2026
+
+Stage 4, local Windows 10, Node 24.22.0, PHP 8.3.36.
+
+- **PHP twins of the standalone slices** are in `client-runtime-adapters/standalone/php/`: `Intake.php`, `Appointments.php` and the router classes `GrowthIntakeApi.php` and `GrowthAppointmentsApi.php`.
+  - They run on the PHP module kernel (`ScopedStore`, `V`, `Time`) with the same tables, overlap triggers, error codes, stored JSON, replay and erasure rules as `intake-node.ts` and `appointments-node.ts`. A client database therefore moves between runtimes unchanged.
+  - The builder installs them, the PHP kernel, the same two pages per slice and the same routes in PHP kits. The manifest records the PHP source digest. The backbone marks PHP intake and appointments `limited`.
+- **New pairs**, each run with `test:pair` and recorded with `test:complete`:
+  - `intake-php`: 5 tests.
+  - `appointments-php`: 5 tests.
+  - Both use `tests/helpers/standalone-parity.mjs`, which runs one request script through the generated Node routes and through the PHP twin (`php-standalone-harness.php`) and compares the normalized answers and stored rows.
+  - Covered: forms and publishing; submit replay, conflicts and erasure tombstones; inbox paging; owner rules; guards, content types, size bounds and smuggled fields; public rate caps; slots with buffers; DST gaps in Europe/Vilnius and America/New_York; staff reschedule; export.
+  - Each pair also serves a generated PHP client with `php -S` through the real kit router and sessions.
+- Kept stage-3 tests revised: `standalone-intake-node` behavior and `standalone-appointments-node` boundaries. They had asserted that a PHP build refuses these modules; they now check that the PHP kit ships the twin and no Node route. Both revisions are recorded in `tests/archive/stage-3.json`.
+- **Optional partners:** the dossier's solution library (`app/dossier/solution-library.tsx`, the live selection screen in the client plan) lists the resolver's `recommended` partners under "Works well with" as optional add buttons. None is added automatically, they are not counted as chosen, at most six are shown, and they are disabled when the scope is locked or full.
+  - Pair `solution-suggestions-ui` (2 tests) server-renders the component with the real catalog.
+  - The same buttons were added to `app/services/service-experience.tsx`, but that component is not mounted on any page in this tree.
+  - No browser session was run: `/client-plan/<token>` needs a real shared plan.
+- Results:
+  - Stage 4: **10 tests, 10 passed**.
+  - Regression: **524 tests, 522 passed, 0 failed, 2 historical skips**.
+  - `tsc --noEmit`: PASS. Both standalone source generators report current.
+- Not run: PHP 8.1, Linux, a real PHP host. Timestamps and wall-clock-dependent values (Retry-After, default calendar range) are compared for presence only, because the Node routes read the system clock.
+
+## Test stage 3 closed — 4 November 2026
+
+- `npm run test:close-stage` (run from PowerShell with `PHPRC` and `PYTHONUTF8=1` set as `scripts/local-verify-env.sh` sets them) ran stage 3 together with the kept regression tests: **524 tests, 522 passed, 0 failed, 2 historical skips**.
+- It recorded `tests/archive/stage-3.json` with **182 kept files** (path, hash, origin) and opened **stage 4** with an empty registry.
+- The first close attempt was refused, and nothing was archived:
+  - A kept `test-stages` check required fewer than 50 current-stage files, so it could never pass while a long stage was being closed. It now states the intent exactly: the everyday run is the current registry's pairs and no kept regression file. The revision is recorded in `tests/archive/stage-2.json`.
+  - `tests/scrapling-security-f06.test.mjs` failed once under load and passed on its own (the known timing flake).
+- After the close:
+  - `node tests/run-all-tests.cjs` reports that stage 4 has no tests yet.
+  - `--regression`: **524 tests, 522 passed, 0 failed, 2 historical skips**.
+- New work registers its pairs in stage 4. Not run: Linux, PHP 8.1.
+
+## Stage fully green on Windows; PHP member pages rebuilt — 4 November 2026
+
+Local Windows 10, Node 24.22.0, PHP 8.3.36, Python 3.12.10, with `source scripts/local-verify-env.sh`.
+
+- **Current stage: 361 tests, 361 passed, 0 failed.** The 7 earlier failures were fixed as follows:
+  - Portable paths: `fileURLToPath` instead of `URL.pathname`.
+  - CRLF-safe parsing of Python output.
+  - The intake test helper closes its SQLite handles on Windows paths before cleanup.
+  - The PHP backup's owner-only `0600` check now runs on POSIX hosts only (`tests/client-runtime/php-operations.php`). Windows has no POSIX modes.
+  - The PHP member-page export was rebuilt.
+- **PHP member pages rebuilt** with `node scripts/build-php-member-pages.mjs`:
+  - The tracked Node kit was extracted to a scratch folder and installed with `npm ci`.
+  - The Rust-free Prisma client was prepared with `scripts/prepare-real-prisma.mjs`, which now starts `npm.cmd` through a shell on Windows.
+  - On Windows the build script patches only its scratch copy of the kit's `build-static.mjs` to use a directory junction instead of a symlink. It fails closed if that line changes.
+  - The new `sourceSha256` is `66687648…`, the current Node and engine digest.
+  - `python3 scripts/upgrade-client-kits.py` rebuilt the three adapter 4 archives. The Node kit now also carries the 3 November engine changes. `npm run verify:client-kits`: PASS. The engagement source overlay was regenerated.
+- Reopened with recorded revisions and completed again:
+  - `engagement-source-overlay`, `php-member-pages`: Windows paths and CRLF.
+  - `quotes-node`: its forged-key case equalled the real link about 1 run in 64.
+  - Kept regression files were revised in the stage ledgers (`tests/archive/stage-1.json`, `stage-2.json`): `engagement-ledger` behavior and boundaries, and `test-stages` behavior.
+- **Regression: 163 tests, 160 passed, 1 failed, 2 historical skips.** The failure is `test-stages`: it expects the current stage to hold fewer than 50 files, and stage 3 now has 182. This was the signal to close the stage; the owner approved, and stage 3 was closed the same day (see above).
+- `npm run typecheck`: PASS. `generate-client-module-packs.mjs --check`: current.
+- Not run: Linux, PHP 8.1, a browser check of the rebuilt member pages, a real host. Nothing was pushed, deployed, sent or charged.
+
+## Audit fixes P1-7 to P1-11 — 4 November 2026
+
+Same machine and runtimes as below. Each pair was run with `npm run test:pair` and recorded with `test:complete`.
+
+- `catalog-scope-honesty` (P1-7/8), 4 tests:
+  - Solutions now separate `requires` (technical and safety prerequisites, added automatically) from `recommends` (optional partners, listed as `recommended` and never added).
+  - Every area resolves alone on Node and PHP, and an empty selection resolves to nothing.
+  - Packs declare `partialSolutions` in `module.json`. Those solutions keep their own delivery type and read "Partial source slice (…)". The affected areas are backups, monitoring and hosting (operations), both AI assistants (draft-review), the voice receptionist (scripted IVR), web chat (approved answers only), data sync (one-off import) and ecommerce (no gateway or shared stock).
+- `optional-integrations-selection` (P1-9), 4 tests:
+  - Check-in and classes read memberships, and accounting reads invoicing, only when the client enabled that module. Node kits register `clientModuleEnabled` with the kernel; PHP kits use `Alma\GrowthModules::enabled`.
+  - A leftover view from a disabled module is ignored.
+  - An enabled partner whose view does not exist yet is refused as not set up, instead of being read as absent.
+- `commerce-authorities` (P1-11), 4 tests, Node with all three packs in one database plus Node/PHP parity per pack:
+  - The online store can make inventory its stock authority (`stockAuthority: 'inventory'`). Orders then hold stock in the kernel-owned `growth_stock_holds` ledger, and inventory counts unapplied holds as unavailable to counter sales, counts and reservations.
+  - Cancelling an order releases its hold.
+  - Inventory's `apply-holds` records each completed order as one sale movement, and a replayed request records nothing twice. Unknown SKUs or missing stock are reported and left pending.
+  - `reconcile-payments` applies a paid payment request (from the `growth_payment_status_v1` view) only on an exact single match of reference, amount and currency. Several payments, a mismatch or a refund are listed for staff and never applied.
+- P1-10: the operations pack's title, story and console text now say it covers the module database only, not a whole-client restore.
+- Reopened with recorded revisions and completed again:
+  - `module-pack-framework`: a partial slice is no longer client-kit.
+  - `optional-integrations-selection`: an enabled partner that is not set up fails safely.
+- Reran, all passing:
+  - online-store-php; inventory and payment-requests (Node and PHP);
+  - check-in-php; classes, accounting (Node and PHP); memberships-checkin-node; store-till-node;
+  - operations (Node and PHP); php-module-kit; audit-p0-fixes.
+- `npm run typecheck`: PASS.
+- Current stage: **361 tests, 354 passed, 7 failed**, the same known environment failures.
+- Still open:
+  - A whole-client restore on a clean host (kit database, uploads, secrets, offsite encryption, RPO/RTO).
+  - A checkout gateway linked to the online store.
+  - Showing `recommended` partners in the selection UI.
+  - Check-in records eligibility only. It does not use up visits; deducting visits stays a staff action in memberships.
+
+## Audit fixes (P0-1..5, P1-6, P1-12, P2-13) — 4 November 2026
+
+Same machine and runtimes as the section below. The fixes respond to the external audit of `51de890`.
+
+- New pair `audit-p0-fixes`: 6 behavior and 4 boundary tests, passed and recorded. They check both runtimes request by request:
+  - complete messaging export beyond 200/500 rows, with no other business included;
+  - caller erasure beyond 500 callbacks;
+  - public members-only class bookings refused, and staff bookings accepted;
+  - 5xx answers and interrupted sends become `uncertain` and are never retried, while 429 is retried;
+  - a replayed enqueue does not send again;
+  - SMS segment counts for GSM extension characters and emoji;
+  - the exact safe-integer money limit.
+  - The Node bounded reader stops an endless body without `Content-Length` just past 256 KiB.
+- Reopened with recorded revisions and completed again:
+  - `messaging-php`: 5xx answers are now uncertain.
+  - `classes-node` and `classes-php`: members-only classes are booked by staff.
+- Reran the affected pairs, all passing:
+  - messaging, payment-requests, call-handling and automations (Node and PHP);
+  - `module-pack-framework`, `php-kit-webhooks` and `php-module-kit`.
+- `node scripts/generate-client-module-packs.mjs --check`: current, 38 packs, 38 with PHP twins.
+- `npm run typecheck`: **PASS (0 errors)**. The target is ES2020 for the BigInt literals. The kit `@/lib/auth` and `@/lib/growth-modules` aliases resolve to the type-only `client-runtime-adapters/standalone/kit-host-contract.ts`, and the intake and appointments aliases resolve to their standalone sources. The three typing errors are fixed.
+- Current stage: **349 tests, 342 passed, 7 failed**. These are the same known Windows-path, POSIX file-mode and stale PHP member-page export failures.
+- Known limitation: members-only classes cannot be booked publicly until member sign-in exists.
+- Still open from the audit: P1-7/8, P1-9, P1-10, P1-11 and P2-14/15 (see the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md)).
+- Nothing was pushed, deployed, sent or charged.
+
+## PHP module kernel and PHP twins of all 38 packs — 4 November 2026
+
+Local Windows 10, Node 24.22.0, PHP 8.3.36 (repository-local ini via `source scripts/local-verify-env.sh`), Python 3.12.10.
+
+- `node scripts/generate-client-module-packs.mjs --check`: **current, 38 packs, 38 with PHP twins**.
+- New pairs, each run with `npm run test:pair` and recorded with `test:complete`:
+  - Kernel and harness: `php-kernel-helpers`, `human-handoff-php`, `queue-packs-php` (14 queue packs, 28 tests).
+  - One `<id>-php` pair for each of the other 23 packs.
+  - Real-kit pairs: `php-module-kit` (a generated PHP client from the pinned Getspace kit served by `php -S` through the real kit router, with real owner sessions) and `php-kit-webhooks` (signed Stripe callbacks, the Meta handshake with dotted query keys, forged, stale and oversized callbacks).
+  - Parity is request by request: identical normalized answers, stored rows (byte-identical snapshot, plan, order, import and rule JSON) and outbound provider requests (Stripe, Twilio, Meta, automation webhooks) against scripted responses.
+- Reopened with recorded revisions: `module-pack-framework` and `php-module-kit`. Their PHP-refusal checks now mark one pack as not PHP-ready, because every pack has a twin.
+- Fixed while porting: the PHP timestamp parser had accepted `""` and free text such as `tomorrow` (it is now strict ISO 8601 or RFC 2822, as Node accepts). PHP `trim` was ASCII-only (it is now JavaScript trim). Integral float JSON numbers were printed as `8.0`. The PHP webhook route now keeps dotted query keys that `$_GET` would rewrite.
+- Known PHP differences, accepted and documented:
+  - An empty JSON array where an object is expected is accepted as an empty object.
+  - Without the `intl` extension, NFKC folding is skipped in web-chat matching and e-sign name comparison.
+  - A date-time without an offset is read as UTC; Node reads it as server-local time.
+- Current stage: **339 tests, 332 passed, 7 failed**. The failures are the same known Windows-path, POSIX file-mode and stale PHP member-page export items listed below. None is in the module kernel or packs.
+- At the time of this run, `tsc --noEmit` was red (fixed later the same day, see the audit section above):
+  - BigInt literals in `kernel/node/kernel.ts` with the ES2017 target.
+  - Unresolved kit `@/lib` aliases in the standalone route adapters.
+  - Three typing errors: `classes/store.ts`, `memberships/store.ts` (unknown to boolean) and `automations/store.ts` (`trigger` used before assignment).
+- Not run: PHP 8.1, Linux, a full generated-app build, a real host, real provider accounts. Nothing was pushed, deployed, sent or charged.
+
 ## Complete Windows checkout, native PHP privacy and standalone appointments — 3 November 2026
 
 Local Windows 10 run at `main` `f8ed4ee` plus this change; Node 24.22.0, PHP 8.3.36 (WinGet), Python 3.12.10. `source scripts/local-verify-env.sh` (with `PYTHON_DIR` when `python3` is not on PATH) writes an ignored `.sites-runtime/php/php.ini` that loads PDO SQLite and the kit extensions and sets `PYTHONUTF8=1`. The clone needs `git config core.autocrlf false`; CRLF conversion otherwise breaks 1,621 recorded hashes.

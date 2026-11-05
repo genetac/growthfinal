@@ -35,6 +35,17 @@ export async function readModuleJson(req:Request,maxBytes=32_768):Promise<Record
  if(!value||typeof value!=='object'||Array.isArray(value))throw new ModuleError('invalid_body','The request body is invalid.');
  return value as Record<string,unknown>;
 }
+/** Raw provider callback body for signature checks, read with a streaming bound: a declared or actual size above maxBytes
+ * returns null before the whole body is buffered. Invalid UTF-8 is replaced, so a forged body simply fails its signature. */
+export async function readRawBody(req:Request,maxBytes:number):Promise<string|null>{
+ const length=req.headers.get('content-length');if(length&&(!/^\d+$/.test(length)||Number(length)>maxBytes))return null;
+ if(!req.body)return '';
+ const reader=req.body.getReader(),chunks:Uint8Array[]=[];let size=0;
+ try{for(;;){const item=await reader.read();if(item.done)break;size+=item.value.byteLength;if(size>maxBytes){await reader.cancel();return null;}chunks.push(item.value);}}
+ finally{reader.releaseLock();}
+ const bytes=new Uint8Array(size);let offset=0;for(const part of chunks){bytes.set(part,offset);offset+=part.byteLength;}
+ return new TextDecoder('utf-8').decode(bytes);
+}
 export function sameModuleOrigin(req:Request):boolean{try{const origin=req.headers.get('origin');return !!origin&&origin===new URL(req.url).origin;}catch{return false;}}
 
 /** Staff/owner API: GET ?query=name (or ?query=ui), POST {action,...}. */

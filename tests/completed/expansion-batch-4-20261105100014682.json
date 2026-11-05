@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "expansion-batch-4",
+  "status": "completed",
+  "completedAt": "2026-11-05T10:00:14.682Z",
+  "sourceBaseCommit": "5e3b5cf5a4884a334f6f1fa5663f16c3612d309c",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/expansion-batch-4/behavior.test.mjs tests/pairs/expansion-batch-4/boundaries.test.mjs",
+  "result": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "14c249735aa344a5307a37a70989e0efb3bced2aa7ce35f53ab85b9ca6f0e70b",
+  "testFiles": [
+    {
+      "path": "tests/pairs/expansion-batch-4/behavior.test.mjs",
+      "sha256": "b31def755f1270ead4e53f398f1cd3aedb188568ed3383cb029bcadf06e995be"
+    },
+    {
+      "path": "tests/pairs/expansion-batch-4/boundaries.test.mjs",
+      "sha256": "cf1683165564745e2dee73262afbcc8b48bbbb950cd80630aac88a5e3c1ee66b"
+    }
+  ]
+}

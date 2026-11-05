@@ -1,0 +1,44 @@
+{
+  "id": "goals-feedback",
+  "version": "1.0.0",
+  "title": "Goals",
+  "solutions": [
+    "staff-onboarding"
+  ],
+  "partialSolutions": {
+    "staff-onboarding": "Goals with milestones, ordered progress, approved target changes and independent approval. It is not a performance-review system."
+  },
+  "permission": "users",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's goals-feedback workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "chart",
+    "headline": "Goals with numbers, not guesses.",
+    "plain": "Track goals by measurable milestones and keep every change to a target.",
+    "benefit": "Progress is dated and checked, and nobody quietly moves the target.",
+    "example": "A front-desk goal of 40 new reviews is tracked monthly and approved when reached",
+    "steps": [
+      "Set the goal and its milestones",
+      "Record progress as it happens",
+      "Request a review; someone else approves it"
+    ],
+    "question": "Which goals should the team track this quarter?"
+  },
+  "adminLabel": "Goals",
+  "acceptance": "Goals: create a goal at /growth-console.html?module=goals-feedback with milestones, start it, record progress with measurements, have another person approve a target change, then request a review and have another person approve it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "staff-record"
+  ],
+  "optional": [
+    "staff-feedback",
+    "reputation"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Review dates and evidence validity for every goal."
+    }
+  ]
+}

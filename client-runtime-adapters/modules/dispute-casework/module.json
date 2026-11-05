@@ -1,0 +1,44 @@
+{
+  "id": "dispute-casework",
+  "version": "1.0.0",
+  "title": "Payment disputes",
+  "solutions": [
+    "payment-security"
+  ],
+  "partialSolutions": {
+    "payment-security": "Dispute and chargeback casework with deadlines, independent review, submission and decision records. It does not talk to payment providers."
+  },
+  "permission": "orders",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's dispute-casework workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "evidence",
+    "headline": "Answer every chargeback before the deadline.",
+    "plain": "Prepare and track payment disputes with their deadlines and outcomes.",
+    "benefit": "Deadlines are visible 48 hours ahead, and every outcome is recorded with what was recovered.",
+    "example": "A card chargeback for a cancelled booking is answered with the booking terms and recovered in full",
+    "steps": [
+      "Add the dispute and its deadline",
+      "Compile the case; someone else reviews it",
+      "Record the submission and the decision"
+    ],
+    "question": "How does the business handle chargebacks and payment disputes today?"
+  },
+  "adminLabel": "Payment disputes",
+  "acceptance": "Payment disputes: create a dispute at /growth-console.html?module=dispute-casework, compile it with verified document and checklist evidence, have another person review it, record the submission with a receipt before the deadline and record the decision. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "financial-record"
+  ],
+  "optional": [
+    "payment-requests",
+    "online-store"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Response deadlines and evidence validity for every open dispute."
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { assertAll, engineVectorsCurrent, schemaModuleCurrent } from '../../helpers/engine.mjs';
 
 const root = new URL('../../../', import.meta.url);
@@ -28,7 +29,7 @@ test('the Node kit routes every loyalty write through the engine and exposes the
 });
 
 test('the builder copies the locked engine into the kit with its import extensions removed', () => {
-  const r = spawnSync('python3', [new URL('scripts/upgrade-client-kits.py', root).pathname, '--emit-engine', '/tmp/engagement-emit-' + process.pid], { encoding: 'utf8' });
+  const r = spawnSync('python3', [fileURLToPath(new URL('scripts/upgrade-client-kits.py', root)), '--emit-engine', '/tmp/engagement-emit-' + process.pid], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   const info = JSON.parse(r.stdout);
   assert.equal(info.package, 'growth-engagement');

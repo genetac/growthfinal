@@ -1,0 +1,15 @@
+{
+  "id": "automations",
+  "version": "1.0.0",
+  "title": "Workflow automations",
+  "solutions": ["workflow-automation"],
+  "permission": "settings",
+  "webhook": true,
+  "node": "Generated Node source provides typed rules with a schedule trigger (local time, once per day) or a signed inbound webhook (HMAC-SHA256 over the raw body, secret shown once), payload conditions, staff-task actions and signed outbound webhooks to owner-approved https hosts with an idempotency key and hop header. Rules start disabled and are disabled again when edited; each event runs once, chains stop after three hops, rules have hourly caps, server errors get three attempts and timeouts become uncertain for staff to resolve. Actions inside other modules, a visual builder and the host scheduler call are not included. Actual build and host acceptance remain open.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/automations-php. Outbound deliveries use the PHP cURL transport with the same signed, idempotent requests; /api/automations/webhook verifies X-Growth-Signature on the raw body. Actual PHP host acceptance remains open.",
+  "story": {"group": "operations", "icon": "integrations", "headline": "Let routine steps happen on their own.", "plain": "Turn an event or a time of day into a task or a message to another system.", "benefit": "Automations cannot loop, flood or silently fail, and nothing runs until you switch it on.", "example": "Each Monday at 08:00 a task to check stock is created", "steps": ["The owner writes and enables a rule", "Events or the schedule trigger it", "Runs and deliveries are logged"], "question": "Which routine steps take the team time every week?"},
+  "adminLabel": "Automations",
+  "acceptance": "Automations: approve a webhook host, create and enable a test rule at /growth-console.html?module=automations, trigger it once and check the run and delivery logs. Have the host call run-due and dispatch on a schedule.",
+  "dataClasses": ["business-operational"],
+  "optional": ["human-handoff"]
+}

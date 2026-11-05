@@ -17,6 +17,8 @@ export const expensesConfig:QueueConfig={kind:'expense',initial:'submitted',stat
  ]};
 export class ExpensesStore extends QueueStore {
  constructor(db:DatabaseSync,tenant:string){super(db,tenant,expensesConfig);}
+ /** Versioned read view for budgets (spend-control): claims with state, amount and currency. Expenses stay the authority. */
+ migrate(){super.migrate();this.db.exec(`DROP VIEW IF EXISTS growth_expense_claims_v1; CREATE VIEW growth_expense_claims_v1 AS SELECT tenant_id, id claim_id, state, json_extract(data_json,'$.amountMinor') amount_minor, json_extract(data_json,'$.currency') currency, json_extract(data_json,'$.spentOn') spent_on FROM work_items WHERE kind='expense' AND erased=0;`);}
  protected beforeSave(data:Record<string,unknown>,existing:Row|null,_input:QueueItemInput){
   data.currency=currency(data.currency);
   const same=this.list({limit:500}).filter(i=>i.id!==existing?.id&&i.state!=='rejected'&&i.data.vendor===data.vendor&&i.data.amountMinor===data.amountMinor&&i.data.spentOn===data.spentOn&&i.data.currency===data.currency);

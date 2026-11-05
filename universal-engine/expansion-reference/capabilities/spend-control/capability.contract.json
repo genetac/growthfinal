@@ -1,0 +1,42 @@
+{
+  "id": "spend-control",
+  "planEngine": "E07",
+  "planCard": "docs/engines/E07.md",
+  "classification": "candidate-independent-business-capability",
+  "readiness": "manual-workflow-candidate",
+  "supportedProductionRuntimes": [],
+  "plannedModes": [
+    "manual",
+    "import",
+    "connected"
+  ],
+  "modeStatus": "bounded manual workflow and CSV create-only import candidates; connected mode unimplemented",
+  "technicalFoundations": [
+    "scoped-authentication",
+    "private-storage",
+    "data-ownership",
+    "audit-and-rights",
+    "recovery"
+  ],
+  "optionalBusinessPartners": [
+    "expenses",
+    "accounting",
+    "supplier-management"
+  ],
+  "externalEffectsEnabled": false,
+  "requiresClientAcceptance": true,
+  "minimumReview": [
+    "scope",
+    "input-output-contract",
+    "persistence",
+    "authorization",
+    "privacy",
+    "recovery",
+    "ui",
+    "behavior-and-failure",
+    "actual-host",
+    "provider-if-selected"
+  ],
+  "prototypeSubset": "Node manual record and evidence workflow candidate; C06 preview",
+  "fullBusinessCapabilityImplemented": false
+}

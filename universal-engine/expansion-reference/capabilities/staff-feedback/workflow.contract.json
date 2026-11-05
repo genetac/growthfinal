@@ -1,0 +1,80 @@
+{
+  "id": "staff-feedback",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "open",
+    "collected",
+    "reviewed"
+  ],
+  "configFields": [
+    "questionRefs"
+  ],
+  "actions": [
+    {
+      "action": "open",
+      "from": [
+        "draft"
+      ],
+      "to": "open",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "document"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-aggregate",
+      "from": [
+        "open"
+      ],
+      "to": "collected",
+      "inputFields": [
+        "participants",
+        "totals"
+      ],
+      "requiredEvidenceKinds": [
+        "measurement"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "review",
+      "from": [
+        "collected"
+      ],
+      "to": "reviewed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "close",
+      "from": [
+        "reviewed"
+      ],
+      "to": "closed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

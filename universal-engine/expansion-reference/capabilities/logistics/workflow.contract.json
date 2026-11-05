@@ -1,0 +1,110 @@
+{
+  "id": "logistics",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft"
+  ],
+  "configFields": [
+    "promisedAt",
+    "expectedUnits"
+  ],
+  "actions": [
+    {
+      "action": "book",
+      "from": [
+        "draft"
+      ],
+      "to": "booked",
+      "inputFields": [
+        "carrierReference"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "dispatch",
+      "from": [
+        "booked"
+      ],
+      "to": "in_transit",
+      "inputFields": [
+        "dispatchedAt"
+      ],
+      "requiredEvidenceKinds": [
+        "execution"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "exception",
+      "from": [
+        "in_transit"
+      ],
+      "to": "exception",
+      "inputFields": [
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "execution"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "resume",
+      "from": [
+        "exception"
+      ],
+      "to": "in_transit",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "execution"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "deliver",
+      "from": [
+        "in_transit"
+      ],
+      "to": "delivered",
+      "inputFields": [
+        "deliveredAt",
+        "deliveredUnits"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "close",
+      "from": [
+        "delivered"
+      ],
+      "to": "closed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

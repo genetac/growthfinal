@@ -1,0 +1,107 @@
+{
+  "id": "delivery-quality",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "assigned",
+    "in_progress",
+    "awaiting_review"
+  ],
+  "configFields": [
+    "checkpoints"
+  ],
+  "actions": [
+    {
+      "action": "assign",
+      "from": [
+        "draft"
+      ],
+      "to": "assigned",
+      "inputFields": [
+        "assigneeId"
+      ],
+      "requiredEvidenceKinds": [],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "start",
+      "from": [
+        "assigned"
+      ],
+      "to": "in_progress",
+      "inputFields": [],
+      "requiredEvidenceKinds": [],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "verify-checkpoint",
+      "from": [
+        "in_progress"
+      ],
+      "to": "in_progress",
+      "inputFields": [
+        "checkpointId"
+      ],
+      "requiredEvidenceKinds": [
+        "execution"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "finish",
+      "from": [
+        "in_progress"
+      ],
+      "to": "awaiting_review",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "accept",
+      "from": [
+        "awaiting_review"
+      ],
+      "to": "complete",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "reopen",
+      "from": [
+        "complete"
+      ],
+      "to": "in_progress",
+      "inputFields": [
+        "reworkId",
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "approval",
+        "execution"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": true
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

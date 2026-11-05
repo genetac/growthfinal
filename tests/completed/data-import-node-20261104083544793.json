@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "data-import-node",
+  "status": "completed",
+  "completedAt": "2026-11-04T08:35:44.793Z",
+  "sourceBaseCommit": "52164ea11dd112be3d3d150615dc015fe4d44ef2",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/data-import-node/behavior.test.mjs tests/pairs/data-import-node/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "5f8b4f3e18f2ad351295741bb1107b82e8365c386d895bc984966c7de91e1197",
+  "testFiles": [
+    {
+      "path": "tests/pairs/data-import-node/behavior.test.mjs",
+      "sha256": "cf5ae4c7f33e33db5bc32be9b3db9ad8cb6fb866208ff1bf2362443ff188aa99"
+    },
+    {
+      "path": "tests/pairs/data-import-node/boundaries.test.mjs",
+      "sha256": "8b132a97317fb6336a14b53795390e1c3c48ef5ff049237701dac1da9f446af5"
+    }
+  ]
+}

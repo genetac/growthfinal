@@ -1,0 +1,172 @@
+{
+  "contract": "growthfinal-ue-bridge",
+  "version": 1,
+  "status": "v0.1 local verification; provisional",
+  "transport": {
+    "endpoint": "POST {UE_URL}/v1/command",
+    "authentication": "Authorization: Bearer <installation token>. The token's grant fixes the tenant and the businesses it may act for; the request body never chooses the tenant.",
+    "body": {
+      "business": "businessId",
+      "operation": "bridge.event",
+      "key": "eventId",
+      "input": "<envelope>"
+    },
+    "idempotency": "The event ID is the command key. Replaying the same event returns the first result; the same key with a different envelope is refused with 409 idempotency_conflict.",
+    "maxBytes": 300000
+  },
+  "modes": {
+    "LOCAL": "Default. The client's SQLite database is authoritative and nothing is queued or sent.",
+    "CONNECTED": "The client's SQLite database stays authoritative. Selected events are written to growth_ue_outbox in the same transaction as the change and delivered later; UE outages never block local writes.",
+    "UE_MANAGED": "Not available in v0.1. Requires an accepted migration; configuring it is refused."
+  },
+  "environment": {
+    "GROWTH_UE_MODE": "LOCAL | CONNECTED",
+    "GROWTH_UE_URL": "https URL of the UE API (http only for loopback test hosts)",
+    "GROWTH_UE_TOKEN": "installation token issued by UE (server environment only)",
+    "GROWTH_UE_BUSINESS": "business ID registered in UE for this installation",
+    "GROWTH_UE_INSTALLATION": "stable installation ID"
+  },
+  "envelope": {
+    "required": [
+      "eventId",
+      "eventType",
+      "schemaVersion",
+      "businessId",
+      "installationId",
+      "source",
+      "entity",
+      "occurredAt",
+      "correlationId",
+      "classification",
+      "payload"
+    ],
+    "fields": {
+      "eventId": "UUID v4, stable across retries",
+      "eventType": "one of events below",
+      "schemaVersion": "integer, the event's schemaVersion",
+      "businessId": "must equal the command's business",
+      "installationId": "UE identifier",
+      "source": {
+        "application": "growthfinal",
+        "moduleId": "module pack ID",
+        "runtime": "node | php"
+      },
+      "entity": {
+        "type": "string",
+        "id": "string"
+      },
+      "occurredAt": "ISO-8601 UTC",
+      "correlationId": "string",
+      "classification": "internal",
+      "payload": "event-specific, identifiers and minimal metadata only"
+    }
+  },
+  "events": {
+    "care.finding.opened": {
+      "schemaVersion": 1,
+      "entity": "care-finding",
+      "payload": [
+        "recordId",
+        "rule",
+        "reason",
+        "openedAt"
+      ]
+    },
+    "care.finding.closed": {
+      "schemaVersion": 1,
+      "entity": "care-finding",
+      "payload": [
+        "recordId",
+        "rule",
+        "reason",
+        "openedAt",
+        "closedAt"
+      ]
+    },
+    "installation.health_reported": {
+      "schemaVersion": 1,
+      "entity": "installation",
+      "payload": [
+        "reportedAt",
+        "scheduled",
+        "outbox",
+        "oldestPendingAt",
+        "deliveryFailed",
+        "care"
+      ]
+    }
+  },
+  "outbox": {
+    "table": "growth_ue_outbox",
+    "states": [
+      "pending",
+      "leased",
+      "acknowledged",
+      "retry",
+      "dead"
+    ],
+    "rules": [
+      "2xx: acknowledged.",
+      "Network failure, timeout or 5xx: retry with backoff 1, 2, 4 … minutes, at most 6 hours; the event ID makes a retry safe even when the first attempt reached UE.",
+      "401 or 403: retry with backoff and record credential_rejected; repair the credential.",
+      "Other 4xx: dead (permanent); an operator may requeue.",
+      "After 20 attempts: dead."
+    ]
+  },
+  "ue": {
+    "operations": {
+      "bridge.event": "Installation token. Records the installation; creates or updates one alert per care finding; stores the latest health report.",
+      "alert.acknowledge": "Staff token for the business. Delivery is not acknowledgement.",
+      "alert.resolve": "Staff token for the business, after acknowledgement. Acknowledgement is not resolution.",
+      "installation.register": "Staff token with installation.register for the business. Registers an installation ID and returns its token once (bridge.event for that business only, at most 90 days) with the environment settings to install.",
+      "installation.rotate": "Issues a new token; the previous one keeps working for graceHours (0 to 72, default 24; 0 ends it at once). A token left over from an earlier rotation ends immediately.",
+      "installation.revoke": "Ends every token of the installation and marks it revoked; a reason is required. A revoked installation is not reactivated."
+    },
+    "read": "GET /v1/alerts?business=… with a token holding data.read for that business",
+    "alertStates": [
+      "open",
+      "acknowledged",
+      "resolved"
+    ],
+    "delivery": "v0.1 delivers to the UE dashboard list for the business owners; email and webhook channels are later work."
+  },
+  "health": {
+    "event": "installation.health_reported, sent directly after each cron delivery run (not queued: only the latest snapshot matters). source.moduleId is \"kernel\"; entity is {type:\"installation\", id: installationId}.",
+    "payload": {
+      "reportedAt": "ISO-8601 UTC",
+      "scheduled": {
+        "jobs": "int",
+        "failed": "int",
+        "skipped": "int"
+      },
+      "outbox": {
+        "pending": "int",
+        "leased": "int",
+        "retry": "int",
+        "dead": "int"
+      },
+      "oldestPendingAt": "ISO-8601 UTC or null",
+      "deliveryFailed": "boolean",
+      "care": {
+        "lastCheckAt": "ISO-8601 UTC or null",
+        "modules": "int",
+        "openFindings": "int"
+      }
+    },
+    "rules": [
+      "Counts and times only: no records, amounts, names or error text.",
+      "An older report than the stored one is ignored.",
+      "GET /v1/health?business=… (data.read) returns five separate dimensions: UE service, provider API, resources, application, data integrity; there is no single overall state.",
+      "States: HEALTHY, DEGRADED, UNAVAILABLE, UNKNOWN, NOT_CONFIGURED, NOT_AUTHORIZED, MAINTENANCE, STALE. UNKNOWN, STALE and NOT_CONFIGURED are never shown as HEALTHY."
+    ]
+  },
+  "installations": {
+    "read": "GET /v1/installations?business=… (data.read): registrations with shortened token IDs and expiry; never a token secret.",
+    "rules": [
+      "A token registered to one installation cannot send events for another installation.",
+      "A registered installation accepts only its own tokens; a revoked one accepts none.",
+      "Tokens issued before registration existed (auth.issue) still work for installation IDs that are not registered; the health view marks those installations as not registered.",
+      "Each registered installation's credential appears in the health view: under 14 days to expiry is DEGRADED; expired or revoked is UNAVAILABLE."
+    ]
+  }
+}

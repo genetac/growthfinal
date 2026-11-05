@@ -1,0 +1,33 @@
+{
+  "id": "tax-workspace",
+  "record": "TaxObligation",
+  "fields": {
+    "obligationId": "id",
+    "jurisdiction": "short-text",
+    "periodStart": "date",
+    "periodEnd": "date",
+    "reviewerId": "id"
+  },
+  "events": [
+    "tax-obligation.due",
+    "tax-input.incomplete"
+  ],
+  "checks": [
+    "rule-effective-date",
+    "reviewer-assignment",
+    "missing-input"
+  ],
+  "invariants": [
+    "Rules are effective-dated and reviewed by a qualified owner.",
+    "No default zero for missing data."
+  ],
+  "proof": [
+    "changed tax rate",
+    "credit across periods",
+    "missing reviewer"
+  ],
+  "calculations": [],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

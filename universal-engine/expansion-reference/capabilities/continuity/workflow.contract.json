@@ -1,0 +1,100 @@
+{
+  "id": "continuity",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "documented",
+    "scheduled",
+    "tested"
+  ],
+  "configFields": [
+    "targetRtoMinutes",
+    "targetRpoMinutes",
+    "dependencyRefs"
+  ],
+  "actions": [
+    {
+      "action": "document",
+      "from": [
+        "draft"
+      ],
+      "to": "documented",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "document",
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "schedule-drill",
+      "from": [
+        "documented"
+      ],
+      "to": "scheduled",
+      "inputFields": [
+        "plannedAt"
+      ],
+      "requiredEvidenceKinds": [],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-drill",
+      "from": [
+        "scheduled"
+      ],
+      "to": "tested",
+      "inputFields": [
+        "outageAt",
+        "recoveredAt",
+        "lastGoodAt"
+      ],
+      "requiredEvidenceKinds": [
+        "recovery-test"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "approve",
+      "from": [
+        "tested"
+      ],
+      "to": "approved",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "plan-retest",
+      "from": [
+        "tested"
+      ],
+      "to": "scheduled",
+      "inputFields": [
+        "plannedAt",
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": true
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

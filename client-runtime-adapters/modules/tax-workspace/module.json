@@ -1,0 +1,44 @@
+{
+  "id": "tax-workspace",
+  "version": "1.0.0",
+  "title": "Tax obligations workspace",
+  "solutions": [
+    "accounting"
+  ],
+  "partialSolutions": {
+    "accounting": "Tax obligations with preparation, qualified review, filing record and reconciliation. It does not calculate or file tax."
+  },
+  "permission": "settings",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's tax-workspace workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-1. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "authority",
+    "headline": "Never miss a filing.",
+    "plain": "Keep each tax obligation, its inputs, review and filing in one place.",
+    "benefit": "Deadlines are visible and every filing has a reviewer and a receipt.",
+    "example": "The quarterly VAT return is prepared, checked by the accountant and filed before the 25th",
+    "steps": [
+      "Add the obligation and its reviewer",
+      "Prepare it with documents and a checklist",
+      "The reviewer checks it; record the filing"
+    ],
+    "question": "Which taxes and periods does the business file?"
+  },
+  "adminLabel": "Tax obligations",
+  "acceptance": "Tax obligations: create an obligation at /growth-console.html?module=tax-workspace naming a qualified reviewer, prepare it with verified document and checklist evidence, have that reviewer review it, record the filing with a receipt, and have another person reconcile it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-finance"
+  ],
+  "optional": [
+    "accounting",
+    "invoicing"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Filing deadlines and evidence validity for every obligation."
+    }
+  ]
+}

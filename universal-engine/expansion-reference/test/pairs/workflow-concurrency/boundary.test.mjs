@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Worker} from 'node:worker_threads';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {harness} from '../../../fixtures/workflow-harness.mjs';
+import {createEncryptedCodec} from '../../../src/storage-codec.mjs';
+import {ModuleWorkspace} from '../../../src/module-workspace.mjs';
+import {WorkflowStore} from '../../../src/workflow-store.mjs';
+const codec=()=>createEncryptedCodec({keyId:'test',keys:{test:Buffer.alloc(32,1)},fingerprintKey:Buffer.alloc(32,2)});
+test('process termination inside a transaction restores the last committed workflow with no partial receipt',async()=>{const dir=mkdtempSync(join(tmpdir(),'gf-workflow-crash-')),path=join(dir,'shared.sqlite');try{const h=harness('delivery-quality',{path,codec:codec()});h.start();const now=h.now();h.w.close();const code=await new Promise((resolve,reject)=>{const w=new Worker(new URL('../../../fixtures/workflow-worker.mjs',import.meta.url),{workerData:{path,now,mode:'crash'}});w.once('error',reject);w.once('exit',resolve);});assert.equal(code,9);const w=new ModuleWorkspace(path,{codec:codec()});try{assert.equal(new WorkflowStore(w).getWorkflow({tenant:'tenant',installationId:'site',moduleId:'delivery-quality',recordId:'sample'}).state,'draft');assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM mw_commands WHERE command_key=?').get('crash-command').n,0);assert.equal(w.db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');}finally{w.close();}}finally{rmSync(dir,{recursive:true,force:true});}});

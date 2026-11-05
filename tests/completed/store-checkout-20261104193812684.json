@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "store-checkout",
+  "status": "completed",
+  "completedAt": "2026-11-04T19:38:12.684Z",
+  "sourceBaseCommit": "e8461756428fca78ddf323c0a52ac04d4c1365a1",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/store-checkout/behavior.test.mjs tests/pairs/store-checkout/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "469dbec687d08726daaa77bf7c32df5e496090cec2ec3d221646689fdd991f7a",
+  "testFiles": [
+    {
+      "path": "tests/pairs/store-checkout/behavior.test.mjs",
+      "sha256": "976f29efb6fac576f4a46a548145560c50ad4d4bfe91dfe4e1137ebebbd33384"
+    },
+    {
+      "path": "tests/pairs/store-checkout/boundaries.test.mjs",
+      "sha256": "e44989857dcd93436ba621761c7860bbabc9e6148d8b734c787b1020978bc54b"
+    }
+  ]
+}

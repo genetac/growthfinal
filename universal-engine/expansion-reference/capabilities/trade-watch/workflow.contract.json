@@ -1,0 +1,82 @@
+{
+  "id": "trade-watch",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "verified",
+    "reviewed"
+  ],
+  "configFields": [
+    "observedAt",
+    "freshnessMinutes",
+    "sourceUrl",
+    "jurisdiction"
+  ],
+  "actions": [
+    {
+      "action": "verify-source",
+      "from": [
+        "draft"
+      ],
+      "to": "verified",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "document"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "assess-applicability",
+      "from": [
+        "verified"
+      ],
+      "to": "reviewed",
+      "inputFields": [
+        "applicable",
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "accept-watch",
+      "from": [
+        "reviewed"
+      ],
+      "to": "watching",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "expire",
+      "from": [
+        "verified",
+        "reviewed",
+        "watching"
+      ],
+      "to": "expired",
+      "inputFields": [],
+      "requiredEvidenceKinds": [],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

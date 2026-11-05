@@ -1,0 +1,270 @@
+{
+  "version": "0.4.0-candidate",
+  "capabilities": [
+    {
+      "id": "cash-flow",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/cash-flow/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "tax-workspace",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/tax-workspace/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "fx-exposure",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/fx-exposure/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "spend-control",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/spend-control/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "order-operations",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/order-operations/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "delivery-quality",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/delivery-quality/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "process-insights",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/process-insights/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "supplier-management",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/supplier-management/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "logistics",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/logistics/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "demand-planning",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/demand-planning/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "recruiting",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/recruiting/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "staff-feedback",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/staff-feedback/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "goals-feedback",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/goals-feedback/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "security-events",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/security-events/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "compliance-workspace",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/compliance-workspace/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "contract-lifecycle",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/contract-lifecycle/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "dispute-casework",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/dispute-casework/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "policy-register",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/policy-register/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "sustainability-records",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/sustainability-records/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "risk-register",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/risk-register/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "continuity",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/continuity/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    },
+    {
+      "id": "trade-watch",
+      "status": "manual-workflow-candidate",
+      "modeCandidates": [
+        "manual",
+        "import"
+      ],
+      "workflowContract": "capabilities/trade-watch/workflow.contract.json",
+      "fullBusinessCapabilityImplemented": false,
+      "externalEffectsEnabled": false,
+      "releaseGate": "docs/PRODUCTION-REVIEW.md"
+    }
+  ],
+  "productionAccepted": false
+}

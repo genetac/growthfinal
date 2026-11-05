@@ -1,0 +1,8 @@
+{
+  "id": "deterministic-calculations",
+  "planId": "PF-06",
+  "scope": "shared-foundation",
+  "prototype": "20 bounded integer/BigInt calculations plus domain-specific backtesting and reconciliation",
+  "productionStatus": "not-verified",
+  "referencePlan": "../../source-plan.md"
+}

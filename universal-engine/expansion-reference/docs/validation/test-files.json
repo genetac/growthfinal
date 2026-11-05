@@ -1,0 +1,266 @@
+{
+  "evidenceClass": "controlled-local",
+  "baseline": {
+    "version": "0.3.0-candidate",
+    "cases": 137,
+    "retainedTestFiles": 52,
+    "changedTestFiles": [
+      "test/pairs/catalog/behavior.test.mjs",
+      "test/pairs/encryption/behavior.test.mjs",
+      "test/pairs/monitoring/boundary.test.mjs",
+      "test/pairs/operator/service.test.mjs"
+    ],
+    "addedCases": 47,
+    "addedTestFiles": 10
+  },
+  "files": [
+    {
+      "path": "test/pairs/amendments/behavior.test.mjs",
+      "sha256": "f5ef60df644803af86b504caff27501afd92423ac4f9a5df779ec2c48724f171"
+    },
+    {
+      "path": "test/pairs/amendments/boundary.test.mjs",
+      "sha256": "7563e1a738dbd61dc19ede3291d87543a6621fd133f98a798758ca2573100793"
+    },
+    {
+      "path": "test/pairs/backup/behavior.test.mjs",
+      "sha256": "2425714ad549581bacd11bfb707eced55752f78af12c45003c00d2436654d892"
+    },
+    {
+      "path": "test/pairs/backup/boundary.test.mjs",
+      "sha256": "428c745540c8a9da70f403f87c8b729f3809d55cf85106d98399221bcbbd5805"
+    },
+    {
+      "path": "test/pairs/blueprints/behavior.test.mjs",
+      "sha256": "369d479ab4506e042d98ec87768df25bb73eac20051a8f5843fbfa10f7fd045e"
+    },
+    {
+      "path": "test/pairs/blueprints/boundary.test.mjs",
+      "sha256": "5a47215d1b35af0471c5c15691fcc813e4a6717e2035fb4a431be68038458b86"
+    },
+    {
+      "path": "test/pairs/bridge/behavior.test.mjs",
+      "sha256": "8e90f5c25a77c1e9fd2c372ed2e06109fa34fc40630657decae32dc192712d49"
+    },
+    {
+      "path": "test/pairs/bridge/boundary.test.mjs",
+      "sha256": "224d14d341060039670a69929e145f7457cc19166f753e8b1ced9cb4b9a22559"
+    },
+    {
+      "path": "test/pairs/business-exceptions/behavior.test.mjs",
+      "sha256": "2a6bd8c3482881a69c9be8227b5cf8fb119556e0f8be76f7335f6bde53a858af"
+    },
+    {
+      "path": "test/pairs/business-exceptions/boundary.test.mjs",
+      "sha256": "e57eeb78bdb464a72d595fa18b0a99bdb2e218badba3e222bd5995582f5a6334"
+    },
+    {
+      "path": "test/pairs/calculations/behavior.test.mjs",
+      "sha256": "1ceaf914b30d2f49d7da295e9d3878052b27f87bef6d900081ee81664ee761c7"
+    },
+    {
+      "path": "test/pairs/calculations/boundary.test.mjs",
+      "sha256": "b0861cf6882a9b618f22dde9c44e7ac37c372a3630a16fd0c29999a4c49cc2bc"
+    },
+    {
+      "path": "test/pairs/care/behavior.test.mjs",
+      "sha256": "a6b15ff0a9d6cdfbed550dd331672e084ffe8478c38c1c50a5040710a1dfdf08"
+    },
+    {
+      "path": "test/pairs/care/boundary.test.mjs",
+      "sha256": "b0124959db0a7ac4d08a7b6abf0b0330aee91e152fc3dd4058eeab8f36fa172c"
+    },
+    {
+      "path": "test/pairs/care/freshness.test.mjs",
+      "sha256": "136dcb7a8d14e98f772f5348539ebba08b4afbdcc31781e53b553d1d548a143e"
+    },
+    {
+      "path": "test/pairs/catalog/behavior.test.mjs",
+      "sha256": "de72cae802a4689c800926605e7aa9ceb42dddce8298f11fc1802bf6d4a879d0"
+    },
+    {
+      "path": "test/pairs/catalog/boundary.test.mjs",
+      "sha256": "cf7b68a84d6f0d65ef2a07c22542a0183df8e2fe4c40116075d734cea9b52393"
+    },
+    {
+      "path": "test/pairs/concurrency/behavior.test.mjs",
+      "sha256": "1cdf9017ab30a732b8af55669bcc69de42d71343755b840e80d15e41802233fd"
+    },
+    {
+      "path": "test/pairs/concurrency/boundary.test.mjs",
+      "sha256": "652f2660445f1a392bf89afaf92b4e42d8398653d9a77219afa4f889ada20576"
+    },
+    {
+      "path": "test/pairs/durable-erasure/behavior.test.mjs",
+      "sha256": "23b167a4dae7f855387fc0c1ad6ccba4086be27adfe33111c63dddc63084ffb2"
+    },
+    {
+      "path": "test/pairs/durable-erasure/boundary.test.mjs",
+      "sha256": "6eed3fe67d6f4698bd11977e08f92401a7123e36d4ed731771aa995498ca5324"
+    },
+    {
+      "path": "test/pairs/encryption/behavior.test.mjs",
+      "sha256": "f11dd73de13938973afb3f1d3518a97ce536d50738e09a6167c17f827f01fbcf"
+    },
+    {
+      "path": "test/pairs/encryption/boundary.test.mjs",
+      "sha256": "f04b207ff1d2f2a554f15ae81f1af330db9f20916ab6c5e40a49744b18df9f4c"
+    },
+    {
+      "path": "test/pairs/host-adapter/behavior.test.mjs",
+      "sha256": "0d80177d7c95ccf4f89ff9ecac100b2aea8efad261fc733172c76876d47f29d1"
+    },
+    {
+      "path": "test/pairs/host-adapter/boundary.test.mjs",
+      "sha256": "7e42ea8798e7b9cf0c606bf1de246b0e51c6d8aad6f41b918d9d6248919c74c0"
+    },
+    {
+      "path": "test/pairs/http/behavior.test.mjs",
+      "sha256": "4ed9d930295262220cfcc21aede6f27fbade3c15a3a71f41cda226736d108483"
+    },
+    {
+      "path": "test/pairs/http/boundary.test.mjs",
+      "sha256": "9af228bc00e148cfe523702a5275342ec0254d217961ff80f86e8e3eff159aef"
+    },
+    {
+      "path": "test/pairs/import/behavior.test.mjs",
+      "sha256": "019fb2800ed390f56c8f434e6dfaa43aeacb09de64432c68e50b2a3748063e15"
+    },
+    {
+      "path": "test/pairs/import/boundary.test.mjs",
+      "sha256": "99a15485416eeb715012abab346192c2401479f7f9d014ba8a98531c3562ae9e"
+    },
+    {
+      "path": "test/pairs/inspection/behavior.test.mjs",
+      "sha256": "7ee0bb6a0b64388ce219b6e3f07c2b8530047e0f0b0c79bbe261ce52c87b75d8"
+    },
+    {
+      "path": "test/pairs/inspection/boundary.test.mjs",
+      "sha256": "f156c40bf041913f3fb5ba76a13abd860d862fc510073d717e29b26f3acd04d4"
+    },
+    {
+      "path": "test/pairs/integrations/behavior.test.mjs",
+      "sha256": "24a0fbad4303276c71cd04be6947090d678f193246e03aca3fa6b17b67d329c8"
+    },
+    {
+      "path": "test/pairs/integrations/boundary.test.mjs",
+      "sha256": "32bea3343779f2a9a4f689b7e3046828e3152b536465f8015aa3f54fc051e5e8"
+    },
+    {
+      "path": "test/pairs/module-ports/behavior.test.mjs",
+      "sha256": "c1df2bd10ac8bea8e19e71fb6d318cdf7f78266ef24dde35cac3081363f7426a"
+    },
+    {
+      "path": "test/pairs/module-ports/boundary.test.mjs",
+      "sha256": "74e02fdb94d9edfa65f8f5e07132deedaf66babec3e9547aef034d91622d2730"
+    },
+    {
+      "path": "test/pairs/module-workspace/behavior.test.mjs",
+      "sha256": "737ca1c9c1c95403ad200c59105d8d877acd3afb79987d79313661663dcf068f"
+    },
+    {
+      "path": "test/pairs/module-workspace/boundary.test.mjs",
+      "sha256": "a00158a2cd165d5ade12006ff84b45f19ae6eede9651f447fbdd356631f720f7"
+    },
+    {
+      "path": "test/pairs/module-workspace/schema.test.mjs",
+      "sha256": "d42e40fcde4b4118b6ae200625a79e7df4582db8f9a10d6c95da1ac9550e7e6a"
+    },
+    {
+      "path": "test/pairs/monitoring/behavior.test.mjs",
+      "sha256": "ae0f9fa36e7d9548946e69c3cd5c8345d17c58d590a295f293d7377ba6ef9c05"
+    },
+    {
+      "path": "test/pairs/monitoring/boundary.test.mjs",
+      "sha256": "9c7178e242a6d837f5d7ed4a8785f5c9774498a3ff89b604bd8e9a318afce07e"
+    },
+    {
+      "path": "test/pairs/operator/behavior.test.mjs",
+      "sha256": "bb28ce9942bcff6bf64c57d8723b19daf9718faaec822a26d354409476ef4fd5"
+    },
+    {
+      "path": "test/pairs/operator/boundary.test.mjs",
+      "sha256": "3f92477f735a48b5cbd7fd0fd30ef51805ab798f61ed5dcb48e104e257e6bef7"
+    },
+    {
+      "path": "test/pairs/operator/service.test.mjs",
+      "sha256": "2eec606d63ff38bf2f98f24f4f25be7893d74e50ef7bdf7e8470609143e1af56"
+    },
+    {
+      "path": "test/pairs/privacy/behavior.test.mjs",
+      "sha256": "12efc73a25a54cbeeda4bcff2ede5670220e02f538b3d2cec20faff02a98b5d2"
+    },
+    {
+      "path": "test/pairs/privacy/boundary.test.mjs",
+      "sha256": "3a585eca573b4717900ab0ddee5af4dfccc823a6f96fdef2e5d6b9c235ed0a7d"
+    },
+    {
+      "path": "test/pairs/recovery/behavior.test.mjs",
+      "sha256": "d2396e042dbb331832339f4ffe729ac7d31442ac4f9a70d0c9248dfb0e714e57"
+    },
+    {
+      "path": "test/pairs/release/behavior.test.mjs",
+      "sha256": "e936e3eb4f6e7d3b897814b719dbe3c4deafd97354fa48e1ddb317985c968d03"
+    },
+    {
+      "path": "test/pairs/release/boundary.test.mjs",
+      "sha256": "af611e2af8087b8e11b4349395f117bf911ffbe9fdcf3a2057270752681f9cb2"
+    },
+    {
+      "path": "test/pairs/rules/behavior.test.mjs",
+      "sha256": "f447f592442b6b4a6a90e818d5139c8fbfe3fd0259b62c760bc465055b74f704"
+    },
+    {
+      "path": "test/pairs/rules/boundary.test.mjs",
+      "sha256": "5f5ba67505d18302839195a041636ebb20dcc47de626d9c1a2c186da4963adab"
+    },
+    {
+      "path": "test/pairs/security/behavior.test.mjs",
+      "sha256": "3551063bdfe3b8343a45806dd20944f0450ccb654a71a4206b2cfbb66aa195d8"
+    },
+    {
+      "path": "test/pairs/security/boundary.test.mjs",
+      "sha256": "6f205b95f21167da3f84f261021bf064624bcd0e22abc058459ff248ac893fc2"
+    },
+    {
+      "path": "test/pairs/supply/behavior.test.mjs",
+      "sha256": "b385bbc705e52f8efb23484b29f410fadb06aca46b2f71acf6ea36aa874e35ab"
+    },
+    {
+      "path": "test/pairs/supply/boundary.test.mjs",
+      "sha256": "0d13ccfff2f7869e4966454726a549f0355e002df0358072fa0d0bea6d972741"
+    },
+    {
+      "path": "test/pairs/v3-migration/behavior.test.mjs",
+      "sha256": "7cdfcd7b6b48aaacd08698c9c03b1181b82ead24172aa2c6a6c6458a93b7c198"
+    },
+    {
+      "path": "test/pairs/v3-migration/boundary.test.mjs",
+      "sha256": "254bf8264e34b6ba21526f6976c1dcf1311ad83f3501956ef2b77b10e5359e2f"
+    },
+    {
+      "path": "test/pairs/v4-integrations/behavior.test.mjs",
+      "sha256": "82a4d144d7c83d59fa6c959218151d340c26da84c386fb548cb5df2b15edb260"
+    },
+    {
+      "path": "test/pairs/v4-integrations/boundary.test.mjs",
+      "sha256": "440b1bf852c3040bda736ea9679053257fdf725fe85d6cbd915605f121d8d473"
+    },
+    {
+      "path": "test/pairs/workflow-concurrency/behavior.test.mjs",
+      "sha256": "999d891129a2e326acc705e031109d29a8e32ad36e82d116f51626eea1263261"
+    },
+    {
+      "path": "test/pairs/workflow-concurrency/boundary.test.mjs",
+      "sha256": "8c3d2b268f8d3dea10db3b318d20003b81db3ba82fa7fffeb8ce78c50d5beae6"
+    },
+    {
+      "path": "test/pairs/workflows/behavior.test.mjs",
+      "sha256": "993bb7f1f19d2150335d773b34a8cac943b96f666fc9bcc819af1f6a1f5c43c7"
+    },
+    {
+      "path": "test/pairs/workflows/boundary.test.mjs",
+      "sha256": "1a3fb1e0cb4a975ca9549a9db644c9b061910dab9a2c528ea888bb1f831edc4b"
+    }
+  ]
+}

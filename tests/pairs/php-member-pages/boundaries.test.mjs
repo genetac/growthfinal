@@ -4,6 +4,7 @@ import { readFileSync, mkdtempSync, cpSync, writeFileSync, mkdirSync } from 'nod
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 const rootUrl = new URL('../../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, rootUrl), 'utf8');
 
@@ -16,7 +17,7 @@ except AssertionError as e:print('REFUSED',e)`;
   const dir = mkdtempSync(join(tmpdir(), 'php-pages-'));
   cpSync(new URL('client-runtime-adapters/php-member-pages/public_html.zip', rootUrl), join(dir, 'public_html.zip'));
   const manifest = JSON.parse(read('client-runtime-adapters/php-member-pages/manifest.json'));
-  const run = (m) => { writeFileSync(join(dir, 'manifest.json'), JSON.stringify(m)); return spawnSync('python3', ['-c', py, new URL('scripts/upgrade-client-kits.py', rootUrl).pathname, dir], { encoding: 'utf8' }).stdout.trim(); };
+  const run = (m) => { writeFileSync(join(dir, 'manifest.json'), JSON.stringify(m)); return spawnSync('python3', ['-c', py, fileURLToPath(new URL('scripts/upgrade-client-kits.py', rootUrl)), dir] /* Revision 2026-11-04: a usable path on Windows */, { encoding: 'utf8' }).stdout.trim(); };
   assert.equal(run(manifest), 'ACCEPTED');
   assert.match(run({ ...manifest, sourceSha256: '0'.repeat(64) }), /^REFUSED .*older than the Node source/);
   assert.match(run({ ...manifest, archiveSha256: '0'.repeat(64) }), /^REFUSED .*does not match its manifest/);

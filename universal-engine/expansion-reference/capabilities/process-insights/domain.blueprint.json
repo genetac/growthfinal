@@ -1,0 +1,32 @@
+{
+  "id": "process-insights",
+  "record": "ProcessCase",
+  "fields": {
+    "processId": "id",
+    "caseId": "id",
+    "stage": "short-text",
+    "eventDate": "date"
+  },
+  "events": [
+    "process.bottleneck-detected"
+  ],
+  "checks": [
+    "event-completeness",
+    "clock-quality"
+  ],
+  "invariants": [
+    "Incomplete cases are labeled.",
+    "Correlation does not prove a cause."
+  ],
+  "proof": [
+    "missing transitions",
+    "duplicate events",
+    "mixed time zones"
+  ],
+  "calculations": [
+    "C12"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

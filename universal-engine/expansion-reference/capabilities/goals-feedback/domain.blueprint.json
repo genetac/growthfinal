@@ -1,0 +1,31 @@
+{
+  "id": "goals-feedback",
+  "record": "Goal",
+  "fields": {
+    "goalId": "id",
+    "ownerId": "id",
+    "title": "short-text",
+    "reviewDate": "date"
+  },
+  "events": [
+    "goal.review-due",
+    "metric-definition.changed"
+  ],
+  "checks": [
+    "metric-source-freshness",
+    "visibility"
+  ],
+  "invariants": [
+    "Goal and private feedback visibility are separate.",
+    "Changed targets retain prior history."
+  ],
+  "proof": [
+    "target revision",
+    "missing metric",
+    "restricted feedback"
+  ],
+  "calculations": [],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

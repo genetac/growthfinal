@@ -1,0 +1,44 @@
+{
+  "id": "logistics",
+  "version": "1.0.0",
+  "title": "Shipments",
+  "solutions": [
+    "ecommerce"
+  ],
+  "partialSolutions": {
+    "ecommerce": "Shipment tracking for orders with exceptions and on-time-in-full measurement. No carrier booking or tracking integration."
+  },
+  "permission": "orders",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's logistics workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "integrations",
+    "headline": "Know where every shipment is.",
+    "plain": "Track shipments from booking to delivery and measure on-time delivery.",
+    "benefit": "Late shipments and carrier problems open findings before customers call.",
+    "example": "A pallet held at customs is marked as an exception and resumed the next day",
+    "steps": [
+      "Book and dispatch the shipment",
+      "Record any exception",
+      "Record delivery; someone else closes it"
+    ],
+    "question": "How does the business ship goods to customers?"
+  },
+  "adminLabel": "Shipments",
+  "acceptance": "Shipments: create a shipment at /growth-console.html?module=logistics, book and dispatch it with evidence, record the delivery with a receipt and have another person close it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "customer-address"
+  ],
+  "optional": [
+    "online-store",
+    "order-operations"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Late shipments, open exceptions and evidence validity for every shipment."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "local-till-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T10:05:24.925Z",
+  "sourceBaseCommit": "0f4c46c6a646727315e86f792be59e5511667e3a",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/local-till-php/behavior.test.mjs tests/pairs/local-till-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "c0dfff471ae63b140fa92f1a80ea62c39ff37ac83c0c21f70d4983ac994f51ef",
+  "testFiles": [
+    {
+      "path": "tests/pairs/local-till-php/behavior.test.mjs",
+      "sha256": "7b60dac03cbe5bbe8f4faeb73d9ba927fdf19d800761388b4215c81fb036d7b0"
+    },
+    {
+      "path": "tests/pairs/local-till-php/boundaries.test.mjs",
+      "sha256": "0765a2b5e56db56460d0444ebc5b5abb2a2034c01d61f587cea7e7015bc09c32"
+    }
+  ]
+}

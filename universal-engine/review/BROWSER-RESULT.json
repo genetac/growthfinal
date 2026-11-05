@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "browser": "153.0.8010.0",
+  "checks": [
+    "83 actual catalog records render with separate scope status",
+    "module selection is persisted as proposal, without installation",
+    "record command roundtrip renders untrusted text without execution",
+    "no credential stored in local/session storage",
+    "390px layout has no horizontal overflow",
+    "saved selection reloads from actual engine data"
+  ],
+  "scope": "local review console only; not Growthfinal generated host or full accessibility acceptance"
+}

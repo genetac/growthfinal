@@ -1,0 +1,35 @@
+{
+  "id": "fx-exposure",
+  "record": "FxExposure",
+  "fields": {
+    "exposureId": "id",
+    "sourceCurrency": "currency",
+    "targetCurrency": "currency",
+    "sourceMinor": "signed-minor",
+    "rateNumerator": "positive",
+    "rateDenominator": "positive"
+  },
+  "events": [
+    "fx-rate.stale",
+    "fx-exposure.threshold-crossed"
+  ],
+  "checks": [
+    "rate-direction",
+    "rate-age"
+  ],
+  "invariants": [
+    "Original currency remains authoritative.",
+    "Exposure comparison never triggers a trade."
+  ],
+  "proof": [
+    "inverted rate",
+    "stale quote",
+    "different currency exponents"
+  ],
+  "calculations": [
+    "C05"
+  ],
+  "status": "manual-workflow-candidate",
+  "runtimeImplementation": "node-manual-workflows",
+  "fullBusinessCapabilityImplemented": false
+}

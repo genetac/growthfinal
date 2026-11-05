@@ -1,0 +1,7 @@
+{
+  "planSha256": "504c3b4499c5412d7931694e5bc9b52d285992b35b5763c0a12962bc441a805b",
+  "growthfinalReference": "51de89019245b27addf8a016a237dc6b162d8978",
+  "referenceMeaning": "read-only main snapshot; another agent may have newer work",
+  "generation": "scripts/generate-plan-data.py",
+  "externalProviderAccess": false
+}

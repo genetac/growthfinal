@@ -1,0 +1,89 @@
+{
+  "id": "compliance-workspace",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "submitted",
+    "reviewed"
+  ],
+  "configFields": [
+    "requiredEvidenceKinds",
+    "expiresAt",
+    "ruleVersionRef"
+  ],
+  "actions": [
+    {
+      "action": "submit-evidence",
+      "from": [
+        "draft"
+      ],
+      "to": "submitted",
+      "inputFields": [],
+      "requiredEvidenceKinds": [],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "review",
+      "from": [
+        "submitted"
+      ],
+      "to": "reviewed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "accept",
+      "from": [
+        "reviewed"
+      ],
+      "to": "active",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "expire",
+      "from": [
+        "active"
+      ],
+      "to": "expired",
+      "inputFields": [],
+      "requiredEvidenceKinds": [],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "revoke",
+      "from": [
+        "active"
+      ],
+      "to": "revoked",
+      "inputFields": [
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

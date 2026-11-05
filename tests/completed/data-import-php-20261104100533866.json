@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "data-import-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T10:05:33.866Z",
+  "sourceBaseCommit": "0f4c46c6a646727315e86f792be59e5511667e3a",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/data-import-php/behavior.test.mjs tests/pairs/data-import-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "d7179d97dbebb18a7a082730abf3779622782c5576a8d981c60f07c4acbdff73",
+  "testFiles": [
+    {
+      "path": "tests/pairs/data-import-php/behavior.test.mjs",
+      "sha256": "eec04415463d1e4d5b4938277cd70fad95a115853c3c8ce27a9584eccb439f62"
+    },
+    {
+      "path": "tests/pairs/data-import-php/boundaries.test.mjs",
+      "sha256": "f69695ab2ad25764805b9a2bee7d6792243206638877c6f89e67a3ca9728922a"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-05",
+  "codeDigest": "b0be69074eaed5fa26b6f98c2cdcf8450328fd5ab2e15cb3cff331839b2777db",
+  "matchedExtractedCodeFiles": 72,
+  "cleanSourceArchive": {
+    "name": "pre-candidate.zip",
+    "sha256": "494cefeb01be52b5e66303df85301f43be89f9824f356d18ce1d77cfdb3c0150"
+  },
+  "reproduction": {
+    "dependencyInstall": {
+      "command": "npm run setup -- --offline",
+      "result": "passed",
+      "scope": "Fresh extracted source; pinned lockfile, populated local package cache, lifecycle scripts disabled."
+    },
+    "npm test": {
+      "exitCode": 0,
+      "expansion": 184,
+      "engine": 57,
+      "failures": 0,
+      "skipped": 0,
+      "evidence": "review/CLEAN-EXTRACTION-TESTS.log"
+    },
+    "rawEngineTap": {
+      "command": "node --test --test-reporter=tap --test-concurrency=1 test/*.test.mjs",
+      "exitCode": 0,
+      "evidence": "review/ENGINE-TESTS.tap"
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "evidence": "review/TYPECHECK.log"
+    },
+    "formatCheck": {
+      "exitCode": 0,
+      "evidence": "review/FORMAT-CHECK.log"
+    },
+    "browser": {
+      "exitCode": 0,
+      "checks": 6,
+      "evidence": "review/BROWSER-RESULT.json"
+    },
+    "demo": {
+      "exitCode": 0,
+      "evidence": "review/DEMO-RESULT.json",
+      "classification": "synthetic"
+    },
+    "releaseCheck": {
+      "exitCode": 2,
+      "ready": false,
+      "expected": "blocked without independent evidence",
+      "evidence": "review/RELEASE-CHECK.json"
+    }
+  },
+  "sourceComparison": "Every delivered code/contract/test/lock/config/reviewer-tool file matches the extracted tree used for the corresponding checks. The final browser runner omits image capture; its six checks were reproduced after that change. Final report/evidence files and distribution hashes were refreshed after the checks.",
+  "limits": [
+    "Local Linux Node 24.22.1 only",
+    "Embedded PostgreSQL and loopback object protocol fixtures, not live cloud acceptance",
+    "No actual Growthfinal host registration, production deployment or independent review performed"
+  ],
+  "independentApproval": "pending"
+}

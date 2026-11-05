@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "ue-health",
+  "status": "completed",
+  "completedAt": "2026-11-05T14:30:53.848Z",
+  "sourceBaseCommit": "726cdf67c329bee67e773c49310260321e7684fd",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/ue-health/behavior.test.mjs tests/pairs/ue-health/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "b6b48e3980a13ea5d9ddf86dfe802a483263a5a2142ec28e1b820a7a1ae8fbfd",
+  "testFiles": [
+    {
+      "path": "tests/pairs/ue-health/behavior.test.mjs",
+      "sha256": "ae434f9231aa975f7a55e4f833b08b45ded4d52bb1aca802e404fc79728e0393"
+    },
+    {
+      "path": "tests/pairs/ue-health/boundaries.test.mjs",
+      "sha256": "1054a9bbc9370757ecb7678f489b69c51d1a61e14d94972080d584e581df8de0"
+    }
+  ]
+}

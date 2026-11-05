@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ES2020",
     "lib": [
       "dom",
       "dom.iterable",
@@ -24,6 +24,14 @@
       }
     ],
     "paths": {
+      "@/lib/auth": ["./client-runtime-adapters/standalone/kit-host-contract.ts"],
+      "@/lib/growth-modules": ["./client-runtime-adapters/standalone/kit-host-contract.ts"],
+      "@/lib/growth-intake-http": ["./client-runtime-adapters/standalone/intake-http.ts"],
+      "@/lib/growth-intake-runtime": ["./client-runtime-adapters/standalone/intake-runtime.ts"],
+      "@/lib/growth-intake-store": ["./client-runtime-adapters/standalone/intake-node.ts"],
+      "@/lib/growth-appointments-http": ["./client-runtime-adapters/standalone/appointments-http.ts"],
+      "@/lib/growth-appointments-runtime": ["./client-runtime-adapters/standalone/appointments-runtime.ts"],
+      "@/lib/growth-appointments-store": ["./client-runtime-adapters/standalone/appointments-node.ts"],
       "@/*": [
         "./*"
       ]
@@ -45,6 +53,7 @@
     "tests/client-runtime",
     "engagement/adapters",
     "engagement/**/test",
-    "engagement/scripts"
+    "engagement/scripts",
+    "universal-engine"
   ]
 }

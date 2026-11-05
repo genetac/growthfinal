@@ -1,922 +1,392 @@
 {
   "schemaVersion": 1,
-  "stage": 3,
-  "openedAt": "2026-10-28T15:55:34.344Z",
+  "stage": 4,
+  "openedAt": "2026-11-04T18:37:22.504Z",
   "pairs": [
     {
-      "id": "coverage-map",
-      "purpose": "One versioned coverage map (12 business types and 3 no-blueprint sectors × program features and manual/automatic activity intake) read by Growth OS, the Node kit and the PHP kit; unknown is provider work; imported tiers and referrals stay suggestions until the owner switches them on (D7); newsletters are never ready before a real provider test (D4).",
+      "id": "intake-php",
+      "purpose": "Standalone intake on PHP: a PHP twin on the PHP module kernel serves the same routes and pages as the Node kit, answers the same request scripts as the Node routes (forms, publishing, replay, inbox paging, owner rules, states, erasure tombstones, guards, size bounds, the public rate cap) and runs in a generated PHP client",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/coverage-map/behavior.test.mjs"
+          "path": "tests/pairs/intake-php/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/coverage-map/boundaries.test.mjs"
+          "path": "tests/pairs/intake-php/boundaries.test.mjs"
         }
       ],
-      "reopened": "2026-10-28: kit capabilities grow as phases land; the test checks what must hold, not the exact list",
-      "receipt": "tests/completed/coverage-map-20261028183032101.json"
+      "receipt": "tests/completed/intake-php-20261104185241915.json"
     },
     {
-      "id": "ledger-refunds",
-      "purpose": "Partial and full refunds take back the eligible share of what an activity earned (cumulative, rounded down for the member, exact when complete, once per reference) in both kits; staff can see why an order earned what it did; the PHP kit copies its database before the first migration.",
+      "id": "appointments-php",
+      "purpose": "Standalone appointments on PHP: a PHP twin on the PHP module kernel serves the same routes and pages as the Node kit and answers the same request scripts as the Node routes (configuration, catalogue, slots with buffers and DST gaps in two zones, booking replay and conflicts, customer view and cancel by key, staff reschedule, owner export and erasure, guards, size bounds, the public cap) and runs in a generated PHP client",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/ledger-refunds/behavior.test.mjs"
+          "path": "tests/pairs/appointments-php/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/ledger-refunds/boundaries.test.mjs"
+          "path": "tests/pairs/appointments-php/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/ledger-refunds-20261028174314281.json"
+      "receipt": "tests/completed/appointments-php-20261104190819202.json"
     },
     {
-      "id": "manual-activities",
-      "purpose": "Staff record completed visits, bookings, jobs, membership payments and till sales by hand in both kits: found by name, e-mail or phone; previewed; earned once per reference through the program rules; approved by a second person above the free limit; corrected by reversal; never twice for an order the kit already recorded.",
+      "id": "solution-suggestions-ui",
+      "purpose": "Audit P1-7 in the UI: the dossier solution library lists optional partners from the resolver as separate add buttons, never as chosen areas or dependencies, capped at six and disabled when the scope is locked or full",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/manual-activities/behavior.test.mjs"
+          "path": "tests/pairs/solution-suggestions-ui/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/manual-activities/boundaries.test.mjs"
+          "path": "tests/pairs/solution-suggestions-ui/boundaries.test.mjs"
         }
       ],
-      "reopened": "2026-10-28: the PHP runtime also attaches the tier store first (Phase 6)",
-      "receipt": "tests/completed/manual-activities-20261028180321478.json"
+      "receipt": "tests/completed/solution-suggestions-ui-20261104193031771.json"
     },
     {
-      "id": "tier-benefits",
-      "purpose": "Tier benefits as three separate owner switches in both kits — extra points by the tier held when an activity is recorded, rewards only from a tier (enforced by the server), a one-time thank-you per tier — and staff tier overrides that raise a member's tier until a date after approval by another person.",
+      "id": "store-checkout",
+      "purpose": "Online-store checkout through payment requests: payment-link orders ask for payment in the shared growth_payment_asks ledger, payment requests takes each ask once with a Stripe Checkout link, the customer sees the link, paid payments mark the order paid, and cancelled orders cancel unpaid payments or flag paid ones for a refund, in Node and PHP",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/tier-benefits/behavior.test.mjs"
+          "path": "tests/pairs/store-checkout/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/tier-benefits/boundaries.test.mjs"
+          "path": "tests/pairs/store-checkout/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/tier-benefits-20261028180326321.json"
+      "receipt": "tests/completed/store-checkout-20261104193812684.json"
     },
     {
-      "id": "referral-release",
-      "purpose": "Staff can ask to release a blocked referral when the owner allows that kind of block (never a self-referral); another person approves, and a qualifying order made after the referral and before its deadline then pays; unpaid referrals can be cancelled with a reason; in both kits.",
+      "id": "pack-schedule",
+      "purpose": "Scheduled pack commands and first-need partner setup: payment requests schedules take-asks; kits get a cron entry point (Node scripts/growth-schedule.mts, PHP almachaab-app/growth-schedule.php) that runs enabled packs' staff commands as scheduler with body fields from environment variables; enabled partner packs are migrated on first need instead of refusing a fresh installation",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/referral-release/behavior.test.mjs"
+          "path": "tests/pairs/pack-schedule/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/referral-release/boundaries.test.mjs"
+          "path": "tests/pairs/pack-schedule/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/referral-release-20261028181108664.json"
+      "receipt": "tests/completed/pack-schedule-20261104195102728.json"
     },
     {
-      "id": "php-member-pages",
-      "purpose": "The PHP kits serve the member page rebuilt from the Node source (tier, friend code, a box for a friend's code, newsletter switch): the tracked export matches its manifest and the current source, every member call has a PHP route, the builder refuses a stale export and keeps the PHP API, and a browser check walks the page on phone and desktop.",
+      "id": "standalone-on-kernel",
+      "purpose": "Node intake and appointments run on the module kernel: kernel ScopedStores with ModuleError-based errors and unchanged codes, kernel transactions with rollback and overlap translation, and Node kits that select them ship the kernel",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/php-member-pages/behavior.test.mjs"
+          "path": "tests/pairs/standalone-on-kernel/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/php-member-pages/boundaries.test.mjs"
+          "path": "tests/pairs/standalone-on-kernel/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/php-member-pages-20261028183033187.json"
+      "receipt": "tests/completed/standalone-on-kernel-20261104200420792.json"
     },
     {
-      "id": "mail-readiness",
-      "purpose": "Newsletters switch on and send only after a real test message went through the newsletter service with its current settings (D4); changing the service stops sending until a new test; both kits show the owner the same launch checklist; order e-mails never depend on newsletters; later bounces and complaints have a documented manual process.",
+      "id": "php-staff-signin",
+      "purpose": "Generated PHP clients get a neutral staff sign-in at /admin on the kit's session API (owner or staff, forced first password change, links to the selected staff pages), carry no template identity, and do not link a member page they do not ship",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/mail-readiness/behavior.test.mjs"
+          "path": "tests/pairs/php-staff-signin/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/mail-readiness/boundaries.test.mjs"
+          "path": "tests/pairs/php-staff-signin/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/mail-readiness-20261028183941852.json"
+      "receipt": "tests/completed/php-staff-signin-20261104232545563.json",
+      "reopened": "2026-11-05: PHP clients with accounts now ship a neutral member page, so the home page links it again; the check is now that every generated PHP page is free of the template identity"
     },
     {
-      "id": "client-onboarding",
-      "purpose": "Operators record per business what earns, how it reaches the kit (only the kit's own orders are automatic), when it counts, how it earns, what a refund does and which modules are on; Growth OS rebuilds the program drafts from it, adds provider tasks for anything the kits do not do, and offers Lithuanian and English suggested text per business type. Two businesses of one type configured differently, without claiming an integration that does not exist.",
+      "id": "resolver-matrix",
+      "purpose": "Delivery plan W1-c: CRM-only, loyalty-only, intake-only, appointments-only, none and all resolve without blockers on Node and PHP and build kits with exactly their sources; unsupported runtimes and verticals are blocked with named reasons",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/client-onboarding/behavior.test.mjs"
+          "path": "tests/pairs/resolver-matrix/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/client-onboarding/boundaries.test.mjs"
+          "path": "tests/pairs/resolver-matrix/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/client-onboarding-20261028184720033.json"
+      "receipt": "tests/completed/resolver-matrix-20261104202305171.json"
     },
     {
-      "id": "owner-controls",
-      "purpose": "Owners of both kits get a launch checklist and health view (rewards, provider work, estimate, newsletters, approvals, things needing a person, refused program files, failed deliveries, last mail test, last backup), a sample transaction simulator that uses the store's own rules and records nothing, and an owner-only cost estimate that turns outstanding points into an estimated amount.",
+      "id": "php-member-page",
+      "purpose": "Generated PHP clients with accounts get a neutral member page at /mano on the kit's customer API: register, session, sign out and in, newsletter and loyalty parts when selected, and account deletion (the generated /api/me/delete-account for accounts-only clients), with no template identity",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/owner-controls/behavior.test.mjs"
+          "path": "tests/pairs/php-member-page/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/owner-controls/boundaries.test.mjs"
+          "path": "tests/pairs/php-member-page/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/owner-controls-20261028185749813.json"
+      "receipt": "tests/completed/php-member-page-20261104232532596.json"
     },
     {
-      "id": "client-operations",
-      "purpose": "A client installation can be backed up (both kits, consistent SQLite copies readable only by the owner of the files), a backup checked and restored (restore drill in a separate process; a tampered backup refused), investigated with a read-only ledger integrity check, and a person's data exported for an access request (owner only) with exports and erasures logged as hashes; the operations guide documents responsibilities, retention, restore, update, rollback, monitoring, roles and versions.",
+      "id": "payment-providers",
+      "purpose": "Stripe and PayPal in the admin panel: an owner-only provider overview (configuration by environment variable name, mode, webhook address, connection tests, last event; no secret values), revisioned payment settings, and a PayPal Orders v2 adapter with idempotent creation, single capture, exact amounts and verified webhooks, in Node and PHP",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/client-operations/behavior.test.mjs"
+          "path": "tests/pairs/payment-providers/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/client-operations/boundaries.test.mjs"
+          "path": "tests/pairs/payment-providers/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/client-operations-20261028223013290.json"
+      "receipt": "tests/completed/payment-providers-20261104233615593.json"
     },
     {
-      "id": "release-handover",
-      "purpose": "Phase 12: the handover carries the release checklist and the ten parts the plan asks for, reports CI as not run, gives every limitation an owner and status, and its capability matrix is regenerated from the coverage map and checked; every phase gate in the plan record is closed or states what is left.",
+      "id": "universal-engine-component",
+      "purpose": "The Universal Engine review package lives in universal-engine/ as isolated operator-side infrastructure: its engine suite and expansion-kit reference suite pass inside the repository on this platform after the Windows repairs, and no Node or PHP client kit with every module selected contains its files, imports or dependencies, while builders, generators and the root typecheck never refer to it",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/release-handover/behavior.test.mjs"
+          "path": "tests/pairs/universal-engine-component/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/release-handover/boundaries.test.mjs"
+          "path": "tests/pairs/universal-engine-component/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/release-handover-20261028230556748.json"
+      "receipt": "tests/completed/universal-engine-component-20261105034735373.json"
     },
     {
-      "id": "review-languages",
-      "purpose": "The owner's review page stays English by default and can switch to Lithuanian (remembered per browser); every fixed text has a Lithuanian translation, messages from the page's own script are translated by whole text or by their start, typed text is never touched, and both kits ship the dictionary.",
+      "id": "cash-flow",
+      "purpose": "Representative expansion capability on the kernel evidence-workflow service (Node workflow.ts, PHP Workflow.php): the C04 projection port matches the expansion kit's calculation; one scenario runs draft to closed request by request alike on Node and PHP (inputs with economic-event de-duplication, incomplete projection, evidence verified by another person, independent approval, scheduled care findings opened and closed only by a passing check, close with a receipt, owner export, erasure, append-only history); refusals and guards match; an operations backup, drill and restore carry it; a generated PHP client serves it and its cron script runs the care check",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/review-languages/behavior.test.mjs"
+          "path": "tests/pairs/cash-flow/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/review-languages/boundaries.test.mjs"
+          "path": "tests/pairs/cash-flow/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/review-languages-20261028230458412.json"
+      "receipt": "tests/completed/cash-flow-20261105041253871.json"
     },
     {
-      "id": "scan-archive",
-      "purpose": "Every DataForSEO answer is archived with its raw response (R2) and indexed by what was asked; a fresh market answer to the exact same request is reused at no cost by any business in the workspace, private data never; history keeps every dated answer; past scans are backfilled once without being changed; a business sees prior knowledge (earlier searches in its market, competitors, neighbours) and the spend ledger shows paid and reused answers.",
+      "id": "expansion-batch-1",
+      "purpose": "Expansion capabilities tax-workspace, fx-exposure, risk-register and policy-register as native packs on the kernel record-workflow service: each kit workflow runs start to finish request by request alike on Node and PHP (evidence verified by another person, independent actors, pack rules such as the assigned tax reviewer, fresh FX rates, control tests after the plan and per-person policy acknowledgements, care findings, export and erasure); the C05 port matches the kit; shared record rules, refusals and guards match; generated kits carry the packs and a generated PHP client's cron runs their care checks",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/scan-archive/behavior.test.mjs"
+          "path": "tests/pairs/expansion-batch-1/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/scan-archive/boundaries.test.mjs"
+          "path": "tests/pairs/expansion-batch-1/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/scan-archive-20261028233121264.json"
+      "receipt": "tests/completed/expansion-batch-1-20261105073900757.json"
     },
     {
-      "id": "standalone-crm",
-      "purpose": "Generate a CRM contact directory without orders, loyalty or push; select loyalty without restaurant orders; restrict shared customer-value actions and approvals to enabled modules.",
+      "id": "expansion-batch-2",
+      "purpose": "Expansion capabilities security-events, compliance-workspace, contract-lifecycle, dispute-casework and continuity as native packs on the kernel record-workflow service (with choice fields, optional lists and time-aware record checks): each kit workflow runs start to finish request by request alike on Node and PHP (computed contract execution, recovery tests after the request, a continuity retest in a new evidence cycle, deadline and expiry care findings, export and erasure); the C15 port matches the kit; refusals and guards match; generated kits carry the packs and a generated PHP client's cron runs their care checks",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/standalone-crm/behavior.test.mjs"
+          "path": "tests/pairs/expansion-batch-2/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/standalone-crm/boundaries.test.mjs"
+          "path": "tests/pairs/expansion-batch-2/boundaries.test.mjs"
         }
       ],
-      "reopened": "2026-11-02: add a malformed imported-program boundary",
-      "receipt": "tests/completed/standalone-crm-20261102185018438.json"
+      "receipt": "tests/completed/expansion-batch-2-20261105090816893.json"
     },
     {
-      "id": "crm-pipeline",
-      "purpose": "Generated Node CRM-only clients support customer-linked sales opportunities, safe retries, stage revisions, privacy export and erasure, with staff permission and tenant boundaries; PHP parity remains open.",
+      "id": "expansion-batch-3",
+      "purpose": "Expansion capabilities recruiting, staff-feedback, goals-feedback, sustainability-records and trade-watch as native packs on the kernel record-workflow service (with starting facts, table-like settings and inputs, and shared exact decimal-string arithmetic in PHP): each kit workflow runs start to finish request by request alike on Node and PHP (candidate stages and capacity, aggregate-only surveys with small groups suppressed, ordered goal progress and approved target changes, exact factor conversion, fresh public sources and assigned reviewers, retention and freshness care, erasure); refusals match; generated kits carry the packs and a generated PHP client's cron runs their care checks",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/crm-pipeline/behavior.test.mjs"
+          "path": "tests/pairs/expansion-batch-3/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/crm-pipeline/boundaries.test.mjs"
+          "path": "tests/pairs/expansion-batch-3/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/crm-pipeline-20261102191053654.json"
+      "receipt": "tests/completed/expansion-batch-3-20261105093217739.json"
     },
     {
-      "id": "merged-contact-privacy",
-      "purpose": "Node SQLite exports and erases complete merged-contact families without losing consent history, ledger integrity, tenant isolation or all-or-nothing behavior.",
+      "id": "expansion-batch-4",
+      "purpose": "Linked expansion capabilities spend-control, order-operations, delivery-quality, process-insights, supplier-management, logistics and demand-planning as native packs on the kernel record-workflow service: each kit workflow (with its exception actions: part invoices, credits, reopen, returns restoring earlier evidence, rework) runs start to finish request by request alike on Node and PHP; the C09 port matches the kit; with real partner stores the links read expense claims, store orders and lines, field jobs and inventory SKUs through new versioned views and never write to them, a disabled partner gives manual mode and an unset partner fails safely; refusals match; a generated PHP client's partner modules create the same views and its cron runs the seven care checks",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/merged-contact-privacy/behavior.test.mjs"
+          "path": "tests/pairs/expansion-batch-4/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/merged-contact-privacy/boundaries.test.mjs"
+          "path": "tests/pairs/expansion-batch-4/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/merged-contact-privacy-20261102215948918.json"
+      "receipt": "tests/completed/expansion-batch-4-20261105100014682.json"
     },
     {
-      "id": "merged-contact-privacy-php",
-      "purpose": "Native PHP/PDO SQLite contract for complete merged-contact exports and erasure, including funded accounts, long chains and fail-closed boundaries.",
+      "id": "ue-bridge",
+      "purpose": "Growthfinal-UE Bridge v0.1 (contracts/ue-bridge-v1.json): LOCAL mode queues nothing; CONNECTED mode writes care-finding events to growth_ue_outbox in the finding's transaction (Node and PHP alike) and delivers them with leases, backoff, dead letters and requeue (classification alike on both runtimes) as idempotent bridge.event commands; the engine derives business scope from the installation token, keeps one alert per finding, separates acknowledgement and resolution by a person, survives an outage and duplicate delivery, isolates two businesses and refuses malformed or mis-scoped events; UE_MANAGED is refused; a generated PHP client's cron delivers over real HTTP",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/merged-contact-privacy-php/behavior.test.mjs"
+          "path": "tests/pairs/ue-bridge/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/merged-contact-privacy-php/boundaries.test.mjs"
+          "path": "tests/pairs/ue-bridge/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/merged-contact-privacy-php-20261103192834427.json"
+      "receipt": "tests/completed/ue-bridge-20261105114406495.json"
     },
     {
-      "id": "engagement-source-overlay",
-      "purpose": "Generated CRM/loyalty source packages carry the current tenant-scoped privacy repair, record its digest, and refuse stale or unexpected engine files.",
+      "id": "ue-alert-email",
+      "purpose": "UE alert email and the console alerts screen: business managers set validated email recipients for their own business only; a new alert queues one email job in the same commit; the engine worker sends it over SMTP (TLS required except an explicit loopback test) with rule and reason but no amounts and a link to the alerts screen, then records it on the alert; duplicate events send nothing, a failing mail server is retried and shown as failed, removed recipients are skipped; email is never acknowledgement; the console lists alerts with delivery state and lets a person acknowledge and resolve them using text-only rendering; mail settings stay out of client kits",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/engagement-source-overlay/behavior.test.mjs"
+          "path": "tests/pairs/ue-alert-email/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/engagement-source-overlay/boundaries.test.mjs"
+          "path": "tests/pairs/ue-alert-email/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/engagement-source-overlay-20261102220432573.json"
+      "receipt": "tests/completed/ue-alert-email-20261105121138851.json"
     },
     {
-      "id": "merged-contact-identifiers",
-      "purpose": "An authorized access export includes the identifying fields stored on all merged aliases while retaining business and customer isolation.",
+      "id": "ue-alert-escalation",
+      "purpose": "UE alert escalation and webhook: businesses pick only operator-granted webhook targets (never a URL) and set an escalation window with escalation addresses or a webhook; a new alert queues email, a signed webhook (HMAC-SHA256 of timestamp.body, verifiable by the receiver, no amounts) and a delayed escalation check in one commit; an unacknowledged alert escalates exactly once with an escalation email and an alert.escalated webhook, while an acknowledged one does not; a failing receiver is retried and shown as failed; removed webhooks are skipped and unconfigured targets refused; operator target settings and the network policy refuse credentials, short secrets, missing grants and unlisted, plaintext or private destinations",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/merged-contact-identifiers/behavior.test.mjs"
+          "path": "tests/pairs/ue-alert-escalation/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/merged-contact-identifiers/boundaries.test.mjs"
+          "path": "tests/pairs/ue-alert-escalation/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/merged-contact-identifiers-20261102220534806.json"
+      "receipt": "tests/completed/ue-alert-escalation-20261105122220565.json"
     },
     {
-      "id": "client-source-provenance",
-      "purpose": "Generated client packages identify their exact input template and record added, modified and removed source files with verifiable hashes.",
+      "id": "ue-health",
+      "purpose": "UE installation health: after each cron run a CONNECTED installation sends a health snapshot of counts and times only (installation.health_reported, Node and PHP identical, generated PHP client end to end); the engine keeps the latest report per installation, ignores older ones, and shows five separate dimensions (UE service, provider API, resources, application, data integrity) with no single overall state; unknown, stale and not-configured are never shown as healthy; backlog, dead letters and failed jobs show degraded; a missing report turns stale; extra fields, error text, wrong entities and other businesses are refused; LOCAL mode and broken settings send nothing",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/client-source-provenance/behavior.test.mjs"
+          "path": "tests/pairs/ue-health/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/client-source-provenance/boundaries.test.mjs"
+          "path": "tests/pairs/ue-health/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/client-source-provenance-20261102220639819.json"
+      "receipt": "tests/completed/ue-health-20261105143053848.json"
     },
     {
-      "id": "client-artifact-identity",
-      "purpose": "Generated source archives use storage keys and receipts bound to their actual bytes as well as the client manifest, avoiding overwrite when builder output changes.",
+      "id": "ue-health-alerts",
+      "purpose": "UE health alerts: a health report with problems (degraded or stale components) opens one alert per incident, routed like care alerts (email, signed webhook, escalation) with health wording; repeated problem reports add nothing; a healthy report marks the alert healthy again while people still acknowledge and resolve it; a scheduled check opens a missing-report alert when no newer report arrives within the stale window, and the next report closes it; installation times are judged against the report's own time so client clock skew raises nothing; unknown components raise nothing; incidents stay inside their business; ignored older reports change nothing; the check needs the worker grant and the operator worker registers it",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/client-artifact-identity/behavior.test.mjs"
+          "path": "tests/pairs/ue-health-alerts/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/client-artifact-identity/boundaries.test.mjs"
+          "path": "tests/pairs/ue-health-alerts/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/client-artifact-identity-20261102220938170.json"
+      "receipt": "tests/completed/ue-health-alerts-20261105144830184.json"
     },
     {
-      "id": "contact-export-snapshot",
-      "purpose": "Access exports read a consistent contact family while concurrent writes are excluded and release their transaction on failure.",
+      "id": "ue-installations",
+      "purpose": "UE installation setup: an administrator with installation.* for a business registers an installation and receives its token and environment settings once; the token sends bridge events for that business and installation only; registered installations refuse other tokens and older tokens keep working for unregistered IDs; rotation issues a new token with a 0-72 hour overlap, a later rotation ends any earlier overlap, and an expired token gets no overlap; credentials near expiry or expired show in the health view; revocation ends every token and retires the installation from the application state; lists never show a token secret or full token ID; commands are scoped to the business, validated and idempotent",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/contact-export-snapshot/behavior.test.mjs"
+          "path": "tests/pairs/ue-installations/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/contact-export-snapshot/boundaries.test.mjs"
+          "path": "tests/pairs/ue-installations/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/contact-export-snapshot-20261102221141739.json"
+      "receipt": "tests/completed/ue-installations-20261105150603249.json"
     },
     {
-      "id": "standalone-intake-store",
-      "purpose": "Standalone Node SQLite forms and inbox preserve submissions, safe retries, business isolation, privacy removal and concurrent deduplication without CRM or external providers.",
+      "id": "ue-expiry-reminders",
+      "purpose": "UE credential expiry reminders: registering or rotating an installation token schedules a check 14 days before expiry (at once for shorter tokens) and one at expiry; if the token is still current, a credential alert opens and is routed like any alert (email, escalation); rotation or revocation marks open reminder alerts closed with the reason, and checks for replaced tokens raise nothing; checks need the worker grant, are idempotent, stay inside their business, and the operator worker registers them",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/standalone-intake-store/behavior.test.mjs"
+          "path": "tests/pairs/ue-expiry-reminders/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/standalone-intake-store/boundaries.test.mjs"
+          "path": "tests/pairs/ue-expiry-reminders/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/standalone-intake-store-20261102222408322.json"
+      "receipt": "tests/completed/ue-expiry-reminders-20261105154218407.json"
     },
     {
-      "id": "intake-answer-keys",
-      "purpose": "Intake answers use only explicitly submitted fields and reject prototype keys.",
+      "id": "ue-worker-heartbeat",
+      "purpose": "UE worker heartbeat: workers record liveness and their own token expiry in one record each, overwritten in place without command or event rows; the health view shows worker liveness (stopped after the stale window, five minutes by default) and the worker credential (expiring within 14 days, expired), and says liveness is unknown before any heartbeat; the public /health endpoint gives uptime monitors worker alive/stopped and credential state without names or times; the real worker process records a heartbeat when it starts; only the worker grant on the system business may beat, inputs and thresholds are checked",
       "status": "completed",
       "tests": [
         {
           "role": "behavior",
-          "path": "tests/pairs/intake-answer-keys/behavior.test.mjs"
+          "path": "tests/pairs/ue-worker-heartbeat/behavior.test.mjs"
         },
         {
           "role": "boundaries",
-          "path": "tests/pairs/intake-answer-keys/boundaries.test.mjs"
+          "path": "tests/pairs/ue-worker-heartbeat/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/intake-answer-keys-20261102222732562.json"
-    },
-    {
-      "id": "module-layer-review",
-      "purpose": "Map each original runbook card to independently reviewable layers with source and runtime limits made explicit.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/module-layer-review/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/module-layer-review/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/module-layer-review-20261103152321872.json",
-      "reopened": "2026-11-03: intake source recovered; replace the historical no-binding boundary with the generated-route source boundary. Earlier receipt retained."
-    },
-    {
-      "id": "module-layer-evidence",
-      "purpose": "Scope observations by module, layer, runtime, build, plan and business without inferring client acceptance.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/module-layer-evidence/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/module-layer-evidence/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/module-layer-evidence-20261103152022859.json"
-    },
-    {
-      "id": "module-layer-project",
-      "purpose": "Persist authorized layer observations with revision, retry, identity and read-only boundaries.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/module-layer-project/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/module-layer-project/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/module-layer-project-20261103152025073.json"
-    },
-    {
-      "id": "module-layer-ui",
-      "purpose": "Render per-module layer plans and project evidence with honest scope and permission boundaries.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/module-layer-ui/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/module-layer-ui/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/module-layer-ui-20261103152026138.json"
-    },
-    {
-      "id": "intake-rate-limits",
-      "purpose": "Public intake uses a durable business-wide request limit with atomic concurrent enforcement and no trust in client IP headers.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/intake-rate-limits/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/intake-rate-limits/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/intake-rate-limits-20261102223333837.json"
-    },
-    {
-      "id": "intake-http-boundaries",
-      "purpose": "Intake HTTP input enforces bounded JSON, staff origin checks and safe error responses.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/intake-http-boundaries/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/intake-http-boundaries/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/intake-http-boundaries-20261102223419509.json"
-    },
-    {
-      "id": "intake-inbox-pagination",
-      "purpose": "Intake staff can page through all requests without losing same-time entries or crossing business boundaries.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/intake-inbox-pagination/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/intake-inbox-pagination/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/intake-inbox-pagination-20261102223614410.json"
-    },
-    {
-      "id": "standalone-intake-node",
-      "purpose": "Generated Node intake-only clients expose owner-managed forms, a staff inbox and a public duplicate-safe submission flow with permissions and abuse bounds.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/standalone-intake-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/standalone-intake-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/standalone-intake-node-20261102223733655.json"
-    },
-    {
-      "id": "intake-runtime-persistence",
-      "purpose": "Standalone Node intake persists in the client SQLite file and is isolated between client data directories, including a consistent backup copy.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/intake-runtime-persistence/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/intake-runtime-persistence/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/intake-runtime-persistence-20261102223800428.json"
-    },
-    {
-      "id": "standalone-appointments-store",
-      "purpose": "Standalone Node SQLite appointments publish local-time slots, book, replay, self-cancel, reschedule, export and erase without CRM, payment or calendar; at most one confirmed booking per resource and time under concurrent connections, buffers and daylight-saving changes.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/standalone-appointments-store/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/standalone-appointments-store/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/standalone-appointments-store-20261103192845224.json"
-    },
-    {
-      "id": "standalone-appointments-node",
-      "purpose": "An appointments-only generated Node package contains the digest-checked standalone sources and runs its public and staff routes on real SQLite: owner configuration, single booking per key, customer view/cancel by private key, staff reschedule, owner export and erasure; disabled module, sign-in, staff limits, origin, smuggled fields and PHP are refused.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/standalone-appointments-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/standalone-appointments-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/standalone-appointments-node-20261103193839168.json"
-    },
-    {
-      "id": "appointments-slot-bounds",
-      "purpose": "Public appointment slot lookups read bookings once per resource, stay ordered across days and resources, and return whole days up to a bounded size so an unauthenticated request cannot force unbounded work.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/appointments-slot-bounds/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/appointments-slot-bounds/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/appointments-slot-bounds-20261103194946347.json"
-    },
-    {
-      "id": "module-pack-framework",
-      "purpose": "Shared Node module kernel and pack system: command ledger replay/conflict/erasure, gap-free sequences, exact minor-unit money with real currency exponents, append-only tables, rate caps, and generic admin/public handlers; every pack registers once, maps to a solution, ships only its own files plus the kernel, compiles, and is refused on PHP.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/module-pack-framework/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/module-pack-framework/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/module-pack-framework-20261103201042338.json"
-    },
-    {
-      "id": "inventory-node",
-      "purpose": "Standalone inventory pack: movement-only stock changes, idempotent receive/sell/count/transfer, reservations that expire, append-only history, database balance checks, reconciliation, owner-only configuration, tenant isolation and a multi-process last-unit race.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/inventory-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/inventory-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/inventory-node-20261103201046837.json"
-    },
-    {
-      "id": "invoicing-node",
-      "purpose": "Standalone invoicing pack: seller settings, drafts, gap-free numbering at issue including concurrent issues, database-enforced immutable issued snapshots, idempotent manual payments without over-payment, numbered credit notes, void without number reuse, accountant journal, export and erasure that retains issued documents.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/invoicing-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/invoicing-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/invoicing-node-20261103201932059.json"
-    },
-    {
-      "id": "quotes-node",
-      "purpose": "Standalone quotes pack: numbered versions frozen on send, private per-version customer links that stop on revision, acceptance bound to the current version and validity date, idempotent responses, offline staff responses, append-only evidence, and erasure that keeps accepted quotes.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/quotes-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/quotes-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/quotes-node-20261103201936408.json"
-    },
-    {
-      "id": "appointments-date-validation",
-      "purpose": "Impossible calendar dates are rejected as validation errors instead of crashing appointment and kernel date checks, while real dates including leap days still work.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/appointments-date-validation/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/appointments-date-validation/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/appointments-date-validation-20261103201939598.json"
-    },
-    {
-      "id": "work-queue-primitive",
-      "purpose": "Shared work-queue primitive: declared state machines, required assignee, owner approval, idempotent creation, public intake limited to public fields, append-only history, overdue/unassigned flags, export and erasure that removes content but keeps the history skeleton, tenant isolation.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/work-queue-primitive/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/work-queue-primitive/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/work-queue-primitive-20261103202757372.json"
-    },
-    {
-      "id": "queue-packs-node",
-      "purpose": "Nine queue packs (support inbox, feedback, expenses, onboarding, listings, content, profile changes, follow-ups, field jobs) each enforce their own rule through the real API: assignment, written responses and contact permission, owner approval and duplicates, access-removal evidence, identity-matched listings, checked claims, verification evidence and rechecks, marketing permission and opt-outs, dispatch and completion confirmation.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/queue-packs-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/queue-packs-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/queue-packs-node-20261103202800587.json"
-    },
-    {
-      "id": "memberships-checkin-node",
-      "purpose": "Memberships (visit and unlimited plans, idempotent enrolment and visits, computed expiry, pause/resume extending the term, append-only visits and events, erasure) and check-in (duplicate-scan window, member verification through the versioned memberships view, manual mode without it, overrides with a reason, append-only log).",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/memberships-checkin-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/memberships-checkin-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/memberships-checkin-node-20261103203751580.json"
-    },
-    {
-      "id": "classes-node",
-      "purpose": "Classes: weekly sessions in local time without duplicates, database-enforced capacity, ordered waitlist promoting exactly one person per freed place, idempotent public booking and cancel by private key, capacity changes that never remove bookings, members-only via the memberships view, and a multi-process race for the last place.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/classes-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/classes-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/classes-node-20261103203754943.json"
-    },
-    {
-      "id": "staff-planning-node",
-      "purpose": "Staff planning: overnight shifts in the business time zone, draft/published visibility, database-enforced no-overlap for shifts and time, clock in/out, reasoned manual entries, owner-only approval and an approved-hours export that lists pending time separately.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/staff-planning-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/staff-planning-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/staff-planning-node-20261103203757990.json"
-    },
-    {
-      "id": "accounting-node",
-      "purpose": "Accounting: balanced double-entry postings per currency, idempotent source references with conflict on changed amounts, full reversals in open periods only, period locks, unchangeable account types once posted, append-only journal, trial balance, and a once-only import of issued invoices, credit notes and payments through the invoicing read-model view.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/accounting-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/accounting-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/accounting-node-20261103204622858.json"
-    },
-    {
-      "id": "payment-requests-node",
-      "purpose": "Payment requests: manual payments with evidence, monotonic refunds, Stripe Checkout with idempotency keys, webhook signatures verified on the raw body with tolerance and rotation, duplicate/stale/out-of-order and foreign-business events, amount mismatch kept unpaid, and an uncertain outcome resolved by replaying the identical idempotent request.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/payment-requests-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/payment-requests-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/payment-requests-node-20261103204626680.json"
-    },
-    {
-      "id": "store-till-node",
-      "purpose": "Online store and local till: server prices with tax included, stock that cannot be oversold (including a multi-process race for the last item), idempotent orders and private customer links, payment evidence before completion, restocking on cancel; till sessions with computed change, gap-free append-only receipts, latest-only voids, refunds limited to what was sold, and explained cash variance.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/store-till-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/store-till-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/store-till-node-20261103205129390.json"
-    },
-    {
-      "id": "messaging-node",
-      "purpose": "SMS and WhatsApp: no sending before a live provider test with the current settings and owner activation, purpose-specific permission with wording evidence re-checked at send time, STOP/START suppression, segment counting and monthly caps, uncertain outcomes never auto-retried, signed Twilio and Meta callbacks applied once without downgrade, the WhatsApp 24-hour window and template purposes, and provider adapters mapping definite versus retryable failures.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/messaging-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/messaging-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/messaging-node-20261103205635736.json"
-    },
-    {
-      "id": "service-queue-packs-node",
-      "purpose": "Accessibility review (journey checks, retest evidence, no accepted blockers), privacy requests (30-day due date, identity before work, owner completion or refusal with a recorded legal reason, public cannot set staff fields), access reviews, training sign-off and change requests with owner-agreed scope and verification.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/service-queue-packs-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/service-queue-packs-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/service-queue-packs-node-20261103210154563.json"
-    },
-    {
-      "id": "queue-update-keeps-assignment",
-      "purpose": "Editing a queue item keeps its assignee, due date and priority unless they are sent, an explicit empty value clears them, and invalid values are refused.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/queue-update-keeps-assignment/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/queue-update-keeps-assignment/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/queue-update-keeps-assignment-20261103210157210.json"
-    },
-    {
-      "id": "budgets-chat-node",
-      "purpose": "Spending budgets reserve atomically (a multi-process race never exceeds the limit), commit actual cost with visible overruns, release and expire holds, pause, alert and accept owner overrides; web chat answers only from published approved entries with the source and a disclosure, refuses ties and unclear matches, escalates to a person, logs gaps and prunes question text.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/budgets-chat-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/budgets-chat-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/budgets-chat-node-20261103210558796.json"
-    },
-    {
-      "id": "growth-measurement-node",
-      "purpose": "Keyword observations keep method and source and never present estimates as measured or missing data as zero; ad campaigns need owner budget approval, a platform campaign ID to go live, record spend lines once and show cost per result only with measured conversions; analytics stores only consented allow-listed events without identifiers, deduplicates event IDs, strips query strings and reports uncollected days as unknown.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/growth-measurement-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/growth-measurement-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/growth-measurement-node-20261103211041944.json"
-    },
-    {
-      "id": "content-signing-node",
-      "purpose": "Translations publish only reviewed text, flag fallbacks and outdated translations after source edits, and list hreflang only for fully reviewed pages; simple e-signatures freeze the text hash, require the invited name, consent and the seen hash, expire, and keep a self-verifying hash chain that detects tampering; draft review requires checked claims, campaign audience permission, owner approval and a recorded hand-off.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/content-signing-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/content-signing-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/content-signing-node-20261103211505810.json"
-    },
-    {
-      "id": "operations-node",
-      "purpose": "Operations: consistent VACUUM INTO backups with hash and row-count manifests kept by count, restore drills on a copy returned through the real async handler, detection of tampered or missing copies, health failing on stale backups and warning on failed drills or items needing a person, an ok/warn/fail-only public status, and owner-only actions.",
-      "status": "completed",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/operations-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/operations-node/boundaries.test.mjs"
-        }
-      ],
-      "receipt": "tests/completed/operations-node-20261103211815992.json"
-    },
-    {
-      "id": "call-handling-node",
-      "purpose": "Call handling: signed Twilio Voice steps, menu, hours, forwarding only in opening hours under a daily cap, disclosure before recording, one callback per call from the call log, escaped TwiML, forged or unconfigured requests refused.",
-      "status": "active",
-      "tests": [
-        {
-          "role": "behavior",
-          "path": "tests/pairs/call-handling-node/behavior.test.mjs"
-        },
-        {
-          "role": "boundaries",
-          "path": "tests/pairs/call-handling-node/boundaries.test.mjs"
-        }
-      ]
+      "receipt": "tests/completed/ue-worker-heartbeat-20261105155403566.json"
     }
   ]
 }

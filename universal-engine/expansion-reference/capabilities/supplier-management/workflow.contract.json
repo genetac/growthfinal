@@ -1,0 +1,97 @@
+{
+  "id": "supplier-management",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "draft",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "draft",
+    "reviewed"
+  ],
+  "configFields": [
+    "requestedUnits",
+    "quoteExpiresAt",
+    "comparableUnit"
+  ],
+  "actions": [
+    {
+      "action": "review-offer",
+      "from": [
+        "draft"
+      ],
+      "to": "reviewed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "document",
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "approve-proposal",
+      "from": [
+        "reviewed"
+      ],
+      "to": "approved",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-purchase",
+      "from": [
+        "approved"
+      ],
+      "to": "ordered",
+      "inputFields": [
+        "purchaseReference"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-receipt",
+      "from": [
+        "ordered",
+        "partial"
+      ],
+      "to": "partial",
+      "inputFields": [
+        "receiptId",
+        "receivedUnits"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "close",
+      "from": [
+        "received"
+      ],
+      "to": "closed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

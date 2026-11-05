@@ -1,0 +1,28 @@
+{
+ "common":["independent-code-review","host-build-and-module-registration","host-sign-in-actor-and-record-authorization","host-admin-client-ui-and-accessibility","client-scope-and-capacity-acceptance","secrets-and-key-rotation-drill","restore-with-current-erasure-journal","offsite-journal-and-backup-replication","monitoring-oncall-and-notification-drill","audit-export-and-retention-policy","rollback-and-incident-runbook"],
+ "import":["real-file-encoding-unit-and-identity-mapping","duplicate-and-partial-import-acceptance"],
+ "specialist":{
+  "cash-flow":["cash-source-completeness-and-economic-event-reconciliation"],
+  "tax-workspace":["qualified-jurisdiction-rule-and-filing-review"],
+  "fx-exposure":["rate-authority-direction-exponents-and-age-review"],
+  "spend-control":["opening-balances-commitments-and-reconciliation-review"],
+  "order-operations":["commercial-source-authority-and-compensation-review"],
+  "delivery-quality":["client-quality-checkpoint-and-rework-scope-review"],
+  "process-insights":["clock-stage-and-case-completeness-review"],
+  "supplier-management":["supplier-qualification-unit-and-purchase-authority-review"],
+  "logistics":["carrier-source-and-delivery-acceptance-review"],
+  "demand-planning":["stockout-promotion-period-and-holdout-review"],
+  "recruiting":["employment-privacy-retention-and-manual-decision-review"],
+  "staff-feedback":["upstream-anonymity-cohort-and-reidentification-review"],
+  "goals-feedback":["metric-source-and-private-feedback-visibility-review"],
+  "security-events":["detector-coverage-response-authority-and-recovery-review"],
+  "compliance-workspace":["qualified-applicability-rule-and-evidence-review"],
+  "contract-lifecycle":["executed-document-signature-and-renewal-law-review"],
+  "dispute-casework":["scheme-timezone-deadline-and-submission-review"],
+  "policy-register":["policy-authority-revision-and-staff-identity-review"],
+  "sustainability-records":["factor-license-version-units-and-boundary-review"],
+  "risk-register":["risk-appetite-control-effectiveness-and-acceptance-review"],
+  "continuity":["real-dependency-failover-and-people-recovery-drill"],
+  "trade-watch":["qualified-authoritative-source-and-applicability-review"]
+ }
+}

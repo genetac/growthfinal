@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Growthfinal engine review workspace</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">GROWTHFINAL · UNIVERSAL ENGINE</p>
+      <h1>Business workspace</h1>
+      <p>
+        A private operator console for the separate engine. Independent review
+        and real host acceptance are pending.
+      </p>
+    </header>
+    <main>
+      <section aria-labelledby="access">
+        <h2 id="access">Connect your private workspace</h2>
+        <form id="access-form">
+          <label
+            >Access token<input
+              id="token"
+              type="password"
+              autocomplete="off"
+              required /></label
+          ><label
+            >Business identifier<input
+              id="business"
+              value="biz"
+              required
+              pattern="[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}" /></label
+          ><button>Open workspace</button>
+        </form>
+        <p id="status" role="status" aria-live="polite">
+          Start with the operator init command to generate a private token.
+        </p>
+      </section>
+      <section aria-labelledby="alerts" id="alerts-section">
+        <h2 id="alerts">Care alerts</h2>
+        <p>
+          Findings sent by this business's Growthfinal installations, and
+          installation health problems (including a missing health report). Seeing an
+          alert or receiving its email is not acknowledgement: a person
+          acknowledges it here, then resolves it separately.
+        </p>
+        <form id="alerts-form">
+          <label
+            >Show<select id="alert-state">
+              <option value="open">Open</option>
+              <option value="acknowledged">Acknowledged</option>
+              <option value="resolved">Resolved</option>
+              <option value="">All</option>
+            </select></label
+          ><button>Load alerts</button>
+        </form>
+        <p id="alert-summary" class="muted">Open a workspace to see alerts.</p>
+        <ul id="alert-list" class="alert-list" aria-live="polite"></ul>
+        <details id="recipients">
+          <summary>Email recipients for this business</summary>
+          <form id="recipients-form">
+            <label
+              >Addresses (comma separated, up to 10)<input
+                id="recipient-email"
+                type="text"
+                autocomplete="off"
+                placeholder="owner@example.com, manager@example.com" /></label
+            ><label class="check"
+              ><input id="recipient-enabled" type="checkbox" />Send an email
+              when a new alert opens</label
+            ><label
+              >Webhook<select id="recipient-webhook">
+                <option value="">None</option>
+              </select></label
+            ><label
+              >Escalate if not acknowledged after (minutes, blank for
+              never)<input
+                id="escalate-minutes"
+                type="number"
+                min="5"
+                max="10080"
+                step="1" /></label
+            ><label
+              >Escalation addresses (comma separated, up to 10)<input
+                id="escalation-email"
+                type="text"
+                autocomplete="off"
+                placeholder="director@example.com" /></label
+            ><button>Save recipients</button>
+          </form>
+          <p id="recipient-status" class="muted"></p>
+        </details>
+      </section>
+      <section aria-labelledby="installations" id="installations-section">
+        <h2 id="installations">Installations</h2>
+        <p>
+          Register each Growthfinal site that sends events for this business.
+          Its token is shown once, can only send events for this business and
+          this installation, and lasts at most 90 days: rotate it before it
+          expires. Revoking ends every token of the installation.
+        </p>
+        <form id="register-form">
+          <label
+            >Installation ID<input
+              id="install-id"
+              required
+              pattern="[A-Za-z0-9][A-Za-z0-9_.:\-]{0,95}"
+              placeholder="gf-shop-main" /></label
+          ><label
+            >Name<input id="install-label" required maxlength="120"
+              placeholder="Main shop site" /></label
+          ><label
+            >Runtime<select id="install-runtime">
+              <option value="php">PHP</option>
+              <option value="node">Node</option>
+            </select></label
+          ><label
+            >Token lifetime (days, 1-90)<input
+              id="install-days"
+              type="number"
+              min="1"
+              max="90"
+              value="90" /></label
+          ><button>Register installation</button>
+        </form>
+        <div id="install-secret" class="secret" hidden>
+          <p>
+            <strong>Copy these settings now.</strong> The token is not shown
+            again. Put them in the installation's server environment (not in
+            the site files), together with GROWTH_UE_URL.
+          </p>
+          <pre id="install-secret-text"></pre>
+          <button id="install-secret-hide" type="button">I have stored it</button>
+        </div>
+        <p id="install-summary" class="muted">Open a workspace to see installations.</p>
+        <ul id="install-list" class="alert-list" aria-live="polite"></ul>
+      </section>
+      <section aria-labelledby="health" id="health-section">
+        <h2 id="health">Health</h2>
+        <p>
+          Each dimension is shown on its own; there is no single overall
+          status. Unknown, stale or not configured is never shown as healthy.
+          Installations report counts and times only.
+        </p>
+        <form id="health-form"><button>Refresh health</button></form>
+        <p id="health-summary" class="muted">Open a workspace to see health.</p>
+        <ul id="health-list" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section>
+        <h2>Confirm business identity</h2>
+        <form id="business-form">
+          <label>Business name<input id="business-name" required /></label
+          ><label>Location<input id="location" required /></label
+          ><label
+            >Identity evidence or source<input
+              id="identity-source"
+              required /></label
+          ><label class="check"
+            ><input id="confirmed" type="checkbox" required />I have confirmed
+            the exact business and location.</label
+          ><button>Record identity</button>
+        </form>
+      </section>
+      <section>
+        <h2>Business and module map</h2>
+        <p>
+          Choose relevant scopes. Saving a selection records a proposal; each
+          module still needs implementation and host acceptance.
+        </p>
+        <div id="business-node" class="business-node">Select a business</div>
+        <label
+          >Find a module<input
+            id="filter"
+            type="search"
+            placeholder="CRM, cash-flow, reservations…"
+        /></label>
+        <div
+          id="module-grid"
+          class="module-grid"
+          aria-label="Selectable business scopes"
+        ></div>
+        <button id="save-selection" type="button">
+          Save proposed selection
+        </button>
+        <p id="selection-status"></p>
+      </section>
+      <section>
+        <h2>Records and evidence</h2>
+        <form id="records-form">
+          <label
+            >Record type<select id="record-type">
+              <option>business</option>
+              <option>contact</option>
+              <option>website</option>
+              <option>intake</option>
+              <option>evidence</option>
+              <option>proposal</option>
+              <option>workflow-run</option>
+              <option>finding</option>
+              <option>check</option>
+              <option>document</option>
+              <option>connection</option>
+              <option>resource</option>
+              <option>usage</option>
+            </select></label
+          ><button>Load records</button>
+        </form>
+        <pre id="records" tabindex="0">No records loaded.</pre>
+      </section>
+      <section>
+        <h2>Audit history</h2>
+        <button id="audit" type="button">Load actual business events</button>
+        <pre id="audit-output" tabindex="0">No events loaded.</pre>
+      </section>
+      <details>
+        <summary>Reviewer command console</summary>
+        <p>
+          Commands run through the same permissions, validation and retry
+          controls as the API. Use synthetic data for review.
+        </p>
+        <form id="command-form">
+          <label
+            >Operation<input
+              id="operation"
+              value="data.create"
+              required /></label
+          ><label>Command key<input id="command-key" required /></label
+          ><label
+            >Input JSON<textarea id="command-input" rows="9">
+{"type":"contact","id":"synthetic-contact","data":{"name":"Synthetic contact","purpose":"service"}}</textarea></label
+          ><button>Submit command</button>
+        </form>
+        <pre id="command-output" tabindex="0"></pre>
+      </details>
+    </main>
+    <footer>
+      Local review candidate · verified facts, manual inputs, estimates and
+      unknowns must remain distinguishable.
+    </footer>
+  </body>
+</html>

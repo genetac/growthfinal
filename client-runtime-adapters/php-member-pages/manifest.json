@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "purpose": "Ready-made pages for the PHP kits, built from the Node kit source (plan D6, option B). The PHP API is not included.",
-  "sourceSha256": "fdb6409c7fdab2a617358f8b702991d41dffea58422ac23cbbe0676ab5a1a154",
-  "archiveSha256": "788fdc966fa41879f0b0829a294dbf35058aee6a2b02b264ed74123db39b3993",
-  "files": 196,
-  "bytes": 6858065,
+  "sourceSha256": "66687648ed0988dbc3c7be6121464280f86c875e2f38ea604e917a78b37b229b",
+  "archiveSha256": "0bc7f26ab8ce2ae29023295af58f70784f72218264dbbc0128d9c26c164aee1f",
+  "files": 197,
+  "bytes": 6896015,
   "builtWith": {
     "next": "16.4.3",
     "prisma": "Rust-free client with libSQL, build only",

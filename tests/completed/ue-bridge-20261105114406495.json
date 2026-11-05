@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "ue-bridge",
+  "status": "completed",
+  "completedAt": "2026-11-05T11:44:06.495Z",
+  "sourceBaseCommit": "e371a7bf9487e2a1ac871a528e92edd43ce56e95",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/ue-bridge/behavior.test.mjs tests/pairs/ue-bridge/boundaries.test.mjs",
+  "result": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "86c3962807f0fb446d072e681e209e106a09bbb4e8609930901e550ee0ed71cb",
+  "testFiles": [
+    {
+      "path": "tests/pairs/ue-bridge/behavior.test.mjs",
+      "sha256": "ddca39bdc889de2af16245c2f55c40113c24d64f8b65806f6dcd0ca7186c0d2a"
+    },
+    {
+      "path": "tests/pairs/ue-bridge/boundaries.test.mjs",
+      "sha256": "e3bae50f7d147702cec0f18251d0eb344befb580a01a89dd19e0da9315412569"
+    }
+  ]
+}

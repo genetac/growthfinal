@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "human-handoff-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T09:10:08.398Z",
+  "sourceBaseCommit": "394128fd84a70dc28fdd63a083288e4fa7ef088f",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/human-handoff-php/behavior.test.mjs tests/pairs/human-handoff-php/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "5fe7d8392fe30bb0b2e23cd764af55b0b67a951c28c8f9457094460c9ef7f98b",
+  "testFiles": [
+    {
+      "path": "tests/pairs/human-handoff-php/behavior.test.mjs",
+      "sha256": "1f311b18a91651315da8eb79636e058c00e681f7a62a61410e346ef06e574518"
+    },
+    {
+      "path": "tests/pairs/human-handoff-php/boundaries.test.mjs",
+      "sha256": "8bc12431a5fd7d3b1e1aa42060010d7e09241f90ff74baa6d64b8d3169ece861"
+    }
+  ]
+}

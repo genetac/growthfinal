@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "quotes-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T10:22:37.677Z",
+  "sourceBaseCommit": "bdbfab8d5abb3aceae31f91a3a82febc52dbe6e6",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/quotes-php/behavior.test.mjs tests/pairs/quotes-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "fe480a09885ee04737fe6cb63faedcd2f654ce44c40b4e8f7db1e10a20037ec4",
+  "testFiles": [
+    {
+      "path": "tests/pairs/quotes-php/behavior.test.mjs",
+      "sha256": "63e1dd20e87901db7c3e4f9690314abdaa0f8980aa2115a0eff9b804ce1d0416"
+    },
+    {
+      "path": "tests/pairs/quotes-php/boundaries.test.mjs",
+      "sha256": "c5e7368afc88cb6d6705ddb5f82b851e6d06261c5a13a1097c8eb15dd63242d9"
+    }
+  ]
+}

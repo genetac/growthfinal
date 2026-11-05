@@ -1,0 +1,160 @@
+{
+  "id": "spend-control",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "open",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "open",
+    "reviewed"
+  ],
+  "configFields": [],
+  "actions": [
+    {
+      "action": "reserve",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "commitmentId",
+        "amountMinor"
+      ],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "release",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "commitmentId"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-expense",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "commitmentId",
+        "expenseId",
+        "amountMinor"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "submit-close",
+      "from": [
+        "open"
+      ],
+      "to": "reviewed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "approve-close",
+      "from": [
+        "reviewed"
+      ],
+      "to": "closed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "invoice-part",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "commitmentId",
+        "expenseId",
+        "amountMinor"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "increase-reservation",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "commitmentId",
+        "amountMinor"
+      ],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-credit",
+      "from": [
+        "open"
+      ],
+      "to": "open",
+      "inputFields": [
+        "creditId",
+        "expenseId",
+        "amountMinor"
+      ],
+      "requiredEvidenceKinds": [
+        "receipt"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "reopen",
+      "from": [
+        "closed"
+      ],
+      "to": "open",
+      "inputFields": [
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": true
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

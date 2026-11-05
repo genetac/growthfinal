@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "online-store-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T13:27:25.208Z",
+  "sourceBaseCommit": "9d08e6b2545bdf25b2197d978fcd61e0eb40bf09",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/online-store-php/behavior.test.mjs tests/pairs/online-store-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "dc26bf9c481bedfa8c91b74f504c419b465652ff3e00559b59bef511d6539963",
+  "testFiles": [
+    {
+      "path": "tests/pairs/online-store-php/behavior.test.mjs",
+      "sha256": "32a126e312f88fd038dfd058bd304f1014c0dd1b1166a5585eef466c4b5a9e1c"
+    },
+    {
+      "path": "tests/pairs/online-store-php/boundaries.test.mjs",
+      "sha256": "e291d738a46919596044cb05325ff9663da801c97ba7ac0b12eb5bac2808ca4f"
+    }
+  ]
+}

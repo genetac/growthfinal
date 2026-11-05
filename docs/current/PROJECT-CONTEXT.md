@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 3 November 2026. Repository: **genetac/growthfinal**, private, `main`.
+Updated: 4 November 2026. Repository: **genetac/growthfinal**, private, `main`.
 
 ## Baseline and priorities
 
@@ -23,6 +23,40 @@ Do not load every verification report or every versioned contract into context. 
 rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
 The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. Current Python stealth/error rendering fallback and robots-error allow were observed, not fixed by the planning update. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+
+## Module packs on Node and PHP (4 November 2026)
+
+38 module packs live in `client-runtime-adapters/modules/<id>/`. Each pack has `module.json`, a Node `store.ts`/`api.ts`, and a PHP twin in `php/Pack.php`. They share kernels in `client-runtime-adapters/kernel/node/` and `kernel/php/`. `scripts/generate-client-module-packs.mjs` produces the generated sources and each pack's `contract.json` (permission, command field lists, owner gating, public routes, UI schema and queue configuration) from the Node API, so PHP enforces the same declaration. The client builder installs Node packs into Node kits, and the PHP kernel, pack folders and routes into PHP kits. It refuses a PHP build for any pack without a twin.
+
+PHP parity is a tested claim, not an assumption: `tests/helpers/php-parity.mjs` and `php-pack-harness.php` run one script of requests, direct store calls, signed webhooks and scripted provider responses against both runtimes and compare normalized answers, stored rows and outbound requests. This is controlled local verification. No real host, provider account, PHP 8.1 or Linux run is behind it. Intake and appointments keep their standalone Node sources and bespoke pages, now built on the kernel's `ScopedStore` and `ModuleError`; since 4 November their PHP twins in `client-runtime-adapters/standalone/php/` run on the PHP module kernel with the same routes, tables and pages, checked by `tests/helpers/standalone-parity.mjs` against the Node routes (pairs `intake-php`, `appointments-php`).
+
+Audit fixes of 4 November (pair `audit-p0-fixes`, both runtimes): complete messaging exports, uncapped caller erasure, staff-only booking of members-only classes until member sign-in exists, no automatic retry of ambiguous SMS outcomes, exact SMS segments, safe-integer money totals and streaming-bounded webhook bodies. `npm run typecheck` is green: `tsconfig.json` maps the kit `@/lib` aliases to the type-only `client-runtime-adapters/standalone/kit-host-contract.ts`. The P1 audit items were fixed the same day:
+- `lib/solution-catalog.ts` separates `requires` (added automatically) from `recommends` (suggested only).
+- Packs declare `partialSolutions`, so a slice keeps the service's own delivery type.
+- `ScopedStore.integration(module, view)` makes an optional read follow the client's enabled modules. Kits register their module guard with it.
+- The kernel-owned `growth_stock_holds` ledger connects the online store with inventory when inventory is the stock authority.
+- `growth_payment_status_v1` lets the store reconcile paid payment requests.
+
+What remains is listed in the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md).
+
+## Expansion capabilities and the Universal Engine (5 November 2026, branch `feature/universal-engine-expansion`)
+
+- The Universal Engine review package is imported as the isolated operator-side component `universal-engine/` (own package, excluded from the root typecheck, never in client kits; pair `universal-engine-component`). Its Windows defects are repaired.
+- The kernel now has an **evidence-workflow service** (`kernel/node/workflow.ts`, `kernel/php/Workflow.php`). It runs a pack's language-neutral workflow contract and handles evidence verified by another person, validity windows, revocation, the independent-actor rule, append-only history, and care findings that only a passing check closes. `contract.json` carries the workflow contract to PHP.
+- **cash-flow** is the first of the 22 capabilities rebuilt as a native pack (39 packs now), end to end on Node and PHP (pair `cash-flow`). It is provisional and mapped as a partial slice of the accounting solution.
+- Batch 1 adds **tax-workspace, fx-exposure, risk-register and policy-register** (43 packs) on the kernel's record-workflow layer, which handles typed records, edits before the workflow starts, export, erasure and the console (pair `expansion-batch-1`).
+- Batch 2 adds **security-events, compliance-workspace, contract-lifecycle, dispute-casework and continuity** (48 packs; pair `expansion-batch-2`).
+- Batch 3 adds **recruiting, staff-feedback, goals-feedback, sustainability-records and trade-watch** (53 packs; pair `expansion-batch-3`).
+- Batch 4 adds the linked capabilities **spend-control, order-operations, delivery-quality, process-insights, supplier-management, logistics and demand-planning** (60 packs; pair `expansion-batch-4`). They read expenses, online store, field service and inventory through versioned views and never write to them.
+- **UE Bridge v0.1** ([bridge record](UE-BRIDGE.md), pair `ue-bridge`). LOCAL, CONNECTED and refused UE_MANAGED modes; a kernel outbox written with each care finding (Node and PHP); cron delivery with leases and backoff; engine-side alerts with separate acknowledgement and resolution; token-derived business scope; outage, duplicate and two-business isolation checks.
+- **Alerts screen and email** (pair `ue-alert-email`). The engine console lists alerts and lets a person acknowledge and resolve them; managers choose email recipients; the worker sends alert emails over TLS SMTP. Checked in a browser locally; no real mail provider yet.
+- **Escalation and webhook** (pair `ue-alert-escalation`). Businesses pick an operator-defined, signed webhook target and an escalation window; an alert nobody acknowledges in time escalates once by email and webhook. Checked locally only; no real receiver yet.
+- **Installation health** (pair `ue-health`). Kits send a counts-and-times health snapshot after each cron run; the engine shows five separate health dimensions (UE service, provider API, resources, application, data integrity) without a single overall status. Provider API and data integrity are honestly reported as not configured / unknown. Checked locally only.
+- **Health alerts** (pair `ue-health-alerts`). Health problems and missing reports open one routed alert per incident (email, webhook, escalation), marked healthy again when the installation recovers; people still acknowledge and resolve. Checked locally only.
+- **Installation setup** (pair `ue-installations`). Administrators register each site in the engine console, get its token and settings once, rotate with an overlap and revoke; a registered token can only speak for its own installation. Checked locally only.
+- **Expiry reminders** (pair `ue-expiry-reminders`). Credential alerts 14 days before and at token expiry, routed like other alerts and settled by rotation or revocation. The engine worker's own token still needs operator renewal. Checked locally only.
+- **Worker heartbeat** (pair `ue-worker-heartbeat`). The engine worker records liveness and its token expiry; the health view and public `/health` show a stopped worker or an expiring worker token. An external uptime monitor is still needed to alert when the worker stops. Checked locally only.
+- **All 22 capabilities now exist as native packs.** They are verified locally only and remain provisional: no independent review, browser walk-through, real host, PHP 8.1/Linux run or client acceptance yet. Open gaps: inventory posting of supplier receipts, and a local-till link. Status, ownership and evidence per capability: [expansion record](EXPANSION-CAPABILITY-RECORD.md).
 
 ## Layer-by-layer module review (3 November 2026)
 

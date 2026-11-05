@@ -16,7 +16,7 @@ export const api:ModuleApi<OperationsStore>={
  },
  /** Uptime monitors get only ok/warn/fail, never details. */
  publicQueries:{status:{run:({store,now})=>({status:store.health(now).status})}},
- ui:{title:'Operations',intro:'Take a consistent backup of the module database while the site runs, keep a fixed number of copies, and run a restore drill on a copy to prove a backup can be restored. Copy backups off this server (for example to encrypted cloud storage) as part of your hosting routine. Health warns about stale backups and items that need a person.',
+ ui:{title:'Operations',intro:'Take a consistent backup of the module database while the site runs, keep a fixed number of copies, and run a restore drill on a copy to prove a backup can be restored. Copy backups off this server (for example to encrypted cloud storage) as part of your hosting routine. Health warns about stale backups and items that need a person. This covers only the module database, not a whole-client restore: the main site database, uploaded files, secrets and offsite copies follow the backup routine of the host.',
   views:[{query:'health',title:'Health',columns:[{key:'name',label:'Check'},{key:'status',label:'Status'},{key:'detail',label:'Detail'}]},
    {query:'backups',title:'Backups',columns:[{key:'createdAt',label:'Taken'},{key:'file',label:'File'},{key:'bytes',label:'Bytes'},{key:'sha256',label:'SHA-256'},{key:'removed',label:'Removed'},{key:'lastDrill.ok',label:'Drill ok'},{key:'lastDrill.at',label:'Drilled'}],
     rowActions:[{command:'drill',label:'Restore drill',owner:true,map:{id:'id'}}]}],

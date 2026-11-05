@@ -5,7 +5,7 @@
   "solutions": ["field-service"],
   "permission": "orders",
   "node": "Generated Node source provides jobs from request through scheduling, dispatch to an assigned technician, on-site, follow-up and completion with work notes and named confirmation, conflict-safe edits, a technician run sheet, export and erasure. Appointment booking, quotes, stock and invoices are optional and not included; offline mobile use is not included. Actual build and host acceptance remain open.",
-  "php": "Field service jobs are not yet implemented or verified in the PHP client.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open.",
   "story": {"group": "operations", "icon": "settings", "headline": "Send the right person to every job.", "plain": "Schedule and dispatch jobs, and record the work done on site.", "benefit": "Every job has an owner and a confirmed result.", "example": "A boiler repair is dispatched, completed and confirmed", "steps": ["Log the request", "Schedule and dispatch a technician", "Record the work and confirmation"], "question": "What types of jobs and arrival windows do you offer?"},
   "adminLabel": "Field jobs",
   "acceptance": "Field jobs: take a test job to completion at /growth-console.html?module=field-service and print a run sheet. This is a browser page; offline use on site is not included. Customer details are erasable after the agreed retention period.",

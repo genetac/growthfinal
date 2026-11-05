@@ -1,0 +1,71 @@
+// Per-pack scripts for the queue-backed PHP twins: valid data, a path through the states that satisfies the pack's rules,
+// the pack's own rule refusals ("walks": create an item and try a path), and its extra commands and queries.
+const walk=(steps,offset,{as='owner',title='Walk',data,path,actor})=>{
+ const start=offset+steps.length;steps.push({as,actor,body:{action:'create',title,data}});
+ path.forEach((state,i)=>steps.push({as,actor,body:{action:'move',id:'$'+start+'.id',state,revision:i===0?1:'$'+(start+i)+'.revision'}}));
+ return steps;
+};
+/** offset: how many steps run before this script, so "$N" references point at the right responses. */
+export function packScript(spec,offset=0){
+ const steps=[];
+ for(const w of spec.walks??[])walk(steps,offset,w);
+ for(const s of spec.extra??[])steps.push(JSON.parse(JSON.stringify(s).replaceAll('$__P','$'+(offset+steps.length-1))));
+ for(const w of spec.walks2??[])walk(steps,offset,w);
+ return steps;
+}
+export const queuePackSpecs={
+ 'access-review':{data:{system:'Hosting',area:'backups',findings:'Two admins, one former contractor',nextReview:'2027-02-01'},publicData:null,moveTo:['reviewing','confirmed'],
+  walks:[{data:{system:'Client admin',area:'two-factor'},path:['reviewing','confirmed']},{data:{system:'Domain',area:'accounts-and-roles',findings:'Old login'},path:['reviewing','changes_needed','reviewing']},{as:'staff',data:{system:'Backups',area:'backups',findings:'ok',nextReview:'2027-01-01'},path:['reviewing','confirmed']}],
+  extra:[{as:'owner',body:{action:'start-cycle',due:'2026-12-01'}},{as:'owner',body:{action:'start-cycle',due:'soon'}},{as:'staff',body:{action:'start-cycle',due:'2026-12-01'}},{as:'staff',unordered:true,query:{query:'list',state:'due'}}],
+  badData:[{system:'Hosting'},{system:'Hosting',area:'everything'},{system:'Hosting',area:'backups',nextReview:'tomorrow'}]},
+ 'accessibility-review':{data:{journey:'Book an appointment',criterion:'2.1.1 Keyboard',severity:'serious',observation:'Focus is lost in the date picker',method:'keyboard',retestEvidence:'Tab order rechecked on 3 Nov'},moveTo:['fixing','retest','resolved'],
+  walks:[{data:{journey:'Checkout',criterion:'1.4.3 Contrast (minimum)',severity:'minor',observation:'Grey on grey',method:'contrast-tool'},path:['fixing','retest','resolved']},{data:{journey:'Checkout',criterion:'other',severity:'blocker',observation:'Cannot pay by keyboard',method:'keyboard',riskReason:'Vendor widget'},path:['accepted_risk']},{data:{journey:'Menu',criterion:'2.4.7 Focus visible',severity:'minor',observation:'x',method:'keyboard'},path:['accepted_risk']},{as:'staff',data:{journey:'Menu',criterion:'2.4.7 Focus visible',severity:'minor',observation:'x',method:'keyboard',riskReason:'Low impact'},path:['accepted_risk']}],
+  extra:[{as:'staff',body:{action:'start-journey',journey:'Contact form',dueDate:'2026-12-01'}},{as:'staff',body:{action:'start-journey',journey:'Contact form',dueDate:'2026-13-01'}},{as:'staff',body:{action:'start-journey',journey:'Gift cards'}},{as:'staff',query:{query:'summary'}}],
+  badData:[{journey:'x',criterion:'9.9.9',severity:'minor',observation:'x',method:'keyboard'},{journey:'x',criterion:'other',severity:'minor',observation:'x'}]},
+ 'change-requests':{data:{kind:'fault',severity:'feature-broken',module:'Bookings',steps:'The confirmation email never arrives',scope:'Covered by support',verification:'Booked twice, both emails arrived'},moveTo:['triaged','agreed','in_progress','ready_for_check','done'],
+  walks:[{data:{kind:'change',severity:'cosmetic',steps:'New logo'},path:['triaged','agreed']},{as:'staff',data:{kind:'change',severity:'cosmetic',steps:'New logo',scope:'Extra work'},path:['triaged','agreed']},{data:{kind:'fault',severity:'degraded',steps:'Slow',scope:'Covered'},path:['triaged','agreed','in_progress','ready_for_check','done']},{data:{kind:'question',severity:'not-applicable',steps:'?'},path:['declined','new','triaged']}],
+  badData:[{kind:'fault',severity:'apocalypse',steps:'x'},{kind:'fault',steps:'x'}]},
+ 'citations':{data:{directory:'Yelp',listingUrl:'https://yelp.example/biz/1',listedName:'Alma Café',listedAddress:'Gedimino pr. 1, Vilnius',listedPhone:'+370 600 00001',evidence:'Screenshot 3 Nov'},moveTo:[],
+  walks:[{data:{directory:'Early'},path:['submitted']}],
+  extra:[{as:'staff',query:{query:'identity'}},{as:'staff',body:{action:'confirm-identity',identity:{name:'Alma Cafe',address:'Gedimino pr. 1, Vilnius'}}},{as:'owner',body:{action:'confirm-identity',identity:{name:'x',address:'y',extra:1}}},{as:'owner',body:{action:'confirm-identity',identity:{name:'Alma Café',address:'Gedimino pr. 1, Vilnius',phone:'+370 600 00001'}}},{as:'staff',query:{query:'identity'}}],
+  walks2:[{data:{directory:'Yelp',listingUrl:'https://yelp.example/biz/1',listedName:'ALMA café',listedAddress:'Gedimino pr 1 Vilnius',listedPhone:'+370 (600) 00001',evidence:'Screenshot'},path:['submitted','verified']},{data:{directory:'Bing',listingUrl:'https://bing.example/1',listedName:'Alma Kavine',listedAddress:'Gedimino pr. 1, Vilnius',evidence:'Screenshot'},path:['submitted','verified']},{data:{directory:'Apple',listedName:'Alma Café'},path:['submitted','verified']}],
+  badData:[{directory:'Yelp',listingUrl:'ftp://yelp.example'},{directory:'Yelp',listingUrl:'not a url'}]},
+ 'content-program':{data:{destination:'website-article',targetQuery:'brunch in Vilnius',language:'lt',evidence:'Menu and opening hours approved',draftLink:'https://docs.example/d/1',claimsChecked:true,publishedLink:'https://alma.example/brunch'},moveTo:['drafting','review','approved','published','archived'],
+  walks:[{data:{destination:'social'},path:['drafting','review']},{data:{destination:'social',draftLink:'https://docs.example/2',claimsChecked:'yes'},path:['drafting','review']},{data:{destination:'social',draftLink:'https://docs.example/2',claimsChecked:false,evidence:'x'},path:['drafting','review','approved']},{data:{destination:'newsletter',draftLink:'https://docs.example/3',claimsChecked:true,evidence:'x'},path:['drafting','review','approved','published']}],
+  badData:[{destination:'billboard'},{destination:'social',claimsChecked:'yes'},{destination:'social',language:'english-language'}]},
+ 'customer-retention':{data:{customerName:'Ada',email:'ada@example.test',segment:'No visit in 90 days',purpose:'service',channel:'phone'},moveTo:['contacted','converted','closed'],
+  walks:[{data:{customerName:'Bo',email:'bo@example.test',phone:'+370 600 00002',segment:'Lapsed',purpose:'marketing',channel:'email',permissionRecorded:true},path:['contacted','opted_out']},{data:{customerName:'Bo again',email:'BO@example.test',segment:'Lapsed',purpose:'marketing',channel:'sms',permissionRecorded:true},path:['contacted']},{data:{customerName:'Bo phone',phone:'+370-600-00002',segment:'Lapsed',purpose:'marketing',channel:'phone',permissionRecorded:true},path:['contacted']},{data:{customerName:'Cy',segment:'Lapsed',purpose:'marketing',channel:'email'},path:['contacted']},{data:{customerName:'Di',segment:'Lapsed',purpose:'marketing',channel:'in-person'},path:['contacted']}],
+  extra:[{as:'staff',query:{query:'segments'}}],
+  badData:[{customerName:'x',segment:'y',purpose:'spam',channel:'phone'},{customerName:'x',segment:'y',purpose:'service',channel:'phone',permissionRecorded:'yes'}]},
+ 'draft-review':{data:{kind:'reply',origin:'ai-assisted',sources:'Menu, opening hours',draft:'Thank you, we open at 9.',claimsChecked:true,handoff:'Front desk, Google reply'},moveTo:['review','approved','handed_off'],
+  walks:[{data:{kind:'summary',origin:'staff',sources:'x',draft:'y'},path:['review']},{data:{kind:'campaign-concept',origin:'staff',sources:'x',draft:'y',claimsChecked:true},path:['review','approved']},{data:{kind:'campaign-concept',origin:'staff',sources:'x',draft:'y',claimsChecked:true,audiencePermission:true,budgetMinor:5000},path:['review','approved','handed_off']}],
+  badData:[{kind:'reply',origin:'robot',sources:'x',draft:'y'},{kind:'reply',origin:'staff',sources:'x',draft:'y',budgetMinor:-1},{kind:'reply',origin:'staff',sources:'x',draft:'y',budgetMinor:1.5}]},
+ 'expenses':{data:{amountMinor:1250,currency:'EUR',vendor:'Maxima',spentOn:'2026-11-01',category:'supplies',receiptRef:'R-1',confirmDuplicate:true},moveTo:['approved','reimbursed'],
+  walks:[{as:'staff',data:{amountMinor:1250,currency:'EUR',vendor:'Maxima',spentOn:'2026-11-01',category:'supplies'},path:[]},{as:'staff',data:{amountMinor:1250,currency:'EUR',vendor:'Maxima',spentOn:'2026-11-01',category:'supplies',confirmDuplicate:true},path:['approved']},{as:'staff',data:{amountMinor:999,currency:'EUR',vendor:'Other',spentOn:'2026-11-02',category:'travel',receiptRef:'R-1'},path:[]},{data:{amountMinor:50000,currency:'JPY',vendor:'Tokyo',spentOn:'2026-11-02',category:'travel'},path:['rejected','submitted','approved']}],
+  extra:[{as:'staff',query:{query:'summary'}},{as:'owner',query:{query:'summary'}}],
+  badData:[{amountMinor:100,currency:'eur',vendor:'x',spentOn:'2026-11-01',category:'other'},{amountMinor:100,currency:'XXX',vendor:'x',spentOn:'2026-11-01',category:'other'},{amountMinor:'100',currency:'EUR',vendor:'x',spentOn:'2026-11-01',category:'other'}]},
+ 'field-service':{data:{customerName:'Ada',phone:'+370 600 00001',address:'Gedimino pr. 1',jobType:'Boiler service',scheduledDate:'2026-11-05',window:'09:00–12:00',workDone:'Replaced valve',customerConfirmedBy:'Ada'},assignedState:'scheduled',moveTo:['dispatched','on_site','completed'],
+  walks:[{data:{customerName:'Bo',address:'x',jobType:'y'},path:['scheduled']},{data:{customerName:'Bo',address:'x',jobType:'y',scheduledDate:'2026-11-05'},path:['scheduled','dispatched']},{data:{customerName:'Bo',address:'x',jobType:'y'},path:['cancelled','requested']}],
+  extra:[{as:'staff',query:{query:'run-sheet',assignee:'staff-2',date:'2026-11-05'}},{as:'staff',query:{query:'run-sheet',assignee:'staff-2',date:'today'}}],
+  badData:[{customerName:'x',jobType:'y'},{customerName:'x',address:'y',jobType:'z',scheduledDate:'5 Nov'}]},
+ 'local-seo':{data:{platform:'google-business-profile',field:'hours',currentValue:'9–17',proposedValue:'8–18',observedOn:'2026-01-02',evidence:'Screenshot'},moveTo:['approved','applied','verified'],
+  walks:[{data:{platform:'website',field:'phone',proposedValue:'+370'},path:['approved','applied','verified']},{as:'staff',data:{platform:'website',field:'phone',proposedValue:'+370'},path:['approved']},{data:{platform:'bing-places',field:'name',proposedValue:'Alma',evidence:'x',observedOn:'2026-10-30'},path:['approved','applied','verified']}],
+  extra:[{as:'staff',query:{query:'recheck'}},{as:'staff',now:'2027-03-01T10:00:00.000Z',query:{query:'recheck'}}],
+  badData:[{platform:'myspace',field:'name',proposedValue:'x'},{platform:'website',field:'name'}]},
+ 'privacy-requests':{data:{type:'access',name:'Ada',email:'ada@example.test',identityCheck:'Replied from the email on file',modulesChecked:'CRM export, bookings export',outcome:'Export sent 3 Nov'},publicData:{type:'erasure',name:'Bo',email:'bo@example.test',details:'Please delete my account'},moveTo:['verifying','in_progress','completed'],
+  walks:[{data:{type:'erasure',name:'Cy',email:'cy@example.test',receivedOn:'2026-10-01'},path:['verifying','in_progress']},{data:{type:'objection',name:'Di',email:'di@example.test'},path:['refused']},{as:'staff',data:{type:'objection',name:'Di',email:'di@example.test',refusalReason:'Legal hold'},path:['refused']}],
+  extra:[{as:'owner',query:{query:'export',email:'ADA@example.test'}}],
+  badData:[{type:'access',name:'x'},{type:'everything',name:'x',email:'x@example.test'},{type:'access',name:'x',email:'x@example.test',receivedOn:'2026-02-31'}]},
+ 'reputation':{data:{rating:5,source:'google',reviewUrl:'https://maps.example/r/1',comment:'Lovely brunch',response:'Thank you!'},publicData:{rating:2,comment:'Too slow',email:'x@example.test',consentToContact:false},moveTo:['responding','responded','closed'],
+  walks:[{data:{comment:'Cold coffee',email:'bo@example.test'},path:['responding']},{data:{comment:'Cold coffee',email:'bo@example.test',consentToContact:true},path:['responding','responded']},{data:{comment:'No email'},path:['responding']}],
+  badData:[{comment:'x',rating:6},{comment:'x',rating:4.5},{comment:'x',consentToContact:'yes'},{rating:3}]},
+ 'staff-onboarding':{data:{person:'Ada',flow:'onboarding',system:'Admin account',evidence:'Owner checked'},moveTo:['in_progress','done'],
+  walks:[{data:{person:'Bo',flow:'offboarding',revokesAccess:true},path:['skipped']},{data:{person:'Bo',flow:'offboarding',revokesAccess:true},path:['in_progress','done']},{data:{person:'Bo',flow:'offboarding',revokesAccess:true,evidence:'Owner removed the account'},path:['in_progress','done']},{data:{person:'Cy',flow:'onboarding'},path:['skipped','todo']}],
+  extra:[{as:'owner',body:{action:'start-flow',person:'Eve',flow:'offboarding',startDate:'2026-11-30'}},{as:'owner',body:{action:'start-flow',person:'Eve',flow:'holiday',startDate:'2026-11-30'}},{as:'owner',body:{action:'start-flow',person:'',flow:'onboarding',startDate:'2026-11-30'}},{as:'staff',body:{action:'start-flow',person:'Eve',flow:'onboarding',startDate:'2026-11-30'}}],
+  badData:[{person:'x',flow:'sideways'},{flow:'onboarding'}]},
+ 'training-plan':{data:{module:'appointments',role:'front-desk',demonstration:'Booked and moved a test customer'},assignedState:null,moveTo:[],
+  walks:[{data:{module:'appointments',role:'staff'},path:['practised']}],
+  extra:[{as:'owner',body:{action:'assign-module',person:'Ada',module:'appointments',role:'front-desk',tasks:['Book a customer','Move a booking'],due:'2026-11-20'}},{as:'owner',body:{action:'move',id:'$__P.0.id',state:'practised',revision:1}},
+   {as:'owner',body:{action:'assign-module',person:'Ada',module:'appointments',role:'front-desk',tasks:[],due:'2026-11-20'}},{as:'owner',body:{action:'assign-module',person:'Ada',module:'appointments',role:'front-desk',tasks:{a:'b'},due:'2026-11-20'}},{as:'owner',body:{action:'assign-module',person:'Ada',module:'appointments',role:'front-desk',tasks:['x'],due:'later'}},{as:'staff',body:{action:'assign-module',person:'Ada',module:'m',role:'staff',tasks:['x'],due:'2026-11-20'}}],
+  badData:[{module:'x',role:'intern'},{role:'staff'}]},
+};

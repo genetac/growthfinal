@@ -1,0 +1,16 @@
+{
+  "id": "cash-flow",
+  "version": "1.0.0",
+  "title": "Cash-flow scenarios",
+  "solutions": ["accounting"],
+  "partialSolutions": {"accounting": "Cash-flow scenarios with an evidence review, independent approval and reserve care checks. It is not bookkeeping, an accounting-system sync or a bank connection."},
+  "permission": "settings",
+  "node": "Generated Node source on the kernel evidence-workflow service: dated scenarios, flows with economic-event de-duplication and one currency, the expansion kit's C04 projection (stale or unknown inputs give no balance), review with a measurement, approval by another person, close with a receipt and the actual balance, evidence verified by another person with validity windows and revocation, append-only history, scheduled care checks (reserve floor, review date, overdue close), export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its evidence-workflow service (same contract.json, workflow contract, tables, error codes and calculation); request-by-request parity with the Node pack is checked in tests/pairs/cash-flow. Actual PHP host acceptance remains open.",
+  "story": {"group": "operations", "icon": "chart", "headline": "See the cash you will have.", "plain": "Plan money in and out for a period and check it against a minimum reserve.", "benefit": "A shortfall shows up weeks ahead, and the numbers behind each decision are checked by two people.", "example": "A café sees that the December rent and the new oven leave less than its two-week reserve", "steps": ["Create a scenario and add the expected flows", "Review it with a measurement such as a bank statement", "Someone else approves; close it with the actual balance"], "question": "Which payments in and out does the business expect over the next months?"},
+  "adminLabel": "Cash flow",
+  "acceptance": "Cash flow: as staff create a scenario at /growth-console.html?module=cash-flow, add flows, add and have another person verify a measurement, review, have another person approve, then close at the horizon with a receipt. Run care checks and confirm a reserve breach opens a finding. Do not paste bank passwords or card numbers into evidence.",
+  "dataClasses": ["business-finance"],
+  "optional": ["accounting", "invoicing"],
+  "scheduled": [{"command": "care-check", "every": "daily", "purpose": "Reserve floor, review date, overdue close and evidence validity for every scenario."}]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "php-kernel-helpers",
+  "status": "completed",
+  "completedAt": "2026-11-04T09:29:44.859Z",
+  "sourceBaseCommit": "5251045e5177bc08e6c89a609419594e3e1f2355",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/php-kernel-helpers/behavior.test.mjs tests/pairs/php-kernel-helpers/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "df237a9d6a9820d68f6a5c3b9f2a639e65d5f5f8a7831da5f6501e17c01d1ac4",
+  "testFiles": [
+    {
+      "path": "tests/pairs/php-kernel-helpers/behavior.test.mjs",
+      "sha256": "3b9c72efbca0fea6a9977c223d44fbc289764b2156eccc830658b8c62c35417d"
+    },
+    {
+      "path": "tests/pairs/php-kernel-helpers/boundaries.test.mjs",
+      "sha256": "3835803f1d63b9b11c7f0f47d9a26b7e9b5d49fbae6769a2d2c8845625ecf7db"
+    }
+  ]
+}

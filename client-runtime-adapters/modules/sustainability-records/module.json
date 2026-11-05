@@ -1,0 +1,44 @@
+{
+  "id": "sustainability-records",
+  "version": "1.0.0",
+  "title": "Sustainability records",
+  "solutions": [
+    "analytics"
+  ],
+  "partialSolutions": {
+    "analytics": "Measured quantities converted with versioned factors, reviewed and approved. It is not a carbon accounting standard or a certification."
+  },
+  "permission": "settings",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's sustainability-records workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "analysis",
+    "headline": "Numbers you can show where they came from.",
+    "plain": "Convert measured energy, waste or travel into reported figures with a named factor.",
+    "benefit": "Every reported figure shows its measurement, factor version and reviewer.",
+    "example": "October electricity of 4,200 kWh is converted with the national grid factor and approved by the owner",
+    "steps": [
+      "Record the measurement and its factor",
+      "Calculate it",
+      "Someone else reviews and approves it"
+    ],
+    "question": "Which environmental figures does the business need to report, and to whom?"
+  },
+  "adminLabel": "Sustainability records",
+  "acceptance": "Sustainability: record a measurement at /growth-console.html?module=sustainability-records with a matching factor, calculate it with a verified measurement, and have other people review and approve it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-operational"
+  ],
+  "optional": [
+    "expenses",
+    "accounting"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Factor validity and evidence validity for every open measurement."
+    }
+  ]
+}

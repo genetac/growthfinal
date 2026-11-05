@@ -1,0 +1,121 @@
+{
+  "id": "security-events",
+  "version": 1,
+  "mode": "manual-evidence-workflow",
+  "initialState": "new",
+  "sourceAmendments": {
+    "supported": true,
+    "scope": "initial workflow with no business actions",
+    "independentApproval": true,
+    "historyRetained": true
+  },
+  "evidenceReplacementStates": [
+    "new",
+    "triaged",
+    "containment_proposed"
+  ],
+  "configFields": [
+    "assetCriticality"
+  ],
+  "actions": [
+    {
+      "action": "triage",
+      "from": [
+        "new"
+      ],
+      "to": "triaged",
+      "inputFields": [
+        "confirmedSeverity",
+        "confirmedIncident"
+      ],
+      "requiredEvidenceKinds": [
+        "measurement"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "propose-containment",
+      "from": [
+        "triaged"
+      ],
+      "to": "containment_proposed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "checklist"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "approve-containment",
+      "from": [
+        "containment_proposed"
+      ],
+      "to": "authorized",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "record-containment",
+      "from": [
+        "authorized"
+      ],
+      "to": "contained",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "execution"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "request-recovery",
+      "from": [
+        "contained"
+      ],
+      "to": "recovery_pending",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "execution"
+      ],
+      "independentActor": false,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "verify-recovery",
+      "from": [
+        "recovery_pending"
+      ],
+      "to": "closed",
+      "inputFields": [],
+      "requiredEvidenceKinds": [
+        "recovery-test"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    },
+    {
+      "action": "dismiss",
+      "from": [
+        "triaged"
+      ],
+      "to": "dismissed",
+      "inputFields": [
+        "reason"
+      ],
+      "requiredEvidenceKinds": [
+        "checklist",
+        "approval"
+      ],
+      "independentActor": true,
+      "startsEvidenceCycle": false
+    }
+  ],
+  "externalEffectsEnabled": false,
+  "providerVerified": false
+}

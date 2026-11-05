@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "audit-p0-fixes",
+  "status": "completed",
+  "completedAt": "2026-11-04T14:35:10.129Z",
+  "sourceBaseCommit": "5f57214a9ef8c206ec787d8bb8ae7d48e8978012",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/audit-p0-fixes/behavior.test.mjs tests/pairs/audit-p0-fixes/boundaries.test.mjs",
+  "result": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "2dde7b3e7d8fc34930b74b5b9edae884b1cb7cc701631fa0563c3b3a78ae71d8",
+  "testFiles": [
+    {
+      "path": "tests/pairs/audit-p0-fixes/behavior.test.mjs",
+      "sha256": "6edfbc4b90c90275d7bae44ce5a62df662378948a2cbba6127058217f719c40c"
+    },
+    {
+      "path": "tests/pairs/audit-p0-fixes/boundaries.test.mjs",
+      "sha256": "5861bbb536cc6c24d1c9846733b94d1bbff3fec1c32d9cbcca1e508073854882"
+    }
+  ]
+}

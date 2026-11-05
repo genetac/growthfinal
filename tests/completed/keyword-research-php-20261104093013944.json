@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "keyword-research-php",
+  "status": "completed",
+  "completedAt": "2026-11-04T09:30:13.944Z",
+  "sourceBaseCommit": "5251045e5177bc08e6c89a609419594e3e1f2355",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/keyword-research-php/behavior.test.mjs tests/pairs/keyword-research-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "88eab81c388489abe5253e4e458b5cf5f9bf9cd3760ee38707276734ae34b38f",
+  "testFiles": [
+    {
+      "path": "tests/pairs/keyword-research-php/behavior.test.mjs",
+      "sha256": "f9ed10d9dff79e9ff50ac43f2a87f4bd0c6eccebba76afd4ffa51d6570e4637a"
+    },
+    {
+      "path": "tests/pairs/keyword-research-php/boundaries.test.mjs",
+      "sha256": "541b23830043ace103d95b1065bf6aefd03d15b6aca06aae4111288134f03f09"
+    }
+  ]
+}

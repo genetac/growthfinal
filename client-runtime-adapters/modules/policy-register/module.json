@@ -1,0 +1,44 @@
+{
+  "id": "policy-register",
+  "version": "1.0.0",
+  "title": "Policy register",
+  "solutions": [
+    "staff-onboarding"
+  ],
+  "partialSolutions": {
+    "staff-onboarding": "Policy revisions with independent review and publication and per-person acknowledgements. It is not an HR system."
+  },
+  "permission": "content",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's policy-register workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-1. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "content",
+    "headline": "Everyone has read the current policy.",
+    "plain": "Publish policy revisions and collect each person’s acknowledgement of the current version.",
+    "benefit": "You can show who acknowledged which revision and chase who has not.",
+    "example": "A new hygiene policy revision is published and every kitchen staff member acknowledges it within a week",
+    "steps": [
+      "Add the revision and who must read it",
+      "Someone else reviews and publishes it",
+      "Each person acknowledges it"
+    ],
+    "question": "Which written policies must staff follow?"
+  },
+  "adminLabel": "Policy register",
+  "acceptance": "Policy register: create a revision at /growth-console.html?module=policy-register, have another person review and publish it, and have each person in scope acknowledge it with a verified receipt. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "staff-record"
+  ],
+  "optional": [
+    "staff-onboarding",
+    "training-plan"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Overdue acknowledgements, review dates and evidence validity for every policy revision."
+    }
+  ]
+}

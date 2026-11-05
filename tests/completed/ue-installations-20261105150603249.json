@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "ue-installations",
+  "status": "completed",
+  "completedAt": "2026-11-05T15:06:03.249Z",
+  "sourceBaseCommit": "9ba851f938c6d6a6d4d2410da1afe282f7e0d9b9",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/ue-installations/behavior.test.mjs tests/pairs/ue-installations/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "d24361cc69d8fcf989058f071278c34119ec3dfddb0cee39bb34f7c952a4d7bc",
+  "testFiles": [
+    {
+      "path": "tests/pairs/ue-installations/behavior.test.mjs",
+      "sha256": "c169c105875a1635ed258d7364accb17920f21c4c800f91cd7835a3b5c8c7904"
+    },
+    {
+      "path": "tests/pairs/ue-installations/boundaries.test.mjs",
+      "sha256": "d42d3b814a591ad6645611137b2d654583e50da78145b4c33fd6830acc24f97b"
+    }
+  ]
+}

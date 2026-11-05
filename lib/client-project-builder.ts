@@ -7,10 +7,10 @@ import {guardNodeEngagement,guardPhpEngagement,guardGeneralNodeRuntime,guardGene
 import {customerDirectoryPage,nodeContactsRoute,phpContactsApi} from './client-project-crm.ts';
 import {nodePipelineStore,nodePipelineRoute,pipelinePage} from './client-project-pipeline.ts';
 import {clientEngagementOverlay,clientEngagementOverlayDigest} from './client-engagement-overlay.generated.ts';
-import {clientIntakeSources,clientIntakeSourceSha256} from './client-intake-source.generated.ts';
-import {clientAppointmentsSources,clientAppointmentsSourceSha256} from './client-appointments-source.generated.ts';
-import {clientModuleKernelFiles,clientModulePackSources} from './client-module-packs.generated.ts';
-import {clientModulePackMeta,clientModuleKernelSha256} from './client-module-packs-meta.generated.ts';
+import {clientIntakeSources,clientIntakeSourceSha256,clientIntakePhpSources,clientIntakePhpSourceSha256} from './client-intake-source.generated.ts';
+import {clientAppointmentsSources,clientAppointmentsSourceSha256,clientAppointmentsPhpSources,clientAppointmentsPhpSourceSha256} from './client-appointments-source.generated.ts';
+import {clientModuleKernelFiles,clientModulePhpKernelFiles,clientModulePackSources} from './client-module-packs.generated.ts';
+import {clientModulePackMeta,clientModuleKernelSha256,clientModulePhpKernelSha256} from './client-module-packs-meta.generated.ts';
 
 const encode=new TextEncoder(),decode=new TextDecoder(),escape=(value:string)=>value.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]!));
 const literal=(value:unknown)=>JSON.stringify(value).replace(/</g,'\\u003c');
@@ -20,13 +20,157 @@ function scopeEngagementReview(source:string,enabled:string[]){
  const css=hidden.map(id=>`section[aria-labelledby="h-${id}"]`).join(',');
  return css?source.replace('</head>',`<style>${css}{display:none}</style></head>`):source;
 }
+/** Staff pages of the selected modules, for the PHP sign-in page. */
+function staffLinks(enabled:string[],packs:{id:string;label:string}[]):{href:string;label:string}[]{
+ return [...(enabled.includes('appointments')?[{href:'/appointments-admin.html',label:'Appointments'}]:[]),...(enabled.includes('intake')?[{href:'/intake-admin.html',label:'Forms and requests'}]:[]),
+  ...(enabled.includes('crm')?[{href:'/customer-directory.html',label:'Customers'}]:[]),...packs.map(pack=>({href:'/growth-console.html?module='+encodeURIComponent(pack.id),label:pack.label}))];
+}
+/** A neutral staff sign-in for PHP clients on the kit's session API (owner password or staff username), including the
+ * required first password change, then links to the client's module pages. No business identity from the template. */
+function phpStaffSignInPage(title:string,css:string,links:{href:string;label:string}[]):string{
+ const esc=(v:string)=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+ const list=links.map(l=>`<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('');
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Staff sign-in | ${title}</title><style>${css}
+.staff [hidden]{display:none!important}.staff{max-width:420px;margin:48px auto;padding:0 16px;box-sizing:border-box}.staff form{display:grid;gap:10px;margin:16px 0}.staff label{display:grid;gap:4px}.staff input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #bbb;border-radius:6px;font:inherit}.staff button{padding:10px 14px;border-radius:6px;border:0;background:#2f4a3a;color:#fff;font:inherit;cursor:pointer}.staff [role=status]{min-height:1.4em}.staff ul{padding-left:18px;line-height:1.9}</style></head>
+<body><main class="staff"><a href="/">← ${title}</a><h1>Staff sign-in</h1><p id="status" role="status" aria-live="polite"></p>
+<form id="login"><label>Username <small>(leave empty for the owner)</small><input name="username" autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+<form id="change" hidden><p>Choose a new password before continuing (12–200 characters).</p><label>Current password<input name="current" type="password" required autocomplete="current-password"></label><label>New password<input name="next" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label><button>Change password</button></form>
+<section id="signed" hidden><p id="who"></p><ul>${list||'<li>No staff pages are selected for this client.</li>'}</ul><button id="out" type="button">Sign out</button></section></main>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('status').textContent=t;};
+async function api(path,method,body){const r=await fetch(path,{method,credentials:'same-origin',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||('Request failed ('+r.status+')'));return j;}
+let staffUser=false;
+async function refresh(){const s=await api('/api/admin/session','GET');$('login').hidden=s.authenticated||s.mustChangePassword;$('change').hidden=!s.mustChangePassword;$('signed').hidden=!s.authenticated;if(s.authenticated)$('who').textContent='Signed in'+(s.name?' as '+s.name:'')+(s.role?' ('+s.role+')':'')+'.';}
+$('login').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),username=String(f.get('username')||'').trim();staffUser=!!username;try{say('Signing in…');await api('/api/admin/login','POST',{username,password:String(f.get('password'))});e.target.reset();say('');await refresh();}catch(err){say(err.message);}};
+$('change').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),current=String(f.get('current')),next=String(f.get('next'));try{if(staffUser)await api('/api/admin/staff','PUT',{action:'password',current,password:next});else await api('/api/admin/settings','PUT',{key:'password',current,next});e.target.reset();say('Password changed. Sign in again with the new password.');await api('/api/admin/logout','POST',{});await refresh();}catch(err){say(err.message);}};
+$('out').onclick=async()=>{await api('/api/admin/logout','POST',{}).catch(()=>{});say('Signed out.');await refresh();};
+refresh().catch(()=>say('The sign-in service is unavailable.'));
+</script></body></html>`;
+}
+/** A neutral member page for PHP clients on the kit's customer API: sign-in and registration, the newsletter switch (CRM),
+ * the loyalty card and joining (loyalty), account deletion and sign-out. No business identity from the template. */
+/** Account deletion for PHP clients without the customer-value engine (no CRM or loyalty records to erase): the member's
+ * own User row is deleted, which cascades to linked sign-in providers, loyalty profile and push subscriptions and clears
+ * the link on any orders; the signed session cookie then no longer resolves. */
+const phpMemberDeleteApi=`<?php
+declare(strict_types=1);
+namespace Alma\\Api;
+use Alma\\{Db,Http,HttpError,UserAuth};
+/** Generated: POST /api/me/delete-account { confirm: true } for clients without the customer-value engine. */
+final class GrowthMemberApi {
+ public static function deleteAccount(): void {
+  $user=UserAuth::current() ?? throw new HttpError(401,'unauthorized');
+  $b=Http::json(true);
+  if(($b['confirm'] ?? false)!==true) throw new HttpError(400,'Confirm the deletion.');
+  Db::tx(function() use ($user) {
+   Db::exec('DELETE FROM PushSubscription WHERE userId = ?',[$user['id']]);
+   Db::exec('DELETE FROM Account WHERE userId = ?',[$user['id']]);
+   Db::exec('UPDATE "Order" SET userId = NULL WHERE userId = ?',[$user['id']]);
+   Db::exec('DELETE FROM "User" WHERE id = ?',[$user['id']]);
+  });
+  UserAuth::logout();
+  Http::ok(['ok'=>true]);
+ }
+}
+`;
+function phpMemberPage(title:string,css:string,features:{crm:boolean;loyalty:boolean}):string{
+ const eraseUrl=features.crm||features.loyalty?'/api/me/erase':'/api/me/delete-account';
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>My account | ${title}</title><style>${css}
+.member [hidden]{display:none!important}.member{max-width:460px;margin:48px auto;padding:0 16px;box-sizing:border-box}.member form,.member section{display:grid;gap:10px;margin:16px 0}.member label{display:grid;gap:4px}.member label.check{display:flex;gap:8px;align-items:flex-start}.member input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:10px;border:1px solid #bbb;border-radius:6px;font:inherit}.member button{padding:10px 14px;border-radius:6px;border:0;background:#2f4a3a;color:#fff;font:inherit;cursor:pointer}.member button.quiet{background:transparent;color:#2f4a3a;border:1px solid #2f4a3a}.member [role=status]{min-height:1.4em}.member .card{border:1px solid #d8d8d0;border-radius:8px;padding:12px}</style></head>
+<body><main class="member"><a href="/">← ${title}</a><h1>My account</h1><p id="status" role="status" aria-live="polite"></p>
+<section id="guest" hidden><form id="login"><h2>Sign in</h2><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+<form id="register"><h2>Create an account</h2><label>Name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password <small>(at least 8 characters)</small><input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button>Create account</button></form></section>
+<section id="account" hidden><p id="who"></p>${features.crm?`<div class="card"><h2>Newsletter</h2><label class="check"><input id="newsletter" type="checkbox"> Send me the newsletter by email</label></div>`:''}${features.loyalty?`<div class="card" id="loyalty"><h2>Loyalty</h2><p id="loyalty-state"></p><form id="enrol" hidden><p id="terms"></p><label class="check"><input name="consent" type="checkbox" required> I agree to the loyalty terms</label><label class="check"><input name="adult" type="checkbox" required> I am 18 or older</label><button>Join</button></form></div>`:''}
+<div class="card"><h2>Delete my account</h2><p>This removes your account and personal details from this business. It cannot be undone.</p><label class="check"><input id="erase-confirm" type="checkbox"> I understand</label><button id="erase" type="button" class="quiet">Delete my account</button></div><button id="out" type="button">Sign out</button></section></main>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('status').textContent=t;};
+async function api(path,method,body){const r=await fetch(path,{method,credentials:'same-origin',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||('Request failed ('+r.status+')'));return j;}
+async function loyalty(){const el=$('loyalty');if(!el)return;try{const v=await api('/api/me/loyalty','GET');$('enrol').hidden=!v.needsEnrolment;$('terms').textContent=v.terms||'';
+ $('loyalty-state').textContent=!v.enabled?'The loyalty programme is not running yet.':v.profile?('Points: '+v.profile.points+(v.stampGoal?' · Stamps: '+v.profile.stamps+' of '+v.stampGoal:'')):'You have not joined yet.';}catch(e){$('loyalty-state').textContent=e.message;}}
+async function refresh(){const me=await api('/api/auth/me','GET');$('guest').hidden=!!me.user;$('account').hidden=!me.user;if(!me.user)return;
+ $('who').textContent='Signed in as '+(me.user.name||me.user.email)+'.';const n=$('newsletter');if(n){try{n.checked=(await api('/api/me/newsletter','GET')).subscribed;}catch(e){n.disabled=true;}}await loyalty();}
+$('login').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await api('/api/auth/login','POST',{email:String(f.get('email')),password:String(f.get('password'))});e.target.reset();say('');await refresh();}catch(err){say(err.message);}};
+$('register').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await api('/api/auth/register','POST',{name:String(f.get('name')),email:String(f.get('email')),password:String(f.get('password'))});e.target.reset();say('Account created.');await refresh();}catch(err){say(err.message);}};
+const nl=$('newsletter');if(nl)nl.onchange=async()=>{try{await api('/api/me/newsletter','POST',{subscribe:nl.checked});say(nl.checked?'Subscribed.':'Unsubscribed.');}catch(err){nl.checked=!nl.checked;say(err.message);}};
+const en=$('enrol');if(en)en.onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await api('/api/me/loyalty/enrol','POST',{consent:f.get('consent')==='on',adult:f.get('adult')==='on'});say('You joined the loyalty programme.');await loyalty();}catch(err){say(err.message);}};
+$('erase').onclick=async()=>{if(!$('erase-confirm').checked){say('Tick the box to confirm.');return;}try{await api('${eraseUrl}','POST',{confirm:true});await api('/api/auth/logout','POST',{}).catch(()=>{});say('Your account was deleted.');await refresh();}catch(err){say(err.message);}};
+$('out').onclick=async()=>{await api('/api/auth/logout','POST',{}).catch(()=>{});say('Signed out.');await refresh();};
+refresh().catch(()=>say('The account service is unavailable.'));
+</script></body></html>`;
+}
+type ScheduledPackJob={module:string;command:string;every:string;purpose:string;env:Readonly<Record<string,string>>};
+/** Node cron entry point: runs the enabled packs' scheduled commands through the kernel scheduler. */
+function nodeScheduleSource(jobs:ScheduledPackJob[]):string{
+ const list=jobs.map(j=>`{module:${JSON.stringify(j.module)},command:${JSON.stringify(j.command)},env:${JSON.stringify(j.env)},load:()=>import('../src/lib/growth-${j.module}-api')}`).join(',\n ');
+ return `#!/usr/bin/env node
+// Generated by the Growth OS builder. Run from the host's cron, from the installed kit folder:
+${jobs.map(j=>`//   every ${j.every}: ${j.module} ${j.command} — ${j.purpose}`).join('\n')}
+//   node --import tsx scripts/growth-schedule.mts
+// Body fields come from these environment variables when set: ${[...new Set(jobs.flatMap(j=>Object.values(j.env)))].join(', ')||'none'}.
+import {existsSync} from 'node:fs';
+import {dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');process.chdir(root);
+if(existsSync(resolve(root,'.env.local')))process.loadEnvFile(resolve(root,'.env.local'));
+await import('../src/lib/growth-integrations');
+const {clientModuleEnabled}=await import('../src/lib/growth-modules');
+const {runScheduled}=await import('../src/lib/growth-kernel-schedule');
+const report=await runScheduled([
+ ${list}
+] as never,{enabled:clientModuleEnabled,env:process.env});
+// UE bridge: deliver queued events when GROWTH_UE_MODE=CONNECTED. A UE outage only delays delivery; it never fails the run.
+let ue:unknown;
+try{const {deliverUeOutbox}=await import('../src/lib/growth-kernel-bridge');const {moduleDatabase}=await import('../src/lib/growth-kernel-runtime');ue=await deliverUeOutbox(moduleDatabase(),{env:process.env});}
+catch(e){ue={error:e instanceof Error?e.message:String(e)};}
+// UE bridge: a health snapshot (counts and times only) after delivery; failure to send never fails the run.
+let ueHealth:unknown;
+try{const {reportUeHealth}=await import('../src/lib/growth-kernel-bridge');const {moduleDatabase}=await import('../src/lib/growth-kernel-runtime');ueHealth=await reportUeHealth(moduleDatabase(),{scheduled:report,delivery:ue},{env:process.env});}
+catch(e){ueHealth={sent:false,error:e instanceof Error?e.message:String(e)};}
+console.log(JSON.stringify({...report,ue,ueHealth},null,2));
+if(!report.ok)process.exitCode=1;
+`;
+}
+/** PHP cron entry point (php ~/almachaab-app/growth-schedule.php): the same jobs through the PHP packs. */
+function phpScheduleSource(jobs:ScheduledPackJob[]):string{
+ const list=jobs.map(j=>`['module'=>${JSON.stringify(j.module)},'command'=>${JSON.stringify(j.command)},'env'=>[${Object.entries(j.env).map(([f,v])=>`${JSON.stringify(f)}=>${JSON.stringify(v)}`).join(',')}]]`).join(',\n ');
+ return `<?php
+// Generated by the Growth OS builder. cPanel cron, without HTTP or secrets in URLs:
+${jobs.map(j=>`//   every ${j.every}: php ~/almachaab-app/growth-schedule.php  (${j.module} ${j.command} — ${j.purpose})`).join('\n')}
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
+require __DIR__.'/bootstrap.php';
+class_exists(\\Alma\\Growth\\Route::class);
+$jobs=[
+ ${list}
+];
+$results=[];$ok=true;
+foreach($jobs as $job){
+ if(!\\Alma\\GrowthModules::enabled($job['module'])){$results[]=['module'=>$job['module'],'command'=>$job['command'],'skipped'=>'The module is not enabled for this client.'];continue;}
+ try{
+  [$contract,$pack]=\\Alma\\Growth\\Route::load($job['module']);
+  if(!isset($pack['commands'][$job['command']]))throw new RuntimeException('Unknown scheduled command.');
+  if(!empty($contract['commands'][$job['command']]['owner']))throw new RuntimeException('Owner commands are never scheduled.');
+  $body=['action'=>$job['command']];foreach($job['env'] as $field=>$name){$v=getenv($name);if($v!==false&&$v!=='')$body[$field]=$v;}
+  $store=\\Alma\\Growth\\Runtime::store($job['module'],$pack['store']);
+  $now=\\Alma\\Growth\\V::isoMs((int)floor(microtime(true)*1000));
+  $results[]=['module'=>$job['module'],'command'=>$job['command'],'result'=>($pack['commands'][$job['command']])(['store'=>$store,'actor'=>'scheduler','now'=>$now,'owner'=>false],$body)];
+ }catch(\\Throwable $e){$ok=false;$results[]=['module'=>$job['module'],'command'=>$job['command'],'error'=>$e->getMessage()];}
+}
+// UE bridge: deliver queued events when GROWTH_UE_MODE=CONNECTED. A UE outage only delays delivery; it never fails the run.
+try{$ue=\\Alma\\Growth\\UeBridge::deliver(\\Alma\\Growth\\Runtime::pdo(\\Alma\\Growth\\Runtime::file()));}catch(\\Throwable $e){$ue=['error'=>$e->getMessage()];}
+// UE bridge: a health snapshot (counts and times only) after delivery; failure to send never fails the run.
+try{$ueHealth=\\Alma\\Growth\\UeBridge::reportHealth(\\Alma\\Growth\\Runtime::pdo(\\Alma\\Growth\\Runtime::file()),['scheduled'=>['results'=>$results],'delivery'=>$ue]);}catch(\\Throwable $e){$ueHealth=['sent'=>false,'error'=>$e->getMessage()];}
+echo json_encode(['ok'=>$ok,'results'=>$results,'ue'=>$ue,'ueHealth'=>$ueHealth],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE),"\\n";
+exit($ok?0:1);
+`;
+}
 export function buildClientProject(template:Uint8Array,input:{profile:ClientBackboneProfile;identity:{phone:string;address:string;email?:string;mapsUrl?:string};evidenceHash:string;pageBriefs:unknown[]}) {
  const plan=compileClientBackbone(input.profile),profile=plan.profile,design=clientDesigns.find(row=>row.id===profile.designId);
  if(plan.blockers.length)throw Error(plan.blockers.map(row=>row.message).join(' '));
  if(plan.missingInputs.length||!design)throw Error('Complete the client origin, locale, time zone, currency and design before generating source.');
  const files=readClientZip(template),originalFiles=new Map(files),node=profile.runtime==='node';
  if(files.has('CLIENT-SOURCE-CHANGES.json'))throw Error('A generated client is not a supported source template.');
- const enabled=plan.modules.map(row=>row.id),packs=clientModulePackMeta.filter(pack=>(enabled as string[]).includes(pack.id)),customerValue=enabled.includes('crm')||enabled.includes('loyalty'),manifest={schemaVersion:1,profile,enabledModules:enabled,identity:input.identity,evidenceHash:input.evidenceHash,design,adminSections:plan.adminSections,pageBriefs:input.pageBriefs,sourceTemplateSha256:createHash('sha256').update(template).digest('hex'),...(customerValue?{engagementOverlay:{version:'merged-contact-privacy-v1',sha256:clientEngagementOverlayDigest}}:{}),...(enabled.includes('intake')?{intakeSource:{version:'standalone-intake-v1',sha256:clientIntakeSourceSha256}}:{}),...(enabled.includes('appointments')?{appointmentsSource:{version:'standalone-appointments-v1',sha256:clientAppointmentsSourceSha256}}:{}),...(packs.length?{moduleKernel:{sha256:clientModuleKernelSha256},modulePacks:Object.fromEntries(packs.map(pack=>[pack.id,{version:pack.version,sha256:pack.sha256}]))}:{}),state:'staging-source',providersVerified:false,launchApproved:false};
+ const enabled=plan.modules.map(row=>row.id),packs=clientModulePackMeta.filter(pack=>(enabled as string[]).includes(pack.id)),customerValue=enabled.includes('crm')||enabled.includes('loyalty'),manifest={schemaVersion:1,profile,enabledModules:enabled,identity:input.identity,evidenceHash:input.evidenceHash,design,adminSections:plan.adminSections,pageBriefs:input.pageBriefs,sourceTemplateSha256:createHash('sha256').update(template).digest('hex'),...(customerValue?{engagementOverlay:{version:'merged-contact-privacy-v1',sha256:clientEngagementOverlayDigest}}:{}),...(enabled.includes('intake')?{intakeSource:{version:'standalone-intake-v1',sha256:profile.runtime==='php'?clientIntakePhpSourceSha256:clientIntakeSourceSha256}}:{}),...(enabled.includes('appointments')?{appointmentsSource:{version:'standalone-appointments-v1',sha256:profile.runtime==='php'?clientAppointmentsPhpSourceSha256:clientAppointmentsSourceSha256}}:{}),...(packs.length?{moduleKernel:{sha256:node?clientModuleKernelSha256:clientModulePhpKernelSha256},modulePacks:Object.fromEntries(packs.map(pack=>[pack.id,{version:pack.version,sha256:pack.sha256}]))}:{}),state:'staging-source',providersVerified:false,launchApproved:false};
  if(enabled.includes('crm')||enabled.includes('loyalty')){
   const required=node?['public/engagement-review.html','src/lib/engagement-runtime.ts','src/lib/loyalty.ts','src/lib/engagement/adapters/sqlite/store.ts','src/lib/engagement/adapters/sqlite/contacts.ts','src/lib/kit-capabilities.json']:['public_html/engagement-review.html','almachaab-app/src/Engagement/Runtime.php','almachaab-app/src/Engagement/Store.php','almachaab-app/src/Engagement/ContactStore.php','almachaab-app/src/Engagement/schema.sql','almachaab-app/src/Engagement/kit-capabilities.json','almachaab-app/src/Loyalty.php'];
   if(required.some(name=>!files.has(name)))throw Error('The selected kit is missing required customer-value files; rebuild its runtime adapter first.');
@@ -71,9 +215,16 @@ INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('orders','{"prefix":"
   if(enabled.includes('intake')){
    for(const [name,source] of Object.entries(clientIntakeSources)){if(files.has(name))throw Error('The selected kit already has an intake source file; review it before generation: '+name);set(name,source);}
   }
-  if(packs.length){
+  // The Node module kernel serves the packs and the standalone intake and appointments stores; it is installed once.
+  if(packs.length||enabled.includes('intake')||enabled.includes('appointments')){
    for(const [name,source] of Object.entries(clientModuleKernelFiles)){if(files.has(name))throw Error('The selected kit already has a module kernel file; review it before generation: '+name);set(name,source);}
    for(const pack of packs)for(const [name,source] of Object.entries(clientModulePackSources[pack.id].files)){if(files.has(name))throw Error('The selected kit already has a '+pack.id+' source file; review it before generation: '+name);set(name,source);}
+   // Selected partner packs are set up on first need (setIntegrationInit), so a fresh installation never depends on
+   // someone opening each module first. Every pack route imports this file.
+   set('src/lib/growth-integrations.ts',`/** Generated: the selected module packs, set up on first need by optional integrations. */\nimport {setIntegrationInit} from './growth-kernel';\n${packs.map((pack,i)=>`import {store as s${i}} from './growth-${pack.id}-api';`).join('\n')}\nconst stores:Record<string,()=>unknown>={${packs.map((pack,i)=>`${JSON.stringify(pack.id)}:s${i}`).join(',')}};\nsetIntegrationInit(module=>{stores[module]?.();});\n`);
+   // Scheduled pack commands: one cron entry point, `node --import tsx scripts/growth-schedule.mts`.
+   const jobs=packs.flatMap(pack=>pack.scheduled.map(job=>({...job,module:pack.id})));
+   if(jobs.length)set('scripts/growth-schedule.mts',nodeScheduleSource(jobs));
   }
   if(enabled.includes('appointments')){
    for(const [name,source] of Object.entries(clientAppointmentsSources)){if(files.has(name))throw Error('The selected kit already has an appointments source file; review it before generation: '+name);set(name,source);}
@@ -109,8 +260,45 @@ INSERT OR REPLACE INTO Setting(key,value,updatedAt) VALUES('orders','{"prefix":"
  }else{
   for(const name of [...files.keys()])if(name.startsWith('public_html/')&&name.endsWith('.html')&&!/^public_html\/(admin|mano|virtuve)\//.test(name)&&!(name==='public_html/engagement-review.html'&&(enabled.includes('crm')||enabled.includes('loyalty'))))files.delete(name);
   set('public_html/index.html',`<!doctype html><html lang="${escape(profile.market.locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title} | ${market}</title><link rel="canonical" href="${escape(profile.origin)}"><style>${css}</style></head><body>${body}</body></html>`);
+  // The template's exported admin and member pages carry the reference business's name and phone, so they are not shipped;
+  // staff sign in on this neutral page (the kit's own session API) and continue to the client's module pages.
+  // The same reason applies to the exported member page: PHP clients with accounts get a neutral one on the kit's customer API.
+  if(enabled.includes('accounts')){
+   set('public_html/mano.html',phpMemberPage(title,css,{crm:enabled.includes('crm'),loyalty:enabled.includes('loyalty')}));
+   const routesPath='almachaab-app/routes.php',routes=decode.decode(files.get(routesPath));
+   if(!routes.includes("'#^/api/auth/me$#'"))set(routesPath,routes.trimEnd()+`\n// Member page session (generated)\nR::add('GET', '#^/api/auth/me$#', 'PublicApi::me');\n`);
+   if(!enabled.includes('crm')&&!enabled.includes('loyalty')){
+    set('almachaab-app/src/Api/GrowthMemberApi.php',phpMemberDeleteApi);
+    set(routesPath,decode.decode(files.get(routesPath)).trimEnd()+`\nR::add('POST', '#^/api/me/delete-account$#', 'GrowthMemberApi::deleteAccount');\n`);
+   }
+  }
+  set('public_html/admin.html',phpStaffSignInPage(title,css,staffLinks(enabled as string[],packs.map(pack=>({id:pack.id,label:pack.adminLabel})))));
   set('public_html/robots.txt','User-agent: *\nDisallow: /\nSitemap: '+profile.origin+'/sitemap.xml\n');set('public_html/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(profile.origin)}/</loc></url></urlset>`);
   set('almachaab-app/growth-client.manifest.json',JSON.stringify(manifest,null,2));
+  // The PHP module kernel serves both the packs and the standalone intake twin; it is installed once.
+  if(packs.length||enabled.includes('intake')||enabled.includes('appointments'))for(const [name,source] of Object.entries(clientModulePhpKernelFiles)){if(files.has(name))throw Error('The selected kit already has a module kernel file; review it before generation: '+name);set(name,source);}
+  if(enabled.includes('intake')){
+   // Standalone intake on PHP: the same routes and pages as the Node kit, served by the PHP twin on the module kernel.
+   for(const [name,source] of Object.entries(clientIntakePhpSources)){if(files.has(name))throw Error('The selected kit already has an intake source file; review it before generation: '+name);set(name,source);}
+   const routesPath='almachaab-app/routes.php',routes=decode.decode(files.get(routesPath));
+   set(routesPath,routes.trimEnd()+`\n// Standalone intake (generated)\nR::add('GET', '#^/api/admin/intake$#', 'GrowthIntakeApi::admin');\nR::add('POST', '#^/api/admin/intake$#', 'GrowthIntakeApi::admin');\nR::add('GET', '#^/api/intake/form$#', 'GrowthIntakeApi::form');\nR::add('POST', '#^/api/intake/submit$#', 'GrowthIntakeApi::submit');\n`);
+  }
+  if(enabled.includes('appointments')){
+   // Standalone appointments on PHP: the same routes and pages as the Node kit, served by the PHP twin on the module kernel.
+   for(const [name,source] of Object.entries(clientAppointmentsPhpSources)){if(files.has(name))throw Error('The selected kit already has an appointments source file; review it before generation: '+name);set(name,source);}
+   const routesPath='almachaab-app/routes.php',routes=decode.decode(files.get(routesPath));
+   set(routesPath,routes.trimEnd()+`\n// Standalone appointments (generated)\nR::add('GET', '#^/api/admin/appointments$#', 'GrowthAppointmentsApi::admin');\nR::add('POST', '#^/api/admin/appointments$#', 'GrowthAppointmentsApi::admin');\nR::add('GET', '#^/api/appointments$#', 'GrowthAppointmentsApi::catalogue');\nR::add('POST', '#^/api/appointments/book$#', 'GrowthAppointmentsApi::book');\n`);
+  }
+  if(packs.length){
+   // PHP twins: one kernel in src/Growth, one folder per pack, and /api/admin/<id> plus /api/<id> for public packs.
+   const notReady=packs.filter(pack=>!pack.phpReady).map(pack=>pack.id);
+   if(notReady.length)throw Error('These modules have no verified PHP version yet: '+notReady.join(', ')+'. Choose the Node runtime or remove them.');
+   for(const pack of packs)for(const [name,source] of Object.entries(clientModulePackSources[pack.id].phpFiles)){if(files.has(name))throw Error('The selected kit already has a '+pack.id+' source file; review it before generation: '+name);set(name,source);}
+   const routesPath='almachaab-app/routes.php',routes=decode.decode(files.get(routesPath)),ids=packs.map(pack=>pack.id).join('|'),publicIds=packs.filter(pack=>pack.public).map(pack=>pack.id).join('|'),hookIds=packs.filter(pack=>pack.webhook).map(pack=>pack.id).join('|'),hookGetIds=packs.filter(pack=>pack.webhookGet).map(pack=>pack.id).join('|');
+   set(routesPath,routes.trimEnd()+`\n// Growth module packs (generated)\nR::add('GET', '#^/api/admin/(${ids})$#', 'GrowthModulesApi::admin');\nR::add('POST', '#^/api/admin/(${ids})$#', 'GrowthModulesApi::admin');\n`+(publicIds?`R::add('GET', '#^/api/(${publicIds})$#', 'GrowthModulesApi::public');\nR::add('POST', '#^/api/(${publicIds})$#', 'GrowthModulesApi::public');\n`:'')+(hookIds?`R::add('POST', '#^/api/(${hookIds})/webhook$#', 'GrowthModulesApi::webhook');\n`:'')+(hookGetIds?`R::add('GET', '#^/api/(${hookGetIds})/webhook$#', 'GrowthModulesApi::webhookGet');\n`:''));
+   const jobs=packs.flatMap(pack=>pack.scheduled.map(job=>({...job,module:pack.id})));
+   if(jobs.length)set('almachaab-app/growth-schedule.php',phpScheduleSource(jobs));
+  }
   set('almachaab-app/src/Api/PublicApi.php',decode.decode(files.get('almachaab-app/src/Api/PublicApi.php')).replace("'version' => ALMA_VERSION","'version' => ALMA_VERSION, 'manifestHash' => '"+manifestHash+"'"));
   const phpPublic=decode.decode(files.get('almachaab-app/src/Api/PublicApi.php'));
   set('almachaab-app/src/Api/PublicApi.php',phpPublic.replace("'settings' => Settings::publicView($s), 'categories' => Menu::publicCategories($s['dietaryDisplay'])",`'settings' => array_merge(Settings::publicView($s), ['content'=>[]]), 'categories' => ${enabled.includes('menu')?"Menu::publicCategories($s['dietaryDisplay'])":"[]"}`));
