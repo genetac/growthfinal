@@ -194,7 +194,7 @@ Against a live engine HTTP server on loopback:
 | Email alert channel | 2 | Locally tested against a loopback SMTP server; a real provider is not tested |
 | Webhook channel; escalation when an alert is not acknowledged in time | 2 | Locally tested against a loopback receiver; one escalation level; real receivers not tested |
 | Installation registration flow and credential rotation in the console | 3 | Locally tested and browser checked, with expiry reminder alerts; not used on a real host; the worker's own token needs operator renewal |
-| Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Locally tested, with health alerts and missing-report alerts; provider API and data integrity are shown as not configured / unknown; no worker heartbeat yet |
+| Health reports from installations (`installation.health_reported`) and the separate health dimensions | 3, 6 | Locally tested, with health alerts, missing-report alerts and a worker heartbeat; provider API and data integrity are shown as not configured / unknown; an external uptime monitor must watch `/health` |
 | Served Node kit run of the cron delivery (Node is verified in-process) | 3 | Not run |
 | Real hosted PostgreSQL and Cloudflare R2 accounts | 4 | Not run; needs owner credentials |
 | Migration manager (inventory, backup, compare, writer fence, switch, retention) and the first synthetic cutover | 5 | Not started |
