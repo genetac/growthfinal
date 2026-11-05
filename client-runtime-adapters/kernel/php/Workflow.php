@@ -56,7 +56,9 @@ abstract class WorkflowStore extends ScopedStore {
  protected function validateInput(string $action,array $input):array{return $input;}
  /** Runs an action's rule or calculation; may change facts and may return the state to move to (a declared state). */
  protected function onAction(array &$c):?string{return null;}
- public function states():array{$s=[$this->contract['initialState']];foreach($this->contract['actions'] as $a)array_push($s,...$a['from'],...[$a['to']]);return array_values(array_unique($s));}
+ /** End states an action may compute that the kit contract does not list as a target (declared by the pack). */
+ protected function extraStates():array{return [];}
+ public function states():array{$s=[$this->contract['initialState']];foreach($this->contract['actions'] as $a)array_push($s,...$a['from'],...[$a['to']]);array_push($s,...$this->extraStates());return array_values(array_unique($s));}
  protected function careRules(array $view,string $now):array{return [];}
 
  private function requireLive(string $id):void{if(!$this->recordLive($id))V::bad('not_found','Record not found.');}
@@ -164,10 +166,11 @@ abstract class WorkflowStore extends ScopedStore {
     if($def['independentActor']&&$who===$view['createdBy'])V::bad('forbidden','Another person must take this step on a workflow they started.');
     if($def['independentActor']&&!$def['startsEvidenceCycle']&&!$view['assurance']['evidenceCurrent'])V::bad('invalid_evidence','Earlier evidence must still be current before an independent step.');
     foreach($def['requiredEvidenceKinds'] as $k)if(!in_array($k,array_column($evidence,'kind'),true))V::bad('invalid_evidence','This step needs verified evidence of kind: '.implode(', ',$def['requiredEvidenceKinds']).'.');
-    $c=['recordId'=>$id,'action'=>$name,'state'=>$state,'actor'=>$who,'author'=>$view['createdBy'],'config'=>$view['config'],'facts'=>$facts,'input'=>$clean,'now'=>$at,'transitionedAt'=>$view['updatedAt'],'evidence'=>$evidence];
+    $c=['recordId'=>$id,'action'=>$name,'state'=>$state,'actor'=>$who,'author'=>$view['createdBy'],'config'=>$view['config'],'facts'=>$facts,'input'=>$clean,'now'=>$at,'transitionedAt'=>$view['updatedAt'],'appliedEvidence'=>$applied,'evidence'=>$evidence];
     $dynamic=$this->onAction($c);$facts=$c['facts'];
     if($dynamic!==null&&!in_array($dynamic,$this->states(),true))throw new \LogicException('Workflow '.$this->module().' returned an undeclared state.');
     if($def['startsEvidenceCycle']){$retired[]=['revision'=>$view['revision'],'state'=>$state,'evidenceIds'=>$applied];$applied=[];}
+    if(isset($c['restoreEvidenceIds']))$applied=$c['restoreEvidenceIds'];
     $applied=array_values(array_unique([...$applied,...$ids]));$next=$dynamic??$def['to'];$detail=['input'=>(object)$clean,'evidenceIds'=>$ids];
    }
    $revision=$view['revision']+1;
@@ -262,6 +265,8 @@ abstract class RecordWorkflowStore extends WorkflowStore {
    revision INTEGER NOT NULL, created_at TEXT NOT NULL, created_by TEXT NOT NULL, updated_at TEXT NOT NULL, erased INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(tenant_id,module,id));");
  }
  protected function checkRecord(array $data,array $config,string $now):void{}
+ /** Settings a pack derives from a linked source record (for example order lines from the online store). */
+ protected function completeConfig(array $data,array $config,string $now):array{return $config;}
  /** Facts the workflow starts with (for example every candidate as applied). */
  protected function initialFacts(array $data,array $config,string $now):array{return [];}
  protected function validateConfig(array $c):array{return RecordFields::values($this->schema['config'],$c,'invalid_config');}
@@ -273,7 +278,7 @@ abstract class RecordWorkflowStore extends WorkflowStore {
   $who=V::actor($by);$at=V::iso($now);$i=V::onlyKeys(V::plain($input,'invalid_record'),['title','data','config'],'invalid_record');
   $title=V::text($i['title']??null,200,'invalid_record','A title');$data=RecordFields::values($this->schema['fields'],$i['data']??null);
   $config=$this->validateConfig(V::onlyKeys(V::plain($i['config']??[],'invalid_config'),$this->contract['configFields'],'invalid_config'));
-  $this->checkRecord($data,$config,$at);
+  $config=$this->completeConfig($data,$config,$at);$this->checkRecord($data,$config,$at);
   $make=function()use($title,$data,$config,$who,$at){$id=V::newId();
    $this->run('INSERT INTO growth_workflow_records(tenant_id,module,id,title,data_json,revision,created_at,created_by,updated_at) VALUES(?,?,?,?,?,1,?,?,?)',$this->tenant,$this->module(),$id,$title,V::json((object)$data),$at,$who,$at);
    $w=$this->startWorkflow($id,$config,$who,$at,$this->initialFacts($data,$config,$at));return ['id'=>$id,'state'=>$w['state'],'revision'=>$w['revision']];};

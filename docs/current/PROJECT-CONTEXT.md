@@ -47,7 +47,8 @@ What remains is listed in the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md).
 - Batch 1 adds **tax-workspace, fx-exposure, risk-register and policy-register** (43 packs) on the kernel's record-workflow layer, which handles typed records, edits before the workflow starts, export, erasure and the console (pair `expansion-batch-1`).
 - Batch 2 adds **security-events, compliance-workspace, contract-lifecycle, dispute-casework and continuity** (48 packs; pair `expansion-batch-2`).
 - Batch 3 adds **recruiting, staff-feedback, goals-feedback, sustainability-records and trade-watch** (53 packs; pair `expansion-batch-3`).
-- The other 7 capabilities are not started: spend-control, order-operations, delivery-quality, process-insights, supplier-management, logistics and demand-planning. They link to existing commerce and expense modules. Status, ownership and evidence per capability: [expansion record](EXPANSION-CAPABILITY-RECORD.md).
+- Batch 4 adds the linked capabilities **spend-control, order-operations, delivery-quality, process-insights, supplier-management, logistics and demand-planning** (60 packs; pair `expansion-batch-4`). They read expenses, online store, field service and inventory through versioned views and never write to them.
+- **All 22 capabilities now exist as native packs.** They are verified locally only and remain provisional: no independent review, browser walk-through, real host, PHP 8.1/Linux run or client acceptance yet. Open gaps: inventory posting of supplier receipts, and a local-till link. Status, ownership and evidence per capability: [expansion record](EXPANSION-CAPABILITY-RECORD.md).
 
 ## Layer-by-layer module review (3 November 2026)
 

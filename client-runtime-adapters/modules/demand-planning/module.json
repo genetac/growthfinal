@@ -1,0 +1,44 @@
+{
+  "id": "demand-planning",
+  "version": "1.0.0",
+  "title": "Demand forecasts",
+  "solutions": [
+    "inventory"
+  ],
+  "partialSolutions": {
+    "inventory": "Simple, backtested demand baselines with independent choice and approval. It does not reorder stock."
+  },
+  "permission": "orders",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's demand-planning workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "analysis",
+    "headline": "Order what will actually sell.",
+    "plain": "Forecast next period’s units from history with simple, tested methods.",
+    "benefit": "Forecasts are checked against held-out history and compared with what really sold.",
+    "example": "Croissant demand for next week is set from a tested 4-week average and compared with actual sales",
+    "steps": [
+      "Enter the history",
+      "Backtest the baselines",
+      "Someone else chooses; another approves"
+    ],
+    "question": "Which items run out or go to waste most often?"
+  },
+  "adminLabel": "Demand forecasts",
+  "acceptance": "Demand forecasts: create a series at /growth-console.html?module=demand-planning with enough history, backtest it with a measurement, have another person choose a tested forecast and another approve it, then close it with the actual units. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-operational"
+  ],
+  "optional": [
+    "inventory",
+    "supplier-management"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Forecasts not approved by their date and evidence validity."
+    }
+  ]
+}

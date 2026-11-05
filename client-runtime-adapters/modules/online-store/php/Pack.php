@@ -18,6 +18,7 @@ final class Store extends ScopedStore {
     payment_state TEXT NOT NULL CHECK(payment_state IN ('unpaid','paid','refunded')), payment_mode TEXT NOT NULL, fulfilment TEXT NOT NULL, customer_json TEXT, customer_email TEXT, snapshot_json TEXT NOT NULL,
     total_minor INTEGER NOT NULL, currency TEXT NOT NULL, request_hash TEXT NOT NULL, link_hash TEXT NOT NULL, payment_evidence TEXT, revision INTEGER NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
     PRIMARY KEY(tenant_id,id), UNIQUE(tenant_id,number), UNIQUE(tenant_id,link_hash));
+   DROP VIEW IF EXISTS growth_store_orders_v1; CREATE VIEW growth_store_orders_v1 AS SELECT tenant_id, id order_id, number, state, currency FROM store_orders; DROP VIEW IF EXISTS growth_store_order_lines_v1; CREATE VIEW growth_store_order_lines_v1 AS SELECT o.tenant_id, o.id order_id, o.number, CAST(j.key AS INTEGER)+1 line_no, json_extract(j.value,'\$.sku') sku, json_extract(j.value,'\$.quantity') quantity FROM store_orders o, json_each(o.snapshot_json,'\$.lines') j;
    CREATE TRIGGER IF NOT EXISTS store_orders_snapshot_fixed BEFORE UPDATE ON store_orders WHEN NEW.snapshot_json IS NOT OLD.snapshot_json OR NEW.total_minor<>OLD.total_minor OR NEW.number<>OLD.number BEGIN SELECT RAISE(ABORT,'append_only'); END;");
   $this->db->exec(self::STOCK_HOLDS);$this->db->exec(self::PAYMENT_ASKS);
  }

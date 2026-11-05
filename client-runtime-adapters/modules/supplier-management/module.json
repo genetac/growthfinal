@@ -1,0 +1,44 @@
+{
+  "id": "supplier-management",
+  "version": "1.0.0",
+  "title": "Supplier offers",
+  "solutions": [
+    "inventory"
+  ],
+  "partialSolutions": {
+    "inventory": "Supplier offers, approval, purchase and receipts. Stock levels and movements stay in the inventory module."
+  },
+  "permission": "orders",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's supplier-management workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "integrations",
+    "headline": "Buy from the right supplier at the agreed price.",
+    "plain": "Compare offers, approve purchases and track deliveries against them.",
+    "benefit": "Every purchase has an approved offer, and short deliveries are visible.",
+    "example": "Coffee beans are ordered from the cheaper roaster after approval and received in two deliveries",
+    "steps": [
+      "Record the offer",
+      "Someone else approves it",
+      "Record the purchase and receipts"
+    ],
+    "question": "Which suppliers does the business buy from regularly?"
+  },
+  "adminLabel": "Supplier offers",
+  "acceptance": "Supplier offers: create an offer at /growth-console.html?module=supplier-management, review it with document and checklist evidence, have another person approve it, record the purchase and the receipts, and have another person close it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-operational"
+  ],
+  "optional": [
+    "inventory",
+    "expenses"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Expiring quotes, late deliveries and evidence validity for every offer."
+    }
+  ]
+}

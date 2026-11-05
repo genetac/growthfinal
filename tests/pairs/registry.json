@@ -243,6 +243,22 @@
         }
       ],
       "receipt": "tests/completed/expansion-batch-3-20261105093217739.json"
+    },
+    {
+      "id": "expansion-batch-4",
+      "purpose": "Linked expansion capabilities spend-control, order-operations, delivery-quality, process-insights, supplier-management, logistics and demand-planning as native packs on the kernel record-workflow service: each kit workflow (with its exception actions: part invoices, credits, reopen, returns restoring earlier evidence, rework) runs start to finish request by request alike on Node and PHP; the C09 port matches the kit; with real partner stores the links read expense claims, store orders and lines, field jobs and inventory SKUs through new versioned views and never write to them, a disabled partner gives manual mode and an unset partner fails safely; refusals match; a generated PHP client's partner modules create the same views and its cron runs the seven care checks",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/expansion-batch-4/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/expansion-batch-4/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/expansion-batch-4-20261105100014682.json"
     }
   ]
 }

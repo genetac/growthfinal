@@ -18,6 +18,19 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Expansion batch 4: linked capabilities; all 22 built locally — 5 November 2026
+
+- **New packs:** `spend-control`, `order-operations`, `delivery-quality`, `process-insights`, `supplier-management`, `logistics`, `demand-planning` (60 packs, all with PHP twins).
+- **Existing packs gained read views:** `expenses`, `field-service`, `online-store`, each with its PHP twin.
+- **New pair `expansion-batch-4`** (11 tests):
+  - C09 against the kit;
+  - each full kit workflow with its exception actions, request by request alike on Node and PHP;
+  - links with the real partner stores in one database, plus the manual and fail-safe modes;
+  - refusals alike on both runtimes;
+  - a generated PHP client whose partner modules create the same views and whose cron runs the seven care checks.
+- **Runs here:** current stage 83/83. Regression of finished stages: 521 of 524 passed and 1 failed. The failure was `catalog-scope-honesty`: logistics was first mapped as a slice of `pickup-delivery`, which the restaurant kit already delivers, so it was remapped to `ecommerce`. After the fix, that pair and `expansion-batch-4` pass. The full regression was not rerun after the fix. `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass.
+- **Not run:** a browser walk-through of batches 1 to 4, a served Node kit, PHP 8.1 or Linux, a real host.
+
 ## Expansion batch 3: recruiting, surveys, goals, sustainability and trade watch — 5 November 2026
 
 - **New packs:** `recruiting`, `staff-feedback`, `goals-feedback`, `sustainability-records`, `trade-watch` (53 packs, all with PHP twins).

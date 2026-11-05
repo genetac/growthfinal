@@ -12,7 +12,7 @@ export type WorkflowAction={action:string;from:string[];to:string;inputFields:st
 export type WorkflowContract={id:string;version:number;mode:'manual-evidence-workflow';initialState:string;evidenceReplacementStates:string[];configFields:string[];actions:WorkflowAction[];externalEffectsEnabled:false;providerVerified:false};
 export const evidenceKinds=['document','measurement','checklist','execution','receipt','approval','recovery-test'] as const;
 export type CareResult={rule:string;result:'pass'|'fail'|'unknown';reason:string;detail?:Record<string,unknown>};
-export type ActionContext={recordId:string;action:string;state:string;actor:string;author:string;config:Record<string,unknown>;facts:Record<string,unknown>;input:Record<string,unknown>;now:string;transitionedAt:string;evidence:{id:string;kind:string;observedAt:string;submittedAt:string;verifiedAt:string}[]};
+export type ActionContext={recordId:string;action:string;state:string;actor:string;author:string;config:Record<string,unknown>;facts:Record<string,unknown>;input:Record<string,unknown>;now:string;transitionedAt:string;appliedEvidence:string[];restoreEvidenceIds?:string[];evidence:{id:string;kind:string;observedAt:string;submittedAt:string;verifiedAt:string}[]};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 export const refId=(v:unknown,label='An ID')=>{if(typeof v!=='string'||!uuid.test(v))bad('invalid_request',label+' is invalid.');return v as string;};
 
@@ -56,7 +56,9 @@ export class WorkflowStore extends ScopedStore {
  protected onAction(_c:ActionContext):string|void{}
  protected careRules(_view:ReturnType<WorkflowStore['workflowView']>,_now:string):CareResult[]{return [];}
 
- states(){return [...new Set([this.contract.initialState,...this.contract.actions.flatMap(a=>[...a.from,a.to])])];}
+ /** End states an action may compute that the kit contract does not list as a target (declared by the pack). */
+ protected extraStates():string[]{return [];}
+ states(){return [...new Set([this.contract.initialState,...this.contract.actions.flatMap(a=>[...a.from,a.to]),...this.extraStates()])];}
  private requireLive(recordId:string){if(!this.recordLive(recordId))bad('not_found','Record not found.');}
  private raw(recordId:string){return this.get('SELECT * FROM growth_workflows WHERE tenant_id=? AND module=? AND record_id=?',this.tenant,this.module,recordId);}
  private evidenceRow(id:string){return this.get('SELECT * FROM growth_evidence WHERE tenant_id=? AND module=? AND id=?',this.tenant,this.module,id);}
@@ -163,9 +165,11 @@ export class WorkflowStore extends ScopedStore {
     if(def!.independentActor&&!def!.startsEvidenceCycle&&!view.assurance.evidenceCurrent)bad('invalid_evidence','Earlier evidence must still be current before an independent step.');
     if(!def!.requiredEvidenceKinds.every(k=>evidence.some(e=>e.kind===k)))bad('invalid_evidence','This step needs verified evidence of kind: '+def!.requiredEvidenceKinds.join(', ')+'.');
     facts=structuredClone(view.facts);
-    const dynamic=this.onAction({recordId,action:name,state,actor:who,author:view.createdBy,config:view.config,facts,input:clean,now:at,transitionedAt:view.updatedAt,evidence});
+    const ctx:ActionContext={recordId,action:name,state,actor:who,author:view.createdBy,config:view.config,facts,input:clean,now:at,transitionedAt:view.updatedAt,appliedEvidence:[...applied],evidence};
+    const dynamic=this.onAction(ctx);
     if(dynamic!==undefined&&!this.states().includes(dynamic))throw Error('Workflow '+this.module+' returned an undeclared state.');
     if(def!.startsEvidenceCycle){retired=[...retired,{revision:view.revision,state,evidenceIds:applied}];applied=[];}
+    if(ctx.restoreEvidenceIds)applied=[...ctx.restoreEvidenceIds];
     applied=[...new Set([...applied,...ids])];next=dynamic??def!.to;detail={input:clean,evidenceIds:ids};
    }
    const revision=view.revision+1;
@@ -275,6 +279,8 @@ export class RecordWorkflowStore extends WorkflowStore {
  }
  /** Pack rules on a new or changed record and its settings (for example: the reviewer in the settings is the record's reviewer). */
  protected checkRecord(_data:Record<string,unknown>,_config:Record<string,unknown>,_now:string):void{}
+ /** Settings a pack derives from a linked source record (for example order lines from the online store). */
+ protected completeConfig(_data:Record<string,unknown>,config:Record<string,unknown>,_now:string):Record<string,unknown>{return config;}
  /** Facts the workflow starts with (for example every candidate as applied). */
  protected initialFacts(_data:Record<string,unknown>,_config:Record<string,unknown>,_now:string):Record<string,unknown>{return {};}
  protected validateConfig(c:Record<string,unknown>){return fieldValues(this.schema.config,c,'invalid_config');}
@@ -283,8 +289,8 @@ export class RecordWorkflowStore extends WorkflowStore {
  protected record(id:string){const r=this.recordRow(refId(id,'The record'));if(!r||Number(r.erased))bad('not_found','Record not found.');return {id:String(r!.id),title:String(r!.title),data:JSON.parse(String(r!.data_json)) as Record<string,unknown>,revision:Number(r!.revision),createdAt:String(r!.created_at),createdBy:String(r!.created_by),updatedAt:String(r!.updated_at)};}
  createRecord(input:unknown,by:string,now:string,key?:unknown){
   const who=actor(by),at=iso(now),i=onlyKeys(plain(input,'invalid_record'),['title','data','config'],'invalid_record');
-  const title=text(i.title,200,'invalid_record','A title'),data=fieldValues(this.schema.fields,i.data),config=this.validateConfig(onlyKeys(plain(i.config===undefined||i.config===null?{}:i.config,'invalid_config'),this.contract.configFields,'invalid_config'));
-  this.checkRecord(data,config,at);
+  const title=text(i.title,200,'invalid_record','A title'),data=fieldValues(this.schema.fields,i.data);let config=this.validateConfig(onlyKeys(plain(i.config===undefined||i.config===null?{}:i.config,'invalid_config'),this.contract.configFields,'invalid_config'));
+  config=this.completeConfig(data,config,at);this.checkRecord(data,config,at);
   const make=()=>{const id=newId();
    this.run('INSERT INTO growth_workflow_records(tenant_id,module,id,title,data_json,revision,created_at,created_by,updated_at) VALUES(?,?,?,?,?,1,?,?,?)',this.tenant,this.module,id,title,JSON.stringify(data),at,who,at);
    const w=this.startWorkflow(id,config,who,at,this.initialFacts(data,config,at));return {id,state:w.state,revision:w.revision};};

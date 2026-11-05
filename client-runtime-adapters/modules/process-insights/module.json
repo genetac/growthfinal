@@ -1,0 +1,44 @@
+{
+  "id": "process-insights",
+  "version": "1.0.0",
+  "title": "Process timing",
+  "solutions": [
+    "workflow-automation"
+  ],
+  "partialSolutions": {
+    "workflow-automation": "Stage timing of process cases with evidence. It does not automate anything or read other systems."
+  },
+  "permission": "orders",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's process-insights workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "clock",
+    "headline": "See where work waits.",
+    "plain": "Time each step of a process to see where cases slow down.",
+    "benefit": "Slow cases are flagged against a target time.",
+    "example": "Quote requests that take more than 48 hours to answer are flagged",
+    "steps": [
+      "Define the stages",
+      "Record each stage as it happens",
+      "The case completes with its total time"
+    ],
+    "question": "Which process feels slow to customers?"
+  },
+  "adminLabel": "Process timing",
+  "acceptance": "Process timing: create a case at /growth-console.html?module=process-insights with its stages, record each stage in order with verified execution evidence, and run care checks. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-operational"
+  ],
+  "optional": [
+    "automations",
+    "quotes"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Cases open longer than their target and evidence validity."
+    }
+  ]
+}

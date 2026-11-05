@@ -5,6 +5,8 @@ use Alma\Growth\{Queue,QueueStore,V};
 
 /** Field jobs (PHP twin of ../store.ts and ../api.ts). Runs with $contract (contract.json) in scope. */
 final class Store extends QueueStore {
+ /** Versioned read view for delivery quality, as in ../store.ts. */
+ public function migrate():void{parent::migrate();$this->db->exec("DROP VIEW IF EXISTS growth_field_jobs_v1; CREATE VIEW growth_field_jobs_v1 AS SELECT tenant_id, id job_id, state, json_extract(data_json,'\$.scheduledDate') scheduled_date, assignee, revision FROM work_items WHERE kind='job' AND erased=0;");}
  protected function beforeMove(array $item,string $to,array $data):void{
   if($to==='scheduled'&&!V::isDate($data['scheduledDate']??null))V::bad('invalid_state','Set the scheduled date first.');
   if($to==='completed'&&(!V::truthy($data['workDone']??null)||!V::truthy($data['customerConfirmedBy']??null)))V::bad('invalid_state','Record the work done and who confirmed completion.');

@@ -20,6 +20,7 @@ export class OnlineStore extends ScopedStore {
     PRIMARY KEY(tenant_id,id), UNIQUE(tenant_id,number), UNIQUE(tenant_id,link_hash));
    ${stockHoldsSchema}
    ${paymentAsksSchema}
+   DROP VIEW IF EXISTS growth_store_orders_v1; CREATE VIEW growth_store_orders_v1 AS SELECT tenant_id, id order_id, number, state, currency FROM store_orders; DROP VIEW IF EXISTS growth_store_order_lines_v1; CREATE VIEW growth_store_order_lines_v1 AS SELECT o.tenant_id, o.id order_id, o.number, CAST(j.key AS INTEGER)+1 line_no, json_extract(j.value,'$.sku') sku, json_extract(j.value,'$.quantity') quantity FROM store_orders o, json_each(o.snapshot_json,'$.lines') j;
    CREATE TRIGGER IF NOT EXISTS store_orders_snapshot_fixed BEFORE UPDATE ON store_orders WHEN NEW.snapshot_json IS NOT OLD.snapshot_json OR NEW.total_minor<>OLD.total_minor OR NEW.number<>OLD.number BEGIN SELECT RAISE(ABORT,'append_only'); END;`);
  }
  protected translate(e:unknown){if(e instanceof Error&&/CHECK constraint failed: stock/.test(e.message))return new ModuleError('insufficient','Not enough stock.');return super.translate(e);}

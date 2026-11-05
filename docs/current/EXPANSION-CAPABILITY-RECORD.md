@@ -35,6 +35,20 @@ Most capabilities keep one typed record per case: an obligation, an exposure, a 
 - **Kernel workflow additions:** an action may end in a computed, declared state (policy acknowledgements). An action may also check when its evidence was observed and submitted (risk control tests).
 - **Ordering:** rows with equal times are ordered by insertion, so both runtimes list them identically.
 
+## Links to existing modules (batch 4)
+
+The partner module stays the authority for its records. A linked pack reads only the partner's versioned view and never writes to it.
+
+**New views.** Expenses `growth_expense_claims_v1`, field service `growth_field_jobs_v1`, online store `growth_store_orders_v1` and `growth_store_order_lines_v1`. These are added to both runtimes; inventory's `growth_inventory_available_v1` already existed.
+
+**Behaviour by partner state:**
+- **Partner disabled:** the pack works in a labelled manual mode, with a manual order, a manual job, or free-text SKUs and expense references.
+- **Partner enabled but its tables not created yet:** the kernel sets it up on first need, or refuses with `unavailable`. It never falls back silently.
+
+**Open gaps:**
+- Supplier receipts are not posted to inventory. That needs a shared ledger like the stock holds, and an owner decision on which module records receiving.
+- Local-till sales are not linked to order fulfilment.
+
 ## Verified pattern (from cash-flow), to repeat for each capability
 
 1. **Pack.** `module.json`, store and API on Node, a PHP twin, the kit's workflow contract and its record model. Ported calculations are checked against the kit's own functions.
@@ -54,13 +68,13 @@ Legend: **new**: no current module covers it; it becomes its own pack. **consoli
 | cash-flow | new | own pack (partial slice of the accounting solution) | invoicing, accounting, payment-requests | **native pack on Node and PHP, local verification passed; provisional** (pair `cash-flow`) |
 | tax-workspace | new | own pack (partial slice of accounting) | accounting, invoicing | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-1`) |
 | fx-exposure | new | own pack (partial slice of accounting) | cash-flow, accounting | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-1`) |
-| spend-control | new, linked | own pack (budgets) | expenses (claims), accounting | not started |
-| order-operations | consolidate | online-store / local-till orders | inventory, payment-requests | not started |
-| delivery-quality | consolidate | field-service jobs | change-requests | not started |
-| process-insights | new | own pack | automations | not started |
-| supplier-management | new, linked | own pack | inventory (receipts via a shared ledger), expenses | not started |
-| logistics | new, linked | own pack | online-store fulfilment, inventory | not started |
-| demand-planning | new | own pack | inventory, supplier-management | not started |
+| spend-control | new, linked | own pack (budgets; partial slice of expenses). Expense claims stay in expenses and are read through `growth_expense_claims_v1` | expenses (claims), accounting | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-4`) |
+| order-operations | consolidate | fulfilment workflow on online-store orders (lines read through `growth_store_orders_v1` / `growth_store_order_lines_v1`; the order is never changed); manual orders otherwise. Local-till sales are not linked | inventory, payment-requests | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-4`) |
+| delivery-quality | consolidate | quality checks on field-service jobs (read through `growth_field_jobs_v1`; the job is never changed); manual jobs otherwise | change-requests | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-4`) |
+| process-insights | new | own pack (partial slice of workflow-automation) | automations | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-4`) |
+| supplier-management | new, linked | own pack (partial slice of inventory). SKUs checked through `growth_inventory_available_v1`; receipts are **not** posted to inventory yet | inventory (receipts via a shared ledger), expenses | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-4`) |
+| logistics | new, linked | own pack (partial slice of ecommerce; pickup-delivery is already delivered by the restaurant kit). Order numbers checked through `growth_store_orders_v1` | online-store fulfilment, inventory | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-4`) |
+| demand-planning | new | own pack (partial slice of inventory). SKUs checked through inventory | inventory, supplier-management | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-4`) |
 | recruiting | new | own pack (personal data; partial slice of staff-onboarding) | staff-onboarding, appointments | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-3`) |
 | staff-feedback | new | own pack (aggregate only; partial slice of staff-onboarding) | staff-planning | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-3`) |
 | goals-feedback | new | own pack (partial slice of staff-onboarding) | staff-feedback | **native pack on Node and PHP, local verification passed; provisional** (pair `expansion-batch-3`) |
@@ -94,6 +108,7 @@ Repairs (5 November 2026): directory sync skipped on Windows only (`src/assets.m
 
 | Date | Capability / component | Change | Evidence | Remaining |
 |---|---|---|---|---|
+| 2026-11-05 | spend-control, order-operations, delivery-quality, process-insights, supplier-management, logistics, demand-planning | Linked native packs with each kit workflow contract and its exception actions: part invoices, increased reservations, credits, reopen, returns that restore earlier evidence, rework. C06, C09 and C12 ports. Kernel additions: settings derived from a linked source, evidence restoration, declared extra end states. The kit's process workflow ends in an undeclared `complete` state, now declared by the pack. New read views on expenses, field service and online store. | pair `expansion-batch-4` (Node/PHP parity of each full workflow and of refusals; real partner stores in one database; manual and fail-safe modes; generated PHP client with partner views and cron) | Inventory posting of supplier receipts; local-till link; browser walk-through; independent review; client acceptance |
 | 2026-11-05 | recruiting, staff-feedback, goals-feedback, sustainability-records, trade-watch | Native packs with each kit workflow contract, including revise-target. Record layer gains starting facts and table-like fields. PHP gains shared exact decimal-string arithmetic in the kernel, now also used by FX. Goal targets change in facts with full history; the settings keep the original. Survey averages are stored as integer hundredths. | pair `expansion-batch-3` (Node/PHP parity of each full workflow and of refusals, exact conversion beyond 64 bits, generated PHP client cron for all five) | Browser walk-through; independent review; client acceptance; a privacy review of recruiting retention. Applicant portals, survey collection and source fetching stay unavailable. |
 | 2026-11-05 | security-events, compliance-workspace, contract-lifecycle, dispute-casework, continuity | Native packs with each kit workflow contract, including the kit's extra actions: security dismissal after an independent false-positive review, and a continuity retest that starts a new evidence cycle. C15 recovery port. Record layer gains choice fields, optional lists and time-aware record checks. Care checks: triage deadlines by severity, evidence expiry, contract renewal notice windows, dispute deadlines within 48 hours, overdue drills and review dates. Fixed: a PHP list-length message lost its range (UTF-8 dash read as part of the variable name). | pair `expansion-batch-2` (Node/PHP parity of each full workflow and of refusals, C15 against the kit, generated PHP client cron for all five) | Browser walk-through; independent review; client acceptance. Signing, provider dispute submission and system scanning stay unavailable. |
 | 2026-11-05 | tax-workspace, fx-exposure, risk-register, policy-register | Native packs on the record-workflow layer with each kit workflow contract; C05 FX estimate ported exactly (PHP uses decimal-string arithmetic, no bcmath or GMP); pack rules for the assigned tax reviewer, rate freshness, control tests after the plan, appetite and review dates, per-person policy acknowledgements; care checks for filing due, stale rates, review dates, expired acceptance and overdue acknowledgements. | pair `expansion-batch-1` (Node/PHP parity of each full workflow and of refusals, C05 vectors against the kit, generated PHP client cron for all four) | Browser walk-through; independent review; client and accountant acceptance. Rate feeds and tax filing stay unavailable. |

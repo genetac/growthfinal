@@ -1,0 +1,45 @@
+{
+  "id": "order-operations",
+  "version": "1.0.0",
+  "title": "Order fulfilment",
+  "solutions": [
+    "ecommerce"
+  ],
+  "partialSolutions": {
+    "ecommerce": "Fulfilment workflow for online-store orders (partial fulfilment, independent completion, returns). The order, payment and stock stay in their own modules."
+  },
+  "permission": "orders",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's order-operations workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "integrations",
+    "headline": "Every order shipped right, and every return handled.",
+    "plain": "Track picking, partial shipments and returns for each order.",
+    "benefit": "Nothing ships twice, nothing more than ordered, and returns have a second pair of eyes.",
+    "example": "An order of 3 mugs ships in two parts; one mug is returned broken and received back",
+    "steps": [
+      "Start from the store order",
+      "Fulfil it line by line",
+      "Someone else completes it or approves a return"
+    ],
+    "question": "How are orders picked, packed and returned today?"
+  },
+  "adminLabel": "Order fulfilment",
+  "acceptance": "Order fulfilment: place a store order, start its fulfilment at /growth-console.html?module=order-operations, accept it, fulfil its lines with receipts, have another person complete it, then request and process a return. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "business-operational"
+  ],
+  "optional": [
+    "online-store",
+    "inventory",
+    "logistics"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Cancelled source orders and evidence validity for every order in fulfilment."
+    }
+  ]
+}

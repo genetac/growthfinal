@@ -20,6 +20,8 @@ export const fieldConfig:QueueConfig={kind:'job',initial:'requested',states:['re
  ]};
 export class FieldServiceStore extends QueueStore {
  constructor(db:DatabaseSync,tenant:string){super(db,tenant,fieldConfig);}
+ /** Versioned read view for delivery quality: jobs with state, date and assignee. Field service stays the authority. */
+ migrate(){super.migrate();this.db.exec(`DROP VIEW IF EXISTS growth_field_jobs_v1; CREATE VIEW growth_field_jobs_v1 AS SELECT tenant_id, id job_id, state, json_extract(data_json,'$.scheduledDate') scheduled_date, assignee, revision FROM work_items WHERE kind='job' AND erased=0;`);}
  protected beforeMove(_item:Row,to:string,data:Record<string,unknown>){
   if(to==='scheduled'&&!isDate(data.scheduledDate))bad('invalid_state','Set the scheduled date first.');
   if(to==='completed'&&(!data.workDone||!data.customerConfirmedBy))bad('invalid_state','Record the work done and who confirmed completion.');
