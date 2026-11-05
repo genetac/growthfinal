@@ -28,7 +28,7 @@ The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) check
   - links with the real partner stores in one database, plus the manual and fail-safe modes;
   - refusals alike on both runtimes;
   - a generated PHP client whose partner modules create the same views and whose cron runs the seven care checks.
-- **Runs here:** current stage 83/83. Regression of finished stages: 521 of 524 passed and 1 failed. The failure was `catalog-scope-honesty`: logistics was first mapped as a slice of `pickup-delivery`, which the restaurant kit already delivers, so it was remapped to `ecommerce`. After the fix, that pair and `expansion-batch-4` pass. The full regression was not rerun after the fix. `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass.
+- **Runs here:** current stage 83/83. Regression of finished stages: 521 of 524 passed and 1 failed. The failure was `catalog-scope-honesty`: logistics was first mapped as a slice of `pickup-delivery`, which the restaurant kit already delivers, so it was remapped to `ecommerce`. After the fix, the full regression rerun has 0 failures out of 524 tests: 522 passed; the other 2 counted as neither passed nor failed. `tsc --noEmit`, `verify:client-kits` and `verify:schema` pass.
 - **Not run:** a browser walk-through of batches 1 to 4, a served Node kit, PHP 8.1 or Linux, a real host.
 
 ## Expansion batch 3: recruiting, surveys, goals, sustainability and trade watch — 5 November 2026
