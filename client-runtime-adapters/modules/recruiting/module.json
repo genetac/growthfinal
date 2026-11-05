@@ -1,0 +1,44 @@
+{
+  "id": "recruiting",
+  "version": "1.0.0",
+  "title": "Recruiting",
+  "solutions": [
+    "staff-onboarding"
+  ],
+  "partialSolutions": {
+    "staff-onboarding": "Vacancies with candidate stages, independent offers and hires, capacity and retention checks. No job board, applicant portal or automated screening."
+  },
+  "permission": "users",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's recruiting workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "identity",
+    "headline": "Hire fairly and keep only what you need.",
+    "plain": "Track each vacancy and its candidates from application to hire.",
+    "benefit": "Every offer has a second person behind it, and candidate data is erased on time.",
+    "example": "A kitchen-porter vacancy moves three candidates through interviews; one is hired and the rest are rejected with a reason",
+    "steps": [
+      "Open the vacancy with its candidates",
+      "Screen and interview them one stage at a time",
+      "Someone else approves the offer and the hire"
+    ],
+    "question": "How many people will the business hire this year, and for which roles?"
+  },
+  "adminLabel": "Recruiting",
+  "acceptance": "Recruiting: open a vacancy at /growth-console.html?module=recruiting with candidates, advance one with checklist evidence, have another person make the offer and the hire, reject the others with reasons, close it, and erase it when retention ends. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "staff-record"
+  ],
+  "optional": [
+    "staff-onboarding",
+    "appointments"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Candidate-data retention dates and evidence validity for every vacancy."
+    }
+  ]
+}

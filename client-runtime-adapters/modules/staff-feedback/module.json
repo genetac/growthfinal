@@ -1,0 +1,43 @@
+{
+  "id": "staff-feedback",
+  "version": "1.0.0",
+  "title": "Staff surveys",
+  "solutions": [
+    "staff-onboarding"
+  ],
+  "partialSolutions": {
+    "staff-onboarding": "Staff survey results as aggregates only, with small groups suppressed and independent review. It does not collect answers."
+  },
+  "permission": "users",
+  "node": "Generated Node source on the kernel record-workflow service with the expansion kit's staff-feedback workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance.",
+  "php": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open.",
+  "story": {
+    "group": "operations",
+    "icon": "analysis",
+    "headline": "Hear the team without exposing anyone.",
+    "plain": "Record staff survey results as group totals with small groups hidden.",
+    "benefit": "You see how the team feels without anyone being singled out.",
+    "example": "A quarterly pulse of 14 staff shows workload at 2.9 out of 5, so shifts are rebalanced",
+    "steps": [
+      "Set the questions and the smallest group shown",
+      "Enter the totals from the survey tool",
+      "Someone else reviews and closes it"
+    ],
+    "question": "How does the business ask staff for feedback today?"
+  },
+  "adminLabel": "Staff surveys",
+  "acceptance": "Staff surveys: create a survey at /growth-console.html?module=staff-feedback, open it with a document, enter the totals for every question with a measurement, and have other people review and close it. Run care checks. Do not paste passwords or card numbers into evidence.",
+  "dataClasses": [
+    "aggregate-usage"
+  ],
+  "optional": [
+    "staff-planning"
+  ],
+  "scheduled": [
+    {
+      "command": "care-check",
+      "every": "daily",
+      "purpose": "Evidence validity for every survey."
+    }
+  ]
+}

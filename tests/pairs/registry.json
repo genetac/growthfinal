@@ -227,6 +227,22 @@
         }
       ],
       "receipt": "tests/completed/expansion-batch-2-20261105090816893.json"
+    },
+    {
+      "id": "expansion-batch-3",
+      "purpose": "Expansion capabilities recruiting, staff-feedback, goals-feedback, sustainability-records and trade-watch as native packs on the kernel record-workflow service (with starting facts, table-like settings and inputs, and shared exact decimal-string arithmetic in PHP): each kit workflow runs start to finish request by request alike on Node and PHP (candidate stages and capacity, aggregate-only surveys with small groups suppressed, ordered goal progress and approved target changes, exact factor conversion, fresh public sources and assigned reviewers, retention and freshness care, erasure); refusals match; generated kits carry the packs and a generated PHP client's cron runs their care checks",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/expansion-batch-3/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/expansion-batch-3/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/expansion-batch-3-20261105093217739.json"
     }
   ]
 }

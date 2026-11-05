@@ -46,7 +46,8 @@ What remains is listed in the [delivery plan](GROWTH-OS-DELIVERY-PLAN.md).
 - **cash-flow** is the first of the 22 capabilities rebuilt as a native pack (39 packs now), end to end on Node and PHP (pair `cash-flow`). It is provisional and mapped as a partial slice of the accounting solution.
 - Batch 1 adds **tax-workspace, fx-exposure, risk-register and policy-register** (43 packs) on the kernel's record-workflow layer, which handles typed records, edits before the workflow starts, export, erasure and the console (pair `expansion-batch-1`).
 - Batch 2 adds **security-events, compliance-workspace, contract-lifecycle, dispute-casework and continuity** (48 packs; pair `expansion-batch-2`).
-- The other 12 capabilities are not started. Status, ownership and evidence per capability: [expansion record](EXPANSION-CAPABILITY-RECORD.md).
+- Batch 3 adds **recruiting, staff-feedback, goals-feedback, sustainability-records and trade-watch** (53 packs; pair `expansion-batch-3`).
+- The other 7 capabilities are not started: spend-control, order-operations, delivery-quality, process-insights, supplier-management, logistics and demand-planning. They link to existing commerce and expense modules. Status, ownership and evidence per capability: [expansion record](EXPANSION-CAPABILITY-RECORD.md).
 
 ## Layer-by-layer module review (3 November 2026)
 

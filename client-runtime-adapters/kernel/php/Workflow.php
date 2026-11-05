@@ -76,12 +76,12 @@ abstract class WorkflowStore extends ScopedStore {
    'revoked'=>(bool)(int)$r['revoked'],'revokedBy'=>$r['revoked_by']?:null,'revokeReason'=>$r['revoke_reason']?:null,'erased'=>(bool)(int)$r['erased'],'revision'=>(int)$r['revision'],'current'=>$this->evidenceCurrent($r,$now)];
  }
  private static function decode(string $json):mixed{return V::object($json);}
- protected function startWorkflow(string $id,mixed $config,string $by,string $now):array{
+ protected function startWorkflow(string $id,mixed $config,string $by,string $now,array $facts=[]):array{
   $who=V::actor($by);$at=V::iso($now);$clean=$this->validateConfig(V::onlyKeys(V::plain($config,'invalid_config'),$this->contract['configFields'],'invalid_config'));
   foreach($this->contract['configFields'] as $k)if(!array_key_exists($k,$clean)||$clean[$k]===null)V::bad('invalid_config','Every workflow setting is required.');
-  return $this->tx(function()use($id,$who,$at,$clean){
+  return $this->tx(function()use($id,$who,$at,$clean,$facts){
    if($this->raw($id))V::bad('conflict','This record already has a workflow.');
-   $this->run('INSERT INTO growth_workflows(tenant_id,module,record_id,state,revision,created_by,created_at,updated_at,config_json,facts_json,applied_json,retired_json) VALUES(?,?,?,?,1,?,?,?,?,?,?,?)',$this->tenant,$this->module(),$id,$this->contract['initialState'],$who,$at,$at,V::json((object)$clean),'{}','[]','[]');
+   $this->run('INSERT INTO growth_workflows(tenant_id,module,record_id,state,revision,created_by,created_at,updated_at,config_json,facts_json,applied_json,retired_json) VALUES(?,?,?,?,1,?,?,?,?,?,?,?)',$this->tenant,$this->module(),$id,$this->contract['initialState'],$who,$at,$at,V::json((object)$clean),V::json((object)$facts),'[]','[]');
    $this->history($id,'created',null,$this->contract['initialState'],1,$who,$at,['config'=>(object)$clean]);
    return ['state'=>$this->contract['initialState'],'revision'=>1];
   });
@@ -235,6 +235,8 @@ final class RecordFields {
    case 'signedMinor':return V::whole($v,-self::LIMIT,self::LIMIT,'invalid_amount',$f['label']);
    case 'whole':return V::whole($v,$f['min']??0,$f['max']??1_000_000_000,$code,$f['label']);
    case 'choice':return V::oneOf($v,$f['options']??[],$code,$f['label']);
+   case 'rows':$min=$f['min']??1;$max=$f['max']??100;$cols=$f['columns']??[];if(!is_array($v)||!array_is_list($v)||count($v)<$min||count($v)>$max)V::bad($code,$f['label']." must have {$min}–{$max} rows.");
+    $rows=array_map(fn($x)=>self::values($cols,$x,$code),$v);$first=$cols[0]['key']??null;if($first!==null&&count(array_unique(array_map(fn($r)=>V::json($r[$first]??null),$rows)))!==count($rows))V::bad($code,$f['label'].' lists the same '.strtolower($cols[0]['label']).' twice.');return $rows;
    case 'list':$min=$f['min']??1;$max=$f['max']??50;if(!is_array($v)||!array_is_list($v)||count($v)<$min||count($v)>$max)V::bad($code,$f['label']." must list {$min}–{$max} names.");
     $out=array_map(fn($x)=>V::text($x,120,$code,$f['label']),$v);if(count(array_unique($out))!==count($out))V::bad($code,$f['label'].' lists a name twice.');return $out;
   }
@@ -260,6 +262,8 @@ abstract class RecordWorkflowStore extends WorkflowStore {
    revision INTEGER NOT NULL, created_at TEXT NOT NULL, created_by TEXT NOT NULL, updated_at TEXT NOT NULL, erased INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(tenant_id,module,id));");
  }
  protected function checkRecord(array $data,array $config,string $now):void{}
+ /** Facts the workflow starts with (for example every candidate as applied). */
+ protected function initialFacts(array $data,array $config,string $now):array{return [];}
  protected function validateConfig(array $c):array{return RecordFields::values($this->schema['config'],$c,'invalid_config');}
  protected function recordLive(string $id):bool{$r=$this->recordRow($id);return $r&&!(int)$r['erased'];}
  private function recordRow(string $id):?array{return $this->get('SELECT * FROM growth_workflow_records WHERE tenant_id=? AND module=? AND id=?',$this->tenant,$this->module(),$id);}
@@ -272,7 +276,7 @@ abstract class RecordWorkflowStore extends WorkflowStore {
   $this->checkRecord($data,$config,$at);
   $make=function()use($title,$data,$config,$who,$at){$id=V::newId();
    $this->run('INSERT INTO growth_workflow_records(tenant_id,module,id,title,data_json,revision,created_at,created_by,updated_at) VALUES(?,?,?,?,?,1,?,?,?)',$this->tenant,$this->module(),$id,$title,V::json((object)$data),$at,$who,$at);
-   $w=$this->startWorkflow($id,$config,$who,$at);return ['id'=>$id,'state'=>$w['state'],'revision'=>$w['revision']];};
+   $w=$this->startWorkflow($id,$config,$who,$at,$this->initialFacts($data,$config,$at));return ['id'=>$id,'state'=>$w['state'],'revision'=>$w['revision']];};
   return $key!==null&&$key!==''?$this->command($this->module().':record',$key,['title'=>$title,'data'=>(object)$data,'config'=>(object)$config],$now,$make):$this->tx($make);
  }
  public function updateRecord(string $id,mixed $input,mixed $expected,string $by,string $now):array{
@@ -320,5 +324,23 @@ abstract class RecordWorkflowStore extends WorkflowStore {
    ]+Workflow::commands('recordId')+[
     'erase'=>fn($c,$b)=>$c['store']->erase(V::field($b,'recordId'),$c['actor'],$c['now']),
    ]];
+ }
+}
+
+/** Exact non-negative integer arithmetic on decimal strings, so PHP matches Node's BigInt without bcmath or GMP. */
+final class Exact {
+ /** A decimal string times a non-negative int up to 1e9. */
+ public static function mul(string $a,int $b):string{
+  $out='';$carry=0;for($i=strlen($a)-1;$i>=0;$i--){$p=(int)$a[$i]*$b+$carry;$out=($p%10).$out;$carry=intdiv($p,10);}
+  while($carry>0){$out=($carry%10).$out;$carry=intdiv($carry,10);}return ltrim($out,'0')?:'0';
+ }
+ /** A decimal string plus a non-negative int up to 1e15. */
+ public static function add(string $a,int $b):string{
+  $out='';$carry=$b;for($i=strlen($a)-1;$i>=0;$i--){$p=(int)$a[$i]+$carry%10;$carry=intdiv($carry,10)+intdiv($p,10);$out=($p%10).$out;}
+  while($carry>0){$out=($carry%10).$out;$carry=intdiv($carry,10);}return ltrim($out,'0')?:'0';
+ }
+ /** A decimal string divided by an int up to 1e12: [quotient string, remainder]. */
+ public static function div(string $a,int $d):array{
+  $q='';$r=0;for($i=0;$i<strlen($a);$i++){$r=$r*10+(int)$a[$i];$q.=intdiv($r,$d);$r%=$d;}return [ltrim($q,'0')?:'0',$r];
  }
 }

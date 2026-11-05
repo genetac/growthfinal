@@ -75,12 +75,12 @@ export class WorkflowStore extends ScopedStore {
    revoked:!!Number(r.revoked),revokedBy:r.revoked_by?String(r.revoked_by):null,revokeReason:r.revoke_reason?String(r.revoke_reason):null,erased:!!Number(r.erased),revision:Number(r.revision),current:this.evidenceCurrent(r,now)};
  }
  /** Opens the workflow for a new record, inside the pack's own transaction. */
- protected startWorkflow(recordId:string,config:Record<string,unknown>,by:string,now:string){
+ protected startWorkflow(recordId:string,config:Record<string,unknown>,by:string,now:string,facts:Record<string,unknown>={}){
   const who=actor(by),at=iso(now),clean=this.validateConfig(onlyKeys(plain(config,'invalid_config'),this.contract.configFields,'invalid_config'));
   if(this.contract.configFields.some(k=>clean[k]===undefined))bad('invalid_config','Every workflow setting is required.');
   return this.tx(()=>{
    if(this.raw(recordId))bad('conflict','This record already has a workflow.');
-   this.run('INSERT INTO growth_workflows(tenant_id,module,record_id,state,revision,created_by,created_at,updated_at,config_json,facts_json,applied_json,retired_json) VALUES(?,?,?,?,1,?,?,?,?,?,?,?)',this.tenant,this.module,recordId,this.contract.initialState,who,at,at,JSON.stringify(clean),'{}','[]','[]');
+   this.run('INSERT INTO growth_workflows(tenant_id,module,record_id,state,revision,created_by,created_at,updated_at,config_json,facts_json,applied_json,retired_json) VALUES(?,?,?,?,1,?,?,?,?,?,?,?)',this.tenant,this.module,recordId,this.contract.initialState,who,at,at,JSON.stringify(clean),JSON.stringify(facts),'[]','[]');
    this.history(recordId,'created',null,this.contract.initialState,1,who,at,{config:clean});
    return {state:this.contract.initialState,revision:1};
   });
@@ -235,7 +235,7 @@ export function workflowCommands(record:string){
 /** Record workflows: a pack whose records are one typed form (a tax obligation, a risk, a policy revision) declares its
  * fields and workflow settings once; the kernel stores, validates, lists, exports and erases them, and gives them the
  * standard admin API and console. Records can be changed only while the workflow is in its initial state. */
-export type RecordField={key:string;label:string;kind:'text'|'textarea'|'date'|'instant'|'currency'|'signedMinor'|'whole'|'list'|'choice';options?:string[];required?:boolean;max?:number;min?:number;money?:string;column?:boolean;hint?:string;personal?:boolean};
+export type RecordField={key:string;label:string;kind:'text'|'textarea'|'date'|'instant'|'currency'|'signedMinor'|'whole'|'list'|'choice'|'rows';options?:string[];columns?:RecordField[];required?:boolean;max?:number;min?:number;money?:string;column?:boolean;hint?:string;personal?:boolean};
 export type RecordSchema={kind:'workflow-records';record:string;fields:RecordField[];config:RecordField[]};
 const LIMIT=10_000_000_000_000;
 export function fieldValue(f:RecordField,v:unknown,code='invalid_record'):unknown{
@@ -248,6 +248,8 @@ export function fieldValue(f:RecordField,v:unknown,code='invalid_record'):unknow
   case 'signedMinor':return whole(v,-LIMIT,LIMIT,'invalid_amount',f.label);
   case 'whole':return whole(v,f.min??0,f.max??1_000_000_000,code,f.label);
   case 'choice':return oneOf(v,f.options??[],code,f.label);
+  case 'rows':{const min=f.min??1,max=f.max??100,cols=f.columns??[];if(!Array.isArray(v)||v.length<min||v.length>max)bad(code,`${f.label} must have ${min}–${max} rows.`);
+   const rows=(v as unknown[]).map(x=>fieldValues(cols,x,code)),first=cols[0]?.key;if(first&&new Set(rows.map(r=>r[first])).size!==rows.length)bad(code,`${f.label} lists the same ${cols[0].label.toLowerCase()} twice.`);return rows;}
   case 'list':{const min=f.min??1,max=f.max??50;if(!Array.isArray(v)||v.length<min||v.length>max)bad(code,`${f.label} must list ${min}–${max} names.`);
    const out=(v as unknown[]).map(x=>text(x,120,code,f.label));if(new Set(out).size!==out.length)bad(code,f.label+' lists a name twice.');return out;}
  }
@@ -273,6 +275,8 @@ export class RecordWorkflowStore extends WorkflowStore {
  }
  /** Pack rules on a new or changed record and its settings (for example: the reviewer in the settings is the record's reviewer). */
  protected checkRecord(_data:Record<string,unknown>,_config:Record<string,unknown>,_now:string):void{}
+ /** Facts the workflow starts with (for example every candidate as applied). */
+ protected initialFacts(_data:Record<string,unknown>,_config:Record<string,unknown>,_now:string):Record<string,unknown>{return {};}
  protected validateConfig(c:Record<string,unknown>){return fieldValues(this.schema.config,c,'invalid_config');}
  protected recordLive(id:string){const r=this.recordRow(id);return !!r&&!Number(r.erased);}
  private recordRow(id:string){return this.get('SELECT * FROM growth_workflow_records WHERE tenant_id=? AND module=? AND id=?',this.tenant,this.module,id);}
@@ -283,7 +287,7 @@ export class RecordWorkflowStore extends WorkflowStore {
   this.checkRecord(data,config,at);
   const make=()=>{const id=newId();
    this.run('INSERT INTO growth_workflow_records(tenant_id,module,id,title,data_json,revision,created_at,created_by,updated_at) VALUES(?,?,?,?,?,1,?,?,?)',this.tenant,this.module,id,title,JSON.stringify(data),at,who,at);
-   const w=this.startWorkflow(id,config,who,at);return {id,state:w.state,revision:w.revision};};
+   const w=this.startWorkflow(id,config,who,at,this.initialFacts(data,config,at));return {id,state:w.state,revision:w.revision};};
   return key!==undefined&&key!==null&&key!==''?this.command(this.module+':record',key as string,{title,data,config},now,make):this.tx(make);
  }
  updateRecord(id:string,input:unknown,expectedRevision:unknown,by:string,now:string){
@@ -316,7 +320,7 @@ export class RecordWorkflowStore extends WorkflowStore {
  }
 }
 
-const uiKinds={text:'text',textarea:'textarea',date:'date',instant:'datetime',currency:'text',signedMinor:'money',whole:'number',list:'list',choice:'select'} as const;
+const uiKinds={text:'text',textarea:'textarea',date:'date',instant:'datetime',currency:'text',signedMinor:'money',whole:'number',list:'list',choice:'select',rows:'json'} as const;
 const uiField=(prefix:string,f:RecordField):UiField=>({name:prefix+f.key,label:f.label,kind:uiKinds[f.kind],...(f.options?{options:f.options}:{}),...(f.required!==false?{required:true}:{}),...(f.hint?{hint:f.hint}:{})});
 /** The standard admin module of a record-workflow pack: records, evidence, history, findings, export, erasure and the console. */
 export function recordWorkflowModule<S extends RecordWorkflowStore>(module:string,permission:string,schema:RecordSchema,contract:WorkflowContract,store:()=>S,labels:{title:string;intro:string;itemLabel:string}):ModuleApi<S>{
