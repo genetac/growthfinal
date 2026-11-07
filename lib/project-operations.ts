@@ -51,6 +51,17 @@ export type ProjectDetail=Awaited<ReturnType<typeof detailFor>>;
 /** Archive access is narrower than project viewing or task management. */
 export async function authorizeProjectArchive(request:Request,key:string){const ctx=await context(request),target=await targetFor(ctx.workspace.id,key),permit=await permissions(ctx.access,ctx.workspace.id,target);if(!permit.view||!permit.approve)deny();return {workspaceId:ctx.workspace.id,projectKey:target.key,actor:ctx.access.memberEmail};}
 
+export async function authorizeWebsiteAssessment(request:Request,key:string){
+  const ctx=await context(request);
+  if(!key){
+    if(!manager(ctx.access))deny();
+    return;
+  }
+  const target=await targetFor(ctx.workspace.id,key);
+  const permit=await permissions(ctx.access,ctx.workspace.id,target);
+  if(!permit.view||!permit.work)deny();
+}
+
 export async function getProjectOperationsState(request:Request){const ctx=await context(request),{access,workspace}=ctx,global=manager(access),scope=JSON.stringify(access.businessIds||[]),at=now();const activeGrant="g.member_email IS NOT NULL AND (g.expires_at IS NULL OR g.expires_at>?) AND EXISTS(SELECT 1 FROM json_each(g.capabilities_json) WHERE value='view-project')";const identity="COALESCE(o.linked_business_id,CASE WHEN r.identity_state='confirmed' THEN r.selected_business_id END,'')";let orderFilter='1=1',orderArgs:unknown[]=[];if(!global){if(access.businessIds===null){orderFilter=`(${identity}<>'' OR (${activeGrant}))`;orderArgs=[at];}else{orderFilter=`(${identity} IN (SELECT value FROM json_each(?)) OR (${identity}='' AND ${activeGrant}))`;orderArgs=[scope,at];}}
  const [orders,businessRows,stateRows]=await Promise.all([
  sql(`SELECT o.*,${identity} _business_id,EXISTS(SELECT 1 FROM research_requests q WHERE q.workspace_id=o.workspace_id AND q.selected_business_id=${identity} AND q.identity_state='confirmed') _confirmed FROM agency_order_requests o LEFT JOIN research_requests r ON r.workspace_id=o.workspace_id AND r.id='welcome_'||o.id LEFT JOIN delivery_project_grants g ON g.workspace_id=o.workspace_id AND g.project_key='order:'||o.id AND g.member_email=? WHERE o.workspace_id=? AND ${orderFilter} ORDER BY o.submitted_at DESC,o.id LIMIT 100`,access.memberEmail,workspace.id,...orderArgs).all<Row>(),

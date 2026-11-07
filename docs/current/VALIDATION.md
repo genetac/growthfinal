@@ -19,6 +19,14 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Website implementation proposal — 7 November 2026
+
+Base tree `3b4d95406a95ba5e758c2a9c5f5efca83438db0d` from review revision `5b46af1e60c3cf276982bd822ca9aedd07b067d0`. Run `npm run test:pair -- website-implementation-plan` to repeat the controlled cases. The completed pair verifies URL/ZIP parity, per-area explanations, catalog prerequisites, selected runtime and repeatable proposal version, blocked egress, bounded ZIP and HTML reads, and the escaped client export. All 61 catalog areas and the catalog mappings for the 60 generated packs are checked.
+
+Chromium 153 passed a local Workerd smoke with a migrated isolated D1 database and a synthetic collector. The URL flow rendered PHP checkout review and downloaded the client HTML. The ZIP flow stayed local, selected Node, carried over the order's recorded visual editor, and saved only suggested additions to the module map. The proposed plan fit a 390 px viewport. The local session guard refused an unauthenticated assessment before contacting the collector.
+
+URL coverage is one public page through the configured collector, up to four requests including redirects, with up to 512 KiB of inspected HTML. ZIP coverage is a standard archive of up to 25 MiB, 5,000 entries and 150 MiB declared expanded size. The planner reads file paths and up to one static homepage of 512 KiB. The browser does not send the archive to the planner endpoint. Controlled fixtures do not certify an arbitrary existing website, its hosting, credentials, live integrations or any proposed client build.
+
 ## Completion plan, Wave A — 7 November 2026
 
 Starting revision `79b69d42542b0bacdcedf6b4288aaac977b5bff0`. The Linux run used Node 24.22.1, PHP 8.3.6 and Python 3.12.14. The local gate `npm run verify:all` passed with receipt `20261107092125851-33.json` in `test-results/verify-all/`. Its tracked diff SHA-256 is `b98150650f9c3de21073d9d474f361fa855d340bd100cb97f3654881ffc77a10` before this validation entry.

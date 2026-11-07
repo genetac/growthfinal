@@ -426,6 +426,22 @@
         }
       ],
       "receipt": "tests/completed/growth-rules-20261107091103776.json"
+    },
+    {
+      "id": "website-implementation-plan",
+      "purpose": "Convert URL or ZIP website evidence into a versioned client plan across the shared catalog, and verify archive, egress, workspace and export boundaries.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/website-implementation-plan/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/website-implementation-plan/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/website-implementation-plan-20261107132045482.json"
     }
   ]
 }

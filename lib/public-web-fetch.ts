@@ -3,12 +3,13 @@ import { runtimeValue } from './runtime';
 
 /** All arbitrary website reads use a trusted public-egress adapter. Its transport
  * must validate DNS and pin each connection; the Worker cannot do that via fetch. */
-export async function fetchPublicWebsite(url: string): Promise<Response> {
+export async function fetchPublicWebsite(url: string, signal?: AbortSignal): Promise<Response> {
   const binding = (env as unknown as {PUBLIC_WEB_FETCHER?: Fetcher}).PUBLIC_WEB_FETCHER;
   const endpoint = runtimeValue('GROWTH_OS_COLLECTOR_URL').replace(/\/$/,'');
   const token = runtimeValue('GROWTH_OS_COLLECTOR_TOKEN');
   const body = JSON.stringify({url});
-  const request = {method:'POST',redirect:'manual' as const,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},body,signal:AbortSignal.timeout(14_000)};
+  const deadline = AbortSignal.timeout(14_000);
+  const request = {method:'POST',redirect:'manual' as const,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},body,signal:signal?AbortSignal.any([signal,deadline]):deadline};
   if (!binding && (!endpoint || !token)) throw Error('Start the Growth OS collector or configure a public-egress service to inspect websites. Maps and paid Places access are not required for this step.');
   const response = binding ? await binding.fetch('https://public-egress.internal/v1/fetch',request) : await fetch(`${endpoint}/v1/fetch`,request);
   if (!response.ok) throw Error('Public website collection was blocked or unavailable. Check the collector status and retry.');
