@@ -59,7 +59,7 @@ export function guardPhpEngagement(source:string):string {
 /** A generic client must import its own signed program before loyalty can be
  * enabled or a member enrolled. Never identify it as a restaurant by default. */
 export function guardGeneralNodeRuntime(source:string):string {
-  let s=replaceOnce(source,'    businessType: imported?.businessType ?? "restaurant",','    businessType: imported?.businessType ?? "general",','Node business type');
+  const s=replaceOnce(source,'    businessType: imported?.businessType ?? "restaurant",','    businessType: imported?.businessType ?? "general",','Node business type');
   const old='export async function loyaltySettings(): Promise<LoyaltySettings> {\n  return { ...LOYALTY_DEFAULTS, ...((await getSetting<Partial<LoyaltySettings>>("loyalty")) || {}) };\n}';
   const next=`export async function generalProgramsReady():Promise<boolean>{const c=await getSetting<{programs?:{key:string}[];payloadSha256?:string;importedAt?:string;importedBy?:string}>("engagement:config");return !!(c?.payloadSha256&&/^[a-f0-9]{64}$/.test(c.payloadSha256)&&c.importedAt&&c.importedBy&&Array.isArray(c.programs)&&c.programs.some(p=>p?.key==="points")&&c.programs.some(p=>p?.key==="stamps"));}
 export async function loyaltySettings(): Promise<LoyaltySettings> {
@@ -69,17 +69,17 @@ export async function loyaltySettings(): Promise<LoyaltySettings> {
   return replaceOnce(s,old,next,'Node loyalty settings');
 }
 export function guardGeneralNodeLoyalty(source:string):string {
-  let s=replaceOnce(source,'export async function setLoyaltyConfig(patch: Partial<LoyaltyConfig>): Promise<LoyaltyConfig> {','export async function setLoyaltyConfig(patch: Partial<LoyaltyConfig>): Promise<LoyaltyConfig> {\n  if(patch.enabled===true&&!(await (await import("./engagement-runtime")).generalProgramsReady()))throw new Error("Import an approved signed program before enabling loyalty.");','Node loyalty activation');
+  const s=replaceOnce(source,'export async function setLoyaltyConfig(patch: Partial<LoyaltyConfig>): Promise<LoyaltyConfig> {','export async function setLoyaltyConfig(patch: Partial<LoyaltyConfig>): Promise<LoyaltyConfig> {\n  if(patch.enabled===true&&!(await (await import("./engagement-runtime")).generalProgramsReady()))throw new Error("Import an approved signed program before enabling loyalty.");','Node loyalty activation');
   return replaceOnce(s,'export async function enrolMember(userId: string | null, input: { contactId?: string; adultConfirmed: boolean; consent: boolean; by?: string; referralCode?: string }) {','export async function enrolMember(userId: string | null, input: { contactId?: string; adultConfirmed: boolean; consent: boolean; by?: string; referralCode?: string }) {\n  if(!(await (await import("./engagement-runtime")).generalProgramsReady()))throw new Error("Import an approved signed program before enrolling members.");','Node loyalty enrolment');
 }
 export function guardGeneralPhpRuntime(source:string):string {
-  let s=replaceOnce(source,"'businessType' => $imp['businessType'] ?? 'restaurant'","'businessType' => $imp['businessType'] ?? 'general'",'PHP business type');
+  const s=replaceOnce(source,"'businessType' => $imp['businessType'] ?? 'restaurant'","'businessType' => $imp['businessType'] ?? 'general'",'PHP business type');
   const old="    public static function loyaltySettings(): array\n    {\n        $saved = Settings::get('loyalty');\n        return array_merge(self::LOYALTY_DEFAULTS, is_array($saved) ? $saved : []);\n    }";
   const next="    public static function generalProgramsReady(): bool\n    {\n        $c = self::importedConfig(); $programs = $c['programs'] ?? []; $keys = is_array($programs) ? array_column($programs, 'key') : [];\n        return preg_match('/^[a-f0-9]{64}$/', (string)($c['payloadSha256'] ?? '')) === 1 && !empty($c['importedAt']) && !empty($c['importedBy']) && in_array('points', $keys, true) && in_array('stamps', $keys, true);\n    }\n\n    public static function loyaltySettings(): array\n    {\n        $saved = Settings::get('loyalty'); $settings = array_merge(self::LOYALTY_DEFAULTS, is_array($saved) ? $saved : []);\n        $settings['enabled'] = (bool)$settings['enabled'] && self::generalProgramsReady(); return $settings;\n    }";
   return replaceOnce(s,old,next,'PHP loyalty settings');
 }
 export function guardGeneralPhpLoyalty(source:string):string {
-  let s=replaceOnce(source,'    public static function setConfig(array $patch): array\n    {','    public static function setConfig(array $patch): array\n    {\n        if (($patch[\'enabled\'] ?? false) === true && !Runtime::generalProgramsReady()) throw new HttpError(400, \'Import an approved signed program before enabling loyalty.\');','PHP loyalty activation');
+  const s=replaceOnce(source,'    public static function setConfig(array $patch): array\n    {','    public static function setConfig(array $patch): array\n    {\n        if (($patch[\'enabled\'] ?? false) === true && !Runtime::generalProgramsReady()) throw new HttpError(400, \'Import an approved signed program before enabling loyalty.\');','PHP loyalty activation');
   return replaceOnce(s,'    public static function enrolMember(?string $userId, array $in): array\n    {','    public static function enrolMember(?string $userId, array $in): array\n    {\n        if (!Runtime::generalProgramsReady()) throw new HttpError(400, \'Import an approved signed program before enrolling members.\');','PHP loyalty enrolment');
 }
 

@@ -1,8 +1,10 @@
 # Growth OS — project context
 
-Updated: 4 November 2026. Repository: **genetac/growthfinal**, private, `main`.
+Updated: 7 November 2026. Repository: **genetac/growthfinal**, private, `main`.
 
 ## Baseline and priorities
+
+The completion-plan work uses the merged Universal Engine expansion at `79b69d4` as its starting revision. The first batch addresses Linux portability and client outbound request handling. `npm run verify:all` runs the local gate and writes a dated receipt. See [validation](VALIDATION.md) for the actual checks and [the bridge record](UE-BRIDGE.md) for runtime behavior and open acceptance gates.
 
 Current application: **1.0.0-rc.40.7-solutions**, imported from private Site version 20/source `f34d442760315a215bcbe840cff7f4fd62b39e55`. The verified GitHub import is `d83fde619a86aeea50abe1ae218c46b9c797462c`; context follow-up `89b4e320f6074c55f8762f4aa99d2897df34c29b` is the pre-cleanup recovery point. Its 1,472 source files matched the prepared snapshot. The older GROWTHOSS repository and hosted runtime are separate.
 

@@ -66,13 +66,16 @@
     "verify:schema": "node scripts/check-schema-conformance.mjs",
     "verify:client-kits": "python3 scripts/verify-client-kits.py",
     "verify:docs": "node scripts/check-docs.mjs",
+    "verify:all": "node scripts/verify-all.mjs",
     "test:active": "node tests/run-all-tests.cjs --active",
     "test:pair": "node tests/run-all-tests.cjs --pair",
     "test:complete": "node scripts/complete-test-pair.mjs",
     "test:completed": "node tests/run-all-tests.cjs --completed",
     "test:close-stage": "node scripts/archive-test-stage.mjs",
     "test:regression": "node tests/run-all-tests.cjs --regression",
-    "test:release": "node tests/run-all-tests.cjs --all"
+    "test:release": "node tests/run-all-tests.cjs --all",
+    "verify:growth-rules": "ast-grep scan --report-style short client-runtime-adapters/kernel/node client-runtime-adapters/modules",
+    "test:growth-rules": "ast-grep test --skip-snapshot-tests"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
@@ -82,6 +85,7 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@ast-grep/cli": "0.51.1",
     "@cloudflare/vite-plugin": "1.37.1",
     "@cloudflare/workers-types": "4.20260702.1",
     "@playwright/test": "1.64.1",
@@ -114,7 +118,7 @@
     "zod": "4.4.3"
   },
   "type": "module",
-  "description": "Growth OS Unified \u2014 full Scout extension + Growth OS app + Source Reach, Research, Evidence, OIL, experiments and learning platform",
+  "description": "Growth OS Unified — full Scout extension + Growth OS app + Source Reach, Research, Evidence, OIL, experiments and learning platform",
   "overrides": {
     "workerd": "1.20261016.1"
   }

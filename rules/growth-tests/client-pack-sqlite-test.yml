@@ -1,0 +1,8 @@
+id: client-pack-sqlite
+valid:
+  - 'moduleStore(id, (db, tenant) => new Store(db, tenant))'
+  - 'new builtin.DatabaseSync(backup, {readOnly: true})'
+invalid:
+  - 'new DatabaseSync(file)'
+  - 'new builtin.DatabaseSync(file)'
+  - 'new builtin.DatabaseSync(file, {readOnly: false})'

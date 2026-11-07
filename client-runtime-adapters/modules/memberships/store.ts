@@ -49,7 +49,7 @@ export class MembershipsStore extends ScopedStore {
   return this.command('memberships:enrol',String(v.requestKey),{...v},now,()=>{
    const pr=this.get('SELECT plan_json FROM membership_plans WHERE tenant_id=? AND id=?',this.tenant,validId(v.planId));if(!pr)bad('not_found','Plan not found.');
    const p=JSON.parse(String(pr!.plan_json)) as Plan;if(!p.active)bad('invalid_state','The plan is not offered.');
-   let member=email?this.get('SELECT id FROM members WHERE tenant_id=? AND email=? AND erased=0',this.tenant,email.toLowerCase()):undefined;
+   const member=email?this.get('SELECT id FROM members WHERE tenant_id=? AND email=? AND erased=0',this.tenant,email.toLowerCase()):undefined;
    const memberId=member?String(member.id):newId();if(!member)this.run('INSERT INTO members(tenant_id,id,name,email,phone,revision,created_at) VALUES(?,?,?,?,?,1,?)',this.tenant,memberId,name,email?.toLowerCase()??null,phone??null,at);
    const id=newId(),startsOn=String(v.startsOn),endsOn=addDays(startsOn,p.durationDays-1);
    this.run("INSERT INTO memberships(tenant_id,id,member_id,plan_id,plan_snapshot,state,starts_on,ends_on,revision,updated_at,updated_by) VALUES(?,?,?,?,?,'active',?,?,1,?,?)",this.tenant,id,memberId,String(v.planId),JSON.stringify(p),startsOn,endsOn,at,who);

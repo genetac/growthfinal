@@ -34,15 +34,15 @@ final class UeBridge {
     ->execute([$status,$attempts,V::isoMs($t+($status==='retry'?self::backoff($attempts):0)),$error,$status==='acknowledged'?V::isoMs($t):null,$tenant,$eventId,$owner]);
   };
   foreach($claimed as $r){
-   $eventId=$r['event_id'];$attempts=(int)$r['attempts']+1;$status=null;$code='';
+   $eventId=$r['event_id'];$attempts=(int)$r['attempts']+1;$status=null;$code='';$denied=false;
    try{
-    $res=Transport::fetch(rtrim($s['url'],'/').'/v1/command',['method'=>'POST','headers'=>['content-type'=>'application/json','authorization'=>'Bearer '.$s['token']],
+    $res=Transport::fetch(rtrim($s['url'],'/').'/v1/command',['method'=>'POST','allowLoopback'=>true,'headers'=>['content-type'=>'application/json','authorization'=>'Bearer '.$s['token']],
      'body'=>V::json(['business'=>$r['business_id'],'operation'=>'bridge.event','key'=>$eventId,'input'=>json_decode($r['envelope_json'],false)])],$opts['timeoutMs']??15000);
-    $status=(int)$res['status'];$code=(string)($res['json']['error']['code']??'');
-   }catch(TransportError){$status=null;}
+    $status=(int)$res['status'];if($status<300||$status>=400)$code=(string)($res['json']['error']['code']??'');
+   }catch(TransportError $error){$denied=$error->destinationDenied;$status=null;}
    if($status!==null&&$status>=200&&$status<300){$settle($eventId,'acknowledged',$attempts,null);$ack++;continue;}
-   $transient=$status===null||$status>=500||in_array($status,[401,403,429],true);
-   $error=$status===null?'network_or_timeout':(in_array($status,[401,403],true)?'credential_rejected':($code!==''?$code:'http_'.$status));
+   $transient=!$denied&&($status===null||$status>=500||in_array($status,[401,403,429],true));
+   $error=$denied?'destination_denied':($status===null?'network_or_timeout':(in_array($status,[401,403],true)?'credential_rejected':($code!==''?$code:'http_'.$status)));
    if($transient&&$attempts<self::MAX_ATTEMPTS){$settle($eventId,'retry',$attempts,$error);$retry++;}else{$settle($eventId,'dead',$attempts,$error);$dead++;}
   }
   return $report(count($claimed),$ack,$retry,$dead);
@@ -72,12 +72,12 @@ final class UeBridge {
   $envelope=['eventId'=>$eventId,'eventType'=>'installation.health_reported','schemaVersion'=>1,'businessId'=>$s['business'],'installationId'=>$s['installation'],'source'=>['application'=>'growthfinal','moduleId'=>'kernel','runtime'=>'php'],
    'entity'=>['type'=>'installation','id'=>$s['installation']],'occurredAt'=>V::iso($now),'correlationId'=>$eventId,'classification'=>'internal','payload'=>self::healthPayload($db,$input,$now,$opts['tenant']??'local')];
   try{
-   $res=Transport::fetch(rtrim($s['url'],'/').'/v1/command',['method'=>'POST','headers'=>['content-type'=>'application/json','authorization'=>'Bearer '.$s['token']],
+   $res=Transport::fetch(rtrim($s['url'],'/').'/v1/command',['method'=>'POST','allowLoopback'=>true,'headers'=>['content-type'=>'application/json','authorization'=>'Bearer '.$s['token']],
     'body'=>V::json(['business'=>$s['business'],'operation'=>'bridge.event','key'=>$eventId,'input'=>$envelope])],$opts['timeoutMs']??15000);
-  }catch(TransportError){return ['sent'=>false,'status'=>null,'error'=>'network_or_timeout'];}
+  }catch(TransportError $error){return ['sent'=>false,'status'=>null,'error'=>$error->destinationDenied?'destination_denied':'network_or_timeout'];}
   $status=(int)$res['status'];
   if($status>=200&&$status<300)return ['sent'=>true,'status'=>$status,'eventId'=>$eventId];
-  $code=(string)($res['json']['error']['code']??'');
+  $code=$status>=300&&$status<400?'':(string)($res['json']['error']['code']??'');
   return ['sent'=>false,'status'=>$status,'error'=>in_array($status,[401,403],true)?'credential_rejected':($code!==''?$code:'http_'.$status)];
  }
 }

@@ -98,7 +98,8 @@ export class AccountingStore extends ScopedStore {
   if(!this.integration('invoicing','growth_invoicing_journal_v1'))bad('unavailable','The invoicing module is not installed.');
   const mr=this.get('SELECT mapping_json FROM ledger_mapping WHERE tenant_id=?',this.tenant);if(!mr)bad('invalid_state','Save the account mapping first.');const m=JSON.parse(String(mr!.mapping_json)) as ImportMapping;
   const rows=this.all('SELECT * FROM growth_invoicing_journal_v1 WHERE tenant_id=? AND on_date>=? AND on_date<=? ORDER BY on_date,source_ref',this.tenant,from,to);
-  let posted=0,skipped=0,locked:string[]=[];
+  let posted=0,skipped=0;
+  const locked:string[]=[];
   for(const r of rows){
    const total=Number(r.total_minor),abs=Math.abs(total),net=Math.abs(Number(r.net_minor??0)),tax=Math.abs(Number(r.tax_minor??0)),credit=r.kind==='credit';
    let lines:Line[];

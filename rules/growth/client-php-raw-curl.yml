@@ -1,0 +1,10 @@
+id: client-php-raw-curl
+language: Php
+severity: error
+message: Send provider requests through the PHP kernel transport.
+files:
+  - 'client-runtime-adapters/modules/**/*.php'
+rule:
+  any:
+    - pattern: 'curl_init($$$ARGS)'
+    - pattern: '\curl_init($$$ARGS)'

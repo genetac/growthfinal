@@ -81,7 +81,7 @@ export class ClassesStore extends ScopedStore {
  }
  /** Promote the first waitlisted person into each free place, in one transaction with the change that freed it. */
  private promote(sessionId:string,at:string){
-  const r=this.session(sessionId);let promoted:string[]=[];
+  const r=this.session(sessionId);const promoted:string[]=[];
   for(;;){const c=this.counts(sessionId);if(c.booked>=Number(r.capacity))break;const next=this.get("SELECT id FROM class_enrolments WHERE tenant_id=? AND session_id=? AND state='waitlisted' ORDER BY position LIMIT 1",this.tenant,sessionId);if(!next)break;
    this.run("UPDATE class_enrolments SET state='booked',position=NULL,updated_at=? WHERE tenant_id=? AND id=?",at,this.tenant,String(next.id));promoted.push(String(next.id));}
   return promoted;

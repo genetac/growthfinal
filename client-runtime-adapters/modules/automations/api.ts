@@ -1,3 +1,4 @@
+import {safeFetch} from '../../kernel/node/transport.ts';
 import {moduleStore} from '../../kernel/node/runtime.ts';
 import {queueModule} from '../../kernel/node/queue.ts';
 import {moduleFailure,readRawBody,type ModuleApi} from '../../kernel/node/http.ts';
@@ -5,8 +6,8 @@ import {AutomationsStore,taskConfig,type Fetch} from './store.ts';
 
 export const store=()=>moduleStore('automations',(db,tenant)=>new AutomationsStore(db,tenant));
 type B=Record<string,unknown>;
-let transport:Fetch=(url,init)=>fetch(url,init);
-/** Tests replace the outbound transport; production uses fetch. */
+let transport:Fetch=safeFetch;
+/** Tests replace the outbound transport; production uses the kernel transport. */
 export function setAutomationTransport(next:Fetch){transport=next;}
 /** Signed inbound events: POST /api/automations/webhook?rule=<id> with X-Growth-Signature over the raw body. */
 export async function webhook(req:Request,s:AutomationsStore,_env:unknown,nowMs=Date.now()):Promise<Response>{

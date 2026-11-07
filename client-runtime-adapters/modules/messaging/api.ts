@@ -1,3 +1,4 @@
+import {safeFetch} from '../../kernel/node/transport.ts';
 import {moduleStore} from '../../kernel/node/runtime.ts';
 import {readRawBody,type ModuleApi} from '../../kernel/node/http.ts';
 import {MessagingStore,verifyTwilio,verifyMeta,type Send,type Channel} from './store.ts';
@@ -6,8 +7,8 @@ export const store=()=>moduleStore('messaging',(db,tenant)=>new MessagingStore(d
 type B=Record<string,unknown>;
 type Env={TWILIO_ACCOUNT_SID?:string;TWILIO_AUTH_TOKEN?:string;TWILIO_STATUS_CALLBACK?:string;WHATSAPP_TOKEN?:string;WHATSAPP_APP_SECRET?:string;WHATSAPP_VERIFY_TOKEN?:string;MESSAGING_PUBLIC_URL?:string};
 type Fetch=(url:string,init:{method:string;headers:Record<string,string>;body:string})=>Promise<{ok:boolean;status:number;json():Promise<unknown>}>;
-let transport:Fetch=(url,init)=>fetch(url,init);
-/** Tests replace the provider transport; production uses fetch. */
+let transport:Fetch=safeFetch;
+/** Tests replace the provider transport; production uses the kernel transport. */
 export function setMessagingTransport(next:Fetch){transport=next;}
 const env=():Env=>(globalThis as {process?:{env:Env}}).process?.env??{};
 /** Real provider adapters. HTTP errors are definite (4xx) or retryable (5xx); a thrown network error becomes uncertain in dispatch. */

@@ -38,7 +38,8 @@ test('routing settings refuse ungranted targets, bad windows and escalation with
 
 test('operator target settings and the network policy refuse unsafe destinations',async t=>{
  const dir=mkdtempSync(join(tmpdir(),'ue-hook-cfg-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
- writeFileSync(join(dir,'good.json'),JSON.stringify({secret:SECRET}));writeFileSync(join(dir,'short.json'),JSON.stringify({secret:'short'}));
+ writeFileSync(join(dir,'good.json'),JSON.stringify({secret:SECRET}),{mode:0o600});
+ writeFileSync(join(dir,'short.json'),JSON.stringify({secret:'short'}),{mode:0o600});
  const ok=await webhookTargets(dir,{alertWebhooks:{relay:{url:'https://hooks.example.test/ue',secretFile:'good.json',businesses:['alpha'],label:'Relay'}}});
  assert.deepEqual(ok.public,{relay:{businesses:['alpha'],label:'Relay'}},'businesses never see the URL or secret');
  assert.equal(JSON.stringify(ok.public).includes(SECRET),false);

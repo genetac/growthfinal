@@ -1,0 +1,8 @@
+id: client-raw-fetch
+valid:
+  - 'safeFetch(url, init)'
+  - 'const snippet = "fetch(url)"'
+invalid:
+  - 'fetch(url, init)'
+  - 'globalThis.fetch(url)'
+  - 'global.fetch(url)'

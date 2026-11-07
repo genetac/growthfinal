@@ -22,6 +22,10 @@ const eslintConfig = defineConfig([
     "client-runtime-adapters/overlays/**",
     // Customer value engine: plain TypeScript run with node type stripping, tested in its own suites.
     "engagement/**",
+    // Imported expansion reference and historical review package tooling.
+    // The operator engine's runtime and tests have separate checks.
+    "universal-engine/expansion-reference/**",
+    "universal-engine/review/**",
   ]),
   {
     files: [

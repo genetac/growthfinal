@@ -1,3 +1,4 @@
+import {safeFetch} from '../../kernel/node/transport.ts';
 import {moduleStore} from '../../kernel/node/runtime.ts';
 import {readRawBody,type ModuleApi} from '../../kernel/node/http.ts';
 import {PaymentsStore,verifyStripeSignature,type StripeFetch,type PaymentEnv} from './store.ts';
@@ -5,8 +6,8 @@ import {PaymentsStore,verifyStripeSignature,type StripeFetch,type PaymentEnv} fr
 export const store=()=>moduleStore('payment-requests',(db,tenant)=>new PaymentsStore(db,tenant));
 type B=Record<string,unknown>;
 type Env=PaymentEnv;
-let fetcher:StripeFetch=(url,init)=>fetch(url,init);
-/** Tests replace the provider transport; production uses fetch. */
+let fetcher:StripeFetch=safeFetch;
+/** Tests replace the provider transport; production uses the kernel transport. */
 export function setPaymentsTransport(next:StripeFetch){fetcher=next;}
 const env=():Env=>(globalThis as {process?:{env:Env}}).process?.env??{};
 const headers={'Cache-Control':'no-store'};

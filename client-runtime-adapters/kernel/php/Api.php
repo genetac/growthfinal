@@ -86,20 +86,97 @@ final class Runtime {
  public static function store(string $id,callable $create):object{$f=self::file();return self::$stores[$f."\0".$id]??=(function()use($create,$f){$s=$create(self::pdo($f),'local');$s->migrate();return $s;})();}
 }
 
-/** Outbound provider calls (Stripe, Twilio, messaging, automation targets). Production uses cURL with a hard timeout; tests install a
- * scripted fake. fetch() returns ['ok'=>bool,'status'=>int,'json'=>mixed]; a network failure throws TransportError, and a timeout
- * throws TransportError with timeout=true, so callers can record an unknown outcome instead of retrying blindly. */
-final class TransportError extends \RuntimeException {public function __construct(string $m,public readonly bool $timeout=false){parent::__construct($m);}}
+/** Provider transport. The peer is a validated address and TLS still verifies the original host. */
+final class TransportError extends \RuntimeException {
+ public function __construct(string $message,public readonly bool $timeout=false,public readonly bool $destinationDenied=false){parent::__construct($message);}
+}
 final class Transport {
  public static ?\Closure $fake=null;
+ private const MAX_BYTES=2097152;
+ private const LOOPBACK=['127.0.0.1','::1'];
+ public static function publicAddress(string $address):bool{
+  $packed=@inet_pton($address);
+  if($packed===false)return false;
+  [$a,$b,$c,$d]=array_values(unpack('C*',$packed));
+  if(strlen($packed)===4)return !(
+   in_array($a,[0,10,127],true)||$a>=224||($a===100&&$b>=64&&$b<=127)||
+   ($a===169&&$b===254)||($a===172&&$b>=16&&$b<=31)||
+   ($a===192&&(($b===0&&in_array($c,[0,2],true))||($b===88&&$c===99)||$b===168))||
+   ($a===198&&(in_array($b,[18,19],true)||($b===51&&$c===100)))||($a===203&&$b===0&&$c===113));
+  return $a>=0x20&&$a<=0x3f&&!(
+   ($a===0x20&&$b===1&&($c<2||($c===0x0d&&$d===0xb8)))||
+   ($a===0x20&&$b===2)||($a===0x3f&&$b===0xff&&$c<16));
+ }
+ public static function selectAddress(array $addresses,bool $local=false):string{
+  if(!$addresses)throw new TransportError('Provider name could not be resolved.');
+  foreach($addresses as $address){
+   if(!($local?in_array($address,self::LOOPBACK,true):self::publicAddress($address)))
+    throw new TransportError('Provider destination resolves to a forbidden address.',destinationDenied:true);
+  }
+  return $addresses[0];
+ }
+ public static function destination(string $url,?array $allowedHosts=null,bool $allowLoopback=false):array{
+  $parts=parse_url($url);
+  $host=strtolower(trim((string)($parts['host']??''),'[]'));
+  $scheme=strtolower((string)($parts['scheme']??''));
+  $local=$allowLoopback&&($host==='localhost'||in_array($host,self::LOOPBACK,true));
+  $validHost=filter_var($host,FILTER_VALIDATE_IP)!==false||preg_match('/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/D',$host)===1;
+  if(!$parts||!$validHost||preg_match('/[^\x21-\x7e]|\\\\|#/',$url)||!preg_match('~^https?://~i',$url)||
+    isset($parts['user'])||isset($parts['pass'])||($parts['port']??443)<1||
+    ($scheme!=='https'&&!($local&&$scheme==='http'))||
+    ($allowedHosts!==null&&!in_array($host,$allowedHosts,true)))
+   throw new TransportError('Provider destination is not allowed.',destinationDenied:true);
+  return [$parts,$host,$scheme,$local];
+ }
  public static function fetch(string $url,array $init,int $timeoutMs=20000):array{
+  [$parts,$host,$scheme,$local]=self::destination($url,$init['allowedHosts']??null,$init['allowLoopback']??false);
   if(self::$fake)return (self::$fake)($url,$init,$timeoutMs);
   if(!function_exists('curl_init'))throw new TransportError('cURL is not available on this host.');
-  $h=[];foreach(($init['headers']??[]) as $k=>$v)$h[]=$k.': '.$v;
-  $c=curl_init($url);curl_setopt_array($c,[CURLOPT_CUSTOMREQUEST=>$init['method']??'GET',CURLOPT_HTTPHEADER=>$h,CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT_MS=>$timeoutMs,CURLOPT_CONNECTTIMEOUT_MS=>min($timeoutMs,10000),CURLOPT_FOLLOWLOCATION=>false]);
-  if(isset($init['body']))curl_setopt($c,CURLOPT_POSTFIELDS,$init['body']);
-  $raw=curl_exec($c);$errno=curl_errno($c);$status=(int)curl_getinfo($c,CURLINFO_RESPONSE_CODE);curl_close($c);
-  if($raw===false)throw new TransportError('Provider request failed.',$errno===CURLE_OPERATION_TIMEDOUT);
-  $json=json_decode((string)$raw,true);return ['ok'=>$status>=200&&$status<300,'status'=>$status,'json'=>$json];
+  $started=hrtime(true);
+  $literal=filter_var($host,FILTER_VALIDATE_IP)!==false;
+  if($literal)$addresses=[$host];
+  elseif($local&&$host==='localhost')$addresses=['127.0.0.1'];
+  else{
+   $answers=@dns_get_record($host,DNS_A|DNS_AAAA)?:[];
+   $addresses=[];
+   foreach($answers as $answer){
+    if(isset($answer['ip']))$addresses[]=$answer['ip'];
+    elseif(isset($answer['ipv6']))$addresses[]=$answer['ipv6'];
+   }
+  }
+  $pin=self::selectAddress($addresses,$local);
+  $remaining=$timeoutMs-(int)floor((hrtime(true)-$started)/1e6);
+  if($remaining<=0)throw new TransportError('Provider request timed out.',true);
+  $headers=[];
+  foreach(($init['headers']??[]) as $name=>$value){
+   if(!preg_match('/^[A-Za-z0-9-]+$/D',$name)||preg_match('/[\r\n]/',$value)||
+     preg_match('/^(host|content-length|transfer-encoding|connection)$/iD',$name))throw new TransportError('Invalid provider header.');
+   $headers[]=$name.': '.$value;
+  }
+  if(strlen($init['body']??'')>self::MAX_BYTES)throw new TransportError('Provider request is too large.');
+  $body='';$tooLarge=false;
+  $c=curl_init($url);
+  try{
+   if(!curl_setopt_array($c,[
+    CURLOPT_CUSTOMREQUEST=>$init['method']??'GET',CURLOPT_HTTPHEADER=>$headers,
+    CURLOPT_TIMEOUT_MS=>$remaining,CURLOPT_CONNECTTIMEOUT_MS=>min($remaining,10000),
+    CURLOPT_FOLLOWLOCATION=>false,CURLOPT_PROXY=>'',CURLOPT_PROTOCOLS=>$scheme==='https'?CURLPROTO_HTTPS:CURLPROTO_HTTP,
+    CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_SSLVERSION=>CURL_SSLVERSION_TLSv1_2,
+    CURLOPT_WRITEFUNCTION=>function($handle,string $chunk)use(&$body,&$tooLarge):int{
+     if(strlen($body)+strlen($chunk)>self::MAX_BYTES){$tooLarge=true;return 0;}
+     $body.=$chunk;return strlen($chunk);
+    },
+   ]))throw new TransportError('Provider transport could not be configured.');
+   if(!$literal){
+    $port=$parts['port']??($scheme==='https'?443:80);
+    $address=str_contains($pin,':')?'['.$pin.']':$pin;
+    if(!curl_setopt($c,CURLOPT_RESOLVE,[$host.':'.$port.':'.$address]))throw new TransportError('Provider address could not be pinned.');
+   }
+   if(isset($init['body']))curl_setopt($c,CURLOPT_POSTFIELDS,$init['body']);
+   $success=curl_exec($c);$errno=curl_errno($c);$status=(int)curl_getinfo($c,CURLINFO_RESPONSE_CODE);
+   if($status>=300&&$status<400)return ['ok'=>false,'status'=>$status,'json'=>null];
+   if($success===false)throw new TransportError($tooLarge?'Provider response is too large.':'Provider request failed.',$errno===CURLE_OPERATION_TIMEDOUT);
+   return ['ok'=>$status>=200&&$status<300,'status'=>$status,'json'=>json_decode($body,true)];
+  }finally{curl_close($c);}
  }
 }

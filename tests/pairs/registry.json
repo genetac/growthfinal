@@ -306,7 +306,14 @@
           "path": "tests/pairs/ue-alert-escalation/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/ue-alert-escalation-20261105122220565.json"
+      "revisions": [
+        {
+          "previousReceipt": "tests/completed/ue-alert-escalation-20261105122220565.json",
+          "date": "2026-11-07",
+          "reason": "Create synthetic webhook secrets with mode 0600 so Linux enforces the same private-file boundary under test."
+        }
+      ],
+      "receipt": "tests/completed/ue-alert-escalation-20261107091102606.json"
     },
     {
       "id": "ue-health",
@@ -387,6 +394,38 @@
         }
       ],
       "receipt": "tests/completed/ue-worker-heartbeat-20261105155403566.json"
+    },
+    {
+      "id": "client-outbound-transport",
+      "purpose": "Node and PHP client transports pin validated destinations, refuse redirects for both UE delivery and health, and enforce the current automation host allowlist before dispatch.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/client-outbound-transport/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/client-outbound-transport/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/client-outbound-transport-20261107091103145.json"
+    },
+    {
+      "id": "growth-rules",
+      "purpose": "Local structural checks for direct provider calls and writable SQLite opens in client packs, with valid and invalid rule fixtures.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/growth-rules/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/growth-rules/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/growth-rules-20261107091103776.json"
     }
   ]
 }

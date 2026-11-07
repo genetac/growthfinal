@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "growth-rules",
+  "status": "completed",
+  "completedAt": "2026-11-07T09:11:03.776Z",
+  "sourceBaseCommit": "79b69d42542b0bacdcedf6b4288aaac977b5bff0",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/growth-rules/behavior.test.mjs tests/pairs/growth-rules/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "8dbffcf26fb1fe2a03e321e9abe89ea90427a018346e57b18e9086373003eb1e",
+  "testFiles": [
+    {
+      "path": "tests/pairs/growth-rules/behavior.test.mjs",
+      "sha256": "3dd2c167546dbc9b8a3307fa4879cc633086493cb293a5ca178c1a90626633cc"
+    },
+    {
+      "path": "tests/pairs/growth-rules/boundaries.test.mjs",
+      "sha256": "5677a2e8c54223fe26d7540c079d897b05f38f7c2913674f70317bc0dabcdf46"
+    }
+  ]
+}

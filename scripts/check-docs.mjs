@@ -37,6 +37,9 @@ for (const path of markdown) {
     let clean;
     try { clean = decodeURIComponent(target.split(/[?#]/, 1)[0]); }
     catch { problems.push(`${path}: invalid link encoding: ${target}`); continue; }
+    if (clean.includes('\\')) {
+      problems.push(`${path}: use / in local Markdown links: ${target}`); continue;
+    }
     const absolute = resolve(root, dirname(path), clean);
     const local = normalize(relative(root, absolute));
     if (local.startsWith('../') || local === '..' || !existsSync(absolute)) {

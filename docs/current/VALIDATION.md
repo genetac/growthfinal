@@ -10,6 +10,7 @@ npm run typecheck
 node tests/run-all-tests.cjs
 npm run verify:schema
 npm run verify:client-kits
+npm run verify:all
 ```
 
 `node tests/run-all-tests.cjs` runs the current test stage. Finished stages are recorded in `tests/archive/`; their test files are kept and run with `node tests/run-all-tests.cjs --regression` (decision D2). CI runs both. `node tests/run-all-tests.cjs --list` enumerates every runnable test without running it. `npm run test:pair -- <pair-id>` runs one pair and `npm run test:complete -- <pair-id>` records a passing pair. The [test workflow](../../tests/README.md) explains stages, receipts and revisions.
@@ -17,6 +18,27 @@ npm run verify:client-kits
 For controlled browser/extension checks use [the browser guide](../../tests/browser/README.md). For extracted Node/PHP runtime acceptance use [client-runtime contracts](../../tests/client-runtime/README.md); run them only against isolated client data and instrumented providers. Public-source/provider, Windows, actual host, restore and production-load acceptance remain separate.
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
+
+## Completion plan, Wave A — 7 November 2026
+
+Starting revision `79b69d42542b0bacdcedf6b4288aaac977b5bff0`. The Linux run used Node 24.22.1, PHP 8.3.6 and Python 3.12.14. The local gate `npm run verify:all` passed with receipt `20261107092125851-33.json` in `test-results/verify-all/`. Its tracked diff SHA-256 is `b98150650f9c3de21073d9d474f361fa855d340bd100cb97f3654881ffc77a10` before this validation entry.
+
+| Check | Result |
+| --- | --- |
+| Current stage 4 | 117 passed, 0 failed, 0 skipped |
+| Archived regression | 522 passed, 0 failed, 2 historical skips |
+| Universal Engine | 57 passed, 0 failed, 0 skipped; public contracts compiled |
+| Root typecheck and lint | Passed; lint reports 0 errors and 567 warnings |
+| Growth Rules and generated packs | Passed; 60 packs and 60 PHP twins |
+| Documentation and registered base kits | Passed; 191 Markdown files, 618 local links and 3 kit archives |
+| Application build | Passed; built Worker artifact and 31 RSC browser assets verified |
+| Local browser smoke | Chromium 153 loaded `/welcome`, restored the CRM connections tab from its deep link, searched and cleared the module list, and displayed the explorer at 390px without page exceptions |
+
+The `ue-alert-escalation` fixture now creates private files with mode `0600`. Its registry revision retains the earlier receipt. The new `client-outbound-transport` pair proves that a real loopback redirect receives no follow-up request, a mixed set of public and private addresses is refused, and a removed host cannot receive a queued webhook. Node and PHP use the same refusal behavior. `growth-rules` records the scoped source scan and its valid and invalid fixtures.
+
+The reference kit and historical review tooling retain their archived bytes and use their own verification. The application lint fixes keep the existing screens and defer effects that read browser or network state until their asynchronous callbacks run. The PHP restore drill uses a CLI configuration inherited by the child process, including PDO SQLite.
+
+Status remains provisional. Windows verification and the hosted drill with independently verified mail, webhook, uptime and restore evidence are open. Further scanner integration, Code Atlas and the later plan waves follow their stated gates.
 
 ## UE worker heartbeat — 5 November 2026
 

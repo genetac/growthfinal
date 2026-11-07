@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "client-outbound-transport",
+  "status": "completed",
+  "completedAt": "2026-11-07T09:11:03.145Z",
+  "sourceBaseCommit": "79b69d42542b0bacdcedf6b4288aaac977b5bff0",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/client-outbound-transport/behavior.test.mjs tests/pairs/client-outbound-transport/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "bbe821d67f053e736ece12960f717c72d2bfc499129873a21a63032b5386e982",
+  "testFiles": [
+    {
+      "path": "tests/pairs/client-outbound-transport/behavior.test.mjs",
+      "sha256": "454245cd1cffef5ecde5306e3eebf807351b7492afb463efc61226ec08f247d4"
+    },
+    {
+      "path": "tests/pairs/client-outbound-transport/boundaries.test.mjs",
+      "sha256": "a6cb22adccff8165a381922bb81843e6cca065baa82c19c8f9affcd2015c9152"
+    }
+  ]
+}

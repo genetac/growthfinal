@@ -1,3 +1,4 @@
+import {DestinationDenied,outboundUrl} from '../../kernel/node/transport.ts';
 /** Automations: typed rules — a schedule or a signed inbound webhook, conditions on the payload, then tasks for staff or signed outbound
  * webhooks to owner-approved hosts. Rules start disabled. Each event runs once, chains are cut after a few hops, rules have hourly caps,
  * and an outbound call whose outcome is unknown is marked uncertain instead of being retried. */
@@ -45,7 +46,7 @@ export class AutomationsStore extends QueueStore {
   if(!Array.isArray(r.actions)||!r.actions.length||r.actions.length>5)bad('invalid_rule','Add 1–5 actions.');
   const hosts=this.hosts(),actions=(r.actions as unknown[]).map(a=>{const x=plain(a,'invalid_rule');
    if(x.type==='task')return {type:'task',title:text(x.title,200,'invalid_rule','Task title')} as Action;
-   if(x.type==='webhook'){let u:URL;try{u=new URL(String(x.url));}catch{bad('invalid_rule','The webhook address is invalid.');}if(u!.protocol!=='https:'||!hosts.includes(u!.hostname))bad('invalid_rule','Webhooks go only to https hosts the owner approved.');
+   if(x.type==='webhook'){let u:URL;try{u=new URL(String(x.url));}catch{bad('invalid_rule','The webhook address is invalid.');}try{outboundUrl(String(x.url),{allowedHosts:hosts});}catch{bad('invalid_rule','Webhooks go only to https hosts the owner approved.');}
     const body=Object.fromEntries(Object.entries(plain(x.body??{},'invalid_rule')).slice(0,30).map(([k,v])=>[text(k,60,'invalid_rule','Field'),text(v,1000,'invalid_rule','Field template')]));return {type:'webhook',url:u!.toString(),body} as Action;}
    bad('invalid_rule','Unknown action.');return null as never;});
   return {name:text(r.name,120,'invalid_rule','Name'),trigger,conditions,actions,maxPerHour:whole(r.maxPerHour??20,1,1000,'invalid_rule','Hourly cap')};
@@ -102,10 +103,10 @@ export class AutomationsStore extends QueueStore {
   const at=iso(now),rows=this.all("SELECT d.*,r.secret FROM auto_deliveries d JOIN auto_rules r ON r.tenant_id=d.tenant_id AND r.id=d.rule_id WHERE d.tenant_id=? AND d.state='queued' ORDER BY d.updated_at LIMIT 50",this.tenant),out:Record<string,number>={};
   for(const d of rows){
    const secret=String(d.secret??'');if(!secret){this.tx(()=>this.run("UPDATE auto_deliveries SET state='failed',updated_at=? WHERE tenant_id=? AND id=?",at,this.tenant,String(d.id)));out.failed=(out.failed??0)+1;continue;}let state:'sent'|'failed'|'uncertain'|'queued',status:number|null=null;
-   try{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeoutMs);
-    const res=await fetcher(String(d.url),{method:'POST',headers:{'content-type':'application/json','x-growth-signature':signHmacSha256(String(d.body),secret),'x-growth-hop':String(d.hop),'idempotency-key':String(d.id)},body:String(d.body),signal:ctl.signal}).finally(()=>clearTimeout(timer));
+   try{const destination=outboundUrl(String(d.url),{allowedHosts:this.hosts()});const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeoutMs);
+    const res=await fetcher(destination.href,{method:'POST',headers:{'content-type':'application/json','x-growth-signature':signHmacSha256(String(d.body),secret),'x-growth-hop':String(d.hop),'idempotency-key':String(d.id)},body:String(d.body),signal:ctl.signal}).finally(()=>clearTimeout(timer));
     status=res.status;state=res.ok?'sent':res.status>=500||res.status===429?(Number(d.attempts)+1>=3?'failed':'queued'):'failed';}
-   catch{state='uncertain';}
+   catch(error){state=error instanceof DestinationDenied?'failed':'uncertain';}
    this.tx(()=>this.run('UPDATE auto_deliveries SET state=?,attempts=attempts+1,last_status=?,updated_at=? WHERE tenant_id=? AND id=?',state,status,at,this.tenant,String(d.id)));out[state]=(out[state]??0)+1;}
   return out;}
  /** Staff decide an uncertain delivery after checking the receiving system; resend creates a fresh attempt with the same idempotency key. */

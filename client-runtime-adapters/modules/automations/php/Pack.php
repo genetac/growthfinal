@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace Alma\Growth\Packs\Automations;
-use Alma\Growth\{Queue,QueueStore,Signatures,Time,Transport,V};
+use Alma\Growth\{Queue,QueueStore,Signatures,Time,Transport,TransportError,V};
 
 /** Automations (PHP twin of ../store.ts and ../api.ts): typed rules (a schedule or a signed inbound webhook), conditions on the payload,
  * then staff tasks or signed outbound webhooks to owner-approved hosts. Rules start disabled; each event runs once, chains stop after a
@@ -48,7 +48,7 @@ final class Store extends QueueStore {
   $actions=array_map(function($a)use($hosts){$x=V::plain($a,'invalid_rule');
    if(($x['type']??null)==='task')return ['type'=>'task','title'=>V::text($x['title']??null,200,'invalid_rule','Task title')];
    if(($x['type']??null)==='webhook'){$u=parse_url(V::str($x['url']??null));if(!$u||empty($u['scheme'])||empty($u['host']))V::bad('invalid_rule','The webhook address is invalid.');
-    if(strtolower($u['scheme'])!=='https'||!in_array(strtolower($u['host']),$hosts,true))V::bad('invalid_rule','Webhooks go only to https hosts the owner approved.');
+    try{Transport::destination(V::str($x['url']??null),$hosts);}catch(TransportError){V::bad('invalid_rule','Webhooks go only to https hosts the owner approved.');}
     $body=[];foreach(array_slice(V::plain($x['body']??[],'invalid_rule'),0,30,true) as $k=>$v)$body[V::text((string)$k,60,'invalid_rule','Field')]=V::text($v,1000,'invalid_rule','Field template');
     return ['type'=>'webhook','url'=>href($u),'body'=>$body?:new \stdClass];}
    V::bad('invalid_rule','Unknown action.');},$as);
@@ -110,8 +110,9 @@ final class Store extends QueueStore {
   foreach($this->all("SELECT d.*,r.secret FROM auto_deliveries d JOIN auto_rules r ON r.tenant_id=d.tenant_id AND r.id=d.rule_id WHERE d.tenant_id=? AND d.state='queued' ORDER BY d.updated_at LIMIT 50",$this->tenant) as $d){
    $secret=(string)($d['secret']??'');if($secret===''){$this->tx(fn()=>$this->run("UPDATE auto_deliveries SET state='failed',updated_at=? WHERE tenant_id=? AND id=?",$at,$this->tenant,$d['id']));$out['failed']=($out['failed']??0)+1;continue;}
    $status=null;
-   try{$res=Transport::fetch($d['url'],['method'=>'POST','headers'=>['content-type'=>'application/json','x-growth-signature'=>Signatures::signHmacSha256($d['body'],$secret),'x-growth-hop'=>(string)$d['hop'],'idempotency-key'=>$d['id']],'body'=>$d['body']],$timeoutMs);
+   try{$res=Transport::fetch($d['url'],['method'=>'POST','allowedHosts'=>$this->hosts(),'headers'=>['content-type'=>'application/json','x-growth-signature'=>Signatures::signHmacSha256($d['body'],$secret),'x-growth-hop'=>(string)$d['hop'],'idempotency-key'=>$d['id']],'body'=>$d['body']],$timeoutMs);
     $status=$res['status'];$state=$res['ok']?'sent':($status>=500||$status===429?((int)$d['attempts']+1>=3?'failed':'queued'):'failed');}
+   catch(TransportError $error){$state=$error->destinationDenied?'failed':'uncertain';}
    catch(\Throwable){$state='uncertain';}
    $this->tx(fn()=>$this->run('UPDATE auto_deliveries SET state=?,attempts=attempts+1,last_status=?,updated_at=? WHERE tenant_id=? AND id=?',$state,$status,$at,$this->tenant,$d['id']));$out[$state]=($out[$state]??0)+1;}
   return $out?:new \stdClass;

@@ -17,8 +17,13 @@ npm run test:release                        # regression + current stage (releas
 npm run test:close-stage                    # run the stage with the regression tests, record it, keep the files, open the next stage
 node tests/run-all-tests.cjs --summary      # stage, pairs, finished stages and their recorded results
 node tests/run-all-tests.cjs --list         # every runnable test file; no execution
+npm run verify:all                         # local repository gate and dated receipt
 ```
 
 `test:close-stage` refuses while a pair is still active and records nothing unless the run (stage and regression tests) passes cleanly. `--retire <path>=<reason>` notes a test whose behaviour was deliberately replaced; it is recorded and no longer run. A recorded result is evidence of that run, not proof about the current build or a live provider.
 
 PHP-dependent tests assemble a scratch kit from the base archive, the tracked overlay and the engine files from `engagement/` (`tests/helpers/php-kit.mjs`) and need `php` with PDO SQLite and sodium; without PHP they fail instead of skipping. Kit-level contracts that need a full extracted kit live in `tests/client-runtime/`; they are scripts, not stage tests.
+
+Run `npm run verify:all` with the root and Universal Engine lockfile dependencies installed. The verification profile uses Node 24.22.1 or a later Node 24 release, PHP with PDO SQLite, SQLite3, cURL, mbstring, OpenSSL, sodium, intl and ZIP, and Python 3. On Windows the existing typecheck and lint commands also use Git Bash. The receipt in `test-results/verify-all/` records the revision, tracked diff fingerprint, environment and result of each check. Each host and runtime needs its own receipt.
+
+`npm run verify:growth-rules` checks the client kernel and packs for direct provider calls and writable SQLite opens outside the kernel. `npm run test:growth-rules` checks the permitted and refused examples. The read-only SQLite inspection used by backup restore checks is permitted. These checks cover the declared source patterns and paths.

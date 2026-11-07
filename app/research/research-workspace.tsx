@@ -60,20 +60,27 @@ export function ResearchWorkspace({ embedded = false, onSummaryChange, onOpenDos
     mounted.current = true;
     const params=new URL(location.href).searchParams,website=websiteResearchPrefill(location.search);
     activeId.current = params.get('requestId') || (website?'':localStorage.getItem('growthResearchLastRequest') || '');
-    if(website&&website.length<=1500)setQuery({...freshQuery,mode:'website',website});
-    queueMicrotask(()=>{if(mounted.current)setHydrated(true);});
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      if (website && website.length <= 1500) setQuery({ ...freshQuery, mode: 'website', website });
+      setHydrated(true);
+    });
     const initial=setTimeout(()=>{void refresh().catch(cause=>setError(cause.message));void refreshSource();},0);
     const timer = setInterval(() => void refresh().catch(cause => { if (mounted.current) setError(cause.message); }), 5000);
     const focus = () => { void refresh().catch(() => {}); void refreshSource(); };
     window.addEventListener('focus', focus);
-    return () => { mounted.current = false; clearTimeout(initial);clearInterval(timer); window.removeEventListener('focus', focus); };
+    return () => { active = false; mounted.current = false; clearTimeout(initial);clearInterval(timer); window.removeEventListener('focus', focus); };
   }, [refresh, refreshSource]);
   useEffect(() => {const timer=setTimeout(()=>{if(current?.candidates.length)setSearchExpanded(false);},0);return()=>clearTimeout(timer);},[current?.id,current?.candidates.length]);
   useEffect(() => {
     const sync = () => { const id = new URL(location.href).searchParams.get('requestId'); if (id && id !== activeId.current) { activeId.current = id; epoch.current++; void refresh().catch(cause => setError(cause.message)); } };
     window.addEventListener('popstate',sync); return ()=>window.removeEventListener('popstate',sync);
   }, [refresh]);
-  useEffect(() => { if (current && !inFlight.current) setQuery({ ...freshQuery, ...current.query }); }, [current?.id]);
+  useEffect(() => {
+    const timer = setTimeout(() => { if (current && !inFlight.current) setQuery({ ...freshQuery, ...current.query }); }, 0);
+    return () => clearTimeout(timer);
+  }, [current?.id]);
   useEffect(() => {
     if (busy !== 'discover' && !requests.some(request => request.identity_state === 'confirmed' && ['queued','running'].includes(researchState(request)))) return;
     const timer = setInterval(() => void refreshSource(), 3000);

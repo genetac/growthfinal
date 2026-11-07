@@ -31,6 +31,10 @@ The protocol itself is the machine-readable [bridge contract](../../contracts/ue
 
 ## Bridge v0.1 protocol summary
 
+The Node and PHP clients use the kernel outbound transport for delivery and health reports. It checks the destination, validates the returned IPv4 and IPv6 addresses, and connects to a validated address while retaining TLS hostname verification. An HTTP redirect ends delivery with a dead outbox row and its original HTTP status. A health report records the same refusal. The explicit bridge configuration supports loopback HTTP for local drills.
+
+Automations use the same transport and read the owner's approved host list again before sending a queued webhook. Removing a host prevents the next queued delivery. Payment requests and messaging use the transport for their configured HTTPS provider endpoints.
+
 - **Settings (server environment only).** `GROWTH_UE_MODE`, `GROWTH_UE_URL` (https; http only for loopback), `GROWTH_UE_TOKEN`, `GROWTH_UE_BUSINESS` and `GROWTH_UE_INSTALLATION`. Invalid settings never stop local work. Events are still queued, and delivery reports the problem without sending.
 - **Outbox.** Table `growth_ue_outbox`, in the kernel schema of both runtimes. A row is written in the same transaction as the finding change, so a rolled-back change leaves no event.
 - **Delivery.** The kit cron runs it after the scheduled pack commands.

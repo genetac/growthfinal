@@ -1,0 +1,12 @@
+id: client-raw-fetch
+language: TypeScript
+severity: error
+message: Use the client kernel transport for server-side provider requests.
+files:
+  - 'client-runtime-adapters/kernel/node/**/*.ts'
+  - 'client-runtime-adapters/modules/**/*.ts'
+rule:
+  any:
+    - pattern: 'fetch($$$ARGS)'
+    - pattern: 'globalThis.fetch($$$ARGS)'
+    - pattern: 'global.fetch($$$ARGS)'

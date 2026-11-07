@@ -1,0 +1,4 @@
+ruleDirs:
+  - rules/growth
+testConfigs:
+  - testDir: rules/growth-tests

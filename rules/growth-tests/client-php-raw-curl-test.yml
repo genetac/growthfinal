@@ -1,0 +1,6 @@
+id: client-php-raw-curl
+valid:
+  - '<?php Transport::fetch($url, $init);'
+invalid:
+  - '<?php curl_init($url);'
+  - '<?php \curl_init($url);'

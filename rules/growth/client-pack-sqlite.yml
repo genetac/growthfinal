@@ -1,0 +1,15 @@
+id: client-pack-sqlite
+language: TypeScript
+severity: error
+message: Open writable module databases through the kernel runtime.
+files:
+  - 'client-runtime-adapters/modules/**/*.ts'
+rule:
+  all:
+    - any:
+        - pattern: 'new DatabaseSync($$$ARGS)'
+        - pattern: 'new $MODULE.DatabaseSync($$$ARGS)'
+    - not:
+        any:
+          - pattern: 'new DatabaseSync($FILE, {readOnly: true})'
+          - pattern: 'new $MODULE.DatabaseSync($FILE, {readOnly: true})'
