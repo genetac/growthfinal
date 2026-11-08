@@ -19,6 +19,33 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Connected workspace and evidence-based website assessment — 8 November 2026
+
+Review branch: `codex/connected-module-workspace`, based on GitHub main `9c3fe8d89b9c17759111f5bbc489aace8d58f38e` (tree `c44d196c1cfaedd3f971df6d3d53dc2eb02b685f`). The following checks were executed on Linux / Node 24.22.1. Earlier browser and PHP results below remain historical.
+
+| Check | Result |
+| --- | --- |
+| Collector repair pair | 4 passed: pinned scalar/array DNS callbacks; identity, gzip, deflate and Brotli; size/encoding/truncation refusal; safe diagnostics |
+| Website gap assessment pair | 6 passed: bounded same-site pages, ZIP declarations/routes and gaps, unknown/source-only results, exclusions/limits, partial collection, SHA-256 fallback without SubtleCrypto |
+| Connected module workspace pair | 4 passed: all 61 catalog prerequisites/relationships, saved selection normalization, computed/unknown/zero scores, exact User versus protected Admin/API boundary |
+| Revised website implementation pair | 6 passed; prior receipt preserved in the registry; project authorization is checked before egress |
+| Focused retained regression | 26 passed: request policy, fail-closed authorization, backbone selection, suggestion UI and both URL proposal directions |
+| Typecheck | Passed |
+| Full lint | Passed with 0 errors and 567 existing warnings; final changed component checks also passed (2 existing warnings) |
+| Documentation | Passed: 191 Markdown files, 622 local links and 284 registered test files |
+| Production build | Passed; canonical runtime checksums, 36 RSC browser assets and Worker artifact validation passed |
+| Browser walkthrough | User map, actual isolated website preview, connection explanations, ZIP findings, Node/PHP build selector and map-to-priced-client-scope handoff observed |
+
+The four new/revised pairs have receipts in `tests/completed/` and are marked completed. The retained `tests/request-auth-policy.test.mjs` expectation was revised for the new exact public User catalog route; `tests/archive/stage-1.json` records the before/after hash and reason. All mutation and operational route checks remain protected.
+
+The broad archived regression run was attempted. This container has no PHP executable; installing it through the available package manager failed. The initial run reported 402 passes, 115 failures and 2 historical skips: 114 failures belong to PHP-dependent tests/harnesses, and one was the old `/app` expectation, corrected and separately rerun above. After the expectation fix, the full rerun reported **403 passed, 114 PHP-dependent failures and 2 historical skips**. This is **not an all-green release gate**; rerun `npm run test:release` in the documented Node/PHP verification environment. No PHP application code was changed by this UI/collector work.
+
+The browser used the managed HTTP preview and a synthetic two-page restaurant ZIP. It displayed **41/100 provisional static checks**, 7 passed and 10 needing review, source-page remediation and declared modules. The first browser pass exposed missing SubtleCrypto on HTTP; the version-only SHA-256 fallback repaired it, and the next ZIP assessment completed. The fallback is checked against Node's independent hash across empty input, padding/block boundaries and nonzero typed-array offsets. It is not used for credentials, authentication or signatures.
+
+The User view's module selection reached the existing client scope and retained one requested module. Node and PHP configuration review were exercised; this did not build or run a client installation. The existing isolated Alma Chaab website preview rendered with neutral sample content. [Observed desktop workspace](assets/connected-module-workspace.jpg).
+
+Still required: manual Windows checks in [the Windows guide](../../WINDOWS_START_HERE.md), actual public-site/Maps collection from the intended network, authenticated Admin/project save and reload, mobile/keyboard acceptance, rendered JavaScript-site assessment, real Node/PHP client runtime and provider acceptance. Public static checks cannot inspect private CRM, backups, permissions, payments or other server behavior. An unmeasured score stays unknown; preliminary proposals remain explicitly labelled. No client was seeded, provider connected, service deployed or live business changed.
+
 ## Website implementation proposal — 7 November 2026
 
 Base tree `3b4d95406a95ba5e758c2a9c5f5efca83438db0d` from review revision `5b46af1e60c3cf276982bd822ca9aedd07b067d0`. Run `npm run test:pair -- website-implementation-plan` to repeat the controlled cases. The completed pair verifies URL/ZIP parity, per-area explanations, catalog prerequisites, selected runtime and repeatable proposal version, blocked egress, bounded ZIP and HTML reads, and the escaped client export. All 61 catalog areas and the catalog mappings for the 60 generated packs are checked.

@@ -5,7 +5,7 @@ import {
   buildWebsiteImplementationPlan,websitePlanDirections,websitePlanGoals,websitePlanGroups,
   type WebsiteImplementationPlan,type WebsitePlanDirection,type WebsitePlanGoal,type WebsitePlanInput,
 } from '@/lib/website-implementation-plan';
-import {observeWebsiteZip,websitePlanUrl,type WebsiteObservation} from '@/lib/website-plan-observation';
+import {observeWebsiteZip,websitePlanUrl,uncollectedWebsite,type WebsiteObservation} from '@/lib/website-plan-observation';
 import {exportWebsiteImplementationPlan} from '@/lib/website-plan-export';
 import {projectZipByteLimit} from '@/lib/project-zip-audit';
 
@@ -18,10 +18,11 @@ type Props={
   projectSelection?:string[];
   busy?:boolean;
   onAddToMap?:(ids:string[])=>void;
+  onPlanReady?:(plan:WebsiteImplementationPlan)=>void;
 };
 
 export function WebsitePlanBuilder({
-  projectKey,initialWebsite='',initialName='',initialCategory='',initialLocation='',projectSelection,busy,onAddToMap,
+  projectKey,initialWebsite='',initialName='',initialCategory='',initialLocation='',projectSelection,busy,onAddToMap,onPlanReady,
 }:Props){
   const [source,setSource]=useState<'url'|'zip'>('url');
   const [goals,setGoals]=useState<WebsitePlanGoal[]>([]);
@@ -30,6 +31,8 @@ export function WebsitePlanBuilder({
   const plan=plans.find(option=>option.direction?.id===direction)??plans[0];
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState('');
+  const [authRequired,setAuthRequired]=useState(false);
+  const [allowPreliminary,setAllowPreliminary]=useState(false);
   const running=useRef<AbortController|null>(null);
   const resultRef=useRef<HTMLElement>(null);
   useEffect(()=>()=>running.current?.abort(),[]);
@@ -41,6 +44,7 @@ export function WebsitePlanBuilder({
     running.current=controller;
     setLoading(true);
     setError('');
+    setAuthRequired(false);
     setPlans([]);
     try{
       let observation:WebsiteObservation;
@@ -56,8 +60,11 @@ export function WebsitePlanBuilder({
           body:JSON.stringify({url:url.href,projectKey}),
         });
         const body=await response.json() as WebsiteObservation & {error?:string};
-        if(!response.ok)throw Error(body.error||'The website could not be reviewed.');
-        observation=body;
+        if(!response.ok){
+          if([401,403].includes(response.status)){setAuthRequired(true);throw Error('Website link scans require an authorized workspace session. Open Admin or use the local launcher. ZIP assessment runs in this browser.');}
+          if(!allowPreliminary||response.status<500)throw Error(body.error||'The website could not be reviewed.');
+          observation=await uncollectedWebsite(url.href,body.error||'The website could not be reviewed.');
+        }else observation=body;
       }
       const input:WebsitePlanInput={
         businessName:String(data.get('business')||''),
@@ -71,6 +78,7 @@ export function WebsitePlanBuilder({
         :[buildWebsiteImplementationPlan(observation,input)]);
       if(controller.signal.aborted)return;
       setPlans(result);
+      onPlanReady?.(result.find(option=>option.direction?.id===direction)??result[0]);
       requestAnimationFrame(()=>resultRef.current?.focus());
     }catch(error){
       if(!controller.signal.aborted)setError(error instanceof Error?error.message:'The proposal could not be prepared.');
@@ -104,9 +112,9 @@ export function WebsitePlanBuilder({
   </>;
   return <section className="wp-builder">
     <header>
-      <p className="cui-eyebrow">WEBSITE TO IMPLEMENTATION PLAN</p>
-      <h3>Plan improvements for a business</h3>
-      <p>Scan a public website to compare a visibility proposal with a fresh Growthfinal build. Use a source ZIP for an integration plan based on the archive.</p>
+      <p className="cui-eyebrow">ASSESS → UNDERSTAND → IMPLEMENT</p>
+      <h3>What does this website need?</h3>
+      <p>Review existing features and specific gaps across the module catalog. Keep what works, improve visibility, or plan a new Growthfinal website.</p>
     </header>
     <form onSubmit={prepare} onChange={event=>{
       if(!(event.target instanceof HTMLInputElement&&event.target.name==='proposal-direction'))setPlans([]);
@@ -121,11 +129,11 @@ export function WebsitePlanBuilder({
         {source==='url'?<label key="url" className="wp-field">
           Website address
           <input name="website" inputMode="url" defaultValue={initialWebsite} placeholder="https://yourbusiness.com" maxLength={1000} required/>
-          <small>Use a public page without login details, query parameters or a fragment. The collector reads the page’s initial HTML.</small>
+          <small>Checks up to four public pages. Use a public address without login details, query parameters or a fragment.</small>
         </label>:<label key="zip" className="wp-field">
           Source ZIP
           <input name="archive" type="file" accept=".zip,application/zip" required/>
-          <small>Choose a ZIP you have permission to review, up to 25 MiB. It stays in this browser. File paths and a small static homepage provide the evidence.</small>
+          <small>Up to 25 MiB. Inspects first-party routes, module declarations and up to 12 static pages in this browser. Source code is never run. A source-only app needs a rendered page scan for visual and page-quality checks.</small>
         </label>}
         <div className="wp-fields">
           <label className="wp-field">Business name<input name="business" defaultValue={initialName} placeholder="Business name" maxLength={160}/></label>
@@ -144,6 +152,7 @@ export function WebsitePlanBuilder({
           </fieldset>
           <div className="wp-options">
             <label><input type="checkbox" name="maps-website-reported-missing"/> Website link reported missing on Google Maps</label>
+            <label><input type="checkbox" checked={allowPreliminary} onChange={event=>setAllowPreliminary(event.target.checked)}/> If collection fails, prepare a preliminary plan using my details and goals</label>
           </div>
           <details className="wp-build-options"><summary>Set rebuild goals or hosting preferences</summary>{buildOptions}</details>
         </>:buildOptions}
@@ -151,22 +160,26 @@ export function WebsitePlanBuilder({
       </fieldset>
     </form>
     {loading&&<p role="status">Preparing the evidence and checking the module catalog.</p>}
-    {error&&<p className="po-notice error" role="alert">{error}</p>}
+    {error&&<div className="po-notice error" role="alert"><p>{error}</p>{!authRequired&&<p>For local scans, restart with <code>npm.cmd run local:start</code>. You can also choose a source ZIP or enable a preliminary plan above.</p>}<a href="/admin?view=system">Open system checks ↗</a></div>}
     {plan&&<section className="wp-result" ref={resultRef} tabIndex={-1} aria-label="Website implementation proposal">
       <div className="wp-result-header">
         <div><p className="cui-eyebrow">PROPOSAL FOR REVIEW</p><h4>{plan.businessName}</h4>
           {plan.direction&&<p><strong>{plan.direction.title}</strong></p>}<code>{plan.version}</code></div>
         <div className="wp-options">
           <button className="cui-primary" type="button" onClick={download}>Download client proposal</button>
-          {onAddToMap&&<button className="cui-secondary" type="button" disabled={busy} onClick={()=>onAddToMap(plan.recipe.solutions)}>Add proposed modules to map</button>}
+          {onAddToMap&&<button className="cui-secondary" type="button" disabled={busy} onClick={()=>onAddToMap(plan.recipe.solutions)}>Review findings on module map</button>}
         </div>
       </div>
       {plan.direction&&<div className="wp-options" role="group" aria-label="Switch proposal">
         {websitePlanDirections.map(option=><button className="cui-secondary wp-proposal-tab" key={option.id} type="button"
-          aria-pressed={direction===option.id} onClick={()=>setDirection(option.id)}>
+          aria-pressed={direction===option.id} onClick={()=>{setDirection(option.id);const next=plans.find(plan=>plan.direction?.id===option.id);if(next)onPlanReady?.(next);}}>
           {option.id==='visibility'?'Visibility proposal':'Rebuild proposal'}
         </button>)}
       </div>}
+      <div className="wp-score-summary"><div><small>{plan.review.label}</small><strong>{plan.review.score===null?'Not measured':plan.review.score+' / 100'}</strong></div><div><strong>{plan.review.pages}</strong><small>pages inspected</small></div><div><strong>{plan.review.passed}</strong><small>checks passed</small></div><div><strong>{plan.review.failed}</strong><small>checks need review</small></div></div>
+      <p className="wp-method">{plan.review.method}</p>
+      {plan.review.collection==='unavailable'&&<p className="po-notice error">Collection unavailable. This is a preliminary plan; no website measurements have been established.</p>}
+      {plan.review.checks.length>0&&<details open><summary>Observed gaps and source pages</summary><div className="wp-check-list">{plan.review.checks.filter(row=>row.state==='fail').map((row,i)=><article key={i}><strong>{row.label}</strong><p>{row.detail}</p><small>{row.source}</small></article>)}{!plan.review.failed&&<p>No failed checks in the inspected static markup. Test the live journeys before accepting the site.</p>}</div><details><summary>All {plan.review.checked} completed checks</summary><ItemList items={plan.review.checks.filter(row=>row.state!=='not-checked').map(row=>`${row.label}: ${row.state} · ${row.source}`)}/></details></details>}
       {plan.maps&&<div className="wp-maps">
         <h5>Google Maps website link</h5>
         <p>{plan.maps.finding}</p>
@@ -192,7 +205,7 @@ export function WebsitePlanBuilder({
           {rows.map(feature=><Feature key={feature.id} feature={feature}/>)}
         </section>;
       })}
-      <details className="wp-other"><summary>Other capabilities to review ({plan.features.length-plan.recipe.solutions.length})</summary>
+      <details className="wp-other"><summary>Remaining capabilities · evidence coverage ({plan.features.length-plan.recipe.solutions.length})</summary><p>These are not recommendations to buy or install. Private workflows, unvisited pages and business needs must be verified separately.</p>
         {websitePlanGroups.map(([group,label])=>{
           const rows=plan.features.filter(feature=>feature.group===group&&!feature.selected);
           return rows.length>0&&<section className="wp-phase" key={group}><h5>{label}</h5>
@@ -210,8 +223,9 @@ function ItemList({items}:{items:string[]}){
 
 function Feature({feature}:{feature:WebsiteImplementationPlan['features'][number]}){
   return <details className="wp-feature">
-    <summary><span>{feature.title}</span><small>{feature.decision}</small></summary>
+    <summary><span>{feature.title}</span><small>{feature.assessment.label} · {feature.decision}</small></summary>
     <dl>
+      <dt>Current evidence</dt><dd>{feature.assessment.summary}</dd>
       <dt>Why it fits</dt><dd>{feature.why}</dd>
       <dt>Business benefit</dt><dd>{feature.outcome}</dd>
       <dt>Scope to agree</dt><dd>{feature.scope}</dd>

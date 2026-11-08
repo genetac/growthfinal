@@ -5,13 +5,18 @@ const list=(values:string[])=>values.length?`<ul>${values.map(value=>`<li>${esca
 
 export function exportWebsiteImplementationPlan(plan:WebsiteImplementationPlan){
   const {recipe,source}=plan;
+  // Client documents use stable page labels for ZIPs. Internal archive paths
+  // remain in the local assessment and are not shared with the client.
+  const paths=[...new Set(plan.review.checks.map(check=>check.source))];
+  const publicText=(text:string)=>source.kind==='zip'?paths.reduce((value,path,index)=>value.replaceAll(path,`Archive page ${index+1}`),text).replace(/(?:module manifest|source path):[^\n]+/g,'Module source or declaration found in the reviewed archive'):text;
   const byId=new Map(plan.features.map(feature=>[feature.id,feature]));
   const featureDetails=(feature:WebsiteImplementationPlan['features'][number])=>`
+    <p><strong>${escape(feature.assessment.label)}.</strong> ${escape(feature.assessment.summary)}</p>
     <p><strong>Why it fits.</strong> ${escape(feature.why)}</p>
     <p><strong>Business benefit.</strong> ${escape(feature.outcome)}</p>
     <p><strong>Scope to agree.</strong> ${escape(feature.scope)}</p>
-    ${feature.evidence.length?`<h5>Website evidence</h5>${list(feature.evidence)}`:''}
-    <h5>How it would work</h5>${list(feature.how)}
+    ${feature.evidence.length?`<h5>Website evidence</h5>${list(feature.evidence.map(publicText))}`:''}
+    <h5>How it would work</h5>${list(feature.how.map(publicText))}
     <h5>What we need</h5>${list(feature.inputs)}
     ${feature.dependencies.length?`<h5>Related capabilities</h5>${list(feature.dependencies.map(row=>`${row.title} (${row.kind}). ${row.when} ${row.reason}`))}`:''}
     ${feature.providers.observed.length?`<p><strong>Provider references to verify.</strong> ${escape(feature.providers.observed.join(', '))}</p>`:''}
@@ -35,6 +40,8 @@ export function exportWebsiteImplementationPlan(plan:WebsiteImplementationPlan){
 ${plan.maps?`<h2>Google Maps website link</h2><p>${escape(plan.maps.finding)}</p>
 ${plan.maps.searchUrl?`<p><a href="${escape(plan.maps.searchUrl)}" target="_blank" rel="noopener noreferrer">Find the listing on Google Maps</a></p>`:''}`:''}
 <h2>What we reviewed</h2><p><strong>${escape(source.label)}</strong></p><p>${escape(source.scope)}</p>
+<p><strong>${escape(plan.review.label)}: ${plan.review.score===null?'Not measured':plan.review.score+'/100'}</strong> · ${plan.review.pages} pages · ${plan.review.passed} checks passed · ${plan.review.failed} checks need review.</p><p>${escape(plan.review.method)}</p>
+${plan.review.checks.length?`<details><summary>Check results and source pages</summary>${list(plan.review.checks.map(check=>publicText(`${check.label} (${check.state}) — ${check.source}. ${check.detail}`)))}</details>`:''}
 ${list(source.evidence.map(row=>`${row.label} (${row.basis})`))}
 ${list(source.notices)}
 <h2>${recipe.runtime?'Recommended build configuration':'Recommended visibility work'}</h2>
@@ -52,10 +59,10 @@ ${plan.phases.map(phase=>{
   return rows.length?`<section><h3>${phase.title}</h3><p>${phase.description}</p>${rows.map(feature=>`<article class="card"><h4>${escape(feature.title)}</h4><small>${escape(feature.decision)}</small>${featureDetails(feature)}</article>`).join('')}</section>`:'';
 }).join('')}
 <h2>Other capabilities to review</h2>
-<p>These capabilities can be considered when the business need and the required inputs are confirmed.</p>
+<p>This coverage inventory is not an offer to install every module. Unchecked capabilities may already exist privately or may be unnecessary. Review need and evidence first.</p>
 ${websitePlanGroups.map(([group,label])=>{
   const rows=plan.features.filter(feature=>feature.group===group&&!feature.selected);
-  return rows.length?`<section><h3>${label}</h3>${rows.map(feature=>`<details class="card"><summary>${escape(feature.title)}</summary>${featureDetails(feature)}</details>`).join('')}</section>`:'';
+  return rows.length?`<section><h3>${label}</h3>${rows.map(feature=>`<p><strong>${escape(feature.title)}:</strong> ${escape(feature.assessment.label)}. ${escape(feature.assessment.summary)}</p>`).join('')}</section>`:'';
 }).join('')}
 <footer><p>Draft for client and technical review. Confirm business details, access, scope, provider costs, acceptance checks and launch approval before implementation.</p>
 <p>Catalog ${escape(recipe.catalogVersion)} · Delivery scopes ${escape(recipe.scopeVersion)}</p></footer>

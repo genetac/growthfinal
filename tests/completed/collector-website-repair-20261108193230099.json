@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "collector-website-repair",
+  "status": "completed",
+  "completedAt": "2026-11-08T19:32:30.099Z",
+  "sourceBaseCommit": "eb5293028c905651ee46e5ebad948e5027658b76",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/collector-website-repair/behavior.test.mjs tests/pairs/collector-website-repair/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "7fa91c5748c0e786fb635e090deb537670103022577d7771221209173be23590",
+  "testFiles": [
+    {
+      "path": "tests/pairs/collector-website-repair/behavior.test.mjs",
+      "sha256": "b617cdb9a201c3b862e7d129b49b1f93aff11707f4a7fcf13e9eeeef2f11491a"
+    },
+    {
+      "path": "tests/pairs/collector-website-repair/boundaries.test.mjs",
+      "sha256": "6a2ce49f81d5dff19827c96fb7f6ad3eef6a1437621877a2c812f545f5d098e0"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 import {backboneModules,compileClientBackbone,type BackboneModuleId,type BackboneRuntime} from './client-backbone.ts';
 import {clientRuntimePackage,clientSourceRelease,defaultDeliveryTarget} from './client-runtime-packages.ts';
 import {moduleDeliveryScopes,moduleDeliveryScopeVersion} from './module-delivery-scopes.ts';
-import {sha256Hex} from './public-api-contract.ts';
+import {websiteFingerprint as sha256Hex} from './website-fingerprint.ts';
 import {industryStarters,solutionCatalogVersion,solutionGroups,solutionProviders,solutions,suggestedIndustry,type Solution} from './solution-catalog.ts';
 import {websiteSignals,type WebsiteObservation,type WebsiteSignal} from './website-plan-observation.ts';
+import {summarizeWebsiteChecks} from './website-page-checks.ts';
 
 export const websitePlanGoals=[
   {id:'enquiries',label:'Handle more enquiries',ids:['online-intake','crm','transactional-email']},
@@ -117,6 +118,7 @@ export async function buildWebsiteImplementationPlan(observation:WebsiteObservat
   } as const:null;
   const planPhases=visibility?visibilityPhases:rebuild?rebuildPhases:websitePlanPhases;
   const has=(id:WebsiteSignal)=>observation.evidence.some(row=>row.id===id);
+  const pageChecks=(observation.pages??[]).flatMap(page=>page.checks);
   const explicitIndustry=category?suggestedIndustry(category):'general';
   const requested=new Set(input.projectSelection?.filter(id=>namesById.has(id)).sort());
   const industry=industryStarters.find(row=>row.id===explicitIndustry&&explicitIndustry!=='general')||
@@ -144,9 +146,12 @@ export async function buildWebsiteImplementationPlan(observation:WebsiteObservat
   if(!visibility&&restaurant&&has('bookings'))add('table-reservations','A booking reference was visible. Confirm whether it handles table requests and staff acknowledgement.');
   for(const solution of solutions){
     const evidence=signalsFor(solution.id);
-    if(evidence.length&&(!visibility||selected.has(solution.id)))add(solution.id,
+    const source=observation.moduleEvidence?.some(row=>row.id===solution.id);
+    const gaps=pageChecks.filter(check=>check.state==='fail'&&check.modules.includes(solution.id));
+    if((evidence.length||source||gaps.length)&&(!visibility||selected.has(solution.id)))add(solution.id,
       rebuild?'Use the existing reference to confirm which customer workflow or provider the new site needs to support.'
-        :'Review the existing references and retain or connect the current workflow if it passes the agreed checks.');
+        :gaps.length?`Address ${gaps.length} observed static-check ${gaps.length===1?'gap':'gaps'}: ${[...new Set(gaps.map(row=>row.label))].join(', ')}.`
+        :'Retain the detected source or workflow. Verify it before proposing replacement or additional installation.');
   }
   // Resolve only hard catalog requirements. Suggested partners remain separate choices.
   const prerequisites=new Map<string,string[]>();
@@ -208,6 +213,19 @@ export async function buildWebsiteImplementationPlan(observation:WebsiteObservat
   const features=solutions.map(solution=>{
     const scope=plansById.get(solution.id)!;
     const evidence=signalsFor(solution.id);
+    const sourceEvidence=(observation.moduleEvidence??[]).filter(row=>row.id===solution.id);
+    const gaps=pageChecks.filter(check=>check.state==='fail'&&check.modules.includes(solution.id));
+    const assessedChecks=pageChecks.filter(check=>check.modules.includes(solution.id));
+    const assessment={
+      state:gaps.length?'needs-improvement':sourceEvidence.some(row=>row.basis==='module manifest')?'declared':evidence.length||sourceEvidence.length?'detected':assessedChecks.some(row=>row.state==='pass')?'checked':'not-checked',
+      label:gaps.length?'Needs improvement':sourceEvidence.some(row=>row.basis==='module manifest')?'Declared in build':evidence.length||sourceEvidence.length?'Evidence found':assessedChecks.some(row=>row.state==='pass')?'Page checks passed':'Not checked',
+      summary:gaps.length?`${gaps.length} static checks need review. Fix the specific gaps and retain working features.`
+        :sourceEvidence.length?'Source or build declarations exist. This does not establish a live installation, configured provider or successful workflow.'
+        :evidence.length?'References were found. Confirm the complete customer journey before changing or replacing this capability.'
+        :assessedChecks.some(row=>row.state==='pass')?'Applicable static checks passed on the inspected pages. Live behavior remains to be tested.'
+        :'No reliable evidence for this capability was collected. It may be private, on another page, or unnecessary for this business.',
+      gaps,checks:assessedChecks,
+    };
     const isSelected=selected.has(solution.id);
     const needs=prerequisites.get(solution.id)??[];
     const chosenProviders=solution.providers.map(id=>solutionProviders.find(provider=>provider.id===id)!.name);
@@ -247,13 +265,14 @@ export async function buildWebsiteImplementationPlan(observation:WebsiteObservat
     return {
       id:solution.id,title:solution.title,group:solution.group,
       decision:requested.has(solution.id)?(isSelected?'Project selection':'Recorded project scope')
-        :!isSelected?'Optional review':evidence.length?'Review existing':selected.get(solution.id)?.length?'Proposed':'Prerequisite',
-      selected:isSelected,phase:phases.get(solution.id)!,
+        :!isSelected?'Optional review':evidence.length||sourceEvidence.length?'Review existing':selected.get(solution.id)?.length?'Proposed':'Prerequisite',
+      selected:isSelected,phase:phases.get(solution.id)!,assessment,
       why:reason,outcome:scope.outcome,
       scope:mapsWork.length?'One owner-confirmed business listing and the public website pages it should lead customers to.':scope.scopeUnit,
-      evidence:evidence.map(row=>`${websiteSignals[row.id]} · ${row.basis}`),
+      evidence:[...evidence.map(row=>`${websiteSignals[row.id]} · ${row.basis}`),...sourceEvidence.map(row=>`${row.basis}: ${row.source}`)],
       how:[
-        ...(evidence.length?[rebuild
+        ...gaps.map(row=>`${row.label}: ${row.detail} Recheck ${row.source} after the approved change.`),
+        ...(evidence.length||sourceEvidence.length?[rebuild
           ?'Confirm which existing workflow, account or data needs to be carried over. Test the approved connection on the new site in staging.'
           :'Confirm what already works with staff. Keep it where it meets the agreed scope, and test the connection before considering replacement.']:[]),
         ...(mapsWork.length?mapsWork:solution.id==='website'?websiteWork:scope.willImplement),
@@ -290,7 +309,9 @@ export async function buildWebsiteImplementationPlan(observation:WebsiteObservat
   };
   const evidence=observation.evidence.map(row=>({label:websiteSignals[row.id],basis:row.basis})).sort((a,b)=>a.label.localeCompare(b.label)||a.basis.localeCompare(b.basis));
   const draft={
-    businessName,category,location,direction,maps,phases:planPhases,source:{kind:observation.kind,label:observation.label,scope:observation.scope,evidence,notices:observation.notices},
+    businessName,category,location,direction,maps,phases:planPhases,
+    review:{...summarizeWebsiteChecks(observation.pages??[]),collection:observation.collection??'complete',checks:pageChecks},
+    source:{kind:observation.kind,label:observation.label,scope:observation.scope,evidence,notices:observation.notices},
     recipe,features,
   };
   const fingerprint=await sha256Hex(JSON.stringify([observation.fingerprint,draft]));

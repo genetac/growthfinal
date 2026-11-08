@@ -19,7 +19,7 @@ export function requestAuthPolicy(request: Request): RequestAuthPolicy {
   if (["POST", "OPTIONS"].includes(method) && path === "/api/analytics/events") return "public";
   if (read && path === "/_health/live") return "public";
   // The services landing contains public catalog data only. All workspace/admin APIs remain protected.
-  if (read && ["/", "/welcome", "/project"].includes(path)) return "public";
+  if (read && ["/", "/welcome", "/app", "/project"].includes(path)) return "public";
   if (read && path === "/api/project-status") return "capability";
   if (method === "POST" && ["/api/welcome-intake", "/api/welcome-upload"].includes(path)) return "capability";
   if (read && new RegExp(`^/(proposal|grow|dossier)/${segment}$`).test(path)) return "capability";

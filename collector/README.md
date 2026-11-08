@@ -18,6 +18,14 @@ Set a strong `GROWTH_OS_COLLECTOR_TOKEN` (at least 32 characters) on both the co
 
 An alternative hosted adapter uses the official Places Text Search API. Configure `GOOGLE_PLACES_API_KEY` and explicitly set `GROWTH_OS_PLACES_ENABLED=true`. This adapter uses one bounded call per attempt, has no automatic pagination/failover, and can incur provider charges. Configure appropriate account quotas, key restrictions, data usage and attribution requirements before offering it to customers. Both adapters return observations to the same persisted identity gate and never auto-confirm a branch.
 
+## Public website collection
+
+The authenticated `/v1/fetch` endpoint makes one bounded HTTP(S) request. It resolves all addresses, refuses mixed public/private answers and pins the request to a validated address. The lookup callback supports both scalar and array shapes used by current Node socket family selection. Redirects are returned for the calling workflow to validate; they are never automatically followed by this endpoint.
+
+Identity, gzip, deflate and Brotli bodies are supported. Both encoded and decoded bytes are bounded (1.5 MB default); corrupt/truncated or unknown encodings fail. The website assessment applies its smaller 512 KiB page bound and same-origin page limit after decoding. This transport does not run page JavaScript or bypass access restrictions.
+
+Failures return safe codes for prohibited targets, oversized responses, busy collection, timeout, DNS, TLS and unavailable sites. The application also distinguishes a missing URL/token, unreachable collector, authentication mismatch and an outdated endpoint. Use `npm.cmd run local:start` on Windows so the app and collector share the same configuration.
+
 ## Verification boundary
 
 Protocol/authentication/serialization and the server discovery-to-dossier chain are covered by controlled tests. No live Maps or installed Windows browser journey was certified in this environment. Maps DOM selectors can change; unreadable results, consent and CAPTCHA return an action-required state. Do not treat a blank page as an observed empty search.

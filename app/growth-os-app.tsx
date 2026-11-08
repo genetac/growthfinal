@@ -274,11 +274,11 @@ function ScoreRing({
   label,
   state,
 }: {
-  value: number;
+  value: number | null;
   label: string;
   state: EvidenceState;
 }) {
-  const available = state !== "not-measured";
+  const available = state !== "not-measured" && value !== null;
   return (
     <article className="score-card">
       <div

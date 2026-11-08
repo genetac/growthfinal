@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "website-gap-assessment",
+  "status": "completed",
+  "completedAt": "2026-11-08T19:32:31.162Z",
+  "sourceBaseCommit": "eb5293028c905651ee46e5ebad948e5027658b76",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/website-gap-assessment/behavior.test.mjs tests/pairs/website-gap-assessment/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "8368d3ddb84040693c9bd1fb10a2aedf49f84788868c0acb1fd006ce0bb7860d",
+  "testFiles": [
+    {
+      "path": "tests/pairs/website-gap-assessment/behavior.test.mjs",
+      "sha256": "bc46d9f2cb5a14b0ce13ed10254dc2a4dba045dafcb228ea24f2645eaf7ffc4f"
+    },
+    {
+      "path": "tests/pairs/website-gap-assessment/boundaries.test.mjs",
+      "sha256": "f14e1f5cbd5869a50248bd35c692a14d070c536b04da35531390f0bdb4dd1451"
+    }
+  ]
+}

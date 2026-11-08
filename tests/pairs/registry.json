@@ -441,7 +441,14 @@
           "path": "tests/pairs/website-implementation-plan/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/website-implementation-plan-20261107132045482.json"
+      "revisions": [
+        {
+          "previousReceipt": "tests/completed/website-implementation-plan-20261107132045482.json",
+          "date": "2026-11-08",
+          "reason": "Assessment route now imports typed collector failure diagnostics; keep the permission-before-egress test with the new dependency."
+        }
+      ],
+      "receipt": "tests/completed/website-implementation-plan-20261108193233772.json"
     },
     {
       "id": "website-proposal-directions",
@@ -458,6 +465,54 @@
         }
       ],
       "receipt": "tests/completed/website-proposal-directions-20261108124845286.json"
+    },
+    {
+      "id": "collector-website-repair",
+      "purpose": "Node family-autoselection DNS pinning, bounded gzip/deflate/Brotli decoding and actionable collector failure diagnostics without exposing response details.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/collector-website-repair/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/collector-website-repair/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/collector-website-repair-20261108193230099.json"
+    },
+    {
+      "id": "website-gap-assessment",
+      "purpose": "Multi-page URL and bounded ZIP inspection identify concrete page gaps and declared module source, keep unknown workflows unknown, and produce evidence-specific plans.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/website-gap-assessment/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/website-gap-assessment/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/website-gap-assessment-20261108193231162.json"
+    },
+    {
+      "id": "connected-module-workspace",
+      "purpose": "The shared catalog map resolves prerequisites and preserves selections, public User routes remain separate from protected Admin APIs, and missing dossier scores remain null.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/connected-module-workspace/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/connected-module-workspace/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/connected-module-workspace-20261108193232114.json"
     }
   ]
 }

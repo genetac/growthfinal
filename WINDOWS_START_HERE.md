@@ -17,6 +17,19 @@ npm.cmd run local:start
 
 Use your actual folder path. Keep the launch terminal open and use the URL it prints; the port may change when another process occupies 4173. Starting Vite alone does not start the standalone collector.
 
+## Check the connected workspace
+
+The launcher now opens **Admin `/admin`**, with **Module map** selected. **Open User view** opens `/app`. Both use the same catalog and map; My plan & delivery contains the existing client scope and intake flow. Old `/welcome` links redirect there.
+
+1. On the module map, search for a capability, open **Purpose / Connections / Example / Verify**, and check the selected node and dependency labels. Use **List** on a small screen or to read full names; the graph scrolls through all nine families.
+2. Select a module that needs another foundation. Check that the requirement appears in the build, review both Node and PHP targets, then export the draft. **Review client scope** should retain the requested IDs and apply the existing client selection limits.
+3. Under **Assess your website**, scan a public page you own or are authorized to review. Check page counts, provisional check results and source links. Switch between visibility and rebuild proposals without another collection. Confirm actual Google Maps ownership and the Website button separately.
+4. Test a source ZIP containing static HTML and a source-only application ZIP. Static pages should yield individual checks; source-only code should show declarations/routes and **Not measured**, not an invented score. Existing module declarations should be labelled for review and retention. The archive is not uploaded by this assessment.
+5. Open a saved business dossier, then **Assess website & plan modules**. Check the prefilled business and website, run the review, and use a project to save its proposed module map. Reload the project to check persistence. Keep recorded client scope distinct from suggested additions.
+6. Disconnect the collector temporarily or use an unavailable public site. The UI should show a useful error. A preliminary proposal is opt-in and must retain **Not measured**. Restore the collector before continuing. Unknown dossier scores should display as unavailable, while an actual measured zero remains zero.
+
+These are manual acceptance checks, not a declaration that this PC, a provider account or a client installation has passed. Run them against test data before launch.
+
 ## Resolve setup problems
 
 - **No package files:** you are in the outer extraction folder. Enter the folder containing `package.json` and `package-lock.json` before running npm.

@@ -2610,7 +2610,7 @@ export type DossierPresentation = {
   scores: Array<{
     key: "visibility" | "website" | "local" | "authority";
     label: string;
-    value: number;
+    value: number | null;
     evidenceState: EvidenceState;
   }>;
   findings: Finding[];
