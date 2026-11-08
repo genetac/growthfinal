@@ -2,8 +2,8 @@
 
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {
-  buildWebsiteImplementationPlan,websitePlanGoals,websitePlanGroups,websitePlanPhases,
-  type WebsiteImplementationPlan,type WebsitePlanGoal,type WebsitePlanInput,
+  buildWebsiteImplementationPlan,websitePlanDirections,websitePlanGoals,websitePlanGroups,
+  type WebsiteImplementationPlan,type WebsitePlanDirection,type WebsitePlanGoal,type WebsitePlanInput,
 } from '@/lib/website-implementation-plan';
 import {observeWebsiteZip,websitePlanUrl,type WebsiteObservation} from '@/lib/website-plan-observation';
 import {exportWebsiteImplementationPlan} from '@/lib/website-plan-export';
@@ -14,17 +14,20 @@ type Props={
   initialWebsite?:string;
   initialName?:string;
   initialCategory?:string;
+  initialLocation?:string;
   projectSelection?:string[];
   busy?:boolean;
   onAddToMap?:(ids:string[])=>void;
 };
 
 export function WebsitePlanBuilder({
-  projectKey,initialWebsite='',initialName='',initialCategory='',projectSelection,busy,onAddToMap,
+  projectKey,initialWebsite='',initialName='',initialCategory='',initialLocation='',projectSelection,busy,onAddToMap,
 }:Props){
   const [source,setSource]=useState<'url'|'zip'>('url');
   const [goals,setGoals]=useState<WebsitePlanGoal[]>([]);
-  const [plan,setPlan]=useState<WebsiteImplementationPlan|null>(null);
+  const [direction,setDirection]=useState<WebsitePlanDirection>('visibility');
+  const [plans,setPlans]=useState<WebsiteImplementationPlan[]>([]);
+  const plan=plans.find(option=>option.direction?.id===direction)??plans[0];
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState('');
   const running=useRef<AbortController|null>(null);
@@ -38,7 +41,7 @@ export function WebsitePlanBuilder({
     running.current=controller;
     setLoading(true);
     setError('');
-    setPlan(null);
+    setPlans([]);
     try{
       let observation:WebsiteObservation;
       if(data.get('source')==='zip'){
@@ -56,13 +59,18 @@ export function WebsitePlanBuilder({
         if(!response.ok)throw Error(body.error||'The website could not be reviewed.');
         observation=body;
       }
-      const result=await buildWebsiteImplementationPlan(observation,{
+      const input:WebsitePlanInput={
         businessName:String(data.get('business')||''),
-        category:String(data.get('category')||''),goals,
-        runtime:data.get('runtime') as WebsitePlanInput['runtime'],projectSelection,
-      });
+        category:String(data.get('category')||''),
+        location:String(data.get('location')||''),
+        mapsWebsiteReportedMissing:data.has('maps-website-reported-missing'),
+        goals,runtime:data.get('runtime') as WebsitePlanInput['runtime'],projectSelection,
+      };
+      const result=await Promise.all(observation.kind==='url'
+        ?websitePlanDirections.map(option=>buildWebsiteImplementationPlan(observation,{...input,direction:option.id}))
+        :[buildWebsiteImplementationPlan(observation,input)]);
       if(controller.signal.aborted)return;
-      setPlan(result);
+      setPlans(result);
       requestAnimationFrame(()=>resultRef.current?.focus());
     }catch(error){
       if(!controller.signal.aborted)setError(error instanceof Error?error.message:'The proposal could not be prepared.');
@@ -77,17 +85,33 @@ export function WebsitePlanBuilder({
     const url=URL.createObjectURL(blob);
     const link=document.createElement('a');
     link.href=url;
-    link.download=`Growthfinal-website-plan-${plan.version}.html`;
+    link.download=`Growthfinal-${plan.direction?.id??'website'}-plan-${plan.version}.html`;
     link.click();
     setTimeout(()=>URL.revokeObjectURL(url),3000);
   }
+  const buildOptions=<>
+    <label className="wp-field">Build target<select name="runtime" defaultValue="auto">
+      <option value="auto">Recommend a target</option>
+      <option value="node">Node.js</option>
+      <option value="php">PHP</option>
+    </select></label>
+    <div className="wp-options" role="group" aria-label="Business goals">
+      {websitePlanGoals.map(goal=><label key={goal.id}>
+        <input type="checkbox" checked={goals.includes(goal.id)} onChange={event=>setGoals(current=>event.target.checked?[...current,goal.id]:current.filter(id=>id!==goal.id))}/>
+        {goal.label}
+      </label>)}
+    </div>
+  </>;
   return <section className="wp-builder">
     <header>
       <p className="cui-eyebrow">WEBSITE TO IMPLEMENTATION PLAN</p>
       <h3>Plan improvements for a business</h3>
-      <p>Start with a public website or its source ZIP. Review what the site already shows, which modules fit, and the proposed version to build.</p>
+      <p>Scan a public website to compare a visibility proposal with a fresh Growthfinal build. Use a source ZIP for an integration plan based on the archive.</p>
     </header>
-    <form onSubmit={prepare} onChange={()=>{setPlan(null);setError('');}}>
+    <form onSubmit={prepare} onChange={event=>{
+      if(!(event.target instanceof HTMLInputElement&&event.target.name==='proposal-direction'))setPlans([]);
+      setError('');
+    }}>
       <fieldset disabled={loading||busy}>
         <legend>Website source</legend>
         <div className="wp-options">
@@ -106,32 +130,49 @@ export function WebsitePlanBuilder({
         <div className="wp-fields">
           <label className="wp-field">Business name<input name="business" defaultValue={initialName} placeholder="Business name" maxLength={160}/></label>
           <label className="wp-field">Business type<input name="category" defaultValue={initialCategory} placeholder="Restaurant, clinic, shop…" maxLength={120}/></label>
-          <label className="wp-field">Build target<select name="runtime" defaultValue="auto">
-            <option value="auto">Recommend a target</option>
-            <option value="node">Node.js</option>
-            <option value="php">PHP</option>
-          </select></label>
+          {source==='url'&&<label className="wp-field">City or address<input name="location" defaultValue={initialLocation} placeholder="City or street address" maxLength={160}/></label>}
         </div>
-        <div className="wp-options" role="group" aria-label="Business goals">
-          {websitePlanGoals.map(goal=><label key={goal.id}>
-            <input type="checkbox" checked={goals.includes(goal.id)} onChange={event=>setGoals(current=>event.target.checked?[...current,goal.id]:current.filter(id=>id!==goal.id))}/>
-            {goal.label}
-          </label>)}
-        </div>
-        <button className="cui-primary" type="submit">{loading?'Reviewing the website…':'Generate implementation plan'}</button>
+        {source==='url'?<>
+          <fieldset className="wp-directions">
+            <legend>Proposal to review first</legend>
+            <div className="wp-direction-grid">
+              {websitePlanDirections.map(option=><label className="wp-direction" key={option.id}>
+                <input type="radio" name="proposal-direction" value={option.id} checked={direction===option.id} onChange={()=>setDirection(option.id)}/>
+                <span><strong>{option.title}</strong><small>{option.description}</small></span>
+              </label>)}
+            </div>
+          </fieldset>
+          <div className="wp-options">
+            <label><input type="checkbox" name="maps-website-reported-missing"/> Website link reported missing on Google Maps</label>
+          </div>
+          <details className="wp-build-options"><summary>Set rebuild goals or hosting preferences</summary>{buildOptions}</details>
+        </>:buildOptions}
+        <button className="cui-primary" type="submit">{loading?'Reviewing the website…':source==='url'?'Scan website and prepare both proposals':'Generate implementation plan'}</button>
       </fieldset>
     </form>
     {loading&&<p role="status">Preparing the evidence and checking the module catalog.</p>}
     {error&&<p className="po-notice error" role="alert">{error}</p>}
     {plan&&<section className="wp-result" ref={resultRef} tabIndex={-1} aria-label="Website implementation proposal">
       <div className="wp-result-header">
-        <div><p className="cui-eyebrow">PROPOSAL FOR REVIEW</p><h4>{plan.businessName}</h4><code>{plan.version}</code></div>
+        <div><p className="cui-eyebrow">PROPOSAL FOR REVIEW</p><h4>{plan.businessName}</h4>
+          {plan.direction&&<p><strong>{plan.direction.title}</strong></p>}<code>{plan.version}</code></div>
         <div className="wp-options">
           <button className="cui-primary" type="button" onClick={download}>Download client proposal</button>
           {onAddToMap&&<button className="cui-secondary" type="button" disabled={busy} onClick={()=>onAddToMap(plan.recipe.solutions)}>Add proposed modules to map</button>}
         </div>
       </div>
-      <p><strong>{plan.recipe.target}</strong> · Growthfinal source {plan.recipe.sourceRelease}</p>
+      {plan.direction&&<div className="wp-options" role="group" aria-label="Switch proposal">
+        {websitePlanDirections.map(option=><button className="cui-secondary wp-proposal-tab" key={option.id} type="button"
+          aria-pressed={direction===option.id} onClick={()=>setDirection(option.id)}>
+          {option.id==='visibility'?'Visibility proposal':'Rebuild proposal'}
+        </button>)}
+      </div>}
+      {plan.maps&&<div className="wp-maps">
+        <h5>Google Maps website link</h5>
+        <p>{plan.maps.finding}</p>
+        {plan.maps.searchUrl&&<a href={plan.maps.searchUrl} target="_blank" rel="noopener noreferrer">Find the listing on Google Maps</a>}
+      </div>}
+      <p><strong>{plan.recipe.target}</strong>{plan.recipe.runtime&&<> · Growthfinal source {plan.recipe.sourceRelease}</>}</p>
       <p>{plan.recipe.runtimeReason}</p>
       <p>{plan.recipe.requirements}</p>
       {plan.recipe.blockers.length>0&&<><h5>Adapter work to resolve</h5><ItemList items={plan.recipe.blockers}/></>}
@@ -139,12 +180,12 @@ export function WebsitePlanBuilder({
         <p><strong>{plan.source.label}</strong></p><p>{plan.source.scope}</p>
         <ItemList items={[...plan.source.evidence.map(row=>`${row.label} (${row.basis})`),...plan.source.notices]}/>
       </details>
-      <details><summary>Build requirements and {plan.recipe.modules.length} candidate backend modules</summary>
+      <details><summary>{plan.recipe.runtime?`Build requirements and ${plan.recipe.modules.length} candidate backend modules`:'Access and baseline to confirm'}</summary>
         <ItemList items={plan.recipe.confirmations}/>
         <ItemList items={plan.recipe.modules.map(row=>`${row.title} (${row.status}). ${row.note}`)}/>
       </details>
-      <p>{plan.recipe.solutions.length} areas in the proposed build · {plan.features.length} catalog areas reviewed</p>
-      {websitePlanPhases.map(phase=>{
+      <p>{plan.recipe.solutions.length} areas in the proposal · {plan.features.length} catalog areas reviewed</p>
+      {plan.phases.map(phase=>{
         const rows=plan.recipe.solutions.map(id=>plan.features.find(feature=>feature.id===id)!).filter(row=>row.phase===phase.id);
         return rows.length>0&&<section className="wp-phase" key={phase.id}>
           <h5>{phase.title}</h5><p>{phase.description}</p>

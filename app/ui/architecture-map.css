@@ -28,3 +28,15 @@
 .wp-result ul{list-style:disc;padding-left:22px}
 .wp-result dt{font-weight:700;margin-top:10px}
 .wp-result dd{margin:2px 0 6px;overflow-wrap:anywhere}
+
+.wp-direction-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:8px;margin-top:7px}
+.wp-direction{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid #b9cfbc;border-radius:8px;background:#fff;cursor:pointer}
+.wp-direction:has(input:checked){border-color:#527e5d;background:#eef6ed}
+.wp-direction input{margin-top:4px}
+.wp-direction strong,.wp-direction small{display:block}
+.wp-direction small{margin-top:4px;color:#526a5a}
+.wp-build-options{margin:10px 0 14px}
+.wp-build-options summary{cursor:pointer;margin-bottom:8px;font-size:13px}
+.wp-maps{padding:12px;margin:10px 0 14px;border-left:3px solid #527e5d;background:#eef6ed}
+.wp-maps a{color:#2b6645;text-decoration:underline;font-weight:650}
+.wp-result .wp-proposal-tab[aria-pressed=true]{border-color:#527e5d;background:#eef6ed;color:#214e36}

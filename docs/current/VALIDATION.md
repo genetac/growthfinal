@@ -27,6 +27,12 @@ Chromium 153 passed a local Workerd smoke with a migrated isolated D1 database a
 
 URL coverage is one public page through the configured collector, up to four requests including redirects, with up to 512 KiB of inspected HTML. ZIP coverage is a standard archive of up to 25 MiB, 5,000 entries and 150 MiB declared expanded size. The planner reads file paths and up to one static homepage of 512 KiB. The browser does not send the archive to the planner endpoint. Controlled fixtures do not certify an arbitrary existing website, its hosting, credentials, live integrations or any proposed client build.
 
+### URL proposal directions — 8 November 2026
+
+Run `npm run test:pair -- website-proposal-directions` for three focused cases. They check scope separation, runtime choice, stable versions, Maps report attribution, safe client exports and the legacy ZIP workflow. The original website implementation pair also passed all six checks.
+
+Local Chromium 153 at 390 px used an isolated D1 database and a synthetic collector. One URL request produced both drafts, each with its own version and client HTML download. Switching proposals reused the observation and the ZIP path still ran locally. The Maps link opens a search for the operator-entered business and location. Listing identity, the public Website button and owner approval require separate verification.
+
 ## Completion plan, Wave A — 7 November 2026
 
 Starting revision `79b69d42542b0bacdcedf6b4288aaac977b5bff0`. The Linux run used Node 24.22.1, PHP 8.3.6 and Python 3.12.14. The local gate `npm run verify:all` passed with receipt `20261107092125851-33.json` in `test-results/verify-all/`. Its tracked diff SHA-256 is `b98150650f9c3de21073d9d474f361fa855d340bd100cb97f3654881ffc77a10` before this validation entry.

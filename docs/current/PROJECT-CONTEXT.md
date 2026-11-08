@@ -32,6 +32,10 @@ Open **Admin → Projects** to prepare a proposal before intake, or open a proje
 
 The planner evaluates all 61 solution areas, resolves required catalog prerequisites and produces a staged proposal with an explanation, scope, work, provider references, inputs and acceptance checks for each feature. The selected runtime and release describe a candidate build configuration. A detected provider reference prompts review of the existing integration. The downloadable client HTML includes the proposed scope and all remaining options. On a project, use **Add proposed modules to map**, then **Save proposed map** to retain the suggested IDs through the existing project workflow. The recorded client selection stays separate.
 
+Since 8 November, each URL scan prepares two switchable drafts from the same page evidence. **Improve website visibility** keeps the current site and starts with checking the Google Maps Website link on the correct listing. It proposes local search, existing content and measurement work. **Rebuild the website with Growthfinal** stages a new site, selects a candidate runtime based on the proposed modules, and plans URL preservation, redirects, workflow tests and cutover. The selected draft controls the client download and suggestions added to the map. ZIPs retain the archive-based integration proposal.
+
+The optional **Website link reported missing on Google Maps** flag records an operator report. Confirm the listing against the business name and street address, check the public Website button and obtain owner approval before editing the link.
+
 The proposal is a review draft. Public HTML and ZIP signals do not establish live runtime behavior or provider ownership. Approve the business identity, configuration, costs, tests and launch before building or connecting anything.
 
 ## Module packs on Node and PHP (4 November 2026)

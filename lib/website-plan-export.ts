@@ -1,4 +1,4 @@
-import {websitePlanPhases,websitePlanGroups,type WebsiteImplementationPlan} from './website-implementation-plan.ts';
+import {websitePlanGroups,type WebsiteImplementationPlan} from './website-implementation-plan.ts';
 
 const escape=(value:string)=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
 const list=(values:string[])=>values.length?`<ul>${values.map(value=>`<li>${escape(value)}</li>`).join('')}</ul>`:'';
@@ -31,21 +31,23 @@ export function exportWebsiteImplementationPlan(plan:WebsiteImplementationPlan){
   @media print{body{background:white}main{padding:0}.card{border:none;padding:0}h2,h3,h4,h5{break-after:avoid}}
 </style></head><body><main>
 <header><p class="eyebrow">GROWTHFINAL · PROPOSAL FOR REVIEW</p><h1>${escape(plan.businessName)}</h1>
-<p>Website implementation plan</p><code>${escape(plan.version)}</code></header>
+<p>${escape(plan.direction?.title??'Website implementation plan')}</p><code>${escape(plan.version)}</code></header>
+${plan.maps?`<h2>Google Maps website link</h2><p>${escape(plan.maps.finding)}</p>
+${plan.maps.searchUrl?`<p><a href="${escape(plan.maps.searchUrl)}" target="_blank" rel="noopener noreferrer">Find the listing on Google Maps</a></p>`:''}`:''}
 <h2>What we reviewed</h2><p><strong>${escape(source.label)}</strong></p><p>${escape(source.scope)}</p>
 ${list(source.evidence.map(row=>`${row.label} (${row.basis})`))}
 ${list(source.notices)}
-<h2>Recommended build configuration</h2>
-<p><strong>${escape(recipe.target)}</strong> · Growthfinal source ${escape(recipe.sourceRelease)}</p>
+<h2>${recipe.runtime?'Recommended build configuration':'Recommended visibility work'}</h2>
+<p><strong>${escape(recipe.target)}</strong>${recipe.runtime?` · Growthfinal source ${escape(recipe.sourceRelease)}`:''}</p>
 <p>${escape(recipe.runtimeReason)}</p><p>${escape(recipe.requirements)}</p>
-<p>Keep the current site and integrations where they meet the agreed scope. Confirm the proposed changes on a staging copy before choosing a rollout path.</p>
-<p><strong>Business context.</strong> ${escape(plan.category||recipe.industry)}.</p>
+${plan.direction?'':'<p>Keep the current site and integrations where they meet the agreed scope. Confirm the proposed changes on a staging copy before choosing a rollout path.</p>'}
+<p><strong>Business context.</strong> ${escape([plan.category||recipe.industry,plan.location].filter(Boolean).join(' · '))}.</p>
 ${recipe.goals.length?`<p><strong>Business goals.</strong> ${escape(recipe.goals.join(', '))}.</p>`:''}
 ${recipe.blockers.length?`<h3>Adapter work to resolve</h3>${list(recipe.blockers)}`:''}
-<h3>Confirm before build</h3>${list(recipe.confirmations)}
-<details><summary>Candidate backend modules (${recipe.modules.length})</summary>${list(recipe.modules.map(module=>`${module.title} (${module.status}). ${module.note}`))}</details>
+<h3>${recipe.runtime?'Confirm before build':'Confirm before changes'}</h3>${list(recipe.confirmations)}
+${recipe.runtime?`<details><summary>Candidate backend modules (${recipe.modules.length})</summary>${list(recipe.modules.map(module=>`${module.title} (${module.status}). ${module.note}`))}</details>`:''}
 <h2>Proposed implementation</h2>
-${websitePlanPhases.map(phase=>{
+${plan.phases.map(phase=>{
   const rows=recipe.solutions.map(id=>byId.get(id)!).filter(feature=>feature.phase===phase.id);
   return rows.length?`<section><h3>${phase.title}</h3><p>${phase.description}</p>${rows.map(feature=>`<article class="card"><h4>${escape(feature.title)}</h4><small>${escape(feature.decision)}</small>${featureDetails(feature)}</article>`).join('')}</section>`:'';
 }).join('')}

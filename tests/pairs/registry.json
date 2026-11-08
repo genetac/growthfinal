@@ -442,6 +442,22 @@
         }
       ],
       "receipt": "tests/completed/website-implementation-plan-20261107132045482.json"
+    },
+    {
+      "id": "website-proposal-directions",
+      "purpose": "Keep in-place visibility and a new Growthfinal build as distinct proposals from one URL observation, including Maps evidence, runtime choice and safe client exports.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/website-proposal-directions/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/website-proposal-directions/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/website-proposal-directions-20261108124845286.json"
     }
   ]
 }
