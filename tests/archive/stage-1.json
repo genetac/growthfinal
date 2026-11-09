@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
+      "sha256": "6c1a72f789871182704ea03b429b456db87a80d1b49ca8d09f3e78b4ca54c98d",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
+      "sha256": "00915e76b063467034c30e60e37afe62a9741f5042abb7c74b5e4f853c7338a6",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2565,6 +2565,20 @@
       "previousSha256": "41c1498de9c9ac381f3b3c9b7a512cf5edc8df9f2198a6372da59ad0bf985451",
       "sha256": "e703f2e8577745c6feea6bd0124eb1c6ec371c1c4c90099982fbdac683068b63",
       "reason": "The public User catalog moves from /welcome to exact GET/HEAD /app. Operator views redirect to protected /admin. Keep POST, nested paths, scanner API and all operational routes protected."
+    },
+    {
+      "date": "2026-11-09",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
+      "sha256": "6c1a72f789871182704ea03b429b456db87a80d1b49ca8d09f3e78b4ca54c98d",
+      "reason": "Add migration 0079 public website review budget index to explicit chain and baseline counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-11-09",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
+      "sha256": "00915e76b063467034c30e60e37afe62a9741f5042abb7c74b5e4f853c7338a6",
+      "reason": "Add migration 0079 public website review budget index to explicit chain and baseline counts. Preserve full migration, drift and authorization checks."
     }
   ],
   "deletion": {

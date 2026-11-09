@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS activity_events (
   id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text,
   actor text NOT NULL, action text NOT NULL, detail text NOT NULL, created_at text NOT NULL
 );
+CREATE INDEX IF NOT EXISTS website_review_budget_idx ON activity_events (workspace_id, created_at, detail) WHERE action = 'website.public-assessment';
 CREATE TABLE IF NOT EXISTS authority_prospects (
   id text PRIMARY KEY NOT NULL, business_id text NOT NULL, opportunity_type text NOT NULL,
   name text NOT NULL, rationale text NOT NULL, status text DEFAULT 'research' NOT NULL,

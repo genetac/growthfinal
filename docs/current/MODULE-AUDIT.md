@@ -1,5 +1,31 @@
 # Module journey audit and completion roadmap
 
+## Connection and client planning review — 9 November 2026
+
+This review covers all **61 catalog capabilities**, their **60 generated backend packs**, **141 declared relationships**, and the current website-to-plan flow. It does **not** certify that all modules or cross-module automations work in a deployed client. The older audit below remains historical context; use [current validation](VALIDATION.md) for tests actually run in this review and [the JSON connection inventory](MODULE-AUDIT.json) for each capability's source/runtime details.
+
+| Finding | Current behavior / remaining work |
+| --- | --- |
+| Catalog recommendations were incomplete on the map | Fixed four missing links: signature/intake, voice/AI budget, classes/appointments, memberships/portal. Every declared requirement/recommendation is checked. |
+| Native links were indistinguishable from proposed integration work | Eleven literal pack read-model bindings are indexed; five appear between capabilities and six inside a capability. The UI explains read direction and setup verification. All other relationships require connection design/adapter review or shared-foundation configuration; they are not automatically active. |
+| Public clients could view the catalog but hit an Admin-only URL scan | Added the exact capability endpoint for existing active client invitations. Scope is derived server-side; quota reservation precedes collection. No workspace identity, private project access, campaign or external write is granted. |
+| Plans did not explain whole business workflows or existing tools | Added individual proposed journeys driven by goals, category and source signals. Existing capabilities are client reports, not scan facts. Success baselines and targets remain unmeasured until agreed. |
+| Connection advice was hard to scope separately | Added connection guide, assisted configuration and implementation/care preferences, with acceptance work and explicit inclusion checks. Actual pricing and accepted contract scope remain in the established offer/project flow. |
+| CRM and campaign automation remain incomplete | The Node CRM is a basic limited pipeline; PHP still needs the pipeline adapter. The retention pack records eligibility, permissions, opt-out and staff follow-up; its own API states that staff make the contact and nothing is sent from this pack. Automatic CRM/order segmentation and email/SMS/loyalty delivery are separate missing adapters. |
+| An installed source pack was easy to confuse with client acceptance | Verify now exposes the exact Node and PHP notes per backend component. No module's live-verified flag is set by this audit. |
+
+### Recommended implementation sequence
+
+1. Run the full suite in an environment with native PHP and its documented extensions; resolve the remaining host/provider/Windows gates before release. The local Linux review is evidence for the code paths it executed only.
+2. Use one real pilot to agree the measured baseline, current tools, success definitions and a bounded first journey. Public HTML/ZIP review cannot discover private CRM data, consent, backup recovery or authoritative Google Maps ownership.
+3. Implement enquiry → contact → staff follow-up against the shared kernel first. Set field authority, stable customer/event IDs, duplicate handling, per-business authorization, erasure/consent propagation and failure ownership. Reuse a compatible client CRM rather than forcing replacement.
+4. Add one booking/order journey with real provider acceptance. Check duplicate and out-of-order callbacks, uncertain payment/message outcomes, retries, reconciliation and rollback before activation.
+5. Build marketing delivery as a separate permission-aware adapter with durable outbox/recipient receipts, suppression, budget controls and outcome reconciliation. A follow-up queue or diagram is insufficient evidence of automatic sending.
+6. Add care checks for the exact selected installation: queue age, stale data, failed jobs, provider delivery, access/permission expiry, budget exceptions and restore drills. Connect alerts to a named owner and a tested recovery path.
+7. Review outcomes before selling additional modules. Show required foundations, optional improvements, retained tools and separately scoped connection work on the same client plan.
+
+All new workflow plans and connection explanations remain reviewable proposals. Another agent must independently inspect the implementation and rerun the relevant checks; client acceptance, intended-host verification and provider receipts are still required before claiming a production-ready system. No historical acceptance or signed commercial scope is replaced.
+
 27 October 2026 · review 2026-10-27.4. Baseline source: `3e1111d2955adcee083928166d5c5782f40608ca`.
 
 Catalogue-wide source and journey audit: 61 modules and five explanation stages each. Proposed workflows and acceptance cases describe the target. Entry-point indexing and shared tests do not certify full code coverage, a live client/provider, physical devices or whole-platform security.

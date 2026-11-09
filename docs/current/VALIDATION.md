@@ -19,6 +19,31 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Connected growth planning and client review — 9 November 2026
+
+Continued on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); GitHub main was rechecked at `9c3fe8d89b9c17759111f5bbc489aace8d58f38e`. These results are from Linux / Node 24.22.1 in this checkout. This is not a production or whole-module certification.
+
+| Check | Result in this review |
+| --- | --- |
+| Client website review pair | 4 passed; completion receipt recorded. Active invitation collection, server-derived scope, bounded observations, persistent quota across SQLite connections, hourly renewal/index use, origin/input rejection, failed collector/quota storage and exact auth policy. |
+| Module connection / growth-plan pair | 4 passed; completion receipt recorded. All 61 catalog requirements/recommendations, native binding paths and generated inventory, optional-selection boundaries, restaurant/trades differences, existing tools as client reports, safe exports and distinct delivery preferences. |
+| Full current + archived release tests | **667 total: 489 passed, 176 failed, 2 skipped.** All remaining failing cases invoke native PHP, which is absent in this environment. This run failed; it is not a release pass. |
+| Migration regressions | 12 passed. The initial broad run also exposed two old migration-count expectations; updated them for migration 0079, recorded Stage 1 hash revisions, and reran the full suite with those failures resolved. |
+| Schema | Passed: 2,253 declared columns and canonical triggers; fresh authoritative migration chain. Migration 0079 adds the partial scan-budget index, with schema/bootstrap/journal kept aligned. |
+| Connection inventory | Passed: 61 capabilities, 60 backend packs, 141 catalog relationships, 11 literal read-model bindings; zero missing declared paths/IDs/relationships. No live-verified modules claimed. |
+| Typecheck | Passed after the final source changes. |
+| Full lint | Passed, 0 errors and 567 existing warnings. |
+| Verified production build | Passed; 36 emitted RSC browser assets, runtime checksums and ESM Worker artifact validated. |
+| Browser | Controlled two-page ZIP generated 41/100 from 7 passed and 10 failed static checks, business-specific booking/marketing proposals, an explicitly client-reported existing CRM, and inspectable module/connection/runtime details. These are synthetic fixtures, not a live business audit. |
+| Documentation | Passed: 191 Markdown files, 626 local links and 288 registered test files. |
+| Remote CI | The preceding review head `53a420be7bdb24b43f4591f405468323d653cf9e` reported startup failures (runs 42516327953 and 42516290116); the inspected PR run returned no jobs. No remote test success is claimed. Recheck checks on the updated PR. |
+
+The final browser pass confirmed the selected scope moving from 16 to 17 areas after an explicit optional addition, runtime and connection-support selection, and readable connection cards after removing a collision with an older scope-badge CSS class. The full proposal's export function passes controlled content/escaping tests, but the cloud browser did not emit a download completion event after the export button was pressed; browser file delivery remains a manual check. [Controlled growth-plan screenshot](assets/connected-growth-plan.jpg).
+
+The 176 PHP failures include explicit `php ENOENT`/missing-PHP errors and harness failures caused by absent PHP output; they do not establish whether those implementations pass on PHP. Native PHP plus the documented extensions, Windows, intended-host deployment, real provider callbacks/delivery and restore acceptance must be rerun independently. A valid client invitation with a real configured collector was tested through controlled handler fixtures, not through a deployed customer session. No external campaign, message, payment, client installation, main merge or deployment was performed.
+
+Connection guidance/configuration/care are proposal preferences, not activated commercial products. The existing priced intake receives chosen capability IDs; the full assessment export and exact connection scope still need to accompany review. Keep all eight integration-plan-v2 workflows disabled and its 112 application scenarios marked not-run until separately implemented and executed.
+
 ## Connected workspace and evidence-based website assessment — 8 November 2026
 
 Review branch: `codex/connected-module-workspace`, based on GitHub main `9c3fe8d89b9c17759111f5bbc489aace8d58f38e` (tree `c44d196c1cfaedd3f971df6d3d53dc2eb02b685f`). The following checks were executed on Linux / Node 24.22.1. Earlier browser and PHP results below remain historical.

@@ -513,6 +513,38 @@
         }
       ],
       "receipt": "tests/completed/connected-module-workspace-20261108193232114.json"
+    },
+    {
+      "id": "client-website-review",
+      "purpose": "Client invitation website review without workspace access: bounded collection, persistent atomic workspace/invitation budgets, scoped authority, safe collector failures and denied inputs.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/client-website-review/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/client-website-review/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/client-website-review-20261109013933793.json"
+    },
+    {
+      "id": "module-connection-growth-plan",
+      "purpose": "All 61 capabilities expose required and recommended connections, source-backed read models and honest runtime boundaries; individual business workflows preserve owner reports, optional scope and separately agreed connection support.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-connection-growth-plan/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-connection-growth-plan/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-connection-growth-plan-20261109013934386.json"
     }
   ]
 }

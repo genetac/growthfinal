@@ -59,6 +59,7 @@ jobs:
       - name: Gate 5 — schema and sanitized client packages
         run: |
           node scripts/check-schema-conformance.mjs
+          npm run verify:module-connections
           python3 scripts/verify-client-kits.py
 
       # The PHP port must reproduce the engine's golden vectors on every change. Current-stage PHP tests run in Gate 7.

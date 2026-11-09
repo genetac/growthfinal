@@ -10,9 +10,9 @@ export default async function UserPage({searchParams}:{searchParams:Promise<Reco
     const query=new URLSearchParams();for(const [key,value] of Object.entries(params))if(typeof value==='string')query.set(key,value);
     redirect('/admin?'+query);
   }
+  const catalog=await publicWelcomeCatalog(typeof params.offer==='string'?params.offer:undefined).catch(()=>null);
   if(params.view==='plan'){
-    const catalog=await publicWelcomeCatalog(typeof params.offer==='string'?params.offer:undefined).catch(()=>null);
-    return <UserWorkspace view="plan">{catalog?<WelcomeExperience offers={catalog.offers} catalogHash={catalog.catalogHash} token={catalog.live?catalog.token:''} live={catalog.live}/>:<section className="ms-workspace"><h1>This offer needs refreshing.</h1><p>Its access or availability changed. Request a fresh link from your professional.</p><a href="/app">Explore the module map</a></section>}</UserWorkspace>;
+    return <UserWorkspace view="plan" clientScanToken={catalog?.live?catalog.token:undefined}>{catalog?<WelcomeExperience offers={catalog.offers} catalogHash={catalog.catalogHash} token={catalog.live?catalog.token:''} live={catalog.live}/>:<section className="ms-workspace"><h1>This offer needs refreshing.</h1><p>Its access or availability changed. Request a fresh link from your professional.</p><a href="/app">Explore the module map</a></section>}</UserWorkspace>;
   }
-  return <UserWorkspace moduleId={typeof params.module==='string'?params.module:undefined}/>;
+  return <UserWorkspace clientInvitationUnavailable={catalog===null||Boolean(params.offer&&!catalog?.live)} clientScanToken={catalog?.live?catalog.token:undefined} moduleId={typeof params.module==='string'?params.module:undefined}/>;
 }

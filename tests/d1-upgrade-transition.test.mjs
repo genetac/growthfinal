@@ -82,7 +82,7 @@ test("baseline plan over a bootstrap-built database: no blocker post-F-04, every
   // reachable the plan extends: 0062/0063 are fully redundant in the fixture
   // (drift-recorded), the remaining 9 files carry new work.
   assert.equal(plan.markedCount, 41); // +1 each: 0077 engagement_blueprints and 0078 market_observations are already part of the runtime schema the fixture is built from
-  assert.equal(plan.appliedNewCount, 36);
+  assert.equal(plan.appliedNewCount, 37); // 0079 safely ensures the public-review partial index
   assert.equal(plan.decisions.filter((d) => d.status === "blocked" || d.status === "unreachable").length, 0);
 
   // Coherent-prefix invariant: prefixMarkedFiles are exactly the leading marked run.

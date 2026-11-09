@@ -7,9 +7,14 @@ import {
 } from '@/lib/website-implementation-plan';
 import {observeWebsiteZip,websitePlanUrl,uncollectedWebsite,type WebsiteObservation} from '@/lib/website-plan-observation';
 import {exportWebsiteImplementationPlan} from '@/lib/website-plan-export';
+import {connectionDeliveryModes,type ConnectionDeliveryMode} from '@/lib/module-connections';
+import {solutions} from '@/lib/solution-catalog';
+import {GrowthPlanReview} from '../growth-plan-review';
 import {projectZipByteLimit} from '@/lib/project-zip-audit';
 
 type Props={
+  clientScanToken?:string;
+  onInspectModule?:(id:string)=>void;
   projectKey?:string;
   initialWebsite?:string;
   initialName?:string;
@@ -22,7 +27,7 @@ type Props={
 };
 
 export function WebsitePlanBuilder({
-  projectKey,initialWebsite='',initialName='',initialCategory='',initialLocation='',projectSelection,busy,onAddToMap,onPlanReady,
+  clientScanToken,onInspectModule,projectKey,initialWebsite='',initialName='',initialCategory='',initialLocation='',projectSelection,busy,onAddToMap,onPlanReady,
 }:Props){
   const [source,setSource]=useState<'url'|'zip'>('url');
   const [goals,setGoals]=useState<WebsitePlanGoal[]>([]);
@@ -32,6 +37,9 @@ export function WebsitePlanBuilder({
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState('');
   const [authRequired,setAuthRequired]=useState(false);
+  const [existingModules,setExistingModules]=useState<string[]>([]);
+  const [existingSearch,setExistingSearch]=useState('');
+  const [connectionDelivery,setConnectionDelivery]=useState<ConnectionDeliveryMode>('guide');
   const [allowPreliminary,setAllowPreliminary]=useState(false);
   const running=useRef<AbortController|null>(null);
   const resultRef=useRef<HTMLElement>(null);
@@ -55,13 +63,13 @@ export function WebsitePlanBuilder({
         observation=await observeWebsiteZip(await archive.arrayBuffer(),archive.name);
       }else{
         const url=websitePlanUrl(String(data.get('website')||''));
-        const response=await fetch('/api/website-assessment',{
+        const response=await fetch(clientScanToken?'/api/website-assessment/public':'/api/website-assessment',{
           method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
-          body:JSON.stringify({url:url.href,projectKey}),
+          body:JSON.stringify(clientScanToken?{url:url.href,token:clientScanToken}:{url:url.href,projectKey}),
         });
         const body=await response.json() as WebsiteObservation & {error?:string};
         if(!response.ok){
-          if([401,403].includes(response.status)){setAuthRequired(true);throw Error('Website link scans require an authorized workspace session. Open Admin or use the local launcher. ZIP assessment runs in this browser.');}
+          if([401,403].includes(response.status)){setAuthRequired(true);throw Error(clientScanToken?(body.error||'This client invitation is unavailable. Request a fresh link.'):'Website link scans need an active client invitation or an authorized workspace session. Open your invitation or use the local launcher. ZIP assessment runs in this browser.');}
           if(!allowPreliminary||response.status<500)throw Error(body.error||'The website could not be reviewed.');
           observation=await uncollectedWebsite(url.href,body.error||'The website could not be reviewed.');
         }else observation=body;
@@ -71,6 +79,7 @@ export function WebsitePlanBuilder({
         category:String(data.get('category')||''),
         location:String(data.get('location')||''),
         mapsWebsiteReportedMissing:data.has('maps-website-reported-missing'),
+        existingModuleIds:existingModules,connectionDelivery,
         goals,runtime:data.get('runtime') as WebsitePlanInput['runtime'],projectSelection,
       };
       const result=await Promise.all(observation.kind==='url'
@@ -130,6 +139,7 @@ export function WebsitePlanBuilder({
           Website address
           <input name="website" inputMode="url" defaultValue={initialWebsite} placeholder="https://yourbusiness.com" maxLength={1000} required/>
           <small>Checks up to four public pages. Use a public address without login details, query parameters or a fragment.</small>
+          <small>{clientScanToken?'Your client invitation enables live website review.':'Link scans need an active client invitation or your authorized local/Admin session. ZIP review runs in this browser.'}</small>
         </label>:<label key="zip" className="wp-field">
           Source ZIP
           <input name="archive" type="file" accept=".zip,application/zip" required/>
@@ -156,11 +166,12 @@ export function WebsitePlanBuilder({
           </div>
           <details className="wp-build-options"><summary>Set rebuild goals or hosting preferences</summary>{buildOptions}</details>
         </>:buildOptions}
+        <details className="wp-build-options"><summary>Existing tools and connection support</summary><p>Tell us which capabilities you already use. These are your reports, not verified scan findings; compatible tools should be retained.</p><input aria-label="Find existing capabilities" value={existingSearch} onChange={event=>setExistingSearch(event.target.value)} placeholder="CRM, email, bookings…"/><div className="wp-existing-list">{solutions.filter(row=>!existingSearch||row.title.toLowerCase().includes(existingSearch.toLowerCase())).map(row=><label key={row.id}><input type="checkbox" checked={existingModules.includes(row.id)} onChange={event=>setExistingModules(current=>event.target.checked?[...current,row.id]:current.filter(id=>id!==row.id))}/>{row.title}</label>)}</div><label className="wp-field">Connection support<select value={connectionDelivery} onChange={event=>setConnectionDelivery(event.target.value as ConnectionDeliveryMode)}>{connectionDeliveryModes.map(mode=><option key={mode.id} value={mode.id}>{mode.title}</option>)}</select></label><p>{connectionDeliveryModes.find(mode=>mode.id===connectionDelivery)?.description} Scope and price require agreement; included work is not charged again.</p></details>
         <button className="cui-primary" type="submit">{loading?'Reviewing the website…':source==='url'?'Scan website and prepare both proposals':'Generate implementation plan'}</button>
       </fieldset>
     </form>
     {loading&&<p role="status">Preparing the evidence and checking the module catalog.</p>}
-    {error&&<div className="po-notice error" role="alert"><p>{error}</p>{!authRequired&&<p>For local scans, restart with <code>npm.cmd run local:start</code>. You can also choose a source ZIP or enable a preliminary plan above.</p>}<a href="/admin?view=system">Open system checks ↗</a></div>}
+    {error&&<div className="po-notice error" role="alert"><p>{error}</p>{clientScanToken?<p>Use a source ZIP, or ask your Growthfinal contact to check this invitation and the collector. A preliminary plan is available only after a collection failure.</p>:<>{!authRequired&&<p>For local scans, restart with <code>npm.cmd run local:start</code>. You can also choose a source ZIP or enable a preliminary plan above.</p>}<a href="/admin?view=system">Open system checks ↗</a></>}</div>}
     {plan&&<section className="wp-result" ref={resultRef} tabIndex={-1} aria-label="Website implementation proposal">
       <div className="wp-result-header">
         <div><p className="cui-eyebrow">PROPOSAL FOR REVIEW</p><h4>{plan.businessName}</h4>
@@ -179,12 +190,13 @@ export function WebsitePlanBuilder({
       <div className="wp-score-summary"><div><small>{plan.review.label}</small><strong>{plan.review.score===null?'Not measured':plan.review.score+' / 100'}</strong></div><div><strong>{plan.review.pages}</strong><small>pages inspected</small></div><div><strong>{plan.review.passed}</strong><small>checks passed</small></div><div><strong>{plan.review.failed}</strong><small>checks need review</small></div></div>
       <p className="wp-method">{plan.review.method}</p>
       {plan.review.collection==='unavailable'&&<p className="po-notice error">Collection unavailable. This is a preliminary plan; no website measurements have been established.</p>}
-      {plan.review.checks.length>0&&<details open><summary>Observed gaps and source pages</summary><div className="wp-check-list">{plan.review.checks.filter(row=>row.state==='fail').map((row,i)=><article key={i}><strong>{row.label}</strong><p>{row.detail}</p><small>{row.source}</small></article>)}{!plan.review.failed&&<p>No failed checks in the inspected static markup. Test the live journeys before accepting the site.</p>}</div><details><summary>All {plan.review.checked} completed checks</summary><ItemList items={plan.review.checks.filter(row=>row.state!=='not-checked').map(row=>`${row.label}: ${row.state} · ${row.source}`)}/></details></details>}
+      {plan.review.checks.length>0&&<details><summary>Observed gaps and source pages</summary><div className="wp-check-list">{plan.review.checks.filter(row=>row.state==='fail').map((row,i)=><article key={i}><strong>{row.label}</strong><p>{row.detail}</p><small>{row.source}</small></article>)}{!plan.review.failed&&<p>No failed checks in the inspected static markup. Test the live journeys before accepting the site.</p>}</div><details><summary>All {plan.review.checked} completed checks</summary><ItemList items={plan.review.checks.filter(row=>row.state!=='not-checked').map(row=>`${row.label}: ${row.state} · ${row.source}`)}/></details></details>}
       {plan.maps&&<div className="wp-maps">
         <h5>Google Maps website link</h5>
         <p>{plan.maps.finding}</p>
         {plan.maps.searchUrl&&<a href={plan.maps.searchUrl} target="_blank" rel="noopener noreferrer">Find the listing on Google Maps</a>}
       </div>}
+      <GrowthPlanReview growth={plan.growth} onInspect={onInspectModule} onChoose={onAddToMap?ids=>onAddToMap([...new Set([...plan.recipe.solutions,...ids])]):undefined}/>
       <p><strong>{plan.recipe.target}</strong>{plan.recipe.runtime&&<> · Growthfinal source {plan.recipe.sourceRelease}</>}</p>
       <p>{plan.recipe.runtimeReason}</p>
       <p>{plan.recipe.requirements}</p>

@@ -4,12 +4,16 @@ import {moduleDeliveryScopes,moduleDeliveryScopeVersion} from './module-delivery
 import {websiteFingerprint as sha256Hex} from './website-fingerprint.ts';
 import {industryStarters,solutionCatalogVersion,solutionGroups,solutionProviders,solutions,suggestedIndustry,type Solution} from './solution-catalog.ts';
 import {websiteSignals,type WebsiteObservation,type WebsiteSignal} from './website-plan-observation.ts';
+import {buildBusinessGrowthPlan} from './business-growth-plan.ts';
+import {connectionDeliveryModes,type ConnectionDeliveryMode} from './module-connections.ts';
 import {summarizeWebsiteChecks} from './website-page-checks.ts';
 
 export const websitePlanGoals=[
   {id:'enquiries',label:'Handle more enquiries',ids:['online-intake','crm','transactional-email']},
   {id:'bookings',label:'Make booking easier',ids:['appointments','transactional-email']},
   {id:'sales',label:'Sell online',ids:['product-catalog','ecommerce','payments','payment-security','transactional-email']},
+  {id:'admin',label:'Reduce repetitive admin work',ids:['crm','workflow-automation']},
+  {id:'marketing',label:'Build permission-based marketing',ids:['crm','consent','customer-retention','email-marketing','analytics']},
   {id:'repeat',label:'Bring customers back',ids:['customer-retention','reputation']},
   {id:'visibility',label:'Improve search visibility',ids:['local-seo','keyword-research','content-program']},
 ] as const;
@@ -23,6 +27,8 @@ export type WebsitePlanInput={
   businessName:string;
   category?:string;
   goals:WebsitePlanGoal[];
+  existingModuleIds?:string[];
+  connectionDelivery?:ConnectionDeliveryMode;
   runtime:'auto'|BackboneRuntime;
   projectSelection?:string[];
   direction?:WebsitePlanDirection;
@@ -308,7 +314,10 @@ export async function buildWebsiteImplementationPlan(observation:WebsiteObservat
       :[...backbone.missingInputs,'Current integrations and data ownership','Launch and rollback approval'],
   };
   const evidence=observation.evidence.map(row=>({label:websiteSignals[row.id],basis:row.basis})).sort((a,b)=>a.label.localeCompare(b.label)||a.basis.localeCompare(b.basis));
+  const existing=solutions.filter(row=>input.existingModuleIds?.includes(row.id)).map(row=>row.id);
+  const growth=buildBusinessGrowthPlan({category,goals:input.goals,signals:observation.evidence.map(row=>row.id),selected:recipe.solutions,existing,delivery:connectionDeliveryModes.some(row=>row.id===input.connectionDelivery)?input.connectionDelivery!:'guide'});
   const draft={
+    growth,
     businessName,category,location,direction,maps,phases:planPhases,
     review:{...summarizeWebsiteChecks(observation.pages??[]),collection:observation.collection??'complete',checks:pageChecks},
     source:{kind:observation.kind,label:observation.label,scope:observation.scope,evidence,notices:observation.notices},

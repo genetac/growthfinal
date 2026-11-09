@@ -53,6 +53,13 @@ ${recipe.goals.length?`<p><strong>Business goals.</strong> ${escape(recipe.goals
 ${recipe.blockers.length?`<h3>Adapter work to resolve</h3>${list(recipe.blockers)}`:''}
 <h3>${recipe.runtime?'Confirm before build':'Confirm before changes'}</h3>${list(recipe.confirmations)}
 ${recipe.runtime?`<details><summary>Candidate backend modules (${recipe.modules.length})</summary>${list(recipe.modules.map(module=>`${module.title} (${module.status}). ${module.note}`))}</details>`:''}
+<h2>Individual growth plan</h2><p>${escape(plan.growth.boundary)}</p>
+${plan.growth.existingReported.length?`<p><strong>Existing capabilities reported by the client, not verified:</strong> ${escape(plan.growth.existingReported.map(id=>byId.get(id)?.title||id).join(', '))}.</p>`:''}
+${plan.growth.journeys.map(j=>`<article class="card"><h3>${escape(j.title)}</h3><p>${escape(j.basis)} · Proposed</p><p><strong>Trigger:</strong> ${escape(j.trigger)}</p><p>${escape(j.result)}</p>${list(j.steps.map(step=>`${step.title}: ${step.inScope?'in this proposed scope':'optional later scope'}${step.existingReported?' · client reports an existing system':''}`))}<p><strong>Measure:</strong> ${escape(j.measurement.label)}. Baseline and target need agreement.</p>${list(j.activation)}</article>`).join('')}
+${list(plan.growth.phases.map(p=>p.period+': '+p.work))}
+<h2>Connection guidance and implementation</h2><p><strong>${escape(plan.growth.connections.delivery.title)}.</strong> ${escape(plan.growth.connections.delivery.description)}</p>
+${plan.growth.connections.links.map(c=>`<article class="card"><h3>${escape(byId.get(c.from)?.title||c.from)} → ${escape(byId.get(c.to)?.title||c.to)}</h3><p>${escape(c.implementationLabel)}. ${escape(c.reason)}</p><p>${escape(c.dataFlow)}</p>${list(c.guidance)}<p>${escape(c.commercial)}</p></article>`).join('')}
+${plan.growth.connections.recommendations.length?`<details><summary>Optional connected capabilities to consider</summary>${list(plan.growth.connections.recommendations.map(c=>`${c.module.title}: ${c.reason} ${c.implementationLabel}.`))}</details>`:''}
 <h2>Proposed implementation</h2>
 ${plan.phases.map(phase=>{
   const rows=recipe.solutions.map(id=>byId.get(id)!).filter(feature=>feature.phase===phase.id);
