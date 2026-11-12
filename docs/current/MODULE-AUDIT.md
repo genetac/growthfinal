@@ -16,7 +16,7 @@ This review covers all **61 catalog capabilities**, their **60 generated backend
 
 ### Recommended implementation sequence
 
-1. Run the full suite in an environment with native PHP and its documented extensions; resolve the remaining host/provider/Windows gates before release. The local Linux review is evidence for the code paths it executed only.
+1. Re-run the now-supported native PHP checks on the intended Windows/hosting environment; resolve the remaining host/provider gates before release. The local Linux review is evidence for the code paths it executed only.
 2. Use one real pilot to agree the measured baseline, current tools, success definitions and a bounded first journey. Public HTML/ZIP review cannot discover private CRM data, consent, backup recovery or authoritative Google Maps ownership.
 3. Implement enquiry → contact → staff follow-up against the shared kernel first. Set field authority, stable customer/event IDs, duplicate handling, per-business authorization, erasure/consent propagation and failure ownership. Reuse a compatible client CRM rather than forcing replacement.
 4. Add one booking/order journey with real provider acceptance. Check duplicate and out-of-order callbacks, uncertain payment/message outcomes, retries, reconciliation and rollback before activation.
@@ -25,6 +25,19 @@ This review covers all **61 catalog capabilities**, their **60 generated backend
 7. Review outcomes before selling additional modules. Show required foundations, optional improvements, retained tools and separately scoped connection work on the same client plan.
 
 All new workflow plans and connection explanations remain reviewable proposals. Another agent must independently inspect the implementation and rerun the relevant checks; client acceptance, intended-host verification and provider receipts are still required before claiming a production-ready system. No historical acceptance or signed commercial scope is replaced.
+
+### Latest research-to-proposal repairs (9–12 November 2026)
+
+- The 176 PHP-dependent failures were a missing CLI/runtime prerequisite cascade. A native isolated PHP 8.3.6 rerun exercises the real PHP twins, generated kits and backup/restore drill. The prerequisite check now names missing extensions before the suite runs. See [validation](VALIDATION.md) for the final aggregate and the two historical-fixture gaps.
+- Area discovery supports an explicitly selected subset, with each business confirmed through the existing durable identity/revision/permission path. Surface discovery remains bounded, not an exhaustive business directory.
+- The proposal now reuses current saved analyzer observations and permitted SEO/GEO/keyword/article outputs. Fresh URL/ZIP assessments share the local keyword/page-intent logic; missing provider measurements remain unknown. Supplied business details are labelled separately.
+- Existing-website feature enrichment is an explicit option inside the visibility direction. It can add selected booking, ordering or other features while retaining the current site; the default visibility-only plan and the rebuild direction remain distinct.
+- The client presentation has a text-only website outline and isolated customer/staff example for submission, duplicate requests, acceptance, decline and role-gated owner editing. This demonstrates the proposed interaction; it is not a live module/provider acceptance receipt.
+- Business module drafts are scoped by linked business/website. The existing client-scope handoff is explicit. The full exported plan carries business inputs, research/page/article recommendations and scope/verification explanations; it does not silently change a signed agreement.
+
+- Both proposal-direction controls now hand the matching proposal version to the map. The chosen Node/PHP review runtime persists through map navigation and is included in exported module drafts; original assessment suggestions remain distinct from the final selected scope.
+
+Outstanding: original F-03 historical captures; intended-host/Windows/client-provider acceptance; live collection and browser acceptance of the newest interface; actual missing cross-module adapters already listed above. Other-agent review and re-verification remain required before a production-readiness claim.
 
 27 October 2026 · review 2026-10-27.4. Baseline source: `3e1111d2955adcee083928166d5c5782f40608ca`.
 

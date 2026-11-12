@@ -545,6 +545,70 @@
         }
       ],
       "receipt": "tests/completed/module-connection-growth-plan-20261109013934386.json"
+    },
+    {
+      "id": "php-runtime-preflight",
+      "purpose": "Fail once with actionable CLI version/extension requirements before running PHP-dependent tests; no failures hidden or replaced with skips.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/php-runtime-preflight/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/php-runtime-preflight/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/php-runtime-preflight-20261109121353863.json"
+    },
+    {
+      "id": "business-growth-workflow",
+      "purpose": "Explicit area subset confirmation, saved SEO/GEO evidence into client module plans, local keyword/content planning and isolated client/staff request examples with permission, source, replay and export boundaries.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/business-growth-workflow/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/business-growth-workflow/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/business-growth-workflow-20261109121352896.json"
+    },
+    {
+      "id": "existing-site-enrichment",
+      "purpose": "Explicit existing-website feature enrichment reuses the visibility route while preserving visibility-only defaults, independent rebuild scope and unknown installation evidence.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/existing-site-enrichment/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/existing-site-enrichment/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/existing-site-enrichment-20261109121538140.json"
+    },
+    {
+      "id": "proposal-review-handoff",
+      "purpose": "Keep displayed proposal direction/version aligned with the map and preserve the chosen Node/PHP review target in exported module scope without rewriting assessment evidence.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/proposal-review-handoff/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/proposal-review-handoff/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/proposal-review-handoff-20261112075053452.json"
     }
   ]
 }

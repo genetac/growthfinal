@@ -61,6 +61,7 @@
     "test:browser": "node scripts/browser-readiness.mjs && playwright test --config=tests/browser/playwright.config.js",
     "test:browser:readiness": "node scripts/browser-readiness.mjs",
     "doctor": "node scripts/doctor-local.mjs",
+    "verify:php": "node scripts/check-php-runtime.cjs",
     "backbone:plan": "node --experimental-strip-types scripts/plan-client-backbone.mjs",
     "local:migrate": "node scripts/migrate-local.mjs",
     "verify:schema": "node scripts/check-schema-conformance.mjs",

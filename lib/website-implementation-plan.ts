@@ -7,6 +7,7 @@ import {websiteSignals,type WebsiteObservation,type WebsiteSignal} from './websi
 import {buildBusinessGrowthPlan} from './business-growth-plan.ts';
 import {connectionDeliveryModes,type ConnectionDeliveryMode} from './module-connections.ts';
 import {summarizeWebsiteChecks} from './website-page-checks.ts';
+import {compileWebsiteGrowthResearch,type WebsiteBusinessBrief,type WebsiteResearchContext} from './website-growth-research.ts';
 
 export const websitePlanGoals=[
   {id:'enquiries',label:'Handle more enquiries',ids:['online-intake','crm','transactional-email']},
@@ -34,6 +35,9 @@ export type WebsitePlanInput={
   direction?:WebsitePlanDirection;
   location?:string;
   mapsWebsiteReportedMissing?:boolean;
+  featureEnrichment?:boolean;
+  brief?:WebsiteBusinessBrief;
+  research?:WebsiteResearchContext;
 };
 export const websitePlanPhases=[
   {id:'foundation',title:'1. Protect the site and establish a baseline',description:'Agree what to keep, confirm business and hosting details, and record the starting measurements and rollback plan.'},
@@ -110,7 +114,7 @@ export async function buildWebsiteImplementationPlan(observation:WebsiteObservat
   const businessName=input.businessName.trim().slice(0,160)||'Your business';
   const category=input.category?.trim().slice(0,120)||'';
   const direction=observation.kind==='url'?websitePlanDirections.find(option=>option.id===input.direction):undefined;
-  const visibility=direction?.id==='visibility';
+  const visibility=direction?.id==='visibility'&&input.featureEnrichment!==true;
   const rebuild=direction?.id==='rebuild';
   const location=input.location?.trim().slice(0,160)||'';
   const maps=direction?{
@@ -139,7 +143,7 @@ export async function buildWebsiteImplementationPlan(observation:WebsiteObservat
     const reasons=selected.get(id)??[];
     if(!reasons.includes(reason))selected.set(id,[...reasons,reason]);
   };
-  const initialScope=visibility?visibilityScope:rebuild?{...baseline,...rebuildScope}:baseline;
+  const initialScope=direction?.id==='visibility'?{...visibilityScope,...(input.featureEnrichment?baseline:{})}:rebuild?{...baseline,...rebuildScope}:baseline;
   for(const [id,reason] of Object.entries(initialScope))add(id,reason);
   for(const id of requested){
     if(!visibility||selected.has(id))add(id,'This capability is already in the project’s recorded selection. Review its agreed scope and acceptance criteria.');
@@ -318,6 +322,8 @@ export async function buildWebsiteImplementationPlan(observation:WebsiteObservat
   const growth=buildBusinessGrowthPlan({category,goals:input.goals,signals:observation.evidence.map(row=>row.id),selected:recipe.solutions,existing,delivery:connectionDeliveryModes.some(row=>row.id===input.connectionDelivery)?input.connectionDelivery!:'guide'});
   const draft={
     growth,
+    implementationMode:rebuild?'rebuild':direction?.id==='visibility'&&input.featureEnrichment?'enrich-existing':visibility?'visibility-only':'review-existing',
+    research:compileWebsiteGrowthResearch(observation,{businessName,category,location,brief:input.brief,research:input.research}),
     businessName,category,location,direction,maps,phases:planPhases,
     review:{...summarizeWebsiteChecks(observation.pages??[]),collection:observation.collection??'complete',checks:pageChecks},
     source:{kind:observation.kind,label:observation.label,scope:observation.scope,evidence,notices:observation.notices},

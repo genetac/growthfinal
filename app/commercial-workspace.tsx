@@ -53,7 +53,7 @@ function stateLabel(value: string) {
 
 export function CommercialWorkspace() {
   const [initialized,setInitialized]=useState(false);
-  const [assessmentDraft,setAssessmentDraft]=useState({website:'',name:'',category:'',location:'',open:false});
+  const [assessmentDraft,setAssessmentDraft]=useState({businessId:'',website:'',name:'',category:'',location:'',open:false});
   const [view, setView] = useState<WorkspaceView>("modules");
   const [leads, setLeads] = useState<CommercialLeadCard[]>([]);
   const [selectedBusinessId, setSelectedBusinessId] = useState("");
@@ -89,6 +89,15 @@ export function CommercialWorkspace() {
     else if (selectedBusinessId) url.searchParams.set('businessId', selectedBusinessId);
     history.pushState({}, '', url.pathname + url.search);
   }, [loadLeads, selectedBusinessId]);
+  function planSelectedBusiness(){
+    if(!selectedBusinessId){navigate('modules');return;}
+    setAssessmentDraft({businessId:selectedBusinessId,website:'',name:'',category:'',location:'',open:true});
+    setView('modules');
+    const url=new URL(location.href);
+    for(const key of ['requestId','businessId','website','name','category','location','projectKey'])url.searchParams.delete(key);
+    url.searchParams.set('view','modules');url.searchParams.set('assess','1');url.searchParams.set('researchBusinessId',selectedBusinessId);
+    history.pushState({},'',url.pathname+url.search);
+  }
   const loadDossier = useCallback((businessId: string) => {
     setSelectedBusinessId(businessId); setView('analysis');
     const url = new URL(location.href); url.searchParams.set('businessId', businessId); url.searchParams.set('view','analysis'); url.searchParams.delete('requestId');
@@ -98,7 +107,7 @@ export function CommercialWorkspace() {
   useEffect(() => {
     const sync = () => {
       const params = new URL(location.href).searchParams, businessId = params.get('businessId');
-      setAssessmentDraft({website:params.get('website')?.slice(0,1000)||'',name:params.get('name')?.slice(0,160)||'',category:params.get('category')?.slice(0,120)||'',location:params.get('location')?.slice(0,160)||'',open:params.get('assess')==='1'});
+      setAssessmentDraft({businessId:params.get('researchBusinessId')?.slice(0,200)||'',website:params.get('website')?.slice(0,1000)||'',name:params.get('name')?.slice(0,160)||'',category:params.get('category')?.slice(0,120)||'',location:params.get('location')?.slice(0,160)||'',open:params.get('assess')==='1'});
       const requested=params.get('view');setCrmBusinessId(proposalBusinessFromLocation(location.search));setView(requested==='projects'||requested==='modules'||requested==='diagnostics'||requested==='crm'||requested==='system'||requested==='offers'||requested==='requests'||requested==='settings'||requested==='ai'?requested:businessId||requested==='analysis'?'analysis':requested==='scan'||params.has('requestId')?'scan':requested==='leads'?'leads':'modules');
       if (businessId) setSelectedBusinessId(businessId);
     };
@@ -111,6 +120,7 @@ export function CommercialWorkspace() {
   if(!initialized)return <WorkspaceFrame active="leads"><section className="dw-loading"><h2>Opening your workspace</h2><p>Loading saved businesses and research…</p></section></WorkspaceFrame>;
   return <WorkspaceFrame active={view} businesses={leads.map(lead=>({id:lead.businessId,name:lead.name}))} selectedBusinessId={selectedBusinessId} pending={researchSummary.pending} running={researchSummary.running} onNavigate={navigate} onOpenBusiness={loadDossier}>
       <ServiceIntentNotice/>
+      {['scan','analysis','modules','leads'].includes(view)&&<nav className="gf-growth-stages" aria-label="Business growth workflow"><button aria-current={view==='scan'?'step':undefined} onClick={()=>navigate('scan')}><b>01</b><span>Find businesses<small>Category & area · surface review · confirm selection</small></span></button><button aria-current={view==='analysis'?'step':undefined} onClick={()=>selectedBusinessId?loadDossier(selectedBusinessId):navigate('leads')}><b>02</b><span>Analyze evidence<small>Website · SEO / GEO · keywords & content</small></span></button><button aria-current={view==='modules'?'step':undefined} onClick={planSelectedBusiness}><b>03</b><span>Plan the connected business<small>Goals · module map · client & staff examples</small></span></button></nav>}
       {error&&<div className="cui-messages"><div className="cui-message error" role="alert"><strong>Needs attention</strong><span>{error}</span></div></div>}
       {view==='leads'&&<><section className="gw-page-heading"><div><p className="cui-eyebrow">YOUR BUSINESS WORKSPACE</p><h1>Clarity starts with the right business.</h1><p>Saved research, opportunities and the next step — together.</p></div><button className="cui-primary" onClick={()=>navigate('scan')}><Icon name="plus" size={16}/>New research</button></section>
       <section className="cui-view"><div className="cui-summary-grid"><article><span>Businesses</span><strong>{summary.total}</strong></article><article><span>Research ready</span><strong>{summary.researchReady}</strong></article><article><span>High priority</span><strong>{summary.hot}</strong></article><article><span>Warm opportunities</span><strong>{summary.warm}</strong></article><article><span>Need research</span><strong>{summary.incomplete}</strong></article></div>
@@ -123,7 +133,7 @@ export function CommercialWorkspace() {
       {view==='system'&&<SystemConsole embedded/>}
       {view==='offers'&&<WelcomeAdmin mode="offers"/>}
       {(view==='projects'||view==='requests')&&<ProjectWorkspace/>}
-      <div hidden={view!=='modules'}><ModuleSystemWorkspace key={assessmentDraft.website+assessmentDraft.name} initialTab={assessmentDraft.open?'assess':'map'} initialWebsite={assessmentDraft.website} initialName={assessmentDraft.name} initialCategory={assessmentDraft.category} initialLocation={assessmentDraft.location}/></div>
+      <div hidden={view!=='modules'}><ModuleSystemWorkspace key={JSON.stringify([assessmentDraft.businessId,assessmentDraft.website,assessmentDraft.name,assessmentDraft.open])} initialBusinessId={assessmentDraft.businessId} initialTab={assessmentDraft.open?'assess':'map'} initialWebsite={assessmentDraft.website} initialName={assessmentDraft.name} initialCategory={assessmentDraft.category} initialLocation={assessmentDraft.location}/></div>
       {view==='diagnostics'&&<ModuleLab/>}
       {view==='crm'&&<CRMWorkspace businessId={crmBusinessId}/>}
       {view==='analysis'&&(selectedBusinessId?<><UnifiedDossier key={selectedBusinessId} businessId={selectedBusinessId}/><ScanArchivePanel key={'archive:'+selectedBusinessId} businessId={selectedBusinessId}/></>:<section className="cui-view"><div className="cui-empty"><Icon name="folder" size={32}/><strong>Choose a business dossier</strong><p>Each business has one place for its research, sources and plans.</p>{leads.length?<div className="gw-dossier-picker">{leads.map(lead=><button key={lead.businessId} className="cui-secondary" onClick={()=>loadDossier(lead.businessId)}>{lead.name}<Icon name="arrow" size={14}/></button>)}</div>:<button className="cui-primary" onClick={()=>navigate('scan')}>Start your first research</button>}</div></section>)}

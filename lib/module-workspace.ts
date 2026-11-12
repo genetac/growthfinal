@@ -1,6 +1,10 @@
 import {solutions} from './solution-catalog.ts';
 import {moduleConnections} from './module-connections.ts';
 
+export function moduleDraftStorageKey(businessId='',website=''){
+  return 'growth-module-map-v1'+(businessId?':business:'+encodeURIComponent(businessId.slice(0,200)):website?':website:'+encodeURIComponent(website.slice(0,1000)):'');
+}
+
 export function normalizeModuleDraft(value:unknown):string[]{
   if(!Array.isArray(value))return [];
   return solutions.filter(row=>value.includes(row.id)).map(row=>row.id);

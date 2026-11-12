@@ -37,6 +37,7 @@ export function exportWebsiteImplementationPlan(plan:WebsiteImplementationPlan){
 </style></head><body><main>
 <header><p class="eyebrow">GROWTHFINAL · PROPOSAL FOR REVIEW</p><h1>${escape(plan.businessName)}</h1>
 <p>${escape(plan.direction?.title??'Website implementation plan')}</p><code>${escape(plan.version)}</code></header>
+${plan.implementationMode==='enrich-existing'?'<p>Retain the existing website and add the selected features through reviewed integration points. Agree compatibility, setup and acceptance before implementation.</p>':''}
 ${plan.maps?`<h2>Google Maps website link</h2><p>${escape(plan.maps.finding)}</p>
 ${plan.maps.searchUrl?`<p><a href="${escape(plan.maps.searchUrl)}" target="_blank" rel="noopener noreferrer">Find the listing on Google Maps</a></p>`:''}`:''}
 <h2>What we reviewed</h2><p><strong>${escape(source.label)}</strong></p><p>${escape(source.scope)}</p>
@@ -44,6 +45,19 @@ ${plan.maps.searchUrl?`<p><a href="${escape(plan.maps.searchUrl)}" target="_blan
 ${plan.review.checks.length?`<details><summary>Check results and source pages</summary>${list(plan.review.checks.map(check=>publicText(`${check.label} (${check.state}) — ${check.source}. ${check.detail}`)))}</details>`:''}
 ${list(source.evidence.map(row=>`${row.label} (${row.basis})`))}
 ${list(source.notices)}
+<h2>Business input and local research</h2>
+<p>${escape(plan.research.boundary)}</p>
+${list([`Provided by: ${plan.research.brief.suppliedBy}`,`Market: ${[plan.research.market.city,plan.research.market.country].filter(Boolean).join(', ')}`,...(['services','audience','priorities','constraints'] as const).flatMap(key=>plan.research.brief[key]?[`${key}: ${plan.research.brief[key]}`]:[])])}
+${plan.research.linkedResearch?`<p>Linked saved research: ${escape(plan.research.linkedResearch.evidenceHash)} · ${escape(plan.research.linkedResearch.compilerStatus)}. ${plan.research.linkedResearch.withheld} restricted or expired records withheld.</p>`:''}
+<details><summary>Keyword opportunities (${plan.research.keywords.length})</summary><p>Priority is a planning heuristic, not measured demand. Volume and rankings remain unmeasured.</p>${list(plan.research.keywords.map(row=>`${row.keyword} · priority ${row.opportunityScore}/100 · ${row.intent} · ${row.source} · proposed page ${row.destination}`))}</details>
+<h3>Existing website structure and page plan</h3>
+${plan.research.architecture.map(row=>`<article class="card"><h4>${escape(row.destination)}</h4><p>${escape(row.status)}${row.existingSource?' · '+escape(publicText(row.existingSource)):''}</p><p>${escape(row.queries.join(' · '))}</p><p>Proof: ${escape(row.proof)}</p><p>Customer next step: ${escape(row.goal.replaceAll('_',' '))}</p><p>Related modules: ${escape(row.modules.join(', '))}</p></article>`).join('')}
+<details><summary>Observed page outlines</summary>${list(plan.research.pages.map(page=>publicText(`${page.source}: ${page.structure?.title||'Title unavailable'}; ${page.structure?.wordCount??'Unknown'} words in inspected markup. ${(page.structure?.headings||[]).map(row=>`H${row.level}: ${row.text}`).join(' · ')}`)))}</details>
+<h3>Article and supporting content briefs</h3>
+${plan.research.articles.map(row=>`<article class="card"><h4>${escape(row.title)}</h4><p>${escape(row.why)}</p><p>Proposed page: ${escape(row.destination)}</p>${list(row.proofNeeded)}<p>Internal links: ${escape(row.internalLinks.join(' → '))}</p><p>${escape(row.measurement)}</p></article>`).join('')}
+${plan.research.technical.length||plan.research.local.length?`<h3>Saved SEO / GEO priorities</h3>${[...plan.research.technical,...plan.research.local].map(row=>`<article class="card"><h4>${escape(row.priority+' · '+row.change)}</h4><p>${escape(row.why)}</p>${list(row.verification)}<p>Evidence: ${escape(row.evidenceRefs.join(', ')||'Planning recommendation; needs verification')}</p></article>`).join('')}`:''}
+${plan.research.linkedResearch?`<details><summary>Research source references</summary>${list(plan.research.linkedResearch.sources.map(row=>`${row.id} · ${row.field} · ${row.provider} · ${row.observedAt} · ${row.sourceUrl}`))}</details>`:''}
+<p>In Growthfinal, the proposal includes an isolated customer/staff walkthrough for selected request workflows and owner editing. That demonstration does not create a live booking, order, payment or message. Live behavior requires the selected modules’ acceptance checks.</p>
 <h2>${recipe.runtime?'Recommended build configuration':'Recommended visibility work'}</h2>
 <p><strong>${escape(recipe.target)}</strong>${recipe.runtime?` · Growthfinal source ${escape(recipe.sourceRelease)}`:''}</p>
 <p>${escape(recipe.runtimeReason)}</p><p>${escape(recipe.requirements)}</p>

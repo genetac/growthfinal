@@ -67,7 +67,7 @@ jobs:
       - name: Gate 5b — PHP runtime and engine parity (golden vectors)
         run: |
           php -v
-          php -r 'foreach (["pdo_sqlite","sodium","mbstring"] as $e) { if (!extension_loaded($e)) { fwrite(STDERR, "missing PHP extension $e\n"); exit(1); } }'
+          npm run verify:php
           php client-runtime-adapters/overlays/php/local-test/vectors.php engagement/vectors
 
       - name: Gate 6 — typecheck, lint, verified production build

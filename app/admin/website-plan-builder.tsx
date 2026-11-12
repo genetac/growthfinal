@@ -11,8 +11,13 @@ import {connectionDeliveryModes,type ConnectionDeliveryMode} from '@/lib/module-
 import {solutions} from '@/lib/solution-catalog';
 import {GrowthPlanReview} from '../growth-plan-review';
 import {projectZipByteLimit} from '@/lib/project-zip-audit';
+import type {WebsiteResearchContext} from '@/lib/website-growth-research';
+import {WebsiteResearchReview} from '../website-research-review';
+import {ProposalJourneyPreview} from '../proposal-journey-preview';
+import {reviewWebsiteProposal} from '@/lib/proposal-review-handoff';
 
 type Props={
+  initialBusinessId?:string;
   clientScanToken?:string;
   onInspectModule?:(id:string)=>void;
   projectKey?:string;
@@ -24,12 +29,14 @@ type Props={
   busy?:boolean;
   onAddToMap?:(ids:string[])=>void;
   onPlanReady?:(plan:WebsiteImplementationPlan)=>void;
+  onPlanInvalidated?:()=>void;
 };
 
 export function WebsitePlanBuilder({
-  clientScanToken,onInspectModule,projectKey,initialWebsite='',initialName='',initialCategory='',initialLocation='',projectSelection,busy,onAddToMap,onPlanReady,
+  initialBusinessId='',clientScanToken,onInspectModule,projectKey,initialWebsite='',initialName='',initialCategory='',initialLocation='',projectSelection,busy,onAddToMap,onPlanReady,onPlanInvalidated,
 }:Props){
-  const [source,setSource]=useState<'url'|'zip'>('url');
+  const [source,setSource]=useState<'url'|'zip'|'research'>(initialBusinessId&&!clientScanToken?'research':'url');
+  const [researchContext,setResearchContext]=useState<WebsiteResearchContext|null>(null),[researchError,setResearchError]=useState('');
   const [goals,setGoals]=useState<WebsitePlanGoal[]>([]);
   const [direction,setDirection]=useState<WebsitePlanDirection>('visibility');
   const [plans,setPlans]=useState<WebsiteImplementationPlan[]>([]);
@@ -43,6 +50,15 @@ export function WebsitePlanBuilder({
   const [allowPreliminary,setAllowPreliminary]=useState(false);
   const running=useRef<AbortController|null>(null);
   const resultRef=useRef<HTMLElement>(null);
+  useEffect(()=>{
+    if(!initialBusinessId||clientScanToken)return;
+    const controller=new AbortController();
+    void fetch('/api/unified-dossier?'+new URLSearchParams({businessId:initialBusinessId,purpose:'website-proposal'}),{cache:'no-store',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(20000)])})
+      .then(async response=>{const value=await response.json() as WebsiteResearchContext&{error?:string};if(!response.ok||value.businessId!==initialBusinessId)throw Error(value.error||'Saved research could not be linked.');return value;})
+      .then(value=>{if(!controller.signal.aborted)setResearchContext(value);})
+      .catch(cause=>{if(!controller.signal.aborted)setResearchError(cause instanceof Error?cause.message:'Saved research is unavailable.');});
+    return()=>controller.abort();
+  },[initialBusinessId,clientScanToken]);
   useEffect(()=>()=>running.current?.abort(),[]);
   async function prepare(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
@@ -54,9 +70,13 @@ export function WebsitePlanBuilder({
     setError('');
     setAuthRequired(false);
     setPlans([]);
+    onPlanInvalidated?.();
     try{
       let observation:WebsiteObservation;
-      if(data.get('source')==='zip'){
+      if(source==='research'){
+        if(!researchContext||researchContext.businessId!==initialBusinessId)throw Error(researchError||'Wait for the saved research, or choose a URL / ZIP review.');
+        observation=researchContext.observation;
+      }else if(data.get('source')==='zip'){
         const archive=data.get('archive');
         if(!(archive instanceof File)||!archive.size||!archive.name.toLowerCase().endsWith('.zip'))throw Error('Choose a website ZIP file.');
         if(archive.size>projectZipByteLimit)throw Error('Choose a source ZIP of 25 MiB or less.');
@@ -75,10 +95,13 @@ export function WebsitePlanBuilder({
         }else observation=body;
       }
       const input:WebsitePlanInput={
-        businessName:String(data.get('business')||''),
-        category:String(data.get('category')||''),
-        location:String(data.get('location')||''),
+        businessName:source==='research'?researchContext!.name:String(data.get('business')||''),
+        category:source==='research'?researchContext!.category:String(data.get('category')||''),
+        location:source==='research'?researchContext!.city:String(data.get('location')||''),
+        brief:{country:String(data.get('country')||(source==='research'?researchContext?.country:'')||''),services:String(data.get('services')||''),audience:String(data.get('audience')||''),priorities:String(data.get('priorities')||''),constraints:String(data.get('constraints')||''),suppliedBy:data.get('suppliedBy')==='worker'?'worker':data.get('suppliedBy')==='creator'?'creator':'business'},
+        research:source==='research'?researchContext??undefined:undefined,
         mapsWebsiteReportedMissing:data.has('maps-website-reported-missing'),
+        featureEnrichment:data.has('feature-enrichment'),
         existingModuleIds:existingModules,connectionDelivery,
         goals,runtime:data.get('runtime') as WebsitePlanInput['runtime'],projectSelection,
       };
@@ -96,6 +119,10 @@ export function WebsitePlanBuilder({
       if(!controller.signal.aborted)setLoading(false);
     }
   }
+  function chooseDirection(value:WebsitePlanDirection){
+    setDirection(value);
+    reviewWebsiteProposal(plans,value,onPlanReady);
+  }
   function download(){
     if(!plan)return;
     const blob=new Blob([exportWebsiteImplementationPlan(plan)],{type:'text/html;charset=utf-8'});
@@ -103,8 +130,9 @@ export function WebsitePlanBuilder({
     const link=document.createElement('a');
     link.href=url;
     link.download=`Growthfinal-${plan.direction?.id??'website'}-plan-${plan.version}.html`;
+    link.target='_blank';link.rel='noopener';document.body.appendChild(link);
     link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
   const buildOptions=<>
     <label className="wp-field">Build target<select name="runtime" defaultValue="auto">
@@ -126,16 +154,17 @@ export function WebsitePlanBuilder({
       <p>Review existing features and specific gaps across the module catalog. Keep what works, improve visibility, or plan a new Growthfinal website.</p>
     </header>
     <form onSubmit={prepare} onChange={event=>{
-      if(!(event.target instanceof HTMLInputElement&&event.target.name==='proposal-direction'))setPlans([]);
+      if(!(event.target instanceof HTMLInputElement&&event.target.name==='proposal-direction')){setPlans([]);onPlanInvalidated?.();}
       setError('');
     }}>
       <fieldset disabled={loading||busy}>
         <legend>Website source</legend>
         <div className="wp-options">
+          {initialBusinessId&&!clientScanToken&&<label><input type="radio" name="source" value="research" checked={source==='research'} onChange={()=>setSource('research')}/> Saved SEO / GEO research</label>}
           <label><input type="radio" name="source" value="url" checked={source==='url'} onChange={()=>setSource('url')}/> Public website link</label>
           <label><input type="radio" name="source" value="zip" checked={source==='zip'} onChange={()=>setSource('zip')}/> Website ZIP</label>
         </div>
-        {source==='url'?<label key="url" className="wp-field">
+        {source==='research'?<div className="ms-notice"><strong>{researchContext?.name||'Loading the saved business…'}</strong><p>{researchError||researchContext?.observation.scope||'Reading this business’s existing analyzer results. This does not start a new crawl.'}</p>{researchContext&&<small>{researchContext.boundary}</small>}<a href={'/admin?'+new URLSearchParams({view:'analysis',businessId:initialBusinessId})}>Open research and refresh evidence ↗</a></div>:source==='url'?<label key="url" className="wp-field">
           Website address
           <input name="website" inputMode="url" defaultValue={initialWebsite} placeholder="https://yourbusiness.com" maxLength={1000} required/>
           <small>Checks up to four public pages. Use a public address without login details, query parameters or a fragment.</small>
@@ -146,16 +175,18 @@ export function WebsitePlanBuilder({
           <small>Up to 25 MiB. Inspects first-party routes, module declarations and up to 12 static pages in this browser. Source code is never run. A source-only app needs a rendered page scan for visual and page-quality checks.</small>
         </label>}
         <div className="wp-fields">
-          <label className="wp-field">Business name<input name="business" defaultValue={initialName} placeholder="Business name" maxLength={160}/></label>
-          <label className="wp-field">Business type<input name="category" defaultValue={initialCategory} placeholder="Restaurant, clinic, shop…" maxLength={120}/></label>
-          {source==='url'&&<label className="wp-field">City or address<input name="location" defaultValue={initialLocation} placeholder="City or street address" maxLength={160}/></label>}
+          <label className="wp-field">Business name<input name="business" key={source+researchContext?.name} readOnly={source==='research'} defaultValue={source==='research'?researchContext?.name:initialName} placeholder="Business name" maxLength={160}/></label>
+          <label className="wp-field">Business type<input name="category" key={source+researchContext?.category} readOnly={source==='research'} defaultValue={source==='research'?researchContext?.category:initialCategory} placeholder="Restaurant, clinic, shop…" maxLength={120}/></label>
+          <label className="wp-field">City or service area<input name="location" key={source+researchContext?.city} readOnly={source==='research'} defaultValue={source==='research'?researchContext?.city:initialLocation} placeholder="City or area for local research" maxLength={160}/></label>
+          <label className="wp-field">Country<input name="country" defaultValue={researchContext?.country||''} placeholder="Lithuania, United Kingdom…" maxLength={100}/></label>
         </div>
-        {source==='url'?<>
+        <details className="wr-business-input"><summary>Tell us what the business needs</summary><div className="wp-fields"><label className="wp-field">Details provided by<select name="suppliedBy"><option value="business">Business / client</option><option value="creator">Growthfinal creator</option><option value="worker">Authorized worker</option></select><small>Planning attribution only; it does not change account permissions.</small></label><label className="wp-field">Services or products<textarea name="services" maxLength={1200} placeholder="Separate services with commas; include only what this business offers."/></label><label className="wp-field">Main customers<input name="audience" maxLength={500} placeholder="Who should this website help?"/></label><label className="wp-field">Problems and priorities<textarea name="priorities" maxLength={1200} placeholder="Missed enquiries, manual bookings, outdated content…"/></label><label className="wp-field">Constraints / existing systems<textarea name="constraints" maxLength={1200} placeholder="What must stay? Who handles requests? Budget or hosting constraints?"/></label></div></details>
+        {source!=='zip'?<>
           <fieldset className="wp-directions">
             <legend>Proposal to review first</legend>
             <div className="wp-direction-grid">
               {websitePlanDirections.map(option=><label className="wp-direction" key={option.id}>
-                <input type="radio" name="proposal-direction" value={option.id} checked={direction===option.id} onChange={()=>setDirection(option.id)}/>
+                <input type="radio" name="proposal-direction" value={option.id} checked={direction===option.id} onChange={()=>chooseDirection(option.id)}/>
                 <span><strong>{option.title}</strong><small>{option.description}</small></span>
               </label>)}
             </div>
@@ -164,7 +195,7 @@ export function WebsitePlanBuilder({
             <label><input type="checkbox" name="maps-website-reported-missing"/> Website link reported missing on Google Maps</label>
             <label><input type="checkbox" checked={allowPreliminary} onChange={event=>setAllowPreliminary(event.target.checked)}/> If collection fails, prepare a preliminary plan using my details and goals</label>
           </div>
-          <details className="wp-build-options"><summary>Set rebuild goals or hosting preferences</summary>{buildOptions}</details>
+          <details className="wp-build-options" open><summary>Business goals and implementation preferences</summary><label className="wp-enrichment"><input type="checkbox" name="feature-enrichment"/> Add the selected features to the existing website as part of the visibility proposal</label><p>Keep the current site and plan only the approved booking, enquiry, ordering or other additions. Existing systems and integration points still need review.</p>{buildOptions}</details>
         </>:buildOptions}
         <details className="wp-build-options"><summary>Existing tools and connection support</summary><p>Tell us which capabilities you already use. These are your reports, not verified scan findings; compatible tools should be retained.</p><input aria-label="Find existing capabilities" value={existingSearch} onChange={event=>setExistingSearch(event.target.value)} placeholder="CRM, email, bookings…"/><div className="wp-existing-list">{solutions.filter(row=>!existingSearch||row.title.toLowerCase().includes(existingSearch.toLowerCase())).map(row=><label key={row.id}><input type="checkbox" checked={existingModules.includes(row.id)} onChange={event=>setExistingModules(current=>event.target.checked?[...current,row.id]:current.filter(id=>id!==row.id))}/>{row.title}</label>)}</div><label className="wp-field">Connection support<select value={connectionDelivery} onChange={event=>setConnectionDelivery(event.target.value as ConnectionDeliveryMode)}>{connectionDeliveryModes.map(mode=><option key={mode.id} value={mode.id}>{mode.title}</option>)}</select></label><p>{connectionDeliveryModes.find(mode=>mode.id===connectionDelivery)?.description} Scope and price require agreement; included work is not charged again.</p></details>
         <button className="cui-primary" type="submit">{loading?'Reviewing the website…':source==='url'?'Scan website and prepare both proposals':'Generate implementation plan'}</button>
@@ -181,9 +212,10 @@ export function WebsitePlanBuilder({
           {onAddToMap&&<button className="cui-secondary" type="button" disabled={busy} onClick={()=>onAddToMap(plan.recipe.solutions)}>Review findings on module map</button>}
         </div>
       </div>
+      {plan.implementationMode==='enrich-existing'&&<p className="ms-notice">Keep the existing website and add the selected capabilities through reviewed integration points. A complete website rebuild is not part of this option.</p>}
       {plan.direction&&<div className="wp-options" role="group" aria-label="Switch proposal">
         {websitePlanDirections.map(option=><button className="cui-secondary wp-proposal-tab" key={option.id} type="button"
-          aria-pressed={direction===option.id} onClick={()=>{setDirection(option.id);const next=plans.find(plan=>plan.direction?.id===option.id);if(next)onPlanReady?.(next);}}>
+          aria-pressed={direction===option.id} onClick={()=>chooseDirection(option.id)}>
           {option.id==='visibility'?'Visibility proposal':'Rebuild proposal'}
         </button>)}
       </div>}
@@ -196,6 +228,8 @@ export function WebsitePlanBuilder({
         <p>{plan.maps.finding}</p>
         {plan.maps.searchUrl&&<a href={plan.maps.searchUrl} target="_blank" rel="noopener noreferrer">Find the listing on Google Maps</a>}
       </div>}
+      <WebsiteResearchReview research={plan.research} onInspect={onInspectModule}/>
+      <ProposalJourneyPreview key={plan.version} plan={plan} onInspect={onInspectModule}/>
       <GrowthPlanReview growth={plan.growth} onInspect={onInspectModule} onChoose={onAddToMap?ids=>onAddToMap([...new Set([...plan.recipe.solutions,...ids])]):undefined}/>
       <p><strong>{plan.recipe.target}</strong>{plan.recipe.runtime&&<> · Growthfinal source {plan.recipe.sourceRelease}</>}</p>
       <p>{plan.recipe.runtimeReason}</p>
