@@ -16,6 +16,7 @@ import "./admin/project-workspace.css";
 import "./admin/module-lab.css";
 import "./ui/architecture-map.css";
 import "./welcome/plan-catalogue.css";
+import "./connected-workspace.css";
 import { WorkspaceNavigation } from './workspace-navigation';
 
 const geistSans = Geist({

@@ -33,7 +33,7 @@ export function ModuleExplorer({offers,chosen,selectedKey,onSelect,onToggle,disa
 
  </div><footer><span>{model.label}</span><small>{model.route}</small></footer></article></section>;
 }
-function ModuleVisual({id,choices,onChoices,disabled}:{id:string;choices:ModuleChoices;onChoices:(v:ModuleChoices)=>void;disabled:boolean}){
+export function ModuleVisual({id,choices,onChoices,disabled}:{id:string;choices:ModuleChoices;onChoices:(v:ModuleChoices)=>void;disabled:boolean}){
  const model=presentationFor(id),scope=moduleDeliveryScope(id),[variant,setVariant]=useState(''),[language,setLanguage]=useState<'lt'|'en'>('lt');
  if(['booking','menu','pickup','editor'].includes(model.preview))return <ClientJourney preview={model.preview as 'booking'|'menu'|'pickup'|'editor'}/>;
  if(model.preview==='site')return <div className="me-preview"><div className="me-preview-bar"><span>Broader kit · website design</span><small>Read-only sample</small></div><iframe title="Broader kit website preview" src="/client-demo/v1/frame.html#screen=site" sandbox="allow-scripts" loading="lazy"/><small>Existing website components with neutral sample content. Controls are inactive in this design preview.</small></div>;

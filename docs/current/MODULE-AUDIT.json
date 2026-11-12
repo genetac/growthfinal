@@ -31869,5 +31869,3381 @@
         "limitations": "Entry points locate relevant foundations. They are not exhaustive source coverage or live/module/provider certification."
       }
     }
-  ]
+  ],
+  "connectionReview": {
+    "reviewedAt": "2026-11-09",
+    "method": "Catalog and declared connection source audit. Literal integration() reads are indexed from all pack stores; matching view names are checked for presence in PHP source. This does not prove arbitrary event delivery, provider operation or client acceptance.",
+    "summary": {
+      "capabilities": 61,
+      "backendPacks": 60,
+      "relationships": 141,
+      "nativeReadBindings": 11,
+      "liveVerified": 0
+    },
+    "missing": [],
+    "modules": [
+      {
+        "id": "public-research",
+        "title": "Business discovery & competitor research",
+        "delivery": "engine",
+        "modules": [
+          "trade-watch"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "trade-watch",
+            "partial": true,
+            "note": "Observations from public authoritative trade sources with freshness, reviewer applicability decisions and acceptance. No sanctions screening or automatic source fetching."
+          }
+        ],
+        "node": [
+          {
+            "id": "trade-watch",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's trade-watch workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "trade-watch",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "public-research--keyword-research",
+            "to": "keyword-research",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "public-research--local-seo",
+            "to": "local-seo",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "public-research--analytics",
+            "to": "analytics",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "local-seo",
+        "title": "Local SEO & business profiles",
+        "delivery": "client-kit",
+        "modules": [
+          "seo",
+          "business",
+          "local-seo"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "local-seo",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "seo",
+            "status": "source-present",
+            "note": "Metadata, JSON-LD, robots and sitemap generation."
+          },
+          {
+            "id": "business",
+            "status": "source-present",
+            "note": "Site identity, opening hours, currency, tax and external ordering links."
+          },
+          {
+            "id": "local-seo",
+            "status": "limited",
+            "note": "Generated Node source provides owner-approved business profile changes per platform and field, manual application, evidence-backed verification, failed and stale states and a 90-day recheck list. Provider APIs for profile edits are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "seo",
+            "status": "limited",
+            "note": "SEO output is generated into the static build; API content and indexed HTML must be verified together."
+          },
+          {
+            "id": "business",
+            "status": "source-present",
+            "note": "Site identity, opening hours, currency, tax and external ordering links."
+          },
+          {
+            "id": "local-seo",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "local-seo--keyword-research",
+            "to": "keyword-research",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "local-seo--citations",
+            "to": "citations",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "local-seo--website",
+            "to": "website",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "keyword-research",
+        "title": "Keyword & search-intent research",
+        "delivery": "client-kit",
+        "modules": [
+          "keyword-research"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "keyword-research",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "keyword-research",
+            "status": "limited",
+            "note": "Generated Node source provides tracked phrases by locale, intent, cluster, priority and target page, append-only observations that always carry method (measured, estimated, manual), source, region and date, a report that shows unknown instead of zero and keeps measured values separate from estimates, cluster summaries and observation history. Paid keyword tools and Search Console imports are manual or separate adapters. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "keyword-research",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/keyword-research-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "keyword-research--public-research",
+            "to": "public-research",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "keyword-research--content-program",
+            "to": "content-program",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "keyword-research--analytics",
+            "to": "analytics",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "content-program",
+        "title": "Content & article program",
+        "delivery": "client-kit",
+        "modules": [
+          "content",
+          "seo",
+          "content-program"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "content-program",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "content",
+            "status": "source-present",
+            "note": "Versioned draft/published documents, history, redirects and revision conflicts."
+          },
+          {
+            "id": "seo",
+            "status": "source-present",
+            "note": "Metadata, JSON-LD, robots and sitemap generation."
+          },
+          {
+            "id": "content-program",
+            "status": "limited",
+            "note": "Generated Node source provides a content pipeline from idea to published with draft links, recorded supporting facts, mandatory claim checks, owner approval and recorded publication links. Website or social publishing adapters and AI drafting are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "content",
+            "status": "limited",
+            "note": "Same draft/publish API; indexable static pages need a successful rebuild, not only a saved document."
+          },
+          {
+            "id": "seo",
+            "status": "limited",
+            "note": "SEO output is generated into the static build; API content and indexed HTML must be verified together."
+          },
+          {
+            "id": "content-program",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "content-program--keyword-research",
+            "to": "keyword-research",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "content-program--website",
+            "to": "website",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "reputation",
+        "title": "Reviews & reputation workflow",
+        "delivery": "client-kit",
+        "modules": [
+          "reputation"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "reputation",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "reputation",
+            "status": "limited",
+            "note": "Generated Node source provides a public feedback form, a staff queue for private feedback and logged public reviews, required written responses, contact-permission checks, notes, export and erasure. Review-platform ingestion, posting and review-request messaging are optional and not included. No review gating and no fabricated reviews. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "reputation",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "reputation--transactional-email",
+            "to": "transactional-email",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "reputation--sms-marketing",
+            "to": "sms-marketing",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "reputation--human-handoff",
+            "to": "human-handoff",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "advertising",
+        "title": "Advertising & campaign operations",
+        "delivery": "client-kit",
+        "modules": [
+          "ad-campaigns"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "ad-campaigns",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "ad-campaigns",
+            "status": "limited",
+            "note": "Generated Node source provides campaign drafts, owner approval of each monthly budget, a live state that requires the ad platform's campaign ID, pause and end, re-approval after edits, append-only daily spend lines from platform reports (recorded once), over-budget flags, and cost per result only when every day's conversions were measured. Creating or changing campaigns on ad platforms through their APIs is not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "ad-campaigns",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/ad-campaigns-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "analytics"
+        ],
+        "connections": [
+          {
+            "id": "advertising--analytics",
+            "to": "analytics",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "advertising--website",
+            "to": "website",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "citations",
+        "title": "Directories & authority building",
+        "delivery": "client-kit",
+        "modules": [
+          "citations"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "citations",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "citations",
+            "status": "limited",
+            "note": "Generated Node source provides an owner-confirmed business identity and a listing tracker from proposed to verified, refusing verification when name, address or phone do not match or evidence is missing. Automated directory submission adapters are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "citations",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "local-seo"
+        ],
+        "connections": [
+          {
+            "id": "citations--local-seo",
+            "to": "local-seo",
+            "relation": "required",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "website",
+        "title": "Website design & rebuild",
+        "delivery": "client-kit",
+        "modules": [
+          "content",
+          "media",
+          "seo",
+          "admin"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "content",
+            "status": "source-present",
+            "note": "Versioned draft/published documents, history, redirects and revision conflicts."
+          },
+          {
+            "id": "media",
+            "status": "source-present",
+            "note": "Image uploads and protected file serving; persistent storage is required."
+          },
+          {
+            "id": "seo",
+            "status": "source-present",
+            "note": "Metadata, JSON-LD, robots and sitemap generation."
+          },
+          {
+            "id": "admin",
+            "status": "source-present",
+            "note": "Owner/editor/kitchen roles, scoped permissions and revocable sessions."
+          }
+        ],
+        "php": [
+          {
+            "id": "content",
+            "status": "limited",
+            "note": "Same draft/publish API; indexable static pages need a successful rebuild, not only a saved document."
+          },
+          {
+            "id": "media",
+            "status": "source-present",
+            "note": "Image uploads and protected file serving; persistent storage is required."
+          },
+          {
+            "id": "seo",
+            "status": "limited",
+            "note": "SEO output is generated into the static build; API content and indexed HTML must be verified together."
+          },
+          {
+            "id": "admin",
+            "status": "source-present",
+            "note": "Owner/editor/kitchen roles, scoped permissions and revocable sessions."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "website--content-program",
+            "to": "content-program",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "website--multilingual",
+            "to": "multilingual",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "visual-editor",
+        "title": "Visual editor & owner admin",
+        "delivery": "client-kit",
+        "modules": [
+          "visual-editor",
+          "admin"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "visual-editor",
+            "status": "source-present",
+            "note": "v1.12.0-rc.15 Puck layouts, rich text, element selection, remembered block toolbar alignment, drag/resize and responsive style overrides. Review the target runtime preview and publish flow before launch."
+          },
+          {
+            "id": "admin",
+            "status": "source-present",
+            "note": "Owner/editor/kitchen roles, scoped permissions and revocable sessions."
+          }
+        ],
+        "php": [
+          {
+            "id": "visual-editor",
+            "status": "source-present",
+            "note": "v1.12.0-rc.15 Puck layouts, rich text, element selection, remembered block toolbar alignment, drag/resize and responsive style overrides. Review the target runtime preview and publish flow before launch."
+          },
+          {
+            "id": "admin",
+            "status": "source-present",
+            "note": "Owner/editor/kitchen roles, scoped permissions and revocable sessions."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "visual-editor--website",
+            "to": "website",
+            "relation": "required",
+            "implementation": "foundation"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "multilingual",
+        "title": "Multilingual website",
+        "delivery": "client-kit",
+        "modules": [
+          "translations"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "translations",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "translations",
+            "status": "limited",
+            "note": "Generated Node source provides enabled locales with a default, draft and reviewed texts per key, stale detection when the default text changes after a translation, published bundles with explicit fallback flags, localized page paths, hreflang alternates (only for fully reviewed pages, with x-default) and an XML sitemap with alternates. Rendering the bundle in the client's pages and machine translation are not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "translations",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/translations-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "website"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "multilingual--website",
+            "to": "website",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "multilingual--content-program",
+            "to": "content-program",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "accessibility",
+        "title": "Accessibility & usability improvements",
+        "delivery": "client-kit",
+        "modules": [
+          "accessibility-review"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "accessibility-review",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "accessibility-review",
+            "status": "limited",
+            "note": "Generated Node source provides journey-based accessibility checks against named WCAG 2.2 criteria and methods, findings with impact, fixes that close only with retest evidence, owner-accepted risks (never for blockers) and a journey summary that states it is not a conformance certificate. Automated scanners and assistive-technology testing itself are performed by people or tools outside the app. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "accessibility-review",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "accessibility--website",
+            "to": "website",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "online-intake",
+        "title": "Online forms, joining & intake",
+        "delivery": "client-kit",
+        "modules": [
+          "intake"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "intake",
+            "status": "limited",
+            "note": "Generated Node source provides configurable forms and a staff request inbox. Actual build, host, retention and abuse controls require client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "intake",
+            "status": "limited",
+            "note": "A PHP twin on the PHP module kernel serves the same routes and pages; request-by-request parity with the Node routes is checked in tests/pairs/intake-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "online-intake--transactional-email",
+            "to": "transactional-email",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "online-intake--customer-portal",
+            "to": "customer-portal",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "online-intake--consent",
+            "to": "consent",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "customer-portal",
+        "title": "Customer accounts & portal",
+        "delivery": "client-kit",
+        "modules": [
+          "accounts"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "accounts",
+            "status": "source-present",
+            "note": "Password accounts, customer sessions and own-order history."
+          }
+        ],
+        "php": [
+          {
+            "id": "accounts",
+            "status": "source-present",
+            "note": "Password accounts, customer sessions and own-order history."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "customer-portal--online-intake",
+            "to": "online-intake",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "customer-portal--transactional-email",
+            "to": "transactional-email",
+            "relation": "required",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "crm",
+        "title": "Unified CRM & sales pipeline",
+        "delivery": "integration-project",
+        "modules": [
+          "crm"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "crm",
+            "status": "limited",
+            "note": "Generated Node source includes a standalone customer directory and basic sales pipeline; host acceptance remains open. Marketing email is off until the owner switches it on and a real provider test passes. Win-back push additionally needs push and the existing loyalty pilot."
+          }
+        ],
+        "php": [
+          {
+            "id": "crm",
+            "status": "limited",
+            "note": "A standalone customer directory is included; the sales pipeline still needs a PHP adapter and runtime verification. Marketing email is off until the owner switches it on and a real provider test passes."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "crm--online-intake",
+            "to": "online-intake",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "crm--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "crm--email-marketing",
+            "to": "email-marketing",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "quotes",
+        "title": "Quotes, proposals & approval",
+        "delivery": "client-kit",
+        "modules": [
+          "quotes"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "quotes",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "quotes",
+            "status": "limited",
+            "note": "Generated Node source provides business settings, quote drafts, numbered versions frozen on send, a private customer link to accept or decline the exact current version, expiry, staff-recorded offline responses, revision, withdrawal, export and erasure with accepted-quote retention. CRM, catalog, e-signature, payment and invoice conversion are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "quotes",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/quotes-php. Frozen version JSON and its SHA-256 are byte-identical across runtimes. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "quotes--crm",
+            "to": "crm",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "quotes--esign",
+            "to": "esign",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "esign",
+        "title": "Document & signature workflow",
+        "delivery": "client-kit",
+        "modules": [
+          "contract-lifecycle",
+          "esign"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "contract-lifecycle",
+            "partial": true,
+            "note": "Contract records with signatures recorded as evidence, independent review, renewal by a new record and notice-window reminders. It does not collect signatures."
+          },
+          {
+            "pack": "esign",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "contract-lifecycle",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's contract-lifecycle workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "esign",
+            "status": "limited",
+            "note": "Generated Node source provides document drafts, text frozen with a SHA-256 hash on send (database-enforced), one private link per signer returned once, signing by typed name plus explicit consent against the hash the signer saw, decline, cancel, expiry, completion when all have signed and a hash-chained evidence log that re-verifies itself. These are simple electronic signatures only; advanced or qualified signatures need a certified provider adapter and legal review. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "contract-lifecycle",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "esign",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/esign-php. Its hash-chained evidence verifies identically in Node and PHP, so a database can move between runtimes. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "online-intake"
+        ],
+        "connections": [
+          {
+            "id": "esign--quotes",
+            "to": "quotes",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "esign--online-intake",
+            "to": "online-intake",
+            "relation": "recommended",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "payments",
+        "title": "Checkout & payment integration",
+        "delivery": "client-kit",
+        "modules": [
+          "payment-requests"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "payment-requests",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "payment-requests",
+            "status": "limited",
+            "note": "Generated Node source provides payment requests in exact minor units, manual payment records with evidence, an optional Stripe Checkout adapter with idempotent and replayable session creation, an explicit uncertain state with reconciliation, a signed-webhook endpoint with timing-safe verification and replay tolerance, duplicate and out-of-order event handling, amount/currency mismatch detection, monotonic refunds and a settlement view. No card data is stored. Stripe account setup, live keys, a real test-mode payment and disputes remain client/provider acceptance work; PHP is not included."
+          }
+        ],
+        "php": [
+          {
+            "id": "payment-requests",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/payment-requests-php. Stripe calls go through the PHP cURL transport with the same idempotency keys and byte-identical request bodies; /api/payment-requests/webhook verifies the Stripe signature on the raw body. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "payments--ecommerce",
+            "to": "ecommerce",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "payments--memberships",
+            "to": "memberships",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "payments--invoicing",
+            "to": "invoicing",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "payments--payment-security",
+            "to": "payment-security",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "invoicing",
+        "title": "Invoicing & payment reminders",
+        "delivery": "client-kit",
+        "modules": [
+          "invoicing"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "invoicing",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "invoicing",
+            "status": "limited",
+            "note": "Generated Node source provides seller settings, invoice drafts, gap-free numbering at issue, immutable issued snapshots enforced by the database, manual payments, credit notes, void, overdue lists, a printable document and an accountant journal. Gateway payments, quote conversion, e-invoicing formats and accounting sync are optional and not included. Tax configuration needs accountant review; actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "invoicing",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/invoicing-php. Issued snapshots are byte-identical and it publishes the same growth_invoicing_journal_v1 view that accounting imports. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "accounting"
+        ],
+        "connections": [
+          {
+            "id": "invoicing--accounting",
+            "to": "accounting",
+            "relation": "recommended",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "transactional-email",
+        "title": "Transactional email",
+        "delivery": "client-kit",
+        "modules": [
+          "email"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "email",
+            "status": "source-present",
+            "note": "Configurable SMTP and editable event templates."
+          }
+        ],
+        "php": [
+          {
+            "id": "email",
+            "status": "source-present",
+            "note": "Configurable SMTP and editable event templates."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "transactional-email--hosting",
+            "to": "hosting",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "email-marketing",
+        "title": "Email campaigns & automation",
+        "delivery": "integration-project",
+        "modules": [],
+        "sourceSlices": [],
+        "node": [],
+        "php": [],
+        "required": [
+          "consent"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "email-marketing--consent",
+            "to": "consent",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "email-marketing--crm",
+            "to": "crm",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "email-marketing--customer-retention",
+            "to": "customer-retention",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "sms-marketing",
+        "title": "SMS campaigns & reminders",
+        "delivery": "client-kit",
+        "modules": [
+          "messaging"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "messaging",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "messaging",
+            "status": "limited",
+            "note": "Generated Node source provides SMS (Twilio) and WhatsApp (Meta Cloud API) channels with per-purpose permission evidence, STOP/START handling, send-time eligibility re-checks, the WhatsApp 24-hour window and approved templates, SMS segment counting, monthly spend caps reserved per message, bounded retries, an uncertain state resolved by staff, signed status and inbound webhooks, and an activation gate that requires a live provider test with the current settings. Provider accounts, sender registration, template approval, a real test message and regional rules remain client/provider acceptance work; PHP is not included."
+          }
+        ],
+        "php": [
+          {
+            "id": "messaging",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/messaging-php. Twilio and Meta calls go through the PHP cURL transport with byte-identical requests; /api/messaging/webhook verifies Twilio and Meta signatures on the raw body and answers the Meta handshake. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "consent"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "sms-marketing--consent",
+            "to": "consent",
+            "relation": "required",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "whatsapp",
+        "title": "WhatsApp customer messaging",
+        "delivery": "client-kit",
+        "modules": [
+          "messaging"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "messaging",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "messaging",
+            "status": "limited",
+            "note": "Generated Node source provides SMS (Twilio) and WhatsApp (Meta Cloud API) channels with per-purpose permission evidence, STOP/START handling, send-time eligibility re-checks, the WhatsApp 24-hour window and approved templates, SMS segment counting, monthly spend caps reserved per message, bounded retries, an uncertain state resolved by staff, signed status and inbound webhooks, and an activation gate that requires a live provider test with the current settings. Provider accounts, sender registration, template approval, a real test message and regional rules remain client/provider acceptance work; PHP is not included."
+          }
+        ],
+        "php": [
+          {
+            "id": "messaging",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/messaging-php. Twilio and Meta calls go through the PHP cURL transport with byte-identical requests; /api/messaging/webhook verifies Twilio and Meta signatures on the raw body and answers the Meta handshake. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "consent",
+          "human-handoff"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "whatsapp--human-handoff",
+            "to": "human-handoff",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "whatsapp--consent",
+            "to": "consent",
+            "relation": "required",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "web-chat",
+        "title": "AI text & website chat assistant",
+        "delivery": "integration-project",
+        "modules": [
+          "web-chat"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "web-chat",
+            "partial": true,
+            "note": "Answers only from owner-approved answers and hands everything else to staff; no AI text generation."
+          }
+        ],
+        "node": [
+          {
+            "id": "web-chat",
+            "status": "limited",
+            "note": "Generated Node source provides a public chat that matches questions to owner-approved answers (with the source entry shown and a disclosure), refuses to answer without a clear match, escalates to a human follow-up queue, logs unanswered questions as gaps, prunes question text after a retention period and is rate-limited. Generative AI answers through the Claude API are not included: they need @anthropic-ai/sdk added to the client kit's locked dependencies plus a spending budget, and remain a separate adapter. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "web-chat",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/web-chat-php. Without the PHP intl extension, NFKC folding of chat text is skipped; matching otherwise uses the same tokens. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "human-handoff"
+        ],
+        "recommended": [
+          "ai-budgets"
+        ],
+        "connections": [
+          {
+            "id": "web-chat--human-handoff",
+            "to": "human-handoff",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "web-chat--ai-budgets",
+            "to": "ai-budgets",
+            "relation": "recommended",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "voice-receptionist",
+        "title": "AI voice receptionist",
+        "delivery": "integration-project",
+        "modules": [
+          "call-handling"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "call-handling",
+            "partial": true,
+            "note": "Scripted phone menu (IVR), callbacks and transfer to staff; no AI voice, speech understanding or booking."
+          }
+        ],
+        "node": [
+          {
+            "id": "call-handling",
+            "status": "limited",
+            "note": "Generated Node source provides a Twilio Voice webhook with signature verification on the exact public URL, a scripted keypad menu (opening hours, forwarding to staff during opening hours with a daily cap, voicemail), an explicit recording disclosure before any recording, missed-forward fallback to voicemail, a call log, a callback queue created once per call, and erasure that reminds to delete Twilio-hosted recordings. Conversational AI voice, call transcription and booking from calls are not included. Twilio number, costs, language voices and real test calls remain provider acceptance work."
+          }
+        ],
+        "php": [
+          {
+            "id": "call-handling",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/call-handling-php. C:/Program Files/Git/api/call-handling/webhook verifies the Twilio signature over the exact public URL and answers with the same TwiML. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "human-handoff"
+        ],
+        "recommended": [
+          "ai-budgets"
+        ],
+        "connections": [
+          {
+            "id": "voice-receptionist--human-handoff",
+            "to": "human-handoff",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "voice-receptionist--appointments",
+            "to": "appointments",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "voice-receptionist--crm",
+            "to": "crm",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "voice-receptionist--ai-budgets",
+            "to": "ai-budgets",
+            "relation": "recommended",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "back-office-ai",
+        "title": "Back-office AI assistant",
+        "delivery": "integration-project",
+        "modules": [
+          "draft-review"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "draft-review",
+            "partial": true,
+            "note": "Human review and approval of drafts only; no AI generation is included."
+          }
+        ],
+        "node": [
+          {
+            "id": "draft-review",
+            "status": "limited",
+            "note": "Generated Node source provides a review workflow for staff-written or AI-assisted drafts (summaries, replies, campaign concepts, posts) with recorded sources, mandatory claim checks, audience-permission checks for campaigns, the spend a draft would commit, owner approval and a recorded hand-off. Generating drafts with the Claude API is not included: it needs @anthropic-ai/sdk in the client kit's locked dependencies and an ai-budgets scope. Nothing is sent or published. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "draft-review",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "ai-budgets"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "back-office-ai--ai-budgets",
+            "to": "ai-budgets",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "back-office-ai--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "campaign-ai",
+        "title": "AI campaign builder",
+        "delivery": "integration-project",
+        "modules": [
+          "draft-review"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "draft-review",
+            "partial": true,
+            "note": "Human review and approval of campaign drafts only; no AI generation is included."
+          }
+        ],
+        "node": [
+          {
+            "id": "draft-review",
+            "status": "limited",
+            "note": "Generated Node source provides a review workflow for staff-written or AI-assisted drafts (summaries, replies, campaign concepts, posts) with recorded sources, mandatory claim checks, audience-permission checks for campaigns, the spend a draft would commit, owner approval and a recorded hand-off. Generating drafts with the Claude API is not included: it needs @anthropic-ai/sdk in the client kit's locked dependencies and an ai-budgets scope. Nothing is sent or published. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "draft-review",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "ai-budgets",
+          "consent"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "campaign-ai--advertising",
+            "to": "advertising",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "campaign-ai--ai-budgets",
+            "to": "ai-budgets",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "campaign-ai--consent",
+            "to": "consent",
+            "relation": "required",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "human-handoff",
+        "title": "Support inbox & human handoff",
+        "delivery": "client-kit",
+        "modules": [
+          "human-handoff"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "human-handoff",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "human-handoff",
+            "status": "limited",
+            "note": "Generated Node source provides a support queue with public contact form, assignment, escalation, waiting and resolution states, notes, due dates, overdue and unassigned flags, access export and erasure. Email, chat, WhatsApp, SMS and CRM connectors are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "human-handoff",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/human-handoff-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "human-handoff--transactional-email",
+            "to": "transactional-email",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "human-handoff--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "human-handoff--whatsapp",
+            "to": "whatsapp",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "human-handoff--web-chat",
+            "to": "web-chat",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "ai-budgets",
+        "title": "AI, messaging & usage controls",
+        "delivery": "client-kit",
+        "modules": [
+          "ai-budgets"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "ai-budgets",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "ai-budgets",
+            "status": "limited",
+            "note": "Generated Node source provides per-feature monthly budgets in exact minor units, atomic reservations before a costly action so parallel requests cannot exceed the limit, commit of actual cost (overruns stay visible), release and expiry of unused holds, pause, alert thresholds and owner overrides with a permanent reason. Provider invoices are reconciled outside the app. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "ai-budgets",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/ai-budgets-php. Reservation, commit, release and override are store methods other PHP packs call directly. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "ai-budgets--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "product-catalog",
+        "title": "Product & service catalog",
+        "delivery": "integration-project",
+        "modules": [],
+        "sourceSlices": [],
+        "node": [],
+        "php": [],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "product-catalog--inventory",
+            "to": "inventory",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "product-catalog--ecommerce",
+            "to": "ecommerce",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "product-catalog--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "ecommerce",
+        "title": "Online store & ecommerce",
+        "delivery": "integration-project",
+        "modules": [
+          "logistics",
+          "online-store",
+          "order-operations"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "logistics",
+            "partial": true,
+            "note": "Shipment tracking for orders with exceptions and on-time-in-full measurement. No carrier booking or tracking integration."
+          },
+          {
+            "pack": "online-store",
+            "partial": true,
+            "note": "Own product list, cart and orders; no gateway checkout, inventory locations or shared stock with the inventory pack."
+          },
+          {
+            "pack": "order-operations",
+            "partial": true,
+            "note": "Fulfilment workflow for online-store orders (partial fulfilment, independent completion, returns). The order, payment and stock stay in their own modules."
+          }
+        ],
+        "node": [
+          {
+            "id": "logistics",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's logistics workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "online-store",
+            "status": "limited",
+            "note": "Generated Node source provides store settings, products with server-side prices and optional stock counts that cannot be oversold, a public storefront, idempotent orders with a private customer link and customer cancellation before confirmation, pickup or delivery with a fee, manual payment modes, staff fulfilment states, payment evidence before completion, restocking on cancellation, export and erasure. Gateway checkout (payment-requests pack), inventory locations, shipping carriers and returns workflows are optional and not included. Actual build and host acceptance remain open."
+          },
+          {
+            "id": "order-operations",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's order-operations workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "logistics",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "online-store",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/online-store-php. Order snapshots are byte-identical; prices always come from the server. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "order-operations",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "product-catalog",
+          "payments"
+        ],
+        "connections": [
+          {
+            "id": "ecommerce--product-catalog",
+            "to": "product-catalog",
+            "relation": "included",
+            "implementation": "review-required"
+          },
+          {
+            "id": "ecommerce--payments",
+            "to": "payments",
+            "relation": "included",
+            "implementation": "native-source"
+          },
+          {
+            "id": "ecommerce--inventory",
+            "to": "inventory",
+            "relation": "conditional",
+            "implementation": "native-source"
+          },
+          {
+            "id": "ecommerce--accounting",
+            "to": "accounting",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [
+          {
+            "consumer": "logistics",
+            "provider": "online-store",
+            "view": "growth_store_orders_v1",
+            "node": "client-runtime-adapters/modules/logistics/store.ts",
+            "php": "client-runtime-adapters/modules/logistics/php/Pack.php",
+            "phpSourcePresent": true
+          },
+          {
+            "consumer": "order-operations",
+            "provider": "online-store",
+            "view": "growth_store_orders_v1",
+            "node": "client-runtime-adapters/modules/order-operations/store.ts",
+            "php": "client-runtime-adapters/modules/order-operations/php/Pack.php",
+            "phpSourcePresent": true
+          }
+        ],
+        "liveVerified": false
+      },
+      {
+        "id": "point-of-sale",
+        "title": "Point of sale",
+        "delivery": "client-kit",
+        "modules": [
+          "local-till"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "local-till",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "local-till",
+            "status": "limited",
+            "note": "Generated Node source provides a non-fiscal till: one open session per register with an opening float, idempotent sales with computed change, gap-free append-only receipts, owner voids of the latest receipt, refunds limited to what was sold, cash-up with a recorded and explained variance, and a session report. It is not a certified fiscal register and does not drive printers, scanners, card terminals or fiscal devices; where the law requires a fiscal register, that device stays the legal record. Actual build, host and jurisdiction review remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "local-till",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/local-till-php. It is not a certified fiscal device on either runtime. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "product-catalog"
+        ],
+        "connections": [
+          {
+            "id": "point-of-sale--product-catalog",
+            "to": "product-catalog",
+            "relation": "recommended",
+            "implementation": "review-required"
+          },
+          {
+            "id": "point-of-sale--inventory",
+            "to": "inventory",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "point-of-sale--accounting",
+            "to": "accounting",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "inventory",
+        "title": "Inventory & purchasing",
+        "delivery": "client-kit",
+        "modules": [
+          "demand-planning",
+          "inventory",
+          "supplier-management"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "demand-planning",
+            "partial": true,
+            "note": "Simple, backtested demand baselines with independent choice and approval. It does not reorder stock."
+          },
+          {
+            "pack": "inventory",
+            "partial": false,
+            "note": ""
+          },
+          {
+            "pack": "supplier-management",
+            "partial": true,
+            "note": "Supplier offers, approval, purchase and receipts. Stock levels and movements stay in the inventory module."
+          }
+        ],
+        "node": [
+          {
+            "id": "demand-planning",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's demand-planning workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "inventory",
+            "status": "limited",
+            "note": "Generated Node source provides items, locations, an append-only movement ledger, checked balances, counts, transfers, expiring reservations and reconciliation. POS, catalog and online checkout links are optional and not included. Actual build, host and client acceptance remain open."
+          },
+          {
+            "id": "supplier-management",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's supplier-management workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "demand-planning",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "inventory",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/inventory-php. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "supplier-management",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "product-catalog"
+        ],
+        "connections": [
+          {
+            "id": "inventory--product-catalog",
+            "to": "product-catalog",
+            "relation": "recommended",
+            "implementation": "review-required"
+          },
+          {
+            "id": "inventory--accounting",
+            "to": "accounting",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [
+          {
+            "consumer": "demand-planning",
+            "provider": "inventory",
+            "view": "growth_inventory_available_v1",
+            "node": "client-runtime-adapters/modules/demand-planning/store.ts",
+            "php": "client-runtime-adapters/modules/demand-planning/php/Pack.php",
+            "phpSourcePresent": true
+          },
+          {
+            "consumer": "supplier-management",
+            "provider": "inventory",
+            "view": "growth_inventory_available_v1",
+            "node": "client-runtime-adapters/modules/supplier-management/store.ts",
+            "php": "client-runtime-adapters/modules/supplier-management/php/Pack.php",
+            "phpSourcePresent": true
+          }
+        ],
+        "liveVerified": false
+      },
+      {
+        "id": "restaurant-menu",
+        "title": "Restaurant menu & dietary information",
+        "delivery": "client-kit",
+        "modules": [
+          "menu"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "menu",
+            "status": "source-present",
+            "note": "Categories, prices, stock flags, dietary review and CMS menu layout."
+          }
+        ],
+        "php": [
+          {
+            "id": "menu",
+            "status": "source-present",
+            "note": "Categories, prices, stock flags, dietary review and CMS menu layout."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "restaurant-menu--pickup-delivery",
+            "to": "pickup-delivery",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "restaurant-menu--table-reservations",
+            "to": "table-reservations",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "pickup-delivery",
+        "title": "Pickup & fulfilment workflow",
+        "delivery": "client-kit",
+        "modules": [
+          "pickup",
+          "email"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "pickup",
+            "status": "source-present",
+            "note": "Server-priced orders, status history, customer tracking and kitchen view."
+          },
+          {
+            "id": "email",
+            "status": "source-present",
+            "note": "Configurable SMTP and editable event templates."
+          }
+        ],
+        "php": [
+          {
+            "id": "pickup",
+            "status": "source-present",
+            "note": "Server-priced orders, status history, customer tracking and kitchen view."
+          },
+          {
+            "id": "email",
+            "status": "source-present",
+            "note": "Configurable SMTP and editable event templates."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "pickup-delivery--restaurant-menu",
+            "to": "restaurant-menu",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "pickup-delivery--transactional-email",
+            "to": "transactional-email",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "pickup-delivery--field-service",
+            "to": "field-service",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "pickup-delivery--payments",
+            "to": "payments",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "table-reservations",
+        "title": "Restaurant reservation requests",
+        "delivery": "client-kit",
+        "modules": [
+          "reservations"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "reservations",
+            "status": "source-present",
+            "note": "Reservation requests share the order lifecycle. This is not a general appointment or capacity engine."
+          }
+        ],
+        "php": [
+          {
+            "id": "reservations",
+            "status": "source-present",
+            "note": "Reservation requests share the order lifecycle. This is not a general appointment or capacity engine."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "table-reservations--restaurant-menu",
+            "to": "restaurant-menu",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "table-reservations--transactional-email",
+            "to": "transactional-email",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "appointments",
+        "title": "Appointments & calendar booking",
+        "delivery": "client-kit",
+        "modules": [
+          "appointments"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "appointments",
+            "status": "limited",
+            "note": "Generated Node source provides services, resources, local-time availability, concurrency-safe booking, customer cancel by private key, staff reschedule and owner export/erasure. Reminders, deposits, CRM and external calendars are not included. Actual build, host, embedding policy and retention require client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "appointments",
+            "status": "limited",
+            "note": "A PHP twin on the PHP module kernel serves the same routes and pages; request-by-request parity with the Node routes, including DST and buffers, is checked in tests/pairs/appointments-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "appointments--transactional-email",
+            "to": "transactional-email",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "appointments--payments",
+            "to": "payments",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "classes",
+        "title": "Classes, calendar & personal training",
+        "delivery": "client-kit",
+        "modules": [
+          "classes"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "classes",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "classes",
+            "status": "limited",
+            "note": "Generated Node source provides class types, weekly scheduling in the business time zone, capacity enforced by the database, a waitlist that promotes exactly one person per freed place, public booking with a private cancel key, attendance, capacity changes, session cancellation with an inform list, members-only classes through the memberships view when installed, export and erasure. Payments, reminders and calendar sync are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "classes",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/classes-php. Capacity is enforced by the same database triggers; members-only sessions read growth_member_entitlements_v1. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "appointments"
+        ],
+        "connections": [
+          {
+            "id": "classes--memberships",
+            "to": "memberships",
+            "relation": "conditional",
+            "implementation": "native-source"
+          },
+          {
+            "id": "classes--payments",
+            "to": "payments",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "classes--appointments",
+            "to": "appointments",
+            "relation": "recommended",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "field-service",
+        "title": "Field jobs, dispatch & estimates",
+        "delivery": "client-kit",
+        "modules": [
+          "delivery-quality",
+          "field-service"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "delivery-quality",
+            "partial": true,
+            "note": "Quality checkpoints, independent verification and rework for field-service jobs. Scheduling and dispatch stay in field service."
+          },
+          {
+            "pack": "field-service",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "delivery-quality",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's delivery-quality workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "field-service",
+            "status": "limited",
+            "note": "Generated Node source provides jobs from request through scheduling, dispatch to an assigned technician, on-site, follow-up and completion with work notes and named confirmation, conflict-safe edits, a technician run sheet, export and erasure. Appointment booking, quotes, stock and invoices are optional and not included; offline mobile use is not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "delivery-quality",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "field-service",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "field-service--quotes",
+            "to": "quotes",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "field-service--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [
+          {
+            "consumer": "delivery-quality",
+            "provider": "field-service",
+            "view": "growth_field_jobs_v1",
+            "node": "client-runtime-adapters/modules/delivery-quality/store.ts",
+            "php": "client-runtime-adapters/modules/delivery-quality/php/Pack.php",
+            "phpSourcePresent": true
+          }
+        ],
+        "liveVerified": false
+      },
+      {
+        "id": "memberships",
+        "title": "Member management & recurring billing",
+        "delivery": "client-kit",
+        "modules": [
+          "memberships"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "memberships",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "memberships",
+            "status": "limited",
+            "note": "Generated Node source provides plans (unlimited or visit passes), manual enrolment, computed expiry, renewal, pause/resume that extends the term, cancellation, an append-only visits ledger with corrections, history, export, erasure and a read-only entitlement view for check-in and classes. Recurring billing, customer portal and invoicing are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "memberships",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/memberships-php. It publishes the same growth_member_entitlements_v1 view that check-in reads. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "customer-portal",
+          "payments"
+        ],
+        "connections": [
+          {
+            "id": "memberships--payments",
+            "to": "payments",
+            "relation": "included",
+            "implementation": "review-required"
+          },
+          {
+            "id": "memberships--check-in",
+            "to": "check-in",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "memberships--door-access",
+            "to": "door-access",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "memberships--customer-portal",
+            "to": "customer-portal",
+            "relation": "recommended",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "check-in",
+        "title": "Front-desk check-in",
+        "delivery": "client-kit",
+        "modules": [
+          "check-in"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "check-in",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "check-in",
+            "status": "limited",
+            "note": "Generated Node source provides guest and member check-in, duplicate-scan protection within a window, membership verification through the memberships read-only view when installed (manual otherwise), staff overrides that require a reason, an append-only arrival log in the business time zone, export and erasure. QR scanners, kiosks and door hardware are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "check-in",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/check-in-php. Membership checks read growth_member_entitlements_v1 when the memberships pack is installed. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "memberships"
+        ],
+        "connections": [
+          {
+            "id": "check-in--memberships",
+            "to": "memberships",
+            "relation": "required",
+            "implementation": "native-source"
+          },
+          {
+            "id": "check-in--door-access",
+            "to": "door-access",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "door-access",
+        "title": "Door & physical access control",
+        "delivery": "integration-project",
+        "modules": [],
+        "sourceSlices": [],
+        "node": [],
+        "php": [],
+        "required": [
+          "memberships"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "door-access--memberships",
+            "to": "memberships",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "door-access--check-in",
+            "to": "check-in",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "member-mobile",
+        "title": "Member mobile app: iOS & Android",
+        "delivery": "integration-project",
+        "modules": [],
+        "sourceSlices": [],
+        "node": [],
+        "php": [],
+        "required": [
+          "customer-portal"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "member-mobile--customer-portal",
+            "to": "customer-portal",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "member-mobile--memberships",
+            "to": "memberships",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "loyalty",
+        "title": "Loyalty, rewards & referrals",
+        "delivery": "client-kit",
+        "modules": [
+          "loyalty"
+        ],
+        "sourceSlices": [],
+        "node": [
+          {
+            "id": "loyalty",
+            "status": "source-present",
+            "note": "Points, stamps and rewards can use staff-recorded activity; automatic orders require the separate order module. A general business must import its approved signed program before activation or enrolment. Client acceptance is required."
+          }
+        ],
+        "php": [
+          {
+            "id": "loyalty",
+            "status": "source-present",
+            "note": "Points, stamps and rewards can use staff-recorded activity; automatic orders require the separate order module. A general business must import its approved signed program before activation or enrolment. Client acceptance is required."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "loyalty--customer-portal",
+            "to": "customer-portal",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "loyalty--customer-retention",
+            "to": "customer-retention",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "staff-planning",
+        "title": "Staff scheduling & time tracking",
+        "delivery": "client-kit",
+        "modules": [
+          "staff-planning"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "staff-planning",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "staff-planning",
+            "status": "limited",
+            "note": "Generated Node source provides staff, shifts in the business time zone (including overnight), draft and published rotas, clock in/out, missed-clocking entries with a reason, owner approval, database-enforced no-overlap per person and an approved-hours export with pending time listed separately. Payroll and accounting are optional and not included; labour-law rules are not evaluated. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "staff-planning",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/staff-planning-php. Overlap triggers and DST-safe local times behave identically; payroll stays a separate module. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "staff-planning--payroll",
+            "to": "payroll",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "staff-onboarding",
+        "title": "Staff onboarding & HR records",
+        "delivery": "client-kit",
+        "modules": [
+          "goals-feedback",
+          "policy-register",
+          "recruiting",
+          "staff-feedback",
+          "staff-onboarding"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "goals-feedback",
+            "partial": true,
+            "note": "Goals with milestones, ordered progress, approved target changes and independent approval. It is not a performance-review system."
+          },
+          {
+            "pack": "policy-register",
+            "partial": true,
+            "note": "Policy revisions with independent review and publication and per-person acknowledgements. It is not an HR system."
+          },
+          {
+            "pack": "recruiting",
+            "partial": true,
+            "note": "Vacancies with candidate stages, independent offers and hires, capacity and retention checks. No job board, applicant portal or automated screening."
+          },
+          {
+            "pack": "staff-feedback",
+            "partial": true,
+            "note": "Staff survey results as aggregates only, with small groups suppressed and independent review. It does not collect answers."
+          },
+          {
+            "pack": "staff-onboarding",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "goals-feedback",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's goals-feedback workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "policy-register",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's policy-register workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "recruiting",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's recruiting workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "staff-feedback",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's staff-feedback workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "staff-onboarding",
+            "status": "limited",
+            "note": "Generated Node source provides standard onboarding and offboarding checklists per person, mandatory evidence for access-removal tasks that cannot be skipped, assignment, due dates, notes and erasure. Admin accounts are still created and removed in the existing staff settings; document and signature integrations are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "goals-feedback",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "policy-register",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-1. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "recruiting",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "staff-feedback",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "staff-onboarding",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "access-security"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "staff-onboarding--access-security",
+            "to": "access-security",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "staff-onboarding--staff-planning",
+            "to": "staff-planning",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "staff-onboarding--payroll",
+            "to": "payroll",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "payroll",
+        "title": "Payroll integration & staff finance",
+        "delivery": "integration-project",
+        "modules": [],
+        "sourceSlices": [],
+        "node": [],
+        "php": [],
+        "required": [
+          "staff-planning",
+          "accounting"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "payroll--staff-planning",
+            "to": "staff-planning",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "payroll--staff-onboarding",
+            "to": "staff-onboarding",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "payroll--accounting",
+            "to": "accounting",
+            "relation": "required",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "accounting",
+        "title": "Accounting system integration",
+        "delivery": "client-kit",
+        "modules": [
+          "accounting",
+          "cash-flow",
+          "fx-exposure",
+          "tax-workspace"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "accounting",
+            "partial": false,
+            "note": ""
+          },
+          {
+            "pack": "cash-flow",
+            "partial": true,
+            "note": "Cash-flow scenarios with an evidence review, independent approval and reserve care checks. It is not bookkeeping, an accounting-system sync or a bank connection."
+          },
+          {
+            "pack": "fx-exposure",
+            "partial": true,
+            "note": "Foreign-currency exposures with an exact estimate at an observed rate, approval and outcome. No rate feed, trading or conversion."
+          },
+          {
+            "pack": "tax-workspace",
+            "partial": true,
+            "note": "Tax obligations with preparation, qualified review, filing record and reconciliation. It does not calculate or file tax."
+          }
+        ],
+        "node": [
+          {
+            "id": "accounting",
+            "status": "limited",
+            "note": "Generated Node source provides a chart of accounts, balanced double-entry postings per currency, gap-free entry numbers, idempotent source references, full reversals instead of edits, period locks, a trial balance, account ledgers and import of issued invoices, credit notes and payments from the invoicing view when installed. External accounting-software sync, tax returns and VAT reports are not included. Actual build, host and accountant acceptance remain open."
+          },
+          {
+            "id": "cash-flow",
+            "status": "limited",
+            "note": "Generated Node source on the kernel evidence-workflow service: dated scenarios, flows with economic-event de-duplication and one currency, the expansion kit's C04 projection (stale or unknown inputs give no balance), review with a measurement, approval by another person, close with a receipt and the actual balance, evidence verified by another person with validity windows and revocation, append-only history, scheduled care checks (reserve floor, review date, overdue close), export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "fx-exposure",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's fx-exposure workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "tax-workspace",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's tax-workspace workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "accounting",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/accounting-php. Invoicing import reads growth_invoicing_journal_v1 when the invoicing pack is installed. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "cash-flow",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its evidence-workflow service (same contract.json, workflow contract, tables, error codes and calculation); request-by-request parity with the Node pack is checked in tests/pairs/cash-flow. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "fx-exposure",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-1. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "tax-workspace",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-1. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "accounting--invoicing",
+            "to": "invoicing",
+            "relation": "conditional",
+            "implementation": "native-source"
+          },
+          {
+            "id": "accounting--migration",
+            "to": "migration",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "expenses",
+        "title": "Expenses & purchasing approvals",
+        "delivery": "client-kit",
+        "modules": [
+          "expenses",
+          "spend-control"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "expenses",
+            "partial": false,
+            "note": ""
+          },
+          {
+            "pack": "spend-control",
+            "partial": true,
+            "note": "Budgets with approved commitments, expenses linked to approved claims, credit notes and an independent close. Claims themselves stay in the expenses module."
+          }
+        ],
+        "node": [
+          {
+            "id": "expenses",
+            "status": "limited",
+            "note": "Generated Node source provides expense claims with exact amounts and currency, receipt references, duplicate detection that must be confirmed, owner-only approval, rejection and reimbursement, history, totals and export. Receipt file storage, card feeds and accounting export adapters are optional and not included. Actual build and host acceptance remain open."
+          },
+          {
+            "id": "spend-control",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's spend-control workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "expenses",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "spend-control",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "accounting"
+        ],
+        "connections": [
+          {
+            "id": "expenses--accounting",
+            "to": "accounting",
+            "relation": "recommended",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [
+          {
+            "consumer": "spend-control",
+            "provider": "expenses",
+            "view": "growth_expense_claims_v1",
+            "node": "client-runtime-adapters/modules/spend-control/store.ts",
+            "php": "client-runtime-adapters/modules/spend-control/php/Pack.php",
+            "phpSourcePresent": true
+          }
+        ],
+        "liveVerified": false
+      },
+      {
+        "id": "migration",
+        "title": "Data migration & system handover",
+        "delivery": "client-kit",
+        "modules": [
+          "data-import"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "data-import",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "data-import",
+            "status": "limited",
+            "note": "Generated Node source provides RFC 4180 CSV parsing, column mapping onto declared contact and product datasets, a dry run with per-row quarantine reasons, in-file duplicate detection, new/changed/unchanged counts, missing-from-source reporting (never deletion), owner commit with a source-wins or fill-empty-only field policy, before-images for every change, rollback of the latest commit, and versioned read-model views for other modules. Live API connectors to external systems and two-way sync are separate integration projects. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "data-import",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/data-import-php. Stored record JSON and the growth_import_*_v1 views are byte-identical across runtimes. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "migration--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "workflow-automation",
+        "title": "Cross-system workflow automation",
+        "delivery": "client-kit",
+        "modules": [
+          "automations",
+          "process-insights"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "automations",
+            "partial": false,
+            "note": ""
+          },
+          {
+            "pack": "process-insights",
+            "partial": true,
+            "note": "Stage timing of process cases with evidence. It does not automate anything or read other systems."
+          }
+        ],
+        "node": [
+          {
+            "id": "automations",
+            "status": "limited",
+            "note": "Generated Node source provides typed rules with a schedule trigger (local time, once per day) or a signed inbound webhook (HMAC-SHA256 over the raw body, secret shown once), payload conditions, staff-task actions and signed outbound webhooks to owner-approved https hosts with an idempotency key and hop header. Rules start disabled and are disabled again when edited; each event runs once, chains stop after three hops, rules have hourly caps, server errors get three attempts and timeouts become uncertain for staff to resolve. Actions inside other modules, a visual builder and the host scheduler call are not included. Actual build and host acceptance remain open."
+          },
+          {
+            "id": "process-insights",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's process-insights workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "automations",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/automations-php. Outbound deliveries use the PHP cURL transport with the same signed, idempotent requests; /api/automations/webhook verifies X-Growth-Signature on the raw body. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "process-insights",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-4. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "workflow-automation--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "workflow-automation--human-handoff",
+            "to": "human-handoff",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "analytics",
+        "title": "Attribution & reporting dashboard",
+        "delivery": "client-kit",
+        "modules": [
+          "site-analytics",
+          "sustainability-records"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "site-analytics",
+            "partial": false,
+            "note": ""
+          },
+          {
+            "pack": "sustainability-records",
+            "partial": true,
+            "note": "Measured quantities converted with versioned factors, reviewed and approved. It is not a carbon accounting standard or a certification."
+          }
+        ],
+        "node": [
+          {
+            "id": "site-analytics",
+            "status": "limited",
+            "note": "Generated Node source provides an allow-listed, consent-gated event endpoint that stores no IP address, user agent or cookie, deduplicates event IDs, aggregates by day, page path and UTM source/medium/campaign, records collection periods so uncovered days are unknown rather than zero, defines goals and provides a consent-respecting site snippet. GA4, Search Console, ad-platform attribution and the consent banner itself are separate. Actual build, host and privacy-notice review remain open."
+          },
+          {
+            "id": "sustainability-records",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's sustainability-records workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "site-analytics",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/site-analytics-php. Public tracking runs through /api/site-analytics on the PHP host with the same consent and allow-list rules. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "sustainability-records",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-3. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "analytics--website",
+            "to": "website",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "analytics--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "analytics--consent",
+            "to": "consent",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "customer-retention",
+        "title": "Segmentation & retention workflows",
+        "delivery": "client-kit",
+        "modules": [
+          "customer-retention"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "customer-retention",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "customer-retention",
+            "status": "limited",
+            "note": "Generated Node source provides a follow-up queue with written segment rules, service versus marketing purpose, permission checks at the moment of contact, opt-out blocking, outcomes and segment counts. Email, SMS and loyalty delivery adapters and automatic segmentation from CRM or orders are optional and not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "customer-retention",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "crm",
+          "consent"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "customer-retention--email-marketing",
+            "to": "email-marketing",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "customer-retention--consent",
+            "to": "consent",
+            "relation": "required",
+            "implementation": "review-required"
+          },
+          {
+            "id": "customer-retention--loyalty",
+            "to": "loyalty",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "customer-retention--sms-marketing",
+            "to": "sms-marketing",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "customer-retention--crm",
+            "to": "crm",
+            "relation": "required",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "data-sync",
+        "title": "Data sync & business intelligence",
+        "delivery": "integration-project",
+        "modules": [
+          "data-import"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "data-import",
+            "partial": true,
+            "note": "One-off CSV staging, review and rollback; no continuous synchronisation with another system."
+          }
+        ],
+        "node": [
+          {
+            "id": "data-import",
+            "status": "limited",
+            "note": "Generated Node source provides RFC 4180 CSV parsing, column mapping onto declared contact and product datasets, a dry run with per-row quarantine reasons, in-file duplicate detection, new/changed/unchanged counts, missing-from-source reporting (never deletion), owner commit with a source-wins or fill-empty-only field policy, before-images for every change, rollback of the latest commit, and versioned read-model views for other modules. Live API connectors to external systems and two-way sync are separate integration projects. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "data-import",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/data-import-php. Stored record JSON and the growth_import_*_v1 views are byte-identical across runtimes. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "data-sync--analytics",
+            "to": "analytics",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "hosting",
+        "title": "Hosting, domains & deployment",
+        "delivery": "managed-service",
+        "modules": [
+          "operations"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "operations",
+            "partial": true,
+            "note": "Provides operations checks for the module database only; no hosting, server provisioning or deployment."
+          }
+        ],
+        "node": [
+          {
+            "id": "operations",
+            "status": "limited",
+            "note": "Generated Node source provides consistent online backups of the module database with VACUUM INTO, SHA-256 and row-count manifests, retention by count, restore drills on a copy (hash, integrity_check and row counts compared; the live file is never touched), health checks for database integrity, backup age, drill freshness and items needing attention in installed modules, and a public ok/warn/fail status for uptime monitors. Offsite encrypted copies, the kit's own Prisma database, uploaded files, scheduling and the host's TLS/domain setup remain hosting work. Actual host acceptance remains open."
+          }
+        ],
+        "php": [
+          {
+            "id": "operations",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/operations-php. Backups use VACUUM INTO next to the PHP kit's module database (or GROWTH_BACKUP_DIR); restoring over the live file stays manual. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "hosting--backups",
+            "to": "backups",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "backups",
+        "title": "Backups, restore & recovery",
+        "delivery": "managed-service",
+        "modules": [
+          "continuity",
+          "operations"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "continuity",
+            "partial": true,
+            "note": "Continuity plans with recovery targets, scheduled drills, measured recovery and independent approval. It does not run backups or restores itself (see the operations module)."
+          },
+          {
+            "pack": "operations",
+            "partial": true,
+            "note": "Backs up, verifies and restore-drills the module database only; the kit database, uploads, offsite encryption and scheduling are not included."
+          }
+        ],
+        "node": [
+          {
+            "id": "continuity",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's continuity workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "operations",
+            "status": "limited",
+            "note": "Generated Node source provides consistent online backups of the module database with VACUUM INTO, SHA-256 and row-count manifests, retention by count, restore drills on a copy (hash, integrity_check and row counts compared; the live file is never touched), health checks for database integrity, backup age, drill freshness and items needing attention in installed modules, and a public ok/warn/fail status for uptime monitors. Offsite encrypted copies, the kit's own Prisma database, uploaded files, scheduling and the host's TLS/domain setup remain hosting work. Actual host acceptance remains open."
+          }
+        ],
+        "php": [
+          {
+            "id": "continuity",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "operations",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/operations-php. Backups use VACUUM INTO next to the PHP kit's module database (or GROWTH_BACKUP_DIR); restoring over the live file stays manual. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "backups--hosting",
+            "to": "hosting",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "access-security",
+        "title": "Permissions & security hardening",
+        "delivery": "client-kit",
+        "modules": [
+          "access-review",
+          "compliance-workspace",
+          "risk-register",
+          "security-events"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "access-review",
+            "partial": false,
+            "note": ""
+          },
+          {
+            "pack": "compliance-workspace",
+            "partial": true,
+            "note": "Compliance obligations with required evidence, independent review and acceptance, expiry and revocation. It is not legal advice or certification."
+          },
+          {
+            "pack": "risk-register",
+            "partial": true,
+            "note": "A business risk register with owners, mitigation, independently verified control tests and acceptance. It is not a security assessment."
+          },
+          {
+            "pack": "security-events",
+            "partial": true,
+            "note": "Security findings with triage, approved containment, recovery verified by another person and false-positive review. No scanning or monitoring of systems."
+          }
+        ],
+        "node": [
+          {
+            "id": "access-review",
+            "status": "limited",
+            "note": "Generated Node source provides a standard access-review cycle (admin accounts and roles, two-factor, hosting, domain, provider keys, shared passwords, backups), findings, recorded removals and rotations, owner confirmation with a next review date and overdue flags. The reviews themselves are done in each system; no credentials are stored. Actual build and host acceptance remain open."
+          },
+          {
+            "id": "compliance-workspace",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's compliance-workspace workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "risk-register",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's risk-register workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "security-events",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's security-events workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          }
+        ],
+        "php": [
+          {
+            "id": "access-review",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "compliance-workspace",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "risk-register",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-1. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "security-events",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "access-security--customer-portal",
+            "to": "customer-portal",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "access-security--staff-onboarding",
+            "to": "staff-onboarding",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "access-security--backups",
+            "to": "backups",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "payment-security",
+        "title": "Payment security & reconciliation",
+        "delivery": "client-kit",
+        "modules": [
+          "dispute-casework",
+          "payment-requests"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "dispute-casework",
+            "partial": true,
+            "note": "Dispute and chargeback casework with deadlines, independent review, submission and decision records. It does not talk to payment providers."
+          },
+          {
+            "pack": "payment-requests",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "dispute-casework",
+            "status": "limited",
+            "note": "Generated Node source on the kernel record-workflow service with the expansion kit's dispute-casework workflow contract: records, evidence verified by another person with validity windows and revocation, the independent-actor rule, append-only history, scheduled care checks, owner export and erasure. Ported from the Universal Engine review package; provisional until independent review and client acceptance."
+          },
+          {
+            "id": "payment-requests",
+            "status": "limited",
+            "note": "Generated Node source provides payment requests in exact minor units, manual payment records with evidence, an optional Stripe Checkout adapter with idempotent and replayable session creation, an explicit uncertain state with reconciliation, a signed-webhook endpoint with timing-safe verification and replay tolerance, duplicate and out-of-order event handling, amount/currency mismatch detection, monotonic refunds and a settlement view. No card data is stored. Stripe account setup, live keys, a real test-mode payment and disputes remain client/provider acceptance work; PHP is not included."
+          }
+        ],
+        "php": [
+          {
+            "id": "dispute-casework",
+            "status": "limited",
+            "note": "PHP twin on the PHP module kernel and its record-workflow service (same contract.json, workflow contract, record schema, tables and error codes); request-by-request parity with the Node pack is checked in tests/pairs/expansion-batch-2. Actual PHP host acceptance remains open."
+          },
+          {
+            "id": "payment-requests",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/payment-requests-php. Stripe calls go through the PHP cURL transport with the same idempotency keys and byte-identical request bodies; /api/payment-requests/webhook verifies the Stripe signature on the raw body. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [
+          "payments"
+        ],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "payment-security--payments",
+            "to": "payments",
+            "relation": "required",
+            "implementation": "foundation"
+          },
+          {
+            "id": "payment-security--accounting",
+            "to": "accounting",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "payment-security--invoicing",
+            "to": "invoicing",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "consent",
+        "title": "Consent, preferences & retention",
+        "delivery": "client-kit",
+        "modules": [
+          "privacy-requests"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "privacy-requests",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "privacy-requests",
+            "status": "limited",
+            "note": "Generated Node source provides a public request form and a register for access, erasure, correction, objection, consent withdrawal and portability requests with a 30-day due date, identity confirmation before work, a record of modules checked and actions taken, owner completion or refusal with a legal reason, overdue flags, export and erasure. Each module performs its own export or erasure; legal basis and retention decisions stay with the business and its adviser. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "privacy-requests",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "consent--email-marketing",
+            "to": "email-marketing",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "consent--sms-marketing",
+            "to": "sms-marketing",
+            "relation": "conditional",
+            "implementation": "review-required"
+          },
+          {
+            "id": "consent--data-sync",
+            "to": "data-sync",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "monitoring",
+        "title": "Monitoring, maintenance & performance",
+        "delivery": "managed-service",
+        "modules": [
+          "operations"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "operations",
+            "partial": true,
+            "note": "Reports module database integrity, backup freshness and items waiting for a person; no external uptime monitoring or alerting."
+          }
+        ],
+        "node": [
+          {
+            "id": "operations",
+            "status": "limited",
+            "note": "Generated Node source provides consistent online backups of the module database with VACUUM INTO, SHA-256 and row-count manifests, retention by count, restore drills on a copy (hash, integrity_check and row counts compared; the live file is never touched), health checks for database integrity, backup age, drill freshness and items needing attention in installed modules, and a public ok/warn/fail status for uptime monitors. Offsite encrypted copies, the kit's own Prisma database, uploaded files, scheduling and the host's TLS/domain setup remain hosting work. Actual host acceptance remains open."
+          }
+        ],
+        "php": [
+          {
+            "id": "operations",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/operations-php. Backups use VACUUM INTO next to the PHP kit's module database (or GROWTH_BACKUP_DIR); restoring over the live file stays manual. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "monitoring--hosting",
+            "to": "hosting",
+            "relation": "included",
+            "implementation": "review-required"
+          },
+          {
+            "id": "monitoring--backups",
+            "to": "backups",
+            "relation": "included",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "training",
+        "title": "Staff training & rollout",
+        "delivery": "client-kit",
+        "modules": [
+          "training-plan"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "training-plan",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "training-plan",
+            "status": "limited",
+            "note": "Generated Node source provides role-based training tasks per installed module, assignment, practice notes required before completion, questions, owner sign-off and overdue flags. The walkthrough itself is delivered by a person; videos or an LMS are not included. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "training-plan",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "training--engineering-support",
+            "to": "engineering-support",
+            "relation": "conditional",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      },
+      {
+        "id": "engineering-support",
+        "title": "Dedicated engineering & support",
+        "delivery": "client-kit",
+        "modules": [
+          "change-requests"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "change-requests",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "change-requests",
+            "status": "limited",
+            "note": "Generated Node source provides fault, change, question and security requests with impact, owner-agreed scope before work, verification before completion, notes, assignment and overdue flags. It does not promise response times; the support agreement does. Actual build and host acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "change-requests",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards, error codes and queue rules); request-by-request parity with the Node pack is checked in tests/pairs/queue-packs-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [],
+        "connections": [
+          {
+            "id": "engineering-support--monitoring",
+            "to": "monitoring",
+            "relation": "included",
+            "implementation": "review-required"
+          },
+          {
+            "id": "engineering-support--hosting",
+            "to": "hosting",
+            "relation": "included",
+            "implementation": "review-required"
+          },
+          {
+            "id": "engineering-support--backups",
+            "to": "backups",
+            "relation": "included",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
+        "liveVerified": false
+      }
+    ]
+  }
 }

@@ -1,5 +1,8 @@
 import {inspectProjectZipIndex,readProjectZipMarkup} from './project-zip-audit.ts';
 import {readBoundedText} from './request-boundary.ts';
+import {inspectWebsiteMarkup,type WebsitePageReview} from './website-page-checks.ts';
+import {solutions} from './solution-catalog.ts';
+import {websiteFingerprint as digest} from './website-fingerprint.ts';
 
 export const websiteSignals={
   wordpress:'WordPress reference',
@@ -35,14 +38,12 @@ export type WebsiteObservation={
   evidence:Evidence[];
   scope:string;
   notices:string[];
+  pages?:WebsitePageReview[];
+  moduleEvidence?:Array<{id:string;basis:'module manifest'|'source path';source:string}>;
+  collection?:'complete'|'partial'|'unavailable';
 };
 const markupLimit=512*1024;
-const privateZipPath=/(^|\/)(node_modules|vendor|\.git|\.next|\.cache|__MACOSX|tests?|fixtures?|demos?|examples?)(\/|$)/i;
-
-async function digest(value:BufferSource){
-  const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',value));
-  return Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
-}
+const privateZipPath=/(^|\/)(node_modules|vendor|\.git|\.next|\.cache|__MACOSX|tests?|fixtures?|demos?|examples?|presentation-demos|client-demo|docs)(\/|$)/i;
 
 export function websitePlanUrl(value:string):URL {
   const input=value.trim();
@@ -64,8 +65,9 @@ function markPath(value:string,add:(signal:WebsiteSignal)=>void){
   if(/(?:^|\/)(contact|contacts|kontaktai|susisiekite)(?:[/.]|$)/.test(path))add('contact');
   if(/(?:^|\/)(intake|enquiries|inquiries|contact-form|forms)(?:[/.]|$)/.test(path))add('forms');
   if(/(?:^|\/)(booking|bookings|appointments)(?:[/.]|$)/.test(path))add('bookings');
-  if(/(?:^|\/)(table-reservations?|book-a-table|rezervacija)(?:[/.]|$)/.test(path))add('reservations');
+  if(/(?:^|\/)(table-reservations?|reservations?|book-a-table|rezervacija)(?:[/.]|$)/.test(path))add('reservations');
   if(/(?:^|\/)(restaurant-menu|food-menu|meniu)(?:[/.]|$)/.test(path))add('menu');
+  if(/(?:^|\/)(?:api\/menu(?:\/|$)|menu\/page\.)/.test(path))add('menu');
   if(/(?:^|\/)(products|shop|cart|checkout|parduotuve|krepselis)(?:[/.]|$)/.test(path))add('store');
   if(/(?:^|\/)(accounts?|login|sign-in|my-account)(?:[/.]|$)/.test(path))add('accounts');
   if(/(?:^|\/)(loyalty|rewards|lojalumas)(?:[/.]|$)/.test(path))add('loyalty');
@@ -138,27 +140,56 @@ export async function observeWebsiteZip(buffer:ArrayBuffer,name:string):Promise<
     if(integration)add(integration[1] as 'stripe'|'paypal'|'analytics','file path');
   }
   const notices=audit.warnings.slice(0,-1);
-  const home=paths.filter(entry=>/(?:^|\/)(?:index|home)\.html?$/i.test(entry.path))
-    .sort((a,b)=>a.path.split('/').length-b.path.split('/').length||a.path.localeCompare(b.path))[0];
-  let markupRead=false;
-  if(home){
+  const pages:WebsitePageReview[]=[],moduleEvidence:NonNullable<WebsiteObservation['moduleEvidence']>=[];
+  const addModule=(id:string,basis:'module manifest'|'source path',source:string)=>{
+    if(solutions.some(row=>row.id===id)&&!moduleEvidence.some(row=>row.id===id&&row.source===source))moduleEvidence.push({id,basis,source});
+  };
+  const shared=new Set(['content','seo','media','admin','business']);
+  const fromPack=(id:string,basis:'module manifest'|'source path',source:string)=>{
+    for(const solution of solutions)if(solution.modules.includes(id as never)&&!shared.has(id))addModule(solution.id,basis,source);
+  };
+  for(const {path} of paths){
+    const pack=path.match(/(?:^|\/)(?:growth-modules|modules)\/([^/]+)\/(?:module\.json|api\.ts|store\.ts|php\/Pack\.php)$/i);
+    if(pack)fromPack(pack[1],'source path',path);
+    const generated=path.match(/(?:^|\/)growth-([a-z-]+)-(?:store|api)\.ts$/i);
+    if(generated)fromPack(generated[1],'source path',path);
+  }
+  // Read allowlisted configuration only. Do not read .env, databases, customer
+  // records or arbitrary source bodies; never execute the uploaded project.
+  for(const entry of paths.filter(row=>/(?:^|\/)growth-client\.manifest\.json$/i.test(row.path)).slice(0,4)){
     try{
+      const manifest=JSON.parse(await readProjectZipMarkup(buffer,entry,indexStart,128*1024));
+      if(Array.isArray(manifest.enabledModules))for(const id of manifest.enabledModules.slice(0,100))if(typeof id==='string')fromPack(id,'module manifest',entry.path);
+      if(Array.isArray(manifest.enabledModules)&&['content','media','seo'].every(id=>manifest.enabledModules.includes(id)))addModule('website','module manifest',entry.path);
+    }catch{notices.push('A client module manifest could not be inspected. Its declarations remain unverified.');}
+  }
+  const htmlFiles=paths.filter(entry=>/\.html?$/i.test(entry.path)).sort((a,b)=>
+    Number(!/(?:^|\/)(?:index|home)\.html?$/i.test(a.path))-Number(!/(?:^|\/)(?:index|home)\.html?$/i.test(b.path))||a.path.split('/').length-b.path.split('/').length||a.path.localeCompare(b.path));
+  let markupRead=false;
+  let inspectedBytes=0;
+  for(const home of htmlFiles.slice(0,12)){
+    try{
+      if(inspectedBytes+home.expanded>3*1024*1024)break;
+      inspectedBytes+=home.expanded;
       const markup=await readProjectZipMarkup(buffer,home,indexStart,markupLimit);
       markMarkup(markup,'https://archive.invalid/',id=>add(id,'markup'));
+      pages.push(inspectWebsiteMarkup(markup,home.path,'https://archive.invalid/'+home.path));
       markupRead=true;
-    }catch{notices.push('The static homepage could not be read within the archive inspection limits. File-path evidence is still available.');}
+    }catch{notices.push('A static page could not be read within the archive inspection limits. File-path evidence is still available.');}
   }
+  if(htmlFiles.length>pages.length)notices.push(`${pages.length} of ${htmlFiles.length} static pages inspected within the file and byte limits.`);
+  if(!markupRead)notices.push('No readable static HTML was found. Source routes and module declarations can be assessed, but rendered page quality requires a URL scan or a static export.');
   return {
     kind:'zip',label:'Website ZIP',fingerprint:await digest(buffer),runtime:runtimeFor(evidence),evidence,
-    scope:`Reviewed ${paths.length} archive file paths${markupRead?' and one static homepage':''}. Application code, credentials, data and live behavior require separate review.`,
-    notices,
+    scope:`Reviewed ${paths.length} first-party archive file paths${pages.length===1?' and one static homepage':pages.length?` and ${pages.length} static pages`:''}, plus bounded client module manifests. Source presence does not prove installed or working workflows.`,
+    notices:[...new Set(notices)],pages,moduleEvidence,collection:'complete',
   };
 }
 
 type PublicPageFetcher=(url:string,signal:AbortSignal)=>Promise<Response>;
-export async function observeWebsiteUrl(value:string,fetchPage:PublicPageFetcher,signal?:AbortSignal):Promise<WebsiteObservation>{
+export async function observeWebsiteUrl(value:string,fetchPage:PublicPageFetcher,signal?:AbortSignal,options:{maxPages?:number}={}):Promise<WebsiteObservation>{
   const requested=websitePlanUrl(value);
-  const deadline=AbortSignal.timeout(18_000);
+  const deadline=AbortSignal.timeout(options.maxPages?40_000:18_000);
   const abort=signal?AbortSignal.any([signal,deadline]):deadline;
   const visited=new Set<string>();
   let url=requested;
@@ -184,13 +215,37 @@ export async function observeWebsiteUrl(value:string,fetchPage:PublicPageFetcher
     if(!html.trim())throw Error('The public page returned an empty document.');
     const evidence=new Set<WebsiteSignal>();
     markMarkup(html,url.href,id=>evidence.add(id));
+    const pages=[inspectWebsiteMarkup(html,url.href,url.href)],notices:string[]=[];
+    // Bounded same-site pages, useful for customer journeys. Each request still
+    // passes through the public DNS-pinned collector and never follows redirects here.
+    const candidates=pages[0].links.filter(link=>link!==url.href&&!/\.(?:pdf|zip|png|jpe?g|svg|webp|mp4)$/i.test(new URL(link).pathname))
+      .sort((a,b)=>Number(!/contact|menu|book|reserv|service|about|kontakt|meniu/i.test(a))-Number(!/contact|menu|book|reserv|service|about|kontakt|meniu/i.test(b)))
+      .slice(0,Math.max(0,Math.min(4,options.maxPages??1)-1));
+    for(const link of candidates){
+      try{
+        websitePlanUrl(link);
+        const page=await fetchPage(link,abort);
+        if(!page.ok||!/^text\/html(?:\s*;|$)|^application\/xhtml\+xml(?:\s*;|$)/i.test(page.headers.get('content-type')||'')){
+          void page.body?.cancel().catch(()=>{});notices.push('A linked page was unavailable or redirected; it remains unchecked.');continue;
+        }
+        const content=await readBoundedText(page,markupLimit,5000);
+        if(!content.trim())continue;
+        pages.push(inspectWebsiteMarkup(content,link,link));
+        markMarkup(content,link,id=>evidence.add(id));
+      }catch{notices.push('A linked page could not be inspected within the collection limits.');if(abort.aborted)break;}
+    }
     const observations=[...evidence].map(id=>({id,basis:'markup' as const}));
     return {
-      kind:'url',label:url.href,fingerprint:await digest(new TextEncoder().encode(JSON.stringify([url.href,[...evidence].sort()]))),
+      kind:'url',label:url.href,fingerprint:await digest(new TextEncoder().encode(JSON.stringify([url.href,[...evidence].sort(),pages]))),
       runtime:runtimeFor(observations),evidence:observations,
-      scope:'Reviewed one public page and the references in its initial HTML. Private workflows, other pages and scripts that run in the browser require separate review.',
-      notices:[],
+      scope:`Reviewed ${pages.length} public ${pages.length===1?'page':'pages'} and their initial HTML. Private workflows and browser-rendered behavior require separate review.`,
+      notices:[...new Set(notices)],pages,collection:notices.length?'partial':'complete',
     };
   }
   throw Error('The website redirected too many times. Enter its final public page directly.');
+}
+
+export async function uncollectedWebsite(value:string,reason:string):Promise<WebsiteObservation>{
+  const url=websitePlanUrl(value);
+  return {kind:'url',label:url.href,fingerprint:await digest(new TextEncoder().encode(url.href+'unavailable')),runtime:'unknown',evidence:[],pages:[],collection:'unavailable',notices:[reason],scope:'Collection was unavailable. This preliminary plan uses only the supplied business details and goals. No website measurements or missing features have been established.'};
 }

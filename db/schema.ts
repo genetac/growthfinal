@@ -2638,7 +2638,7 @@ export const activityEvents = sqliteTable("activity_events", {
   action: text("action").notNull(),
   detail: text("detail").notNull(),
   createdAt: createdAt(),
-});
+}, table => [index("website_review_budget_idx").on(table.workspaceId, table.createdAt, table.detail).where(sql`${table.action} = 'website.public-assessment'`)]);
 
 export const publicApiCredentials = sqliteTable(
   "public_api_credentials",

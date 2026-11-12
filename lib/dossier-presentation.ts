@@ -104,7 +104,7 @@ function metricPresentation(metric: Metric) {
   };
   return {
     label: definition.label,
-    value: definition.format(metric.value),
+    value: metric.evidenceState==='not-measured'?'Not measured':definition.format(metric.value),
     evidenceState: metric.evidenceState,
     capturedAt: metric.capturedAt,
   };
@@ -318,25 +318,25 @@ export function buildDossierPresentation(
       {
         key: "visibility",
         label: "Visibility",
-        value: business.visibilityScore,
+        value: metricEvidence('visibility')==='not-measured'?null:business.visibilityScore,
         evidenceState: metricEvidence("visibility"),
       },
       {
         key: "website",
         label: "Website",
-        value: business.websiteScore,
+        value: metricEvidence('website')==='not-measured'?null:business.websiteScore,
         evidenceState: metricEvidence("website"),
       },
       {
         key: "local",
         label: "Local",
-        value: business.localScore,
+        value: metricEvidence('local')==='not-measured'?null:business.localScore,
         evidenceState: metricEvidence("local"),
       },
       {
         key: "authority",
         label: "Authority",
-        value: business.authorityScore,
+        value: metricEvidence('authority')==='not-measured'?null:business.authorityScore,
         evidenceState: metricEvidence("authority"),
       },
     ],

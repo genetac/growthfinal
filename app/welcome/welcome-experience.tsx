@@ -14,6 +14,7 @@ import { WorkspaceIcon as Icon } from '../ui/workspace-icon';
 import { welcomePrice, welcomeEstimate, welcomeRoadmap, recommendedWelcomeCart, toggleWelcomeCart, validateWelcomeCart, welcomeServiceTerms,welcomePaymentSchedule, type WelcomeOffer, type WelcomeBusiness } from '@/lib/welcome-catalog';
 import {readModuleLocation,moduleLocationHref} from '@/lib/module-navigation';
 import { browserRequestId } from '@/lib/browser-request-id';
+import {normalizeModuleDraft} from '@/lib/module-workspace';
 const storageKey = 'growth-os-welcome-cart-v1';
 type Receipt = {
     reference: string;
@@ -42,7 +43,15 @@ export function WelcomeExperience({ offers, catalogHash, token, live }: {
     useEffect(() => { let disposed = false; queueMicrotask(() => { if (disposed)
         return; try {
         const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
-        if (saved && saved.expiresAt > Date.now() && saved.catalogHash === catalogHash && Array.isArray(saved.keys)) {
+        const fromMap=new URL(location.href).searchParams.get('fromMap')==='1';
+        if(fromMap){
+            const draft=normalizeModuleDraft(JSON.parse(sessionStorage.getItem('growth-module-map-v1')||'[]'));
+            const keys=draft.filter(id=>offers.some(offer=>offer.key===id&&!offer.bundle&&offer.enabled));
+            try{if(keys.length){validateWelcomeCart(keys,offers);setCart(keys);setWorkspaceTab('plan');setShowRoadmap(true);setNotice('Your module map selection is ready for scope and pricing review. Required foundations are included by the catalog.');}}
+            catch{setNotice('Your map contains more scope than one standard request can accept. Keep the complete map export and review a starting bundle or up to 12 scope lines here. Your map selection is preserved.');}
+            const url=new URL(location.href);url.searchParams.delete('fromMap');history.replaceState({},'',url.pathname+url.search+url.hash);
+        }
+        if (!fromMap && saved && saved.expiresAt > Date.now() && saved.catalogHash === catalogHash && Array.isArray(saved.keys)) {
             const keys = saved.keys.filter((k: unknown): k is string => typeof k === 'string' && offers.some(o => o.key === k && o.enabled));
             if (keys.length) {
                 validateWelcomeCart(keys, offers);

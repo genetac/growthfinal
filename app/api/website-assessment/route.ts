@@ -2,6 +2,7 @@ import {authorizeWebsiteAssessment,ProjectOperationError} from '@/lib/project-op
 import {fetchPublicWebsite} from '@/lib/public-web-fetch';
 import {assertWorkspaceMutation,readBoundedText,RequestBoundaryError} from '@/lib/request-boundary';
 import {observeWebsiteUrl,websitePlanUrl} from '@/lib/website-plan-observation';
+import {PublicWebError} from '@/lib/public-web-error';
 
 export const dynamic='force-dynamic';
 const headers={'Cache-Control':'private, no-store'};
@@ -32,9 +33,9 @@ export async function POST(request:Request){
     return Response.json({error:(error as Error).message},{status:400,headers});
   }
   try{
-    const observation=await observeWebsiteUrl(url.href,fetchPublicWebsite,request.signal);
+    const observation=await observeWebsiteUrl(url.href,fetchPublicWebsite,request.signal,{maxPages:4});
     return Response.json(observation,{headers});
-  }catch{
-    return Response.json({error:'The public page could not be reviewed. Check the public website collector, try the final website address, or choose a ZIP.'},{status:502,headers});
+  }catch(error){
+    return Response.json({code:error instanceof PublicWebError?error.code:'WEBSITE_REVIEW_FAILED',error:error instanceof Error?error.message:'The page could not be reviewed. Try its final public address or use a source ZIP.'},{status:502,headers});
   }
 }

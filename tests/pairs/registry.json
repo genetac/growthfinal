@@ -441,7 +441,14 @@
           "path": "tests/pairs/website-implementation-plan/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/website-implementation-plan-20261107132045482.json"
+      "revisions": [
+        {
+          "previousReceipt": "tests/completed/website-implementation-plan-20261107132045482.json",
+          "date": "2026-11-08",
+          "reason": "Assessment route now imports typed collector failure diagnostics; keep the permission-before-egress test with the new dependency."
+        }
+      ],
+      "receipt": "tests/completed/website-implementation-plan-20261108193233772.json"
     },
     {
       "id": "website-proposal-directions",
@@ -458,6 +465,150 @@
         }
       ],
       "receipt": "tests/completed/website-proposal-directions-20261108124845286.json"
+    },
+    {
+      "id": "collector-website-repair",
+      "purpose": "Node family-autoselection DNS pinning, bounded gzip/deflate/Brotli decoding and actionable collector failure diagnostics without exposing response details.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/collector-website-repair/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/collector-website-repair/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/collector-website-repair-20261108193230099.json"
+    },
+    {
+      "id": "website-gap-assessment",
+      "purpose": "Multi-page URL and bounded ZIP inspection identify concrete page gaps and declared module source, keep unknown workflows unknown, and produce evidence-specific plans.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/website-gap-assessment/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/website-gap-assessment/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/website-gap-assessment-20261108193231162.json"
+    },
+    {
+      "id": "connected-module-workspace",
+      "purpose": "The shared catalog map resolves prerequisites and preserves selections, public User routes remain separate from protected Admin APIs, and missing dossier scores remain null.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/connected-module-workspace/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/connected-module-workspace/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/connected-module-workspace-20261108193232114.json"
+    },
+    {
+      "id": "client-website-review",
+      "purpose": "Client invitation website review without workspace access: bounded collection, persistent atomic workspace/invitation budgets, scoped authority, safe collector failures and denied inputs.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/client-website-review/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/client-website-review/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/client-website-review-20261109013933793.json"
+    },
+    {
+      "id": "module-connection-growth-plan",
+      "purpose": "All 61 capabilities expose required and recommended connections, source-backed read models and honest runtime boundaries; individual business workflows preserve owner reports, optional scope and separately agreed connection support.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-connection-growth-plan/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-connection-growth-plan/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-connection-growth-plan-20261109013934386.json"
+    },
+    {
+      "id": "php-runtime-preflight",
+      "purpose": "Fail once with actionable CLI version/extension requirements before running PHP-dependent tests; no failures hidden or replaced with skips.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/php-runtime-preflight/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/php-runtime-preflight/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/php-runtime-preflight-20261109121353863.json"
+    },
+    {
+      "id": "business-growth-workflow",
+      "purpose": "Explicit area subset confirmation, saved SEO/GEO evidence into client module plans, local keyword/content planning and isolated client/staff request examples with permission, source, replay and export boundaries.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/business-growth-workflow/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/business-growth-workflow/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/business-growth-workflow-20261109121352896.json"
+    },
+    {
+      "id": "existing-site-enrichment",
+      "purpose": "Explicit existing-website feature enrichment reuses the visibility route while preserving visibility-only defaults, independent rebuild scope and unknown installation evidence.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/existing-site-enrichment/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/existing-site-enrichment/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/existing-site-enrichment-20261109121538140.json"
+    },
+    {
+      "id": "proposal-review-handoff",
+      "purpose": "Keep displayed proposal direction/version aligned with the map and preserve the chosen Node/PHP review target in exported module scope without rewriting assessment evidence.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/proposal-review-handoff/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/proposal-review-handoff/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/proposal-review-handoff-20261112075053452.json"
     }
   ]
 }

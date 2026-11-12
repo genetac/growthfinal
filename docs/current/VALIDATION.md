@@ -7,6 +7,8 @@ Application: rc40.7. Source-tree cleanup baseline: GitHub `89b4e320f6074c55f8762
 ```text
 npm run verify:docs
 npm run typecheck
+npm run verify:php
+npm run test:release
 node tests/run-all-tests.cjs
 npm run verify:schema
 npm run verify:client-kits
@@ -18,6 +20,94 @@ npm run verify:all
 For controlled browser/extension checks use [the browser guide](../../tests/browser/README.md). For extracted Node/PHP runtime acceptance use [client-runtime contracts](../../tests/client-runtime/README.md); run them only against isolated client data and instrumented providers. Public-source/provider, Windows, actual host, restore and production-load acceptance remain separate.
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
+
+## Research-to-proposal completion and PHP rerun — 12 November 2026
+
+Review branch: `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)). Main and the previous review head were rechecked at `9c3fe8d89b9c17759111f5bbc489aace8d58f38e` and `b60f49843ea34a49f94dc072979537d7bc82aaee`. This adds to the 8–9 November work; it does not merge or deploy it.
+
+The original **176 PHP-dependent failures** were a native runtime prerequisite cascade. Once PHP, its required extensions and inherited CLI configuration were available, the 9 November full run finished with **686 tests: 684 passed, 0 failed, 2 skipped**. No PHP tests were disabled or relabelled as skipped. The missing `mbstring` extension and a backup/restore child process that did not inherit a parent-only `php -c` setting were isolated during setup; using `PHPRC` gave parent and child processes the same configuration. Two failures introduced in the test-stage scratch helper were repaired by copying the new prerequisite script into that fixture.
+
+The 12 November workspace uses Debian 13 rather than the earlier Ubuntu image. The isolated official Ubuntu PHP 8.3.6 binary and extensions were retained, with the missing argon2/ICU/ZIP native libraries restored to a separate workspace prefix and package checksums verified. Runtime downloads/configuration are outside the repository. This verifies Linux code paths; it is not Windows, PHP 8.1, a real provider or intended-host acceptance.
+
+| Check | Result |
+| --- | --- |
+| Latest full current + archived release run | **690 tests: 688 passed, 0 failed, 2 skipped** on 12 November; the two skips are the historical comparisons below. |
+| New paired checks | 18 passed across business-growth-workflow (8), PHP prerequisite checks (4), existing-site enrichment (2), and proposal review handoff (4). Each pair has its own preserved completion receipt. |
+| Typecheck | Passed on 12 November after the final source changes. |
+| Full lint | Passed on 12 November: 0 errors, 567 existing warnings. |
+| Verified production build | Passed on 12 November; runtime checksums, 37 emitted RSC browser assets, and ESM Worker artifact/manifest checks passed. |
+| Fresh migration schema | Passed: 2,253 declared columns. Actual deployment migration history is separate. |
+| Module connections | Passed: 61 capabilities, 60 backend packs, 141 directional catalog relationships and 11 literal read-model bindings; zero missing declared links/paths, zero live-verified modules claimed. |
+| Documentation / test registry | Passed: 191 Markdown files, 631 local links, 296 registered test files. |
+| Browser / file downloads | Latest managed preview timed out on 12 November after the environment change; status returned stopped. New UI has domain and server-render coverage, but browser interaction and actual HTML/JSON download completion remain unverified. The earlier 8–9 November browser screenshots cover older source. |
+| Remote CI | Not part of the local pass. Check the updated PR head; the earlier review runs had startup failures without jobs. |
+
+Implemented checks cover exact subset confirmation and partial failure, same-business saved evidence, fresh/expired/restricted-source handling, local keyword/page/article recommendations, no fabricated volume/ranking facts, source-text escaping, ZIP-path redaction, selected booking/order/enquiry examples, duplicate handling, accept/decline and role limits. The review-handoff repair keeps both direction selectors aligned with the map and retains the chosen Node/PHP target in schema-3 draft exports. HTML exports carry the full brief and research; accepted contract lines remain separate.
+
+### Two remaining historical skips
+
+`tests/d1-runtime-bootstrap.test.mjs` needs the original captures from `db/bootstrap.ts` at `8d4e25d`:
+
+- `../evidence/F-03/fixtures/bootstrap-statements-snapshot.json`
+- `../evidence/F-03/fixtures/bootstrap-fresh-schema-census.json`
+
+Neither capture is in the current checkout or the inspected original audit package; the referenced historical commit was unavailable from the checked Growthfinal/GROWTHOSS repositories. The original test files and skip conditions remain intact. Generating these fixtures from current code would not prove pre-refactor equivalence. Current retry, shared-bootstrap, old-archive upgrade and migration/schema tests still execute. Recover the original captures, verify their provenance and rerun the two comparisons before closing this gap.
+
+### Acceptance still required
+
+Follow [the Windows manual checks](../../WINDOWS_START_HERE.md) for category discovery → explicit business confirmation → dossier → saved research or URL/ZIP plan → selected map → Node/PHP build review → client scope. Use both proposal-direction controls, switch between businesses, try the staff/customer example and verify exported files. Provider delivery, actual installation permissions/transactions, restore on the intended host and the missing operational adapters in [the module audit](MODULE-AUDIT.md) remain separate gates. Keep all eight integration-plan-v2 workflows disabled and its 112 proposed scenarios not-run. Another agent must independently review this implementation and rerun the relevant checks before a production-readiness claim.
+
+## Connected growth planning and client review — initial 9 November 2026 run
+
+Continued on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); GitHub main was rechecked at `9c3fe8d89b9c17759111f5bbc489aace8d58f38e`. These results are from Linux / Node 24.22.1 in this checkout. This is not a production or whole-module certification.
+
+| Check | Result in this review |
+| --- | --- |
+| Client website review pair | 4 passed; completion receipt recorded. Active invitation collection, server-derived scope, bounded observations, persistent quota across SQLite connections, hourly renewal/index use, origin/input rejection, failed collector/quota storage and exact auth policy. |
+| Module connection / growth-plan pair | 4 passed; completion receipt recorded. All 61 catalog requirements/recommendations, native binding paths and generated inventory, optional-selection boundaries, restaurant/trades differences, existing tools as client reports, safe exports and distinct delivery preferences. |
+| Full current + archived release tests | **667 total: 489 passed, 176 failed, 2 skipped.** All remaining failing cases invoke native PHP, which is absent in this environment. This run failed; it is not a release pass. |
+| Migration regressions | 12 passed. The initial broad run also exposed two old migration-count expectations; updated them for migration 0079, recorded Stage 1 hash revisions, and reran the full suite with those failures resolved. |
+| Schema | Passed: 2,253 declared columns and canonical triggers; fresh authoritative migration chain. Migration 0079 adds the partial scan-budget index, with schema/bootstrap/journal kept aligned. |
+| Connection inventory | Passed: 61 capabilities, 60 backend packs, 141 catalog relationships, 11 literal read-model bindings; zero missing declared paths/IDs/relationships. No live-verified modules claimed. |
+| Typecheck | Passed after the final source changes. |
+| Full lint | Passed, 0 errors and 567 existing warnings. |
+| Verified production build | Passed; 36 emitted RSC browser assets, runtime checksums and ESM Worker artifact validated. |
+| Browser | Controlled two-page ZIP generated 41/100 from 7 passed and 10 failed static checks, business-specific booking/marketing proposals, an explicitly client-reported existing CRM, and inspectable module/connection/runtime details. These are synthetic fixtures, not a live business audit. |
+| Documentation | Passed: 191 Markdown files, 626 local links and 288 registered test files. |
+| Remote CI | The preceding review head `53a420be7bdb24b43f4591f405468323d653cf9e` reported startup failures (runs 42516327953 and 42516290116); the inspected PR run returned no jobs. No remote test success is claimed. Recheck checks on the updated PR. |
+
+The final browser pass confirmed the selected scope moving from 16 to 17 areas after an explicit optional addition, runtime and connection-support selection, and readable connection cards after removing a collision with an older scope-badge CSS class. The full proposal's export function passes controlled content/escaping tests, but the cloud browser did not emit a download completion event after the export button was pressed; browser file delivery remains a manual check. [Controlled growth-plan screenshot](assets/connected-growth-plan.jpg).
+
+The initial 176 PHP failures included explicit `php ENOENT`/missing-PHP errors and harness failures caused by absent PHP output; that initial run did not establish whether those implementations passed on PHP. The later native Linux reruns are recorded above. Windows, intended-host deployment, real provider callbacks/delivery and restore acceptance remain independent. A valid client invitation with a real configured collector was tested through controlled handler fixtures, not through a deployed customer session. No external campaign, message, payment, client installation, main merge or deployment was performed.
+
+Connection guidance/configuration/care are proposal preferences, not activated commercial products. The existing priced intake receives chosen capability IDs; the full assessment export and exact connection scope still need to accompany review. Keep all eight integration-plan-v2 workflows disabled and its 112 application scenarios marked not-run until separately implemented and executed.
+
+## Connected workspace and evidence-based website assessment — 8 November 2026
+
+Review branch: `codex/connected-module-workspace`, based on GitHub main `9c3fe8d89b9c17759111f5bbc489aace8d58f38e` (tree `c44d196c1cfaedd3f971df6d3d53dc2eb02b685f`). The following checks were executed on Linux / Node 24.22.1. Earlier browser and PHP results below remain historical.
+
+| Check | Result |
+| --- | --- |
+| Collector repair pair | 4 passed: pinned scalar/array DNS callbacks; identity, gzip, deflate and Brotli; size/encoding/truncation refusal; safe diagnostics |
+| Website gap assessment pair | 6 passed: bounded same-site pages, ZIP declarations/routes and gaps, unknown/source-only results, exclusions/limits, partial collection, SHA-256 fallback without SubtleCrypto |
+| Connected module workspace pair | 4 passed: all 61 catalog prerequisites/relationships, saved selection normalization, computed/unknown/zero scores, exact User versus protected Admin/API boundary |
+| Revised website implementation pair | 6 passed; prior receipt preserved in the registry; project authorization is checked before egress |
+| Focused retained regression | 26 passed: request policy, fail-closed authorization, backbone selection, suggestion UI and both URL proposal directions |
+| Typecheck | Passed |
+| Full lint | Passed with 0 errors and 567 existing warnings; final changed component checks also passed (2 existing warnings) |
+| Documentation | Passed: 191 Markdown files, 622 local links and 284 registered test files |
+| Production build | Passed; canonical runtime checksums, 36 RSC browser assets and Worker artifact validation passed |
+| Browser walkthrough | User map, actual isolated website preview, connection explanations, ZIP findings, Node/PHP build selector and map-to-priced-client-scope handoff observed |
+
+The four new/revised pairs have receipts in `tests/completed/` and are marked completed. The retained `tests/request-auth-policy.test.mjs` expectation was revised for the new exact public User catalog route; `tests/archive/stage-1.json` records the before/after hash and reason. All mutation and operational route checks remain protected.
+
+The broad archived regression run was attempted. This container has no PHP executable; installing it through the available package manager failed. The initial run reported 402 passes, 115 failures and 2 historical skips: 114 failures belong to PHP-dependent tests/harnesses, and one was the old `/app` expectation, corrected and separately rerun above. After the expectation fix, the full rerun reported **403 passed, 114 PHP-dependent failures and 2 historical skips**. This is **not an all-green release gate**; rerun `npm run test:release` in the documented Node/PHP verification environment. No PHP application code was changed by this UI/collector work.
+
+The browser used the managed HTTP preview and a synthetic two-page restaurant ZIP. It displayed **41/100 provisional static checks**, 7 passed and 10 needing review, source-page remediation and declared modules. The first browser pass exposed missing SubtleCrypto on HTTP; the version-only SHA-256 fallback repaired it, and the next ZIP assessment completed. The fallback is checked against Node's independent hash across empty input, padding/block boundaries and nonzero typed-array offsets. It is not used for credentials, authentication or signatures.
+
+The User view's module selection reached the existing client scope and retained one requested module. Node and PHP configuration review were exercised; this did not build or run a client installation. The existing isolated Alma Chaab website preview rendered with neutral sample content. [Observed desktop workspace](assets/connected-module-workspace.jpg).
+
+Still required: manual Windows checks in [the Windows guide](../../WINDOWS_START_HERE.md), actual public-site/Maps collection from the intended network, authenticated Admin/project save and reload, mobile/keyboard acceptance, rendered JavaScript-site assessment, real Node/PHP client runtime and provider acceptance. Public static checks cannot inspect private CRM, backups, permissions, payments or other server behavior. An unmeasured score stays unknown; preliminary proposals remain explicitly labelled. No client was seeded, provider connected, service deployed or live business changed.
 
 ## Website implementation proposal — 7 November 2026
 
