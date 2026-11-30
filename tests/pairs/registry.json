@@ -609,6 +609,22 @@
         }
       ],
       "receipt": "tests/completed/proposal-review-handoff-20261112075053452.json"
+    },
+    {
+      "id": "atlas-graph",
+      "purpose": "One generated Atlas graph of capabilities, packs, kit modules, connections, providers, journeys and drafting aids, with closure equal to the scope compiler, full-kit recommendations, a build preview on the backbone compiler, a customer view without internal paths and a stale-graph refusal.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/atlas-graph/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/atlas-graph/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/atlas-graph-20261130181117999.json"
     }
   ]
 }

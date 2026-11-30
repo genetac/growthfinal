@@ -21,6 +21,22 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Atlas graph (M1) — 30 November 2026
+
+Local Windows run, Node 24.22.0, PHP 8.3.36, on `feature/engine-atlas` (base `3bc6207`, the `codex/connected-module-workspace` tip, which contains `origin/main` `9c3fe8d`).
+
+- **Baseline before changes:** `npm run typecheck` passed; `npm run verify:module-connections` gave 61 capabilities, 60 packs, 141 relationships, 11 bindings and nothing missing; `npm run verify:docs` passed.
+- `npm run atlas:build` wrote 184 nodes and 404 edges. `npm run verify:atlas` passed.
+- `npm run test:pair -- atlas-graph` passed 10 of 10:
+  - 6 behavior tests: counts, closure parity with `compileSolutionScope` for all 61 capabilities, recommendations, existing-system coverage, build preview blockers, search;
+  - 4 boundary tests: unknown ids, customer-view redaction, graph integrity, stale-graph and missing-label refusal.
+- `npm run typecheck` and eslint on the changed files were clean.
+
+- `node tests/run-all-tests.cjs` refused to start: this Windows PHP CLI lacks pdo_sqlite, sqlite3, curl, mbstring, openssl, sodium, intl and zip. It ran no tests; this is an environment prerequisite, not a test result.
+- Instead, the current-stage pairs touching the changed files passed 32 of 32: `connected-module-workspace`, `business-growth-workflow`, `module-connection-growth-plan`, `website-implementation-plan`, `proposal-review-handoff`, `existing-site-enrichment` and `client-website-review`.
+
+The regression suite and `verify:all` were not rerun. The graph is a source projection, not live installation, provider or client acceptance.
+
 ## Research-to-proposal completion and PHP rerun — 12 November 2026
 
 Review branch: `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)). Main and the previous review head were rechecked at `9c3fe8d89b9c17759111f5bbc489aace8d58f38e` and `b60f49843ea34a49f94dc072979537d7bc82aaee`. This adds to the 8–9 November work; it does not merge or deploy it.

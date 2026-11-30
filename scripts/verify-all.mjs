@@ -64,6 +64,10 @@ npmCheck('lint', ['run', 'lint']);
 npmCheck('growth-rules', ['run', 'verify:growth-rules']);
 check('generated-packs', 'node scripts/generate-client-module-packs.mjs --check',
   () => spawnSync(node, ['scripts/generate-client-module-packs.mjs', '--check'], options));
+check('module-connections', 'node scripts/audit-module-connections.mjs',
+  () => spawnSync(node, ['scripts/audit-module-connections.mjs'], options));
+check('atlas', 'node scripts/build-atlas.mjs',
+  () => spawnSync(node, ['scripts/build-atlas.mjs'], options));
 check('current-stage', 'node tests/run-all-tests.cjs',
   () => spawnSync(node, ['tests/run-all-tests.cjs'], options));
 npmCheck('regression', ['run', 'test:regression']);

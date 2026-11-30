@@ -13,6 +13,7 @@ Read [project context](current/PROJECT-CONTEXT.md) first, then select the releva
 
 ## Implemented product and retained reviews
 
+- [Engine, Atlas and Business Case: graph schema, query API and M0–M7 roadmap](current/ENGINE-ATLAS.md)
 - [Module journey audit and per-module completion roadmap](current/MODULE-AUDIT.md), [structured audit ledger](current/MODULE-AUDIT.json)
 - [Growthfinal ↔ Universal Engine bridge: audit, decisions, protocol and remaining gates](current/UE-BRIDGE.md)
 - [Expansion capabilities: native integration record](current/EXPANSION-CAPABILITY-RECORD.md) and the [operator-side Universal Engine component](../universal-engine/README.md)

@@ -77,7 +77,9 @@
     "test:release": "node tests/run-all-tests.cjs --all",
     "verify:growth-rules": "ast-grep scan --report-style short client-runtime-adapters/kernel/node client-runtime-adapters/modules",
     "test:growth-rules": "ast-grep test --skip-snapshot-tests",
-    "verify:module-connections": "node scripts/audit-module-connections.mjs"
+    "verify:module-connections": "node scripts/audit-module-connections.mjs",
+    "atlas:build": "node scripts/build-atlas.mjs --write",
+    "verify:atlas": "node scripts/build-atlas.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

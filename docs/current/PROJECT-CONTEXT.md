@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 12 November 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
+Updated: 30 November 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
 
 ## Baseline and priorities
 
@@ -25,6 +25,19 @@ Do not load every verification report or every versioned contract into context. 
 rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
 The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. Current Python stealth/error rendering fallback and robots-error allow were observed, not fixed by the planning update. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+
+## Engine, Atlas and Business Case (30 November 2026, branch `feature/engine-atlas`)
+
+The direction is one connected engine: Discover → Confirm → Research → Assess → Propose → Build. It runs on a persisted Business Case, one generated Atlas graph and one Engine command layer, shared by the UI, `/api/v1` and a read-only MCP endpoint. The full roadmap (M0–M7) and the graph schema are in [ENGINE-ATLAS.md](ENGINE-ATLAS.md).
+
+**Implemented: M1 (Atlas graph).** `scripts/build-atlas.mjs` generates `lib/atlas.generated.ts` from the catalog, scopes, contracts, kit coverage, pack metadata, backbone, bindings, merged relations, proposed prices, journeys, AI drafting recipes and designs. Only labels and the AI-skill mapping in `lib/atlas-labels.ts` are hand-maintained. The graph has:
+
+- **184 nodes:** 61 capabilities, 60 packs, 23 kit modules, 13 connections, 8 providers, 6 journeys, 10 drafting aids and 3 designs.
+- **404 edges.** Its 141 capability relations equal `lib/module-connections.ts`.
+
+`lib/atlas.ts` provides lookup, search, prerequisite closure (equal to `compileSolutionScope` for all 61 capabilities), a dry-run build preview on `compileClientBackbone`, full-kit recommendations and a customer view without internal paths. `npm run verify:atlas` refuses a stale graph and runs in `verify:all` and CI Gate 5. Pair: `atlas-graph`.
+
+**Still open.** M0's GitHub merge of `codex/connected-module-workspace` is not done. M2–M7 are proposed: the shared Atlas UI, Business Case persistence, the category sweep, evidence-cited proposals, the read-only MCP and the BuildSpec. The UI still uses `ModuleNodeMap`. Recommendations are proposals and do not change prices, quotes or approvals.
 
 ## Connected User/Admin workspace and website review (8–9 November 2026)
 

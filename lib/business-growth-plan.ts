@@ -1,6 +1,6 @@
 import {solutions} from './solution-catalog.ts';
 import {connectionReview,type ConnectionDeliveryMode} from './module-connections.ts';
-const journeys=[
+export const businessJourneys=[
  {id:'visibility',title:'Be found → earn a visit → measure an enquiry',goals:['visibility'],signals:['seo'],modules:['local-seo','content-program','analytics'],trigger:'A customer searches for a service or location.',result:'The correct page and business listing lead to a measurable enquiry.',metric:'Qualified enquiries from approved search and website sources'},
  {id:'leads',title:'Enquiry → CRM → staff follow-up',goals:['enquiries','admin'],signals:['forms','contact'],modules:['online-intake','crm','transactional-email'],trigger:'A customer submits an enquiry.',result:'One contact/request is assigned to staff, acknowledged and followed up.',metric:'Enquiry acknowledgement time and enquiry-to-qualified-opportunity rate'},
  {id:'bookings',title:'Booking → confirmation → staff action',goals:['bookings'],signals:['bookings','reservations'],modules:['appointments','transactional-email','crm'],trigger:'A customer requests an available service or table.',result:'Staff confirm the booking and the customer receives the correct service notification.',metric:'Confirmed bookings, response time and no-show rate'},
@@ -8,6 +8,7 @@ const journeys=[
  {id:'repeat',title:'Eligible customer → follow-up → repeat visit',goals:['repeat','marketing'],signals:['loyalty'],modules:['crm','consent','customer-retention','email-marketing','loyalty'],trigger:'An approved rule identifies an eligible customer with channel permission.',result:'An approved campaign reaches eligible recipients once, respects opt-out, and records outcomes.',metric:'Eligible customer return rate and consent/opt-out exceptions'},
  {id:'operations',title:'Customer request → assigned work → invoice',goals:['admin'],signals:[],modules:['crm','field-service','invoicing'],trigger:'Staff accept a customer job.',result:'A named owner completes the work and an approved invoice can be reconciled.',metric:'Time from accepted request to completion and outstanding invoices'},
 ] as const;
+const journeys=businessJourneys;
 export function buildBusinessGrowthPlan(input:{category:string;goals:readonly string[];signals:readonly string[];selected:string[];existing:string[];delivery:ConnectionDeliveryMode}){
  const restaurant=/restaur|restoran|caf[eé]|kavin|food|pizzer/i.test(input.category),fieldWork=/trade|contractor|plumb|electric|cleaning|repair|maintenance|construction|field service|statyb|remont|valym/i.test(input.category),selected=new Set(input.selected);
  const matched=journeys.filter(j=>(j.id!=='operations'||fieldWork)&&(j.goals.some(g=>input.goals.includes(g))||j.signals.some(s=>input.signals.includes(s))));
