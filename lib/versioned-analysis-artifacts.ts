@@ -18,7 +18,9 @@ export type AnalysisArtifactType =
   | "authority"
   | "technical-seo"
   | "seo-geo-master-plan"
-  | "outcome-review";
+  | "outcome-review"
+  | "website-assessment"
+  | "module-proposal";
 
 export type AnalysisArtifactFreshness = "current" | "stale-evidence" | "stale-strategy";
 

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "title": "Growth OS engine roadmap",
+  "rule": "A milestone shows as verified only when its test pair has a completed receipt in tests/completed. Live hosts, real providers and client acceptance are separate gates and are never ticked here.",
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "Baseline merge",
+      "scope": "Merge codex/connected-module-workspace into main on GitHub and run the baseline checks.",
+      "pair": null,
+      "gate": "The GitHub merge is done by the repository owner."
+    },
+    {
+      "id": "M1",
+      "title": "Atlas graph",
+      "scope": "One generated graph of capabilities, packs, kit modules, connections, providers, journeys, drafting aids and designs, with a query API and a freshness check.",
+      "pair": "atlas-graph",
+      "gate": null
+    },
+    {
+      "id": "M2",
+      "title": "Shared Atlas workspace",
+      "scope": "Map, Connect, Packs, Build and Plan views shared by User /app, Admin modules, Admin project maps and the customer scope map.",
+      "pair": "atlas-workspace",
+      "gate": null
+    },
+    {
+      "id": "M3",
+      "title": "Business Case record",
+      "scope": "Persisted case per confirmed business with stage states, selection, runtime and versioned proposal artifacts; Case bar stepper.",
+      "pair": "business-case",
+      "gate": null
+    },
+    {
+      "id": "M4",
+      "title": "Resumable discovery sweep",
+      "scope": "Category and area sweep in the collector with checkpoints, honest coverage of accessible listings and a batch confirmation queue.",
+      "pair": "discovery-sweep",
+      "gate": "Listing sources stay subject to the research source policy."
+    },
+    {
+      "id": "M5",
+      "title": "Evidence-cited proposals",
+      "scope": "Every recommendation carries observed, supplied, inferred or unavailable as its basis; a details-only path without a website.",
+      "pair": "evidence-proposal",
+      "gate": null
+    },
+    {
+      "id": "M6",
+      "title": "Engine commands and read-only MCP",
+      "scope": "Typed command and query registry; read-only MCP endpoint with atlas:read and cases:read scopes.",
+      "pair": "engine-mcp-read",
+      "gate": "MCP write tools need a separate plan with policy approvals."
+    },
+    {
+      "id": "M7",
+      "title": "BuildSpec contract",
+      "scope": "One BuildSpec as the exact input for the client project builder; receptionist and AI chat readiness as gated areas.",
+      "pair": "build-spec",
+      "gate": "Nothing is generated, deployed or activated from the roadmap."
+    }
+  ]
+}

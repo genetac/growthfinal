@@ -1895,6 +1895,41 @@ CREATE TABLE IF NOT EXISTS observation_uses (
 CREATE INDEX IF NOT EXISTS observation_use_run_idx ON observation_uses (workspace_id,run_id);
 CREATE INDEX IF NOT EXISTS observation_use_spend_idx ON observation_uses (workspace_id,provider,used_at);
 CREATE UNIQUE INDEX IF NOT EXISTS observation_use_once_idx ON observation_uses (run_id,observation_id);
+CREATE TABLE IF NOT EXISTS business_cases (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	business_id text NOT NULL,
+	direction text NOT NULL DEFAULT '',
+	runtime text NOT NULL DEFAULT 'node',
+	selection_json text NOT NULL DEFAULT '{"explicit":[],"existing":[]}',
+	assessment_artifact_id text NOT NULL DEFAULT '',
+	assessment_evidence_hash text NOT NULL DEFAULT '',
+	assessment_identity_ref text NOT NULL DEFAULT '',
+	proposal_artifact_id text NOT NULL DEFAULT '',
+	proposal_evidence_hash text NOT NULL DEFAULT '',
+	proposal_identity_ref text NOT NULL DEFAULT '',
+	proposal_selection_hash text NOT NULL DEFAULT '',
+	revision integer NOT NULL DEFAULT 1,
+	created_by text NOT NULL,
+	created_at text NOT NULL,
+	updated_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS business_case_business_idx ON business_cases (workspace_id,business_id);
+CREATE INDEX IF NOT EXISTS business_case_updated_idx ON business_cases (workspace_id,updated_at);
+CREATE TABLE IF NOT EXISTS business_case_events (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	case_id text NOT NULL,
+	revision integer NOT NULL,
+	command text NOT NULL,
+	actor text NOT NULL,
+	attribution text NOT NULL DEFAULT 'worker',
+	payload_hash text NOT NULL,
+	payload_json text NOT NULL DEFAULT '{}',
+	created_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS business_case_event_revision_idx ON business_case_events (case_id,revision);
+CREATE INDEX IF NOT EXISTS business_case_event_workspace_idx ON business_case_events (workspace_id,created_at);
 
 `
   .replace(/\s+/g, " ")

@@ -3781,3 +3781,20 @@ export const observationUses = sqliteTable('observation_uses', {
   id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),runId:text('run_id').notNull(),observationId:text('observation_id').notNull(),
   provider:text('provider').notNull(),capability:text('capability').notNull(),mode:text('mode').notNull(),costUsd:real('cost_usd').notNull().default(0),usedAt:text('used_at').notNull(),
 },t=>[index('observation_use_run_idx').on(t.workspaceId,t.runId),index('observation_use_spend_idx').on(t.workspaceId,t.provider,t.usedAt),uniqueIndex('observation_use_once_idx').on(t.runId,t.observationId)]);
+
+/** Business Case (engine M3): one persisted case per business; stage states are derived from these references. */
+export const businessCases=sqliteTable('business_cases',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id').notNull(),
+  direction:text('direction').notNull().default(''),runtime:text('runtime').notNull().default('node'),
+  selectionJson:text('selection_json').notNull().default('{"explicit":[],"existing":[]}'),
+  assessmentArtifactId:text('assessment_artifact_id').notNull().default(''),assessmentEvidenceHash:text('assessment_evidence_hash').notNull().default(''),assessmentIdentityRef:text('assessment_identity_ref').notNull().default(''),
+  proposalArtifactId:text('proposal_artifact_id').notNull().default(''),proposalEvidenceHash:text('proposal_evidence_hash').notNull().default(''),proposalIdentityRef:text('proposal_identity_ref').notNull().default(''),proposalSelectionHash:text('proposal_selection_hash').notNull().default(''),
+  revision:integer('revision').notNull().default(1),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[uniqueIndex('business_case_business_idx').on(t.workspaceId,t.businessId),index('business_case_updated_idx').on(t.workspaceId,t.updatedAt)]);
+
+/** Append-only receipts for accepted Business Case commands. */
+export const businessCaseEvents=sqliteTable('business_case_events',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),caseId:text('case_id').notNull(),revision:integer('revision').notNull(),
+  command:text('command').notNull(),actor:text('actor').notNull(),attribution:text('attribution').notNull().default('worker'),
+  payloadHash:text('payload_hash').notNull(),payloadJson:text('payload_json').notNull().default('{}'),createdAt:text('created_at').notNull(),
+},t=>[uniqueIndex('business_case_event_revision_idx').on(t.caseId,t.revision),index('business_case_event_workspace_idx').on(t.workspaceId,t.createdAt)]);

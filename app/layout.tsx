@@ -17,6 +17,8 @@ import "./admin/module-lab.css";
 import "./ui/architecture-map.css";
 import "./welcome/plan-catalogue.css";
 import "./connected-workspace.css";
+import "./atlas/atlas.css";
+import "./ui/case-bar.css";
 import { WorkspaceNavigation } from './workspace-navigation';
 
 const geistSans = Geist({

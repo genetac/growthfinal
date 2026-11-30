@@ -625,6 +625,38 @@
         }
       ],
       "receipt": "tests/completed/atlas-graph-20261130181117999.json"
+    },
+    {
+      "id": "atlas-workspace",
+      "purpose": "One shared Atlas workspace (Map, Connect, Packs/Building blocks, Plan) and full kit, used by User /app, Admin modules, project maps and the customer scope map, with a customer view without internal facts, required areas that cannot be unticked, the twelve-line intake limit explained and a roadmap ticked only by passing receipts.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/atlas-workspace/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/atlas-workspace/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/atlas-workspace-20261130195730082.json"
+    },
+    {
+      "id": "business-case",
+      "purpose": "One persisted Business Case per business (migration 0080) with stage states derived only from saved records, revision-checked commands with append-only receipts, versioned assessment and proposal artifacts that turn stale when evidence, identity or selection change, workspace and member-scope isolation, and the Case bar plus module workspace reading and saving through it.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/business-case/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/business-case/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/business-case-20261130202706959.json"
     }
   ]
 }

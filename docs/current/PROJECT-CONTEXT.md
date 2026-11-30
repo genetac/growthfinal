@@ -37,7 +37,74 @@ The direction is one connected engine: Discover → Confirm → Research → Ass
 
 `lib/atlas.ts` provides lookup, search, prerequisite closure (equal to `compileSolutionScope` for all 61 capabilities), a dry-run build preview on `compileClientBackbone`, full-kit recommendations and a customer view without internal paths. `npm run verify:atlas` refuses a stale graph and runs in `verify:all` and CI Gate 5. Pair: `atlas-graph`.
 
-**Still open.** M0's GitHub merge of `codex/connected-module-workspace` is not done. M2–M7 are proposed: the shared Atlas UI, Business Case persistence, the category sweep, evidence-cited proposals, the read-only MCP and the BuildSpec. The UI still uses `ModuleNodeMap`. Recommendations are proposals and do not change prices, quotes or approvals.
+**Implemented: M2 (shared Atlas workspace).** One set of Atlas components (`app/atlas/`) on one view model (`lib/atlas-workspace.ts`) replaces `ModuleNodeMap`, which is deleted. Every module surface uses it:
+
+- **User `/app` and Admin `?view=modules`:** step 01 shows Map, Connect, Building blocks (Admin: Packs) and, for Admin only, Plan. The existing inspector stays the shared drawer.
+- **Admin project maps and the example map** (`ArchitectureMap`): the same map, limited to the project's areas and marked kit foundation / proposed / requested, with relationship labels, built-from blocks, connections and the full kit.
+- **The customer scope map** in My plan.
+
+One selection drives all of them. The map, Connect, the inspector, step 03 build review and the priced-intake handoff read the same explicit list from the existing session draft. Areas added automatically cannot be unticked. "Already in place" marks are kept per draft; they are not priced again and stay unverified.
+
+The full kit (`AtlasKit`) appears in Connect, the build review and project maps. It shows:
+
+- automatic prerequisites with their reason;
+- needs, unless already in place;
+- included scope and suggested partners;
+- connections and providers;
+- inputs to prepare and journeys;
+- the proposed EUR total;
+- the twelve-line intake fit and build blockers.
+
+**Map additions:** status badges (kit/pack/partial/service/none), labelled edge kinds, a journey overlay, zoom, industry starters and the scan-evidence dots.
+
+**Admin only:** the compiled package (kit modules, admin menu, connections, inputs before generation). The Plan view comes from `docs/current/ENGINE-ROADMAP.json` through `scripts/build-engine-roadmap.mjs`; a milestone is ticked only by a passing receipt, and `verify:atlas` fails when a new receipt leaves the roadmap stale.
+
+**Customer view:** no internal notes, source paths, admin endpoints or drafting aids. Pair: `atlas-workspace`.
+
+**Implemented: M3 (Business Case).** Migration `0080_business_cases` adds two tables:
+
+- `business_cases`: one per business per workspace. It holds the selection (chosen and "already in place"), runtime, direction, and references to the recorded assessment and proposal artifacts, each with the evidence hash and confirmed-identity reference it was made from.
+- `business_case_events`: append-only receipts.
+
+The tables are also in `db/schema.ts` and `db/runtime-schema.ts`.
+
+**Store and API.** `lib/business-case.ts` runs four commands: `open`, `save-selection`, `record-assessment` and `record-proposal`.
+
+- Each command bumps the revision and writes its receipt in one atomic batch.
+- A stale revision is refused with 409.
+- Assessments and proposals are stored as versioned `website-assessment` and `module-proposal` analysis artifacts.
+- Recording either needs a confirmed identity; a proposal also needs a selection.
+
+`/api/business-cases` (GET one or list, POST a command) checks the workspace role and member business scope first.
+
+**Stages.** `lib/business-case-model.ts` derives the six stage states (Discover → Confirm → Research → Assess → Propose → Build) only from saved records: the business row, the confirmed research request, evidence claims, a running or failed research job, and the recorded artifacts.
+
+- A recorded result turns **stale** when evidence, identity or (for proposals) the selection changes.
+- **Details only** completes Assess without claiming a scan.
+- Build is never marked done yet.
+
+**UI.** The **Case bar** (`app/ui/case-bar.tsx`) sits under the growth stages in Admin (business library, research, dossier, module map) for the business in focus. Its steps and **Next step** open the existing screens.
+
+In Admin the module workspace with a business:
+
+- opens the case;
+- adopts its saved selection (the session draft is only a cache);
+- autosaves changes through a serialized queue;
+- records an assessment when a website plan is ready (not when collection was unavailable);
+- has **Save as proposal**.
+
+Both surfaces stay in step through one browser event. Pair: `business-case`.
+
+**Still open.** M0's GitHub merge of `codex/connected-module-workspace` is not done. M4–M7 are proposed: the category sweep, evidence-cited proposals, the read-only MCP and the BuildSpec.
+
+M3 limits:
+
+- User `/app` (no saved business) still keeps its selection in session storage.
+- The Admin navigation was not regrouped into "Case steps" and "Workspace".
+- An assessment summary is reported by the workspace UI and marked as not verified server-side.
+- An artifact written just before a refused revision stays unreferenced.
+
+The client bundle includes the generated graph (about 370 KB before compression), including pack notes that the earlier pack metadata already shipped. The customer view hides them, but they are not removed from the bundle. Recommendations are proposals and do not change prices, quotes or approvals.
 
 ## Connected User/Admin workspace and website review (8–9 November 2026)
 

@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "6c1a72f789871182704ea03b429b456db87a80d1b49ca8d09f3e78b4ca54c98d",
+      "sha256": "9263eb0e1a26395ecef047604229581dbaaa28dca34810d89ad08a34906fc33a",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "00915e76b063467034c30e60e37afe62a9741f5042abb7c74b5e4f853c7338a6",
+      "sha256": "c0532be02f632d16ad4a8e13598408da708eb9291a2755e078e6ba186c1680c3",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2579,6 +2579,20 @@
       "previousSha256": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
       "sha256": "00915e76b063467034c30e60e37afe62a9741f5042abb7c74b5e4f853c7338a6",
       "reason": "Add migration 0079 public website review budget index to explicit chain and baseline counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-11-30",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "6c1a72f789871182704ea03b429b456db87a80d1b49ca8d09f3e78b4ca54c98d",
+      "sha256": "9263eb0e1a26395ecef047604229581dbaaa28dca34810d89ad08a34906fc33a",
+      "reason": "Add migration 0080 business cases (two tables) to explicit chain, baseline and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-11-30",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "00915e76b063467034c30e60e37afe62a9741f5042abb7c74b5e4f853c7338a6",
+      "sha256": "c0532be02f632d16ad4a8e13598408da708eb9291a2755e078e6ba186c1680c3",
+      "reason": "Add migration 0080 business cases (two tables) to explicit chain, baseline and table counts. Preserve full migration, drift and authorization checks."
     }
   ],
   "deletion": {

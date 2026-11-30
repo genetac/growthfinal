@@ -21,6 +21,116 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Business Case (M3) — 30 November 2026
+
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` (uncommitted, after M2).
+
+**Pair `business-case`: 9 of 9 passed** with `npm run test:pair`, against a D1 shim built from the full migration chain. Receipt: `tests/completed/business-case-20261130202706959.json`.
+
+- **4 behavior tests:**
+  - stages advance only on persisted records;
+  - reloading restores the selection, runtime, direction and both artifacts;
+  - details only completes Assess without a scan claim;
+  - the Case bar and the module workspace are wired to the case API.
+- **5 boundary tests:**
+  - a stale revision is refused and leaves no receipt;
+  - no cross-workspace or out-of-scope access, and viewers are read-only;
+  - new evidence, re-confirmed identity and changed selection mark results stale;
+  - recording needs a confirmed identity and a selection;
+  - strict input validation, and the route authorizes and bounds requests.
+
+**Migrations and schema**
+
+- `node scripts/migrate-local.mjs` applied 0000–0080 through wrangler to this machine's local D1. Existing local data was kept.
+- `scripts/check-schema-conformance.mjs` passed: 2,280 columns, none missing.
+- Migration tests passed:
+  - `tests/d1-migration-chain.test.mjs` 7 of 7;
+  - `tests/d1-upgrade-transition.test.mjs` 5 of 5;
+  - `tests/d1-runtime-bootstrap.test.mjs` 3 of 3;
+  - `tests/migration-harness.test.mjs` 1 of 1.
+- The first two pin migration and table counts. They were updated for 0080, and the Stage 1 hash revisions are recorded in `tests/archive/stage-1.json`.
+
+**Other checks**
+
+- `npm run typecheck`, `npm run verify:atlas` (roadmap now 3 of 8 verified) and eslint on the changed files were clean.
+- Related pairs passed:
+  - `atlas-workspace` 11, `atlas-graph` 10, `connected-module-workspace` 4, `module-connection-growth-plan` 4, `business-growth-workflow` 8, `proposal-review-handoff` 4, `client-website-review` 4, `website-implementation-plan` 6;
+  - `scan-archive` 10 and `release-handover` 5, both run directly.
+
+**Browser check**
+
+The local dev server ran on the migrated local D1 with one synthetic business, "Atlas Test Dental" (`example.test`), and a confirmed research request inserted locally.
+
+- The Case bar showed Discover and Confirm done, with Research as the next step.
+- Applying a starter autosaved revision 2. Save as proposal gave revision 3, with Propose done and Build needing you.
+- Removing an area made the proposal stale at revision 4. After clearing session storage and reloading, the case restored the selection.
+- "No website · details only" in the Case bar completed Assess at revision 5, and the workspace picked it up.
+- The same Case bar appeared on the dossier screen.
+- The local `business_case_events` table held receipts 1–5 in order, plus the `module-proposal` artifact.
+- Fixed during the check: the workspace showed its own commands as changes made elsewhere.
+
+**Not checked**
+
+- A two-tab conflict in the browser; the revision conflict is covered by the boundary test.
+- Recording a website assessment from a live scan in the browser; it is covered by store tests only.
+- `npm run test:regression` refused to start because of the PHP CLI extension prerequisite noted for M1.
+
+## Shared Atlas workspace (M2) — 30 November 2026
+
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` after `8f83fc2` (M1).
+
+**Pair `atlas-workspace`: 11 of 11 passed** with `npm run test:pair`. Receipt: `tests/completed/atlas-workspace-20261130195730082.json`.
+
+- **6 behavior tests:**
+  - all 61 areas are reachable on the map;
+  - the selection matches `moduleWorkspaceModel`;
+  - active-area edges equal the merged relations;
+  - Connect counts equal the graph edges;
+  - all 60 packs link back to their areas;
+  - the kit is shared by the workspace and the project map;
+  - views, presets, journeys and the roadmap come from the generated sources.
+- **5 boundary tests:**
+  - no internal paths, endpoints, notes or drafting aids in the customer view;
+  - areas added automatically cannot be unticked;
+  - the twelve-line intake limit is explained;
+  - hostile and stale input is handled;
+  - the roadmap ticks only from a passing receipt and fails when stale.
+
+**Static and generated checks**
+
+- `npm run atlas:build` regenerated the roadmap: 2 of 8 milestones verified (M1, M2).
+- Before that, `npm run verify:atlas` correctly refused the roadmap as stale once the new receipt existed.
+- `npm run verify:atlas`, `npm run typecheck` and `npm run verify:module-connections` passed.
+- eslint on the changed files was clean.
+
+**Related pairs: 42 of 42 passed.** `atlas-graph` 10, `connected-module-workspace` 4, `module-connection-growth-plan` 4, `business-growth-workflow` 8, `proposal-review-handoff` 4, `client-website-review` 4, `website-implementation-plan` 6, `solution-suggestions-ui` 2.
+
+**Browser check** on the local Vite dev server (`growth-os-dev`), 1440×900 and 375×812.
+
+- **User `/app`:** Map with status badges, legend and journey overlay.
+  - The restaurant starter gave 6 chosen + 1 added.
+  - The inspector, step 03 and the map heading stayed in step.
+  - Connect refocused both the ring and the inspector.
+  - Adding a suggested partner from the kit moved the count to 7 of 12 everywhere.
+  - Building blocks showed 60 blocks, 3 used by the selection, with no internal notes.
+  - Step 03 showed the same kit.
+- **Admin `?view=modules`:**
+  - the same selection carried over;
+  - the Plan view showed M0 open, M1 verified and M2 proposed before the receipt;
+  - the compiled package showed 13 modules, 11 admin sections and 5 connections.
+- **Customer scope map (My plan, `fromMap` handoff):** the 7 areas, marks, relationships and full kit appeared.
+- **Mobile:** Connect stacked without horizontal overflow.
+- **Fixed during the check:**
+  - a hydration mismatch from a two-part SVG `<title>`;
+  - overlapping Connect orbs, by moving to a needs/partners column layout with a "used by" strip.
+
+**Not checked in the browser**
+
+- Admin project desks: the local D1 database here has no `workspaces` table, a local environment gap unrelated to this change. Its `ArchitectureMap` is the same component checked through the customer map.
+- `node tests/run-all-tests.cjs`, `npm run test:regression` and `verify:all`: not rerun, because the PHP CLI extension prerequisite noted for M1 still applies.
+
+These are planning views, not live installation, provider or client acceptance.
+
 ## Atlas graph (M1) — 30 November 2026
 
 Local Windows run, Node 24.22.0, PHP 8.3.36, on `feature/engine-atlas` (base `3bc6207`, the `codex/connected-module-workspace` tip, which contains `origin/main` `9c3fe8d`).
