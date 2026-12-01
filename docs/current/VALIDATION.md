@@ -21,6 +21,59 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Security hardening, phase 2 — 1 December 2026
+
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` (uncommitted, after M3).
+
+**Four new pairs, 48 of 48 passed** with `npm run test:pair`, then saved with `npm run test:complete`:
+
+| Pair | Tests | Receipt |
+|---|---|---|
+| `security-headers` | 11 | `tests/completed/security-headers-20261201101451480.json` |
+| `public-write-guard` | 13 | `tests/completed/public-write-guard-20261201101458334.json` |
+| `vault-rotation` | 11 | `tests/completed/vault-rotation-20261201101505945.json` |
+| `activity-seal` | 13 | `tests/completed/activity-seal-20261201101513523.json` |
+
+They run against a D1 shim built from the full migration chain (new helper `tests/helpers/migrated-d1.mjs`). Turnstile verification is tested with a stand-in for Cloudflare's endpoint; no real Turnstile call was made.
+
+**Kept tests updated** (revisions recorded in `tests/archive/stage-1.json`):
+
+- `tests/d1-migration-chain.test.mjs` and `tests/d1-upgrade-transition.test.mjs`: migration count 80, applied 39, tables 207, and the six new append-only triggers.
+- `tests/fail-closed-auth-f02.test.mjs`: the worker's two new imports in the import map, plus an assertion that a public response carries the security headers.
+- These three, plus `tests/d1-runtime-bootstrap.test.mjs`, pass.
+
+**Wider run.** All 226 test files that do not need PHP by name (current stage plus kept regression tests) ran together: 605 tests, 529 passed, 74 failed, 2 skipped. One failure was this change (`fail-closed-auth-f02`, fixed above). The other 73 are this machine's environment:
+
+- PHP 8.3 without the PDO SQLite driver or curl (58);
+- a Python cp1252 decode error while copying `engagement/` files (10);
+- npm notice lines in output that two growth-rules tests expect to be clean (2);
+- JSON or runtime mismatches caused by the PHP errors (3).
+
+`node tests/run-all-tests.cjs` and `npm run test:regression` still refuse to start without the PHP extensions.
+
+**Migrations and schema**
+
+- `node scripts/migrate-local.mjs` applied `0081_security_hardening` to the local D1 and kept the existing data.
+- `scripts/check-schema-conformance.mjs` reported no missing columns.
+
+**Other checks**
+
+- `npm run typecheck` was clean.
+- eslint on the changed files: no errors (two existing warnings in `lib/project-operations.ts`).
+
+**Dev server check** (`npx vite`, local mode)
+
+- `/app` and `/admin` send the nonce CSP and the base headers. Every rendered `<script>` carried the nonce. Both pages hydrated with no CSP violations from the new policy.
+- The client demo frame loaded in an iframe. Its own meta CSP blocks one demo image (`seed/proto-7.webp`), as it did before this change.
+- Seven POSTs to `/api/welcome-intake`: five reached the handler (400, empty body), and the sixth and seventh returned 429 with `Retry-After: 45`.
+- `GET /api/security` as the local owner returned the activity-log verification (no events locally) and the bot check as not configured. The vault status said the key is not initialized, because this dev server starts without `GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY`; the local launcher sets one. `POST {"command":"seal-activity"}` found nothing to seal.
+
+**Not verified**
+
+- A hosted deployment: the headers from `public/_headers`, HSTS, Turnstile with real keys, and the scheduled seal and purge on Workers cron.
+- Key rotation on real stored credentials.
+- MFA and passkeys in Cloudflare Access.
+
 ## Business Case (M3) — 30 November 2026
 
 Local Windows run, Node 24.22.0, on `feature/engine-atlas` (uncommitted, after M2).

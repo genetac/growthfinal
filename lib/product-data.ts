@@ -9,7 +9,7 @@ import { researchWebsite } from "./business-link-classification";
 import { discoveryIdentityKey, normalizeDiscoveryObservation, readDiscoveryObservation, sameBusinessLocation } from "./discovery-identity";
 import { observationOfBusiness, persistDiscoveryCandidates } from "./discovery-persistence";
 import { env } from "cloudflare:workers";
-import { and, desc, eq, gte, inArray, lt, ne } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, lt, ne, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { ensureRuntimeSchema } from "@/db/bootstrap";
 import {
@@ -535,9 +535,10 @@ async function purgeLegacyDemoData(workspaceId: string) {
   await db
     .delete(siteStudioProfiles)
     .where(inArray(siteStudioProfiles.businessId, demoIds));
+  // Sealed activity events are append-only (migration 0081); only unsealed demo events are removed.
   await db
     .delete(activityEvents)
-    .where(inArray(activityEvents.businessId, demoIds));
+    .where(and(inArray(activityEvents.businessId, demoIds), sql`${activityEvents.id} NOT IN (SELECT event_id FROM activity_event_chain)`));
   await db.delete(businesses).where(inArray(businesses.id, demoIds));
 }
 

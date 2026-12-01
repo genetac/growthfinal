@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "9263eb0e1a26395ecef047604229581dbaaa28dca34810d89ad08a34906fc33a",
+      "sha256": "29a479ec80be39a4ac0fcec2e6cf68a80554f08a57b15a8a394b945ce6c80aa5",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "c0532be02f632d16ad4a8e13598408da708eb9291a2755e078e6ba186c1680c3",
+      "sha256": "9a1c013e5fcbcd65d4148c5324694df314492765cba0a2abe4da7b1a730b70b1",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -1246,7 +1246,7 @@
     },
     {
       "path": "tests/fail-closed-auth-f02.test.mjs",
-      "sha256": "f38231aa0f08123c36aa866786d666dcfda1e3744248e8424ecb42bd4b5bc4f8",
+      "sha256": "0b4d8ad361b74432ae49d5aa3b10e050b9c1982389379deaaceb14c1ca3c842e",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2593,6 +2593,27 @@
       "previousSha256": "00915e76b063467034c30e60e37afe62a9741f5042abb7c74b5e4f853c7338a6",
       "sha256": "c0532be02f632d16ad4a8e13598408da708eb9291a2755e078e6ba186c1680c3",
       "reason": "Add migration 0080 business cases (two tables) to explicit chain, baseline and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "9263eb0e1a26395ecef047604229581dbaaa28dca34810d89ad08a34906fc33a",
+      "sha256": "29a479ec80be39a4ac0fcec2e6cf68a80554f08a57b15a8a394b945ce6c80aa5",
+      "reason": "Add migration 0081 security hardening (rate-limit counters, activity seals and chain, six append-only triggers) to explicit chain, trigger list, baseline and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "c0532be02f632d16ad4a8e13598408da708eb9291a2755e078e6ba186c1680c3",
+      "sha256": "9a1c013e5fcbcd65d4148c5324694df314492765cba0a2abe4da7b1a730b70b1",
+      "reason": "Add migration 0081 security hardening (rate-limit counters, activity seals and chain, six append-only triggers) to explicit chain, trigger list, baseline and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "tests/fail-closed-auth-f02.test.mjs",
+      "previousSha256": "f38231aa0f08123c36aa866786d666dcfda1e3744248e8424ecb42bd4b5bc4f8",
+      "sha256": "0b4d8ad361b74432ae49d5aa3b10e050b9c1982389379deaaceb14c1ca3c842e",
+      "reason": "The worker now imports the security header and public write guard modules (security hardening, phase 2); add them to the explicit import map and assert that a public response carries the security headers. Preserve every fail-closed and public-endpoint check."
     }
   ],
   "deletion": {

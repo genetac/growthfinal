@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 30 November 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
+Updated: 1 December 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
 
 ## Baseline and priorities
 
@@ -25,6 +25,31 @@ Do not load every verification report or every versioned contract into context. 
 rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
 The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. Current Python stealth/error rendering fallback and robots-error allow were observed, not fixed by the planning update. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+
+## Security hardening, phase 2 (1 December 2026, branch `feature/engine-atlas`)
+
+This phase follows the full system audit. It is implemented and verified locally, not on a hosted deployment. Operating details are in the [engine operations and security reference](ENGINE-INTEGRITY-RELEASE.md#security-controls-phase-2-hardening-1-december-2026).
+
+- **Security headers and CSP** (`lib/security-headers.ts`, `worker/index.ts`, `public/_headers`). Every response gets the base headers. Rendered pages get a per-request nonce CSP without inline scripts. HSTS is sent on hosted HTTPS only. Pair: `security-headers`.
+- **Public-form protection** (`lib/public-write-guard.ts`, migration `0081_security_hardening`):
+  - Unauthenticated writes are rate limited per client without storing addresses.
+  - Intake, website check, orders and plan requests show Cloudflare Turnstile once its keys are configured. The worker verifies the token and fails closed.
+  - Pair: `public-write-guard`.
+- **Vault key rotation** (`lib/credential-vault.ts`, `lib/credential-rotation.ts`). Values carry a key id. Previous keys still decrypt. An owner-run rotation re-encrypts every stored encrypted column. Pair: `vault-rotation`.
+- **Tamper-evident activity log** (`lib/activity-seal.ts`, migration 0081). Events are append-only and sealed in hash-chained batches by the scheduled task. Verification names the first broken seal. Pair: `activity-seal`.
+- **Owner route** `/api/security`: status, rotation and sealing, for the unrestricted owner only.
+
+**Still open from the audit:**
+
+- MFA and passkeys: a Cloudflare Access policy setting, not code; nothing here can confirm it.
+- Turnstile keys: not configured anywhere yet.
+- An external copy of the latest seal hash.
+- A security screen in Admin.
+- AI isolation of untrusted text.
+- The Growth Shield scanner.
+- Hosted proof: CI startup, a live receipt and a restore drill.
+
+The client demo frame's own meta CSP blocks one demo image (`seed/proto-7.webp`). This was already the case before this phase and was left unchanged.
 
 ## Engine, Atlas and Business Case (30 November 2026, branch `feature/engine-atlas`)
 

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "security-headers",
+  "status": "completed",
+  "completedAt": "2026-12-01T10:14:51.480Z",
+  "sourceBaseCommit": "29ecb8715a35f3e24b19aaca489f41bad46162d8",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/security-headers/behavior.test.mjs tests/pairs/security-headers/boundaries.test.mjs",
+  "result": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "6dfb006edbfc22afb75ab4ee98530260f14e6472bf1fc9aa4a2823309e61b85e",
+  "testFiles": [
+    {
+      "path": "tests/pairs/security-headers/behavior.test.mjs",
+      "sha256": "6642e1262740d957d0e118334cb831b2c302e95eca359768d5f8001368007af4"
+    },
+    {
+      "path": "tests/pairs/security-headers/boundaries.test.mjs",
+      "sha256": "9bf8a55b830a9e6670172324880287aea91d106efea9ebdbf38d52bdd62a525c"
+    }
+  ]
+}

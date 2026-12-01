@@ -657,6 +657,70 @@
         }
       ],
       "receipt": "tests/completed/business-case-20261130202706959.json"
+    },
+    {
+      "id": "security-headers",
+      "purpose": "Every worker response carries nosniff, referrer, permissions, opener and framing headers; rendered HTML gets a per-request nonce Content-Security-Policy that vinext stamps on its scripts (no unsafe-inline scripts), HSTS only on hosted HTTPS, and existing policies (sandboxed site previews) and static asset HTML are left as they are.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/security-headers/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/security-headers/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/security-headers-20261201101451480.json"
+    },
+    {
+      "id": "public-write-guard",
+      "purpose": "Unauthenticated writes (intake, upload, public website check, orders, plan requests, proposal and dossier replies, analytics) are rate limited per client and hour in D1 without storing raw addresses, and the intake, website check, order and plan-request forms send a Cloudflare Turnstile token that the worker verifies and fails closed on once the secret is configured.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/public-write-guard/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/public-write-guard/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/public-write-guard-20261201101458334.json"
+    },
+    {
+      "id": "vault-rotation",
+      "purpose": "The credential vault writes key-id tagged values with the header bound as authenticated data, still opens older values with the current or a previous key, re-encrypts every stored encrypted column onto the current key with compare-and-swap updates, and never clears or reveals what it cannot read.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/vault-rotation/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/vault-rotation/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/vault-rotation-20261201101505945.json"
+    },
+    {
+      "id": "activity-seal",
+      "purpose": "Activity events are append-only and sealed in hash-chained batches (migration 0081); edits, sealed deletes and seal changes are refused by triggers, and verification pinpoints the first seal broken by an edited, removed or moved event or an edited or relinked seal.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/activity-seal/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/activity-seal/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/activity-seal-20261201101513523.json"
     }
   ]
 }

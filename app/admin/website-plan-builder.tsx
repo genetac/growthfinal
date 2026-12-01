@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect,useRef,useState,type FormEvent} from 'react';
+import {useBotCheck} from '../ui/bot-check';
 import {
   buildWebsiteImplementationPlan,websitePlanDirections,websitePlanGoals,websitePlanGroups,
   type WebsiteImplementationPlan,type WebsitePlanDirection,type WebsitePlanGoal,type WebsitePlanInput,
@@ -38,6 +39,7 @@ export function WebsitePlanBuilder({
   const [source,setSource]=useState<'url'|'zip'|'research'>(initialBusinessId&&!clientScanToken?'research':'url');
   const [researchContext,setResearchContext]=useState<WebsiteResearchContext|null>(null),[researchError,setResearchError]=useState('');
   const [goals,setGoals]=useState<WebsitePlanGoal[]>([]);
+  const bot=useBotCheck();
   const [direction,setDirection]=useState<WebsitePlanDirection>('visibility');
   const [plans,setPlans]=useState<WebsiteImplementationPlan[]>([]);
   const plan=plans.find(option=>option.direction?.id===direction)??plans[0];
@@ -84,12 +86,12 @@ export function WebsitePlanBuilder({
       }else{
         const url=websitePlanUrl(String(data.get('website')||''));
         const response=await fetch(clientScanToken?'/api/website-assessment/public':'/api/website-assessment',{
-          method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
+          method:'POST',headers:{'Content-Type':'application/json',...(clientScanToken?bot.headers():{})},signal:controller.signal,
           body:JSON.stringify(clientScanToken?{url:url.href,token:clientScanToken}:{url:url.href,projectKey}),
         });
         const body=await response.json() as WebsiteObservation & {error?:string};
         if(!response.ok){
-          if([401,403].includes(response.status)){setAuthRequired(true);throw Error(clientScanToken?(body.error||'This client invitation is unavailable. Request a fresh link.'):'Website link scans need an active client invitation or an authorized workspace session. Open your invitation or use the local launcher. ZIP assessment runs in this browser.');}
+          if([401,403].includes(response.status)&&!String((body as {code?:string}).code||'').startsWith('bot_check')){setAuthRequired(true);throw Error(clientScanToken?(body.error||'This client invitation is unavailable. Request a fresh link.'):'Website link scans need an active client invitation or an authorized workspace session. Open your invitation or use the local launcher. ZIP assessment runs in this browser.');}
           if(!allowPreliminary||response.status<500)throw Error(body.error||'The website could not be reviewed.');
           observation=await uncollectedWebsite(url.href,body.error||'The website could not be reviewed.');
         }else observation=body;
@@ -116,6 +118,7 @@ export function WebsitePlanBuilder({
       if(!controller.signal.aborted)setError(error instanceof Error?error.message:'The proposal could not be prepared.');
     }finally{
       running.current=null;
+      if(clientScanToken)bot.reset();
       if(!controller.signal.aborted)setLoading(false);
     }
   }
@@ -198,6 +201,7 @@ export function WebsitePlanBuilder({
           <details className="wp-build-options" open><summary>Business goals and implementation preferences</summary><label className="wp-enrichment"><input type="checkbox" name="feature-enrichment"/> Add the selected features to the existing website as part of the visibility proposal</label><p>Keep the current site and plan only the approved booking, enquiry, ordering or other additions. Existing systems and integration points still need review.</p>{buildOptions}</details>
         </>:buildOptions}
         <details className="wp-build-options"><summary>Existing tools and connection support</summary><p>Tell us which capabilities you already use. These are your reports, not verified scan findings; compatible tools should be retained.</p><input aria-label="Find existing capabilities" value={existingSearch} onChange={event=>setExistingSearch(event.target.value)} placeholder="CRM, email, bookings…"/><div className="wp-existing-list">{solutions.filter(row=>!existingSearch||row.title.toLowerCase().includes(existingSearch.toLowerCase())).map(row=><label key={row.id}><input type="checkbox" checked={existingModules.includes(row.id)} onChange={event=>setExistingModules(current=>event.target.checked?[...current,row.id]:current.filter(id=>id!==row.id))}/>{row.title}</label>)}</div><label className="wp-field">Connection support<select value={connectionDelivery} onChange={event=>setConnectionDelivery(event.target.value as ConnectionDeliveryMode)}>{connectionDeliveryModes.map(mode=><option key={mode.id} value={mode.id}>{mode.title}</option>)}</select></label><p>{connectionDeliveryModes.find(mode=>mode.id===connectionDelivery)?.description} Scope and price require agreement; included work is not charged again.</p></details>
+        {clientScanToken&&source==='url'&&bot.widget}
         <button className="cui-primary" type="submit">{loading?'Reviewing the website…':source==='url'?'Scan website and prepare both proposals':'Generate implementation plan'}</button>
       </fieldset>
     </form>

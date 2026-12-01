@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useBotCheck } from "../../ui/bot-check";
 
 type PublicService = {
   id: string;
@@ -66,6 +67,7 @@ export function AgencyOrderForm({
   const [desiredStart, setDesiredStart] = useState("exploring");
   const [capacityNote, setCapacityNote] = useState("");
   const [consent, setConsent] = useState(false);
+  const bot = useBotCheck();
   const [company, setCompany] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -100,7 +102,7 @@ export function AgencyOrderForm({
         try {
           const response = await fetch("/api/orders/submit", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", ...bot.headers() },
             body: JSON.stringify({
               token,
               idempotencyKey: submissionKey.current,
@@ -141,6 +143,7 @@ export function AgencyOrderForm({
           );
         } finally {
           setBusy(false);
+          bot.reset();
         }
       }}
     >
@@ -321,11 +324,12 @@ export function AgencyOrderForm({
         </label>
       </section>
 
+      {bot.widget}
       {error && <p className="agency-order-public-error">{error}</p>}
       <button
         type="submit"
         className="agency-order-submit"
-        disabled={busy || !consent || !selectedServiceIds.length}
+        disabled={busy || !consent || !selectedServiceIds.length || !bot.ready}
       >
         {busy ? "Recording secure request…" : "Send growth request"}
       </button>

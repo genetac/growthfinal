@@ -2,6 +2,7 @@ import {
   check,
   index,
   integer,
+  primaryKey,
   real,
   sqliteTable,
   text,
@@ -2638,7 +2639,7 @@ export const activityEvents = sqliteTable("activity_events", {
   action: text("action").notNull(),
   detail: text("detail").notNull(),
   createdAt: createdAt(),
-}, table => [index("website_review_budget_idx").on(table.workspaceId, table.createdAt, table.detail).where(sql`${table.action} = 'website.public-assessment'`)]);
+}, table => [index("website_review_budget_idx").on(table.workspaceId, table.createdAt, table.detail).where(sql`${table.action} = 'website.public-assessment'`), index("activity_event_created_idx").on(table.createdAt, table.id)]);
 
 export const publicApiCredentials = sqliteTable(
   "public_api_credentials",
@@ -3798,3 +3799,15 @@ export const businessCaseEvents=sqliteTable('business_case_events',{
   command:text('command').notNull(),actor:text('actor').notNull(),attribution:text('attribution').notNull().default('worker'),
   payloadHash:text('payload_hash').notNull(),payloadJson:text('payload_json').notNull().default('{}'),createdAt:text('created_at').notNull(),
 },t=>[uniqueIndex('business_case_event_revision_idx').on(t.caseId,t.revision),index('business_case_event_workspace_idx').on(t.workspaceId,t.createdAt)]);
+
+// Security hardening (migration 0081). Triggers that make the activity log append-only live in the migration.
+export const publicRateLimits=sqliteTable('public_rate_limits',{
+  bucketKey:text('bucket_key').notNull(),windowStart:text('window_start').notNull(),hits:integer('hits').notNull().default(0),expiresAt:text('expires_at').notNull(),
+},t=>[primaryKey({columns:[t.bucketKey,t.windowStart]}),index('public_rate_limit_expiry_idx').on(t.expiresAt)]);
+export const activityEventSeals=sqliteTable('activity_event_seals',{
+  seq:integer('seq').primaryKey(),eventCount:integer('event_count').notNull(),firstCreatedAt:text('first_created_at').notNull(),lastCreatedAt:text('last_created_at').notNull(),
+  eventsHash:text('events_hash').notNull(),previousHash:text('previous_hash').notNull(),sealHash:text('seal_hash').notNull(),sealedAt:text('sealed_at').notNull(),
+});
+export const activityEventChain=sqliteTable('activity_event_chain',{
+  eventId:text('event_id').primaryKey(),sealSeq:integer('seal_seq').notNull(),
+},t=>[index('activity_event_chain_seal_idx').on(t.sealSeq)]);

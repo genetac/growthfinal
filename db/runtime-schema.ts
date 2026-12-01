@@ -1931,6 +1931,13 @@ CREATE TABLE IF NOT EXISTS business_case_events (
 CREATE UNIQUE INDEX IF NOT EXISTS business_case_event_revision_idx ON business_case_events (case_id,revision);
 CREATE INDEX IF NOT EXISTS business_case_event_workspace_idx ON business_case_events (workspace_id,created_at);
 
+CREATE TABLE IF NOT EXISTS public_rate_limits (bucket_key text NOT NULL, window_start text NOT NULL, hits integer NOT NULL DEFAULT 0, expires_at text NOT NULL, PRIMARY KEY (bucket_key,window_start));
+CREATE INDEX IF NOT EXISTS public_rate_limit_expiry_idx ON public_rate_limits (expires_at);
+CREATE TABLE IF NOT EXISTS activity_event_seals (seq integer PRIMARY KEY NOT NULL, event_count integer NOT NULL, first_created_at text NOT NULL, last_created_at text NOT NULL, events_hash text NOT NULL, previous_hash text NOT NULL, seal_hash text NOT NULL, sealed_at text NOT NULL);
+CREATE TABLE IF NOT EXISTS activity_event_chain (event_id text PRIMARY KEY NOT NULL, seal_seq integer NOT NULL);
+CREATE INDEX IF NOT EXISTS activity_event_chain_seal_idx ON activity_event_chain (seal_seq);
+CREATE INDEX IF NOT EXISTS activity_event_created_idx ON activity_events (created_at,id);
+
 `
   .replace(/\s+/g, " ")
   .trim();
