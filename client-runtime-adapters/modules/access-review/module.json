@@ -10,5 +10,6 @@
   "adminLabel": "Access reviews",
   "acceptance": "Access reviews: as owner start a cycle at /growth-console.html?module=access-review and complete one check. Do not store passwords or keys in the notes.",
   "dataClasses": ["security-record"],
-  "optional": ["staff-onboarding"]
+  "optional": ["staff-onboarding"],
+  "connections": []
 }

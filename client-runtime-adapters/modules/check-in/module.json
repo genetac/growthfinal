@@ -10,5 +10,6 @@
   "adminLabel": "Check-in",
   "acceptance": "Check-in: record a guest and a member arrival at /growth-console.html?module=check-in. With memberships installed, an expired member is refused unless a reason is given. Scanners and door control are separate integrations.",
   "dataClasses": ["customer-contact", "attendance-record"],
-  "optional": ["memberships", "classes", "door-access"]
+  "optional": ["memberships", "classes", "door-access"],
+  "connections": []
 }

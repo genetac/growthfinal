@@ -27,6 +27,6 @@ final class Store extends QueueStore {
   }
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
  ['identity'=>fn($c,$p)=>['identity'=>$c['store']->identity()]],
  ['confirm-identity'=>fn($c,$b)=>$c['store']->confirmIdentity($b['identity']??null,$c['actor'],$c['now'])]);

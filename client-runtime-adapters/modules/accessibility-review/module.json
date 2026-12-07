@@ -10,5 +10,6 @@
   "adminLabel": "Accessibility",
   "acceptance": "Accessibility: start a review of one journey at /growth-console.html?module=accessibility-review, test it by keyboard and screen reader, and close findings only with retest evidence. Do not publish a compliance claim based on this record.",
   "dataClasses": ["business-operational"],
-  "optional": ["website", "visual-editor"]
+  "optional": ["website", "visual-editor"],
+  "connections": []
 }

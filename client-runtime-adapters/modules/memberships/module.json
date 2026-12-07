@@ -10,5 +10,6 @@
   "adminLabel": "Memberships",
   "acceptance": "Memberships: as owner add a plan at /growth-console.html?module=memberships, enrol a test member and use a visit. Payments are taken and recorded outside this module unless a billing provider is separately connected.",
   "dataClasses": ["customer-contact", "entitlement-record"],
-  "optional": ["check-in", "classes", "payments", "customer-portal", "invoicing"]
+  "optional": ["check-in", "classes", "payments", "customer-portal", "invoicing"],
+  "connections": []
 }

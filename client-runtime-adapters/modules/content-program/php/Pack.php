@@ -11,4 +11,4 @@ final class Store extends QueueStore {
   if($to==='published'&&!V::truthy($data['publishedLink']??null))V::bad('invalid_state','Record where it was published.');
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']));
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']));

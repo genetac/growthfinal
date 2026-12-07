@@ -41,5 +41,6 @@
       "every": "daily",
       "purpose": "Cancelled source orders and evidence validity for every order in fulfilment."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

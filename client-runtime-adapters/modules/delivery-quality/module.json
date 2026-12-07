@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Target dates, cancelled source jobs and evidence validity for every check."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

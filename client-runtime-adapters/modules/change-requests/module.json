@@ -10,5 +10,6 @@
   "adminLabel": "Support requests",
   "acceptance": "Support requests: report a test fault at /growth-console.html?module=change-requests, agree scope as owner, and close it after checking the fix. Response times come from the support agreement.",
   "dataClasses": ["business-operational"],
-  "optional": []
+  "optional": [],
+  "connections": []
 }

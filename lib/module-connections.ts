@@ -7,7 +7,7 @@ export const connectionDeliveryModes=[
  {id:'managed',title:'Implementation & care',description:'Scope adapter work, staged rollout, handover and ongoing checks with Growthfinal.'},
 ] as const;
 export type ConnectionDeliveryMode=typeof connectionDeliveryModes[number]['id'];
-export type ModuleConnection={id:string;from:string;to:string;kind:'required'|'recommended'|'conditional'|'included';relation:'required'|'recommended'|'conditional'|'included';when:string;reason:string;implementation:'native-source'|'foundation'|'review-required';implementationLabel:string;dataFlow:string;sourceBindings:typeof nativeModuleBindings[number][];guidance:string[];acceptance:string[];commercial:string};
+export type ModuleConnection={id:string;from:string;to:string;kind:'required'|'recommended'|'conditional'|'included';relation:'required'|'recommended'|'conditional'|'included';prerequisite:boolean;when:string;reason:string;implementation:'native-source'|'foundation'|'review-required';implementationLabel:string;dataFlow:string;sourceBindings:typeof nativeModuleBindings[number][];guidance:string[];acceptance:string[];commercial:string};
 const priority={required:4,included:3,recommended:2,conditional:1};
 const rows=new Map<string,ModuleConnection>();
 for(const s of solutions){
@@ -20,7 +20,10 @@ for(const s of solutions){
   const sourceBindings=nativeModuleBindings.filter(b=>s.modules.includes(b.consumer as typeof s.modules[number])&&target.modules.includes(b.provider as typeof s.modules[number]));
   const foundation=s.modules.some(m=>target.modules.includes(m))&&relation==='required';
   const implementation=sourceBindings.length?'native-source':foundation?'foundation':'review-required';
-  rows.set(id,{id,from:s.id,to:target.id,kind:relation,relation,
+  // Only catalog requirements are prerequisites (selection adds them). A delivery scope can also mark a link required,
+  // but only under the condition in its "when" text, so it stays a recommendation to review.
+  const prerequisite=s.requires.includes(target.id as typeof s.requires[number]);
+  rows.set(id,{id,from:s.id,to:target.id,kind:relation,relation,prerequisite,
    when:[...new Set([old?.when,link.when].filter(Boolean))].join(' '),reason:[...new Set([old?.reason,link.reason].filter(Boolean))].join(' '),implementation,
    implementationLabel:implementation==='native-source'?'Native connection source · verify setup':implementation==='foundation'?'Shared foundation · verify configuration':'Connection design / adapter review needed',
    dataFlow:sourceBindings.length?`${target.title} supplies a declared read model to ${s.title}. This does not imply automatic writes or campaign delivery.`:'Agree the trigger, data direction and authoritative records before connecting these workflows.',sourceBindings,
@@ -41,7 +44,7 @@ export function internalModuleConnections(id:string){
 }
 export function recommendedModuleConnections(selected:string[]){
  const chosen=new Set(selected);
- return moduleConnections.filter(row=>chosen.has(row.from)&&!chosen.has(row.to)&&row.relation!=='required').map(row=>({...row,module:solutions.find(s=>s.id===row.to)!}));
+ return moduleConnections.filter(row=>chosen.has(row.from)&&!chosen.has(row.to)&&!row.prerequisite).map(row=>({...row,module:solutions.find(s=>s.id===row.to)!}));
 }
 export function connectionReview(selected:string[],mode:ConnectionDeliveryMode='guide'){
  const chosen=new Set(selected),delivery=connectionDeliveryModes.find(row=>row.id===mode)??connectionDeliveryModes[0];

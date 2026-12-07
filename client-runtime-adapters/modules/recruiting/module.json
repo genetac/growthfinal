@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Candidate-data retention dates and evidence validity for every vacancy."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

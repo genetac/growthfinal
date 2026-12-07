@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Response deadlines and evidence validity for every open dispute."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

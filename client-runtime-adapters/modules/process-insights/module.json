@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Cases open longer than their target and evidence validity."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

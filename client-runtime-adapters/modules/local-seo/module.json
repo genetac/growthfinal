@@ -10,5 +10,6 @@
   "adminLabel": "Profile changes",
   "acceptance": "Profile changes: take one real change from proposed to verified at /growth-console.html?module=local-seo. Edits are made on each platform by an authorized person; this module records approval and evidence.",
   "dataClasses": ["business-public"],
-  "optional": ["citations", "analytics"]
+  "optional": ["citations", "analytics"],
+  "connections": []
 }

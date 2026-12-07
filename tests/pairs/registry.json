@@ -609,6 +609,22 @@
         }
       ],
       "receipt": "tests/completed/proposal-review-handoff-20261112075053452.json"
+    },
+    {
+      "id": "module-atlas",
+      "purpose": "Code Atlas: every layer of the module system is read from source with file and line (catalog, backbone, module.json, contracts, Node and PHP handlers, shared views, settings and connections, schedules, engine events, generated kits) and checked for correspondence; packs declare their host connections, plans list each connection's settings per runtime, PHP queue packs match Node's public surface, and a modified copy with broken layers fails with the file named.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-atlas/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-atlas/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-atlas-20261207201850172.json"
     }
   ]
 }

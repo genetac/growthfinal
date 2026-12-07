@@ -12,5 +12,6 @@
   "adminLabel": "Privacy requests",
   "acceptance": "Privacy requests: submit a test request at /growth-console.html?module=privacy-requests&mode=public, confirm identity, run the export in each installed module and complete it as owner. Retention exceptions and refusals need adviser review.",
   "dataClasses": ["customer-contact", "privacy-record"],
-  "optional": ["crm", "messaging", "invoicing"]
+  "optional": ["crm", "messaging", "invoicing"],
+  "connections": []
 }

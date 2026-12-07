@@ -13,5 +13,5 @@ final class Store extends QueueStore {
   return $this->tx(fn()=>array_map(fn($t)=>$this->create(['title'=>V::text($t,200,'invalid_item','Task'),'assignee'=>$name,'dueDate'=>$due,'data'=>['module'=>$module,'role'=>$role]],$who,$now),$tasks));
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,[],
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,[],
  ['assign-module'=>fn($c,$b)=>$c['store']->assignModule(V::field($b,'person'),V::field($b,'module'),V::field($b,'role'),$b['tasks']??null,V::field($b,'due'),$c['actor'],$c['now'])]);

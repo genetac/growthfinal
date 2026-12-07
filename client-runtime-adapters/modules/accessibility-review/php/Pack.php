@@ -21,6 +21,6 @@ final class Store extends QueueStore {
   return $this->tx(fn()=>array_map(fn($c)=>$this->create(['title'=>'Check '.implode(' ',array_slice(explode(' ',$c[0]),1)).' — '.$journey,'dueDate'=>$due??null,'data'=>['journey'=>$journey,'criterion'=>$c[0],'severity'=>'moderate','method'=>$c[1],'observation'=>'To be checked']],$who,$now),$checks));
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
  ['summary'=>fn($c,$p)=>$c['store']->summary()],
  ['start-journey'=>fn($c,$b)=>$c['store']->startJourney(V::field($b,'journey'),$c['actor'],$c['now'],$b['dueDate']??null)]);

@@ -10,5 +10,6 @@
   "adminLabel": "Advertising",
   "acceptance": "Advertising: draft and approve a campaign at /growth-console.html?module=ad-campaigns, launch it on the ad platform yourself, record its campaign ID and one day of spend from the platform report.",
   "dataClasses": ["business-operational", "financial-record"],
-  "optional": ["site-analytics", "keyword-research", "ai-budgets"]
+  "optional": ["site-analytics", "keyword-research", "ai-budgets"],
+  "connections": []
 }

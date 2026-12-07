@@ -12,5 +12,6 @@
   "adminLabel": "Classes",
   "acceptance": "Classes: as owner set the time zone, add a class type and schedule sessions at /growth-console.html?module=classes, then book a test place from the public timetable. No reminder or cancellation message is sent; inform people yourself.",
   "dataClasses": ["customer-contact", "attendance-record"],
-  "optional": ["memberships", "payments", "check-in"]
+  "optional": ["memberships", "payments", "check-in"],
+  "connections": []
 }

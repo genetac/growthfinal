@@ -20,5 +20,5 @@ final class Store extends QueueStore {
  /** Segment counts for the owner to inspect before planning more follow-ups. */
  public function segments():array|\stdClass{$out=[];foreach($this->list(['limit'=>500]) as $i){$s=V::field((array)$i['data'],'segment');$out[$s][$i['state']]=($out[$s][$i['state']]??0)+1;}return $out?:new \stdClass;}
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
  ['segments'=>fn($c,$p)=>['segments'=>$c['store']->segments()]]);

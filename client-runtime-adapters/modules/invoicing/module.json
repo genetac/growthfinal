@@ -10,5 +10,6 @@
   "adminLabel": "Invoices",
   "acceptance": "Invoicing: as owner set seller details at /growth-console.html?module=invoicing, then draft, review and issue a test invoice and print it at /growth-document.html?module=invoicing&id=… Have the accountant confirm tax rates, numbering, wording and retention before real use. Issued invoices are retained on customer erasure. No email, gateway or accounting sync is sent.",
   "dataClasses": ["customer-contact", "financial-record"],
-  "optional": ["quotes", "payments", "accounting", "transactional-email"]
+  "optional": ["quotes", "payments", "accounting", "transactional-email"],
+  "connections": []
 }

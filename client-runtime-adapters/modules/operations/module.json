@@ -13,5 +13,6 @@
   "adminLabel": "Operations",
   "acceptance": "Operations: take a backup and run a restore drill at /growth-console.html?module=operations, schedule the backup (and an offsite encrypted copy) with the host, and point an uptime monitor at /api/operations?query=status. The kit's own site database and uploads follow the existing operations guide.",
   "dataClasses": ["business-operational"],
-  "optional": []
+  "optional": [],
+  "connections": ["storage.backups"]
 }

@@ -10,5 +10,6 @@
   "adminLabel": "Field jobs",
   "acceptance": "Field jobs: take a test job to completion at /growth-console.html?module=field-service and print a run sheet. This is a browser page; offline use on site is not included. Customer details are erasable after the agreed retention period.",
   "dataClasses": ["customer-contact", "customer-address"],
-  "optional": ["appointments", "quotes", "inventory", "invoicing"]
+  "optional": ["appointments", "quotes", "inventory", "invoicing"],
+  "connections": []
 }

@@ -11,4 +11,4 @@ final class Store extends QueueStore {
   if($to==='handed_off'&&!V::truthy($data['handoff']??null))V::bad('invalid_state','Record who used the draft and where.');
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']));
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']));

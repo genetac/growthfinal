@@ -10,5 +10,6 @@
   "adminLabel": "Listings",
   "acceptance": "Listings: as owner confirm the identity at /growth-console.html?module=citations, then track one real listing to verified with evidence. Submissions are made on each directory by an authorized person.",
   "dataClasses": ["business-public"],
-  "optional": ["local-seo"]
+  "optional": ["local-seo"],
+  "connections": []
 }

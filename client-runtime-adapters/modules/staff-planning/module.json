@@ -10,5 +10,6 @@
   "adminLabel": "Rota",
   "acceptance": "Rota: set the time zone, add staff and a week of shifts at /growth-console.html?module=staff-planning, then clock a test shift and approve it. Working-time rules, overtime and pay rates must be checked with your payroll adviser; this module does not calculate pay.",
   "dataClasses": ["staff-record"],
-  "optional": ["payroll", "accounting", "staff-onboarding"]
+  "optional": ["payroll", "accounting", "staff-onboarding"],
+  "connections": []
 }

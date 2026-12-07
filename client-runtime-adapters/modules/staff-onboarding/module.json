@@ -10,5 +10,6 @@
   "adminLabel": "Onboarding",
   "acceptance": "Onboarding: as owner start a test offboarding checklist at /growth-console.html?module=staff-onboarding and close the access-removal tasks with evidence. Remove the actual admin role in the existing staff settings; this checklist records that it happened.",
   "dataClasses": ["staff-record"],
-  "optional": ["esign", "staff-planning", "payroll"]
+  "optional": ["esign", "staff-planning", "payroll"],
+  "connections": []
 }

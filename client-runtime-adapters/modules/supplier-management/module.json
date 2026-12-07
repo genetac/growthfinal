@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Expiring quotes, late deliveries and evidence validity for every offer."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

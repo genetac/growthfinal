@@ -10,5 +10,6 @@
   "adminLabel": "Budgets",
   "acceptance": "Budgets: set a small test budget at /growth-console.html?module=ai-budgets and confirm a costly feature stops at the limit. Compare monthly use with the provider's own invoice.",
   "dataClasses": ["financial-record"],
-  "optional": ["web-chat", "messaging"]
+  "optional": ["web-chat", "messaging"],
+  "connections": []
 }

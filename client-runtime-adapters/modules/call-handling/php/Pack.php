@@ -66,7 +66,7 @@ final class Store extends QueueStore {
   return ['calls'=>$this->run('UPDATE call_log SET caller=NULL WHERE tenant_id=? AND caller=?',$this->tenant,$c),'callbacks'=>count($ids),'note'=>'Delete the Twilio-hosted recordings in the Twilio console as well.'];});}
 }
 $xml=fn(string $body,int $status=200)=>['status'=>$status,'text'=>$body,'contentType'=>'text/xml; charset=utf-8'];
-$pack=Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
+$pack=Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
  ['calls'=>fn($c,$p)=>['calls'=>$c['store']->calls(($p['day']??'')?:substr($c['now'],0,10))],'settings'=>fn($c,$p)=>['settings'=>$c['store']->settings()]],
  ['configure'=>fn($c,$b)=>$c['store']->configure($b['settings']??null),'erase-caller'=>fn($c,$b)=>$c['store']->eraseCaller(V::field($b,'caller'),$c['actor'],$c['now'])]);
 unset($pack['publicCommands']);

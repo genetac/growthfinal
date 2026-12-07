@@ -11,5 +11,6 @@
   "adminLabel": "Automations",
   "acceptance": "Automations: approve a webhook host, create and enable a test rule at /growth-console.html?module=automations, trigger it once and check the run and delivery logs. Have the host call run-due and dispatch on a schedule.",
   "dataClasses": ["business-operational"],
-  "optional": ["human-handoff"]
+  "optional": ["human-handoff"],
+  "connections": ["automation.webhooks"]
 }

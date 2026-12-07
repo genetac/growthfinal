@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Late shipments, open exceptions and evidence validity for every shipment."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

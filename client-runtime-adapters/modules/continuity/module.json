@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Review dates, overdue drills and evidence validity for every plan."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

@@ -12,5 +12,6 @@
   "adminLabel": "Support inbox",
   "acceptance": "Support inbox: submit a test request at /growth-console.html?module=human-handoff&mode=public, assign and resolve it in the staff console. Replies go through your own phone or email; nothing is sent automatically. Agree a response-time target before promising one.",
   "dataClasses": ["customer-contact", "customer-message"],
-  "optional": ["crm", "transactional-email", "whatsapp", "web-chat"]
+  "optional": ["crm", "transactional-email", "whatsapp", "web-chat"],
+  "connections": []
 }

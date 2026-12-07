@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Factor validity and evidence validity for every open measurement."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

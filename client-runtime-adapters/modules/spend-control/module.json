@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Overspending, unclosed periods and evidence validity for every budget."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

@@ -16,5 +16,5 @@ final class Store extends QueueStore {
  /** Approval totals by state and currency, for the owner's review. */
  public function summary():array|\stdClass{$out=[];foreach($this->list(['limit'=>500]) as $i){$c=V::field((array)$i['data'],'currency');$out[$i['state']][$c]=($out[$i['state']][$c]??0)+(int)($i['data']['amountMinor']??0);}return $out?:new \stdClass;}
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
  ['summary'=>fn($c,$p)=>['totals'=>$c['store']->summary()]]);

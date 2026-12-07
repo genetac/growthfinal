@@ -10,5 +10,6 @@
   "adminLabel": "Content plan",
   "acceptance": "Content plan: take a test piece from idea to published at /growth-console.html?module=content-program. Approval requires supporting facts; publication happens in your website editor or channel by an authorized person.",
   "dataClasses": ["business-content"],
-  "optional": ["website", "visual-editor", "keyword-research"]
+  "optional": ["website", "visual-editor", "keyword-research"],
+  "connections": []
 }

@@ -2,6 +2,7 @@
  * Node/PHP packages. This catalog does not install, convert or run those apps. */
 import {clientModulePackIds,clientModulePackMeta} from './client-module-packs-meta.generated.ts';
 import {clientRuntimePackage,clientSourceRelease,validateDeliveryTarget,validatePreviewOrigin,type ClientDeliveryTarget} from './client-runtime-packages.ts';
+import {kitConnection} from './kit-connections.ts';
 export type BackboneRuntime = 'node' | 'php';
 export type BackboneVertical = 'restaurant' | 'general';
 export const backboneModuleIds = ['business','admin','content','media','seo','locations','menu','pickup','reservations','accounts','email','push','loyalty','crm','intake','appointments','recommendations','payments','social-login','live-updates','ratings','visual-editor','site-ai',...clientModulePackIds] as const;
@@ -76,7 +77,7 @@ export const backboneModules:Module[] = [
 
 backboneModules.push(
   {id:'visual-editor',title:'Visual website editor',dependencies:['content','media','admin'],...both('v1.12.0-rc.15 Puck layouts, rich text, element selection, remembered block toolbar alignment, drag/resize and responsive style overrides. Review the target runtime preview and publish flow before launch.'),connections:[],admin:{title:'Visual editor',permission:'content',endpoint:'/api/admin/cms'},bindings:[{slot:'visual-editor',read:'/api/admin/cms',write:'/api/admin/cms',rule:'Preserve bounded builder documents, draft/revision checks and separate publish permission. Device widths include 360/390/412/430 pixels.'}]},
-  ...clientModulePackMeta.map((pack):Module=>({id:pack.id,title:pack.title,dependencies:['admin'],node:limited(pack.node),php:pack.phpReady?limited(pack.php):missing(pack.php),connections:[],admin:{title:pack.adminLabel,permission:pack.permission,endpoint:'/api/admin/'+pack.id},bindings:[{slot:pack.id,read:(pack.public?'/api/':'/api/admin/')+pack.id,write:'/api/admin/'+pack.id,rule:pack.title+' works without other business modules; optional connections ('+(pack.optional.join(', ')||'none')+') are added only when selected.'}]})),
+  ...clientModulePackMeta.map((pack):Module=>({id:pack.id,title:pack.title,dependencies:['admin'],node:limited(pack.node),php:pack.phpReady?limited(pack.php):missing(pack.php),connections:[...pack.connections],admin:{title:pack.adminLabel,permission:pack.permission,endpoint:'/api/admin/'+pack.id},bindings:[{slot:pack.id,read:(pack.public?'/api/':'/api/admin/')+pack.id,write:'/api/admin/'+pack.id,rule:pack.title+' works without other business modules; optional connections ('+(pack.optional.join(', ')||'none')+') are added only when selected.'}]})),
   {id:'site-ai',title:'AI editing assistant',dependencies:['content','admin'],...both('Owner-configured site AI prepares structured content proposals. Content editors can request drafts; configuration is owner-only. Human application and publish checks remain required.'),connections:['client.ai'],admin:{title:'Site AI assistant',permission:'content',endpoint:'/api/admin/ai'},bindings:[{slot:'ai-proposal',read:'/api/admin/ai',write:'/api/admin/ai',rule:'Keep the provider key encrypted in this client’s runtime. A proposal does not save or publish the page and does not reuse the Growth OS AI vault.'}]},
 );
 export const backboneCoreModules:BackboneModuleId[]=['business','admin','content','media','seo'];
@@ -132,7 +133,9 @@ export function compileClientBackbone(input:unknown) {
   }
   const missingInputs=[...(!profile.origin?['Approved production origin']:[]),...(!profile.market.city?['Target city']:[]),...(!profile.market.country?['Target country']:[]),...(!profile.market.locale?['Content locale']:[]),...(!profile.market.timeZone?['Business time zone']:[]),...((selected.has('pickup')||selected.has('reservations'))&&!profile.market.currency?['Order currency']:[])];
   const supported=modules.filter(row=>row.support.status!=='adapter-required'&&!(profile.vertical!=='restaurant'&&backboneModules.find(def=>def.id===row.id)!.restaurantOnly));
-  const connections=[...new Set(supported.flatMap(row=>row.connections))].sort().map(id=>({id,state:'not-verified',scope:profile.clientId,rule:'Resolve through this client’s private runtime configuration; profile and design exports contain no credentials.'}));
+  // Each connection names the settings this runtime reads and the selected modules that need it (lib/kit-connections.ts).
+  const connections=[...new Set(supported.flatMap(row=>row.connections))].sort().map(id=>{const entry=kitConnection(id);if(!entry)throw Error(`Backend module connection ${id} is not registered in lib/kit-connections.ts.`);
+    return {id,title:entry.title,clientLabel:entry.clientLabel,purpose:entry.purpose,settings:[...entry.settings[profile.runtime]],...(entry.configuredIn?{configuredIn:entry.configuredIn}:{}),inbound:!!entry.inbound,optional:!!entry.optional,modules:supported.filter(row=>row.connections.includes(id)).map(row=>row.id),state:'not-verified',scope:profile.clientId,rule:'Resolve through this client’s private runtime configuration; profile and design exports contain no credentials.'};});
   const adminSections=supported.filter(row=>row.admin).map(row=>({moduleId:row.id,...row.admin!}));
   const designBindings=supported.flatMap(row=>row.bindings.map(binding=>({moduleId:row.id,...binding})));
   return {schemaVersion:1,catalogVersion:'1.1.0',sourceRelease:clientSourceRelease,deliveryPackage:profile.deliveryTarget?clientRuntimePackage(profile.deliveryTarget):null,profile:{...profile,modules:backboneModules.filter(row=>requested.has(row.id)).map(row=>row.id)},

@@ -10,5 +10,6 @@
   "adminLabel": "Accounting",
   "acceptance": "Accounting: have your accountant set the chart and the invoice mapping at /growth-console.html?module=accounting, import a test month and compare the trial balance. This is bookkeeping support, not a tax return; filings stay with your accountant.",
   "dataClasses": ["financial-record"],
-  "optional": ["invoicing", "expenses", "payments"]
+  "optional": ["invoicing", "expenses", "payments"],
+  "connections": []
 }
