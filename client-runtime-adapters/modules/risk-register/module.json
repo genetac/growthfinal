@@ -39,5 +39,6 @@
       "every": "daily",
       "purpose": "Review dates, expired acceptances and evidence validity for every risk."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

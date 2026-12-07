@@ -12,5 +12,6 @@
   "adminLabel": "Feedback",
   "acceptance": "Feedback: send a test from /growth-console.html?module=reputation&mode=public and respond in the staff console. Do not filter who is asked for reviews by rating, and do not post invented reviews. Public replies are posted by staff on the review platform itself.",
   "dataClasses": ["customer-contact", "customer-message"],
-  "optional": ["crm", "transactional-email"]
+  "optional": ["crm", "transactional-email"],
+  "connections": []
 }

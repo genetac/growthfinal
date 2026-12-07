@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Rate freshness and evidence validity for every open exposure."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

@@ -12,5 +12,6 @@
   "adminLabel": "Phone calls",
   "acceptance": "Phone calls: configure the menu at /growth-console.html?module=call-handling, set TWILIO_AUTH_TOKEN and CALLS_PUBLIC_URL, point a Twilio number's voice webhook to https://<client>/api/call-handling/webhook and make real test calls in and out of opening hours. Check recording-disclosure rules for your country.",
   "dataClasses": ["customer-contact", "voice-recording-reference"],
-  "optional": ["human-handoff", "appointments", "crm"]
+  "optional": ["human-handoff", "appointments", "crm"],
+  "connections": ["provider.twilio", "voice.callbackUrl"]
 }

@@ -11,5 +11,6 @@
   "adminLabel": "Draft review",
   "acceptance": "Draft review: take a test draft through review and owner approval at /growth-console.html?module=draft-review. AI generation is a separate adapter that needs the Claude SDK and a budget.",
   "dataClasses": ["business-content"],
-  "optional": ["ai-budgets", "content-program", "messaging"]
+  "optional": ["ai-budgets", "content-program", "messaging"],
+  "connections": []
 }

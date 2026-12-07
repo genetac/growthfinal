@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Overdue acknowledgements, review dates and evidence validity for every policy revision."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

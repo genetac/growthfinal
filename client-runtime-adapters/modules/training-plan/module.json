@@ -10,5 +10,6 @@
   "adminLabel": "Training",
   "acceptance": "Training: assign the daily tasks of each installed module at /growth-console.html?module=training-plan and sign them off after practice on test data.",
   "dataClasses": ["staff-record"],
-  "optional": ["staff-onboarding"]
+  "optional": ["staff-onboarding"],
+  "connections": []
 }

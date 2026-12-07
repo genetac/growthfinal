@@ -39,5 +39,6 @@
       "every": "daily",
       "purpose": "Evidence validity for every survey."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

@@ -7,8 +7,11 @@
   "node": "Generated Node source provides document drafts, text frozen with a SHA-256 hash on send (database-enforced), one private link per signer returned once, signing by typed name plus explicit consent against the hash the signer saw, decline, cancel, expiry, completion when all have signed and a hash-chained evidence log that re-verifies itself. These are simple electronic signatures only; advanced or qualified signatures need a certified provider adapter and legal review. Actual build and host acceptance remain open.",
   "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/esign-php. Its hash-chained evidence verifies identically in Node and PHP, so a database can move between runtimes. Actual PHP host acceptance remains open.",
   "story": {"group": "experience", "icon": "authority", "headline": "Get documents agreed without printing.", "plain": "Send a document for each person to sign with their name online.", "benefit": "Everyone signs the exact same text, and the evidence shows when.", "example": "A service agreement is signed by both parties in one day", "steps": ["Draft the document and signers", "Send private links", "Keep the evidence"], "question": "Which documents need signatures, and is a simple signature legally enough?"},
+  "public": true,
+  "publicLabel": null,
   "adminLabel": "Signing",
   "acceptance": "Signing: draft, send and sign a test document at /growth-console.html?module=esign and review its evidence. Confirm with your adviser that a simple electronic signature is sufficient for each document type.",
   "dataClasses": ["customer-contact", "agreement-record"],
-  "optional": ["quotes", "staff-onboarding"]
+  "optional": ["quotes", "staff-onboarding"],
+  "connections": []
 }

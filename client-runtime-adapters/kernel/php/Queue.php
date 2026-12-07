@@ -190,8 +190,11 @@ final class Queue {
    ],
   ];
  }
- /** A pack file for a queue module: its store factory plus the standard handlers and any extras. */
- public static function pack(callable $store,?callable $publicTitle=null,array $extraQueries=[],array $extraCommands=[]):array{
-  $h=self::handlers($publicTitle);$h['queries']=$extraQueries+$h['queries'];$h['commands']=$extraCommands+$h['commands'];$h['store']=$store;return $h;
+ /** A pack file for a queue module: its store factory plus the standard handlers and any extras. As in Node's queueModule,
+  * the public submit command exists only when the queue configuration enables public requests. */
+ public static function pack(array $queue,callable $store,?callable $publicTitle=null,array $extraQueries=[],array $extraCommands=[]):array{
+  $h=self::handlers($publicTitle);$h['queries']=$extraQueries+$h['queries'];$h['commands']=$extraCommands+$h['commands'];$h['store']=$store;
+  if(empty($queue['publicCreate']))unset($h['publicCommands']);
+  return $h;
  }
 }

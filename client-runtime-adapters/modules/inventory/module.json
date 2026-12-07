@@ -10,5 +10,6 @@
   "adminLabel": "Inventory",
   "acceptance": "Inventory: as owner add items and locations at /growth-console.html?module=inventory, then record an opening receive or count. Stock changes only through recorded movements; run the owner reconciliation after a restore. Movements share the engagement SQLite file; include it in backups. No POS, payment or supplier order is sent.",
   "dataClasses": ["business-operational"],
-  "optional": ["product-catalog", "ecommerce", "point-of-sale"]
+  "optional": ["product-catalog", "ecommerce", "point-of-sale"],
+  "connections": []
 }

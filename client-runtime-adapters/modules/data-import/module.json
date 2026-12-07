@@ -11,5 +11,6 @@
   "adminLabel": "Data import",
   "acceptance": "Data import: back up first (operations module), run a dry run at /growth-console.html?module=data-import, compare counts with the old system, commit, spot-check sampled records and keep the rollback option until the owner signs off the migration.",
   "dataClasses": ["customer-contact", "business-operational"],
-  "optional": ["operations", "online-store", "crm"]
+  "optional": ["operations", "online-store", "crm"],
+  "connections": []
 }

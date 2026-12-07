@@ -7,8 +7,11 @@
   "node": "Generated Node source provides enabled locales with a default, draft and reviewed texts per key, stale detection when the default text changes after a translation, published bundles with explicit fallback flags, localized page paths, hreflang alternates (only for fully reviewed pages, with x-default) and an XML sitemap with alternates. Rendering the bundle in the client's pages and machine translation are not included. Actual build and host acceptance remain open.",
   "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/translations-php. Actual PHP host acceptance remains open.",
   "story": {"group": "visibility", "icon": "content", "headline": "Speak to customers in their language.", "plain": "Publish reviewed translations of your pages with proper language links for search engines.", "benefit": "Visitors never see half-translated pages without knowing it, and outdated translations are caught.", "example": "The English services page goes live after review", "steps": ["Write the default text", "Translate and review", "Publish pages with language links"], "question": "Which languages do your customers use?"},
+  "public": true,
+  "publicLabel": null,
   "adminLabel": "Languages",
   "acceptance": "Languages: configure locales at /growth-console.html?module=translations, write and review one page in two languages, and check the hreflang links and sitemap. Translations must be reviewed by a fluent person.",
   "dataClasses": ["business-content"],
-  "optional": ["website", "content-program"]
+  "optional": ["website", "content-program"],
+  "connections": []
 }

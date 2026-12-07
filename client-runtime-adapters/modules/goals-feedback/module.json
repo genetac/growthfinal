@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Review dates and evidence validity for every goal."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

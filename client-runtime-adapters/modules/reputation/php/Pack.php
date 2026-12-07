@@ -12,4 +12,4 @@ final class Store extends QueueStore {
   if($to==='responding'&&($data['source']??null)==='direct'&&V::truthy($data['email']??null)&&($data['consentToContact']??null)!==true)V::bad('invalid_state','The customer did not agree to be contacted; respond only where they left the feedback.');
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),fn(array $d)=>'Feedback'.(V::truthy($d['rating']??null)?' '.V::field($d,'rating').'/5':''));
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),fn(array $d)=>'Feedback'.(V::truthy($d['rating']??null)?' '.V::field($d,'rating').'/5':''));

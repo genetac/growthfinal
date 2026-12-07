@@ -10,5 +10,6 @@
   "adminLabel": "Keywords",
   "acceptance": "Keywords: add a few phrases at /growth-console.html?module=keyword-research and record one measured observation from the client's own Search Console. Label tool estimates as estimates.",
   "dataClasses": ["business-operational"],
-  "optional": ["content-program", "local-seo", "site-analytics"]
+  "optional": ["content-program", "local-seo", "site-analytics"],
+  "connections": []
 }

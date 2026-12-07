@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growthfinal atlas: modules, connections and packages</title>
+<style>
+:root{
+ --paper:#EDF0F3;--surface:#FFFFFF;--ink:#1A2230;--muted:#5A6474;--faint:#8B94A3;--rule:#D3D9E1;--rule-soft:#E4E8ED;
+ --select:#1F4FD1;--select-soft:#E3EAFC;
+ --kit:#2E7D55;--pack:#1D7486;--partial:#A86E12;--service:#6A4CB0;--none:#97A0AD;
+ --req:#C2410C;--cond:#1F4FD1;--bund:#2E7D55;--need:#B45309;
+ --font:"Seravek","Ubuntu","Segoe UI Variable Text","Segoe UI","Calibri","Gill Sans",system-ui,sans-serif;
+ --code:ui-monospace,"Cascadia Code","Ubuntu Mono",Consolas,monospace;
+ --top:56px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--font);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--select);outline-offset:2px}
+code,.code{font-family:var(--code);font-size:12.5px}
+h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:600}
+p{margin:0}
+.sub{color:var(--muted);font-size:13px}
+.ok{color:var(--kit)}.warn{color:var(--partial)}.bad{color:var(--req)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;display:flex;align-items:center;gap:20px;padding:0 20px;height:var(--top)}
+.mark{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap}
+.tabs{display:flex;gap:2px;height:100%;overflow-x:auto}
+.tabs button{background:none;border:0;color:#B9C2D0;padding:0 13px;height:100%;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:#7EA2FF}
+.tabs button:hover{color:#fff}
+.pkgpill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#2A3446;border:1px solid #3B475C;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap;font-size:13.5px}
+.pkgpill b{background:#7EA2FF;color:var(--ink);border-radius:999px;padding:0 8px;font-size:12.5px}
+@media (max-width:760px){.mark span{display:none}.top{gap:10px;padding:0 10px}.pkgpill{padding:4px 8px}}
+
+.view[hidden]{display:none}
+.page{max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+.lead{font-size:17px;color:var(--muted);max-width:68ch}
+.sec{margin-top:36px}
+.sec>h2{font-size:19px;margin-bottom:6px}
+.sec>p.note{color:var(--muted);max-width:72ch;margin-bottom:14px}
+.banner{background:#FFF7E6;border:1px solid #EBC983;border-radius:8px;padding:10px 14px;color:#5C430F;font-size:14px;margin-top:20px;max-width:900px}
+.btn{border:1px solid var(--rule);background:var(--surface);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+.btn:hover{border-color:#AEB8C6}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.add{background:var(--select);border-color:var(--select);color:#fff}
+.btn[disabled]{opacity:.5;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{background:var(--surface);border:0;padding:5px 12px;cursor:pointer;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;font-size:12.5px;background:var(--surface)}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.link{background:none;border:0;padding:0;color:var(--select);cursor:pointer;text-decoration:underline;text-underline-offset:2px;font:inherit;text-align:left}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.wk{display:inline-block;width:26px;height:0;border-top:2px solid}
+
+/* overview line */
+.line-wrap{margin-top:28px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:28px 24px 20px;overflow-x:auto}
+.line{position:relative;display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));min-width:940px}
+.line:before{content:"";position:absolute;left:30px;right:30px;top:21px;height:3px;background:var(--ink);border-radius:2px}
+.station{position:relative;padding:0 10px;text-align:left;background:none;border:0;cursor:pointer;color:inherit;display:flex;flex-direction:column;align-items:flex-start;align-self:start}
+.station .dot{width:44px;height:44px;border-radius:50%;background:var(--surface);border:3px solid var(--ink);display:grid;place-items:center;font-weight:600;font-size:16px;position:relative;z-index:1}
+.station[aria-pressed="true"] .dot{background:var(--select);border-color:var(--select);color:#fff}
+.station h3{font-size:15px;margin-top:12px}
+.station p{font-size:13px;color:var(--muted);margin-top:4px}
+.station-detail{margin-top:20px;border-top:1px solid var(--rule-soft);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.station-detail h4{font-size:15px;margin-bottom:6px}
+.station-detail ul{margin:0;padding-left:18px}
+@media (max-width:760px){.station-detail{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+.fact{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.fact b{display:block;font-size:24px;font-weight:600}
+.fact span{color:var(--muted);font-size:13.5px}
+
+/* shared split layout: canvas + docked panel */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - var(--top))}
+.panel{background:var(--surface);border-left:1px solid var(--rule);position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow:auto}
+.panel-in{padding:18px 20px 40px}
+.panel h2{font-size:19px}
+.blk{padding:13px 0;border-bottom:1px solid var(--rule-soft)}
+.blk:last-child{border-bottom:0}
+.blk h4{font-size:14px;margin-bottom:6px}
+.blk p,.blk li{font-size:14px}
+.blk ul{margin:0;padding-left:18px}
+.blk li{margin:3px 0}
+.rel{display:grid;grid-template-columns:10px 1fr;gap:8px;margin:7px 0}
+.rel .bar{width:4px;border-radius:2px;margin:3px 0 3px 3px}
+.rel p{font-size:13.5px}
+.files{font-family:var(--code);font-size:12px;background:#F6F8FA;border:1px solid var(--rule-soft);border-radius:6px;padding:8px 10px;max-height:240px;overflow:auto;white-space:pre}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px}
+table.t th,table.t td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+table.t th{font-weight:600;color:var(--muted);font-size:12.5px}
+.client-card{background:#F7F9FB;border:1px solid var(--rule);border-radius:12px;padding:16px}
+.client-card h3{font-size:17px}
+.client-card .big{font-size:15.5px;margin-top:6px}
+@media (max-width:980px){.split{grid-template-columns:1fr}.panel{position:static;height:auto;border-left:0;border-top:1px solid var(--rule)}}
+
+/* compact map */
+.mapbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:var(--top);z-index:5}
+.mapbar input[type=search]{border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--surface);min-width:210px}
+.mapbar select{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:var(--surface)}
+.mapwrap{position:relative;padding:8px 20px 28px}
+svg.edges{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+.grow{position:relative;z-index:1;display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.grow:last-child{border-bottom:0}
+.grow h3{font-size:13.5px;line-height:1.3;padding-top:5px}
+.grow h3 small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.nodes{display:flex;flex-wrap:wrap;gap:6px 8px}
+.node{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--rule);border-radius:7px;padding:4px 10px 4px 8px;cursor:pointer;font-size:13px;line-height:1.3;max-width:100%}
+.node .sw{width:9px;height:9px;border-radius:50%}
+.node:hover{border-color:#9DA8B8}
+.node.in-pkg{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.node.in-pkg:after{content:"✓";font-size:11px;font-weight:700;color:var(--ink)}
+.node.auto-pkg{border-style:dashed;border-color:var(--ink)}
+.node.dim{color:#B3BAC5;border-color:var(--rule-soft)}
+.node.dim .sw{opacity:.35}
+.node.sel{border-color:var(--select);box-shadow:0 0 0 2px var(--select);color:var(--ink)}
+.node.k-auto,.node.k-need{box-shadow:0 0 0 2px var(--req)}
+.node.k-suggested{box-shadow:0 0 0 2px var(--cond)}
+.node.k-included{box-shadow:0 0 0 2px var(--bund)}
+.node.k-in{box-shadow:0 0 0 2px var(--faint)}
+@media (max-width:700px){.grow{grid-template-columns:1fr;gap:6px}}
+
+/* connect studio */
+.studio{position:relative;height:calc(100vh - var(--top));min-height:640px;overflow:hidden;background:
+ radial-gradient(circle at 50% 52%,#F7F9FB 0,#F7F9FB 18%,transparent 18.2%),var(--paper)}
+.studio-head{position:absolute;left:16px;right:16px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.studio-head input{border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--surface);min-width:220px}
+.crumbs{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.crumbs button{background:none;border:0;color:var(--select);cursor:pointer;padding:2px 4px;font-size:13px}
+.crumbs span.sep{color:var(--faint)}
+.ring-label{position:absolute;font-size:12px;color:var(--faint);z-index:1;pointer-events:none}
+svg.links{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.card{position:absolute;z-index:2;width:176px;transform:translate(-50%,-50%);background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:8px 34px 8px 10px;cursor:pointer;text-align:left;transition:box-shadow .15s,border-color .15s;animation:pop .25s ease both}
+.card b{display:block;font-size:13px;line-height:1.25}
+.card i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+.card .tg{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--rule);background:var(--surface);display:grid;place-items:center;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.card .tg:hover{border-color:var(--select);color:var(--select)}
+.card.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card.on .tg{background:var(--ink);border-color:var(--ink);color:#fff}
+.card.auto{border-style:dashed;border-color:var(--ink)}
+.card.picked{box-shadow:0 0 0 3px var(--select)}
+.card .kbar{position:absolute;left:-1px;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0}
+.center{position:absolute;z-index:3;width:230px;transform:translate(-50%,-50%);background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;text-align:left;animation:pop .25s ease both}
+.center b{display:block;font-size:16px;line-height:1.25}
+.center p{font-size:12.5px;color:#C8D0DC;margin-top:4px}
+.center .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.center .btn{font-size:12.5px;padding:4px 10px}
+.center .btn.ghost{background:transparent;border-color:#56627A;color:#fff}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.studio-empty{position:absolute;inset:70px 24px 24px;display:grid;place-items:center;text-align:center}
+.studio-empty .starts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;max-width:640px}
+.studio-legend{position:absolute;left:16px;bottom:12px;z-index:5;background:rgba(255,255,255,.92);border:1px solid var(--rule);border-radius:8px;padding:8px 12px}
+.stack{display:none;padding:70px 16px 24px}
+.stack h3{font-size:14px;margin:14px 0 6px}
+.stack .card{position:relative;transform:none;width:auto;margin-bottom:8px;animation:none}
+@media (max-width:760px){.studio{height:auto;min-height:0}.studio .ring{display:none}.stack{display:block}svg.links,.ring-label,.studio-legend{display:none}.center{position:relative;transform:none;width:auto;margin:8px 0;animation:none}}
+.pk-list{list-style:none;margin:0;padding:0}
+.pk-list li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--rule-soft);font-size:13.5px}
+.pk-list li .x{margin-left:auto;background:none;border:1px solid var(--rule);border-radius:6px;width:24px;height:24px;cursor:pointer;line-height:1}
+.pk-list li.auto{color:var(--muted)}
+.why{background:#F7F9FB;border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.why .k{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.why h3{font-size:16px;margin-top:6px}
+
+/* packs */
+.pgroup{margin-top:26px}
+.pgroup h2{font-size:18px;margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ptile{text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;cursor:pointer}
+.ptile:hover{border-color:#AEB8C6}
+.ptile b{display:block;font-size:14.5px}
+.ptile p{font-size:13px;color:var(--muted);margin-top:3px}
+.ptile .meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;color:var(--muted)}
+.ptile .meta span{white-space:nowrap}
+
+/* drawer (packs, build) */
+.drawer{position:fixed;top:var(--top);right:0;bottom:0;width:min(480px,100%);background:var(--surface);border-left:1px solid var(--rule);z-index:40;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .2s ease,visibility .2s;visibility:hidden}
+.drawer.open{transform:none;visibility:visible;box-shadow:-12px 0 32px rgba(26,34,48,.08)}
+.drawer header{padding:16px 20px 12px;border-bottom:1px solid var(--rule-soft)}
+.drawer header .row{display:flex;gap:10px;align-items:flex-start}
+.drawer header h2{font-size:19px;flex:1}
+.close{background:none;border:1px solid var(--rule);border-radius:8px;width:32px;height:32px;cursor:pointer;flex:none}
+.drawer .body{overflow:auto;padding:4px 20px 40px;flex:1}
+
+/* builder */
+.builder{display:grid;grid-template-columns:360px 1fr;min-height:calc(100vh - var(--top))}
+.bside{border-right:1px solid var(--rule);background:var(--surface);padding:20px;overflow:auto;max-height:calc(100vh - var(--top));position:sticky;top:var(--top)}
+.bmain{padding:24px 28px 64px;max-width:900px}
+.bside h3{font-size:14px;margin:18px 0 8px}
+.bside h3:first-child{margin-top:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{border:1px solid var(--rule);background:var(--surface);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
+.presets button.primary{border-color:var(--ink);background:var(--ink);color:#fff}
+.presets button[aria-pressed="true"]{outline:2px solid var(--select)}
+.pick{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:13.5px;cursor:pointer}
+.pick input{margin-top:3px}
+.pick.auto{color:var(--muted)}
+.gl{font-size:12.5px;font-weight:600;color:var(--muted);margin:12px 0 2px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid var(--rule-soft);font-size:14px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.status{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:6px 12px;font-weight:600}
+.status.ok{background:#E5F3EB}.status.bad{background:#FBE7DF}
+@media (max-width:900px){.builder{grid-template-columns:1fr}.bside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule)}.bmain{padding:20px}}
+
+/* plan */
+.waves{display:grid;gap:14px;margin-top:16px}
+.wave{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:140px 1fr;gap:16px}
+.wave h3{font-size:16px}
+.wave .when{color:var(--muted);font-size:13px}
+.wave ul{margin:0;padding:0;list-style:none}
+.wave li{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:4px 0;font-size:14px}
+.wave .gate{margin-top:8px;font-size:13.5px;color:var(--muted)}
+@media (max-width:700px){.wave{grid-template-columns:1fr}}
+/* code atlas: shared */
+.at{display:block;font-family:var(--code);font-size:12px;color:var(--muted);word-break:break-all}
+/* health */
+.hcheck{border:1px solid var(--rule);border-radius:10px;background:var(--surface);margin-top:10px}
+.hcheck>summary{display:grid;grid-template-columns:132px 44px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 16px;cursor:pointer;list-style:none}
+.hcheck>summary::-webkit-details-marker{display:none}
+.hcheck .body{padding:0 16px 14px}
+.hstate{font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;justify-self:start}
+.hstate.pass{background:#E5F3EB;color:#1F6B43}.hstate.fail{background:#FBE7DF;color:#9A3412}.hstate.ask{background:#FDF1D8;color:#8A5A00}
+.hlayers{color:var(--muted);font-size:12.5px}
+.decision{border:1px solid var(--rule);border-left:4px solid var(--partial);border-radius:8px;background:var(--surface);padding:12px 16px;margin-top:10px}
+.decision p{margin:6px 0}
+@media (max-width:700px){.hcheck>summary{grid-template-columns:1fr;gap:4px}}
+/* layers: one area, every layer, the atlas verdict on each */
+.lad-shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - var(--top))}
+.lad-picker{border-right:1px solid var(--rule);background:#F4F6F8;padding:16px 14px;position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow:auto}
+.lad-picker input{width:100%;border:1px solid var(--rule);border-radius:8px;padding:7px 10px;background:#fff}
+.lad-picker h4{font-size:12.5px;color:var(--muted);margin:16px 4px 4px}
+.lad-pick{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:5px 8px;cursor:pointer;font-size:14px}
+.lad-pick:hover{background:#E6EBF0}
+.lad-pick[aria-current="true"]{background:#fff;box-shadow:inset 3px 0 0 var(--select);font-weight:600}
+.lad-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--none)}
+.lad-dot.pass{background:var(--kit)}.lad-dot.ask{background:var(--partial)}.lad-dot.fail{background:var(--req)}
+.lad-main{padding:26px 32px 64px;min-width:0}
+.lad-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.lad-main h1{font-size:28px}
+.lad-main .lead{margin-top:8px}
+.ladder{position:relative;margin-top:24px;max-width:1040px}
+.ladder:before{content:"";position:absolute;left:171px;top:14px;bottom:14px;width:2px;background:var(--select);opacity:.3}
+.lad-layer{display:grid;grid-template-columns:150px 44px minmax(0,1fr);align-items:start;padding:12px 0}
+.lad-layer+.lad-layer{border-top:1px solid var(--rule-soft)}
+.lad-name{font-weight:600;font-size:14px;padding-top:2px;text-align:right}
+.lad-name small{display:block;font-weight:400;color:var(--faint);font-size:12px}
+.lad-mark{justify-self:center;width:16px;height:16px;border-radius:50%;margin-top:3px;background:var(--surface);border:3px solid var(--none);position:relative;z-index:1}
+.lad-mark.pass{border-color:var(--kit)}.lad-mark.ask{border-color:var(--partial);background:#FBEFD9}.lad-mark.fail{border-color:var(--req);background:var(--req)}
+.lad-body{min-width:0}
+.lad-verdict{font-size:13px;margin-bottom:6px}
+.lad-verdict.pass{color:var(--kit)}.lad-verdict.ask{color:var(--partial)}.lad-verdict.fail{color:var(--req)}.lad-verdict.none{color:var(--faint)}
+.lad-facts{display:flex;flex-wrap:wrap;gap:8px}
+.lad-fact{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;min-width:0;max-width:100%}
+.lad-fact h4{font-size:14px}
+.lad-fact p{margin-top:4px;font-size:13.5px}
+.lad-fact ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.lad-issues{margin-top:8px;border-left:3px solid var(--partial);padding:4px 0 4px 12px;font-size:13.5px}
+.lad-issues.fail{border-color:var(--req)}
+.lad-issues p{margin:4px 0}
+.lad-main details>summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
+.lad-main table.t{background:var(--surface);border:1px solid var(--rule);border-radius:8px}
+.lad-client{max-width:760px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:22px 26px;margin-top:20px}
+.lad-client h2{font-size:20px}.lad-client h3{font-size:15px;margin-top:18px}.lad-client ul{padding-left:20px;margin:8px 0}.lad-client p{margin-top:6px}
+@media (max-width:900px){.lad-shell{grid-template-columns:1fr}.lad-picker{position:static;height:auto;max-height:260px;border-right:0;border-bottom:1px solid var(--rule)}.lad-main{padding:20px 14px 48px}.ladder:before{left:13px}.lad-layer{grid-template-columns:28px minmax(0,1fr);gap:0 6px}.lad-mark{grid-row:1/3;grid-column:1;justify-self:start;margin-left:5px}.lad-name{text-align:left;grid-column:2}.lad-body{grid-column:2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="mark"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="11" r="3" fill="#7EA2FF"/><circle cx="18" cy="4" r="3" fill="#fff"/><circle cx="18" cy="18" r="3" fill="#fff"/><path d="M6.5 10 15.6 5.2M6.5 12l9.1 4.8" stroke="#fff" stroke-width="1.6"/></svg><span>Growthfinal atlas</span></div>
+ <nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" data-view="overview" aria-selected="true">Overview</button>
+  <button role="tab" data-view="map" aria-selected="false">Map</button>
+  <button role="tab" data-view="connect" aria-selected="false">Connect</button>
+  <button role="tab" data-view="layers" aria-selected="false">Layers</button>
+  <button role="tab" data-view="packs" aria-selected="false">Packs</button>
+  <button role="tab" data-view="builder" aria-selected="false">Build</button>
+  <button role="tab" data-view="health" aria-selected="false">Health</button>
+  <button role="tab" data-view="plan" aria-selected="false">Plan</button>
+ </nav>
+ <button class="pkgpill" id="pkgPill" title="Review the package you are putting together">Package <b id="pkgCount">0</b></button>
+</header>
+
+<main>
+<!-- OVERVIEW -->
+<section class="view" id="view-overview">
+ <div class="page">
+  <h1 style="font-size:30px;max-width:24ch">How a business becomes a ready-to-install package</h1>
+  <p class="lead" style="margin-top:10px">This is the path Alma Chaab took through Growthfinal, from the first request to a generated client site. Select a step to see what happens and where it lives in the code.</p>
+  <div class="line-wrap"><div class="line" id="line"></div><div class="station-detail" id="stationDetail"></div></div>
+  <div class="banner"><b>Evidence level.</b> Everything here is built and tested locally (fixtures, scripted providers, loopback servers). No client site, engine or provider has run on a real host yet; that is Wave B of the plan.</div>
+  <div class="sec"><h2>What the repository holds today</h2><p class="note">Counted from <span class="snapText"></span>.</p><div class="facts" id="facts"></div></div>
+  <div class="sec"><h2>Three ways to explore</h2><p class="note">The <b>Map</b> shows all 61 areas on one screen. <b>Connect</b> puts one module in the middle and shows what it needs and what builds on it, so you can assemble a package by clicking. <b>Build</b> shows exactly what Growthfinal would generate from that package.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-go="map">Open the map</button><button class="btn" data-go="connect">Start in Connect</button><button class="btn" data-go="builder">See the Alma Chaab build</button></div></div>
+ </div>
+</section>
+
+<!-- MAP -->
+<section class="view" id="view-map" hidden>
+ <div class="split">
+  <div>
+   <div class="mapbar">
+    <input type="search" id="q" placeholder="Search areas, packs or providers" aria-label="Search">
+    <select id="fStatus" aria-label="Status"><option value="">Every status</option></select>
+    <div class="seg" id="mapMode"><button data-v="area" aria-pressed="true">Selected area</button><button data-v="pkg" aria-pressed="false">My package</button></div>
+    <span class="sub" id="mapHint"></span>
+   </div>
+   <div class="mapwrap" id="mapwrap"><svg class="edges" id="edges" aria-hidden="true"></svg><div id="groups"></div></div>
+  </div>
+  <aside class="panel" id="mapPanel" aria-label="Area details"><div class="panel-in" id="mapPanelIn"></div></aside>
+ </div>
+</section>
+
+<!-- CONNECT -->
+<section class="view" id="view-connect" hidden>
+ <div class="split">
+  <div class="studio" id="studio">
+   <div class="studio-head">
+    <input type="search" id="studioQ" list="studioList" placeholder="Choose a module to focus on" aria-label="Choose a module">
+    <datalist id="studioList"></datalist>
+    <div class="crumbs" id="crumbs"></div>
+   </div>
+   <svg class="links" id="links" aria-hidden="true"></svg>
+   <div id="ring" class="ring"></div>
+   <div class="stack" id="stack"></div>
+   <div class="studio-legend legend" id="studioLegend">
+    <span><i class="wk" style="border-color:var(--req)"></i>Added automatically</span>
+    <span><i class="wk" style="border-color:var(--need);border-top-style:dashed"></i>Needed unless already in place</span>
+    <span><i class="wk" style="border-color:var(--bund);border-top-style:dotted;border-top-width:3px"></i>Included in its scope</span>
+    <span><i class="wk" style="border-color:var(--cond);border-top-style:dashed"></i>Suggested</span>
+    <span><i class="wk" style="border-color:var(--faint);border-top-style:dotted"></i>Builds on this module</span>
+   </div>
+  </div>
+  <aside class="panel" aria-label="Your package"><div class="panel-in" id="studioPanel"></div></aside>
+ </div>
+</section>
+
+<!-- PACKS -->
+<section class="view" id="view-packs" hidden>
+ <div class="page">
+  <h1 style="font-size:26px">60 module packs</h1>
+  <p class="lead" style="margin-top:8px">A pack is installable code: a Node version and a PHP twin on the shared module kernel. Packs supply the solution areas. Select one to see its routes, data, scheduled jobs and the files it adds to a client site.</p>
+  <div id="packGroups"></div>
+ </div>
+</section>
+
+<!-- BUILDER -->
+<section class="view" id="view-builder" hidden>
+ <div class="builder">
+  <aside class="bside" aria-label="Package choices">
+   <h3>Start from</h3><div class="presets" id="presets"></div>
+   <h3>Runtime</h3><div class="seg" id="runtimeSeg"><button data-v="php" aria-pressed="true">PHP hosting</button><button data-v="node" aria-pressed="false">Node.js</button></div>
+   <h3>Business type</h3><div class="seg" id="verticalSeg"><button data-v="restaurant" aria-pressed="true">Restaurant</button><button data-v="general" aria-pressed="false">Any other business</button></div>
+   <h3>Solution areas <span class="sub" id="pickCount"></span></h3>
+   <input type="search" id="pickQ" placeholder="Filter areas" aria-label="Filter areas" style="width:100%;border:1px solid var(--rule);border-radius:8px;padding:6px 10px">
+   <div id="pickList"></div>
+  </aside>
+  <div class="bmain">
+   <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><h1 style="font-size:24px;flex:1" id="pkgTitle">Package</h1><div class="seg" id="bViewSeg"><button data-v="admin" aria-pressed="true">Admin view</button><button data-v="client" aria-pressed="false">Client view</button></div></div>
+   <div id="pkgOut" style="margin-top:16px"></div>
+  </div>
+ </div>
+</section>
+
+<!-- LAYERS -->
+<section class="view" id="view-layers" hidden>
+ <div class="lad-shell">
+  <aside class="lad-picker" aria-label="Solution areas"><input type="search" id="ladQ" placeholder="Find an area or pack" aria-label="Find an area or pack"><div id="ladList"></div></aside>
+  <div class="lad-main">
+   <div class="lad-bar"><div class="seg" id="ladWho"><button data-v="admin" aria-pressed="true">Admin view</button><button data-v="client" aria-pressed="false">Client view</button></div><span class="sub" id="ladSummary"></span></div>
+   <div id="ladMain"></div>
+  </div>
+ </div>
+</section>
+
+<!-- HEALTH -->
+<section class="view" id="view-health" hidden>
+ <div class="page">
+  <h1 style="font-size:26px">Do the layers agree?</h1>
+  <p class="lead" style="margin-top:8px">Code Atlas reads every layer from source, from <span class="snapText"></span>: catalog areas, backend modules, pack manifests, contracts, Node and PHP handlers, shared views, settings, schedules, engine events and generated client kits. Each check below compares two or more layers. Open one to see every finding with its file and line.</p>
+  <div class="facts" id="hFacts"></div>
+  <div class="sec"><h2>Correspondence checks</h2><div id="hChecks"></div></div>
+  <div class="sec"><h2>Decisions for you</h2><p class="note">Things the code cannot decide on its own. Nothing changes until you choose.</p><div id="hDecisions"></div></div>
+  <div class="sec"><h2>Connections</h2><p class="note">Everything a client’s host or provider account must supply. The settings columns list the environment variables each runtime reads; the atlas checks that every variable read in code belongs to one of these, and that Node and PHP read the same ones.</p><div id="hConnections"></div></div>
+  <div class="sec"><h2>Generated test kits</h2><p class="note">Built in memory from the reference kits on every atlas run, then checked for the selected packs, schedule, module guard, public routes and connections. Nothing is written to disk or deployed.</p><div id="hBuilds"></div></div>
+ </div>
+</section>
+
+<!-- PLAN -->
+<section class="view" id="view-plan" hidden>
+ <div class="page">
+  <h1 style="font-size:26px">Completion plan</h1>
+  <p class="lead" style="margin-top:8px">The five waves from the final completion plan, checked against <span class="snapText"></span>. A tick means the change is in the repository; it is not yet proven on a real host.</p>
+  <div class="waves" id="waves"></div>
+  <div class="sec"><h2>How this page maps to Growthfinal</h2><p class="note">This page is generated from the repository by <code>npm run atlas</code>, so its explanations cannot drift from the code. CI fails when the committed atlas is stale or a check fails.</p><table class="t" id="atlasMap"></table></div>
+ </div>
+</section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Details" aria-hidden="true">
+ <header>
+  <div class="row"><h2 id="dTitle"></h2><button class="close" id="dClose" aria-label="Close details">✕</button></div>
+  <div class="chips" id="dChips" style="margin-top:8px"></div>
+  <div class="seg" id="dSeg" style="margin-top:12px"><button data-v="admin" aria-pressed="true">Admin view</button><button data-v="client" aria-pressed="false">Client view</button></div>
+ </header>
+ <div class="body" id="dBody"></div>
+</aside>
+
+<script>
+const D=/*DATA*/null;
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SOL=new Map(D.sol.map(s=>[s.id,s])),PACK=new Map(D.packs.map(p=>[p.id,p])),CORE=new Map(D.core.map(c=>[c.id,c])),GROUP=new Map(D.groups.map(([id,l])=>[id,l]));
+const modTitle=id=>(CORE.get(id)||PACK.get(id)||{t:id}).t;
+const STATUS={kit:['In the Alma Chaab kit','var(--kit)'],pack:['Module pack built','var(--pack)'],partial:['Partly built','var(--partial)'],service:['Service you deliver','var(--service)'],none:['Not built yet','var(--none)']};
+function statusOf(s){if(s.pres==='in-kit')return 'kit';if(s.packs.some(p=>!p[1]))return 'pack';if(s.pres==='partial'||s.packs.length)return 'partial';if(s.pres==='service')return 'service';return 'none';}
+const DELIVERY={'client-kit':'Part of the client site','integration-project':'Integration project','managed-service':'Managed service','engine':'Growthfinal service'};
+const DELIVERY_CLIENT={'client-kit':'Installed in your website','integration-project':'Set up as a separate project with your provider','managed-service':'Looked after for you every month','engine':'Done for you as a service'};
+const PRES={'in-kit':'In the Alma Chaab kit','partial':'Partly in the Alma Chaab kit','not-in-kit':'Not in the Alma Chaab kit','service':'Delivery service','outside-scope':'Outside the kit scope'};
+const SUPPORT={'source-present':['Source present','ok'],'limited':['Limited','warn'],'adapter-required':['Adapter required','bad'],'not-applicable':['Not applicable','']};
+const CONN={'application.encryption':'An encryption key kept on the client’s host','storage.database':'A private SQLite database','storage.uploads':'Storage for uploaded files','access.ownerBootstrap':'An owner account set up once','email.smtp':'Email sent through the client’s mail provider','push.vapid':'Browser notification keys','automation.scheduler':'Scheduled tasks on the host','payments.selectedProvider':'Card payments through Stripe or PayPal','payments.webhookVerification':'Signed payment confirmations','social.selectedProvider':'Sign-in with a social account','social.sessionSigning':'Signed sign-in sessions','ratings.optionalPlaces':'Optional rating import from Google','client.ai':'AI drafting through a configured model provider'};
+if(D.atlas)for(const c of D.atlas.connections)CONN[c.id]=c.clientLabel;
+const ATLAS=D.atlas||null,APACK=new Map((ATLAS?ATLAS.packs:[]).map(p=>[p.id,p])),ACONN=new Map((ATLAS?ATLAS.connections:[]).map(c=>[c.id,c])),CHECK=new Map((ATLAS?ATLAS.checks:[]).map(c=>[c.id,c]));
+const PROV=new Map(D.providers.map(p=>[p.id,p]));const provName=id=>(PROV.get(id)||{name:id}).name;
+
+/* relation semantics, shared by every view */
+// auto: catalog prerequisite, added by compileSolutionScope; need: required unless an existing system covers it;
+// included: bundled inside the area's scope; suggested: conditional partner; in: another area that builds on this one.
+const KIND={auto:['Added automatically','var(--req)','#C2410C',''],need:['Needed unless already in place','var(--need)','#B45309','7 4'],included:['Included in its scope','var(--bund)','#2E7D55','1.5 4'],suggested:['Suggested','var(--cond)','#1F4FD1','6 4'],in:['Builds on this module','var(--faint)','#8B94A3','2 4']};
+function kindOf(s,r){return s.req.includes(r[0])?'auto':r[1]==='required'?'need':r[1]==='bundled'?'included':'suggested';}
+for(const s of D.sol)for(const q of s.req)if(!s.rel.some(r=>r[0]===q))s.rel.push([q,'required','Always, unless an approved existing system already covers it.','Technical or safety prerequisite from the catalog.']);
+const IN=new Map(D.sol.map(s=>[s.id,[]]));for(const s of D.sol)for(const r of s.rel)if(IN.has(r[0]))IN.get(r[0]).push([s.id,r[1],r[2],r[3]]);
+const snapText=`revision ${D.meta.commit}, ${new Date(D.meta.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`;
+$$('.snapText').forEach(e=>e.textContent=snapText);
+
+/* ---------- one package, shared by Map, Connect and Build ---------- */
+const ALMA=['website','visual-editor','customer-portal','transactional-email','restaurant-menu','table-reservations','loyalty','pickup-delivery'];
+const PKG={ids:new Set(ALMA),rt:'php',v:'restaurant',preset:'alma'};
+function closure(ids){const all=new Set();const add=id=>{if(all.has(id))return;all.add(id);for(const d of SOL.get(id).req)add(d);};[...ids].sort().forEach(add);return all;}
+function pkgState(id){if(PKG.ids.has(id))return 'on';return closure(PKG.ids).has(id)?'auto':'off';}
+function whyAuto(id){return [...PKG.ids].filter(x=>closure([x]).has(id)).map(x=>SOL.get(x).t);}
+function toggle(id,force){const on=force!==undefined?force:!PKG.ids.has(id);if(on){if(PKG.ids.size>=24){flash('A package can hold up to 24 chosen areas.');return;}PKG.ids.add(id);}else PKG.ids.delete(id);PKG.preset=null;changed();}
+let flashT;function flash(msg){const h=$('#mapHint');if(h){h.textContent=msg;clearTimeout(flashT);flashT=setTimeout(()=>paintMap(),2500);}}
+function changed(){$('#pkgCount').textContent=closure(PKG.ids).size;if(!$('#view-map').hidden){paintMap();renderMapPanel();}if(!$('#view-connect').hidden)renderStudio();if(!$('#view-builder').hidden)renderBuilder();}
+$('#pkgPill').onclick=()=>show('builder');
+
+/* ---------- tabs ---------- */
+let current='overview';
+function show(view){current=view;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===view)));$$('.view').forEach(v=>v.hidden=v.id!=='view-'+view);closeDrawer();
+ if(view==='map'){paintMap();renderMapPanel();}if(view==='connect')renderStudio();if(view==='builder')renderBuilder();if(view==='health')renderHealth();if(view==='layers')renderLayers();
+ try{if(!/srcdoc/.test(location.href))history.replaceState(null,'','#'+view);}catch(e){}}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+window.addEventListener('resize',()=>{if(!$('#view-map').hidden)drawEdges();if(!$('#view-connect').hidden)renderStudio();});
+
+/* ---------- overview ---------- */
+const STATIONS=[
+ {t:'Request',p:'A business asks on /welcome',what:['The owner describes the business and what they want; files they upload are kept private and never opened or run.','A project record is created for review in /admin.'],where:'app/welcome, lib/project-operations.ts'},
+ {t:'Confirm identity',p:'The exact business is confirmed',what:['Candidates found from public sources are shown; a person confirms the exact match.','The confirmation is stored. Nothing is copied from Alma Chaab to another business.'],where:'/admin?view=projects, lib/unified-dossier.ts'},
+ {t:'Research',p:'Evidence goes into a dossier',what:['Authorised research collects dated, source-linked observations.','Unknown values stay unknown; they never become zero.'],where:'app/research, lib/research-requests.ts'},
+ {t:'Choose areas',p:'Pick from 61 solution areas',what:['Up to 24 areas are chosen. Required prerequisites are added automatically; optional partners are only suggested.','The project map shows how the chosen areas connect.'],where:'lib/solution-catalog.ts (compileSolutionScope)',go:'connect'},
+ {t:'Compile the plan',p:'Areas become kit modules',what:['Each area names kit modules. The plan adds their dependencies, checks Node or PHP support and lists blockers.','It lists the connections to configure and the admin menu sections the client will get.'],where:'lib/client-backbone.ts (compileClientBackbone)',go:'builder'},
+ {t:'Generate the kit',p:'A client site is written',what:['The Alma Chaab reference kit for the runtime is copied, emptied of Alma Chaab content and rebranded from the confirmed identity.','The module kernel and selected packs are added, with one scheduled-task entry and a manifest.'],where:'lib/client-project-builder.ts (buildClientProject)',go:'builder'},
+ {t:'Accept and hand over',p:'Staging, checks, handover',what:['The generated site runs on staging; each module is checked by people with different roles.','The owner signs in, enables modules and receives the operating notes. Not yet done on a real host.'],where:'docs/current/CLIENT-OPERATIONS.md, plan Wave B',go:'plan'}];
+let station=0;
+function renderLine(){$('#line').innerHTML=STATIONS.map((s,i)=>`<button class="station" aria-pressed="${i===station}" data-i="${i}"><span class="dot">${i+1}</span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></button>`).join('');
+ $$('#line .station').forEach(b=>b.onclick=()=>{station=+b.dataset.i;renderLine();});const s=STATIONS[station];
+ $('#stationDetail').innerHTML=`<div><h4>${station+1}. ${esc(s.t)}</h4><ul>${s.what.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div><div><h4>Where it lives</h4><p class="sub"><code>${esc(s.where)}</code></p>${s.go?`<p style="margin-top:12px"><button class="btn" id="stGo">Open ${s.go==='connect'?'Connect':s.go==='builder'?'Build':'the plan'}</button></p>`:''}</div>`;
+ const g=$('#stGo');if(g)g.onclick=()=>show(s.go);}
+renderLine();
+const counts={kit:0,pack:0,partial:0,service:0,none:0};D.sol.forEach(s=>counts[statusOf(s)]++);
+$('#facts').innerHTML=[[D.sol.length,'solution areas in 9 groups'],[D.packs.length,'module packs, each with a PHP twin'],[D.core.length,'core kit modules from the Alma Chaab kit'],[D.sol.reduce((n,s)=>n+s.rel.length,0),'connections between areas'],[D.packs.filter(p=>p.sched.length).length,'packs with scheduled checks'],...(ATLAS?[[ATLAS.summary.checks.pass+'/'+ATLAS.checks.length,'atlas checks passing']]:[]),[0,'real hosts or live providers used']].map(([n,l])=>`<div class="fact"><b>${n}</b><span>${l}</span></div>`).join('');
+
+/* ---------- shared detail renderers ---------- */
+function chip(text,color){return `<span class="chip">${color?`<i class="sw" style="background:${color};border-radius:50%"></i>`:''}${esc(text)}</span>`;}
+function sup(st){const [l,c]=SUPPORT[st]||[st,''];return `<span class="${c}">${esc(l)}</span>`;}
+function list(a){if(typeof a==='string')a=[a];return a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="sub">None recorded.</p>';}
+function blk(h,body){return `<div class="blk"><h4>${esc(h)}</h4>${body}</div>`;}
+const solLink=id=>SOL.has(id)?`<button class="link" data-sol="${id}">${esc(SOL.get(id).t)}</button>`:esc(id);
+const packLink=id=>PACK.has(id)?`<button class="link" data-pack="${id}">${esc(PACK.get(id).t)}</button>`:esc(modTitle(id));
+function relRows(s,rows,incoming){return rows.length?rows.map(r=>{const k=incoming?'in':kindOf(s,r);return `<div class="rel"><span class="bar" style="background:${KIND[k][1]}"></span><div><p>${solLink(r[0])} <span class="sub">${incoming?'builds on this':KIND[k][0].toLowerCase()}</span></p><p class="sub">${esc(r[2])} ${esc(r[3])}</p></div></div>`;}).join(''):'<p class="sub">None.</p>';}
+function solAdmin(s){
+ const mods=s.mods.map(m=>{const c=CORE.get(m),p=PACK.get(m);if(!c&&!p)return '';return `<tr><td>${p?packLink(m):esc(c.t)}${c&&c.ro?' <span class="sub">restaurant only</span>':''}</td><td>${sup(c?c.node.status:p.sup.node)}</td><td>${sup(c?c.php.status:p.sup.php)}</td></tr>`;}).join('');
+ return blk('What it does',`<p>${esc(s.out)}</p><p class="sub" style="margin-top:6px"><b>Standard unit:</b> ${esc(s.unit)}</p><p class="sub"><b>Beyond the unit:</b> ${esc(s.beyond)}</p>`)
+ +blk(`Connects to (${s.rel.length})`,relRows(s,s.rel,false))
+ +blk(`Built on by (${IN.get(s.id).length})`,relRows(s,IN.get(s.id),true))
+ +blk('Built from these packs',s.packs.length?s.packs.map(([id,partial,note])=>`<p style="margin:5px 0">${packLink(id)} <span class="sub">${partial?'covers part of this area':'covers this area'}</span>${note?`<br><span class="sub">${esc(note)}</span>`:''}</p>`).join(''):'<p class="sub">No pack yet. Delivered with the core kit, as a service or as a separate project.</p>')
+ +blk('Kit modules and runtime support',mods?`<table class="t"><tr><th>Module</th><th>Node</th><th>PHP</th></tr>${mods}</table>`:'<p class="sub">No kit module: this area is not installed in a client site.</p>')
+ +blk('Alma Chaab reference kit',`<p><b>${esc(PRES[s.pres])}.</b> ${esc(s.note)}</p>${s.remaining.length?'<p class="sub" style="margin-top:6px">Still needed:</p>'+list(s.remaining):''}`)
+ +(s.prov.length?blk('Providers',s.prov.map(id=>{const p=PROV.get(id);return p?`<p style="margin:5px 0"><b>${esc(p.name)}</b><br><span class="sub">${esc(p.status)} ${esc(p.cost)}</span></p>`:'';}).join('')):'')
+ +blk('Inputs the client provides',list(s.inputs))+blk('Checks before acceptance',list(s.checks))+blk('Complete when',list(s.complete))
+ +(s.excl&&s.excl.length?blk('Not included',list(s.excl)):'')
+ +blk('Source',`<div class="files">${esc(s.srcPaths.join('\n')||'No source path recorded')}</div><p class="sub" style="margin-top:6px">Catalog id <code>${esc(s.id)}</code>, delivery <code>${esc(s.dl)}</code></p>`);}
+function solClient(s){
+ const tools=[...new Set(s.mods.flatMap(m=>((CORE.get(m)||{}).conn||[]).concat((PACK.get(m)||{}).conn||[])).map(c=>CONN[c]||c))];
+ const packs=s.packs.filter(p=>PACK.has(p[0])).map(p=>PACK.get(p[0])),works=s.rel.filter(r=>['auto','included'].includes(kindOf(s,r))).map(r=>SOL.get(r[0])?.t).filter(Boolean);
+ return `<div class="client-card"><h3>${esc(s.t)}</h3><p class="big">${esc(s.out)}</p></div>`
+ +blk('What you get',`<p>${esc(s.unit)}</p>${packs.length?'<ul style="margin-top:6px">'+packs.map(p=>`<li><b>${esc(p.story.headline)}</b> ${esc(p.story.plain)}</li>`).join('')+'</ul>':''}`)
+ +blk('How it is delivered',`<p>${esc(DELIVERY_CLIENT[s.dl])}.</p>`)
+ +blk('Built with',`${s.mods.length&&s.dl==='client-kit'?`<p>Part of your website: ${s.mods.map(m=>esc(modTitle(m))).join(', ')}.</p>`:''}${tools.length?list(tools):''}${s.prov.length?`<p class="sub" style="margin-top:6px">Works with ${s.prov.map(provName).map(esc).join(', ')}</p>`:''}${!tools.length&&!s.prov.length&&!(s.mods.length&&s.dl==='client-kit')?'<p class="sub">Your existing systems, with the steps agreed in the scope.</p>':''}`)
+ +(works.length?blk('Comes together with',list(works)):'')
+ +blk('What we need from you',list(s.inputs.slice(0,4)))+blk('Not included',`<p>${esc(s.beyond)}</p>`);}
+function packAdmin(p){
+ const flow=p.flow.length?`<table class="t"><tr><th>Action</th><th>From</th><th>To</th><th>Needs</th></tr>${p.flow.map(([a,f,t,ev,ind])=>`<tr><td>${esc(a)}</td><td>${esc(f.join(', '))}</td><td>${esc(t)}</td><td>${esc(ev.join(', ')||'nothing')}${ind?' <span class="warn">another person</span>':''}</td></tr>`).join('')}</table><p class="sub" style="margin-top:6px">Starts in <code>${esc(p.init)}</code>.</p>`:'<p class="sub">No evidence workflow; commands act directly.</p>';
+ return blk('What it does',`<p><b>${esc(p.story.headline)}</b> ${esc(p.story.plain)}</p><p class="sub" style="margin-top:6px">${esc(p.intro||p.story.benefit)}</p>`)
+ +blk('Serves these solution areas',(p.sol.map(id=>`<p style="margin:4px 0">${solLink(id)} <span class="sub">full</span></p>`).join('')+Object.entries(p.psol).map(([id,n])=>`<p style="margin:4px 0">${solLink(id)} <span class="sub">partial: ${esc(n)}</span></p>`).join(''))||'<p class="sub">Not mapped to an area.</p>')
+ +blk('Depends on and works with',`<p><b>Needs:</b> ${p.deps.map(d=>esc(modTitle(d))).join(', ')||'nothing'}</p><p style="margin-top:4px"><b>Optional partners:</b> ${p.opt.length?p.opt.map(o=>PACK.has(o)?packLink(o):esc(SOL.get(o)?.t||o)).join(', '):'none'}</p>`)
+ +blk('Admin menu entry',`<p>${esc(p.admin)}${p.adminEp?` <span class="sub">at <code>${esc(p.adminEp.endpoint)}</code></span>`:''}</p><p class="sub">Permission <code>${esc(p.perm)}</code>${p.pubLabel?`, public page “${esc(p.pubLabel)}”`:''}</p>`)
+ +blk('Workflow',flow)
+ +blk(`Staff actions (${p.cmds.length}) and views (${p.queries.length})`,`<p class="sub">Actions</p><p class="code">${esc(p.cmds.join(', '))}</p><p class="sub" style="margin-top:6px">Views</p><p class="code">${esc(p.queries.join(', '))}</p>${p.pcmds.length||p.pqueries.length?`<p class="sub" style="margin-top:6px">Public, without sign-in</p><p class="code">${esc(p.pcmds.concat(p.pqueries).join(', '))}</p>`:''}`)
+ +blk('Scheduled jobs',p.sched.length?p.sched.map(j=>`<p style="margin:4px 0"><code>${esc(j.command)}</code> ${esc(j.every)} <span class="sub">${esc(j.purpose)}</span></p>`).join(''):'<p class="sub">None.</p>')
+ +blk('Data it keeps',`<p>${p.data.map(esc).join(', ')||'Not classified'}</p>${p.webhook?'<p class="sub" style="margin-top:4px">Receives signed provider callbacks.</p>':''}`)
+ +blk('Runtimes',`<p><b>Node.</b> ${esc(p.nodeNote)}</p><p style="margin-top:6px"><b>PHP.</b> ${esc(p.phpNote)}</p>`)
+ +blk('Files added to a client site',`<div class="files">${esc(p.files.node.concat(['']).concat(p.files.php).join('\n'))}</div>`)
+ +blk('How to test it by hand',`<p class="sub">${esc(p.acceptance)}</p>`);}
+function packClient(p){const st=p.story;return `<div class="client-card"><h3>${esc(st.headline)}</h3><p class="big">${esc(st.plain)}</p></div>`
+ +blk('Why it helps',`<p>${esc(st.benefit)}</p>`)+blk('For example',`<p>${esc(st.example)}</p>`)
+ +blk('How it works',`<ol style="margin:0;padding-left:20px">${st.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`)
+ +blk('Built with',list([`Part of your website, in the ${p.admin} section of your admin menu`,...p.conn.map(c=>CONN[c]||c),...(p.sched.length?['Checks that run on their own and warn you when something needs attention']:[])]))
+ +blk('We will ask you',`<p>${esc(st.question)}</p>`)+(Object.keys(p.psol).length?blk('Not included',list(Object.values(p.psol))):'');}
+function wireLinks(root,onSol){root.querySelectorAll('[data-sol]').forEach(b=>b.onclick=()=>onSol(b.dataset.sol));root.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>openDrawer('pack',b.dataset.pack));}
+
+/* ---------- compact map ---------- */
+const fS=$('#fStatus');Object.entries(STATUS).forEach(([k,[l]])=>fS.insertAdjacentHTML('beforeend',`<option value="${k}">${l}</option>`));
+$('#groups').innerHTML=D.groups.map(([g,label])=>{const items=D.sol.filter(s=>s.g===g);
+ return `<div class="grow"><h3>${esc(label)}<small>${items.length} areas</small></h3><div class="nodes">${items.map(s=>`<button class="node" data-id="${s.id}" title="${esc(s.t)}: ${esc(STATUS[statusOf(s)][0])}"><i class="sw" style="background:${STATUS[statusOf(s)][1]}"></i>${esc(s.t)}</button>`).join('')}</div></div>`;}).join('');
+let mapSel=null,mapMode='area',mapPanelMode='admin';
+$$('#groups .node').forEach(n=>n.onclick=()=>{mapSel=mapSel===n.dataset.id?null:n.dataset.id;if(mapMode==='pkg'&&mapSel){mapMode='area';syncMapMode();}paintMap();renderMapPanel();});
+$$('#mapMode button').forEach(b=>b.onclick=()=>{mapMode=b.dataset.v;syncMapMode();paintMap();renderMapPanel();});
+function syncMapMode(){$$('#mapMode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===mapMode)));}
+[$('#q'),fS].forEach(el=>el.addEventListener('input',paintMap));
+function matches(s){const q=$('#q').value.trim().toLowerCase(),st=fS.value;if(st&&statusOf(s)!==st)return false;if(!q)return true;return [s.t,s.out,s.id,...s.packs.map(p=>p[0]),...s.prov.map(provName),...s.mods.map(modTitle)].some(v=>String(v).toLowerCase().includes(q));}
+function paintMap(){
+ const sel=mapSel&&SOL.get(mapSel),pk=closure(PKG.ids),out=new Map(),inc=new Set();
+ if(mapMode==='area'&&sel){for(const r of sel.rel)out.set(r[0],kindOf(sel,r));for(const r of IN.get(sel.id))inc.add(r[0]);}
+ $$('#groups .node').forEach(n=>{const id=n.dataset.id,s=SOL.get(id);n.className='node';
+  if(PKG.ids.has(id))n.classList.add('in-pkg');else if(pk.has(id))n.classList.add('auto-pkg');
+  if(mapMode==='area'&&sel){if(id===sel.id)n.classList.add('sel');else if(out.has(id))n.classList.add('k-'+out.get(id));else if(inc.has(id))n.classList.add('k-in');else n.classList.add('dim');}
+  else if(mapMode==='pkg'){if(!pk.has(id))n.classList.add('dim');}
+  if(!matches(s)&&!(sel&&id===sel.id))n.classList.add('dim');});
+ $('#mapHint').textContent=mapMode==='pkg'?`${pk.size} areas in the package; lines show how they connect`:sel?`${sel.rel.length} connections out, ${IN.get(sel.id).length} in`:'Select an area to see its connections';
+ drawEdges();}
+function drawEdges(){
+ const svg=$('#edges'),wrap=$('#mapwrap');if($('#view-map').hidden)return;
+ svg.setAttribute('width',wrap.scrollWidth);svg.setAttribute('height',wrap.scrollHeight);
+ const wr=wrap.getBoundingClientRect(),P=id=>{const el=wrap.querySelector(`.node[data-id="${id}"]`);if(!el)return null;const r=el.getBoundingClientRect();return {x:r.left-wr.left+r.width/2,t:r.top-wr.top,b:r.bottom-wr.top,y:r.top-wr.top+r.height/2,w:r.width};};
+ const pairs=[];
+ if(mapMode==='area'&&mapSel){const s=SOL.get(mapSel);for(const r of IN.get(s.id))if(!s.rel.some(x=>x[0]===r[0]))pairs.push([r[0],s.id,'in']);for(const r of s.rel)pairs.push([s.id,r[0],kindOf(s,r)]);}
+ if(mapMode==='pkg'){const pk=closure(PKG.ids);for(const id of pk){const s=SOL.get(id);for(const r of s.rel)if(pk.has(r[0]))pairs.push([id,r[0],kindOf(s,r)]);}}
+ svg.innerHTML=pairs.map(([a,b,k])=>{const A=P(a),B=P(b);if(!A||!B)return '';const [,, color,dash]=KIND[k];let d;
+  if(Math.abs(A.y-B.y)<6){const lift=Math.min(46,18+Math.abs(A.x-B.x)/8);d=`M${A.x} ${A.t}C${A.x} ${A.t-lift} ${B.x} ${B.t-lift} ${B.x} ${B.t}`;}
+  else{const down=B.y>A.y,y1=down?A.b:A.t,y2=down?B.t:B.b,m=(y1+y2)/2;d=`M${A.x} ${y1}C${A.x} ${m} ${B.x} ${m} ${B.x} ${y2}`;}
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${k==='auto'?2.2:k==='in'?1.3:1.8}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;}).join('');}
+function renderMapPanel(){
+ const el=$('#mapPanelIn');
+ if(!mapSel){const pk=closure(PKG.ids);
+  el.innerHTML=`<h2>Module map</h2><p class="sub" style="margin-top:6px">All 61 solution areas on one screen, in their 9 groups. Select an area to draw its connections here, or switch to <b>My package</b> to see how your chosen areas fit together.</p>`
+  +blk('Colours',`<div class="legend" style="flex-direction:column;align-items:flex-start;gap:6px">${Object.entries(STATUS).map(([k,[l,c]])=>`<span><i class="sw" style="background:${c};border-radius:50%"></i>${l} <span class="sub">(${counts[k]})</span></span>`).join('')}</div>`)
+  +blk('Lines',`<div class="legend" style="flex-direction:column;align-items:flex-start;gap:6px">${Object.entries(KIND).map(([k,[l,,c,d]])=>`<span><svg width="28" height="6"><line x1="0" y1="3" x2="28" y2="3" stroke="${c}" stroke-width="2" ${d?`stroke-dasharray="${d}"`:''}/></svg>${l}</span>`).join('')}</div>`)
+  +blk(`Your package (${pk.size})`,`<p class="sub">Areas with a solid outline are chosen; dashed ones were added because a chosen area needs them.</p><p style="margin-top:8px"><button class="btn" id="mpConnect">Refine it in Connect</button></p>`);
+  $('#mpConnect').onclick=()=>show('connect');return;}
+ const s=SOL.get(mapSel),st=statusOf(s),state=pkgState(s.id);
+ el.innerHTML=`<div style="display:flex;gap:8px;align-items:flex-start"><h2 style="flex:1">${esc(s.t)}</h2><button class="close" id="mpClose" aria-label="Clear selection">✕</button></div>
+ <div class="chips" style="margin-top:8px">${chip(STATUS[st][0],STATUS[st][1])}${chip(DELIVERY[s.dl])}</div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${state==='auto'?`<button class="btn" disabled>Added automatically</button>`:`<button class="btn ${state==='on'?'':'add'}" id="mpToggle">${state==='on'?'Remove from package':'Add to package'}</button>`}<button class="btn primary" id="mpFocus">Open in Connect</button></div>
+ <div class="seg" id="mpSeg" style="margin-top:12px"><button data-v="admin" aria-pressed="${mapPanelMode==='admin'}">Admin view</button><button data-v="client" aria-pressed="${mapPanelMode==='client'}">Client view</button></div>
+ <div style="margin-top:6px">${mapPanelMode==='admin'?solAdmin(s):solClient(s)}</div>`;
+ $('#mpClose').onclick=()=>{mapSel=null;paintMap();renderMapPanel();};
+ const t=$('#mpToggle');if(t)t.onclick=()=>toggle(s.id);
+ $('#mpFocus').onclick=()=>{focusOn(s.id,true);show('connect');};
+ $$('#mpSeg button').forEach(b=>b.onclick=()=>{mapPanelMode=b.dataset.v;renderMapPanel();});
+ wireLinks(el,id=>{mapSel=id;paintMap();renderMapPanel();});el.parentElement.scrollTop=0;}
+
+/* ---------- connect studio ---------- */
+let focus=null,trail=[],picked=null;
+$('#studioList').innerHTML=D.sol.map(s=>`<option value="${esc(s.t)}">`).join('');
+$('#studioQ').addEventListener('change',e=>{const s=D.sol.find(x=>x.t.toLowerCase()===e.target.value.trim().toLowerCase());if(s){focusOn(s.id,true);e.target.value='';}});
+function focusOn(id,reset){if(!SOL.has(id))return;if(reset)trail=[];if(focus&&focus!==id&&!reset)trail.push(focus);if(reset&&focus&&focus!==id)trail=[];focus=id;picked=null;trail=trail.filter(x=>x!==id).slice(-5);renderStudio();}
+function ringItems(s){const out=s.rel.map(r=>({id:r[0],k:kindOf(s,r),when:r[2],why:r[3]}));const outIds=new Set(out.map(x=>x.id));
+ const inc=IN.get(s.id).filter(r=>!outIds.has(r[0])).map(r=>({id:r[0],k:'in',when:r[2],why:r[3]}));return {out,inc};}
+function stateLabel(it){const st=pkgState(it.id);if(st==='on')return 'In your package';if(st==='auto')return 'Added because '+whyAuto(it.id)[0]+' needs it';return KIND[it.k][0];}
+function cardHtml(it,x,y){const s=SOL.get(it.id),st=pkgState(it.id),locked=st==='auto';
+ return `<div class="card ${st==='on'?'on':''} ${st==='auto'?'auto':''} ${picked===it.id?'picked':''}" style="left:${x}px;top:${y}px" data-card="${it.id}" role="button" tabindex="0" aria-label="${esc(s.t)}"><span class="kbar" style="background:${KIND[it.k][1]}"></span><b>${esc(s.t)}</b><i>${esc(stateLabel(it))}</i><button class="tg" data-tg="${it.id}" ${locked?'disabled title="Added automatically"':''} aria-label="${st==='on'?'Remove from package':'Add to package'}">${st==='off'?'+':'✓'}</button></div>`;}
+function renderStudio(){
+ const box=$('#studio'),ring=$('#ring'),svg=$('#links'),stack=$('#stack');
+ renderCrumbs();
+ if(!focus){svg.innerHTML='';stack.innerHTML='';$('#studioLegend').style.display='none';
+  const starts=['website','restaurant-menu','online-intake','appointments','payments','crm','memberships','ecommerce','monitoring'];
+  ring.innerHTML=`<div class="studio-empty"><div><h2 style="font-size:22px">Pick a module to start</h2><p class="sub" style="margin-top:6px;max-width:52ch">It appears in the middle with everything it needs and everything that builds on it. Click <b>+</b> to add a module to your package, or click a card to see why it is recommended.</p><div class="starts">${starts.map(id=>`<button class="btn" data-start="${id}">${esc(SOL.get(id).t)}</button>`).join('')}</div></div></div>`;
+  $$('[data-start]').forEach(b=>b.onclick=()=>focusOn(b.dataset.start,true));renderStudioPanel();return;}
+ $('#studioLegend').style.display='';
+ const s=SOL.get(focus),{out,inc}=ringItems(s),W=box.clientWidth,H=box.clientHeight,cx=W/2,cy=H/2+18;
+ const r2x=Math.max(260,W/2-110),r2y=Math.max(200,H/2-90),r1x=Math.max(205,r2x*.56),r1y=Math.max(150,r2y*.56);
+ const place=(items,rx,ry,offset)=>items.map((it,i)=>{const a=-Math.PI/2+offset+i*2*Math.PI/Math.max(items.length,1);return {it,x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a)};});
+ const inner=place(out,r1x,r1y,out.length===2?Math.PI/2:0),outer=place(inc,r2x,r2y,inc.length?Math.PI/inc.length:0);
+ const sst=pkgState(s.id);
+ ring.innerHTML=`<span class="ring-label" style="left:${cx-r1x}px;top:${cy-r1y-48}px">${out.length?'What this module needs and suggests':''}</span>`
+  +`<span class="ring-label" style="left:${cx-r2x}px;top:${cy-r2y-44}px">${inc.length?'Modules that build on it':''}</span>`
+  +`<div class="center" style="left:${cx}px;top:${cy}px"><b>${esc(s.t)}</b><p>${esc(s.out)}</p><div class="row">${sst==='auto'?`<span class="btn ghost" style="cursor:default">Added automatically</span>`:`<button class="btn ${sst==='on'?'ghost':'add'}" data-tg="${s.id}">${sst==='on'?'In package ✓':'Add to package'}</button>`}<button class="btn ghost" data-detail="${s.id}">Details</button></div></div>`
+  +inner.map(p=>cardHtml(p.it,p.x,p.y)).join('')+outer.map(p=>cardHtml(p.it,p.x,p.y)).join('');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=[...inner,...outer].map(p=>{const [,, color,dash]=KIND[p.it.k],mx=(cx+p.x)/2,my=(cy+p.y)/2,bend=p.it.k==='in'?18:-12;
+  const nx=-(p.y-cy),ny=p.x-cx,len=Math.hypot(nx,ny)||1;return `<path d="M${cx} ${cy}Q${mx+nx/len*bend} ${my+ny/len*bend} ${p.x} ${p.y}" fill="none" stroke="${color}" stroke-width="${p.it.k==='auto'?2.4:1.8}" ${dash?`stroke-dasharray="${dash}"`:''} opacity="${picked&&picked!==p.it.id?.35:1}"/>`;}).join('');
+ // narrow screens: same content as a stacked list
+ stack.innerHTML=`<div class="center"><b>${esc(s.t)}</b><p>${esc(s.out)}</p><div class="row"><button class="btn ghost" data-detail="${s.id}">Details</button></div></div>`
+  +(out.length?`<h3>What this module needs and suggests</h3>`+out.map(it=>cardHtml(it,0,0)).join(''):'')+(inc.length?`<h3>Modules that build on it</h3>`+inc.map(it=>cardHtml(it,0,0)).join(''):'');
+ box.querySelectorAll('[data-tg]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggle(b.dataset.tg);});
+ box.querySelectorAll('[data-card]').forEach(c=>{c.onclick=()=>{picked=c.dataset.card;renderStudio();};c.ondblclick=()=>focusOn(c.dataset.card,false);c.onkeydown=e=>{if(e.key==='Enter'){picked=c.dataset.card;renderStudio();}};});
+ box.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDrawer('sol',b.dataset.detail));
+ renderStudioPanel();}
+function renderCrumbs(){const c=$('#crumbs');if(!focus){c.innerHTML='';return;}
+ c.innerHTML=trail.map(id=>`<button data-crumb="${id}">${esc(SOL.get(id).t)}</button><span class="sep">›</span>`).join('')+`<b style="color:var(--ink)">${esc(SOL.get(focus).t)}</b>`;
+ $$('[data-crumb]').forEach(b=>b.onclick=()=>{const id=b.dataset.crumb;trail=trail.slice(0,trail.indexOf(id));focus=id;picked=null;renderStudio();});}
+function renderStudioPanel(){
+ const el=$('#studioPanel'),pk=closure(PKG.ids),chosen=[...PKG.ids].map(id=>SOL.get(id)).sort((a,b)=>a.t.localeCompare(b.t)),auto=[...pk].filter(id=>!PKG.ids.has(id)).map(id=>SOL.get(id));
+ let why='';
+ if(focus&&picked){const s=SOL.get(focus),p=SOL.get(picked),{out,inc}=ringItems(s),it=[...out,...inc].find(x=>x.id===picked);
+  if(it){const st=pkgState(p.id);why=`<div class="why"><span class="k"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${KIND[it.k][2]}" stroke-width="2.5" ${KIND[it.k][3]?`stroke-dasharray="${KIND[it.k][3]}"`:''}/></svg>${esc(KIND[it.k][0])}</span><h3>${esc(p.t)}</h3><p class="sub" style="margin-top:4px">${esc(p.out)}</p>
+   <p style="margin-top:8px;font-size:13.5px"><b>${it.k==='in'?'Why it builds on '+esc(s.t)+':':'When:'}</b> ${esc(it.when)}</p><p style="margin-top:4px;font-size:13.5px"><b>Why:</b> ${esc(it.why)}</p>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${st==='auto'?'<button class="btn" disabled>Added automatically</button>':`<button class="btn ${st==='on'?'':'add'}" data-ptg="${p.id}">${st==='on'?'Remove from package':'Add to package'}</button>`}<button class="btn primary" data-pfocus="${p.id}">Focus on it</button><button class="btn" data-detail="${p.id}">Details</button></div></div>`;}}
+ el.innerHTML=(why||`<div class="why"><h3 style="margin-top:0">${focus?'Select a card':'Your package'}</h3><p class="sub" style="margin-top:4px">${focus?'Click a card to see why it is connected. Double-click it, or press Focus, to put it in the middle.':'Start from a module, or use the Alma Chaab package that is already loaded.'}</p></div>`)
+ +`<div class="blk" style="margin-top:8px"><div style="display:flex;align-items:baseline;gap:8px"><h4 style="flex:1">Your package</h4><span class="sub">${pk.size} areas</span></div>
+  <ul class="pk-list">${chosen.map(s=>`<li><i class="sw" style="background:${STATUS[statusOf(s)][1]};border-radius:50%"></i><button class="link" style="color:var(--ink);text-decoration:none" data-pfocus="${s.id}">${esc(s.t)}</button><button class="x" data-ptg="${s.id}" aria-label="Remove ${esc(s.t)}">✕</button></li>`).join('')}</ul>
+  ${auto.length?`<p class="sub" style="margin-top:10px">Added automatically</p><ul class="pk-list">${auto.map(s=>`<li class="auto"><i class="sw" style="background:${STATUS[statusOf(s)][1]};border-radius:50%"></i>${esc(s.t)}</li>`).join('')}</ul>`:''}
+  ${!pk.size?'<p class="sub">Nothing chosen yet.</p>':''}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" id="spBuild">See what gets built</button><button class="btn" id="spMap">Show on the map</button><button class="btn" id="spClear">Clear</button></div>`;
+ el.querySelectorAll('[data-ptg]').forEach(b=>b.onclick=()=>toggle(b.dataset.ptg));
+ el.querySelectorAll('[data-pfocus]').forEach(b=>b.onclick=()=>focusOn(b.dataset.pfocus,false));
+ el.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDrawer('sol',b.dataset.detail));
+ $('#spBuild').onclick=()=>show('builder');$('#spMap').onclick=()=>{mapMode='pkg';mapSel=null;syncMapMode();show('map');};
+ $('#spClear').onclick=()=>{PKG.ids.clear();PKG.preset=null;changed();};}
+
+/* ---------- drawer (packs, build, details) ---------- */
+let dState={type:null,id:null,mode:'admin'};
+function openDrawer(type,id){dState={type,id,mode:dState.mode};renderDrawer();$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');}
+$('#dClose').onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+$$('#dSeg button').forEach(b=>b.onclick=()=>{dState.mode=b.dataset.v;renderDrawer();});
+function renderDrawer(){$$('#dSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===dState.mode)));const body=$('#dBody');
+ if(dState.type==='sol'){const s=SOL.get(dState.id),st=statusOf(s);$('#dTitle').textContent=s.t;$('#dChips').innerHTML=chip(STATUS[st][0],STATUS[st][1])+chip(GROUP.get(s.g))+chip(DELIVERY[s.dl]);body.innerHTML=dState.mode==='admin'?`<p style="margin-bottom:14px"><button class="btn" data-larea="${s.id}">See every layer from source</button></p>`+solAdmin(s):solClient(s);}
+ else{const p=PACK.get(dState.id);$('#dTitle').textContent=p.t;$('#dChips').innerHTML=chip('Node: '+(SUPPORT[p.sup.node]||[p.sup.node])[0])+chip('PHP: '+(SUPPORT[p.sup.php]||[p.sup.php])[0])+chip('Version '+p.ver);body.innerHTML=dState.mode==='admin'?packAdmin(p)+atlasPack(p.id):packClient(p);}
+ body.scrollTop=0;wireLinks(body,id=>openDrawer('sol',id));body.querySelectorAll('[data-larea]').forEach(b=>b.onclick=()=>openLayers(b.dataset.larea));}
+
+/* ---------- packs ---------- */
+const PG={experience:'Customer experience',visibility:'Visibility',retention:'Customer retention',operations:'Operations',foundation:'Foundation'};
+$('#packGroups').innerHTML=Object.keys(PG).map(g=>{const ps=D.packs.filter(p=>p.story.group===g);if(!ps.length)return '';
+ return `<div class="pgroup"><h2>${PG[g]} <small style="color:var(--muted);font-weight:400">${ps.length}</small></h2><div class="pgrid">${ps.map(p=>`<button class="ptile" data-pack="${p.id}"><b>${esc(p.t)}</b><p>${esc(p.story.headline)}</p><span class="meta"><span>Node and PHP</span>${p.sched.length?'<span>Scheduled checks</span>':''}${p.flow.length?'<span>Evidence workflow</span>':''}${p.pub?'<span>Public page</span>':''}</span></button>`).join('')}</div></div>`;}).join('');
+$$('#packGroups .ptile').forEach(b=>b.onclick=()=>openDrawer('pack',b.dataset.pack));
+
+/* ---------- builder ---------- */
+const PRESETS=[{id:'alma',label:'Alma Chaab reference',ids:ALMA,rt:'php',v:'restaurant',primary:true},...D.starters.filter(s=>s.ids.length).map(s=>({id:s.id,label:s.label,ids:s.ids,v:s.id==='restaurant'?'restaurant':'general'}))];
+let bMode='admin';
+function renderPresets(){$('#presets').innerHTML=PRESETS.map(p=>`<button class="${p.primary?'primary':''}" aria-pressed="${PKG.preset===p.id}" data-p="${p.id}">${esc(p.label)}</button>`).join('');
+ $$('#presets button').forEach(b=>b.onclick=()=>{const p=PRESETS.find(x=>x.id===b.dataset.p);PKG.ids=new Set(p.ids.filter(id=>SOL.has(id)));PKG.preset=p.id;if(p.rt)PKG.rt=p.rt;PKG.v=p.v;changed();});}
+function syncSegs(){$$('#runtimeSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===PKG.rt)));$$('#verticalSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===PKG.v)));$$('#bViewSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===bMode)));}
+$$('#runtimeSeg button').forEach(b=>b.onclick=()=>{PKG.rt=b.dataset.v;changed();});
+$$('#verticalSeg button').forEach(b=>b.onclick=()=>{PKG.v=b.dataset.v;PKG.preset=null;changed();});
+$$('#bViewSeg button').forEach(b=>b.onclick=()=>{bMode=b.dataset.v;syncSegs();renderOut();});
+$('#pickQ').addEventListener('input',renderPicks);
+function renderPicks(){const q=$('#pickQ').value.trim().toLowerCase(),all=closure(PKG.ids);
+ $('#pickCount').textContent=`${PKG.ids.size} chosen, ${all.size-PKG.ids.size} added, limit 24`;
+ $('#pickList').innerHTML=D.groups.map(([g,l])=>{const items=D.sol.filter(s=>s.g===g&&(!q||s.t.toLowerCase().includes(q)));if(!items.length)return '';
+  return `<div class="gl">${esc(l)}</div>`+items.map(s=>{const auto=!PKG.ids.has(s.id)&&all.has(s.id);return `<label class="pick${auto?' auto':''}"><input type="checkbox" data-id="${s.id}" ${PKG.ids.has(s.id)||auto?'checked':''} ${auto?'disabled':''}><span>${esc(s.t)}${auto?' <small class="sub">added as a prerequisite</small>':''}</span></label>`;}).join('');}).join('');
+ $$('#pickList input').forEach(i=>i.onchange=()=>toggle(i.dataset.id,i.checked));}
+function compile(){
+ const all=closure(PKG.ids),areas=[...all].sort().map(id=>{const s=SOL.get(id),supp=s.mods.map(m=>CORE.get(m)?CORE.get(m)[PKG.rt].status:(PACK.get(m)?PACK.get(m).sup[PKG.rt]:'adapter-required'));
+  const partial=s.packs.filter(p=>p[1]),svc=s.dl==='engine'?'Engine source, client setup required':s.dl==='managed-service'?'Managed service, scope required':'Integration project, implementation required';
+  const readiness=s.dl==='client-kit'?(supp.includes('adapter-required')?'Runtime adapter required':'Module source available; verify runtime, providers and host for this client'):partial.length?`Partial source slice (${partial.map(p=>p[0]).join(', ')}); ${svc}`:svc;
+  return {s,dep:!PKG.ids.has(id),suggest:s.rec.filter(r=>!all.has(r)),readiness};});
+ const requested=new Set(areas.flatMap(a=>a.s.mods)),sel=[],seen=new Set();
+ const def=id=>CORE.get(id)?{id,t:CORE.get(id).t,deps:CORE.get(id).deps,sup:CORE.get(id)[PKG.rt].status,conn:CORE.get(id).conn,admin:CORE.get(id).admin,ro:CORE.get(id).ro,pack:false}:PACK.get(id)?{id,t:PACK.get(id).t,deps:PACK.get(id).deps,sup:PACK.get(id).sup[PKG.rt],conn:PACK.get(id).conn,admin:PACK.get(id).adminEp,ro:false,pack:true}:null;
+ const add=id=>{if(seen.has(id))return;const d=def(id);if(!d)return;d.deps.forEach(add);seen.add(id);sel.push(d);};
+ D.order.filter(id=>D.coreDefault.includes(id)||requested.has(id)).forEach(add);
+ const blockers=[];for(const m of sel){if(m.ro&&PKG.v!=='restaurant')blockers.push(`${m.t} comes from the restaurant backend. Implement and verify this business type before enabling it.`);if(m.sup==='adapter-required')blockers.push(`${m.t}: the ${PKG.rt==='php'?'PHP':'Node'} version needs an adapter first.`);}
+ const ok=sel.filter(m=>m.sup!=='adapter-required'&&!(m.ro&&PKG.v!=='restaurant'));
+ const conns=[...new Set(ok.flatMap(m=>m.conn))].sort(),admin=ok.filter(m=>m.admin),packs=ok.filter(m=>m.pack).map(m=>PACK.get(m.id));
+ return {areas,mods:sel,requested,blockers,conns,admin,packs,jobs:packs.flatMap(p=>p.sched.map(j=>({...j,module:p.t})))};}
+function fileTree(c){const node=PKG.rt==='node',L=[];
+ L.push('growth-client.manifest.json            profile, modules, identity, evidence hash, design');
+ L.push(node?'db/seed.sql                            emptied, rebranded, owner set up fresh':'almachaab-app/data/seed.sql             emptied, rebranded, owner set up fresh');
+ if(node){L.push('src/app/page.tsx, layout.tsx            new public pages from the design');L.push('src/app/robots.ts                       blocks indexing until launch');L.push('src/app/api/health/route.ts             reports the manifest hash');L.push('src/lib/growth-modules.ts               which modules are enabled');}
+ else{L.push('public_html/index.html                  new public pages from the design');L.push('almachaab-app/growth-modules.json       which modules are enabled');}
+ if(c.packs.length||c.requested.has('intake')||c.requested.has('appointments')){L.push('');L.push('Module kernel, installed once:');(node?D.kernel.node:D.kernel.php).forEach(f=>L.push('  '+f));
+  if(c.packs.length){L.push('');L.push('Selected packs:');c.packs.forEach(p=>(node?p.files.node:p.files.php).forEach(f=>L.push('  '+f)));}
+  if(node&&c.packs.length)L.push('  src/lib/growth-integrations.ts         first-need setup for partners');
+  if(c.jobs.length)L.push('  '+(node?'scripts/growth-schedule.mts            ':'growth-schedule.php                     ')+'one scheduled-task entry');}
+ return L.join('\n');}
+function renderBuilder(){syncSegs();renderPresets();renderPicks();renderOut();}
+function renderOut(){const c=compile(),preset=PRESETS.find(p=>p.id===PKG.preset);
+ $('#pkgTitle').textContent=(preset?preset.label:'Custom package')+(PKG.rt==='php'?', PHP':', Node.js');
+ $('#pkgOut').innerHTML=bMode==='admin'?outAdmin(c):outClient(c,preset);wireLinks($('#pkgOut'),id=>openDrawer('sol',id));}
+function outAdmin(c){
+ const status=c.blockers.length?['bad','Adapter work required before generation']:['ok','Ready to generate once the client inputs below are filled in'];
+ const needs=['Approved production web address (origin)','City and country','Content language (locale)','Business time zone','Currency','A design','Confirmed phone and address',...(c.requested.has('payments')?['Payment provider account']:[]),...(c.conns.includes('email.smtp')?['Mail provider details, entered on the host only']:[])];
+ return `<p class="status ${status[0]}">${status[1]}</p>${c.blockers.length?`<ul style="margin-top:8px">${c.blockers.map(b=>`<li class="bad">${esc(b)}</li>`).join('')}</ul>`:''}`
+ +`<div class="sec" style="margin-top:24px"><h2>1. Solution areas (${c.areas.length})</h2><p class="note">Chosen areas plus required prerequisites, exactly as <code>compileSolutionScope</code> resolves them. Optional partners are suggestions only.</p><table class="t"><tr><th>Area</th><th>How it arrives</th><th>Readiness</th></tr>${c.areas.map(a=>`<tr><td><button class="link" data-sol="${a.s.id}">${esc(a.s.t)}</button>${a.suggest.length?`<br><span class="sub">Suggests ${a.suggest.map(id=>esc(SOL.get(id).t)).join(', ')}</span>`:''}</td><td>${a.dep?'<span class="warn">Added as a prerequisite</span>':'Chosen'}</td><td class="sub">${esc(a.readiness)}</td></tr>`).join('')}</table></div>`
+ +`<div class="sec"><h2>2. Kit modules (${c.mods.length})</h2><p class="note">The five core modules, the modules the areas name, and every dependency, in registry order as <code>compileClientBackbone</code> adds them.</p><table class="t"><tr><th>Module</th><th>Why</th><th>${PKG.rt==='php'?'PHP':'Node'} support</th></tr>${c.mods.map(m=>`<tr><td>${m.pack?`<button class="link" data-pack="${m.id}">${esc(m.t)}</button>`:esc(m.t)}</td><td class="sub">${D.coreDefault.includes(m.id)?'Core':c.requested.has(m.id)?'Named by an area':'Dependency'}</td><td>${sup(m.sup)}</td></tr>`).join('')}</table></div>`
+ +`<div class="sec"><h2>3. Connections to configure (${c.conns.length})</h2><p class="note">Each stays “not verified” until it is set up on the client’s host. Profiles and exports never contain credentials.</p><table class="t"><tr><th>Connection</th><th>Technical name</th><th>${PKG.rt==='php'?'PHP':'Node'} settings</th><th>Needed by</th></tr>${c.conns.map(k=>{const a=ACONN.get(k),by=c.mods.filter(m=>m.conn.includes(k)).map(m=>m.t);return `<tr><td>${esc(CONN[k]||k)}${a&&a.optional?' <span class="sub">optional</span>':''}${a&&a.inbound?' <span class="sub">verifies inbound calls</span>':''}</td><td><code>${esc(k)}</code></td><td>${a&&a.settings[PKG.rt].length?a.settings[PKG.rt].map(x=>`<code>${esc(x)}</code>`).join(' '):'<span class="sub">Set in the kit</span>'}</td><td class="sub">${esc(by.join(', '))}</td></tr>`;}).join('')}</table></div>`
+ +`<div class="sec"><h2>4. The client’s admin menu (${c.admin.length})</h2><p class="note">Generated from the enabled, supported modules. Every request still checks permissions on the server.</p><table class="t"><tr><th>Menu entry</th><th>Permission</th><th>Endpoint</th></tr>${c.admin.map(m=>`<tr><td>${esc(m.admin.title)}</td><td><code>${esc(m.admin.permission)}</code></td><td><code>${esc(m.admin.endpoint)}</code></td></tr>`).join('')}</table></div>`
+ +`<div class="sec"><h2>5. Scheduled checks (${c.jobs.length})</h2>${c.jobs.length?`<table class="t"><tr><th>Module</th><th>Command</th><th>Every</th><th>Purpose</th></tr>${c.jobs.map(j=>`<tr><td>${esc(j.module)}</td><td><code>${esc(j.command)}</code></td><td>${esc(j.every)}</td><td class="sub">${esc(j.purpose)}</td></tr>`).join('')}</table>`:'<p class="note">No selected pack has a scheduled check, so no scheduled-task entry is written.</p>'}</div>`
+ +`<div class="sec"><h2>6. Files the generator writes</h2><p class="note">Starting from the Alma Chaab ${PKG.rt==='php'?'PHP':'Node'} reference kit. A file that already exists stops the build instead of being overwritten.</p><div class="files" style="max-height:380px">${esc(fileTree(c))}</div></div>`
+ +`<div class="sec"><h2>7. What <code>buildClientProject</code> does, in order</h2><ol class="steps">${['Refuses to start if the plan has blockers, or if the address, language, time zone, currency or design is missing.','Opens the Alma Chaab reference kit for the runtime. A kit that was already generated is refused as a template.',(c.requested.has('crm')||c.requested.has('loyalty'))?'Applies the reviewed privacy overlay for customer records and loyalty, only if every file’s hash matches the reviewed version.':'Skips the customer-records privacy overlay, because neither customer records nor loyalty is selected.','Writes the manifest: profile, enabled modules, confirmed identity, evidence hash, design, admin sections, page briefs and the template’s hash.','Empties Alma Chaab’s menu, media, articles, rewards and locations; sets the brand from the confirmed identity; turns email off and ordering closed.','Replaces the public pages with the chosen design and keeps admin, account and API code.','Installs the module kernel once, then each selected pack’s files.','Registers partner packs for first-need setup and writes one scheduled-task entry for all pack checks.','Adds a health check that reports the manifest hash, so the installed site can be matched to this build.'].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`
+ +`<div class="sec"><h2>8. Needed before generation</h2><ul>${needs.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`;}
+function outClient(c,preset){const inSite=c.areas.filter(a=>a.s.dl==='client-kit'),projects=c.areas.filter(a=>a.s.dl!=='client-kit'),tools=[...new Set(c.conns.map(k=>CONN[k]||k))];
+ return `<div class="client-card"><h3>${esc(preset?preset.label:'Your package')}</h3><p class="big">A website ${PKG.rt==='php'?'that runs on standard PHP hosting':'that runs on a Node.js host'}, with ${inSite.length} built-in feature${inSite.length===1?'':'s'}${projects.length?` and ${projects.length} part${projects.length===1?'':'s'} set up as separate projects`:''}.</p></div>`
+ +blk('Included in your website',inSite.length?`<ul>${inSite.map(a=>`<li><b>${esc(a.s.t)}.</b> ${esc(a.s.out)}</li>`).join('')}</ul>`:'<p class="sub">Nothing yet. Choose areas on the left.</p>')
+ +(projects.length?blk('Set up as separate projects',`<ul>${projects.map(a=>`<li><b>${esc(a.s.t)}.</b> ${esc(DELIVERY_CLIENT[a.s.dl])}.</li>`).join('')}</ul>`):'')
+ +blk('Your admin menu',c.admin.length?`<p>${c.admin.map(m=>esc(m.admin.title)).join(', ')}</p>`:'<p class="sub">Created when you choose areas.</p>')
+ +blk('Built with',tools.length?list(tools):'<p class="sub">Your hosting only.</p>')
+ +(c.jobs.length?blk('Looks after itself',`<p>${c.jobs.length} check${c.jobs.length===1?'':'s'} run on their own and warn you when something needs attention.</p>`):'')
+ +blk('Not included','<p>Provider subscriptions, hardware, message and AI usage, and ongoing support are priced separately unless your offer includes them.</p>');}
+
+/* ---------- plan ---------- */
+const W=[
+ {t:'A. Linux baseline',when:'Days 1 to 2',items:[[1,'Secret files in tests written with mode 0600','tests/pairs/ue-alert-escalation'],[1,'Engine README links use forward slashes','universal-engine/README.md'],[1,'One safe outbound transport for Node and PHP (no redirects, private addresses refused)','kernel/node/transport.ts, kernel/php/Api.php'],[1,'Growth Rules on ast-grep, with rule tests','rules/growth/*.yml, sgconfig.yml'],[1,'verify-all script with a receipt','scripts/verify-all.mjs'],[0,'Record ADR-1 host stack, the launch set and the PHP baseline','your decision']],gate:'Everything green on Linux and Windows.'},
+ {t:'B. Real-host drill',when:'Weeks 1 to 3',items:[[0,'One Linux server with the engine, a PHP client and a Node client',''],[0,'Bridge demonstration: alerts, outage, rotation, revocation, isolation',''],[0,'Module cards for the launch set, then the 22 capabilities',''],[0,'Whole-client restore on a clean host',''],[1,'Code Atlas generated from source, with cross-layer checks, this page and the workspace Source tab','scripts/build-module-atlas.mjs']],gate:'The demonstration passes on the real host.'},
+ {t:'C. Launch set',when:'Weeks 3 to 4',items:[[0,'Stripe test mode and PayPal sandbox end to end',''],[0,'Real mail sending for alerts and the client sites',''],[0,'Catalog as a kernel pack, if the store is in the launch set',''],[0,'One offer profile activated; client “Built with” view','']],gate:'Payments reconcile and one offer is active.'},
+ {t:'D. First client',when:'Weeks 4 to 8',items:[[0,'Real journey from request to handover',''],[0,'Connected care plan running',''],[0,'Real costs logged per client','']],gate:'The client accepts the delivery.'},
+ {t:'E. Engine data side',when:'After the first client',items:[[0,'Real PostgreSQL and R2',''],[0,'Migration manager with a test cutover and rollback',''],[0,'Routing, connection wizard, person sign-in',''],[0,'Dependency watch and code-integrity health','']],gate:'Test cutover and rollback pass.'}];
+$('#waves').innerHTML=W.map(w=>`<div class="wave"><div><h3>${esc(w.t)}</h3><p class="when">${esc(w.when)}</p></div><div><ul>${w.items.map(([d,t,src])=>`<li><span class="${d?'ok':''}" style="font-weight:600" aria-label="${d?'Done':'Open'}">${d?'✓':'○'}</span><span>${esc(t)}${src?` <span class="sub">${d?'in <code>'+esc(src)+'</code>':esc(src)}</span>`:''}</span></li>`).join('')}</ul><p class="gate"><b>Gate:</b> ${esc(w.gate)}</p></div></div>`).join('');
+$('#atlasMap').innerHTML='<tr><th>On this page</th><th>In Growthfinal</th><th>Source of truth</th></tr>'+[['Map','Project map in /admin, app/admin/project-architecture.tsx','lib/module-delivery-scopes.ts relatedServices'],['Connect','Module selection on the project desk, replacing the checklist','compileSolutionScope (requires) and relatedServices'],['Admin and client detail','Detail drawer and “Built with” view','lib/module-atlas.generated.ts, written by scripts/build-module-atlas.mjs'],['Layers','Source tab in the module workspace','lib/module-atlas.generated.ts'],['Health','Atlas checks C1 to C14, run in CI','scripts/build-module-atlas.mjs'],['Build','Client builder','compileClientBackbone, buildClientProject']].map(r=>`<tr>${r.map((c,i)=>`<td>${i?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* ---------- code atlas: shared ---------- */
+const anyTitle=id=>(PACK.get(id)||CORE.get(id)||SOL.get(id)||{t:id}).t;
+const LEVEL={fail:'Fails',warn:'Warning',decision:'Decision',info:'Note'};
+const subjLink=s=>{const id=s.split(' ')[0];return PACK.has(id)?`<button class="link" data-pack="${esc(id)}">${esc(s)}</button>`:SOL.has(id)?`<button class="link" data-sol="${esc(id)}">${esc(s)}</button>`:esc(s);};
+function findingsTable(fs){return fs.length?`<table class="t"><tr><th>Level</th><th>Subject</th><th>Finding</th></tr>${fs.map(f=>`<tr><td>${esc(LEVEL[f.level]||f.level)}</td><td>${subjLink(f.subject)}</td><td>${esc(f.message)}${f.at?`<span class="at">${esc(f.at)}</span>`:''}</td></tr>`).join('')}</table>`:'<p class="sub">No findings. Every compared fact agrees.</p>';}
+function openLayers(id){if(SOL.has(id))LAD.area=id;show('layers');window.scrollTo(0,0);}
+
+/* ---------- health ---------- */
+const HSTATE={pass:['pass','Passes'],warn:['ask','Warnings'],'needs-decision':['ask','Needs a decision'],fail:['fail','Fails']};
+let healthDone=false;
+function renderHealth(){if(healthDone)return;healthDone=true;
+ if(!ATLAS){$('#hChecks').innerHTML='<p class="sub">This page was built without atlas data.</p>';return;}
+ const sm=ATLAS.summary;
+ $('#hFacts').innerHTML=[[sm.checks.pass+' of '+ATLAS.checks.length,'checks pass'],[sm.checks.fail,'checks fail'],[sm.decisions,'decisions open'],[sm.nativeReads,'reads between packs'],[sm.settings,'host settings read in code'],[sm.builds,'test kits generated']].map(([n,l])=>`<div class="fact"><b>${n}</b><span>${l}</span></div>`).join('');
+ $('#hChecks').innerHTML=ATLAS.checks.map(c=>{const [cls,label]=HSTATE[c.status],shown=c.findings.filter(f=>f.level!=='info'),notes=c.findings.filter(f=>f.level==='info');
+  return `<details class="hcheck"${c.status==='fail'?' open':''}><summary><span class="hstate ${cls}">${label}</span><b>${esc(c.id)}</b><span>${esc(c.title)}<br><span class="hlayers">${esc(c.layers.join(', '))}</span></span><span class="sub">${c.checked} compared</span></summary><div class="body">${findingsTable(shown)}${notes.length?`<details style="margin-top:8px"><summary class="sub">${notes.length} note${notes.length===1?'':'s'}</summary>${findingsTable(notes)}</details>`:''}</div></details>`;}).join('');
+ $('#hDecisions').innerHTML=ATLAS.decisions.length?ATLAS.decisions.map(d=>`<div class="decision"><b>${esc(d.subject)}</b><p>${esc(d.question)}</p><ul>${d.options.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>`).join(''):'<p class="sub">Nothing to decide.</p>';
+ const readsOf=name=>[...new Set([...ATLAS.packs.flatMap(p=>p.settings.filter(s=>s.name===name).flatMap(s=>[...s.node,...s.php])),...ATLAS.kernel.settings.filter(s=>s.name===name).flatMap(s=>[...s.node,...s.php])])];
+ $('#hConnections').innerHTML=`<table class="t"><tr><th>Connection</th><th>Node settings</th><th>PHP settings</th><th>Used by</th></tr>${ATLAS.connections.map(c=>{const names=[...new Set([...c.settings.node,...c.settings.php])];
+  return `<tr><td><b>${esc(c.title)}</b>${c.optional?' <span class="sub">optional</span>':''}${c.inbound?' <span class="sub">verifies inbound calls</span>':''}<br><span class="sub">${esc(c.clientLabel)}</span><br><code>${esc(c.id)}</code>${names.length?`<details><summary class="sub">Where it is read</summary>${names.map(n=>`<p style="margin:4px 0"><code>${esc(n)}</code>${readsOf(n).map(a=>`<span class="at">${esc(a)}</span>`).join('')}</p>`).join('')}</details>`:''}</td><td>${c.settings.node.map(x=>`<code>${esc(x)}</code>`).join(' ')||'<span class="sub">Set in the kit</span>'}</td><td>${c.settings.php.map(x=>`<code>${esc(x)}</code>`).join(' ')||'<span class="sub">Set in the kit</span>'}</td><td class="sub">${[...c.usedBy.packs.map(id=>`<button class="link" data-pack="${esc(id)}">${esc(modTitle(id))}</button>`),...c.usedBy.kit.map(id=>esc(modTitle(id))),...(c.usedBy.kernel?['Module kernel']:[])].join(', ')}</td></tr>`;}).join('')}</table>`;
+ $('#hBuilds').innerHTML=`<table class="t"><tr><th>Kit</th><th>Modules</th><th>Packs</th><th>Files</th><th>Scheduled jobs</th><th>Connections</th><th>Result</th></tr>${ATLAS.builds.map(b=>`<tr><td><b>${esc(b.id)}</b><br><span class="sub">${b.runtime==='php'?'PHP':'Node'}, ${esc(b.vertical)}</span></td><td>${b.modules}</td><td>${b.packs}</td><td>${b.files}</td><td>${b.scheduled.length}</td><td>${b.connections.length}</td><td>${b.problems.length?`<span class="bad">${esc(b.problems.join(' '))}</span>`:'<span class="ok">Matches the plan</span>'}</td></tr>`).join('')}</table>`;
+ wireLinks($('#view-health'),id=>openDrawer('sol',id));}
+
+/* ---------- pack drawer: facts from source ---------- */
+function atlasPack(id){const a=APACK.get(id);if(!a)return '';
+ const loc=list=>list.map(x=>`<span class="at">${esc(x)}</span>`).join('');
+ const conns=a.connections.length?`<table class="t"><tr><th>Connection</th><th>Settings read</th></tr>${a.connections.map(k=>{const c=ACONN.get(k),ss=a.settings.filter(s=>s.connection===k);return `<tr><td>${esc(c?c.title:k)}<br><code>${esc(k)}</code></td><td>${ss.length?ss.map(s=>`<p style="margin:4px 0"><code>${esc(s.name)}</code><br><span class="sub">Node</span>${loc(s.node)}<span class="sub">PHP</span>${loc(s.php)}</p>`).join(''):'<span class="sub">No setting; configured on the host or in the kit.</span>'}</td></tr>`;}).join('')}</table>`:'<p class="sub">Needs nothing beyond the kit’s own database and storage.</p>';
+ const reads=a.reads.length?`<table class="t"><tr><th>Reads</th><th>Where</th><th>Why it is allowed</th></tr>${a.reads.map(r=>`<tr><td>${packLink(r.provider)}<br><code>${esc(r.view)}</code></td><td><span class="sub">Node</span>${loc([r.node||'missing'])}<span class="sub">PHP</span>${loc([r.php||'missing'])}</td><td class="sub">${r.declaredOptional?'Declared optional':'Not declared'}${r.explainedBy?'; '+esc(r.explainedBy.replace('area:','shared area ').replace('relation:','catalog relation ')):''}</td></tr>`).join('')}</table>`:'';
+ const pubs=a.publishes.length?`<p>${a.publishes.map(v=>`<code>${esc(v.view)}</code>`).join(' ')}</p>${a.readBy.length?`<p class="sub">Read by ${a.readBy.map(x=>packLink(x)).join(', ')}</p>`:'<p class="sub">No pack reads these yet.</p>'}`:'';
+ const finds=ATLAS.checks.flatMap(c=>c.findings.filter(f=>f.subject===id||f.subject.startsWith(id+' ')).map(f=>({...f,check:c.id})));
+ return blk('Connections and settings, from source',conns)
+  +(reads?blk('Reads from other packs',reads):'')+(pubs?blk('Publishes for other packs',pubs):'')
+  +blk('Actions',`<p>${a.actions.queries} queries, ${a.actions.commands} commands${a.actions.publicQueries+a.actions.publicCommands?`, ${a.actions.publicQueries+a.actions.publicCommands} public actions`:''}. ${a.phpHandlersMatch?'<span class="ok">PHP registers exactly the same actions.</span>':'<span class="bad">PHP handlers differ from the contract.</span>'}</p>${a.events.length?`<p class="sub">Engine events through the care checks: ${a.events.map(e=>`<code>${esc(e)}</code>`).join(' ')}</p>`:''}`)
+  +(finds.length?blk('Atlas findings',findingsTable(finds)):'');}
+
+/* ---------- layers: one area, every layer, the atlas verdict on each ---------- */
+const LAD={area:'payments',who:'admin',q:''};
+const LSUPPORT={'source-present':'source present','limited':'limited','adapter-required':'adapter required','not-applicable':'not applicable'};
+const LVERDICT={pass:'Agrees across the compared layers',ask:'Agrees, with an open question',fail:'Does not agree',none:'Nothing to compare for this area'};
+function ladFindings(subjects,checkIds){const set=new Set(subjects);return checkIds.flatMap(id=>(CHECK.get(id)?.findings||[]).filter(f=>set.has(f.subject)||set.has(f.subject.split(' ')[0])).map(f=>({...f,check:id})));}
+function ladVerdict(fs,applies){if(!applies)return 'none';if(fs.some(f=>f.level==='fail'))return 'fail';if(fs.some(f=>f.level==='decision'||f.level==='warn'))return 'ask';return 'pass';}
+function ladIssues(fs){const shown=fs.filter(f=>f.level!=='info');if(!shown.length)return '';return `<div class="lad-issues${shown.some(f=>f.level==='fail')?' fail':''}">${shown.map(f=>`<p><b>${esc(f.check)}</b> ${esc(f.message)}${f.at?`<span class="at">${esc(f.at)}</span>`:''}</p>`).join('')}</div>`;}
+function ladNotes(fs){const n=fs.filter(f=>f.level==='info');return n.length?`<details><summary>${n.length} note${n.length===1?'':'s'}</summary>${n.map(f=>`<p class="sub" style="margin:4px 0">${esc(f.message)}${f.at?`<span class="at">${esc(f.at)}</span>`:''}</p>`).join('')}</details>`:'';}
+const areaLink=id=>SOL.has(id)?`<button class="link" data-larea="${esc(id)}">${esc(SOL.get(id).t)}</button>`:esc(id);
+function ladAreaVerdict(s){return ladVerdict(ladFindings([s.id,...s.mods],ATLAS.checks.map(c=>c.id)),true);}
+function renderLadPicker(){const q=LAD.q.trim().toLowerCase();
+ $('#ladList').innerHTML=D.groups.map(([g,label])=>{const items=D.sol.filter(s=>s.g===g&&(!q||s.t.toLowerCase().includes(q)||s.mods.some(m=>modTitle(m).toLowerCase().includes(q)||m.includes(q))));
+  if(!items.length)return '';return `<h4>${esc(label)}</h4>`+items.map(s=>`<button class="lad-pick" data-larea="${s.id}" aria-current="${s.id===LAD.area}"><span class="lad-dot ${ladAreaVerdict(s)}" aria-hidden="true"></span>${esc(s.t)}</button>`).join('');}).join('')||'<p class="sub">No area matches.</p>';
+ $$('#ladList [data-larea]').forEach(b=>b.onclick=()=>openLayers(b.dataset.larea));}
+$('#ladQ').addEventListener('input',e=>{LAD.q=e.target.value;renderLadPicker();});
+$$('#ladWho button').forEach(b=>b.onclick=()=>{LAD.who=b.dataset.v;renderLayers();});
+function ladLayer(name,hint,v,body){return `<div class="lad-layer"><div class="lad-name">${esc(name)}<small>${esc(hint)}</small></div><span class="lad-mark ${v}" role="img" aria-label="${LVERDICT[v]}"></span><div class="lad-body"><div class="lad-verdict ${v}">${LVERDICT[v]}</div>${body}</div></div>`;}
+function renderLayers(){
+ $$('#ladWho button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===LAD.who)));
+ if(!ATLAS){$('#ladMain').innerHTML='<p class="sub">This page was built without atlas data.</p>';return;}
+ const sm=ATLAS.summary;$('#ladSummary').textContent=`${sm.checks.pass} of ${ATLAS.checks.length} atlas checks pass`+(sm.checks.fail?`, ${sm.checks.fail} failing`:'')+(sm.decisions?`, ${sm.decisions} decisions open`:'');
+ renderLadPicker();
+ const s=SOL.get(LAD.area),mods=s.mods,packs=mods.filter(m=>APACK.has(m)),kit=mods.filter(m=>CORE.has(m));
+ const head=`<h1>${esc(s.t)}</h1><p class="lead">${esc(s.out)}</p><div class="chips" style="margin-top:12px">${chip(GROUP.get(s.g))}${chip(DELIVERY[s.dl]||s.dl)}${packs.length?chip(`${packs.length} module pack${packs.length===1?'':'s'}`):''}${kit.length?chip(`${kit.length} reference kit module${kit.length===1?'':'s'}`):''}</div>`;
+ const root=$('#ladMain');
+ if(LAD.who==='client'){root.innerHTML=head+ladClient(s,mods);return;}
+ const L=[];
+ {const fs=ladFindings([s.id],['C1','C2']),cond=s.rel.filter(r=>r[1]==='required'&&!s.req.includes(r[0])).map(r=>areaLink(r[0]));
+  L.push(ladLayer('Catalog area','lib/solution-catalog.ts',ladVerdict(fs,true),`<div class="lad-facts"><div class="lad-fact"><h4>Prerequisites</h4><p>${s.req.map(areaLink).join(', ')||'None'}</p></div><div class="lad-fact"><h4>Needed if it applies</h4><p>${cond.join(', ')||'None'}</p></div><div class="lad-fact"><h4>Recommended</h4><p>${s.rec.map(areaLink).join(', ')||'None'}</p></div></div>${ladIssues(fs)}${ladNotes(fs)}`));}
+ {const fs=ladFindings(mods,['C11']);
+  L.push(ladLayer('Backend modules','lib/client-backbone.ts',ladVerdict(fs,mods.length>0),mods.length?`<div class="lad-facts">${mods.map(m=>{const c=CORE.get(m),p=PACK.get(m);const sup=c?{node:c.node.status,php:c.php.status}:p.sup;
+   return `<div class="lad-fact"><h4>${p?packLink(m):esc(modTitle(m))}</h4><p class="sub">${c?'Reference kit module':'Module pack'} · Node ${esc(LSUPPORT[sup.node]||sup.node)} · PHP ${esc(LSUPPORT[sup.php]||sup.php)}</p>${c&&c.ro?'<p class="sub">Restaurant business type only</p>':''}</div>`;}).join('')}</div>${ladIssues(fs)}${ladNotes(fs)}`:'<p class="sub">Delivered as a service or engine workflow; nothing is installed in the client site.</p>'));}
+ {const fs=ladFindings(packs,['C13','C4']);
+  L.push(ladLayer('Pack manifests','module.json',ladVerdict(fs,packs.length>0),packs.length?`<div class="lad-facts">${packs.map(id=>{const p=PACK.get(id),a=APACK.get(id);
+   return `<div class="lad-fact"><h4>${esc(p.t)}</h4><ul><li>Permission <code>${esc(p.perm)}</code></li><li>${a.public?'Public routes on <code>/api/'+esc(id)+'</code>':'Staff only'}</li><li>${a.webhook.post?'Receives provider webhooks':'No webhook'}</li><li>Declares ${a.connections.length?a.connections.map(c=>`<code>${esc(c)}</code>`).join(' '):'no host connection'}</li>${p.opt.length?`<li>Optional partners: ${p.opt.map(o=>esc(anyTitle(o))).join(', ')}</li>`:''}</ul></div>`;}).join('')}</div>${ladIssues(fs)}${ladNotes(fs)}`:'<p class="sub">No module pack in this area.</p>'));}
+ {const fs=ladFindings(packs,['C3']);
+  L.push(ladLayer('Contract and handlers','contract.json · api.ts · Pack.php',ladVerdict(fs,packs.length>0),packs.length?`<div class="lad-facts">${packs.map(id=>{const p=PACK.get(id),a=APACK.get(id);
+   return `<div class="lad-fact"><h4>${esc(p.t)}</h4><p>${a.actions.queries} queries, ${a.actions.commands} commands${a.actions.publicQueries+a.actions.publicCommands?`, ${a.actions.publicQueries+a.actions.publicCommands} public`:''}</p><p>${a.phpHandlersMatch?'<span class="ok">PHP registers the same actions</span>':'<span class="bad">PHP handlers differ</span>'}</p><details><summary>Action names</summary><p class="sub">${[...p.queries,...p.cmds,...p.pqueries.map(x=>'public '+x),...p.pcmds.map(x=>'public '+x)].map(x=>`<code>${esc(x)}</code>`).join(' ')}</p></details><details><summary>Files written into a client kit</summary><p class="sub">Node</p>${p.files.node.map(f=>`<span class="at">${esc(f)}</span>`).join('')}<p class="sub">PHP</p>${p.files.php.map(f=>`<span class="at">${esc(f)}</span>`).join('')}</details></div>`;}).join('')}</div>${ladIssues(fs)}${ladNotes(fs)}`:'<p class="sub">No contract: nothing is routed for this area.</p>'));}
+ {const fs=ladFindings(packs,['C5','C6']),rows=packs.flatMap(id=>APACK.get(id).reads.map(r=>({...r,consumer:id}))),pubs=packs.flatMap(id=>APACK.get(id).publishes.map(v=>({...v,owner:id}))),any=rows.length||pubs.length;
+  L.push(ladLayer('Shared views','store.ts · Pack.php',ladVerdict(fs,any),any?`<div class="lad-facts">${rows.map(r=>`<div class="lad-fact"><h4>${esc(modTitle(r.consumer))} reads ${packLink(r.provider)}</h4><p><code>${esc(r.view)}</code></p><span class="at">${esc(r.node||'Node: missing')}</span><span class="at">${esc(r.php||'PHP: missing')}</span><p class="sub">${r.declaredOptional?'Declared optional':'Not declared optional'}${r.explainedBy?' · explained by '+esc(r.explainedBy.replace('area:','shared area ').replace('relation:','catalog relation ')):''}</p></div>`).join('')}${pubs.map(v=>{const by=APACK.get(v.owner).readBy;return `<div class="lad-fact"><h4>${esc(modTitle(v.owner))} publishes</h4><p><code>${esc(v.view)}</code></p><span class="at">${esc(v.node)}</span><span class="at">${esc(v.php)}</span><p class="sub">${by.length?'Read by '+by.map(packLink).join(', '):'No pack reads it yet'}</p></div>`;}).join('')}</div>${ladIssues(fs)}${ladNotes(fs)}`:'<p class="sub">These modules neither read nor publish shared views.</p>'));}
+ {const fs=ladFindings(packs,['C8']),rows=packs.flatMap(id=>APACK.get(id).settings.map(x=>({...x,pack:id})));
+  L.push(ladLayer('Host settings','environment variables',ladVerdict(fs,rows.length>0),rows.length?`<table class="t"><tr><th>Setting</th><th>Connection</th><th>Node</th><th>PHP</th></tr>${rows.map(r=>`<tr><td><code>${esc(r.name)}</code><br><span class="sub">${esc(modTitle(r.pack))}</span></td><td><code>${esc(r.connection||'unregistered')}</code></td><td>${r.node.map(a=>`<span class="at">${esc(a)}</span>`).join('')||'<span class="bad">not read</span>'}</td><td>${r.php.map(a=>`<span class="at">${esc(a)}</span>`).join('')||'<span class="bad">not read</span>'}</td></tr>`).join('')}</table>${ladIssues(fs)}`:'<p class="sub">No module in this area reads its own host setting.</p>'));}
+ {const ids=[...new Set(mods.flatMap(m=>(CORE.get(m)||PACK.get(m)).conn))].sort(),fs=ladFindings(packs,['C9']);
+  L.push(ladLayer('Connections','lib/kit-connections.ts',ladVerdict(fs,ids.length>0),ids.length?`<div class="lad-facts">${ids.map(id=>{const c=ACONN.get(id);return `<div class="lad-fact"><h4>${esc(c?c.title:id)}</h4><p class="sub"><code>${esc(id)}</code>${c&&c.optional?' · optional':''}${c&&c.inbound?' · verifies inbound calls':''}</p><p>${esc(c?c.clientLabel:'')}</p>${c&&(c.settings.node.length||c.settings.php.length)?`<p class="sub">Node: ${c.settings.node.map(x=>`<code>${esc(x)}</code>`).join(' ')||'none'}<br>PHP: ${c.settings.php.map(x=>`<code>${esc(x)}</code>`).join(' ')||'none'}</p>`:'<p class="sub">Configured in the kit or on the host</p>'}</div>`;}).join('')}</div>${ladIssues(fs)}`:'<p class="sub">Needs nothing beyond hosting.</p>'));}
+ {const fs=ladFindings(packs,['C7','C10']),jobs=packs.flatMap(id=>APACK.get(id).scheduled.map(j=>({...j,pack:id}))),ev=[...new Set(packs.flatMap(id=>APACK.get(id).events))],bg=packs.flatMap(id=>APACK.get(id).background.map(b=>({b,pack:id}))),any=jobs.length||ev.length||bg.length;
+  L.push(ladLayer('Schedule and engine','growth-schedule · UE bridge',ladVerdict(fs,any),any?`<div class="lad-facts">${jobs.length?`<div class="lad-fact"><h4>Runs on the host schedule</h4><ul>${jobs.map(j=>`<li>${esc(modTitle(j.pack))}: <code>${esc(j.command)}</code> ${esc(j.every)}${j.env.length?` · reads ${j.env.map(e=>`<code>${esc(e)}</code>`).join(' ')}`:''}</li>`).join('')}</ul></div>`:''}${ev.length?`<div class="lad-fact"><h4>Engine events</h4><p>${ev.map(e=>`<code>${esc(e)}</code>`).join(' ')}</p><p class="sub">Sent only in CONNECTED mode, identically on Node and PHP</p></div>`:''}${bg.length?`<div class="lad-fact"><h4>Background commands without a schedule</h4><ul>${bg.map(x=>`<li>${esc(modTitle(x.pack))}: <code>${esc(x.b)}</code></li>`).join('')}</ul></div>`:''}</div>${ladIssues(fs)}`:'<p class="sub">Nothing runs on a schedule and no engine event is raised.</p>'));}
+ {const builds=ATLAS.builds.filter(b=>b.areas.includes(s.id)||(b.id.startsWith('all-packs')&&packs.length)),fs=ladFindings(builds.map(b=>b.id),['C12']),compile=(CHECK.get('C12').findings||[]).filter(f=>f.subject===s.id).map(f=>({...f,check:'C12'}));
+  L.push(ladLayer('Generated kits','buildClientProject',ladVerdict([...fs,...compile],true),`<p class="sub">${compile.length?'This area does not compile everywhere.':'This area compiles on Node and PHP for both business types.'}</p>${builds.length?`<table class="t" style="margin-top:8px"><tr><th>Test kit</th><th>Packs</th><th>Files</th><th>Scheduled jobs</th><th>Result</th></tr>${builds.map(b=>`<tr><td>${esc(b.id)}</td><td>${b.packs}</td><td>${b.files}</td><td>${b.scheduled.length}</td><td>${b.problems.length?`<span class="bad">${esc(b.problems.join(' '))}</span>`:'<span class="ok">Matches the plan</span>'}</td></tr>`).join('')}</table>`:''}${ladIssues([...fs,...compile])}`));}
+ root.innerHTML=head+`<div class="ladder">${L.join('')}</div><p class="banner">The atlas compares source files and builds test kits in memory. It does not show that a client’s host, providers or schedule are set up.</p>`;
+ root.querySelectorAll('[data-larea]').forEach(b=>b.onclick=()=>openLayers(b.dataset.larea));
+ wireLinks(root,id=>openDrawer('sol',id));}
+function ladClient(s,mods){const conns=[...new Set(mods.flatMap(m=>(CORE.get(m)||PACK.get(m)).conn))].sort(),packs=mods.filter(m=>PACK.has(m)).map(m=>PACK.get(m)),jobs=packs.flatMap(p=>p.sched);
+ return `<div class="lad-client"><h2>What you get</h2><p>${esc(s.out)}</p>${packs.length?`<ul>${packs.map(p=>`<li><b>${esc(p.story.headline)}</b> ${esc(p.story.plain)}</li>`).join('')}</ul>`:''}<h3>Built with</h3>${conns.length?`<ul>${conns.map(id=>`<li>${esc(CONN[id]||id)}</li>`).join('')}</ul>`:'<p>Your hosting only.</p>'}${jobs.length?`<h3>Looks after itself</h3><p>${jobs.length} check${jobs.length===1?'':'s'} run on a schedule and tell you when something needs attention.</p>`:''}<h3>Before it goes live</h3><p>${esc(s.acc)}</p><p class="sub" style="margin-top:10px">Provider accounts stay yours. Secrets are entered on your host and never appear in plans or exports.</p></div>`;}
+
+/* ---------- start ---------- */
+$('#pkgCount').textContent=closure(PKG.ids).size;
+let start='overview';try{start=(location.hash||'#overview').slice(1);}catch(e){}
+show(['overview','map','connect','layers','packs','builder','health','plan'].includes(start)?start:'overview');
+})();
+</script>
+</body>
+</html>

@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Forecasts not approved by their date and evidence validity."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

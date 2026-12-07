@@ -13,5 +13,6 @@
   "adminLabel": "Web chat",
   "acceptance": "Web chat: add approved answers and settings at /growth-console.html?module=web-chat, then ask a matching and a non-matching question from the public page. Embed with ?mode=public&embed=1 after reviewing the frame policy. No AI model is used unless the separate Claude adapter is added.",
   "dataClasses": ["customer-message", "customer-contact"],
-  "optional": ["human-handoff", "ai-budgets"]
+  "optional": ["human-handoff", "ai-budgets"],
+  "connections": []
 }

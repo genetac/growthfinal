@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Filing deadlines and evidence validity for every obligation."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

@@ -13,6 +13,7 @@ node tests/run-all-tests.cjs
 npm run verify:schema
 npm run verify:client-kits
 npm run verify:all
+npm run verify:atlas
 ```
 
 `node tests/run-all-tests.cjs` runs the current test stage. Finished stages are recorded in `tests/archive/`; their test files are kept and run with `node tests/run-all-tests.cjs --regression` (decision D2). CI runs both. `node tests/run-all-tests.cjs --list` enumerates every runnable test without running it. `npm run test:pair -- <pair-id>` runs one pair and `npm run test:complete -- <pair-id>` records a passing pair. The [test workflow](../../tests/README.md) explains stages, receipts and revisions.
@@ -20,6 +21,23 @@ npm run verify:all
 For controlled browser/extension checks use [the browser guide](../../tests/browser/README.md). For extracted Node/PHP runtime acceptance use [client-runtime contracts](../../tests/client-runtime/README.md); run them only against isolated client data and instrumented providers. Public-source/provider, Windows, actual host, restore and production-load acceptance remain separate.
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
+
+## Code Atlas and connection registry — 7 December 2026
+
+Branch `claude/module-atlas`, based on `codex/connected-module-workspace` at `3bc6207`. Linux workspace, Node 24.23.0, PHP 8.3.6 CLI. These are controlled source and in-memory build checks; no client site, provider, schedule or deployment was run.
+
+| Check | Result |
+| --- | --- |
+| `npm run verify:atlas` | 14 checks: 13 pass, C7 needs a decision (3 unscheduled background commands), 0 fail; atlas current. 61 areas, 60 packs, 11 native reads, 21 connections, 24 host settings, 6 generated kits with no problems. |
+| Module atlas pair | 9 passed; completion receipt recorded. Includes a modified copy of the packs with five injected defects (extra PHP command, unregistered setting, unguarded PHP read, missing scheduler, lost public flag), each reported with its file. |
+| PHP handler probe | All 60 `Pack.php` files load; handlers equal `contract.json` for queries, commands, public queries and public commands after the queue fix. |
+| `node tests/run-all-tests.cjs` (current stage) | 168 tests: 158 passed and 10 failed on the first run because `universal-engine` dependencies were not installed in the new workspace; after `npm --prefix universal-engine ci --ignore-scripts` the 10 affected tests (23 assertions) passed. |
+| `npm run test:regression` | 524 tests: 522 passed, 0 failed, 2 skipped (the same two as before). |
+| `npm run typecheck`, `npm run lint`, `npm run verify:growth-rules` | Passed. |
+| `npm run verify:module-connections`, generated packs `--check`, `npm run verify:php`, schema conformance, client-kit verification | Passed. |
+| `npm run build` | Not completed here: the build fetches Google Fonts and this workspace blocks `fonts.googleapis.com`. CI Gate 6 runs it. The workspace tab was checked by server-rendering the component instead. |
+
+Limits: the atlas compares source and generated kits. It does not show that a client's host, provider accounts, callback addresses or cron entry are configured; those stay not-verified in every plan.
 
 ## Research-to-proposal completion and PHP rerun — 12 November 2026
 

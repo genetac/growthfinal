@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Triage deadlines by severity and evidence validity for every finding."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

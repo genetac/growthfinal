@@ -10,5 +10,6 @@
   "adminLabel": "Till",
   "acceptance": "Till: open a session at /growth-console.html?module=local-till, ring up and refund a test sale and cash up. Before real use confirm with your accountant whether a certified fiscal register is legally required; if so this till is only a supporting record.",
   "dataClasses": ["financial-record"],
-  "optional": ["inventory", "accounting", "online-store"]
+  "optional": ["inventory", "accounting", "online-store"],
+  "connections": []
 }

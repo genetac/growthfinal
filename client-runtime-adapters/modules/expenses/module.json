@@ -10,5 +10,6 @@
   "adminLabel": "Expenses",
   "acceptance": "Expenses: submit a test claim at /growth-console.html?module=expenses as staff and approve it as owner. Agree categories and receipt retention with your accountant. Receipts themselves are kept where you already store them; only a reference is recorded.",
   "dataClasses": ["staff-record", "financial-record"],
-  "optional": ["accounting"]
+  "optional": ["accounting"],
+  "connections": []
 }

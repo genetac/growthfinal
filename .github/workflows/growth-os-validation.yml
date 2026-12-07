@@ -70,6 +70,11 @@ jobs:
           npm run verify:php
           php client-runtime-adapters/overlays/php/local-test/vectors.php engagement/vectors
 
+      # Code Atlas: every layer of the module system (catalog, packs, contracts, Node and PHP handlers, views, settings,
+      # connections, schedules, engine events, generated kits) must correspond, and the committed atlas must be current.
+      - name: Gate 5c — Code Atlas cross-layer correspondence
+        run: npm run verify:atlas
+
       - name: Gate 6 — typecheck, lint, verified production build
         run: |
           npm run typecheck

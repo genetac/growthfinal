@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Renewal notice windows and evidence validity for every active contract."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

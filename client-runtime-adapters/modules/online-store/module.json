@@ -13,5 +13,6 @@
   "adminLabel": "Online store",
   "acceptance": "Online store: as owner set up the shop and a product at /growth-console.html?module=online-store, then place a test order from the public shop, confirm it, record payment and complete it. Card payment needs the payment-requests pack and a provider test; consumer-law terms and returns policy need adviser review.",
   "dataClasses": ["customer-contact", "customer-address", "financial-record"],
-  "optional": ["payment-requests", "inventory", "invoicing", "transactional-email"]
+  "optional": ["payment-requests", "inventory", "invoicing", "transactional-email"],
+  "connections": []
 }

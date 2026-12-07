@@ -17,5 +17,5 @@ final class Store extends QueueStore {
   return array_values(array_filter($this->list(['assignee'=>$assignee,'open'=>true,'limit'=>500],$now),fn($i)=>($i['data']['scheduledDate']??null)===$date));
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
  ['run-sheet'=>fn($c,$p)=>['items'=>$c['store']->runSheet((string)($p['assignee']??''),(string)($p['date']??''),$c['now'])]]);

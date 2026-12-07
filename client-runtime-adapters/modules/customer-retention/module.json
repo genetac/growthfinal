@@ -10,5 +10,6 @@
   "adminLabel": "Follow-ups",
   "acceptance": "Follow-ups: plan and complete a test follow-up at /growth-console.html?module=customer-retention. Confirm how marketing permission is recorded for each channel with your adviser before marketing contact.",
   "dataClasses": ["customer-contact", "consent-dependent"],
-  "optional": ["crm", "email-marketing", "sms-marketing", "loyalty"]
+  "optional": ["crm", "email-marketing", "sms-marketing", "loyalty"],
+  "connections": []
 }

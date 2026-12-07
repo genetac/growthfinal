@@ -17,4 +17,4 @@ final class Store extends QueueStore {
   if($to==='refused'&&!V::truthy($data['refusalReason']??null))V::bad('invalid_state','Record the legal reason for refusing.');
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),fn(array $d)=>'Privacy request: '.V::field(['type'=>$d['type']??'request'],'type'));
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),fn(array $d)=>'Privacy request: '.V::field(['type'=>$d['type']??'request'],'type'));

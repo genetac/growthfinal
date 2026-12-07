@@ -12,5 +12,6 @@
   "adminLabel": "SMS & WhatsApp",
   "acceptance": "Messaging: configure a channel at /growth-console.html?module=messaging, set provider credentials in the client's private environment, register https://<client>/api/messaging/webhook?provider=twilio or ?provider=meta, run the owner provider test to your own number, then activate. Check sender registration, template approval and local marketing rules for each country before sending marketing.",
   "dataClasses": ["customer-contact", "customer-message", "consent-record"],
-  "optional": ["crm", "customer-retention", "appointments", "human-handoff"]
+  "optional": ["crm", "customer-retention", "appointments", "human-handoff"],
+  "connections": ["provider.twilio", "messaging.whatsapp", "messaging.callbackUrl"]
 }

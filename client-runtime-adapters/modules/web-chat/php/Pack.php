@@ -60,7 +60,7 @@ final class Store extends QueueStore {
  }
  public function stats():array{$r=$this->get('SELECT count(*) n,sum(matched IS NOT NULL) a FROM chat_questions WHERE tenant_id=?',$this->tenant);return ['questions'=>(int)$r['n'],'answered'=>(int)($r['a']??0),'unanswered'=>(int)$r['n']-(int)($r['a']??0)];}
 }
-$pack=Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
+$pack=Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
  ['entries'=>fn($c,$p)=>['entries'=>$c['store']->entries()],'gaps'=>fn($c,$p)=>['questions'=>$c['store']->gaps(),'stats'=>$c['store']->stats()]],
  ['save-settings'=>fn($c,$b)=>$c['store']->saveSettings($b['settings']??null),'save-entry'=>fn($c,$b)=>$c['store']->saveEntry(V::field($b,'id'),$b['entry']??null,$b['revision']??null,$c['now']),'prune'=>fn($c,$b)=>$c['store']->prune($c['now'])]);
 $pack['publicQueries']=['intro'=>function($c,$p){$s=$c['store']->settings();return $s['enabled']?['enabled'=>true,'greeting'=>$s['greeting'],'disclosure'=>$s['disclosure']]:['enabled'=>false];}];

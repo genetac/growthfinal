@@ -40,5 +40,6 @@
       "every": "daily",
       "purpose": "Source freshness and evidence validity for every observation."
     }
-  ]
+  ],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

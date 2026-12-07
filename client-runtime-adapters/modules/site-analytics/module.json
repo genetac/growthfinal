@@ -7,8 +7,11 @@
   "node": "Generated Node source provides an allow-listed, consent-gated event endpoint that stores no IP address, user agent or cookie, deduplicates event IDs, aggregates by day, page path and UTM source/medium/campaign, records collection periods so uncovered days are unknown rather than zero, defines goals and provides a consent-respecting site snippet. GA4, Search Console, ad-platform attribution and the consent banner itself are separate. Actual build, host and privacy-notice review remain open.",
   "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack is checked in tests/pairs/site-analytics-php. Public tracking runs through /api/site-analytics on the PHP host with the same consent and allow-list rules. Actual PHP host acceptance remains open.",
   "story": {"group": "visibility", "icon": "analysis", "headline": "See what visitors do, with their permission.", "plain": "Count page views and bookings from your own site after visitors agree.", "benefit": "Numbers are honest: missing days are unknown and no visitor is tracked without consent.", "example": "Bookings from the November campaign show up by source", "steps": ["Choose events and goals", "Add the snippet behind your consent banner", "Review daily totals"], "question": "Which actions on your site count as success?"},
+  "public": true,
+  "publicLabel": null,
   "adminLabel": "Analytics",
   "acceptance": "Analytics: as owner choose events and goals at /growth-console.html?module=site-analytics, add the snippet so it runs only after analytics consent, and check one test event. Update the privacy notice before collecting.",
   "dataClasses": ["aggregate-usage"],
-  "optional": ["ad-campaigns", "keyword-research"]
+  "optional": ["ad-campaigns", "keyword-research"],
+  "connections": []
 }

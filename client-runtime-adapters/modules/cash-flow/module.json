@@ -12,5 +12,6 @@
   "acceptance": "Cash flow: as staff create a scenario at /growth-console.html?module=cash-flow, add flows, add and have another person verify a measurement, review, have another person approve, then close at the horizon with a receipt. Run care checks and confirm a reserve breach opens a finding. Do not paste bank passwords or card numbers into evidence.",
   "dataClasses": ["business-finance"],
   "optional": ["accounting", "invoicing"],
-  "scheduled": [{"command": "care-check", "every": "daily", "purpose": "Reserve floor, review date, overdue close and evidence validity for every scenario."}]
+  "scheduled": [{"command": "care-check", "every": "daily", "purpose": "Reserve floor, review date, overdue close and evidence validity for every scenario."}],
+  "connections": ["automation.scheduler", "engine.bridge"]
 }

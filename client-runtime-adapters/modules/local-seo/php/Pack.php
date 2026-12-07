@@ -14,5 +14,5 @@ final class Store extends QueueStore {
   return array_values(array_filter($this->list(['state'=>'verified','limit'=>500],$now),fn($i)=>$i['updatedAt']<$cutoff||(is_string($i['data']['observedOn']??null)&&V::isDate($i['data']['observedOn'])&&$i['data']['observedOn']<substr($cutoff,0,10))));
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,
  ['recheck'=>fn($c,$p)=>['items'=>$c['store']->dueForRecheck($c['now'])]]);

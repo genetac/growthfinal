@@ -18,5 +18,5 @@ final class Store extends QueueStore {
   return $this->tx(fn()=>array_map(fn($t)=>$this->create(['title'=>$t[0],'dueDate'=>$startDate,'priority'=>$t[2]?3:1,'data'=>['person'=>$name,'flow'=>$flow,'system'=>$t[1],'revokesAccess'=>$t[2]]],$who,$now),self::STANDARD[$flow]));
  }
 }
-return Queue::pack(fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,[],
+return Queue::pack($contract['queue'],fn(\PDO $db,string $tenant)=>new Store($db,$tenant,$contract['queue']),null,[],
  ['start-flow'=>fn($c,$b)=>$c['store']->startFlow(V::field($b,'person'),$b['flow']??null,V::field($b,'startDate'),$c['actor'],$c['now'])]);
