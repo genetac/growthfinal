@@ -21,6 +21,43 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Engine host — 8 December 2026
+
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` (uncommitted, after security phase 2).
+
+**New pair `engine-host-port`, 36 of 36 passed** three times: with `npm run test:pair`, again after a lint fix, and in `npm run test:complete` (receipt `tests/completed/engine-host-port-20261208031151949.json`).
+- 13 tests are the engine's conformance cases, ported from Survibe Connect 0.3.0 (`Connect/tests/survibe/host/conformance.ts`, SHA-256 `2f434cb1…bdcec`). 23 are Growth OS cases.
+- They ran against a D1 shim built from the full migration chain, with the real credential hashing and the real credential vault.
+- Nothing from the 0.3.0 package was executed, and the engine itself did not call this host.
+
+**Mutation check.** Five deliberate defects were put into `lib/engine-host.ts` one at a time, and each made the intended test fail:
+- approvals not bound to the requesting credential;
+- no approval re-check before a write node;
+- the credential's business scope ignored;
+- input digests not recomputed at enqueue;
+- expired approvals still counted.
+
+The file was restored and its SHA-256 matched the original.
+
+**Kept tests updated** (revisions recorded in `tests/archive/stage-1.json`):
+- `tests/d1-migration-chain.test.mjs`: 81 migrations, the last `0082_engine_host.sql`, and the three new triggers. 7 of 7 pass.
+- `tests/d1-upgrade-transition.test.mjs`: applied 40, tables 212, and the three new triggers. 5 of 5 pass.
+- `tests/d1-runtime-bootstrap.test.mjs` (3 of 3) and `tests/migration-harness.test.mjs` (1 of 1) pass unchanged.
+
+**Tests that read the migration chain or the runtime schema.** 20 files: 106 tests, 100 passed, 4 failed, 2 skipped. All four failures are in `tests/pairs/expansion-batch-4/boundaries.test.mjs`, where the PHP harness stops with "could not find driver": this machine's PHP has no PDO SQLite driver, as recorded on 1 December.
+
+**Other checks**
+- `npm run typecheck` was clean.
+- `npm run verify:schema` passed: 2,358 columns, none missing.
+- eslint on the changed files: no errors. Its one warning, an unused import in the new behavior test, was removed.
+
+**Not verified**
+- A hosted run: migration `0082` on remote D1, and the host on Workers.
+- An HTTP caller, because none exists yet.
+- The engine package calling this host. The conformance cases were ported; the engine was not run.
+- Concurrency on real D1. The shim runs one statement at a time, so the atomic reservation and the run claim were exercised only in sequence, plus one simulated lease conflict.
+- The full current stage and `npm run test:regression`. They still refuse to start without the PHP extensions.
+
 ## Security hardening, phase 2 — 1 December 2026
 
 Local Windows run, Node 24.22.0, on `feature/engine-atlas` (uncommitted, after M3).

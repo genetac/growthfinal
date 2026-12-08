@@ -56,9 +56,9 @@ test("DB-001: wrangler.example.jsonc wires migrations_dir at the drizzle chain",
   const d1 = (config.d1_databases || []).find((entry) => entry.binding === "DB");
   assert.ok(d1, "d1_databases binding DB must exist");
   assert.equal(d1.migrations_dir, "drizzle", "migrations_dir must point at the authoritative drizzle chain");
-  assert.equal(FILES.length, 80, "Immutable repaired history plus recovery, delivery operations, engagement blueprints, scan archive, public review budget index, business cases and security hardening");
+  assert.equal(FILES.length, 81, "Immutable repaired history plus recovery, delivery operations, engagement blueprints, scan archive, public review budget index, business cases, security hardening and the engine host");
   assert.equal(FILES[0], "0000_nasty_proteus.sql");
-  assert.equal(FILES.at(-1), "0081_security_hardening.sql");
+  assert.equal(FILES.at(-1), "0082_engine_host.sql");
   const applyScript = readFileSync(join(ROOT, "scripts/apply-d1-migrations-production.mjs"), "utf8");
   assert.ok(applyScript.includes('"d1", "migrations", "apply", "DB", "--remote"'), "production apply must go through wrangler d1 migrations apply (backup-first gate stays)");
 });
@@ -79,7 +79,7 @@ test("the full discovered chain applies end-to-end with zero failures (DB-002 fi
   assert.equal(applied.length, FILES.length, "the entire discovered chain must apply (no bypasses, no exclusions)");
   // The F-04 objects must actually exist after the chain: 2 append-only triggers + 3 views.
   const triggers = db.prepare("SELECT name FROM sqlite_master WHERE type='trigger' ORDER BY name").all().map((r) => r.name);
-  assert.deepEqual(triggers, ["activity_event_chain_no_delete","activity_event_chain_no_update","activity_event_seals_no_delete","activity_event_seals_no_update","activity_events_no_update","activity_events_sealed_no_delete","canonical_scan_delete","canonical_scan_insert","canonical_scan_update","rc36_ledger_no_delete", "rc36_ledger_no_update"]);
+  assert.deepEqual(triggers, ["activity_event_chain_no_delete","activity_event_chain_no_update","activity_event_seals_no_delete","activity_event_seals_no_update","activity_events_no_update","activity_events_sealed_no_delete","canonical_scan_delete","canonical_scan_insert","canonical_scan_update","engine_artifacts_no_update","engine_command_approvals_decide_once","engine_runs_plan_final","rc36_ledger_no_delete", "rc36_ledger_no_update"]);
   const views = db.prepare("SELECT name FROM sqlite_master WHERE type='view' ORDER BY name").all().map((r) => r.name);
   assert.deepEqual(views, ["canonical_scan_snapshots", "rc40_action_outcome_lineage", "rc40_experiment_lineage", "rc40_twin_field_provenance"]);
   db.close();

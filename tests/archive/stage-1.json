@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "29a479ec80be39a4ac0fcec2e6cf68a80554f08a57b15a8a394b945ce6c80aa5",
+      "sha256": "84694986f18e3a46c6d4985ccf3098d0b4bc03a617aed77e9f0dff519017b13e",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "9a1c013e5fcbcd65d4148c5324694df314492765cba0a2abe4da7b1a730b70b1",
+      "sha256": "92cf1edb6c23b66da23f22e28a089ab6a2ac6385687b961b13613ff2d30de738",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2614,6 +2614,20 @@
       "previousSha256": "f38231aa0f08123c36aa866786d666dcfda1e3744248e8424ecb42bd4b5bc4f8",
       "sha256": "0b4d8ad361b74432ae49d5aa3b10e050b9c1982389379deaaceb14c1ca3c842e",
       "reason": "The worker now imports the security header and public write guard modules (security hardening, phase 2); add them to the explicit import map and assert that a public response carries the security headers. Preserve every fail-closed and public-endpoint check."
+    },
+    {
+      "date": "2026-12-08",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "29a479ec80be39a4ac0fcec2e6cf68a80554f08a57b15a8a394b945ce6c80aa5",
+      "sha256": "84694986f18e3a46c6d4985ccf3098d0b4bc03a617aed77e9f0dff519017b13e",
+      "reason": "Add migration 0082 engine host (command approvals, budgets, budget reservations, runs and artifacts; three guard triggers) to explicit chain and trigger list. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-08",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "9a1c013e5fcbcd65d4148c5324694df314492765cba0a2abe4da7b1a730b70b1",
+      "sha256": "92cf1edb6c23b66da23f22e28a089ab6a2ac6385687b961b13613ff2d30de738",
+      "reason": "Add migration 0082 engine host (five tables, already in the runtime schema, and three guard triggers) to baseline, trigger list and table counts. Preserve full migration, drift and authorization checks."
     }
   ],
   "deletion": {

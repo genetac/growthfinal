@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "engine-host-port",
+  "status": "completed",
+  "completedAt": "2026-12-08T03:11:51.949Z",
+  "sourceBaseCommit": "28f493d62853ddbe8636a034f9fb8a0347a3fe3b",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/engine-host-port/behavior.test.mjs tests/pairs/engine-host-port/boundaries.test.mjs",
+  "result": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "d699644827e61db1b2f1c6fb102307e0acca86c90a60b81b9cb44d3746b16f95",
+  "testFiles": [
+    {
+      "path": "tests/pairs/engine-host-port/behavior.test.mjs",
+      "sha256": "5db0b99d19d4e0ffa511a7d2610815bf9c5f8cbcb47d6a6e5104adcff99388f3"
+    },
+    {
+      "path": "tests/pairs/engine-host-port/boundaries.test.mjs",
+      "sha256": "3936ffd500fdd293192690259bb18187032cea8b31d6d2d7e129c643147495c1"
+    }
+  ]
+}

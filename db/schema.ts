@@ -3811,3 +3811,33 @@ export const activityEventSeals=sqliteTable('activity_event_seals',{
 export const activityEventChain=sqliteTable('activity_event_chain',{
   eventId:text('event_id').primaryKey(),sealSeq:integer('seal_seq').notNull(),
 },t=>[index('activity_event_chain_seal_idx').on(t.sealSeq)]);
+
+// Engine host (migration 0082, lib/engine-host.ts). Status checks and the guard triggers live in the migration.
+export const engineCommandApprovals=sqliteTable('engine_command_approvals',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),projectId:text('project_id'),
+  scopeKey:text('scope_key').notNull(),commandId:text('command_id').notNull(),commandVersion:text('command_version').notNull(),inputDigest:text('input_digest').notNull(),
+  risk:text('risk').notNull(),permissionsJson:text('permissions_json').notNull().default('[]'),status:text('status').notNull().default('pending'),
+  requestedBy:text('requested_by').notNull(),decidedBy:text('decided_by').notNull().default(''),decisionNote:text('decision_note').notNull().default(''),
+  expiresAt:text('expires_at').notNull(),decidedAt:text('decided_at'),createdAt:text('created_at').notNull(),
+},t=>[index('engine_approval_binding_idx').on(t.workspaceId,t.scopeKey,t.commandId,t.commandVersion,t.inputDigest,t.status),index('engine_approval_workspace_idx').on(t.workspaceId,t.createdAt)]);
+export const engineBudgets=sqliteTable('engine_budgets',{
+  workspaceId:text('workspace_id').primaryKey(),perRunUsdMicros:integer('per_run_usd_micros').notNull(),periodTotalUsdMicros:integer('period_total_usd_micros').notNull(),
+  updatedBy:text('updated_by').notNull().default(''),updatedAt:text('updated_at').notNull(),
+});
+export const engineBudgetReservations=sqliteTable('engine_budget_reservations',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),scopeKey:text('scope_key').notNull(),
+  reservationKey:text('reservation_key').notNull(),commandId:text('command_id').notNull(),costUsdMicros:integer('cost_usd_micros').notNull(),
+  periodStart:text('period_start').notNull(),status:text('status').notNull().default('reserved'),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[uniqueIndex('engine_budget_reservation_key_idx').on(t.workspaceId,t.reservationKey),index('engine_budget_reservation_period_idx').on(t.workspaceId,t.periodStart,t.status)]);
+export const engineRuns=sqliteTable('engine_runs',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),projectId:text('project_id'),scopeKey:text('scope_key').notNull(),
+  idempotencyKey:text('idempotency_key').notNull(),planId:text('plan_id').notNull(),planDigest:text('plan_digest').notNull(),taskDigest:text('task_digest').notNull(),
+  planJson:text('plan_json').notNull(),state:text('state').notNull().default('queued'),resultsJson:text('results_json').notNull().default('[]'),
+  requestedBy:text('requested_by').notNull(),leaseToken:text('lease_token').notNull().default(''),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+  startedAt:text('started_at'),completedAt:text('completed_at'),cancelledAt:text('cancelled_at'),
+},t=>[uniqueIndex('engine_run_idempotency_idx').on(t.workspaceId,t.idempotencyKey),index('engine_run_scope_time_idx').on(t.workspaceId,t.scopeKey,t.updatedAt)]);
+export const engineArtifacts=sqliteTable('engine_artifacts',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),projectId:text('project_id'),scopeKey:text('scope_key').notNull(),
+  kind:text('kind').notNull(),mediaType:text('media_type').notNull(),sha256:text('sha256').notNull(),sizeBytes:integer('size_bytes').notNull(),
+  content:text('content').notNull(),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[index('engine_artifact_scope_idx').on(t.workspaceId,t.scopeKey,t.createdAt)]);

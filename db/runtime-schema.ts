@@ -1937,6 +1937,18 @@ CREATE TABLE IF NOT EXISTS activity_event_seals (seq integer PRIMARY KEY NOT NUL
 CREATE TABLE IF NOT EXISTS activity_event_chain (event_id text PRIMARY KEY NOT NULL, seal_seq integer NOT NULL);
 CREATE INDEX IF NOT EXISTS activity_event_chain_seal_idx ON activity_event_chain (seal_seq);
 CREATE INDEX IF NOT EXISTS activity_event_created_idx ON activity_events (created_at,id);
+CREATE TABLE IF NOT EXISTS engine_command_approvals (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text, project_id text, scope_key text NOT NULL, command_id text NOT NULL, command_version text NOT NULL, input_digest text NOT NULL, risk text NOT NULL, permissions_json text NOT NULL DEFAULT '[]', status text NOT NULL DEFAULT 'pending', requested_by text NOT NULL, decided_by text NOT NULL DEFAULT '', decision_note text NOT NULL DEFAULT '', expires_at text NOT NULL, decided_at text, created_at text NOT NULL, CHECK (status IN ('pending', 'approved', 'rejected')));
+CREATE INDEX IF NOT EXISTS engine_approval_binding_idx ON engine_command_approvals (workspace_id,scope_key,command_id,command_version,input_digest,status);
+CREATE INDEX IF NOT EXISTS engine_approval_workspace_idx ON engine_command_approvals (workspace_id,created_at);
+CREATE TABLE IF NOT EXISTS engine_budgets (workspace_id text PRIMARY KEY NOT NULL, per_run_usd_micros integer NOT NULL, period_total_usd_micros integer NOT NULL, updated_by text NOT NULL DEFAULT '', updated_at text NOT NULL, CHECK (per_run_usd_micros >= 0 AND period_total_usd_micros >= 0));
+CREATE TABLE IF NOT EXISTS engine_budget_reservations (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text, scope_key text NOT NULL, reservation_key text NOT NULL, command_id text NOT NULL, cost_usd_micros integer NOT NULL, period_start text NOT NULL, status text NOT NULL DEFAULT 'reserved', created_by text NOT NULL, created_at text NOT NULL, CHECK (status IN ('reserved', 'settled', 'released')), CHECK (cost_usd_micros >= 0));
+CREATE UNIQUE INDEX IF NOT EXISTS engine_budget_reservation_key_idx ON engine_budget_reservations (workspace_id,reservation_key);
+CREATE INDEX IF NOT EXISTS engine_budget_reservation_period_idx ON engine_budget_reservations (workspace_id,period_start,status);
+CREATE TABLE IF NOT EXISTS engine_runs (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text, project_id text, scope_key text NOT NULL, idempotency_key text NOT NULL, plan_id text NOT NULL, plan_digest text NOT NULL, task_digest text NOT NULL, plan_json text NOT NULL, state text NOT NULL DEFAULT 'queued', results_json text NOT NULL DEFAULT '[]', requested_by text NOT NULL, lease_token text NOT NULL DEFAULT '', created_at text NOT NULL, updated_at text NOT NULL, started_at text, completed_at text, cancelled_at text, CHECK (state IN ('queued', 'running', 'succeeded', 'failed', 'cancelled')));
+CREATE UNIQUE INDEX IF NOT EXISTS engine_run_idempotency_idx ON engine_runs (workspace_id,idempotency_key);
+CREATE INDEX IF NOT EXISTS engine_run_scope_time_idx ON engine_runs (workspace_id,scope_key,updated_at);
+CREATE TABLE IF NOT EXISTS engine_artifacts (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text, project_id text, scope_key text NOT NULL, kind text NOT NULL, media_type text NOT NULL, sha256 text NOT NULL, size_bytes integer NOT NULL, content text NOT NULL, created_by text NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS engine_artifact_scope_idx ON engine_artifacts (workspace_id,scope_key,created_at);
 
 `
   .replace(/\s+/g, " ")

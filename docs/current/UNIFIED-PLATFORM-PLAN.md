@@ -1,0 +1,515 @@
+# Unified platform plan: Growth OS × Connect × Survibe
+
+Review and integration plan, 1 December 2026, updated 8 December 2026. **Status: mostly proposed.**
+- **Implemented locally:** the Growth OS engine host (8 December update). It is not committed, pushed or deployed.
+- **Everything else** in this document is proposed.
+- **Owner decisions** in section 7 are open except where marked.
+
+It records an independent review of three systems and the recommended way to merge them into one product.
+
+Evidence base (read-only inspection, nothing executed from the external sources):
+
+| System | Revision inspected | How |
+|---|---|---|
+| Growth OS (this repository) | `feature/engine-atlas` @ `28f493d`, plus the uncommitted engine host work of 8 December | Source, docs, schema, tests |
+| Connect (`gottogreatgod-cmyk/Connect`, public) | PR #1 head `488eaa1` (`main` = `240e9cc`) | Raw files and the tree API; 527 tree entries |
+| Survibe Intelligence Starter v0.1.0 | Uploaded ZIP; all 88 manifest hashes matched | Files read only; no Python run |
+| Survibe Connect 0.3.0 (8 December) | Uploaded ZIP | Files read only; nothing run from it |
+
+This plan responds to the external "Survibe × Connect × Growthfinal" review of 1 December. That review could not open this repository. Its main recommendation, that Survibe should own identity, tenancy, the workflow kernel and the event ledger, does not hold once this repository is read. Section 3 lists the corrections.
+
+## Review update (8 December 2026)
+
+Inputs:
+- The Survibe Connect 0.3.0 package.
+- An external launch-discovery audit of `main` @ `9c3fe8d`.
+- This repository.
+
+### What 0.3.0 changes
+
+- **The engine now ships inside the Connect tree.** `Connect/packages/` holds `core`, `gateway`, `host-local`, `domain-web-growth`, `domain-communications`, `domain-engineering`, `provider-contracts`, `provider-host-node` and `indexer-node`. This departs from the 1 December decision to use a separate private Survibe repository; see U-3.
+- **A Communications pack and a voice desk** (`Connect/voice-desk/`). It uses Faster-Whisper transcription, LiveKit rooms and simulated Azure speech, in Lithuanian and English. Staff corrections become lessons.
+  - The release notes report 19 tables, 7 agent profiles, 478 catalogue entries, 987 agent–skill links, 14 handoffs, 14 governed commands and 170 tests with 1,123 assertions. None of these figures was rerun here.
+  - The notes themselves list Lithuanian audio accuracy, real LiveKit, real Azure and telephony as unverified.
+- **The Host Integration Port v1** (`packages/core/src/host-port.ts`) and its 13-case conformance suite (`Connect/tests/survibe/host/conformance.ts`) are the engine's contract with any host. The package's only host is `host-local`, which is for development. A production host has to come from Growth OS.
+- **Connect app residue.** The engine routes (`/api/survibe/*`) are off in production and token-gated in local development. Problems remain, so U-7 stays open:
+  - 16 of the 47 Connect API routes contain no authentication check by keyword scan, for example `conversations`, `leads`, `sites` and `track`.
+  - `/api/mcp` and the skills routes still send `Access-Control-Allow-Origin: *`.
+  - There is still no licence file.
+
+### Built in this repository: the Growth OS engine host
+
+Implemented and tested locally on 8 December. **Not committed, pushed or deployed.** It closes the three gaps named in the 1 December update below.
+
+| Part | File | What it does |
+|---|---|---|
+| Port contract | `lib/engine-host-port.ts` | The engine's port types and canonical digest helpers, copied with their source hashes; kept identical to the engine |
+| Host | `lib/engine-host.ts` | `GrowthfinalEngineHost` implements all 13 port methods on Growth OS records |
+| Activity helper | `lib/activity-log.ts` | One append helper for `activity_events` that returns the sequence and hash. Engine receipts are sealed with every other event |
+| Records | `drizzle/0082_engine_host.sql`, `db/schema.ts`, `db/runtime-schema.ts` | `engine_command_approvals`, `engine_budgets`, `engine_budget_reservations`, `engine_runs` and `engine_artifacts`, with three guard triggers |
+| Tests | `tests/pairs/engine-host-port/` | The engine's 13 conformance cases, ported, and 23 Growth OS cases |
+
+Rules the host enforces:
+- **Identity:** only a live public API credential (`Bearer gos_…`), checked with the same peppered hash and constant-time comparison as `/api/v1`.
+  - Identity fields supplied by the caller are ignored, and two `Authorization` headers are refused.
+  - The principal is the credential; its workspace is the tenant.
+- **Scope:** workspace, business and delivery project are re-derived from the database on every call. This includes the credential's business scope and the autonomy level from the business's growth policy (clamped to 0–5). The scope object the engine passes back is only a reference.
+- **Approvals:** bound to the scope, the requesting credential, the command id and version, and the exact input digest.
+  - An approval expires after at most seven days.
+  - It is decided once, by the workspace owner or an admin covering the business, never by the requester.
+  - A trigger keeps a decided approval and its binding unchanged.
+- **Budget:** per-run and monthly limits set by the owner, in micro-USD.
+  - Reservations are idempotent by key, and the monthly total is checked atomically.
+  - Free commands are recorded but not limited.
+- **Runs:** idempotent per workspace and key.
+  - At enqueue the host recomputes every input digest and requires a live approval for every node that is not read-only. It checks the approval again before running each such node.
+  - Nodes run once, in dependency order. A failed node blocks the nodes that depend on it, and node output over 64 KB fails the node.
+  - Cancellation stops the run before its next node.
+  - Plans and finished runs are immutable (trigger).
+- **Artifacts:** JSON up to 256 KB, with SHA-256 checked on read; immutable (trigger).
+- **Secrets:** only `ai:<provider>`, from the workspace's own provider connection in the credential vault, never from the process environment. Each use is logged without the value.
+
+Not built yet:
+- An HTTP facade, which must keep the public API's HMAC signature, nonce and quota rules for mutations, and the read-only MCP (I1).
+- Human workspace sessions as principals. Today only API credentials act.
+- Settling reservations against measured provider cost. The monthly total counts reservations.
+- Moving `engine_runs` into `execution_workflows` (U-2), and a queue consumer that calls `executeRun`.
+- Moving the roughly 20 direct `activity_events` inserts onto the helper.
+- An approval screen. `decideApproval` exists for one.
+
+### Audit findings checked on 8 December
+
+| Finding | Status | Evidence |
+|---|---|---|
+| Branches have diverged | Confirmed | `feature/engine-atlas` (Atlas M1–M3, security phase 2, this host) has no upstream. It builds on PR #8 (`3bc6207`), which is not merged into `main`. PR #9 (`c3a1cc0`, Code Atlas and a connection registry) conflicts with it in 6 files and duplicates the Atlas idea |
+| Release checksum gate fails | Confirmed | `SHA256SUMS.txt` mismatches 60 paths on `main` and 101 on this branch |
+| Google Places returns at most one page of 10 results | Confirmed | One request per search, no paging |
+| The Scrapling sidecar treats a robots.txt fetch error as allow | Confirmed | Ticket W0-02 |
+| CSV import patch (`8e136fb`, up to 100 businesses) | Not in any branch here; the patch file is not on this machine | Git refs; the Downloads folder |
+| Google's terms limit bulk export of Places data in the EEA | Reported by the external audit; not checked against the current terms | Needs a terms review before any bulk use |
+
+### Direction: independent layers with one host
+
+Each system stays independent and talks to the others through one contract:
+
+| Layer | Role | Contract | Status |
+|---|---|---|---|
+| Growth OS | Host and control plane: identity, tenancy, evidence, Business Case, approvals, budgets, runs, ledger, artifacts | Host Integration Port v1; `/api/v1` | Host implemented locally; HTTP facade pending |
+| Engine: Survibe core with the Web & Growth, Communications and Engineering packs | Routing, command contracts, planning, verification definitions | Calls the host through the port | Outside this repository |
+| Discovery and crawling | Evidence intake | Read-only engine commands over `collector/` and `scrapling-service/` | Collectors exist; the frontier is missing (below) |
+| Client kits (Node, PHP) | Each business's own site and modules | Module packs; UE bridge | Existing |
+| Operator service | Fleet care, alerts, health | UE bridge v1 | Existing |
+| Connectors: telephony, calendars, reviews, payments, point of sale | Each business's own systems | Engine commands with risk, approval and budget | Payments exist in the kits; the others are proposed |
+
+A business type is then a configuration: the packs and connectors it uses and its approval bounds. No layer reaches into another layer's database.
+
+### Crawler plan (proposed)
+
+Sources, in order of licence safety:
+1. Lists the owner supplies (CSV import). Re-create the missing patch as a pair.
+2. OpenStreetMap extracts, for example the Geofabrik Lithuania extract, under ODbL. ODbL requires attribution, and share-alike if a derived database is made public. Each row keeps its source and licence.
+3. Official registers whose terms allow reuse.
+4. The business's own website, through the existing collector, with robots.txt respected.
+5. Google Places only to confirm one identified business, within its terms; never as the bulk source.
+
+Mechanics, reusing what exists (pinned DNS, bounded decoding, evidence claims):
+- **Frontier:** one per host, with politeness rules.
+  - It follows robots.txt and reads a robots.txt fetch error as disallow (W0-02).
+  - One request at a time per host, crawl-delay, and a budget per workspace.
+- **Discovery:** seeding from sitemaps, and canonical URL normalisation.
+- **Change detection:** conditional requests (ETag, Last-Modified) and content hashes. Snapshots go to R2 with their SHA-256.
+- **Extraction:** into `evidence_claims` as observed facts, never as owner confirmations.
+- **Entity resolution:** into `businesses.identity_key`, from name, normalised address, phone and domain.
+- **Monitoring:** re-crawl cadence follows the observed change rate. Changes such as a site going down or new opening hours become care findings in the operator service.
+- **Placement:** browsers run only in the sidecars; Workers orchestrate. Crawl commands are read-only engine commands with budgets, and paid sources carry the `external-cost` risk.
+
+### AI receptionist path (proposed)
+
+The engine's Communications pack and voice desk handle the conversation. Growth OS supplies the rest through the host:
+- the business's knowledge (Business Case, evidence, services, hours, prices);
+- leads and CRM, and appointments in the client kits;
+- consent records and the activity log.
+
+Before any live call:
+- A telephony connector, and Lithuanian accuracy measured on consented recordings.
+- Callers told that they are speaking to an AI, recording consent, and retention rules. Confirm the EU AI Act and GDPR duties with counsel.
+- A human handoff, and a monitoring view of missed calls, handoffs, bookings and corrections.
+- **Bounded standing approvals (U-9).** Per-input approvals do not fit a live call. The owner would instead approve a command with input bounds and caps, for example booking requests within opening hours, at most N a day. Each call would still be recorded and budgeted.
+
+None of this authorizes a live call, message or deployment.
+
+### Recommended order
+
+1. **C0, converge** (owner):
+   - merge PR #8 into `main` (M0);
+   - push `feature/engine-atlas` and open its pull request;
+   - reconcile PR #9's Code Atlas with the Atlas graph;
+   - generate the release checksums inside the release build instead of keeping them by hand.
+2. W0-02 (a robots.txt fetch error means disallow) and the CSV import pair.
+3. I1 on the host: the HTTP facade and the read-only MCP, through one authorization path.
+4. I2 BuildSpec, so the Build stage closes from a receipt.
+5. The crawler frontier, then a receptionist pilot behind U-9 and its gates.
+
+Commercial wedge (recommendation): one city and one vertical, for example dental clinics in Vilnius.
+- **Offer:** a website rebuild or enrichment and review and CRM follow-up, on a monthly price. The receptionist joins once its gates pass.
+- **Measure before widening:** paid pilots with delivery receipts, retention, and margin per client.
+
+## Decision update (1 December 2026)
+
+The owner chose to build Survibe as a **separate private repository**. It is one host-neutral engine, with Connect as its first domain pack (Web & Growth), behind a Host Integration Port. This refines U-1 to U-3 without reversing them:
+
+- Growth OS stays the host and the authority for its tenants, approvals, workflows, ledger and artifacts.
+- The engine and Connect's harvested assets live in the Survibe repository.
+- Growth OS will consume them as Workers-safe packages through a `GrowthfinalHostAdapter`. No second workflow authority is added.
+
+**Survibe foundation, implemented and tested locally.** The repository is not pushed; commits `d3b0ca9` and `afa5adc` there.
+- Connect `488eaa1` imported into `apps/studio`. All 359 files are byte-identical; the 74 excluded files are recorded with reasons.
+- Engine core, Web & Growth pack and an in-memory development host.
+- 65 parity tests against vectors recorded from Connect's own code, 12 host-port conformance cases and 12 end-to-end tests.
+- Nothing is deployed, and the Studio UI is not yet wired to the engine.
+
+**Adapter mapping.** The mapping to this repository's services is in Survibe's `docs/HOST-PORT.md`. It names three gaps on this side:
+- `policy_action_approvals` has no expiry column.
+- A per-run provider-cost check needs confirming.
+- There is no single shared append helper for `activity_events`.
+
+All three are closed locally by the engine host of 8 December (review update above): engine approvals carry an expiry and input digest, budgets are checked per run and per month, and `lib/activity-log.ts` is the shared append helper.
+
+**Effect on the phases below.** Engine and pack work (most of I1 and I2) now happens in Survibe. The Growth OS work is:
+- the adapter and its conformance run;
+- the three gaps above;
+- the read-only MCP (M6) over the engine;
+- BuildSpec (M7) as the Business Case input to the Web & Growth pack.
+
+## 1. Verdict
+
+1. **Growth OS is the host and the control plane of record.** It already has identity, workspace tenancy with roles and business scope, a scoped public API, a policy engine with approvals, an AI task router, a credential vault, sealed activity events, R2 artifacts, the Business Case, the Atlas graph, website generation for Node/PHP client kits, CRM/sales/delivery operations and billing. Neither Connect nor Survibe has authentication or tenancy.
+2. **Do not merge repositories, and do not add a fourth workflow kernel.** Growth OS already runs three kernels: the app `execution_workflows` table with Cloudflare Workflows, the operator service's `ue_jobs` and the client kit `workflow.ts`. Connect's orchestrator and Survibe's graph conductor are not imported.
+3. **Connect is a source of assets, not a service to run.** Its useful parts are the website module catalog, templates, builder and studio UX, the 344-entry playbook, the composition audit and a typed adapter contract. They land in two places already on the Growth OS roadmap: M6 (engine command registry and read-only MCP) and M7 (BuildSpec for the website builder).
+4. **The Survibe runtime is quarantined.** Its architecture vocabulary is useful and is adopted (section 5). The Cairn-derived Python runtime is not imported. The reasons are a demonstrated sandbox bypass using the starter's own example configuration, no tenancy, approvals or budget enforcement in its default mode, and unresolved provenance signals (section 4.2).
+5. **The integration serves the revenue path.** The first paid product is still supervised research → audit → priced scope → verified delivery (master plan v3). Connect's builder strengthens the Build stage that the Business Case does not yet complete. Agent execution, Academy and marketplace come later, behind their own gates.
+6. **Contain Connect now.** Its public repository holds a committed SQLite database, uploads and transcripts. Its MCP and AI endpoints are unauthenticated and spend provider credits. A Caddy rule proxies to any local port. These need the owner's action whether or not the integration proceeds (section 4.1).
+
+## 2. What each system is today
+
+| | Growth OS (growthfinal) | Connect | Survibe starter |
+|---|---|---|---|
+| Purpose | Research → evidence → proposal → delivery → care engine, plus agency operations | Website builder and AI studio ("GrowthOS" shell) with a prototype Universal Engine | Proposed control plane and Python execution runtime |
+| Stack | Next.js via vinext on Cloudflare Workers; D1/SQLite, R2, Queues, Durable Object, Workflows; Node/PHP client kits; separate operator service (`universal-engine/`, Postgres/SQLite) | Next.js 16, Prisma on SQLite, a single AI SDK (`z-ai-web-dev-sdk`), optional local Ollama | Python ≥3.11 standard library only; TypeScript client spawning one worker per Node process |
+| Size | 151 API routes, 264 `lib/` entries, 144 runtime tables, 80 SQL migrations (latest `0081`), 60 module packs. The 8 December engine host adds 3 `lib/` files, 5 runtime tables and migration `0082` | 433 files; 29 catalog modules (58 variants), 67 kit modules, 23 templates, 344 playbook entries | 47 Python files; 10 worker and 73 upstream tests recorded as passing |
+| Identity and tenancy | Cloudflare Access/session, workspaces, roles (read/operate/approve/manage-team/billing), business scope, HMAC API credentials with scopes and quotas | None. No middleware, `next-auth` unused | None. `workspaceId` comes from the caller |
+| Execution | `execution_workflows`, policy autonomy 0–5, approvals, outbox, leases | Fixed keyword-to-pipeline mapping, run sequentially | Single-process graph conductor; serial NDJSON worker |
+| Ledger | Hash-chained sealed activity log plus per-domain append-only tables | Telemetry in a generic `Memory` table, no tenant fields | Unkeyed SHA-256 JSONL chain inside the workspace |
+| Tests and CI | Stage 4, 44 completed pairs on 1 December (45 with `engine-host-port`, 8 December), CI gates 1–8 (hosted CI startup still unproven) | 17 Universal Engine tests; CI lints changed files only; `ignoreBuildErrors: true` | Local run on 30 November 2026; no sandbox, timeout or concurrency test |
+| Licence | Commercial release policy and third-party notices | No LICENSE file | Survibe parts unassigned; Cairn MIT, author chain unproven |
+
+## 3. Corrections to the external review
+
+| External review said | Finding | Evidence |
+|---|---|---|
+| Growthfinal unknown; Survibe should own identity, tenancy, project registry, kernel and ledger | Growth OS has all of these; Survibe has none | `lib/access.ts:19-44,179-208`; `db/runtime-schema.ts:1327-1376`; `lib/policy-engine.ts:7`; Survibe grep: zero tenant/user hits |
+| One canonical execution authority, Survibe's | One authority, yes, but Growth OS's existing records ([canonical state](CANONICAL-STATE.md)); there are already three kernels here | `db/runtime-schema.ts:472`; `universal-engine/src/store.mjs:14-72`; `client-runtime-adapters/kernel/node/workflow.ts` |
+| Survibe enforces workspace confinement, exact shell allowlists, secret/git deny rules and a sandbox | Partly. Allowlist matching includes the command's basename; `diagnose`, `git` and MCP tools run outside the sandbox; the whole host environment is inherited | `cairn/guard.py:90`; `cairn/tools/diagnostics.py:51`; `survibe-runtime-client.ts:69` |
+| Provenance: reconstruct history before commercial claims | Stronger signals than stated: a release denylist naming a leaked-source string, permission-mode names matching another vendor's agent product, a `microcompact` step | `cairn/release.py:34-39`; `cairn/guard.py:3-5`; `cairn/loom.py:53` |
+| Connect: unauthenticated read paths and feedback | Also: unauthenticated `orchestrate` executes read-only adapters by default; every chat, agent and copilot request triggers discovery that can crawl nine GitHub repositories; a GET with `telemetry=1` writes to the database | `src/app/api/universal/route.ts:130-150`; `src/app/api/ai/chat/route.ts:41`; `telemetry.ts:226` |
+| Connect has 29 modules and a 344-entry playbook | Also 67 client kit modules and 23 templates | `src/modules/registry.tsx:290,902`; `src/engine/registry.ts:64` |
+| (not mentioned) | Two different systems are called "Universal Engine"; Survibe's brand system uses "Atlas", which is already the Growth OS graph | `universal-engine/README.md:3`; Survibe `docs/SURVIBE_BRAND_SYSTEM.md` |
+| (not mentioned) | Connect's Caddy rule reverse-proxies `?XTransformPort=` to any localhost port | Connect `Caddyfile:2-13` |
+| Python worker per Node process | Cannot run inside Growth OS: workerd cannot spawn processes. A worker fits only as an HTTP or queue sidecar, like `scrapling-service/` | `scrapling-service/README.md`; `scripts/start-scrapling.mjs:6` |
+
+Points of agreement, retained in this plan: separate task, capability, model and runtime routing; hard eligibility before scoring; distinct registry object types (knowledge, capability, adapter, asset, provider); verification levels (schema-valid → released); tenant-scoped telemetry; signed and provenance-checked marketplace packages; no wholesale repository merge; one commercial wedge first; the delivery → knowledge → Academy → marketplace feedback loop.
+
+## 4. Security and provenance findings
+
+### 4.1 Connect (public repository)
+
+| Severity | Finding | Location |
+|---|---|---|
+| Critical | Unauthenticated `/api/mcp` with `Access-Control-Allow-Origin: *` and JSON-RPC batches; its 17 tools include paid image, video, speech and chat generation | `src/app/api/mcp/route.ts:58,757-827` |
+| Critical | Open AI routes (`/api/ai/*` and older duplicates) with no authentication or rate limit | `src/app/api/ai/*`, `src/app/api/{chat,image,video,tts,asr,vlm}` |
+| Critical | Caddy forwards any request with `XTransformPort` to that localhost port | `Caddyfile:2-13` |
+| High | Unauthenticated `orchestrate` runs read-only adapters; discovery can crawl the filesystem and nine repositories when its cache is cold, including from every chat request | `src/app/api/universal/route.ts:130-150`; `src/engine/universal.ts:602-605` |
+| High | Unauthenticated feedback re-weights adapter selection (bounded ±50%); a GET writes telemetry | `telemetry.ts:206-207,226` |
+| High | Committed `db/custom.db` (158 events), `upload/` (about 15 MB, including archives), `tool-results/` (53 transcripts and screenshots), `.env`, `.zscripts/dev.pid`, in a public repository | Repository root |
+| Medium | Token comparison is not constant-time; `ignoreBuildErrors: true`; two divergent source-repository lists; no LICENSE | `universal/route.ts:29-33`; `next.config.ts:7`; `src/lib/gos/repos.ts:15-103` |
+
+### 4.2 Survibe starter
+
+| Severity | Finding | Location |
+|---|---|---|
+| Critical | Sandbox bypass with the README's own example: the model writes a test file, then runs the allowlisted test command through `diagnose`, which is not sandboxed | `runtime/README.md:36-43`; `cairn/tools/diagnostics.py:51` |
+| Critical | Shell allowlist matches the basename, so `anything; x/pytest` passes an entry `pytest` | `cairn/guard.py:90` |
+| High | Host environment, including secrets, passed to the worker and on to commands and MCP servers | `survibe-runtime-client.ts:69`; `cairn/mcp_bridge.py:36` |
+| High | `git` and MCP tools skip the sandbox and the permission policy; sandboxed code can plant `.git/hooks` that an unsandboxed commit runs | `cairn/tools/vcs.py:71`; `cairn/mcp_bridge.py:38` |
+| High | Cost ceiling not enforced in the default graph mode; approvals exist only as an adapter flag | `cairn/graph_conductor.py:130-132`; `adapter.ts:40` |
+| High | Provenance signals, not proof: denylist strings including a leaked-source name, another product's permission-mode vocabulary, `microcompact`; contributor rights unassigned; build provenance unsigned | `cairn/release.py:34-39`; `cairn/guard.py:3-5`; `docs/SURVIBE_IP_AND_PROVENANCE.md:34-36` |
+| Medium | Killing the worker does not stop child process groups; queued requests can time out and kill the running one; inner timeouts (180–300 s) exceed the 125 s client timeout | `cairn/tools/runner.py:192-195`; `survibe-runtime-client.ts:38,172,180` |
+| Medium | Ledger is unkeyed, writable from the sandbox and skips malformed lines; `status` reads `state.json`, not the ledger | `cairn/ledger.py:107-146`; `worker.py:141` |
+
+## 5. Target architecture
+
+One product, one control plane. Connect and Survibe contribute contracts, assets and an optional isolated worker.
+
+```mermaid
+flowchart TB
+  subgraph Surfaces["Growth OS surfaces"]
+    USER["User /app"]
+    ADMIN["Admin /admin: research, CRM, delivery, Studio, later Academy"]
+    CUST["Customer proposal and project status links"]
+    API["/api/v1 and read-only /api/mcp (M6)"]
+  end
+  subgraph Control["Control plane (existing)"]
+    AUTH["Access, workspaces, roles, business scope"]
+    CASE["Business Case, research request, evidence claims"]
+    ATLAS["Atlas graph: capabilities, packs, studio assets, knowledge"]
+    REG["Engine command registry (M6)"]
+    POL["Policy engine, approvals, budgets"]
+    AIR["AI task router and credential vault"]
+  end
+  subgraph Exec["Execution and records (existing)"]
+    WF["execution_workflows, Cloudflare Workflows and Queues"]
+    LED["Sealed activity log and domain event tables"]
+    ART["R2 artifacts and versioned analysis artifacts"]
+  end
+  subgraph Workers["Isolated workers"]
+    COL["collector"]
+    SCR["scrapling sidecar"]
+    AGW["agent worker (I4, optional, gated)"]
+  end
+  subgraph Targets["Delivery targets"]
+    KITS["Node/PHP client kits and 60 packs"]
+    SITES["Managed sites and governed releases"]
+  end
+  OPS["Operator service (universal-engine/): installations, care alerts, health"]
+  Surfaces --> AUTH --> REG
+  CASE --> REG
+  ATLAS --> REG
+  REG --> POL --> WF
+  AIR --> WF
+  WF --> LED
+  WF --> ART
+  WF --> COL
+  WF --> SCR
+  WF --> AGW
+  WF --> KITS
+  WF --> SITES
+  KITS -. care events .-> OPS
+```
+
+How the proposed Survibe components map onto existing code:
+
+| Survibe component | Owner in the unified product | Existing code | Gap |
+|---|---|---|---|
+| Gateway and tenant context | Growth OS | `worker/index.ts`, `lib/request-auth-policy.ts`, `lib/access.ts` | Hosted proof; no row-level security (application scope only) |
+| Project/workspace registry | Growth OS | `workspaces`, `business_cases`, `delivery_projects` | — |
+| Task router | Growth OS | Business Case stages; `lib/workflow-orchestrator.ts` | General task intake beyond defined workflows |
+| Capability router and registry | Growth OS | Atlas (`lib/atlas.ts`), `lib/solution-catalog.ts` | Executable command registry: M6 |
+| Model router | Growth OS | `lib/ai-task-router.ts`, `lib/ai-provider-connections.ts` (10 providers) | Per-task benchmarks (master plan §11) |
+| Runtime router | Growth OS | `lib/client-runtime-packages.ts`, `lib/execution-adapters.ts` | Agent-worker target (I4) |
+| Workflow kernel | Growth OS | `execution_workflows` plus Cloudflare Workflows | Declare it authoritative for hosted actions (U-2) |
+| Event ledger | Growth OS | `lib/activity-seal.ts` plus domain event tables | External anchor for the seal hash |
+| Artifact store | Growth OS | R2, `lib/versioned-analysis-artifacts.ts` | — |
+| Policy, approvals, budgets | Growth OS | `lib/policy-engine.ts`, `policy_action_approvals`, `usage_events`, kit `BudgetLedger`; for engine commands `lib/engine-host.ts` (8 December, local) | Engine approvals bound to the exact input digest with expiry, and engine budgets, are built. Open: standing approvals for live channels (U-9) and reservation settlement |
+| Verification engine | Growth OS | `evidence_claims`, `verification_receipts`, `lib/verification-engine.ts` | Evidence-cited proposals: M5 |
+| Domain-pack manager | Growth OS | Pack `module.json`/`contract.json`, Atlas pack nodes | Signing and entitlements (I6) |
+| Fleet care for client installations | Operator service | `universal-engine/` and the [bridge](UE-BRIDGE.md) | As recorded in the bridge |
+
+## 6. Naming
+
+Three names collide today. Resolve them before any import, so later readers can tell the systems apart.
+
+| Name in use | Meaning today | Proposal |
+|---|---|---|
+| "Universal Engine" (this repository) | Operator service in `universal-engine/`: installations, care alerts, health, tokens, commands, jobs | Describe it as the **Operator service** in new documents. Renaming the folder is a separate change with its own pair |
+| "Universal Engine" (Connect) | Adapter registry, catalogue and orchestrator in `src/engine/universal/` | Not imported under that name. Its adapter contract becomes the **engine command contract** (M6) |
+| "Atlas" (Survibe brand modules) | Proposed product module | Not used. Atlas remains the Growth OS graph |
+| "GrowthOS" / "Growth OS Studio" | Connect's shell; the Growth OS default brand string | Connect's builder becomes the **Studio** view in Admin |
+| "Survibe" | Working name, not trademark-cleared | Owner decision U-6 |
+
+## 7. Decisions (proposed, awaiting the owner)
+
+| ID | Decision | Recommendation |
+|---|---|---|
+| U-1 | Host product and control plane | Growth OS (this repository). **Decided 1 December:** Growth OS hosts; the engine is the separate Survibe repository behind the Host Integration Port |
+| U-2 | Execution authority for hosted actions | `execution_workflows` with the policy engine. The operator service stays authoritative for fleet care. No new kernel. Until this is decided, engine runs stay in their own `engine_runs` table (8 December) and are projected into `execution_workflows` afterwards |
+| U-3 | Connect | Harvest assets and contracts (section 9). Do not merge PR #1, deploy Connect or keep it as a second product. **Decided 1 December:** the harvest goes into the Survibe repository as its Web & Growth pack, not into this repository. **Open again 8 December:** 0.3.0 ships the engine packages inside the Connect tree. The owner confirms whether the engine moves to its own private repository, as decided, or Connect becomes the engine repository |
+| U-4 | Survibe runtime | Quarantine the Cairn-derived code. Use it neither as a dependency nor as copied source until counsel resolves provenance and the security findings are fixed or a clean-licensed runtime is chosen |
+| U-5 | Survibe architecture vocabulary | Adopt it as the vocabulary for Growth OS engine layers (section 5) |
+| U-6 | Public umbrella brand | Choose after a trademark search: Growth OS for the product, optionally Survibe for the intelligence layer. Not blocking engineering |
+| U-7 | Connect public repository | The owner makes it private or removes committed data, rotates any exposed provider credentials and adds a licence decision |
+| U-8 | Order relative to the existing backlog | M0 (merge `codex/connected-module-workspace`) and tickets W0-01/W0-02 stay first. I0 can run alongside them. 8 December: C0 (converge the branches, section "Recommended order") comes first |
+| U-9 | Standing approvals for live channels (receptionist, messages) | Allow an owner-approved command with input bounds, hours and daily caps instead of one approval per input. Off by default; every use recorded and budgeted; never for publishing, payments or destructive commands |
+| U-10 | Discovery data sources | Owner lists and OpenStreetMap (ODbL, with attribution and share-alike) as bulk sources. Google Places only to confirm one business. A terms review before any other source |
+
+## 8. Integration phases
+
+Each phase registers test pairs under the current stage and updates this document, the [project context](PROJECT-CONTEXT.md) and [validation](VALIDATION.md). Phases change nothing on a live host; deployment, provider activation and client acceptance stay separate gates.
+
+### I0 — Decide and contain (no Growth OS code)
+
+- The owner records U-1 to U-8.
+- Connect containment, in the Connect repository: take down or authenticate any deployment of `/api/mcp`, `/api/ai/*`, `/api/universal` and the other AI routes; remove the `XTransformPort` handler; rotate provider credentials if a deployment was reachable; remove committed data and decide whether history needs rewriting; choose a licence.
+- Survibe quarantine: the ZIP stays outside this repository. Prepare the counsel questions in section 10.
+- Licence inventory: the nine Connect source repositories (their licences are fetched at crawl time and default to `NOASSERTION`), copied skill text, template assets and the `z-ai-web-dev-sdk` terms.
+
+**Exit:** decisions recorded here; containment confirmed by the owner; the licence inventory lists each asset as permitted, blocked or unknown.
+
+### I1 — Engine command registry and read-only MCP (M6)
+
+- One typed command contract in `lib/`, taking Connect's adapter fields (`inputSchema`, `outputSchema`, `version`, `risk`, `permissions`, `requiresApproval`, `idempotent`, `retryable`, `timeoutMs`, estimated cost) from `src/engine/universal/adapter-registry.ts:27-45,126-144`. Growth OS adds:
+  - workspace and business resolved on the server (`lib/access.ts`), never from input;
+  - the autonomy level from `lib/policy-engine.ts`;
+  - approval bound to an exact input digest and expiry (master plan §11);
+  - cost units and quotas from `lib/public-api-runtime.ts`;
+  - receipt states: requested, accepted, confirmed, uncertain, failed, cancelled.
+- Register only wrappers of existing services first: Atlas lookup and search, Business Case read, dossier and assessment reads. No new behavior.
+- Execution goes through `execution_workflows` and `lib/workflow-orchestrator.ts`.
+- `/api/mcp` is read-only (`atlas:read`, `cases:read`) and authenticated with the existing public API credentials, quotas and audit events. It has no wildcard CORS, no batches and no write tools. Connect's route structure (`src/app/api/mcp/route.ts`) is a reference only.
+- Pairs: `engine-command-registry` (contract validation, scope, idempotency; boundary: unregistered command, write without approval, cross-workspace call) and `engine-mcp-read` (already named in [ENGINE-ATLAS](ENGINE-ATLAS.md)).
+
+**Exit:** the same command is callable from the UI, `/api/v1` and MCP through one authorization path.
+
+### I2 — Studio domain pack and BuildSpec (M7)
+
+- **BuildSpec** contract derived from the Business Case: selection, confirmed identity reference, evidence hash, chosen design, runtime (Node or PHP).
+- Import Connect's server-safe catalog (`src/data/module-catalog.ts`: 29 modules, 58 variants), templates (`src/engine/registry.ts`) and the composition audit (`auditModuleComposition`, `src/engine/universal.ts:699-785`) as Studio assets. They are rendered by `lib/site-studio.ts`, `lib/site-renderer.ts` and `lib/client-project-builder.ts`.
+- New Atlas node kinds `site-module` and `template`, with status `asset` (not executable).
+- Choose one component system per runtime. The Node kit uses Puck (`lib/client-backbone.ts:144`), so Connect's 67 kit modules are ported as Puck components where licence and quality allow. A PHP build keeps refusing modules without a PHP rendering.
+- Verification reuses `lib/website-page-checks.ts`, release readiness and the governed managed-site release flow (`app/api/site/releases/route.ts`).
+- Connect's media generation (image, video, speech, vision) is re-implemented as AI router tasks with budgets and approval for paid generation. `z-ai-web-dev-sdk` becomes at most one provider, after its terms review.
+- The Studio UX in `src/shell/views/*` is a design reference for an Admin Studio view built on Growth OS data and permissions. It is not copied wholesale.
+- Pairs: `build-spec` and `studio-catalog`.
+
+**Exit:** for a synthetic confirmed business, brief → BuildSpec → staged site revision → page checks → approved release, with Node and PHP verified separately. The Business Case Build stage can then be marked done only from that receipt.
+
+### I3 — Knowledge registry and Academy seed
+
+- Import `data/playbook.json` (344 entries) and the motion/design skill documents as knowledge-only records. Each record carries source, revision, checksum and SPDX licence. `NOASSERTION` is blocked from customer views and redistribution.
+- Crawling and compatibility mapping (`skill-crawler.ts`, `source-extractor.ts`, `compatibility.ts`) run as build-time scripts, never on a request.
+- New Atlas node kind `knowledge`, linked to capabilities and packs. Lessons later reference exact Atlas node versions.
+- Pair: `knowledge-registry`. Boundary: no knowledge record is executable; unknown licences stay hidden from customers.
+
+**Exit:** knowledge is browsable in Atlas with provenance and has no execution path. I3 can run in parallel with I2.
+
+### I4 — Isolated agent worker (optional, gated by U-4)
+
+Only for bounded coding and analysis on client kit repositories, for example applying a BuildSpec change in staging.
+
+- **Runtime source:** a clean-licensed runtime, or the Survibe runtime only after counsel clears it and the section 4.2 findings are fixed.
+- **Placement:** a separate container like `collector/`, called over a queue or HTTP from `execution_workflows`. Never spawned from the app.
+- **Isolation:** no host environment; per-job workspace; every tool runs inside the sandbox (including diagnostics, git and MCP); exact argument-vector allowlists; network off by default; CPU, memory and time limits; cancellation kills the process group.
+- **Protocol v2 adds:**
+  - server-derived workspace and business;
+  - `runId` and a command key for idempotency;
+  - a deadline and a budget ceiling;
+  - an approval reference with the input digest;
+  - a trace ID and a `cancel` method.
+- **Records:** the worker's events are projected into Growth OS execution events; artifacts go to R2 with hashes.
+- **Pair:** `agent-worker-isolation`, with an escape suite: executing a written test file, a planted git hook, symlinks, environment leakage, child processes surviving a timeout, cross-workspace access.
+
+**Exit:** the escape suite passes and one approved staging change carries a receipt.
+
+### I5 — Business operations gaps
+
+These come from the owner's B2B vision and follow the master plan's waves 4–5.
+
+- **One lead record** unifying hosted prospects, research candidates, welcome intake and form leads into the agency sales lifecycle (`lib/agency-sales-contract.ts:13-23`).
+- **Contract step:** an agreement artifact plus an acceptance receipt, replacing the bare `contractReference`.
+- **Partner and specialist roster** on `delivery_project_grants`.
+- **Campaign attribution** on leads.
+
+### I6 — Academy, community and marketplace
+
+These open only after paid-pilot evidence (master plan wave 8).
+
+- **Academy:** paths over Atlas knowledge and capabilities, sandbox projects and assessed portfolio work.
+- **Marketplace:** signed packs (existing `module.json`/`contract.json`) with provenance, entitlements (`lib/entitlements.ts`) and billing (`lib/billing.ts`). A third-party submission is never executable until it is reviewed and registered as a command.
+
+### Sequence
+
+```
+C0 (M0, push, PR #9, checksums) ──► W0-01/W0-02 + CSV import ──► I1 ──► I2 ──► I5 ──► I6
+I0 (owner, parallel)                         engine host (done locally) ─┘   └─► I3 (parallel with I2)
+                                             crawler frontier after W0-02; receptionist pilot after U-9
+                                             I4 only after U-4 is cleared
+```
+
+## 9. Connect harvest map
+
+| Connect source (`488eaa1`) | What it is | Target | Condition |
+|---|---|---|---|
+| `src/engine/universal/adapter-registry.ts` | Typed adapter contract and validator | Engine command contract (I1) | Rewritten with server-side scope and approval binding |
+| `src/app/api/mcp/route.ts` | Stateless MCP pattern | `/api/mcp` read-only (I1) | Authentication, no wildcard CORS, no batches |
+| `src/data/module-catalog.ts`, `src/engine/registry.ts` | 29 modules / 58 variants; 23 templates | Studio assets (I2) | Licence of embedded assets; Node and PHP rendering |
+| `src/modules/registry.tsx` | 67 client kit modules | Puck components in the Node kit (I2) | Per-module quality and licence review |
+| `src/engine/universal.ts:699-785` | Composition audit | Studio checks (I2) | — |
+| `src/shell/views/*` | Builder, AI studio, motion lab UX | Admin Studio view (I2) | Reference only |
+| `data/playbook.json`, `src/data/playbook-catalog.ts` | 344-entry playbook | Knowledge registry and Academy seed (I3) | Knowledge-only |
+| `src/engine/sources.ts` | Nine external skill repositories | Knowledge provenance (I3) | Licence per repository; fix the divergent list in `src/lib/gos/repos.ts` |
+| `skill-crawler.ts`, `source-extractor.ts`, `compatibility.ts` | Provenance crawler and reuse decisions | Build-time scripts (I3) | Never request-time |
+| `telemetry.ts` | Bounded selection re-weighting | Later, after I1 has data | Workspace/business fields; feedback only by the event owner |
+| `/api/ai/*` | Media generation | AI router tasks (I2) | Budgets; approval for paid generation |
+| `orchestrator.ts`, Prisma schema, `/api/leads`, `provider.ts` | Keyword pipelines; minimal models; local Ollama | Not imported | Growth OS already has richer equivalents |
+
+## 10. Survibe disposition and counsel questions
+
+| Survibe element | Disposition |
+|---|---|
+| Router separation, registry object types, verification levels, domain packs | Adopted as vocabulary (U-5), mapped in section 5 |
+| "Workflow Kernel owns run state; Event Ledger is authoritative" | Adopted as a principle; the authority is the Growth OS records in [canonical state](CANONICAL-STATE.md) |
+| `survibe.runtime.v1` NDJSON protocol | Superseded by the v2 field list in I4 before any use |
+| TypeScript client and Connect adapter example | Not used: they target Connect and spawn processes |
+| Cairn runtime | Quarantined (U-4) |
+| Domain-pack manifest | Merged with pack `module.json`/`contract.json` and Atlas pack nodes |
+| Brand system | Owner decision (U-6); "Atlas" is not available |
+
+Questions for qualified counsel before any Cairn-derived code is used or redistributed:
+
+1. Who are the Cairn authors, and is the MIT notice ("Cairn contributors") a valid grant for every file?
+2. What do the original `CLEAN_ROOM.md` and `REPO_COMPARISON.md` show, and why does the release denylist name a leaked-source package?
+3. Do the permission-mode names and other matching vocabulary indicate copying of protected expression, or only shared terminology?
+4. Have the contributors to the Survibe-specific parts assigned their rights?
+5. Is "Survibe" clear for software and services in the intended markets?
+
+## 11. Go / no-go gates
+
+Before I1:
+- [ ] U-1 to U-5 recorded; M0 merged; W0-01 started.
+- [ ] Connect containment confirmed (U-7).
+
+Before the engine host serves any request:
+- [ ] An HTTP facade with the public API's signature, nonce and quota rules, and a security review by a second person.
+- [ ] Reservation settlement, and an approval screen for owners and admins.
+- [ ] A deployment receipt for migration `0082`.
+
+Before a receptionist pilot:
+- [ ] U-9 decided; caller disclosure, recording consent and retention confirmed with counsel.
+- [ ] Lithuanian accuracy measured on consented recordings; a human handoff tested end to end.
+
+Before I2 ships to a client:
+- [ ] Licence inventory complete for every imported asset.
+- [ ] Node and PHP build paths pass separately; the release stays governed by approval.
+- [ ] Paid media generation runs under a budget and an approval.
+
+Before I4:
+- [ ] U-4 cleared by counsel, or a clean-licensed runtime chosen.
+- [ ] Escape suite passes; no host environment reaches the worker.
+
+Before a public SaaS, MCP write tools or a marketplace:
+- [ ] Master plan wave 8 gates: isolation, abuse, load and cost controls, restore drill, customer lifecycle.
+- [ ] MCP write tools only under a separate plan with policy approvals ([ENGINE-ATLAS](ENGINE-ATLAS.md) rule).
+
+## 12. Review packet for other agents
+
+Give each reviewer this document, the external review, the Survibe ZIP, Connect PR #1 and read access to this repository. Ask them to cite exact paths and revisions, to label each point as observed, inferred, recommended or unknown, and to keep blockers apart from later improvements.
+
+| Agent | Question |
+|---|---|
+| A — Architecture | Is Growth OS as host (U-1) and `execution_workflows` as hosted authority (U-2) right? Should the operator service's command store eventually become the hosted ledger instead? Find any layer this plan maps to the wrong file |
+| B — Security | Re-test section 4 independently. Threat-model I1's MCP and command registry and I4's worker. Check the Growth OS public API, approvals and business scope for the same flaw classes |
+| C — Website delivery | Is I2's BuildSpec sufficient for the Node (Puck) and PHP kits? Which Connect modules and templates are worth porting, and at what effort? |
+| D — Commercial | Does the I-sequence keep the master plan's revenue path (waves 0–4) first? Which I5 gaps block the first paid pilot? |
+| E — IP and licensing | Answer section 10's questions as far as the evidence allows; build the section 8 I0 licence inventory |
+| F — Academy and marketplace | Design the knowledge-node schema (I3) and a first learning path over real Atlas capabilities; define pack signing and entitlements for I6 |
+
+Required output: up to ten summary points; an evidence table; blockers; improvements before paid release; later opportunities; three next actions with their proving tests; explicit disagreements with this plan, with evidence.

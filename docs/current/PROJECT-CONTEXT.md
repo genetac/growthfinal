@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 1 December 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
+Updated: 8 December 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
 
 ## Baseline and priorities
 
@@ -25,6 +25,49 @@ Do not load every verification report or every versioned contract into context. 
 rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
 The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. Current Python stealth/error rendering fallback and robots-error allow were observed, not fixed by the planning update. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+
+## Connect and Survibe integration review (1 December 2026, proposed only)
+
+[The unified platform plan](UNIFIED-PLATFORM-PLAN.md) reviews Connect (`gottogreatgod-cmyk/Connect`, PR #1 head `488eaa1`) and the Survibe Intelligence Starter v0.1.0 ZIP against this repository. It corrects an external review that could not read this repository. No code, dependency, migration or test changed.
+
+- **Recommendation.** Growth OS is the host and control plane of record. Connect is harvested for assets and contracts into M6 (engine command registry, read-only MCP) and M7 (BuildSpec and Studio), not merged or deployed. The Cairn-derived Survibe runtime is quarantined; its architecture vocabulary is adopted.
+- **Findings recorded there, all outside this repository:**
+  - Connect: unauthenticated MCP and AI endpoints, an open local-port proxy, committed data in a public repository.
+  - Survibe: a sandbox bypass with its own example configuration, basename-matched shell allowlists, host-secret inheritance and provenance signals.
+- **Naming.** Two systems are called "Universal Engine". New documents call this repository's `universal-engine/` the Operator service.
+- **Decision (same day).** Survibe is a separate private repository: one host-neutral engine with Connect as its Web & Growth pack, behind a Host Integration Port. Growth OS remains the host. Its foundation is implemented and tested locally there; nothing is in this repository. The plan's decision update lists the Growth OS side:
+  - a host adapter;
+  - approval expiry;
+  - a per-run cost check;
+  - one activity-event append helper.
+- **Open.** U-2 and U-4 to U-8 are not decided. Phases I0–I6 are not started here, and M0 plus W0-01/W0-02 stay first. The Growth OS side of the decision is built locally since 8 December (next section).
+
+## Engine host (8 December 2026, branch `feature/engine-atlas`, uncommitted)
+
+Growth OS now implements the production side of the engine's Host Integration Port v1, as shipped in Survibe Connect 0.3.0. It is implemented and tested locally only: nothing is committed, pushed or deployed, and no HTTP route calls it yet. The [unified platform plan](UNIFIED-PLATFORM-PLAN.md#review-update-8-december-2026) has the details, the limits and the audit of the same day.
+
+- **Code:**
+  - `lib/engine-host-port.ts`: the port contract, copied with its source hashes.
+  - `lib/engine-host.ts`: `GrowthfinalEngineHost` and `setEngineBudget`.
+  - `lib/activity-log.ts`: the shared append helper for activity events.
+- **Records:** migration `0082_engine_host` adds five tables (approvals, budgets, budget reservations, runs, artifacts) and three guard triggers. The tables are also in `db/schema.ts` and the runtime schema.
+- **Rules:**
+  - Identity comes only from a live API credential, and the scope is re-derived from the database on every call.
+  - Approvals are bound to the scope, the requesting credential, the command version and the exact input digest. They expire and are decided once, by the owner or an admin covering the business.
+  - Per-run and monthly budgets, with idempotent reservations.
+  - Runs are idempotent, checked against their approvals again before each write node, and executed once in dependency order.
+  - Artifacts are JSON with a SHA-256. Secrets are only `ai:<provider>` from the workspace vault.
+- **Tests:** pair `engine-host-port` holds the engine's 13 conformance cases and 23 Growth OS cases. The kept tests `d1-migration-chain` and `d1-upgrade-transition` were revised for `0082`. Results are in [validation](VALIDATION.md#engine-host--8-december-2026).
+- **Not built:**
+  - the HTTP facade and the read-only MCP (I1);
+  - human sessions as principals;
+  - reservation settlement and an approval screen;
+  - projection into `execution_workflows` (U-2);
+  - moving the roughly 20 direct `activity_events` inserts onto the helper.
+- **Owner decisions:**
+  - U-3 is open again, because 0.3.0 ships the engine inside the Connect tree.
+  - New: U-9 (standing approvals for live channels such as a receptionist) and U-10 (discovery data sources).
+  - C0 comes before further feature work: merge PR #8, push this branch, reconcile PR #9 and fix the stale release checksums.
 
 ## Security hardening, phase 2 (1 December 2026, branch `feature/engine-atlas`)
 

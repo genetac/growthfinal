@@ -721,6 +721,22 @@
         }
       ],
       "receipt": "tests/completed/activity-seal-20261201101513523.json"
+    },
+    {
+      "id": "engine-host-port",
+      "purpose": "Growth OS hosts the engine's Host Integration Port v1 (lib/engine-host.ts, migration 0082): the engine's 13 conformance cases pass on the real migrated database; identity comes only from a live API credential and scope is re-derived from the database on every call; approvals are bound to scope, requesting credential, command version and exact input digest, expire, and are decided once by the owner or an admin covering the business, never the requester; budgets reserve idempotently within owner-set per-run and monthly limits; runs are idempotent, approval-checked at enqueue and again before each write node, executed once in dependency order and cancellable; artifacts are bounded JSON with SHA-256 checked on read; secrets open only from the workspace vault by ai:<provider>; every receipt goes to the sealed activity log; database triggers keep decided approvals, run plans, finished runs and artifacts unchanged",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engine-host-port/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engine-host-port/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/engine-host-port-20261208031151949.json"
     }
   ]
 }

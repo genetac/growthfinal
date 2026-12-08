@@ -8,6 +8,7 @@ Read [project context](current/PROJECT-CONTEXT.md) first, then select the releva
 - [Canonical state and authority](current/CANONICAL-STATE.md)
 - [Current release notes](current/RELEASE-NOTES.md)
 - [Current intelligence and integrations plan](current/integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md)
+- [Unified platform plan: Growth OS × Connect × Survibe (review, the engine host built locally on 8 December, and proposed phases I0–I6)](current/UNIFIED-PLATFORM-PLAN.md)
 - [Current source reconciliation and ordered implementation tickets](current/integration-plan-v2/execution-readiness.json)
 - [Disabled proposed blueprint](current/integration-plan-v2/Growth-OS-Integration-Blueprint.proposed.json) and [112 unexecuted acceptance scenarios](current/integration-plan-v2/Growth-OS-Stress-Test-Specification.json)
 
