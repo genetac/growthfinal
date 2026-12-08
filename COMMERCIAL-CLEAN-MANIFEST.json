@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "product": "Growth OS Commercial",
   "release": "1.0.0-rc.40.7-solutions",
-  "generatedAt": "2026-12-08T16:35:21.660Z",
-  "fileCount": 2947,
+  "generatedAt": "2026-12-08T21:05:27.693Z",
+  "fileCount": 2964,
   "platformCertification": "See docs/current/VALIDATION.md and scoped verification records; controlled tests do not certify live providers or production.",
   "reFreeze": {
-    "operation": "engine-host-full-local-validation",
-    "reason": "Source at 62cebeb (engine host) plus the 8 December documentation updates. Local Windows run of validation gates 3-8 on a clean checkout: current stage 278 of 280 (the 2 growth-rules tests need @ast-grep/cli, not installed on this machine), regression 522 of 524 with 2 historical skips; typecheck, lint, build, artifact, package and archive checks and the audit passed. Gate 1 and Linux were not run. Immutable SQL and runtime checksums preserved."
+    "operation": "engine-http-r1-full-local-validation",
+    "reason": "Source at ac49b6d (engine HTTP interface, R1) plus the validation documentation for this run. Local Windows run of validation gates 2-8 on a clean checkout: Gate 2 failed only on the 7 files R1 changed, as expected before this freeze; current stage 302 of 304 (the 2 growth-rules tests need @ast-grep/cli, not installed on this machine), regression 522 of 524 with 2 historical skips; typecheck, lint, build, artifact, package and archive checks and the audit passed. Gate 1 and Linux were not run. Immutable SQL and runtime checksums preserved."
   },
   "files": [
     {
@@ -1029,6 +1029,66 @@
       "path": "app/api/v1/businesses/route.ts",
       "size": 741,
       "sha256": "94606b600e9f3b3e70c28fbf9dcd1a8c33ce367fed65581516c6cc8e7a93a1d5"
+    },
+    {
+      "path": "app/api/v1/engine/approvals/[approvalId]/route.ts",
+      "size": 595,
+      "sha256": "75f1273581b405ef21f68b52cb5c8d45f2d150636ee4d0f89db9b7d60936ac47"
+    },
+    {
+      "path": "app/api/v1/engine/approvals/route.ts",
+      "size": 506,
+      "sha256": "f0b3faf07afee57ce556d0e3365968526e458ef8a88974cc02fe68c8d00ea681"
+    },
+    {
+      "path": "app/api/v1/engine/artifacts/[artifactId]/route.ts",
+      "size": 595,
+      "sha256": "d32cea82834de1d9dc3bec7e2b26d92885de55d416b3ee703d0d056eae1599a0"
+    },
+    {
+      "path": "app/api/v1/engine/artifacts/route.ts",
+      "size": 511,
+      "sha256": "3afafd4057e95299e1249f368c55e9533597ef3111c8fe8aaac6c8399f52b229"
+    },
+    {
+      "path": "app/api/v1/engine/authorize/route.ts",
+      "size": 477,
+      "sha256": "932e759b46ff8596a79a334ed1b39514000d005f0fbe83aa0a07ac1a05a27769"
+    },
+    {
+      "path": "app/api/v1/engine/events/route.ts",
+      "size": 511,
+      "sha256": "c9c374645cce35480be035da26efa941870e3d90ccb391fe17550b52e95d2847"
+    },
+    {
+      "path": "app/api/v1/engine/reservations/route.ts",
+      "size": 502,
+      "sha256": "fb18283bd4e3110d2c54d0df10821f2e5ff23ae789ddc40e4a8d449f4517cd81"
+    },
+    {
+      "path": "app/api/v1/engine/route.ts",
+      "size": 475,
+      "sha256": "5e3bcaf2e2ad658bc325932e1f05082d07fe759b366cd87f8f3273a9c60d0a0a"
+    },
+    {
+      "path": "app/api/v1/engine/runs/[runId]/cancel/route.ts",
+      "size": 599,
+      "sha256": "9667db3f70ba5a5b9d96438a24588ac2e10edebd1167051d5e39adcef1e42bfe"
+    },
+    {
+      "path": "app/api/v1/engine/runs/[runId]/route.ts",
+      "size": 570,
+      "sha256": "ead60cd096689152758a4b9a7dc8b80caccb74f2b3a57c6974589d991cd7ac9b"
+    },
+    {
+      "path": "app/api/v1/engine/runs/route.ts",
+      "size": 496,
+      "sha256": "aa30cdbf8ae54b2027b32061b65b0d5efa5f14095544c778b35437fdf411fd08"
+    },
+    {
+      "path": "app/api/v1/engine/scope/route.ts",
+      "size": 469,
+      "sha256": "0b2fbd25eb1164c9c5a2a5b1d55f20f2d06fdbd74d2bf857d9b8c12ae14c8b5c"
     },
     {
       "path": "app/api/v1/evidence/route.ts",
@@ -4092,8 +4152,8 @@
     },
     {
       "path": "docs/current/PROJECT-CONTEXT.md",
-      "size": 71022,
-      "sha256": "1dc3e284a3e3f0277fb40c51e4e5c774b869dd68030253af918dd1494d9c0cdc"
+      "size": 72343,
+      "sha256": "3b11ff96490df72585be77b53ad1e8a1093d7ef4f6d2d93aa4c389791404c7ef"
     },
     {
       "path": "docs/current/RELEASE-NOTES.md",
@@ -4117,13 +4177,13 @@
     },
     {
       "path": "docs/current/UNIFIED-PLATFORM-PLAN.md",
-      "size": 47082,
-      "sha256": "a2c50c396d64fa46ea7521fe023ad951cb3abc58f78b147ef634bbaa165494e3"
+      "size": 62133,
+      "sha256": "8c4d9de75135d383f57a5ca16bd90b91f4c993c145c76c4cb1c356d7182c800d"
     },
     {
       "path": "docs/current/VALIDATION.md",
-      "size": 136891,
-      "sha256": "b753fefd2518650171eac5273611e55289e99962ea41e8757d952e54c35e0de1"
+      "size": 143044,
+      "sha256": "073c984119e3cc5a5a971c1f4cc438449650f57efbe3398ec4afdf9d99060ab1"
     },
     {
       "path": "docs/current/WELCOME-JOURNEY-VERIFICATION.json",
@@ -6281,14 +6341,19 @@
       "sha256": "b81e4d56b122e2186f4f3b7632f5a57b9678e587ee3ec10fd95cdaf1ecad4696"
     },
     {
+      "path": "lib/engine-host-api.ts",
+      "size": 12882,
+      "sha256": "5438c73d36e0b32596a7a555e592e27f656117b8e4836f68194b76af2335ffe4"
+    },
+    {
       "path": "lib/engine-host-port.ts",
       "size": 8395,
       "sha256": "05e5166e967acd8c089be62e6f186cfa3cd6105acf6fc3d50a0934868bc406e3"
     },
     {
       "path": "lib/engine-host.ts",
-      "size": 47564,
-      "sha256": "a8a819ea7e7a9988f0f87945f5fb245be6c09b9a109824ec5e62355eb3b3791c"
+      "size": 49325,
+      "sha256": "7a233e2b08e67e79bfc32f19e7a8caef58d66c1e7e9cc48c753f415a57261523"
     },
     {
       "path": "lib/engine-operational-state.ts",
@@ -6772,8 +6837,8 @@
     },
     {
       "path": "lib/public-api-runtime.ts",
-      "size": 41397,
-      "sha256": "a88b65fc0c31c8d15844fd24a9ffe0a96b260a246aa07e864ad4a21ea1746cca"
+      "size": 41519,
+      "sha256": "4c73b29510df507836e8be0c5a7c8540cd11ce3bb41c897f5d22c99a0e15dabe"
     },
     {
       "path": "lib/public-web-error.ts",
@@ -6822,8 +6887,8 @@
     },
     {
       "path": "lib/request-auth-policy.ts",
-      "size": 3414,
-      "sha256": "dce2079e4f50be4e47ca245feb4efc3b99ff215945228f4afd6c2548c2114b1f"
+      "size": 3832,
+      "sha256": "b53fdb9c4f34cd9cb1adfcf1aa2d5aad1d2c6a94275530bade9a32b97cb17a30"
     },
     {
       "path": "lib/request-boundary.ts",
@@ -9591,6 +9656,11 @@
       "sha256": "d96ede79ef7dff7e2963f9f37483d14e6265b5eede5f621809f7e716cd37ddf1"
     },
     {
+      "path": "tests/completed/engine-http-20261208201645797.json",
+      "size": 1039,
+      "sha256": "57a4391b91a5ea2e4c2a762600fbd68a07b8c717c16a6268078c6cf1f6714bec"
+    },
+    {
       "path": "tests/completed/esign-php-20261104094419534.json",
       "size": 1027,
       "sha256": "6f92fc349056e1de6dcb5d10ab061a78b64be2931d5629eca52b8ba9f7425454"
@@ -10956,6 +11026,21 @@
       "sha256": "1898c510a3da3742de8baaa11d785b36d1dca2a7f8c66617241f779131bed060"
     },
     {
+      "path": "tests/pairs/engine-http/behavior.test.mjs",
+      "size": 8871,
+      "sha256": "718dba960464bd9fc48acb2f9713d811437b580f21527a1e174c9bb34c6e8502"
+    },
+    {
+      "path": "tests/pairs/engine-http/boundaries.test.mjs",
+      "size": 18827,
+      "sha256": "74e85d94d57c9a1045c30dbfc821ac1b8c772acd28ac78bf3d6b95f8a8f711f2"
+    },
+    {
+      "path": "tests/pairs/engine-http/http.mjs",
+      "size": 9238,
+      "sha256": "115b32c7e7a2fa010107022b9c0756c7c925dc016e27b26265b0ab39a42a2d98"
+    },
+    {
       "path": "tests/pairs/esign-php/behavior.test.mjs",
       "size": 4173,
       "sha256": "c9b53373239b3d071d177906ec85e8a29cd1630d4a369eba618f2c5f6f07a732"
@@ -11672,8 +11757,8 @@
     },
     {
       "path": "tests/pairs/registry.json",
-      "size": 38365,
-      "sha256": "3f3eeda642c12798ebb1fb01ee94e74255ffc727a0e977f9f13280de101600a9"
+      "size": 39954,
+      "sha256": "a22872615f05af4fe55c29b5b567f2ab22490c6e80145cf591994b00c861aaa0"
     },
     {
       "path": "tests/pairs/release-handover/behavior.test.mjs",

@@ -21,6 +21,37 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Full local validation after R1 and release manifests — 8 December 2026
+
+Local Windows run of gates 2 to 8 of `.github/workflows/growth-os-validation.yml`, on a clean detached checkout of `feature/engine-atlas` @ `ac49b6d`, the R1 commit. Node 24.22.0 (CI pins 24.22.1), PHP 8.3.36, Python 3.12.10 with `PYTHONUTF8=1`. The method is the one of the [earlier run](#full-local-validation-and-release-manifests--8-december-2026):
+- dependencies linked from this checkout's install, so Gate 1 was not run;
+- every gate ran even when an earlier one failed.
+
+| Gate | Result |
+|---|---|
+| 2: frozen manifests | Failed, as expected before the re-freeze: 7 of the 2,947 entries in each manifest, exactly the files R1 changed. The two manifests are identical |
+| 3: runtime checksums and release identity | Pass. `runtime-file-checksums-v9660.sha256` 30 of 30 |
+| 4: F-02 authentication regression | Pass |
+| 5: schema conformance, module connections, Atlas, client kits | Pass |
+| 5b: PHP runtime and golden vectors | Pass |
+| 6: typecheck, lint, verified build | Pass. Lint: 0 errors, 567 warnings |
+| 7: current stage | 304 tests: 302 passed, 2 failed (below). The 24 `engine-http` tests passed |
+| 7: regression, the kept tests of finished stages | 524 tests: 522 passed, none failed, 2 historical skips |
+| 7: artifact, packages, archive checks | Pass. Unified and Scout share source fingerprint `a7f3614e…` |
+| 8: read-only audit with the finding policy | PASS, no failures |
+
+No gate changed a tracked file.
+
+**The two current-stage failures** are again the `growth-rules` pair: `@ast-grep/cli`, a declared dev dependency, is still not installed in this machine's `node_modules`, so the scan did not run.
+
+**Release manifests re-frozen.** After this run and the documentation updates, `SHA256SUMS.txt`, `SHA256SUMS-COMMERCIAL.txt` and `COMMERCIAL-CLEAN-MANIFEST.json` were re-frozen with the release operation in [Release inventory](#release-inventory), as operation `engine-http-r1-full-local-validation`.
+- 2,964 entries, up from 2,947: the 17 files R1 added. None was removed.
+- The three untracked `.claude/` files, which are not part of the source tree, were excluded for that one command through a temporary `core.excludesFile`.
+- Afterwards Gate 2 (`sha256sum -c --strict` on both files, and `cmp`) and Gate 3 passed in this checkout.
+- `core.autocrlf` is off and there is no `.gitattributes`, so the checked-out bytes are the committed bytes on any platform.
+
+**Not verified:** Gate 1's clean install, Node 24.22.1, Linux, the `growth-rules` scan, a hosted CI run and any deployment. The workflow runs on pull requests and on pushes to `main`, so pushing this branch alone does not run it.
+
 ## Engine HTTP interface (R1) — 8 December 2026
 
 Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `6dadc15` with the R1 changes uncommitted.
@@ -51,8 +82,8 @@ Each file was restored, and its SHA-256 matched the original.
 
 **Not verified**
 - A hosted run on Workers and remote D1, and the engine calling these routes: no engine-side adapter exists yet.
-- The full current stage, the regression suite and gates 2, 3, 5 and 8 after these changes.
-- The release manifests: after these changes, 7 of the 2,947 entries in each manifest no longer match (three docs including this one, three `lib/` files and the pair registry), and the 17 new files are not listed. Re-freezing stays a deliberate release step.
+- The full current stage, the regression suite and gates 2, 3, 5 and 8 after these changes. They ran afterwards on the commit, `ac49b6d` ([full local validation after R1](#full-local-validation-after-r1-and-release-manifests--8-december-2026)).
+- The release manifests: after these changes, 7 of the 2,947 entries in each manifest no longer matched (three docs including this one, three `lib/` files and the pair registry), and the 17 new files were not listed. They were re-frozen after that full local run.
 - OpenAPI: the engine routes are not in `/api/v1/openapi.json`; `GET /api/v1/engine` describes them.
 - Concurrency on real D1, as for the engine host.
 

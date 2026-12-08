@@ -1,7 +1,7 @@
 # Unified platform plan: Growth OS × Connect × Survibe
 
 Review and integration plan, 1 December 2026, updated 8 December 2026. **Status: mostly proposed.**
-- **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`, and its HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed)), built, tested and committed on the same branch later that day but not pushed. Neither is merged or deployed.
+- **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`, and its HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed)), built, tested and committed as `ac49b6d` on the same branch later that day, then pushed with the re-frozen release manifests. Neither is merged or deployed.
 - **Everything else** in this document is proposed.
 - **Owner decisions** in section 7 are open except where marked.
 
@@ -50,7 +50,7 @@ Implemented and tested locally on 8 December, then committed as `62cebeb` and pu
 | Activity helper | `lib/activity-log.ts` | One append helper for `activity_events` that returns the sequence and hash. Engine receipts are sealed with every other event |
 | Records | `drizzle/0082_engine_host.sql`, `db/schema.ts`, `db/runtime-schema.ts` | `engine_command_approvals`, `engine_budgets`, `engine_budget_reservations`, `engine_runs` and `engine_artifacts`, with three guard triggers |
 | Tests | `tests/pairs/engine-host-port/` | The engine's 13 conformance cases, ported, and 23 Growth OS cases |
-| HTTP interface (R1), added after `62cebeb` | `lib/engine-host-api.ts`, `app/api/v1/engine/`, `tests/pairs/engine-http/` | Twelve routes under `/api/v1/engine` over the public API wrappers; see [R1](#workshop-os-and-the-tool-router-proposed) |
+| HTTP interface (R1), committed as `ac49b6d` | `lib/engine-host-api.ts`, `app/api/v1/engine/`, `tests/pairs/engine-http/` | Twelve routes under `/api/v1/engine` over the public API wrappers; see [R1](#workshop-os-and-the-tool-router-proposed) |
 
 Rules the host enforces:
 - **Identity:** only a live public API credential (`Bearer gos_…`), checked with the same peppered hash and constant-time comparison as `/api/v1`.
@@ -85,7 +85,7 @@ Not built yet:
 | Finding | Status | Evidence |
 |---|---|---|
 | Branches have diverged | Confirmed | `feature/engine-atlas` (Atlas M1–M3, security phase 2, this host) had no upstream; it was pushed on 8 December (`62cebeb`), with no pull request yet. It builds on PR #8 (`3bc6207`), which is not merged into `main`. PR #9 (`c3a1cc0`, Code Atlas and a connection registry) conflicts with it in 6 files and duplicates the Atlas idea |
-| Release checksum gate fails | Confirmed; re-frozen on this branch on 8 December | `SHA256SUMS.txt` mismatched 60 paths on `main` and 101 on this branch. CI checks it read-only in Gate 2 and stops there. The branch's manifests were re-frozen after a full local run of gates 3–8 ([validation](VALIDATION.md#full-local-validation-and-release-manifests--8-december-2026)); `main` stays stale until this branch merges |
+| Release checksum gate fails | Confirmed; re-frozen on this branch on 8 December | `SHA256SUMS.txt` mismatched 60 paths on `main` and 101 on this branch. CI checks it read-only in Gate 2 and stops there. The branch's manifests were re-frozen after a full local run of gates 3–8 ([validation](VALIDATION.md#full-local-validation-and-release-manifests--8-december-2026)), and again after R1 ([validation](VALIDATION.md#full-local-validation-after-r1-and-release-manifests--8-december-2026)); `main` stays stale until this branch merges |
 | Google Places returns at most one page of 10 results | Confirmed | One request per search, no paging |
 | The Scrapling sidecar treats a robots.txt fetch error as allow | Confirmed | Ticket W0-02 |
 | CSV import patch (`8e136fb`, up to 100 businesses) | Not in any branch here; the patch file is not on this machine | Git refs; the Downloads folder |
@@ -214,7 +214,7 @@ Connect's Workshop OS plan (`docs/WORKSHOP-OS-MASTER-PLAN.md` on `feat/workshop-
 - No secrets endpoint. Exposing `getSecret` over HTTP needs its own decision; until then, commands that need a provider key run inside the host.
 - A test pair: the 13 conformance cases over HTTP, plus refusals (an unsigned change, a replayed nonce, two `Authorization` headers, a reference to another workspace).
 
-**Status: built and tested locally on 8 December and committed on `feature/engine-atlas` after `6dadc15`. Not pushed, merged or deployed.**
+**Status: built and tested locally on 8 December, committed on `feature/engine-atlas` as `ac49b6d` and pushed with the re-frozen release manifests. Not merged or deployed.**
 - **Code.** `lib/engine-host-api.ts` and twelve route files under `app/api/v1/engine/`. `GET /api/v1/engine` returns a manifest: the interface version, the host, the principal behind the credential, scopes, limits, the routes and what is not served. `lib/request-auth-policy.ts` lets exactly those twelve method and path pairs through to credential authentication; any other engine path needs a workspace session.
 - **Access.** Reads need `actions:read` and writes `actions:execute`. The host resolves the principal again from the same `Authorization` header and refuses one that differs from the wrapper's credential. A request names only the workspace, business and delivery project.
 - **Errors.** Host refusals keep their meaning: 401 unauthenticated, 403 scope denied, 409 conflict. Invalid input is a 400 (`EngineHostInputError`, new in `lib/engine-host.ts`), stored as the result of its operation key. Any other failure after a write starts stays `operation_review_required`, so its outcome is never invented.
@@ -228,7 +228,7 @@ Connect's Workshop OS plan (`docs/WORKSHOP-OS-MASTER-PLAN.md` on `feat/workshop-
    - merge PR #8 into `main` (M0);
    - push `feature/engine-atlas` (done 8 December) and open its pull request;
    - reconcile PR #9's Code Atlas with the Atlas graph;
-   - re-freeze the release manifests (`SHA256SUMS.txt` and `SHA256SUMS-COMMERCIAL.txt`) with the explicit release operation in [Release inventory](VALIDATION.md#release-inventory), once the current regression and artifact checks pass (done for this branch on 8 December). CI deliberately only verifies them, in Gate 2, and stops there while they are stale, so no later gate runs. *Corrected 8 December: this plan first proposed generating them inside the release build, which would remove that deliberate manual step.*
+   - re-freeze the release manifests (`SHA256SUMS.txt` and `SHA256SUMS-COMMERCIAL.txt`) with the explicit release operation in [Release inventory](VALIDATION.md#release-inventory), once the current regression and artifact checks pass (done for this branch on 8 December, and again after R1). CI deliberately only verifies them, in Gate 2, and stops there while they are stale, so no later gate runs. *Corrected 8 December: this plan first proposed generating them inside the release build, which would remove that deliberate manual step.*
 2. W0-02 (a robots.txt fetch error means disallow) and the CSV import pair.
 3. I1 on the host: the HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed), built locally on 8 December), then the read-only MCP through the same authorization path.
 4. I2 BuildSpec, so the Build stage closes from a receipt.
