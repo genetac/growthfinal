@@ -21,9 +21,38 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Full local validation and release manifests — 8 December 2026
+
+Local Windows run of gates 3 to 8 of `.github/workflows/growth-os-validation.yml`, on a clean detached checkout of `feature/engine-atlas` @ `62cebeb`. Node 24.22.0 (CI pins 24.22.1), PHP 8.3.36 (WinGet), Python 3.12.10 with `PYTHONUTF8=1`.
+- Dependencies were linked from this checkout's existing install. Gate 1 (`scripts/install-ci.sh`) needs Linux `flock` and was not run.
+- A clean checkout was used because this checkout holds Claude worktrees under `.claude/worktrees/`. The `**/*.ts` include in `tsconfig.json` and `eslint .` would scan them; CI has none.
+- Each gate ran even when an earlier one failed. CI stops at the first failure.
+
+**PHP prerequisites.** This machine's PHP CLI loaded no `php.ini`, so none of the eight extensions that `scripts/check-php-runtime.cjs` requires were available. A CLI `php.ini` beside `php.exe` now loads pdo_sqlite, sqlite3, curl, mbstring, openssl, sodium, intl and zip; every other setting keeps PHP's default. `npm run verify:php` reports ready, and `expansion-batch-4` passes 11 of 11 (its four failures in the engine host run below are gone).
+
+| Gate | Result |
+|---|---|
+| 3: runtime checksums and release identity | Pass. `runtime-file-checksums-v9660.sha256` 30 of 30 |
+| 4: F-02 authentication regression | Pass |
+| 5: schema conformance, module connections, Atlas, client kits | Pass |
+| 5b: PHP runtime and golden vectors | Pass |
+| 6: typecheck, lint, verified build | Pass. Lint: 0 errors, 567 warnings |
+| 7: current stage | 280 tests: 278 passed, 2 failed (below) |
+| 7: regression, the kept tests of finished stages | 524 tests: 522 passed, none failed, 2 historical skips |
+| 7: artifact, packages, archive checks | Pass. Unified and Scout share source fingerprint `a7f3614e…` |
+| 8: read-only audit with the finding policy | PASS, no failures |
+
+No gate changed a tracked file.
+
+**The two current-stage failures** are the `growth-rules` pair. Both tests run `ast-grep`, but `@ast-grep/cli` 0.51.1, a declared dev dependency, is not installed in this machine's `node_modules`, so Windows reports that the command is not recognized. The scan did not run here. A clean install includes it: the lockfile has the platform binaries. The 1 December entry attributed the same two failures to npm notice lines; those lines are only the output printed with the failed exit-code assertion.
+
+**Release manifests re-frozen.** Before this run, `SHA256SUMS.txt` and `SHA256SUMS-COMMERCIAL.txt` disagreed with 101 of their 1,706 files on this branch (60 on `main`). CI checks them read-only in Gate 2 and stops there, so no later gate ran in CI. After this run and the documentation updates, they were re-frozen with the release operation in [Release inventory](#release-inventory), as operation `engine-host-full-local-validation`. Untracked `.claude/` files, which are not part of the source tree, were excluded for that one command. Afterwards Gate 2 (`sha256sum -c --strict` on both files, and `cmp`) and Gate 3 passed in this checkout. `main` stays stale until this branch merges.
+
+**Not verified:** Gate 1's clean install, Node 24.22.1, Linux, the `growth-rules` scan, a hosted CI run and any deployment.
+
 ## Engine host — 8 December 2026
 
-Local Windows run, Node 24.22.0, on `feature/engine-atlas` (uncommitted, after security phase 2).
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` (uncommitted at the time, after security phase 2; committed afterwards as `62cebeb`).
 
 **New pair `engine-host-port`, 36 of 36 passed** three times: with `npm run test:pair`, again after a lint fix, and in `npm run test:complete` (receipt `tests/completed/engine-host-port-20261208031151949.json`).
 - 13 tests are the engine's conformance cases, ported from Survibe Connect 0.3.0 (`Connect/tests/survibe/host/conformance.ts`, SHA-256 `2f434cb1…bdcec`). 23 are Growth OS cases.
@@ -56,7 +85,7 @@ The file was restored and its SHA-256 matched the original.
 - An HTTP caller, because none exists yet.
 - The engine package calling this host. The conformance cases were ported; the engine was not run.
 - Concurrency on real D1. The shim runs one statement at a time, so the atomic reservation and the run claim were exercised only in sequence, plus one simulated lease conflict.
-- The full current stage and `npm run test:regression`. They still refuse to start without the PHP extensions.
+- The full current stage and `npm run test:regression`. They refused to start without the PHP extensions; both ran later the same day ([full local validation](#full-local-validation-and-release-manifests--8-december-2026)).
 
 ## Security hardening, phase 2 — 1 December 2026
 
@@ -83,7 +112,7 @@ They run against a D1 shim built from the full migration chain (new helper `test
 
 - PHP 8.3 without the PDO SQLite driver or curl (58);
 - a Python cp1252 decode error while copying `engagement/` files (10);
-- npm notice lines in output that two growth-rules tests expect to be clean (2);
+- two growth-rules tests, attributed here to npm notice lines in their output (2). On 8 December the cause was found to be that `@ast-grep/cli` is not installed in this machine's `node_modules`;
 - JSON or runtime mismatches caused by the PHP errors (3).
 
 `node tests/run-all-tests.cjs` and `npm run test:regression` still refuse to start without the PHP extensions.

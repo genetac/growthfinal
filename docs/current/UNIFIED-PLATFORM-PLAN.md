@@ -1,7 +1,7 @@
 # Unified platform plan: Growth OS × Connect × Survibe
 
 Review and integration plan, 1 December 2026, updated 8 December 2026. **Status: mostly proposed.**
-- **Implemented locally:** the Growth OS engine host (8 December update). It is not committed, pushed or deployed.
+- **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`. It is not merged or deployed.
 - **Everything else** in this document is proposed.
 - **Owner decisions** in section 7 are open except where marked.
 
@@ -11,7 +11,7 @@ Evidence base (read-only inspection, nothing executed from the external sources)
 
 | System | Revision inspected | How |
 |---|---|---|
-| Growth OS (this repository) | `feature/engine-atlas` @ `28f493d`, plus the uncommitted engine host work of 8 December | Source, docs, schema, tests |
+| Growth OS (this repository) | `feature/engine-atlas` @ `28f493d`, plus the engine host work of 8 December (since committed as `62cebeb`) | Source, docs, schema, tests |
 | Connect (`gottogreatgod-cmyk/Connect`, public) | PR #1 head `488eaa1` (`main` = `240e9cc`) | Raw files and the tree API; 527 tree entries |
 | Survibe Intelligence Starter v0.1.0 | Uploaded ZIP; all 88 manifest hashes matched | Files read only; no Python run |
 | Survibe Connect 0.3.0 (8 December) | Uploaded ZIP | Files read only; nothing run from it |
@@ -81,8 +81,8 @@ Not built yet:
 
 | Finding | Status | Evidence |
 |---|---|---|
-| Branches have diverged | Confirmed | `feature/engine-atlas` (Atlas M1–M3, security phase 2, this host) has no upstream. It builds on PR #8 (`3bc6207`), which is not merged into `main`. PR #9 (`c3a1cc0`, Code Atlas and a connection registry) conflicts with it in 6 files and duplicates the Atlas idea |
-| Release checksum gate fails | Confirmed | `SHA256SUMS.txt` mismatches 60 paths on `main` and 101 on this branch |
+| Branches have diverged | Confirmed | `feature/engine-atlas` (Atlas M1–M3, security phase 2, this host) had no upstream; it was pushed on 8 December (`62cebeb`), with no pull request yet. It builds on PR #8 (`3bc6207`), which is not merged into `main`. PR #9 (`c3a1cc0`, Code Atlas and a connection registry) conflicts with it in 6 files and duplicates the Atlas idea |
+| Release checksum gate fails | Confirmed; re-frozen on this branch on 8 December | `SHA256SUMS.txt` mismatched 60 paths on `main` and 101 on this branch. CI checks it read-only in Gate 2 and stops there. The branch's manifests were re-frozen after a full local run of gates 3–8 ([validation](VALIDATION.md#full-local-validation-and-release-manifests--8-december-2026)); `main` stays stale until this branch merges |
 | Google Places returns at most one page of 10 results | Confirmed | One request per search, no paging |
 | The Scrapling sidecar treats a robots.txt fetch error as allow | Confirmed | Ticket W0-02 |
 | CSV import patch (`8e136fb`, up to 100 businesses) | Not in any branch here; the patch file is not on this machine | Git refs; the Downloads folder |
@@ -142,9 +142,9 @@ None of this authorizes a live call, message or deployment.
 
 1. **C0, converge** (owner):
    - merge PR #8 into `main` (M0);
-   - push `feature/engine-atlas` and open its pull request;
+   - push `feature/engine-atlas` (done 8 December) and open its pull request;
    - reconcile PR #9's Code Atlas with the Atlas graph;
-   - generate the release checksums inside the release build instead of keeping them by hand.
+   - re-freeze the release manifests (`SHA256SUMS.txt` and `SHA256SUMS-COMMERCIAL.txt`) with the explicit release operation in [Release inventory](VALIDATION.md#release-inventory), once the current regression and artifact checks pass (done for this branch on 8 December). CI deliberately only verifies them, in Gate 2, and stops there while they are stale, so no later gate runs. *Corrected 8 December: this plan first proposed generating them inside the release build, which would remove that deliberate manual step.*
 2. W0-02 (a robots.txt fetch error means disallow) and the CSV import pair.
 3. I1 on the host: the HTTP facade and the read-only MCP, through one authorization path.
 4. I2 BuildSpec, so the Build stage closes from a receipt.

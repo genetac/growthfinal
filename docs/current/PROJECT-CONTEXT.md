@@ -42,9 +42,9 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
   - one activity-event append helper.
 - **Open.** U-2 and U-4 to U-8 are not decided. Phases I0–I6 are not started here, and M0 plus W0-01/W0-02 stay first. The Growth OS side of the decision is built locally since 8 December (next section).
 
-## Engine host (8 December 2026, branch `feature/engine-atlas`, uncommitted)
+## Engine host (8 December 2026, `feature/engine-atlas` @ `62cebeb`)
 
-Growth OS now implements the production side of the engine's Host Integration Port v1, as shipped in Survibe Connect 0.3.0. It is implemented and tested locally only: nothing is committed, pushed or deployed, and no HTTP route calls it yet. The [unified platform plan](UNIFIED-PLATFORM-PLAN.md#review-update-8-december-2026) has the details, the limits and the audit of the same day.
+Growth OS now implements the production side of the engine's Host Integration Port v1, as shipped in Survibe Connect 0.3.0. It is committed as `62cebeb` and pushed on `feature/engine-atlas`, with no pull request yet. It is not merged or deployed, and no HTTP route calls it yet. The [unified platform plan](UNIFIED-PLATFORM-PLAN.md#review-update-8-december-2026) has the details, the limits and the audit of the same day.
 
 - **Code:**
   - `lib/engine-host-port.ts`: the port contract, copied with its source hashes.
@@ -67,7 +67,7 @@ Growth OS now implements the production side of the engine's Host Integration Po
 - **Owner decisions:**
   - U-3 is open again, because 0.3.0 ships the engine inside the Connect tree.
   - New: U-9 (standing approvals for live channels such as a receptionist) and U-10 (discovery data sources).
-  - C0 comes before further feature work: merge PR #8, push this branch, reconcile PR #9 and fix the stale release checksums.
+  - C0 comes before further feature work: merge PR #8, open this branch's pull request and reconcile PR #9. This branch was pushed on 8 December, and its release manifests were re-frozen the same day after a full local run of validation gates 3 to 8 ([validation](VALIDATION.md#full-local-validation-and-release-manifests--8-december-2026)). Re-freezing stays a deliberate release step; CI only verifies the manifests.
 
 ## Security hardening, phase 2 (1 December 2026, branch `feature/engine-atlas`)
 
