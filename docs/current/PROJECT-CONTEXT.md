@@ -44,12 +44,13 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
 
 ## Engine host (8 December 2026, `feature/engine-atlas` @ `62cebeb`)
 
-Growth OS now implements the production side of the engine's Host Integration Port v1, as shipped in Survibe Connect 0.3.0. It is committed as `62cebeb` and pushed on `feature/engine-atlas`, with no pull request yet. It is not merged or deployed, and no HTTP route calls it yet. The [unified platform plan](UNIFIED-PLATFORM-PLAN.md#review-update-8-december-2026) has the details, the limits and the audit of the same day.
+Growth OS now implements the production side of the engine's Host Integration Port v1, as shipped in Survibe Connect 0.3.0. It is committed as `62cebeb` and pushed on `feature/engine-atlas`, with no pull request yet. It is not merged or deployed. Its HTTP interface (R1, `/api/v1/engine`) was built, tested and committed on the same branch later that day, after `6dadc15`; it is not pushed yet. The [unified platform plan](UNIFIED-PLATFORM-PLAN.md#review-update-8-december-2026) has the details, the limits and the audit of the same day, and [R1](UNIFIED-PLATFORM-PLAN.md#workshop-os-and-the-tool-router-proposed) the interface.
 
 - **Code:**
   - `lib/engine-host-port.ts`: the port contract, copied with its source hashes.
   - `lib/engine-host.ts`: `GrowthfinalEngineHost` and `setEngineBudget`.
   - `lib/activity-log.ts`: the shared append helper for activity events.
+  - `lib/engine-host-api.ts` and `app/api/v1/engine/` (R1): twelve routes over the public API wrappers, reads with `actions:read` and signed, idempotent writes with `actions:execute`. No route decides approvals, opens secrets or runs plans, and `lib/request-auth-policy.ts` lets only these twelve method and path pairs through on a credential.
 - **Records:** migration `0082_engine_host` adds five tables (approvals, budgets, budget reservations, runs, artifacts) and three guard triggers. The tables are also in `db/schema.ts` and the runtime schema.
 - **Rules:**
   - Identity comes only from a live API credential, and the scope is re-derived from the database on every call.
@@ -57,9 +58,10 @@ Growth OS now implements the production side of the engine's Host Integration Po
   - Per-run and monthly budgets, with idempotent reservations.
   - Runs are idempotent, checked against their approvals again before each write node, and executed once in dependency order.
   - Artifacts are JSON with a SHA-256. Secrets are only `ai:<provider>` from the workspace vault.
-- **Tests:** pair `engine-host-port` holds the engine's 13 conformance cases and 23 Growth OS cases. The kept tests `d1-migration-chain` and `d1-upgrade-transition` were revised for `0082`. Results are in [validation](VALIDATION.md#engine-host--8-december-2026).
+- **Tests:** pair `engine-host-port` holds the engine's 13 conformance cases and 23 Growth OS cases. The kept tests `d1-migration-chain` and `d1-upgrade-transition` were revised for `0082`. Results are in [validation](VALIDATION.md#engine-host--8-december-2026). Pair `engine-http` runs 11 of the conformance cases over HTTP (not the two about secrets, which no route serves) and 13 interface cases ([validation](VALIDATION.md#engine-http-interface-r1--8-december-2026)).
 - **Not built:**
-  - the HTTP facade and the read-only MCP (I1);
+  - the read-only MCP (I1), and running queued plans over HTTP;
+  - the engine-side adapter in Survibe that would call `/api/v1/engine`;
   - human sessions as principals;
   - reservation settlement and an approval screen;
   - projection into `execution_workflows` (U-2);
@@ -67,7 +69,8 @@ Growth OS now implements the production side of the engine's Host Integration Po
 - **Owner decisions:**
   - U-3 is open again, because 0.3.0 ships the engine inside the Connect tree.
   - New: U-9 (standing approvals for live channels such as a receptionist) and U-10 (discovery data sources).
-  - C0 comes before further feature work: merge PR #8, open this branch's pull request and reconcile PR #9. This branch was pushed on 8 December, and its release manifests were re-frozen the same day after a full local run of validation gates 3 to 8 ([validation](VALIDATION.md#full-local-validation-and-release-manifests--8-december-2026)). Re-freezing stays a deliberate release step; CI only verifies the manifests.
+  - New, from the VoiceOps and Workshop OS reviews: U-11 (identity authority), U-12 (Connect's role), U-13 (one router) and U-14 (receptionist base), in the [unified plan](UNIFIED-PLATFORM-PLAN.md#7-decisions-proposed-awaiting-the-owner).
+  - C0 comes before further feature work: merge PR #8, open this branch's pull request and reconcile PR #9. This branch was pushed on 8 December, and its release manifests were re-frozen the same day after a full local run of validation gates 3 to 8 ([validation](VALIDATION.md#full-local-validation-and-release-manifests--8-december-2026)). Re-freezing stays a deliberate release step; CI only verifies the manifests. The R1 changes came after that re-freeze, so the manifests do not cover them yet.
 
 ## Security hardening, phase 2 (1 December 2026, branch `feature/engine-atlas`)
 

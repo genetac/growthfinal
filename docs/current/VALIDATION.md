@@ -21,6 +21,41 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Engine HTTP interface (R1) — 8 December 2026
+
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `6dadc15` with the R1 changes uncommitted.
+
+**New pair `engine-http`, 24 of 24 passed** in direct runs of each file, with `npm run test:pair` and in `npm run test:complete` (receipt `tests/completed/engine-http-20261208201645797.json`).
+- 11 tests are the engine's conformance cases, run through the real route modules with real signed requests by `RemoteHost`, a test client that implements the port over HTTP (`tests/pairs/engine-http/http.mjs`).
+  - The two cases about secrets are not run over HTTP, because no route serves secrets. They stay in `engine-host-port`, and the run and artifact isolation they also check is a boundary test here.
+  - Approval expiry is tested by moving a mocked `Date` (`mock.timers` from `node:test`), because a database trigger keeps a decided approval's expiry unchangeable.
+- 4 more behavior tests: a check that exactly the two secret cases are left out; the manifest; the end-to-end write path (approval asked and decided through the host, budget, run, event, artifact, cancel), with 5 activity events and 17 audited requests; and the Worker policy for the twelve routes.
+- 9 boundary tests: credential refusals; the host's second check of the credential; signatures, nonce replay, operation keys, content type and size; scopes and forged fields; other workspaces and business-limited credentials; isolation; invalid input; an unknown outcome after a write starts; and the routes that must not exist.
+- It ran against a D1 shim built from the full migration chain, with the public API wrappers and the real credential hashing. Nothing from the Survibe package was executed, and the engine itself did not call these routes.
+
+**Mutation check.** Five deliberate defects were put in one at a time, and each made the intended boundary test fail:
+- the host no longer cross-checks the wrapper's credential;
+- unexpected failures reported as a typed 400;
+- the Worker policy letting any engine POST path through;
+- approvals readable by any credential in the scope;
+- reads requiring the write scope.
+
+Each file was restored, and its SHA-256 matched the original.
+
+**Regression and gates**
+- `engine-host-port`: 36 of 36, after the host's input errors became `EngineHostInputError`.
+- Gate 4 (`tests/request-auth-policy.test.mjs`, `tests/fail-closed-auth-f02.test.mjs`): 13 of 13.
+- `npm run typecheck` was clean.
+- eslint on the changed files: no errors. Its 2 warnings, unused imports in `lib/public-api-runtime.ts`, predate this change.
+- `npm run build` (the verified build) passed and lists the twelve routes.
+
+**Not verified**
+- A hosted run on Workers and remote D1, and the engine calling these routes: no engine-side adapter exists yet.
+- The full current stage, the regression suite and gates 2, 3, 5 and 8 after these changes.
+- The release manifests: after these changes, 7 of the 2,947 entries in each manifest no longer match (three docs including this one, three `lib/` files and the pair registry), and the 17 new files are not listed. Re-freezing stays a deliberate release step.
+- OpenAPI: the engine routes are not in `/api/v1/openapi.json`; `GET /api/v1/engine` describes them.
+- Concurrency on real D1, as for the engine host.
+
 ## Full local validation and release manifests — 8 December 2026
 
 Local Windows run of gates 3 to 8 of `.github/workflows/growth-os-validation.yml`, on a clean detached checkout of `feature/engine-atlas` @ `62cebeb`. Node 24.22.0 (CI pins 24.22.1), PHP 8.3.36 (WinGet), Python 3.12.10 with `PYTHONUTF8=1`.

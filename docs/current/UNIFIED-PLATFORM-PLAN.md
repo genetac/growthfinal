@@ -1,7 +1,7 @@
 # Unified platform plan: Growth OS × Connect × Survibe
 
 Review and integration plan, 1 December 2026, updated 8 December 2026. **Status: mostly proposed.**
-- **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`. It is not merged or deployed.
+- **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`, and its HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed)), built, tested and committed on the same branch later that day but not pushed. Neither is merged or deployed.
 - **Everything else** in this document is proposed.
 - **Owner decisions** in section 7 are open except where marked.
 
@@ -15,6 +15,8 @@ Evidence base (read-only inspection, nothing executed from the external sources)
 | Connect (`gottogreatgod-cmyk/Connect`, public) | PR #1 head `488eaa1` (`main` = `240e9cc`) | Raw files and the tree API; 527 tree entries |
 | Survibe Intelligence Starter v0.1.0 | Uploaded ZIP; all 88 manifest hashes matched | Files read only; no Python run |
 | Survibe Connect 0.3.0 (8 December) | Uploaded ZIP | Files read only; nothing run from it |
+| VoiceOps pre-hardening snapshot (named for 12 October) | Uploaded ZIP; its SHA-256 matches the source that 0.3.0 names | Files read only; nothing run; its database read for row counts only |
+| Connect Workshop OS plan | Branch `feat/workshop-terminal-foundation` (PR #3), read on 8 December | Raw files |
 
 This plan responds to the external "Survibe × Connect × Growthfinal" review of 1 December. That review could not open this repository. Its main recommendation, that Survibe should own identity, tenancy, the workflow kernel and the event ledger, does not hold once this repository is read. Section 3 lists the corrections.
 
@@ -39,7 +41,7 @@ Inputs:
 
 ### Built in this repository: the Growth OS engine host
 
-Implemented and tested locally on 8 December. **Not committed, pushed or deployed.** It closes the three gaps named in the 1 December update below.
+Implemented and tested locally on 8 December, then committed as `62cebeb` and pushed on `feature/engine-atlas`. **Not merged or deployed.** It closes the three gaps named in the 1 December update below.
 
 | Part | File | What it does |
 |---|---|---|
@@ -48,6 +50,7 @@ Implemented and tested locally on 8 December. **Not committed, pushed or deploye
 | Activity helper | `lib/activity-log.ts` | One append helper for `activity_events` that returns the sequence and hash. Engine receipts are sealed with every other event |
 | Records | `drizzle/0082_engine_host.sql`, `db/schema.ts`, `db/runtime-schema.ts` | `engine_command_approvals`, `engine_budgets`, `engine_budget_reservations`, `engine_runs` and `engine_artifacts`, with three guard triggers |
 | Tests | `tests/pairs/engine-host-port/` | The engine's 13 conformance cases, ported, and 23 Growth OS cases |
+| HTTP interface (R1), added after `62cebeb` | `lib/engine-host-api.ts`, `app/api/v1/engine/`, `tests/pairs/engine-http/` | Twelve routes under `/api/v1/engine` over the public API wrappers; see [R1](#workshop-os-and-the-tool-router-proposed) |
 
 Rules the host enforces:
 - **Identity:** only a live public API credential (`Bearer gos_…`), checked with the same peppered hash and constant-time comparison as `/api/v1`.
@@ -70,7 +73,7 @@ Rules the host enforces:
 - **Secrets:** only `ai:<provider>`, from the workspace's own provider connection in the credential vault, never from the process environment. Each use is logged without the value.
 
 Not built yet:
-- An HTTP facade, which must keep the public API's HMAC signature, nonce and quota rules for mutations, and the read-only MCP (I1).
+- The read-only MCP (I1). The HTTP interface is built ([R1](#workshop-os-and-the-tool-router-proposed)), but it serves no approval decisions, no secrets and no running of queued plans.
 - Human workspace sessions as principals. Today only API credentials act.
 - Settling reservations against measured provider cost. The monthly total counts reservations.
 - Moving `engine_runs` into `execution_workflows` (U-2), and a queue consumer that calls `executeRun`.
@@ -94,7 +97,7 @@ Each system stays independent and talks to the others through one contract:
 
 | Layer | Role | Contract | Status |
 |---|---|---|---|
-| Growth OS | Host and control plane: identity, tenancy, evidence, Business Case, approvals, budgets, runs, ledger, artifacts | Host Integration Port v1; `/api/v1` | Host implemented locally; HTTP facade pending |
+| Growth OS | Host and control plane: identity, tenancy, evidence, Business Case, approvals, budgets, runs, ledger, artifacts | Host Integration Port v1; `/api/v1`, with `/api/v1/engine` for the engine | Host and its HTTP interface (R1) implemented locally; not deployed |
 | Engine: Survibe core with the Web & Growth, Communications and Engineering packs | Routing, command contracts, planning, verification definitions | Calls the host through the port | Outside this repository |
 | Discovery and crawling | Evidence intake | Read-only engine commands over `collector/` and `scrapling-service/` | Collectors exist; the frontier is missing (below) |
 | Client kits (Node, PHP) | Each business's own site and modules | Module packs; UE bridge | Existing |
@@ -138,6 +141,87 @@ Before any live call:
 
 None of this authorizes a live call, message or deployment.
 
+### VoiceOps and the 0.3.0 voice desk (compared 8 December)
+
+Two receptionist codebases exist. The uploaded VoiceOps snapshot (package version 0.2.1, SHA-256 `9dda1788341b748bc054a4ff9328b0a40974ece11b54295bd3502245e517425b`) is the archive that 0.3.0's desk guide names as its source. 0.3.0 copied three parts of it:
+- the Lithuanian normaliser (`lt-nlp.ts`, 632 lines; only the `OpeningHour` type is now declared in the file);
+- the five business profiles (`verticals.ts`, 200 lines, unchanged): restaurant, beauty and salon, trades, automotive, and professional services;
+- the 67-case Lithuanian restaurant set (`lt-restaurant-v1`, byte-identical).
+
+0.3.0 is therefore not a superset of VoiceOps. It is the safer base, while VoiceOps still holds most of the operations layer.
+
+| Area | VoiceOps snapshot | 0.3.0 voice desk |
+|---|---|---|
+| Identity | Demo only. The `x-actor-id` and `x-tenant-id` headers choose the actor and tenant, and a request without them acts as the tenant's owner | A generated staff key and a separate reviewer key for paid previews; cross-origin requests refused |
+| Records | 29 Prisma models: interactions, transcripts, field decisions, tasks, outbox, notifications, business truth, lexicon, policy rules, feature flags, privacy requests, evaluations, drills and a hash-chained audit | 7 Connect tables (agents, skills, links, handoffs, outcomes, `VoiceLesson`, `VoiceTurn`) and a private desk SQLite file (cases, calendar, lessons, ratings, changes) |
+| Understanding | Model extraction (GLM through `z-ai-web-dev-sdk`), then 7 deterministic rules against approved business truth | Deterministic rules over the copied normaliser and profiles; the intake calls no model |
+| Learning | Lexicon and unknown-word candidates | Phrase lessons approved by staff, with 15 checks and undo; voice ratings; agent run ratings |
+| Channels | Simulated voicemail, SMS and email. A Telnyx webhook adapter verifies Ed25519 signatures; without `TELNYX_PUBLIC_KEY` it uses a self-generated demo key | Typed requests, recorded clips with consent and a LiveKit worker. Callback links only; no telephony |
+| Speech recognition | The only real recogniser measured (`zai-asr-lt`) reached 25% critical-field accuracy, with a 66.7% failure rate, on synthetic non-native audio. The recommended "primary" is a simulator | Optional offline faster-whisper. Three synthetic Lithuanian clips gave unreliable results |
+| Bookings | Requests become staff tasks with an escalation ladder (L1 to L3) | A simulator that checks hours, notice, capacity and overlap; readbacks expire after 15 minutes |
+| Paid providers | Called directly through the platform SDK | Only through engine commands, behind a reviewer key and a budget that defaults to zero |
+| Tests | No automated suite: the `tests/` scripts build the platform. An evaluation harness with 5 regression fixtures, a 150-case degraded set, 8 pilot gates and failure drills | 170 tests with 1,123 assertions reported, and a replay of the 67 cases that measures routing, not recognition |
+| Operations | 12 short runbooks; privacy deletion and objection flows | Setup, upgrade and rollback guides, retention timers and clip erasure; no incident runbooks |
+
+Neither has shown Lithuanian speech recognition on real callers, live telephony or a production host. None of the figures above was rerun here.
+
+Recommendation (proposed, U-14):
+- Continue from 0.3.0's Communications pack and desk. Run them through engine commands, with this repository's engine host in place of `host-local` and of the desk's in-process budget.
+- Carry over from VoiceOps, as packs, connectors or host records:
+  - the business-truth check, fed from the Business Case and confirmed evidence instead of sample profiles;
+  - field decisions that cite the transcript;
+  - the outbox with delivery receipts, and the escalation ladder;
+  - privacy requests (the hash-chained audit already exists here as the activity log);
+  - the evaluation harness, its regressions, the degraded set and the pilot gates;
+  - the failure drills and runbooks;
+  - the Telnyx adapter, as the telephony connector.
+- Leave behind the header identity and its owner fallback, the direct `z-ai-web-dev-sdk` provider paths, the `db:push --accept-data-loss` script, and the snapshot's database and uploads. Keep the archive unchanged as the source record.
+- A new business type becomes configuration (profile data, packs, connectors and approval bounds), not new code.
+
+### Survibe 0.4.0 milestone (proposed after 0.3.0)
+
+The next engine milestone, proposed after 0.3.0 and not part of that package, is 0.4.0, "production communication intelligence": real telephone connectivity, Lithuanian speech accuracy, calendar integration, employee notifications and persistent execution governance. Against what exists:
+
+| 0.4.0 theme | Exists | Still needed |
+|---|---|---|
+| Persistent execution governance | This repository's engine host: approvals bound to the exact input, budgets, idempotent runs, and receipts in the hash-sealed activity log | Human sessions with an approval screen, U-9 standing approvals for live calls, and settlement against measured provider cost. R1, the HTTP interface, is built locally. Build these once, here, rather than a second ledger inside the engine |
+| Employee notifications | The Node kit's client outbox (email through Resend; progress is saved around every send, so a restart neither resends nor guesses); VoiceOps' notifications and escalation ladder | A staff notification command through the host, receipts linked to the case, and SMS or push later |
+| Calendar integration | The appointments module in the standalone runtime adapters (Node and PHP): time zones, resources, buffers, notice, and bookings serialised with an overlap trigger. The module audit lists it as planned, still needing a calendar adapter and reminder rules | Both runtimes require a customer email, which phone callers rarely give, so add a phone-only booking. External calendars (Google, Microsoft 365) come later as connectors, each with the business's own grant |
+| Telephone connectivity | VoiceOps' Telnyx webhook adapter with Ed25519 verification; 0.3.0's LiveKit worker | A provider account and number (the owner's purchase), AI disclosure and recording consent, and streaming recognition and synthesis for live talk. 0.3.0 transcribes per clip, and interruptions in a real room are unverified |
+| Lithuanian speech accuracy | VoiceOps' bake-off harness, the 67-case set, the 150-case degraded set and its 95% critical-field pilot gate | Consented native recordings with real menu and service names and background noise. Every candidate is measured on the same set before any autonomy |
+
+Not named in the milestone but needed for production: staff accounts and tenant isolation (U-11), business facts from the Business Case rather than sample profiles, privacy requests and retention, a monitoring view (missed calls, handoffs, bookings, corrections), the Connect route fixes (U-7), and a shadow-mode pilot with VoiceOps' gates.
+
+Suggested order (proposed):
+1. Governance link: R1 here (built locally on 8 December, not deployed). 0.3.0 then uses this host instead of `host-local`, which needs an engine-side adapter that speaks the HTTP interface.
+2. Alongside it, the accuracy measurement. It gates every later step.
+3. Capture and notify, in shadow mode: missed and after-hours calls become transcribed cases, and staff are notified and call back. No automated reply or booking.
+4. Bookings through the appointments module within U-9 bounds, read back to the caller.
+5. Live conversation last, once the accuracy and latency gates pass.
+
+### Workshop OS and the tool router (proposed)
+
+Connect's Workshop OS plan (`docs/WORKSHOP-OS-MASTER-PLAN.md` on `feat/workshop-terminal-foundation`, PR #3) adds cabinet-making to Connect: quote, engineering, nesting, DXF and CAM, and production. Read against this plan:
+- **Records.** Connect keeps the Workshop production records, and the deterministic engines only calculate. This fits independent layers if Connect is a client of the one host and keeps no approval, budget or receipt ledger of its own (U-12).
+- **Ownership wording.** The Workshop plan gives Survibe the approval policy and budgets. Under Host Integration Port v1 the engine asks, and the host decides and keeps the records. Read "Survibe" there as the engine together with its production host.
+- **The eight repositories** stay behind adapters, as the Workshop plan sets out: WoodworkingShop and Cut List Optimizer for parts and nesting (one default after a benchmark), ezdxf as a Python service, OneManLabs CAM as an isolated worker with operator release, and Three.js in the browser. Better Auth, Hono and libSQL wait for the reassessment that the Workshop plan itself requires.
+- **The uploaded configurator** (`Baldu-projektuokle-shop-ready-v1.0.html`) is a Lithuanian cabinet configurator on Three.js r128, loaded from a CDN, with its data in `localStorage` and no network calls. It matches the prototype that the Workshop plan's Stage 2 migrates. Keep it as the parity reference, and serve Three.js locally rather than from a CDN.
+
+**R1, the router.** Every tool takes one path. A surface (Connect, the voice desk, a client kit) calls the Survibe gateway, which accepts only allow-listed commands. The engine's command registry plans the work. This host authorizes it, holds approvals and budgets, runs it and keeps the receipts. A tool joins as a command with a risk level, an approval rule and a cost, never as a direct call. The host's piece is its HTTP interface (I1). The design, as proposed:
+- `/api/v1/engine/*` as thin wrappers over `GrowthfinalEngineHost`: manifest, scope, authorize, approval request and status, budget check, workflow enqueue, read and cancel, events and artifacts.
+- Approval decisions stay with people, on an approval screen. The engine's credential can never decide its own approval.
+- Reads go through `withPublicApiRead` and changes through `withPublicApiMutation`, keeping the credential, HMAC signature, nonce, idempotency and quota rules of `/api/v1`.
+- No secrets endpoint. Exposing `getSecret` over HTTP needs its own decision; until then, commands that need a provider key run inside the host.
+- A test pair: the 13 conformance cases over HTTP, plus refusals (an unsigned change, a replayed nonce, two `Authorization` headers, a reference to another workspace).
+
+**Status: built and tested locally on 8 December and committed on `feature/engine-atlas` after `6dadc15`. Not pushed, merged or deployed.**
+- **Code.** `lib/engine-host-api.ts` and twelve route files under `app/api/v1/engine/`. `GET /api/v1/engine` returns a manifest: the interface version, the host, the principal behind the credential, scopes, limits, the routes and what is not served. `lib/request-auth-policy.ts` lets exactly those twelve method and path pairs through to credential authentication; any other engine path needs a workspace session.
+- **Access.** Reads need `actions:read` and writes `actions:execute`. The host resolves the principal again from the same `Authorization` header and refuses one that differs from the wrapper's credential. A request names only the workspace, business and delivery project.
+- **Errors.** Host refusals keep their meaning: 401 unauthenticated, 403 scope denied, 409 conflict. Invalid input is a 400 (`EngineHostInputError`, new in `lib/engine-host.ts`), stored as the result of its operation key. Any other failure after a write starts stays `operation_review_required`, so its outcome is never invented.
+- **Host additions.** `getApproval` lets a credential read the approvals it requested; other credentials get 404. `publicApiPepper` is exported so the host checks credentials with the public API's pepper.
+- **Tests.** Pair `engine-http`, 24 tests ([validation](VALIDATION.md#engine-http-interface-r1--8-december-2026)). 11 of the 13 conformance cases run over HTTP, through `RemoteHost`, a test client that implements the port over the routes. The two cases about secrets stay with `engine-host-port`, because no route serves secrets; the run and artifact isolation they also check is a boundary test here.
+- **Not built.** The read-only MCP; running queued plans over HTTP (leases and node results) and a queue consumer; human sessions and the approval screen; entries for these routes in `/api/v1/openapi.json` (the manifest describes them); the engine-side adapter in Survibe; a security review by a second person.
+
 ### Recommended order
 
 1. **C0, converge** (owner):
@@ -146,9 +230,9 @@ None of this authorizes a live call, message or deployment.
    - reconcile PR #9's Code Atlas with the Atlas graph;
    - re-freeze the release manifests (`SHA256SUMS.txt` and `SHA256SUMS-COMMERCIAL.txt`) with the explicit release operation in [Release inventory](VALIDATION.md#release-inventory), once the current regression and artifact checks pass (done for this branch on 8 December). CI deliberately only verifies them, in Gate 2, and stops there while they are stale, so no later gate runs. *Corrected 8 December: this plan first proposed generating them inside the release build, which would remove that deliberate manual step.*
 2. W0-02 (a robots.txt fetch error means disallow) and the CSV import pair.
-3. I1 on the host: the HTTP facade and the read-only MCP, through one authorization path.
+3. I1 on the host: the HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed), built locally on 8 December), then the read-only MCP through the same authorization path.
 4. I2 BuildSpec, so the Build stage closes from a receipt.
-5. The crawler frontier, then a receptionist pilot behind U-9 and its gates.
+5. The crawler frontier, then a receptionist pilot on the 0.3.0 desk with the VoiceOps carry-over (U-14), behind U-9 and its gates, in the [0.4.0 order](#survibe-040-milestone-proposed-after-030).
 
 Commercial wedge (recommendation): one city and one vertical, for example dental clinics in Vilnius.
 - **Offer:** a website rebuild or enrichment and review and CRM follow-up, on a monthly price. The receptionist joins once its gates pass.
@@ -196,7 +280,7 @@ All three are closed locally by the engine host of 8 December (review update abo
 |---|---|---|---|
 | Purpose | Research → evidence → proposal → delivery → care engine, plus agency operations | Website builder and AI studio ("GrowthOS" shell) with a prototype Universal Engine | Proposed control plane and Python execution runtime |
 | Stack | Next.js via vinext on Cloudflare Workers; D1/SQLite, R2, Queues, Durable Object, Workflows; Node/PHP client kits; separate operator service (`universal-engine/`, Postgres/SQLite) | Next.js 16, Prisma on SQLite, a single AI SDK (`z-ai-web-dev-sdk`), optional local Ollama | Python ≥3.11 standard library only; TypeScript client spawning one worker per Node process |
-| Size | 151 API routes, 264 `lib/` entries, 144 runtime tables, 80 SQL migrations (latest `0081`), 60 module packs. The 8 December engine host adds 3 `lib/` files, 5 runtime tables and migration `0082` | 433 files; 29 catalog modules (58 variants), 67 kit modules, 23 templates, 344 playbook entries | 47 Python files; 10 worker and 73 upstream tests recorded as passing |
+| Size | 151 API routes, 264 `lib/` entries, 144 runtime tables, 80 SQL migrations (latest `0081`), 60 module packs. The 8 December engine host adds 3 `lib/` files, 5 runtime tables and migration `0082`; its HTTP interface (R1) adds 1 `lib/` file and 12 API routes | 433 files; 29 catalog modules (58 variants), 67 kit modules, 23 templates, 344 playbook entries | 47 Python files; 10 worker and 73 upstream tests recorded as passing |
 | Identity and tenancy | Cloudflare Access/session, workspaces, roles (read/operate/approve/manage-team/billing), business scope, HMAC API credentials with scopes and quotas | None. No middleware, `next-auth` unused | None. `workspaceId` comes from the caller |
 | Execution | `execution_workflows`, policy autonomy 0–5, approvals, outbox, leases | Fixed keyword-to-pipeline mapping, run sequentially | Single-process graph conductor; serial NDJSON worker |
 | Ledger | Hash-chained sealed activity log plus per-domain append-only tables | Telemetry in a generic `Memory` table, no tenant fields | Unkeyed SHA-256 JSONL chain inside the workspace |
@@ -340,6 +424,10 @@ Three names collide today. Resolve them before any import, so later readers can 
 | U-8 | Order relative to the existing backlog | M0 (merge `codex/connected-module-workspace`) and tickets W0-01/W0-02 stay first. I0 can run alongside them. 8 December: C0 (converge the branches, section "Recommended order") comes first |
 | U-9 | Standing approvals for live channels (receptionist, messages) | Allow an owner-approved command with input bounds, hours and daily caps instead of one approval per input. Off by default; every use recorded and budgeted; never for publishing, payments or destructive commands |
 | U-10 | Discovery data sources | Owner lists and OpenStreetMap (ODbL, with attribution and share-alike) as bulk sources. Google Places only to confirm one business. A terms review before any other source |
+| U-11 | Identity authority across surfaces | Growth OS credentials, and later Growth OS sessions, are the only principals the host accepts (U-1). Connect, the voice desk and Workshop OS map their users to a Growth OS principal. A Connect-only session never acts on the host, so NextAuth or Better Auth in Connect is only a sign-in front end |
+| U-12 | Connect's role, given Workshop OS | Connect may keep Workshop production records as an independent layer, as a client of this host, with no approval, budget or receipt ledger of its own. This changes U-3, which said Connect should not be a second product |
+| U-13 | One router | Survibe's command registry routes engine work. `lib/ai-task-router.ts` (per-workspace provider routes for Growth OS's own AI text tasks) stays until those tasks move behind engine commands. Never two routes for one command |
+| U-14 | Receptionist base | 0.3.0's Communications pack and voice desk, with the VoiceOps carry-over listed in [VoiceOps and the 0.3.0 voice desk](#voiceops-and-the-030-voice-desk-compared-8-december). The VoiceOps archive stays unchanged as the source record |
 
 ## 8. Integration phases
 
@@ -478,7 +566,7 @@ Before I1:
 - [ ] Connect containment confirmed (U-7).
 
 Before the engine host serves any request:
-- [ ] An HTTP facade with the public API's signature, nonce and quota rules, and a security review by a second person.
+- [ ] An HTTP interface with the public API's signature, nonce and quota rules (R1, built and tested locally on 8 December), and a security review by a second person (open).
 - [ ] Reservation settlement, and an approval screen for owners and admins.
 - [ ] A deployment receipt for migration `0082`.
 

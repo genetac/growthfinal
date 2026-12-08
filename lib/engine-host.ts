@@ -31,10 +31,13 @@
  * - Secrets: the workspace's own AI provider connections in the credential
  *   vault (`ai:<provider id>`). Never the process environment.
  *
- * Not built yet: an HTTP facade (it must keep the public API's HMAC, nonce and
- * quota rules for mutations), human workspace sessions as principals, settling
- * reservations against measured provider cost, and moving runs into
- * `execution_workflows` (owner decision U-2). See
+ * The engine reaches this host over HTTP through `lib/engine-host-api.ts`
+ * (`/api/v1/engine`, R1), which keeps the public API's credential, signature,
+ * nonce, idempotency and quota rules.
+ *
+ * Not built yet: human workspace sessions as principals, settling reservations
+ * against measured provider cost, running queued plans over HTTP, and moving
+ * runs into `execution_workflows` (owner decision U-2). See
  * docs/current/UNIFIED-PLATFORM-PLAN.md.
  */
 import { appendActivityEvent } from "./activity-log";
@@ -164,6 +167,18 @@ type RunRow = {
   updated_at: string;
 };
 
+/**
+ * A request this host refused before changing anything. The message is safe to show. Host-specific: the
+ * port's `HostAccessError` covers identity, scope and conflicts, so callers such as the HTTP interface can
+ * tell a refused input from a failure whose effect is unknown.
+ */
+export class EngineHostInputError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "EngineHostInputError";
+  }
+}
+
 const deny = (reason: string): AuthorizationDecision => ({ decision: "deny", reason });
 
 function safeJson<T>(value: string | null | undefined, fallback: T): T {
@@ -256,35 +271,35 @@ function runRecord(row: RunRow): RunRecord {
 
 /** Validates a plan's shape and returns its node ids in dependency order. Throws on any defect. */
 export function planOrder(plan: WorkflowPlan): string[] {
-  if (!plan || typeof plan !== "object") throw new Error("A workflow plan is required.");
-  if (typeof plan.planId !== "string" || !KEY.test(plan.planId)) throw new Error("The plan id is not valid.");
-  if (!DIGEST.test(String(plan.planDigest)) || !DIGEST.test(String(plan.taskDigest))) throw new Error("The plan and task digests must be SHA-256 hex digests.");
+  if (!plan || typeof plan !== "object") throw new EngineHostInputError("A workflow plan is required.");
+  if (typeof plan.planId !== "string" || !KEY.test(plan.planId)) throw new EngineHostInputError("The plan id is not valid.");
+  if (!DIGEST.test(String(plan.planDigest)) || !DIGEST.test(String(plan.taskDigest))) throw new EngineHostInputError("The plan and task digests must be SHA-256 hex digests.");
   if (!Array.isArray(plan.nodes) || !plan.nodes.length || plan.nodes.length > MAX_PLAN_NODES) {
-    throw new Error(`A plan has between 1 and ${MAX_PLAN_NODES} nodes.`);
+    throw new EngineHostInputError(`A plan has between 1 and ${MAX_PLAN_NODES} nodes.`);
   }
   const ids = new Set<string>();
   for (const node of plan.nodes) {
-    if (!node || typeof node !== "object" || typeof node.nodeId !== "string" || !KEY.test(node.nodeId)) throw new Error("Every node needs a valid id.");
-    if (ids.has(node.nodeId)) throw new Error(`Node ${node.nodeId} appears twice.`);
+    if (!node || typeof node !== "object" || typeof node.nodeId !== "string" || !KEY.test(node.nodeId)) throw new EngineHostInputError("Every node needs a valid id.");
+    if (ids.has(node.nodeId)) throw new EngineHostInputError(`Node ${node.nodeId} appears twice.`);
     ids.add(node.nodeId);
-    if (typeof node.commandId !== "string" || !KEY.test(node.commandId)) throw new Error(`Node ${node.nodeId} has no valid command id.`);
-    if (typeof node.commandVersion !== "string" || !VERSION.test(node.commandVersion)) throw new Error(`Node ${node.nodeId} has no valid command version.`);
-    if (!node.input || typeof node.input !== "object" || Array.isArray(node.input)) throw new Error(`Node ${node.nodeId} needs an input object.`);
-    if (!DIGEST.test(String(node.inputDigest))) throw new Error(`Node ${node.nodeId} needs a SHA-256 input digest.`);
-    if (!ADAPTER_RISKS.includes(node.risk)) throw new Error(`Node ${node.nodeId} has an unknown risk level.`);
-    if (!node.authorization || node.authorization.decision !== "allow") throw new Error(`Node ${node.nodeId} was not authorised by the host.`);
-    if (!Array.isArray(node.dependsOn)) throw new Error(`Node ${node.nodeId} needs a dependency list.`);
+    if (typeof node.commandId !== "string" || !KEY.test(node.commandId)) throw new EngineHostInputError(`Node ${node.nodeId} has no valid command id.`);
+    if (typeof node.commandVersion !== "string" || !VERSION.test(node.commandVersion)) throw new EngineHostInputError(`Node ${node.nodeId} has no valid command version.`);
+    if (!node.input || typeof node.input !== "object" || Array.isArray(node.input)) throw new EngineHostInputError(`Node ${node.nodeId} needs an input object.`);
+    if (!DIGEST.test(String(node.inputDigest))) throw new EngineHostInputError(`Node ${node.nodeId} needs a SHA-256 input digest.`);
+    if (!ADAPTER_RISKS.includes(node.risk)) throw new EngineHostInputError(`Node ${node.nodeId} has an unknown risk level.`);
+    if (!node.authorization || node.authorization.decision !== "allow") throw new EngineHostInputError(`Node ${node.nodeId} was not authorised by the host.`);
+    if (!Array.isArray(node.dependsOn)) throw new EngineHostInputError(`Node ${node.nodeId} needs a dependency list.`);
   }
   for (const node of plan.nodes) {
     for (const dependency of node.dependsOn) {
-      if (dependency === node.nodeId || !ids.has(dependency)) throw new Error(`Node ${node.nodeId} depends on an unknown node.`);
+      if (dependency === node.nodeId || !ids.has(dependency)) throw new EngineHostInputError(`Node ${node.nodeId} depends on an unknown node.`);
     }
   }
   const remaining = new Map(plan.nodes.map((node) => [node.nodeId, new Set(node.dependsOn)]));
   const order: string[] = [];
   while (remaining.size) {
     const ready = [...remaining].filter(([, dependencies]) => [...dependencies].every((dependency) => order.includes(dependency))).map(([id]) => id);
-    if (!ready.length) throw new Error("The plan's dependencies form a cycle.");
+    if (!ready.length) throw new EngineHostInputError("The plan's dependencies form a cycle.");
     for (const id of ready) {
       order.push(id);
       remaining.delete(id);
@@ -471,14 +486,14 @@ export class GrowthfinalEngineHost implements HostPort {
   async requestApproval(scope: Scope, command: CommandRef, inputDigest: string, expiresAt: string): Promise<ApprovalRecord> {
     const live = await this.liveScope(scope);
     const problem = commandProblem(command);
-    if (problem) throw new Error(problem);
-    if (!DIGEST.test(String(inputDigest))) throw new Error("The input digest must be a SHA-256 hex digest.");
+    if (problem) throw new EngineHostInputError(problem);
+    if (!DIGEST.test(String(inputDigest))) throw new EngineHostInputError("The input digest must be a SHA-256 hex digest.");
     const missing = command.permissions.filter((permission) => !live.permissions.includes(permission));
     if (missing.length) throw new HostAccessError("scope_denied", `This credential lacks the ${missing.join(", ")} permission.`);
     const nowMs = this.clock().getTime();
     const expiry = Date.parse(expiresAt);
-    if (!Number.isFinite(expiry) || expiry <= nowMs) throw new Error("An approval request must expire in the future.");
-    if (expiry - nowMs > MAX_APPROVAL_TTL_MS) throw new Error("An approval request can stay open for at most seven days.");
+    if (!Number.isFinite(expiry) || expiry <= nowMs) throw new EngineHostInputError("An approval request must expire in the future.");
+    if (expiry - nowMs > MAX_APPROVAL_TTL_MS) throw new EngineHostInputError("An approval request can stay open for at most seven days.");
     const key = scopeKey(live);
     // A repeated request returns the open record for the same binding: pending, approved or rejected.
     const existing = await this.db
@@ -521,7 +536,7 @@ export class GrowthfinalEngineHost implements HostPort {
    * checked here: the workspace owner, or an active admin whose business scope covers the approval.
    */
   async decideApproval(approvalId: string, decision: "approved" | "rejected", decidedBy: string, note = ""): Promise<ApprovalRecord> {
-    if (decision !== "approved" && decision !== "rejected") throw new Error("Decide with approved or rejected.");
+    if (decision !== "approved" && decision !== "rejected") throw new EngineHostInputError("Decide with approved or rejected.");
     const row = await this.db.prepare("SELECT * FROM engine_command_approvals WHERE id = ?").bind(String(approvalId || "")).first<ApprovalRow>();
     if (!row) throw new HostAccessError("scope_denied", "This approval does not exist.");
     const nowMs = this.clock().getTime();
@@ -557,6 +572,21 @@ export class GrowthfinalEngineHost implements HostPort {
     const scope = safeJson<unknown>(member.business_scope_json, []);
     const ids = Array.isArray(scope) ? scope.map((item) => String(item || "").trim()) : [];
     return ids.includes("*") || (businessId !== null && ids.includes(businessId));
+  }
+
+  /**
+   * One approval, for the credential that requested it and in the scope it was requested for; null for
+   * anything else. Host-specific (not in the port): the HTTP interface uses it to report a decision.
+   */
+  async getApproval(scope: Scope, approvalId: string): Promise<ApprovalRecord | null> {
+    const live = await this.liveScope(scope);
+    const id = cleanId(approvalId);
+    if (!id) return null;
+    const row = await this.db
+      .prepare("SELECT * FROM engine_command_approvals WHERE id = ? AND workspace_id = ? AND scope_key = ? AND requested_by = ?")
+      .bind(id, live.workspaceId, scopeKey(live), live.actorId)
+      .first<ApprovalRow>();
+    return row ? approvalRecord(row, this.clock().getTime()) : null;
   }
 
   // ---- budget ---------------------------------------------------------------
@@ -626,11 +656,11 @@ export class GrowthfinalEngineHost implements HostPort {
   async enqueueWorkflow(scope: Scope, plan: WorkflowPlan, idempotencyKey: string): Promise<RunRecord> {
     const live = await this.liveScope(scope);
     if (typeof idempotencyKey !== "string" || !KEY.test(idempotencyKey)) {
-      throw new Error("An idempotency key is 1-200 letters, digits, dots, colons, dashes or underscores.");
+      throw new EngineHostInputError("An idempotency key is 1-200 letters, digits, dots, colons, dashes or underscores.");
     }
     planOrder(plan);
     const planJson = canonicalJson(plan);
-    if (byteLength(planJson) > MAX_PLAN_BYTES) throw new Error("A plan is at most 256 KB.");
+    if (byteLength(planJson) > MAX_PLAN_BYTES) throw new EngineHostInputError("A plan is at most 256 KB.");
     const ownKey = scopeKey(live);
     const existing = await this.runByKey(live.workspaceId, idempotencyKey);
     if (existing) return this.sameRun(existing, planJson, ownKey);
@@ -794,8 +824,8 @@ export class GrowthfinalEngineHost implements HostPort {
   async appendEvent(scope: Scope, event: EngineEvent): Promise<EventReceipt> {
     const live = await this.liveScope(scope);
     const type = typeof event?.type === "string" ? event.type.trim() : "";
-    if (!EVENT_TYPE.test(type)) throw new Error("An event type is 1-80 letters, digits, dots, dashes or underscores.");
-    if (!event.data || typeof event.data !== "object" || Array.isArray(event.data)) throw new Error("Event data must be an object.");
+    if (!EVENT_TYPE.test(type)) throw new EngineHostInputError("An event type is 1-80 letters, digits, dots, dashes or underscores.");
+    if (!event.data || typeof event.data !== "object" || Array.isArray(event.data)) throw new EngineHostInputError("Event data must be an object.");
     if (event.runId !== undefined && !(await this.runById(live, event.runId))) {
       throw new HostAccessError("scope_denied", "This run is outside the scope.");
     }
@@ -808,7 +838,7 @@ export class GrowthfinalEngineHost implements HostPort {
 
   private async appendRecord(workspaceId: string, businessId: string | null, actor: string, action: string, payload: Record<string, unknown>): Promise<EventReceipt> {
     const detail = canonicalJson({ host: ENGINE_HOST_VERSION, ...payload });
-    if (detail.length > MAX_EVENT_DETAIL_CHARS) throw new Error(`Engine event data is at most ${MAX_EVENT_DETAIL_CHARS} characters; store more as an artifact.`);
+    if (detail.length > MAX_EVENT_DETAIL_CHARS) throw new EngineHostInputError(`Engine event data is at most ${MAX_EVENT_DETAIL_CHARS} characters; store more as an artifact.`);
     const receipt = await appendActivityEvent(this.db, { workspaceId, businessId, actor, action, detail, createdAt: this.nowIso() });
     return { eventId: receipt.eventId, sequence: receipt.sequence, hash: receipt.hash };
   }
@@ -816,15 +846,15 @@ export class GrowthfinalEngineHost implements HostPort {
   async putArtifact(scope: Scope, artifact: ArtifactInput): Promise<ArtifactRef> {
     const live = await this.liveScope(scope);
     const kind = typeof artifact?.kind === "string" ? artifact.kind.trim() : "";
-    if (!ARTIFACT_KIND.test(kind)) throw new Error("An artifact kind is 1-64 letters, digits, dots, dashes or underscores.");
-    if (artifact.mediaType !== "application/json") throw new Error("Engine artifacts are application/json.");
-    if (typeof artifact.content !== "string") throw new Error("Artifact content is text.");
+    if (!ARTIFACT_KIND.test(kind)) throw new EngineHostInputError("An artifact kind is 1-64 letters, digits, dots, dashes or underscores.");
+    if (artifact.mediaType !== "application/json") throw new EngineHostInputError("Engine artifacts are application/json.");
+    if (typeof artifact.content !== "string") throw new EngineHostInputError("Artifact content is text.");
     const size = byteLength(artifact.content);
-    if (size > MAX_ARTIFACT_BYTES) throw new Error("An engine artifact is at most 256 KB.");
+    if (size > MAX_ARTIFACT_BYTES) throw new EngineHostInputError("An engine artifact is at most 256 KB.");
     try {
       JSON.parse(artifact.content);
     } catch {
-      throw new Error("Artifact content must be valid JSON.");
+      throw new EngineHostInputError("Artifact content must be valid JSON.");
     }
     const ref: ArtifactRef = { artifactId: `eart_${crypto.randomUUID()}`, sha256: await sha256Hex(artifact.content), kind, size };
     await this.db

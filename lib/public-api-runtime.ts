@@ -97,7 +97,8 @@ function safeJson<T>(value: string, fallback: T): T {
   }
 }
 
-function publicApiPepper() {
+/** Pepper of the credential secret hashes. Exported so the engine host checks credentials with the same value. */
+export function publicApiPepper() {
   return (
     runtimeValue("GROWTH_OS_PUBLIC_API_KEY_PEPPER") ||
     runtimeValue("GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY")

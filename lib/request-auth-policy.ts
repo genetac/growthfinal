@@ -35,10 +35,15 @@ export function requestAuthPolicy(request: Request): RequestAuthPolicy {
   if (read && (
     /^\/api\/v1\/(businesses|actions|evidence|metrics|opportunities|outcomes|scenarios)$/.test(apiPath)
     || new RegExp(`^/api/v1/(businesses|scans)/${segment}$`).test(apiPath)
+    // The engine's HTTP interface (R1): credential-only, handled by lib/engine-host-api.ts.
+    || /^\/api\/v1\/engine(?:\/(?:scope|authorize))?$/.test(apiPath)
+    || new RegExp(`^/api/v1/engine/(approvals|runs|artifacts)/${segment}$`).test(apiPath)
   )) return "api-credential";
   if (method === "POST" && (
     /^\/api\/v1\/(businesses|outcomes|scenarios|scans)$/.test(apiPath)
     || new RegExp(`^/api/v1/actions/${segment}/(approve|execute)$`).test(apiPath)
+    || /^\/api\/v1\/engine\/(approvals|reservations|runs|events|artifacts)$/.test(apiPath)
+    || new RegExp(`^/api/v1/engine/runs/${segment}/cancel$`).test(apiPath)
   )) return "api-credential";
   return "workspace";
 }

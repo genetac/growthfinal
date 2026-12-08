@@ -737,6 +737,22 @@
         }
       ],
       "receipt": "tests/completed/engine-host-port-20261208031151949.json"
+    },
+    {
+      "id": "engine-http",
+      "purpose": "The engine reaches the Growth OS engine host over HTTP (R1, /api/v1/engine, lib/engine-host-api.ts): 11 of the engine's 13 conformance cases pass through the real route modules, the two about secrets staying with the in-process pair because no route serves secrets; every request needs one live API credential (actions:read to read, actions:execute to write) and writes are signed over the exact body, single-use by nonce, idempotent by operation key and bounded in size; the host resolves the principal again from the same credential and re-derives the scope, so actor, tenant, permission or autonomy fields in a request change nothing; another workspace, an unknown business, a business outside the credential and a workspace-wide scope for a business-limited credential are refused; runs and artifacts are found only in their scope and approvals only by the credential that asked; invalid input is a stored 400 with no effect, a reused run key a 409, and an unexpected failure after a write starts stays an unknown outcome; no route decides approvals, opens secrets or runs plans, and the Worker lets only the twelve declared method and path pairs through on a credential",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engine-http/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engine-http/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/engine-http-20261208201645797.json"
     }
   ]
 }
