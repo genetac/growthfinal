@@ -1,7 +1,7 @@
 # Unified platform plan: Growth OS × Connect × Survibe
 
 Review and integration plan, 1 December 2026, updated 9 December 2026. **Status: mostly proposed.**
-- **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`, and its HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed)), built, tested and committed as `ac49b6d` on the same branch later that day, then pushed with the re-frozen release manifests. The [approval screen](#approval-screen-9-december-2026) was built and tested locally on 9 December and is not committed. None of these is merged or deployed.
+- **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`, and its HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed)), built, tested and committed as `ac49b6d` on the same branch later that day, then pushed with the re-frozen release manifests. The [approval screen](#approval-screen-9-december-2026) was built, tested and committed as `6ebb030` on 9 December, then pushed. None of these is merged or deployed.
 - **Everything else** in this document is proposed.
 - **Owner decisions** in section 7 are open except where marked.
 
@@ -81,7 +81,7 @@ Not built yet:
 
 ### Approval screen (9 December 2026)
 
-**Status: built and tested locally on 9 December on `feature/engine-atlas`. Not committed, merged or deployed.** People decide the engine's approval requests in the admin workspace, under Configuration & tools → Engine approvals (`/admin?view=approvals`).
+**Status: built and tested locally on 9 December, committed on `feature/engine-atlas` as `6ebb030` and pushed. Not merged or deployed.** People decide the engine's approval requests in the admin workspace, under Configuration & tools → Engine approvals (`/admin?view=approvals`).
 - **Code.** `lib/engine-approvals.ts`; `app/api/engine-approvals/route.ts` (GET lists, POST decides); the view in `app/admin/engine-approvals-panel.tsx` and `app/admin/engine-approvals-workspace.tsx`. The route is a workspace route: the Worker requires a person's identity, so an API credential cannot reach it.
 - **Who sees what.** Every role sees the open requests (soonest expiry first) and recent decisions of the businesses it may access. A person limited to some businesses sees neither other businesses' requests nor workspace-wide ones. A request shows the command and version, the risk and permissions the engine declared, the business, the delivery project, the requesting credential, the expiry and the input digest.
 - **Who decides.** The workspace owner, or an admin whose business scope covers the request, after a confirmation step, with an optional note of up to 500 characters.
@@ -96,7 +96,7 @@ Not built yet:
 | Finding | Status | Evidence |
 |---|---|---|
 | Branches have diverged | Confirmed | `feature/engine-atlas` (Atlas M1–M3, security phase 2, this host) had no upstream; it was pushed on 8 December (`62cebeb`), with no pull request yet. It builds on PR #8 (`3bc6207`), which is not merged into `main`. PR #9 (`c3a1cc0`, Code Atlas and a connection registry) conflicts with it in 6 files and duplicates the Atlas idea |
-| Release checksum gate fails | Confirmed; re-frozen on this branch on 8 December | `SHA256SUMS.txt` mismatched 60 paths on `main` and 101 on this branch. CI checks it read-only in Gate 2 and stops there. The branch's manifests were re-frozen after a full local run of gates 3–8 ([validation](VALIDATION.md#full-local-validation-and-release-manifests--8-december-2026)), and again after R1 ([validation](VALIDATION.md#full-local-validation-after-r1-and-release-manifests--8-december-2026)); `main` stays stale until this branch merges |
+| Release checksum gate fails | Confirmed; re-frozen on this branch on 8 and 9 December | `SHA256SUMS.txt` mismatched 60 paths on `main` and 101 on this branch. CI checks it read-only in Gate 2 and stops there. The branch's manifests were re-frozen after a full local run of gates 3–8 ([validation](VALIDATION.md#full-local-validation-and-release-manifests--8-december-2026)), again after R1 ([validation](VALIDATION.md#full-local-validation-after-r1-and-release-manifests--8-december-2026)) and after the approval screen ([validation](VALIDATION.md#full-local-validation-after-the-approval-screen-and-release-manifests--9-december-2026)); `main` stays stale until this branch merges |
 | Google Places returns at most one page of 10 results | Confirmed | One request per search, no paging |
 | The Scrapling sidecar treats a robots.txt fetch error as allow | Confirmed | Ticket W0-02 |
 | CSV import patch (`8e136fb`, up to 100 businesses) | Not in any branch here; the patch file is not on this machine | Git refs; the Downloads folder |
@@ -578,7 +578,7 @@ Before I1:
 
 Before the engine host serves any request:
 - [ ] An HTTP interface with the public API's signature, nonce and quota rules (R1, built and tested locally on 8 December), and a security review by a second person (open).
-- [ ] Reservation settlement (open), and an approval screen for owners and admins (built and tested locally on 9 December, not deployed).
+- [ ] Reservation settlement (open), and an approval screen for owners and admins (built, tested and committed as `6ebb030` on 9 December, not deployed).
 - [ ] A deployment receipt for migration `0082`.
 
 Before a receptionist pilot:

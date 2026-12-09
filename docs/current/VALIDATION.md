@@ -21,6 +21,36 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Full local validation after the approval screen and release manifests — 9 December 2026
+
+Local Windows run of gates 2 to 8 of `.github/workflows/growth-os-validation.yml`, on a clean detached checkout of `feature/engine-atlas` @ `6ebb030`, the approval screen commit. Node 24.22.0 (CI pins 24.22.1), PHP 8.3.36, Python 3.12.10 with `PYTHONUTF8=1`. The method is the one of the [R1 run](#full-local-validation-after-r1-and-release-manifests--8-december-2026):
+- dependencies linked from this checkout's install, so Gate 1 was not run;
+- every gate ran even when an earlier one failed.
+
+| Gate | Result |
+|---|---|
+| 2: frozen manifests | Failed, as expected before the re-freeze: 7 of the 2,964 entries in each manifest, exactly the files the approval screen changed. The two manifests are identical |
+| 3: runtime checksums and release identity | Pass. `runtime-file-checksums-v9660.sha256` 30 of 30 |
+| 4: F-02 authentication regression | Pass, 13 of 13 |
+| 5: schema conformance, module connections, Atlas, client kits | Pass |
+| 5b: PHP runtime and golden vectors | Pass |
+| 6: typecheck, lint, verified build | Pass. Lint: 0 errors, 567 warnings. The build lists `/api/engine-approvals` |
+| 7: current stage | 315 tests: 313 passed, 2 failed (below). The 11 `engine-approvals` tests passed |
+| 7: regression, the kept tests of finished stages | 524 tests: 522 passed, none failed, 2 historical skips |
+| 7: artifact, packages, archive checks | Pass. Unified and Scout share source fingerprint `a7f3614e…`, as after R1 |
+| 8: read-only audit with the finding policy | PASS, no failures |
+
+No gate changed a tracked file.
+
+**The two current-stage failures** are again the `growth-rules` pair: `@ast-grep/cli`, a declared dev dependency, is still not installed in this machine's `node_modules`, so the scan did not run.
+
+**Release manifests re-frozen.** After this run and the documentation updates, `SHA256SUMS.txt`, `SHA256SUMS-COMMERCIAL.txt` and `COMMERCIAL-CLEAN-MANIFEST.json` were re-frozen with the release operation in [Release inventory](#release-inventory), as operation `engine-approvals-full-local-validation`.
+- 2,972 entries, up from 2,964: the 8 files the approval screen added. None was removed.
+- The untracked `.claude/` folder, which is not part of the source tree, was excluded for that one command through a temporary `core.excludesFile`.
+- Afterwards Gate 2 (`sha256sum -c --strict` on both files, and `cmp`) and Gate 3 passed in this checkout.
+
+**Not verified:** Gate 1's clean install, Node 24.22.1, Linux, the `growth-rules` scan, a hosted CI run and any deployment. The workflow runs on pull requests and on pushes to `main`, so pushing this branch alone does not run it.
+
 ## Engine approval screen — 9 December 2026
 
 Local Windows run, Node 24.22.0, PHP 8.3.36, Python 3.12.10, on `feature/engine-atlas` @ `b27450e` with the approval screen uncommitted. What the screen does is in the [platform plan](UNIFIED-PLATFORM-PLAN.md#approval-screen-9-december-2026).
@@ -69,8 +99,8 @@ The file was restored after each defect, and its SHA-256 matched the original.
 - The screen against a migrated database in the dev server or on a hosted deployment, and a decision by a person signed in through the hosted identity provider.
 - The engine asking through R1 and a person deciding on this screen in one run: no engine-side adapter exists yet. The pair links them through the host in-process.
 - Concurrency on real D1.
-- Gates 2, 3, 5, 5b and 8, and Gate 7's artifact, package and archive checks, were not rerun.
-- The release manifests have not been re-frozen. After these changes, 7 of the 2,964 entries in each manifest no longer match: three `app/` files, three docs including this one, and the pair registry. The 8 new files are not listed.
+- Gates 2, 3, 5, 5b and 8, and Gate 7's artifact, package and archive checks, were not rerun before the commit. They ran afterwards on the commit, `6ebb030` ([full local validation after the approval screen](#full-local-validation-after-the-approval-screen-and-release-manifests--9-december-2026)).
+- The release manifests: after these changes, 7 of the 2,964 entries in each manifest no longer matched (three `app/` files, three docs including this one, and the pair registry), and the 8 new files were not listed. They were re-frozen after that full local run.
 
 ## Full local validation after R1 and release manifests — 8 December 2026
 
