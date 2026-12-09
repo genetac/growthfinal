@@ -21,6 +21,57 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Engine approval screen — 9 December 2026
+
+Local Windows run, Node 24.22.0, PHP 8.3.36, Python 3.12.10, on `feature/engine-atlas` @ `b27450e` with the approval screen uncommitted. What the screen does is in the [platform plan](UNIFIED-PLATFORM-PLAN.md#approval-screen-9-december-2026).
+
+**New pair `engine-approvals`, 11 of 11 passed** with `npm run test:pair` and in `npm run test:complete` (receipt `tests/completed/engine-approvals-20261208222501736.json`; the receipt names use UTC).
+- 5 behavior tests:
+  - the owner's list, soonest expiry first, with the declared risk and permissions, the business, the requesting credential and the digest;
+  - an approval with a note: the record, the activity event, and the engine queuing exactly that input but not another;
+  - a rejection by an admin for every business, which the engine can neither queue nor reopen;
+  - what each role sees and may decide;
+  - the rendered panel (its controls, history, notices, empty, loading and error states), and the navigation wiring.
+- 6 boundary tests:
+  - refusals for members, viewers and admins outside the business, with nothing changed;
+  - the decision bound to the person's current workspace;
+  - the reviewed digest, a single decision, a race of two decisions with one winner, and expiry (with a mocked `Date`);
+  - malformed, cross-site, oversized and non-JSON requests;
+  - forged fields, the engine's credential and the Worker policy;
+  - no signed-in person, an unexpected failure (500 without detail), and a database without the engine tables (503 with the migration hint).
+- It ran against a D1 shim built from the full migration chain, reusing the engine host pair's fixture. People were identified the way local mode identifies them (`GROWTH_OS_LOCAL_OWNER_EMAIL`), not through a hosted identity provider.
+
+**Mutation check.** Five deliberate defects were put into `lib/engine-approvals.ts` one at a time, and each made the intended test fail:
+- a decision not bound to the person's workspace: the workspace test;
+- the list ignoring the businesses a person is assigned to: the visibility test, and the panel test, which renders a viewer's list;
+- the reviewed digest not checked: the single-decision test;
+- the decider taken from the request body: the forged-fields test;
+- an unexpected failure shown with its message: the failure-reporting test.
+
+The file was restored after each defect, and its SHA-256 matched the original.
+
+**Browser check** in the preview, on the local dev server (`.claude/launch.json`, `growth-os-dev`):
+- The view opens from Configuration & tools → Engine approvals.
+- The local database had not been migrated to `0082_engine_host`, so the real route first answered 500. That led to the 503 with a migration hint, which the screen then showed. The local database was not migrated or written to.
+- With sample states from the real module on a throwaway test database, served to the page by a `fetch` stub inside the browser, the populated list rendered in the app's styles. The confirmation step and the approve flow worked; the page sent the approval id, the decision, the reviewed digest and the note. The list also worked at phone width. The stub was removed by reloading.
+
+**Other checks**
+- Gate 4 (`tests/request-auth-policy.test.mjs`, `tests/fail-closed-auth-f02.test.mjs`): 13 of 13.
+- `npm run typecheck` was clean.
+- Lint: no errors in the source tree, and the same 567 warnings as on 8 December, none in a changed file. The run also reported 210 errors and 2,044 warnings in `.claude/worktrees`, untracked worktrees that are not part of the source tree.
+- `npm run build` (the verified build) passed and lists `/api/engine-approvals`.
+- Current stage: 315 tests, 313 passed, 2 failed. The failures are the `growth-rules` pair again: `@ast-grep/cli` is not installed in this machine's `node_modules`.
+- Regression, the kept tests of finished stages: 524 tests, 522 passed, none failed, 2 historical skips.
+  - A first regression run without `PYTHONUTF8=1`, which `scripts/local-verify-env.sh` sets, failed 20 tests. `scripts/upgrade-client-kits.py` read a source file in Windows' default code page and stopped on a decode error.
+  - This change does not touch that script.
+
+**Not verified**
+- The screen against a migrated database in the dev server or on a hosted deployment, and a decision by a person signed in through the hosted identity provider.
+- The engine asking through R1 and a person deciding on this screen in one run: no engine-side adapter exists yet. The pair links them through the host in-process.
+- Concurrency on real D1.
+- Gates 2, 3, 5, 5b and 8, and Gate 7's artifact, package and archive checks, were not rerun.
+- The release manifests have not been re-frozen. After these changes, 7 of the 2,964 entries in each manifest no longer match: three `app/` files, three docs including this one, and the pair registry. The 8 new files are not listed.
+
 ## Full local validation after R1 and release manifests — 8 December 2026
 
 Local Windows run of gates 2 to 8 of `.github/workflows/growth-os-validation.yml`, on a clean detached checkout of `feature/engine-atlas` @ `ac49b6d`, the R1 commit. Node 24.22.0 (CI pins 24.22.1), PHP 8.3.36, Python 3.12.10 with `PYTHONUTF8=1`. The method is the one of the [earlier run](#full-local-validation-and-release-manifests--8-december-2026):

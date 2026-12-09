@@ -753,6 +753,22 @@
         }
       ],
       "receipt": "tests/completed/engine-http-20261208201645797.json"
+    },
+    {
+      "id": "engine-approvals",
+      "purpose": "People decide the engine's approval requests in Growth OS (lib/engine-approvals.ts, /api/engine-approvals, the admin view /admin?view=approvals): the owner and admins see the open requests of their businesses, soonest expiry first, with the command, its declared risk and permissions, the business, the requesting credential and the input digest, and approve or reject with a note; the decision goes through the engine host, is recorded against the signed-in person's email in the request and the activity log, and lets the engine queue only the reviewed input; members and viewers see their businesses' requests read-only; a business-limited admin sees and decides only its businesses; a decision is bound to the person's current workspace and to the reviewed digest, is final, races to one winner and is refused after expiry; malformed, cross-site, oversized and unauthenticated requests change nothing; fields in the request never choose the decider; the engine's credential cannot decide and no /api/v1 route does; an unexpected failure is a 500 without detail, and a database without migration 0082 a 503 that says to apply it",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engine-approvals/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engine-approvals/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/engine-approvals-20261208222501736.json"
     }
   ]
 }

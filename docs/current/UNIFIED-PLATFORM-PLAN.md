@@ -1,7 +1,7 @@
 # Unified platform plan: Growth OS × Connect × Survibe
 
-Review and integration plan, 1 December 2026, updated 8 December 2026. **Status: mostly proposed.**
-- **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`, and its HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed)), built, tested and committed as `ac49b6d` on the same branch later that day, then pushed with the re-frozen release manifests. Neither is merged or deployed.
+Review and integration plan, 1 December 2026, updated 9 December 2026. **Status: mostly proposed.**
+- **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`, and its HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed)), built, tested and committed as `ac49b6d` on the same branch later that day, then pushed with the re-frozen release manifests. The [approval screen](#approval-screen-9-december-2026) was built and tested locally on 9 December and is not committed. None of these is merged or deployed.
 - **Everything else** in this document is proposed.
 - **Owner decisions** in section 7 are open except where marked.
 
@@ -74,11 +74,22 @@ Rules the host enforces:
 
 Not built yet:
 - The read-only MCP (I1). The HTTP interface is built ([R1](#workshop-os-and-the-tool-router-proposed)), but it serves no approval decisions, no secrets and no running of queued plans.
-- Human workspace sessions as principals. Today only API credentials act.
+- Human workspace sessions as principals. Today only API credentials act; people decide approvals on the [approval screen](#approval-screen-9-december-2026).
 - Settling reservations against measured provider cost. The monthly total counts reservations.
 - Moving `engine_runs` into `execution_workflows` (U-2), and a queue consumer that calls `executeRun`.
 - Moving the roughly 20 direct `activity_events` inserts onto the helper.
-- An approval screen. `decideApproval` exists for one.
+
+### Approval screen (9 December 2026)
+
+**Status: built and tested locally on 9 December on `feature/engine-atlas`. Not committed, merged or deployed.** People decide the engine's approval requests in the admin workspace, under Configuration & tools → Engine approvals (`/admin?view=approvals`).
+- **Code.** `lib/engine-approvals.ts`; `app/api/engine-approvals/route.ts` (GET lists, POST decides); the view in `app/admin/engine-approvals-panel.tsx` and `app/admin/engine-approvals-workspace.tsx`. The route is a workspace route: the Worker requires a person's identity, so an API credential cannot reach it.
+- **Who sees what.** Every role sees the open requests (soonest expiry first) and recent decisions of the businesses it may access. A person limited to some businesses sees neither other businesses' requests nor workspace-wide ones. A request shows the command and version, the risk and permissions the engine declared, the business, the delivery project, the requesting credential, the expiry and the input digest.
+- **Who decides.** The workspace owner, or an admin whose business scope covers the request, after a confirmation step, with an optional note of up to 500 characters.
+- **What a decision is bound to.** The person's current workspace and the input digest shown on the screen. The decider recorded is the person's verified email, never a field of the request. The host's `decideApproval` checks the decider again, lets a request be decided once and records `engine.approval.approved` or `engine.approval.rejected` in the activity log.
+- **What a decision does.** It runs nothing. After an approval the engine can queue the command through its own credential, only on that input, in that scope and before the expiry. A rejection stays in place when the engine asks again for the same input.
+- **Errors.** 400 for invalid input; 403 for a role or business scope that may not decide; 404 for another workspace's or an unknown request; 409 for a changed digest, a decided or expired request, or the losing side of two simultaneous decisions; 403, 413 and 415 from the request boundary for cross-site, oversized and non-JSON requests; 500 without detail for anything unexpected; 503 with a migration hint when the database lacks `0082_engine_host`.
+- **Tests.** Pair `engine-approvals`, 11 tests ([validation](VALIDATION.md#engine-approval-screen--9-december-2026)).
+- **Not built.** Notifying owners of new requests (the screen shows them only when opened), standing approvals for live channels (U-9), and a security review by a second person.
 
 ### Audit findings checked on 8 December
 
@@ -184,7 +195,7 @@ The next engine milestone, proposed after 0.3.0 and not part of that package, is
 
 | 0.4.0 theme | Exists | Still needed |
 |---|---|---|
-| Persistent execution governance | This repository's engine host: approvals bound to the exact input, budgets, idempotent runs, and receipts in the hash-sealed activity log | Human sessions with an approval screen, U-9 standing approvals for live calls, and settlement against measured provider cost. R1, the HTTP interface, is built locally. Build these once, here, rather than a second ledger inside the engine |
+| Persistent execution governance | This repository's engine host: approvals bound to the exact input, budgets, idempotent runs, and receipts in the hash-sealed activity log | Human sessions as principals, U-9 standing approvals for live calls, and settlement against measured provider cost. R1, the HTTP interface, and the approval screen are built locally. Build these once, here, rather than a second ledger inside the engine |
 | Employee notifications | The Node kit's client outbox (email through Resend; progress is saved around every send, so a restart neither resends nor guesses); VoiceOps' notifications and escalation ladder | A staff notification command through the host, receipts linked to the case, and SMS or push later |
 | Calendar integration | The appointments module in the standalone runtime adapters (Node and PHP): time zones, resources, buffers, notice, and bookings serialised with an overlap trigger. The module audit lists it as planned, still needing a calendar adapter and reminder rules | Both runtimes require a customer email, which phone callers rarely give, so add a phone-only booking. External calendars (Google, Microsoft 365) come later as connectors, each with the business's own grant |
 | Telephone connectivity | VoiceOps' Telnyx webhook adapter with Ed25519 verification; 0.3.0's LiveKit worker | A provider account and number (the owner's purchase), AI disclosure and recording consent, and streaming recognition and synthesis for live talk. 0.3.0 transcribes per clip, and interruptions in a real room are unverified |
@@ -220,7 +231,7 @@ Connect's Workshop OS plan (`docs/WORKSHOP-OS-MASTER-PLAN.md` on `feat/workshop-
 - **Errors.** Host refusals keep their meaning: 401 unauthenticated, 403 scope denied, 409 conflict. Invalid input is a 400 (`EngineHostInputError`, new in `lib/engine-host.ts`), stored as the result of its operation key. Any other failure after a write starts stays `operation_review_required`, so its outcome is never invented.
 - **Host additions.** `getApproval` lets a credential read the approvals it requested; other credentials get 404. `publicApiPepper` is exported so the host checks credentials with the public API's pepper.
 - **Tests.** Pair `engine-http`, 24 tests ([validation](VALIDATION.md#engine-http-interface-r1--8-december-2026)). 11 of the 13 conformance cases run over HTTP, through `RemoteHost`, a test client that implements the port over the routes. The two cases about secrets stay with `engine-host-port`, because no route serves secrets; the run and artifact isolation they also check is a boundary test here.
-- **Not built.** The read-only MCP; running queued plans over HTTP (leases and node results) and a queue consumer; human sessions and the approval screen; entries for these routes in `/api/v1/openapi.json` (the manifest describes them); the engine-side adapter in Survibe; a security review by a second person.
+- **Not built.** The read-only MCP; running queued plans over HTTP (leases and node results) and a queue consumer; human sessions as principals (people decide approvals on the [approval screen](#approval-screen-9-december-2026), a workspace view that no engine route serves); entries for these routes in `/api/v1/openapi.json` (the manifest describes them); the engine-side adapter in Survibe; a security review by a second person.
 
 ### Recommended order
 
@@ -567,7 +578,7 @@ Before I1:
 
 Before the engine host serves any request:
 - [ ] An HTTP interface with the public API's signature, nonce and quota rules (R1, built and tested locally on 8 December), and a security review by a second person (open).
-- [ ] Reservation settlement, and an approval screen for owners and admins.
+- [ ] Reservation settlement (open), and an approval screen for owners and admins (built and tested locally on 9 December, not deployed).
 - [ ] A deployment receipt for migration `0082`.
 
 Before a receptionist pilot:

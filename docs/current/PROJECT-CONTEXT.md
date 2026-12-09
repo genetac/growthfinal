@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 8 December 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
+Updated: 9 December 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
 
 ## Baseline and priorities
 
@@ -44,26 +44,28 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
 
 ## Engine host (8 December 2026, `feature/engine-atlas` @ `62cebeb`)
 
-Growth OS now implements the production side of the engine's Host Integration Port v1, as shipped in Survibe Connect 0.3.0. It is committed as `62cebeb` and pushed on `feature/engine-atlas`, with no pull request yet. It is not merged or deployed. Its HTTP interface (R1, `/api/v1/engine`) was built, tested and committed as `ac49b6d` on the same branch later that day, then pushed with the re-frozen release manifests. The [unified platform plan](UNIFIED-PLATFORM-PLAN.md#review-update-8-december-2026) has the details, the limits and the audit of the same day, and [R1](UNIFIED-PLATFORM-PLAN.md#workshop-os-and-the-tool-router-proposed) the interface.
+Growth OS now implements the production side of the engine's Host Integration Port v1, as shipped in Survibe Connect 0.3.0. It is committed as `62cebeb` and pushed on `feature/engine-atlas`, with no pull request yet. It is not merged or deployed. Its HTTP interface (R1, `/api/v1/engine`) was built, tested and committed as `ac49b6d` on the same branch later that day, then pushed with the re-frozen release manifests. On 9 December the approval screen, where people decide the engine's approval requests, was built and tested locally; it is not committed yet. The [unified platform plan](UNIFIED-PLATFORM-PLAN.md#review-update-8-december-2026) has the details, the limits and the audit of the same day, [R1](UNIFIED-PLATFORM-PLAN.md#workshop-os-and-the-tool-router-proposed) the interface and the [approval screen](UNIFIED-PLATFORM-PLAN.md#approval-screen-9-december-2026) its own section.
 
 - **Code:**
   - `lib/engine-host-port.ts`: the port contract, copied with its source hashes.
   - `lib/engine-host.ts`: `GrowthfinalEngineHost` and `setEngineBudget`.
   - `lib/activity-log.ts`: the shared append helper for activity events.
   - `lib/engine-host-api.ts` and `app/api/v1/engine/` (R1): twelve routes over the public API wrappers, reads with `actions:read` and signed, idempotent writes with `actions:execute`. No route decides approvals, opens secrets or runs plans, and `lib/request-auth-policy.ts` lets only these twelve method and path pairs through on a credential.
-- **Records:** migration `0082_engine_host` adds five tables (approvals, budgets, budget reservations, runs, artifacts) and three guard triggers. The tables are also in `db/schema.ts` and the runtime schema.
+  - The approval screen (9 December, not committed): `lib/engine-approvals.ts`, `app/api/engine-approvals/route.ts` and the admin view `/admin?view=approvals` (`app/admin/engine-approvals-panel.tsx`, `app/admin/engine-approvals-workspace.tsx`), listed under Configuration & tools. Every role sees the requests of the businesses it may access. The owner, or an admin covering the business, approves or rejects after a confirmation step, with an optional note. Each decision is bound to the person's current workspace and the input digest shown, is recorded under the person's verified email and goes through the host's `decideApproval`.
+- **Records:** migration `0082_engine_host` adds five tables (approvals, budgets, budget reservations, runs, artifacts) and three guard triggers. The tables are also in `db/schema.ts` and the runtime schema. Request handling applies the runtime schema only in local legacy-bootstrap mode, so a local database needs `npm run local:migrate`; until then the approval screen answers 503 with that hint.
 - **Rules:**
   - Identity comes only from a live API credential, and the scope is re-derived from the database on every call.
   - Approvals are bound to the scope, the requesting credential, the command version and the exact input digest. They expire and are decided once, by the owner or an admin covering the business.
   - Per-run and monthly budgets, with idempotent reservations.
   - Runs are idempotent, checked against their approvals again before each write node, and executed once in dependency order.
   - Artifacts are JSON with a SHA-256. Secrets are only `ai:<provider>` from the workspace vault.
-- **Tests:** pair `engine-host-port` holds the engine's 13 conformance cases and 23 Growth OS cases. The kept tests `d1-migration-chain` and `d1-upgrade-transition` were revised for `0082`. Results are in [validation](VALIDATION.md#engine-host--8-december-2026). Pair `engine-http` runs 11 of the conformance cases over HTTP (not the two about secrets, which no route serves) and 13 interface cases ([validation](VALIDATION.md#engine-http-interface-r1--8-december-2026)).
+- **Tests:** pair `engine-host-port` holds the engine's 13 conformance cases and 23 Growth OS cases. The kept tests `d1-migration-chain` and `d1-upgrade-transition` were revised for `0082`. Results are in [validation](VALIDATION.md#engine-host--8-december-2026). Pair `engine-http` runs 11 of the conformance cases over HTTP (not the two about secrets, which no route serves) and 13 interface cases ([validation](VALIDATION.md#engine-http-interface-r1--8-december-2026)). Pair `engine-approvals` holds the approval screen's 11 tests ([validation](VALIDATION.md#engine-approval-screen--9-december-2026)).
 - **Not built:**
   - the read-only MCP (I1), and running queued plans over HTTP;
   - the engine-side adapter in Survibe that would call `/api/v1/engine`;
-  - human sessions as principals;
-  - reservation settlement and an approval screen;
+  - human sessions as principals (people decide approvals on the screen, but only API credentials act);
+  - reservation settlement;
+  - notifying owners of new approval requests: the screen shows them only when opened;
   - projection into `execution_workflows` (U-2);
   - moving the roughly 20 direct `activity_events` inserts onto the helper.
 - **Owner decisions:**

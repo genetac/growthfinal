@@ -8,6 +8,7 @@ import { ResearchWorkspace } from "./research/research-workspace";
 import {SystemConsole} from './admin/system-console';
 import {WorkspaceSettings} from './settings/workspace-settings';
 import {AIRouterWorkspace} from './ai-router-workspace';
+import {EngineApprovalsWorkspace} from './admin/engine-approvals-workspace';
 import {ProjectWorkspace} from './admin/project-workspace';
 import {CRMWorkspace} from './admin/crm-workspace';
 import {proposalBusinessFromLocation} from '@/lib/proposal-opportunities';
@@ -121,7 +122,7 @@ export function CommercialWorkspace() {
     const sync = () => {
       const params = new URL(location.href).searchParams, businessId = params.get('businessId');
       setAssessmentDraft({businessId:params.get('researchBusinessId')?.slice(0,200)||'',website:params.get('website')?.slice(0,1000)||'',name:params.get('name')?.slice(0,160)||'',category:params.get('category')?.slice(0,120)||'',location:params.get('location')?.slice(0,160)||'',open:params.get('assess')==='1'});
-      const requested=params.get('view');setCrmBusinessId(proposalBusinessFromLocation(location.search));setView(requested==='projects'||requested==='modules'||requested==='diagnostics'||requested==='crm'||requested==='system'||requested==='offers'||requested==='requests'||requested==='settings'||requested==='ai'?requested:businessId||requested==='analysis'?'analysis':requested==='scan'||params.has('requestId')?'scan':requested==='leads'?'leads':'modules');
+      const requested=params.get('view');setCrmBusinessId(proposalBusinessFromLocation(location.search));setView(requested==='projects'||requested==='modules'||requested==='diagnostics'||requested==='crm'||requested==='system'||requested==='offers'||requested==='requests'||requested==='settings'||requested==='ai'||requested==='approvals'?requested:businessId||requested==='analysis'?'analysis':requested==='scan'||params.has('requestId')?'scan':requested==='leads'?'leads':'modules');
       if (businessId) setSelectedBusinessId(businessId);
     };
     const timer = window.setTimeout(()=>{sync();setInitialized(true);void loadLeads();},0);
@@ -144,6 +145,7 @@ export function CommercialWorkspace() {
       <div hidden={view!=='scan'}><ResearchWorkspace embedded onSummaryChange={setResearchSummary} onOpenDossier={loadDossier}/></div>
       {view==='settings'&&<WorkspaceSettings embedded/>}
       {view==='ai'&&<AIRouterWorkspace embedded/>}
+      {view==='approvals'&&<EngineApprovalsWorkspace/>}
       {view==='system'&&<SystemConsole embedded/>}
       {view==='offers'&&<WelcomeAdmin mode="offers"/>}
       {(view==='projects'||view==='requests')&&<ProjectWorkspace/>}
