@@ -38,7 +38,7 @@ export function assertWorkspaceMutation(request: Request): void {
   if (host && host.toLowerCase() !== url.host.toLowerCase()) {
     throw new RequestBoundaryError(403, 'host_denied', 'The request host does not match this Growth OS window.');
   }
-  const multipart = ['/api/site-studio/assets', '/api/mobile-operator/research-evidence'].includes(url.pathname);
+  const multipart = ['/api/site-studio/assets', '/api/mobile-operator/research-evidence', '/api/voice-desk/audio'].includes(url.pathname);
   const type = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   if (request.method === 'DELETE' && !request.body) return;
   const archive = request.method === 'POST' && ['/api/welcome-upload','/api/project-archive'].includes(url.pathname) && type === 'application/octet-stream';

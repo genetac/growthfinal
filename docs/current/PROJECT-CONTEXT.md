@@ -46,10 +46,11 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
 
 The owner asked for one package that behaves first as an AI agent chat, with every module, the module map and the integrations on the right, so the system helps people choose and connect business solutions. The first slice is built and tested locally on `feature/engine-atlas`. It is not pushed, merged or deployed.
 
-- **Page:** `/studio`, a signed-in workspace path (unlike the public `/app`). Admins reach it from the area switch: User · Admin · Studio. The chat is on the left. The right panel has four tabs:
+- **Page:** `/studio`, a signed-in workspace path (unlike the public `/app`). Admins reach it from the area switch: User · Admin · Studio. The chat is on the left. The right panel has five tabs:
   - **Map:** the Atlas map, with the focused module's outcome, starting price and Add or Remove.
   - **Solution:** the chosen areas and the foundations added automatically. It shows starting prices for each area, totals by cadence, and the packages that cover two or more chosen areas. It links to the module workspace and the quote request.
   - **Leads:** the lead finder, embedded.
+  - **Calls:** the voice desk, embedded (next section).
   - **Work:** open engine approvals, recent lead searches with today's budget, and links to research, the AI router and settings.
   - On narrow screens one side shows at a time, with a Chat/Panel switch.
 - **Planner:** `lib/studio-intelligence.ts` is deterministic and reads English and Lithuanian. Accents are folded by `lib/text-fold.ts`, now shared with the lead finder. It reads one message with the current selection and answers with one of these:
@@ -59,6 +60,7 @@ The owner asked for one package that behaves first as an AI agent chat, with eve
   - Prices for the selection, as above. Areas sold after a consultation are named. Prices are proposals for a scope review; nothing is charged.
   - Only "add …" and "remove …" messages change the selection. The reply says when a module stays because another choice needs it.
   - A business type remembered from earlier drives suggestions only when the message asks for them.
+  - A request to try or test the voice side ("I want to test the voice AI", "Noriu išbandyti skambučių atsiliepimą") opens the Calls panel. Asking its price, adding it or explaining it works as before.
 - **Shared selection:** the studio and the module workspace (`/app`) use the same session-storage key, so a selection made in one shows in the other in the same browser session. The conversation is kept in session storage only; the server stores nothing.
 - **Optional AI:** with "Use my AI router for unclear requests" ticked, a message the planner did not understand goes to `POST /api/studio`.
   - Only owners and admins may use it; a read-only member gets 403.
@@ -66,7 +68,38 @@ The owner asked for one package that behaves first as an AI agent chat, with eve
   - The answer is only a hint. Ids the catalog does not know are dropped. It cannot change the selection or override what the planner understood.
   - With no route connected, the planner answers and says so.
 - **Tests:** pair `studio-intelligence`, 17 of 17 ([validation](VALIDATION.md#studio--10-december-2026)).
-- **Not built:** answers written by a language model (the AI only classifies), server-side conversation history, a confirmed business's dossier in the chat, design generation, the CAD-style workshop editor in the panel, Connect or Survibe commands, and voice input.
+- **Not built:** answers written by a language model (the AI only classifies), server-side conversation history, a confirmed business's dossier in the chat, design generation, the CAD-style workshop editor in the panel, Connect or Survibe commands, and speaking to the chat itself (calls are read in the Calls panel).
+
+## Voice desk, shadow mode (10 December 2026)
+
+The owner asked whether the voice AI layer could be tested. It could not: the receptionist work existed only in the engine's 0.3.0 desk and the VoiceOps snapshot ([compared in the plan](UNIFIED-PLATFORM-PLAN.md#voiceops-and-the-030-voice-desk-compared-8-december)), with no Growth OS page. A first testable slice is now built and tested locally on `feature/engine-atlas`. It is not pushed, merged or deployed. It answers no caller, places no call, sends nothing and books nothing.
+
+- **Pages:** `/voice-desk`, and the **Calls** tab of the Studio. Owners, admins and members who see every business can use it; viewers can read it; members limited to some businesses are refused. It runs in the Node/Workers app only: the PHP client kits have no voice desk.
+- **Business profile:** name, kind (restaurant, beauty, trades, automotive, professional or other), time zone, opening hours per day, the largest party taken by phone, and the menu items or services to listen for. At most 20 per workspace. These are owner-entered settings, not facts confirmed from the Business Case.
+- **A call comes in** typed by staff, recorded in the browser (up to three minutes), or uploaded (WebM, Ogg, WAV, MP3, M4A, FLAC or AAC, up to 7 MB). The audio type is read from the file's bytes, not from its declared type. A recording goes once to the workspace's speech-to-text route and is not stored: the case keeps the transcript and the recording's SHA-256, size and type. When no route is connected, the route fails or nothing is heard, no case is stored. Until a speech route is connected, Record and Upload are disabled and say where to connect one; typed calls need no route.
+- **Speech to text through the AI Router:** a new task class, `transcription`. OpenAI, Groq, Mistral and a custom OpenAI-compatible gateway use `/audio/transcriptions`; Gemini reads the audio inline. A speech-endpoint route takes only that task, and a route saved without tasks gets the text tasks only. A speech route is tested with half a second of silence, and that test is logged as a transcription run. The business name and its menu items or services go with the audio as words to listen for. In the AI Router form a new route starts with the seven text tasks, as before; `transcription` is ticked on purpose, and the form says which providers need a route with only that task. No route is connected in this repository: the owner connects one in AI Router.
+- **Reading:** `lib/voice-desk-extract.ts` (`growthfinal-voice-extractor/1`) is deterministic and reads Lithuanian and English. It was written here; it follows the five business kinds of the VoiceOps and 0.3.0 profiles but copies no code from them. It reads:
+  - the request: reservation, order, appointment, change, cancellation, question, complaint or call-back;
+  - the name, and the phone number, with Lithuanian forms written as +370 and digits said as words;
+  - the date: relative days, weekdays (with "kitą"/"next"), and month and day. A day already passed this year moves to next year, with a note;
+  - the time: 19.30, 7 pm, "pusė aštuonių", half past and quarter to. A bare hour is settled by the opening hours, with a note;
+  - the party size, the menu items with quantities (or the service), and allergy or special-request notes.
+
+  Each value keeps the exact words it came from, highlighted in the transcript. Checks for staff: a missing phone, date, time, party size or items, an unclear item, a date already past, a time outside opening hours, and a party over the limit.
+- **Optional second reading by AI:** "Also let my AI router read it" sends the transcript to the `extraction` route. A value is kept only with a quote that is really in the transcript and in the expected format, and the case shows where the two readings differ. The built-in reading stays; staff decide.
+- **Review and accuracy:** staff mark each field right, wrong (with the right value) or missed. Reviews are append-only: a database trigger refuses edits. The latest review of each field counts; reviews saved in the same instant count in save order. Accuracy is measured over the key fields (all except notes). The gate is 95%, VoiceOps' critical-field pilot gate, and it is judged only after 50 reviewed calls, a minimum chosen here. Meeting it enables nothing: answering callers would still need U-9 standing approvals, caller disclosure, recording consent and a legal review.
+- **Call-back status:** new, called back (with the time) or closed, with a note. Deleting a call erases its transcript, reading and reviews.
+- **Records:** migration `0084_voice_desk.sql` adds the profiles, cases and reviews tables and the append-only trigger. The runtime schema creates the three tables without the trigger. The worker gives recording uploads the 30-second read deadline that project archives already had.
+- **Tests:** pair `voice-desk`, 16 of 16 ([validation](VALIDATION.md#voice-desk--10-december-2026)). In tests, speech to text is a fetch stub on a loopback route; no provider was called.
+- **Not built or not verified:**
+  - speech recognition of real callers: no route is connected, and no consented Lithuanian recordings have been measured;
+  - recording with a real microphone;
+  - telephony, live conversation and speech synthesis;
+  - profiles fed from the Business Case;
+  - privacy requests and retention timers, staff notifications, and booking into the appointments module;
+  - a transcription budget, and transcription as an engine command with a cost and an approval rule: the desk calls the AI Router directly, as the Studio does, and every request is in the router's run log.
+
+  The engine's 0.3.0 desk is not used, and U-14 remains open.
 
 ## Lead finder (10 December 2026)
 
@@ -234,7 +267,7 @@ The client bundle includes the generated graph (about 370 KB before compression)
 
 There are two primary areas: **User `/app`** and **Admin `/admin`**. The root opens User; `/welcome` redirects into User → My plan & delivery while preserving existing offer parameters. Older operator `/app?view=…` links redirect to protected Admin. Only exact GET/HEAD `/app` is public, serving catalog and customer presentation; operational APIs and Admin remain workspace-authorized. The exact POST `/api/website-assessment/public` is capability-authorized by an active existing client invitation; the private assessment route still checks workspace/project permission.
 
-Both areas use a shared **61-capability module map**, grouped into nine families. The 60 generated backend packs are a different inventory: one capability can use several packs or a service workflow. Search, family/selected filters and a readable List view complement the scrollable map. Selecting a node opens Purpose, Connections, Example and Verify. Required and optional relationships come from the catalog and delivery scopes; lines describe the proposed design, not live connectivity. The inspector states what is required and what depends on the selected module. Isolated Alma Chaab kit screens demonstrate existing UI; packs without a screen use clearly labelled illustrative workflow steps from their source metadata. Neither proves client acceptance.
+Both areas use a shared **62-capability module map**, grouped into nine families. The 61 generated backend packs are a different inventory: one capability can use several packs or a service workflow. Search, family/selected filters and a readable List view complement the scrollable map. Selecting a node opens Purpose, Connections, Example and Verify. Required and optional relationships come from the catalog and delivery scopes; lines describe the proposed design, not live connectivity. The inspector states what is required and what depends on the selected module. Isolated Alma Chaab kit screens demonstrate existing UI; packs without a screen use clearly labelled illustrative workflow steps from their source metadata. Neither proves client acceptance.
 
 The three steps are **Explore & connect → Assess your website → Review the build**. Requested module IDs survive navigation within the same browser tab; required catalog prerequisites are added automatically. The build review shows Node/PHP choices, adapter blockers, setup inputs, implementation order and acceptance criteria. Its JSON export is a proposed configuration, not an installation. “Review client scope” transfers the requested IDs into the existing priced client selection; that flow still enforces its 12-selection limit and explains larger selections. No price, quote, order, identity or approval is silently changed.
 
@@ -374,7 +407,14 @@ The admin module library adds Audit & roadmap alongside Implementation scope, wi
 
 ## Current Broader kit review scope
 
-The latest user direction preserves all existing categories and navigation, adds restrained visual polish, and excludes the AI OS automation layer from this review. `lib/alma-kit-capabilities.ts` is the shared Alma-only coverage registry: all 61 existing areas are classified as seven in-kit source foundations, 16 partial areas, 19 not-in-kit areas, 11 delivery services and eight outside this review. Discovery and keyword research are delivered Core services; they are separate from reusable client code. These are source classifications, never live deployment counts or completion percentages.
+The latest user direction preserves all existing categories and navigation, adds restrained visual polish, and excludes the AI OS automation layer from this review. `lib/alma-kit-capabilities.ts` is the shared Alma-only coverage registry: all 62 areas are classified as seven in-kit source foundations, 16 partial areas, 20 not-in-kit areas (the furniture workshop, added on 9 December, is the twentieth), 11 delivery services and eight outside this review. Discovery and keyword research are delivered Core services; they are separate from reusable client code. These are source classifications, never live deployment counts or completion percentages.
+
+**AlmaChaab RC15.23.18 (received 10 December 2026).** The owner named `Alma-Chaab-RC15.23.18-CLIENT-DEPLOYMENT.zip` the newest and most advanced AlmaChaab package: the reference from which the module connectors are to be built and made to work together. What was observed, reading the archive only (nothing in it was run; its seed database and uploads were not imported):
+- server version `1.24.0-rc.15.23.18`: a PHP application (`almachaab-app/src`, 60 source files) with a static site export (`public_html`) and an API front controller;
+- modules named by its source files: CMS with a publishing lifecycle and AI editing, menu, orders, delivery, payments with payment sessions, customer accounts with passkeys, staff, the Skydelis staff order panel with Web Push, an e-mail outbox with SMTP profiles and diagnostics, Search Console, security sessions and trusted devices, Turnstile, rate limits, a vault, backups, health checks and an installer;
+- this release changes only Skydelis, in the browser: an alarm sound chosen by the owner and kept on the device, editing which part plays, and loop settings. It adds no endpoint. Its notes report 37/37 offline tests and a 64/64 live scenario on a local copy; none was rerun here.
+
+The coverage registry above has not been re-audited against RC15.23.18. The areas to check first are pickup and delivery, payments, the online store, the staff panel and notifications, access security, analytics and transactional e-mail. Alma's business facts in it (menu, place pages, the Kėdainiai SEO pages) stay Alma's and are not copied to other businesses.
 
 Public module cards, the price list and the new **Kit coverage** detail show the same status, Node/PHP source limitations and remaining work. All existing categories and offer IDs remain. The latest user-requested Broader kit proposal changes only that default bundle price to €2,499; saved quotes, individual module prices, credentials and activation remain unchanged. A website cannot acquire inventory, fiscal POS, recurring memberships or a native app by selecting a catalog row.
 

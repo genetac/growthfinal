@@ -18,8 +18,8 @@ export const STUDIO_PLANNER = 'growthfinal-studio-planner/1';
 export const STUDIO_MESSAGE_MAX = 2000;
 export const STUDIO_SUGGESTION_MAX = 8;
 
-export type StudioPanel = 'map' | 'solution' | 'leads' | 'work';
-export type StudioIntent = 'plan' | 'find-leads' | 'explain' | 'price' | 'add' | 'remove' | 'help';
+export type StudioPanel = 'map' | 'solution' | 'leads' | 'calls' | 'work';
+export type StudioIntent = 'plan' | 'find-leads' | 'try-calls' | 'explain' | 'price' | 'add' | 'remove' | 'help';
 
 export type StudioContext = {
   /** Modules the user chose (the shared module-map selection). */
@@ -223,6 +223,8 @@ const PRICE_WORDS = ['price*', 'cost*', 'how much', 'budget*', 'pricing', 'kain*
 const EXPLAIN_WORDS = ['what is', 'what does', 'what are', 'how does', 'how do', 'explain', 'tell me about', 'connect* to', 'connect* with', 'work* with', 'depend*', 'needed for', 'kas yra', 'kaip veikia', 'paaiskink*', 'papasakok*', 'su kuo', 'kam reikia', 'kuo susij*'];
 /** Asking for suggestions: only then does a business type remembered from earlier turn a message into a plan. */
 const SUGGEST_WORDS = ['need', 'needs', 'suggest*', 'recommend*', 'what should', 'not sure', 'help me choose', 'what else', 'ideas', 'reikia', 'reiktu', 'pasiulyk*', 'patark*', 'rekomenduok*', 'ka siulai', 'ka siulytum*'];
+/** Asking to try the voice side now opens the voice desk (the Calls panel), not a module suggestion. */
+const TRY_WORDS = ['test', 'tests', 'testing', 'try', 'trying', 'try out', 'demo', 'isbandyt*', 'isbandyk*', 'isbandys*', 'pabandyt*', 'pabandyk*', 'testuot*', 'istestuot*', 'istestuok*'];
 const ADD_WORDS = ['add', 'please include', 'pridek*', 'pridet*', 'itrauk*'];
 const REMOVE_WORDS = ['remove', 'drop', 'delete', 'exclude', 'unselect', 'deselect', 'pasalink*', 'isimk*', 'istrink*', 'nebereikia'];
 
@@ -411,6 +413,7 @@ export function planStudioMessage(message: string, context: StudioContext, aiHin
   if (has(words, REMOVE_WORDS) && mentioned.length) intent = 'remove';
   else if (has(words, ADD_WORDS) && mentioned.length && findAt < 0 && !priceCue && !explainCue) intent = 'add';
   else if (leadTypeId && (typeAfterFind || bareSearch)) intent = 'find-leads';
+  else if (mentioned.includes('voice-receptionist') && has(words, TRY_WORDS) && !priceCue) intent = 'try-calls';
   else if (priceCue) intent = 'price';
   else if (explainCue && mentioned.length === 1) intent = 'explain';
   else if (mentioned.length || messageIndustry || (industry && has(words, SUGGEST_WORDS))) intent = 'plan';
@@ -437,6 +440,15 @@ export function planStudioMessage(message: string, context: StudioContext, aiHin
         : `Which town or district should I search for ${type.label.toLowerCase()}? I have opened the Leads panel with the type chosen; add the place and press Search.`,
       cards: [{ kind: 'lead-search', typeId: type.id, typeLabel: type.label, area: where, country: area?.country ?? '', note: 'Map data © OpenStreetMap contributors (ODbL). Website checks run separately, robots.txt first.' }],
       actions: [{ type: 'panel', panel: 'leads' }, { type: 'lead-search', typeId: type.id, area: where, country: area?.country ?? '' }],
+    };
+  }
+
+  if (intent === 'try-calls') {
+    return {
+      ...base,
+      reply: 'The voice desk is open in the Calls panel. It runs in shadow mode: record, upload or type a call, and it reads the request, name, phone, date, time, party size and order, each with the words it came from. Nothing is said to the caller, sent or booked. Staff mark each field right or wrong; answering callers automatically waits for 95% accuracy over 50 reviewed calls, standing approvals and a legal review. Recordings need a speech-to-text route in AI Router; typed calls work without one.',
+      cards: [],
+      actions: [{ type: 'panel', panel: 'calls' }],
     };
   }
 

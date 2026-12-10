@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { AtlasMap } from '../atlas/atlas-map';
 import { LeadFinder, type LeadSearchPrefill } from '../leads/lead-finder';
+import { VoiceDesk } from '../voice-desk/voice-desk';
 import { atlasSelection } from '@/lib/atlas-workspace';
 import { moduleDraftStorageKey, normalizeModuleDraft } from '@/lib/module-workspace';
 import { industryStarters, solutions } from '@/lib/solution-catalog';
@@ -24,7 +25,7 @@ const SELECTION_KEY = moduleDraftStorageKey();
 const CHAT_KEY = 'growth-studio-chat-v1';
 const CHAT_LIMIT = 60;
 const PANELS: Array<{ id: StudioPanel; label: string }> = [
-  { id: 'map', label: 'Map' }, { id: 'solution', label: 'Solution' }, { id: 'leads', label: 'Leads' }, { id: 'work', label: 'Work' },
+  { id: 'map', label: 'Map' }, { id: 'solution', label: 'Solution' }, { id: 'leads', label: 'Leads' }, { id: 'calls', label: 'Calls' }, { id: 'work', label: 'Work' },
 ];
 const WELCOME: ChatMessage = {
   id: 'welcome', role: 'agent',
@@ -168,7 +169,7 @@ export function Studio() {
               <li key={message.id} className={'studio-message is-' + message.role + (message.failed ? ' is-failed' : '')}>
                 <p>{message.text}</p>
                 {message.plan?.cards.map((card, index) => <CardView key={index} card={card} {...cardProps} />)}
-                {message.plan && !['help', 'find-leads'].includes(message.plan.understood.intent) && <Understood plan={message.plan} />}
+                {message.plan && !['help', 'find-leads', 'try-calls'].includes(message.plan.understood.intent) && <Understood plan={message.plan} />}
                 {message.note && <p className="studio-note">{message.note}</p>}
               </li>
             ))}
@@ -211,6 +212,7 @@ export function Studio() {
             )}
             {panel === 'solution' && <SolutionPanel selection={selection} onDrop={drop} onShow={show} onClear={() => setSelection([])} />}
             {panel === 'leads' && <LeadFinder embedded prefill={prefill} />}
+            {panel === 'calls' && <VoiceDesk embedded />}
             {panel === 'work' && <WorkPanel work={work} onRefresh={() => void loadWork()} />}
           </div>
         </aside>

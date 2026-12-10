@@ -9,8 +9,10 @@ import {
 } from "./credential-vault";
 import {
   aiProviderMetadata,
+  aiTranscriptionSupport,
   assertAIEndpoint,
   runPrimaryAIText,
+  runPrimaryAITranscription,
   supportedAIProviderIds,
   type ResolvedAIConnection,
 } from "./ai-provider-connections";
@@ -35,7 +37,10 @@ const TASK_CLASSES: AITaskClass[] = [
   "summarization",
   "translation",
   "verification",
+  "transcription",
 ];
+/** A route saved without a task list serves every text task, never transcription: audio goes only where a route declares it. */
+const TEXT_TASK_CLASSES = TASK_CLASSES.filter((task) => task !== "transcription");
 
 const now = () => new Date().toISOString();
 const routeId = () => `ai_route_${crypto.randomUUID()}`;
@@ -56,7 +61,27 @@ function normalizeTaskClasses(value: unknown): AITaskClass[] {
     const task = String(item || "").trim() as AITaskClass;
     if (TASK_CLASSES.includes(task)) set.add(task);
   }
-  return set.size ? [...set] : [...TASK_CLASSES];
+  return set.size ? [...set] : [...TEXT_TASK_CLASSES];
+}
+
+/** Transcription needs a provider that takes audio; a speech-only endpoint (OpenAI-style) takes no text tasks. */
+function assertTranscriptionRoute(provider: AIProviderId, label: string, tasks: AITaskClass[]) {
+  if (!tasks.includes("transcription")) return;
+  const support = aiTranscriptionSupport(provider);
+  if (!support) throw new Error(`${label} cannot transcribe audio through the AI router. Use OpenAI, Groq, Mistral, Gemini or a custom OpenAI-compatible speech endpoint.`);
+  if (support === "speech-endpoint" && tasks.length > 1) {
+    throw new Error("A speech-to-text route takes only the transcription task, because speech models do not write text answers. Save the text tasks on a separate route.");
+  }
+}
+
+/** Half a second of silence as 16 kHz mono WAV, for testing a transcription route without anyone's voice. */
+function silentWav(): Uint8Array {
+  const samples = 8_000, bytes = new Uint8Array(44 + samples * 2), view = new DataView(bytes.buffer);
+  const text = (offset: number, value: string) => { for (let index = 0; index < value.length; index += 1) bytes[offset + index] = value.charCodeAt(index); };
+  text(0, "RIFF"); view.setUint32(4, 36 + samples * 2, true); text(8, "WAVE"); text(12, "fmt ");
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, 16_000, true);
+  view.setUint32(28, 32_000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); text(36, "data"); view.setUint32(40, samples * 2, true);
+  return bytes;
 }
 
 async function sha256(value: string) {
@@ -94,7 +119,7 @@ async function ensureLegacyPrimaryRoute(workspaceId: string) {
     credentialFingerprint: primary.credentialFingerprint,
     status: primary.status,
     enabled: 1,
-    taskClassesJson: JSON.stringify(TASK_CLASSES),
+    taskClassesJson: JSON.stringify(TEXT_TASK_CLASSES),
     costTier: 3,
     qualityTier: 3,
     lastError: primary.lastError,
@@ -191,6 +216,8 @@ export async function saveAIRouterRoute(input: {
     : definition.authType;
   if (!model) throw new Error("Choose an exact model ID for this route.");
   if (!baseUrl) throw new Error("Enter the AI route base URL.");
+  const taskClasses = normalizeTaskClasses(input.taskClasses);
+  assertTranscriptionRoute(provider, definition.label, taskClasses);
   assertAIEndpoint(provider, baseUrl);
   const suppliedCredential = compact(input.apiKey, 8_000);
   const mayPreserve = existing?.providerId === provider && existing.baseUrl === baseUrl;
@@ -216,7 +243,7 @@ export async function saveAIRouterRoute(input: {
     credentialFingerprint: fingerprint,
     status: "saved",
     enabled: input.enabled === false || input.enabled === "false" ? 0 : 1,
-    taskClassesJson: JSON.stringify(normalizeTaskClasses(input.taskClasses)),
+    taskClassesJson: JSON.stringify(taskClasses),
     costTier: clampTier(input.costTier),
     qualityTier: clampTier(input.qualityTier),
     lastError: "",
@@ -253,17 +280,27 @@ export async function testAIRouterRoute(workspaceId: string, id: string) {
   });
   if (!row) throw new Error("AI route not found.");
   const started = Date.now();
+  const routeTasks = normalizeTaskClasses(parseJson<unknown[]>(row.taskClassesJson, []));
+  const speechOnly = routeTasks.length === 1 && routeTasks[0] === "transcription";
+  const testTask: AITaskClass = speechOnly ? "transcription" : "classification";
   try {
-    const text = await runPrimaryAIText(
-      await resolvedRoute(row),
-      "Return only the word READY.",
-      "Growth OS AI router connection test.",
-      32,
-    );
+    let text: string;
+    if (speechOnly) {
+      // A speech route is tested with half a second of silence: any successful answer, even an empty transcript, connects it.
+      text = await runPrimaryAITranscription(await resolvedRoute(row), silentWav(), { mimeType: "audio/wav", fileName: "route-test.wav" });
+      text = `READY ${text}`;
+    } else {
+      text = await runPrimaryAIText(
+        await resolvedRoute(row),
+        "Return only the word READY.",
+        "Growth OS AI router connection test.",
+        32,
+      );
+    }
     if (!/ready/i.test(text)) throw new Error("The provider responded, but the route test did not return the expected marker.");
     await db.update(aiRouterRoutes).set({ status: "connected", lastError: "", verifiedAt: now(), updatedAt: now() }).where(eq(aiRouterRoutes.id, row.id));
     await db.insert(aiTaskRuns).values({
-      id: runId(), workspaceId, businessId: "", taskClass: "classification", riskClass: "low",
+      id: runId(), workspaceId, businessId: "", taskClass: testTask, riskClass: "low",
       routeId: row.id, providerId: row.providerId, model: row.model, attempt: 1, status: "success",
       validatorState: "passed", latencyMs: Date.now() - started, costTier: row.costTier, qualityTier: row.qualityTier,
       responseHash: await sha256(text), error: "", escalationReason: "connection-test",
@@ -273,7 +310,7 @@ export async function testAIRouterRoute(workspaceId: string, id: string) {
     const message = error instanceof Error ? error.message : "AI route test failed.";
     await db.update(aiRouterRoutes).set({ status: "error", lastError: message, verifiedAt: null, updatedAt: now() }).where(eq(aiRouterRoutes.id, row.id));
     await db.insert(aiTaskRuns).values({
-      id: runId(), workspaceId, businessId: "", taskClass: "classification", riskClass: "low",
+      id: runId(), workspaceId, businessId: "", taskClass: testTask, riskClass: "low",
       routeId: row.id, providerId: row.providerId, model: row.model, attempt: 1, status: "error",
       validatorState: "not-requested", latencyMs: Date.now() - started, costTier: row.costTier, qualityTier: row.qualityTier,
       responseHash: "", error: compact(message, 2_000), escalationReason: "connection-test",
@@ -370,6 +407,51 @@ export class AiRouteRequiredError extends Error {
     this.name = "AiRouteRequiredError";
     this.taskClass = taskClass;
   }
+}
+
+/** The route that would transcribe audio now, without its credential; null when none is connected. */
+export async function aiRouteAvailable(workspaceId: string, taskClass: AITaskClass) {
+  await ensureRuntimeSchema();
+  const rows = await getDb().select().from(aiRouterRoutes).where(eq(aiRouterRoutes.workspaceId, workspaceId));
+  const row = rows
+    .filter((item) => item.enabled && item.status === "connected" && normalizeTaskClasses(parseJson<unknown[]>(item.taskClassesJson, [])).includes(taskClass))
+    .sort((a, b) => b.qualityTier - a.qualityTier || a.id.localeCompare(b.id))[0];
+  return row ? { routeId: row.id, providerId: row.providerId, providerLabel: aiProviderMetadata(providerId(row.providerId)).label, model: row.model } : null;
+}
+
+/** Speech to text through the router: the same route choice, health and run records as text tasks. */
+export async function runAITranscription(input: {
+  workspaceId: string;
+  businessId?: string;
+  audio: Uint8Array;
+  mimeType: string;
+  fileName: string;
+  language?: string;
+  prompt?: string;
+  maxAttempts?: number;
+}) {
+  await ensureRuntimeSchema();
+  const candidates = await candidatesFor(input.workspaceId, "transcription");
+  if (!candidates.length) throw new AiRouteRequiredError("transcription");
+  const maxAttempts = Math.max(1, Math.min(2, input.maxAttempts || 1));
+  const attempted: Array<{ routeId: string; providerId: string; model: string; status: string; reason: string }> = [];
+  let lastError = "";
+  for (let index = 0; index < Math.min(maxAttempts, candidates.length); index += 1) {
+    const candidate = candidates[index];
+    const started = Date.now();
+    try {
+      const text = await runPrimaryAITranscription(candidate.connection, input.audio, { mimeType: input.mimeType, fileName: input.fileName, language: input.language, prompt: input.prompt });
+      const latencyMs = Date.now() - started;
+      await recordTaskRun({ workspaceId: input.workspaceId, businessId: input.businessId, taskClass: "transcription", riskClass: "normal", candidate, attempt: index + 1, status: "success", validatorState: "not-requested", latencyMs, responseText: text || " " });
+      attempted.push({ routeId: candidate.row.id, providerId: candidate.row.providerId, model: candidate.row.model, status: "success", reason: "" });
+      return { text, route: summaryFromRow(candidate.row, candidate.health), attempts: attempted, latencyMs, boundary: AI_TASK_ROUTER_BOUNDARY };
+    } catch (error) {
+      lastError = error instanceof Error ? error.message : "AI route failed.";
+      await recordTaskRun({ workspaceId: input.workspaceId, businessId: input.businessId, taskClass: "transcription", riskClass: "normal", candidate, attempt: index + 1, status: "error", validatorState: "not-requested", latencyMs: Date.now() - started, error: lastError });
+      attempted.push({ routeId: candidate.row.id, providerId: candidate.row.providerId, model: candidate.row.model, status: "error", reason: lastError });
+    }
+  }
+  throw new Error(`AI router exhausted ${attempted.length} route attempt(s) for transcription. ${lastError}`.trim());
 }
 
 export async function runAITaskText(input: {

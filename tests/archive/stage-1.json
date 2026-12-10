@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "f2ac81ebb4f0b18eeddd933f9382251c90b595a7a578693a1b7f99bb3fb6843c",
+      "sha256": "76a348112b6a838b1f30b72350ea6b59eea667014e443df1e11bdf6890b6c4c6",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "ad8cc03a193a88577987246ebb506eff6cde7deb925e83619981e9d76e2f99d8",
+      "sha256": "25898e60c8bb9e7747884e16aba37b2de72b88640b4f9e83c3709edd82899ac0",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2649,6 +2649,20 @@
       "previousSha256": "92cf1edb6c23b66da23f22e28a089ab6a2ac6385687b961b13613ff2d30de738",
       "sha256": "ad8cc03a193a88577987246ebb506eff6cde7deb925e83619981e9d76e2f99d8",
       "reason": "Count migration 0083 lead finder: one more applied file, three more tables (also in the runtime schema) and three guard triggers. Preserve upgrade decisions and idempotency checks."
+    },
+    {
+      "date": "2026-12-10",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "f2ac81ebb4f0b18eeddd933f9382251c90b595a7a578693a1b7f99bb3fb6843c",
+      "sha256": "76a348112b6a838b1f30b72350ea6b59eea667014e443df1e11bdf6890b6c4c6",
+      "reason": "Add migration 0084 voice desk (profiles, cases and reviews; one append-only trigger on reviews) to explicit chain and trigger list. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-10",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "ad8cc03a193a88577987246ebb506eff6cde7deb925e83619981e9d76e2f99d8",
+      "sha256": "25898e60c8bb9e7747884e16aba37b2de72b88640b4f9e83c3709edd82899ac0",
+      "reason": "Count migration 0084 voice desk: one more applied file, three more tables (also in the runtime schema) and one append-only trigger. Preserve upgrade decisions and idempotency checks."
     }
   ],
   "deletion": {

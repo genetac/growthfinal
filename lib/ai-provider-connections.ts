@@ -527,6 +527,81 @@ export async function runPrimaryAIText(
   return responseText(payload.choices?.[0]?.message?.content);
 }
 
+/** How a provider turns speech into text through the router, or null when it cannot. OpenAI, Groq, Mistral and
+ * custom gateways use the OpenAI-style /audio/transcriptions endpoint; Gemini reads the audio inline. */
+export function aiTranscriptionSupport(providerId: AIProviderId): "speech-endpoint" | "multimodal" | null {
+  if (providerId === "gemini") return "multimodal";
+  return ["openai", "groq", "mistral", "custom"].includes(providerId) ? "speech-endpoint" : null;
+}
+
+export type AITranscriptionOptions = { mimeType: string; fileName: string; language?: string; prompt?: string };
+
+function base64Bytes(bytes: Uint8Array) {
+  let text = "";
+  for (let index = 0; index < bytes.length; index += 0x8000) text += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+  return btoa(text);
+}
+
+/** One speech-to-text request. The audio goes only to the route's own provider; nothing is stored here. */
+export async function runPrimaryAITranscription(connection: ResolvedAIConnection, audio: Uint8Array, options: AITranscriptionOptions): Promise<string> {
+  const definition = definitions[connection.providerId];
+  assertAIEndpoint(connection.providerId, connection.baseUrl);
+  const support = aiTranscriptionSupport(connection.providerId);
+  if (!support) throw new Error(`${definition.label} cannot transcribe audio through the AI router.`);
+  if (definition.credentialRequired && connection.authType !== "none" && !connection.apiKey) {
+    throw new Error(`The saved ${definition.label} credential is missing.`);
+  }
+  const language = /^[a-z]{2}$/.test(options.language || "") ? String(options.language) : "";
+  const hint = compact(options.prompt, 800);
+  if (support === "multimodal") {
+    const instruction = [
+      `Transcribe this recording word for word, in the language spoken${language ? ` (expected: ${language})` : ""}.`,
+      "Write numbers, times and phone numbers as digits. Return only the transcript, with no comments or labels.",
+      hint ? `Names that may be said: ${hint}` : "",
+    ].filter(Boolean).join(" ");
+    const response = await fetchAI(connection, `${trimBaseUrl(connection.baseUrl)}/models/${encodeURIComponent(connection.model)}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": connection.apiKey },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ inlineData: { mimeType: options.mimeType, data: base64Bytes(audio) } }, { text: instruction }] }],
+        generationConfig: { temperature: 0, maxOutputTokens: 4_000 },
+      }),
+      signal: AbortSignal.timeout(120_000),
+    });
+    const payload = (await response.json().catch(() => ({}))) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      error?: { message?: string };
+    };
+    if (!response.ok) {
+      throw new Error(`${definition.label} returned HTTP ${response.status}${payload.error?.message ? `: ${payload.error.message}` : ""}.`);
+    }
+    return responseText(payload.candidates?.[0]?.content?.parts).trim();
+  }
+  const form = new FormData();
+  const copy = audio.buffer.slice(audio.byteOffset, audio.byteOffset + audio.byteLength) as ArrayBuffer;
+  form.append("file", new Blob([copy], { type: options.mimeType }), options.fileName);
+  form.append("model", connection.model);
+  if (language) form.append("language", language);
+  // Mistral's endpoint takes only the file, model and language.
+  if (connection.providerId !== "mistral") {
+    form.append("response_format", "json");
+    form.append("temperature", "0");
+    if (hint) form.append("prompt", hint);
+  }
+  const headers: Record<string, string> = {};
+  if (connection.authType === "x-api-key") headers["x-api-key"] = connection.apiKey;
+  else if (connection.authType !== "none") headers.Authorization = `Bearer ${connection.apiKey}`;
+  const response = await fetchAI(connection, `${trimBaseUrl(connection.baseUrl)}/audio/transcriptions`, {
+    method: "POST", headers, body: form, signal: AbortSignal.timeout(120_000),
+  });
+  const payload = (await response.json().catch(() => ({}))) as { text?: unknown; error?: { message?: string } | string };
+  if (!response.ok) {
+    const detail = typeof payload.error === "string" ? payload.error : payload.error?.message;
+    throw new Error(`${definition.label} returned HTTP ${response.status}${detail ? `: ${detail}` : ""}.`);
+  }
+  return typeof payload.text === "string" ? payload.text.trim() : "";
+}
+
 export async function testPrimaryAIConnection(workspaceId: string) {
   const connection = await resolvePrimaryAIConnection(workspaceId, true);
   if (!connection) throw new Error("Save one main AI connection before testing it.");

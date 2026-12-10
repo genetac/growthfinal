@@ -199,6 +199,18 @@ Recommendation (proposed, U-14):
 - Leave behind the header identity and its owner fallback, the direct `z-ai-web-dev-sdk` provider paths, the `db:push --accept-data-loss` script, and the snapshot's database and uploads. Keep the archive unchanged as the source record.
 - A new business type becomes configuration (profile data, packs, connectors and approval bounds), not new code.
 
+### Voice desk in shadow mode (built 10 December)
+
+The owner asked to start testing the voice layer, so a Growth OS slice was built before U-14 is decided ([project context](PROJECT-CONTEXT.md#voice-desk-shadow-mode-10-december-2026)). It is a review desk, not a receptionist. Calls that are typed, recorded or uploaded become cases whose fields cite the transcript, checked against an owner-entered business profile. Staff review each field, and accuracy is measured against VoiceOps' 95% critical-field gate, judged after 50 reviewed calls. From the recommendation above it takes:
+- field decisions that cite the transcript;
+- the business-truth check, from an owner-entered profile for now rather than the Business Case;
+- the critical-field gate.
+
+What it does not do:
+- It does not use 0.3.0's desk, its Communications pack or the engine host. It has no telephony and no speech synthesis.
+- It calls providers directly through the AI Router routes the owner connects, as the Studio's optional AI does: speech to text with the new `transcription` task, and the optional second reading with `extraction`. Each request is in the router's run log, but there is no transcription budget. It is not yet an engine command with a cost and an approval rule (the R1 path below).
+- It does not decide U-14. If 0.3.0's desk is chosen, these cases and reviews are the measured record to carry over.
+
 ### Survibe 0.4.0 milestone (proposed after 0.3.0)
 
 The next engine milestone, proposed after 0.3.0 and not part of that package, is 0.4.0, "production communication intelligence": real telephone connectivity, Lithuanian speech accuracy, calendar integration, employee notifications and persistent execution governance. Against what exists:
@@ -215,8 +227,8 @@ Not named in the milestone but needed for production: staff accounts and tenant 
 
 Suggested order (proposed):
 1. Governance link: R1 here (built locally on 8 December, not deployed). 0.3.0 then uses this host instead of `host-local`, which needs an engine-side adapter that speaks the HTTP interface.
-2. Alongside it, the accuracy measurement. It gates every later step.
-3. Capture and notify, in shadow mode: missed and after-hours calls become transcribed cases, and staff are notified and call back. No automated reply or booking.
+2. Alongside it, the accuracy measurement. It gates every later step. *Started 10 December:* the voice desk measures key-field accuracy from staff reviews. Consented recordings of native speakers are still needed.
+3. Capture and notify, in shadow mode: missed and after-hours calls become transcribed cases, and staff are notified and call back. No automated reply or booking. *Started 10 December:* typed, recorded and uploaded calls become cases with a call-back status. Missed-call capture from a phone line and staff notifications are not built.
 4. Bookings through the appointments module within U-9 bounds, read back to the caller.
 5. Live conversation last, once the accuracy and latency gates pass.
 

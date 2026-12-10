@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "voice-desk",
+  "status": "completed",
+  "completedAt": "2026-12-10T16:31:47.575Z",
+  "sourceBaseCommit": "1a63a516e6091c5c2be940728e6961170803e2c8",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/voice-desk/behavior.test.mjs tests/pairs/voice-desk/boundaries.test.mjs",
+  "result": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "fcc36bc383b2bd01c3aa928be0a3c3c0e3269313fbf9c40ff0251597dc58e88e",
+  "testFiles": [
+    {
+      "path": "tests/pairs/voice-desk/behavior.test.mjs",
+      "sha256": "56a00249bbea88e1a521603c20d7d830a2d4f3177e1c4a91c5c09670fb4fdc4a"
+    },
+    {
+      "path": "tests/pairs/voice-desk/boundaries.test.mjs",
+      "sha256": "13edc132c2581ef637f320bac5ea514712a162e42250bfe20ec364183ba254a5"
+    }
+  ]
+}

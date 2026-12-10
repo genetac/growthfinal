@@ -1927,7 +1927,9 @@ export type AITaskClass =
   | "copywriting"
   | "summarization"
   | "translation"
-  | "verification";
+  | "verification"
+  /** Speech to text (voice desk). Only routes that declare it receive audio. */
+  | "transcription";
 
 export type AIRouterRouteSummary = {
   id: string;

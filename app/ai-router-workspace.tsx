@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, useRef } from "react";
 import { WorkspaceFrame } from "./ui/workspace-frame";
 import { WorkspaceIcon as Icon } from "./ui/workspace-icon";
 
-type TaskClass = "extraction"|"classification"|"reasoning"|"copywriting"|"summarization"|"translation"|"verification";
+type TaskClass = "extraction"|"classification"|"reasoning"|"copywriting"|"summarization"|"translation"|"verification"|"transcription";
 type AuthType = "bearer" | "none" | "x-api-key";
 type ProviderOption = readonly [
   id: string,
@@ -33,7 +33,9 @@ const providers: readonly ProviderOption[] = [
   ["ollama","Local Ollama","local","","http://127.0.0.1:11434","none"],
   ["custom","Custom gateway","custom","","","bearer"],
 ];
-const tasks:TaskClass[]=["extraction","classification","reasoning","copywriting","summarization","translation","verification"];
+const tasks:TaskClass[]=["extraction","classification","reasoning","copywriting","summarization","translation","verification","transcription"];
+/** A new route starts with the text tasks. Speech to text is chosen on purpose, usually on a route of its own. */
+const textTasks:TaskClass[]=tasks.filter(task=>task!=="transcription");
 
 
 export function AIRouterWorkspace({embedded=false}:{embedded?:boolean}={}){
@@ -43,7 +45,7 @@ export function AIRouterWorkspace({embedded=false}:{embedded?:boolean}={}){
   const [editingId,setEditingId]=useState("");
   const [providerId,setProviderId]=useState("openai"); const selected=useMemo(()=>providers.find(p=>p[0]===providerId)||providers[1],[providerId]);
   const [model,setModel]=useState<string>(selected[3]); const [baseUrl,setBaseUrl]=useState<string>(selected[4]); const [authType,setAuthType]=useState<AuthType>(selected[5]); const [apiKey,setApiKey]=useState("");
-  const [selectedTasks,setSelectedTasks]=useState<TaskClass[]>([...tasks]); const [costTier,setCostTier]=useState(3); const [qualityTier,setQualityTier]=useState(3);
+  const [selectedTasks,setSelectedTasks]=useState<TaskClass[]>([...textTasks]); const [costTier,setCostTier]=useState(3); const [qualityTier,setQualityTier]=useState(3);
   useEffect(()=>{
     let cancelled = false;
     void fetch("/api/ai-router",{cache:"no-store"})
@@ -68,7 +70,7 @@ export function AIRouterWorkspace({embedded=false}:{embedded?:boolean}={}){
       <label>Exact model ID<input value={model} onChange={e=>setModel(e.target.value)} required/><small>Use an enabled model ID from your provider account. Availability and provider charges vary.</small></label>
       <details className="dw-detail"><summary>Endpoint and authentication</summary><label>Base URL<input value={baseUrl} onChange={e=>setBaseUrl(e.target.value)} required/></label>{providerId==='custom'&&<label>Authentication<select value={authType} onChange={e=>setAuthType(e.target.value as AuthType)}><option value="bearer">Bearer token</option><option value="x-api-key">API key header</option><option value="none">None</option></select></label>}</details>
       {!(providerId==='ollama'||(providerId==='custom'&&authType==='none'))&&<label>API key<input type="password" value={apiKey} onChange={e=>setApiKey(e.target.value)} autoComplete="off" placeholder="Paste key; leave blank to preserve an existing key"/><small>Stored encrypted on the server. Never included in the dossier or exported brief.</small></label>}
-      {target==='route'&&<><fieldset className="gw-task-picker"><legend>Tasks this route can handle</legend>{tasks.map(t=><label key={t}><input type="checkbox" checked={selectedTasks.includes(t)} onChange={e=>setSelectedTasks(v=>e.target.checked?[...new Set([...v,t])]:v.filter(x=>x!==t))}/>{t}</label>)}</fieldset><div className="gw-ai-tiers"><label>Cost tier (1–5)<input type="number" min={1} max={5} value={costTier} onChange={e=>setCostTier(Number(e.target.value))}/></label><label>Quality tier (1–5)<input type="number" min={1} max={5} value={qualityTier} onChange={e=>setQualityTier(Number(e.target.value))}/></label></div><small>These tiers are your routing preferences. They do not represent measured prices or model quality.</small></>}
+      {target==='route'&&<><fieldset className="gw-task-picker"><legend>Tasks this route can handle</legend>{tasks.map(t=><label key={t}><input type="checkbox" checked={selectedTasks.includes(t)} onChange={e=>setSelectedTasks(v=>e.target.checked?[...new Set([...v,t])]:v.filter(x=>x!==t))}/>{t}</label>)}<small>transcription is speech to text for the voice desk. OpenAI, Groq, Mistral and a custom gateway need a route with only that task; Gemini can combine it with text tasks.</small></fieldset><div className="gw-ai-tiers"><label>Cost tier (1–5)<input type="number" min={1} max={5} value={costTier} onChange={e=>setCostTier(Number(e.target.value))}/></label><label>Quality tier (1–5)<input type="number" min={1} max={5} value={qualityTier} onChange={e=>setQualityTier(Number(e.target.value))}/></label></div><small>These tiers are your routing preferences. They do not represent measured prices or model quality.</small></>}
       <button className="cui-primary" disabled={!!busy||(target==='route'&&selectedTasks.length===0)}>{busy==='save'?'Saving…':target==='primary'?'Save primary engine':editingId?'Save route changes':'Save task route'}</button><small>After saving, use Test to make a small live provider request. A saved key is not a verified connection.</small></div>
     </form><section className="gw-ai-routes"><div className="dw-subheading"><h2>Task routes</h2><p>Used only by workflows wired to the task router. The dossier uses the primary engine above.</p></div>{!state?<p>Loading routes…</p>:state.routes.length===0?<div className="dw-empty"><Icon name="analysis" size={28}/><strong>No extra routes needed yet</strong><p>Start with a primary engine. Add routes when you want task-specific models.</p></div>:state.routes.map(route=><article key={route.id} className="gw-ai-route"><header><span className="dw-icon-tile"><Icon name="analysis"/></span><div><strong>{route.providerLabel}</strong><small>{route.model}</small></div><span className={'dw-badge '+(route.status==='connected'?'dw-observed':'dw-optional')}>{route.status}</span></header><div className="gw-task-tags">{route.taskClasses.map(task=><span key={task}>{task}</span>)}</div><dl><div><dt>Recent runs</dt><dd>{route.health.sampleSize}</dd></div><div><dt>Success rate</dt><dd>{route.health.successRate===null?'Not measured':(route.health.successRate*100).toFixed(0)+'%'}</dd></div><div><dt>Average latency</dt><dd>{route.health.averageLatencyMs===null?'Not measured':route.health.averageLatencyMs+' ms'}</dd></div></dl>{route.lastError&&<p role="alert">{route.lastError}</p>}<div className="gw-provider-actions"><button className="cui-secondary" disabled={!!busy} onClick={()=>edit(route)}>Edit</button><button className="cui-secondary" disabled={!!busy} onClick={()=>void act('test',route.id)}>{busy==='test:'+route.id?'Testing…':'Test route'}</button><button className="dw-source" disabled={!!busy||route.status==='disconnected'} onClick={()=>void act('disconnect',route.id)}>Disconnect</button></div></article>)}</section></div>
     <p className="dw-note">AI drafts do not change business facts, approve implementation or publish a website. Provider quotas and normal account charges apply. Named providers use their official endpoints. Local Ollama uses loopback in a local installation; hosted custom gateways require an isolated HTTPS connector. Changing an endpoint requires entering its key again.</p>

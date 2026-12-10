@@ -3869,3 +3869,23 @@ export const leadFinderSiteChecks=sqliteTable('lead_finder_site_checks',{
   pageStatus:integer('page_status'),state:text('state').notNull(),detail:text('detail').notNull().default(''),factsJson:text('facts_json').notNull().default('{}'),
   contentSha256:text('content_sha256').notNull().default(''),checkedBy:text('checked_by').notNull(),checkedAt:text('checked_at').notNull(),
 },t=>[index('lead_finder_site_check_time_idx').on(t.workspaceId,t.checkedAt),index('lead_finder_site_check_lead_idx').on(t.workspaceId,t.leadId,t.checkedAt)]);
+// Voice desk (drizzle/0084_voice_desk.sql): shadow-mode call cases; recordings are never stored, reviews are append-only.
+export const voiceDeskProfiles=sqliteTable('voice_desk_profiles',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),name:text('name').notNull(),vertical:text('vertical').notNull(),
+  timezone:text('timezone').notNull().default('Europe/Vilnius'),hoursJson:text('hours_json').notNull().default('{}'),maxParty:integer('max_party').notNull().default(0),
+  vocabularyJson:text('vocabulary_json').notNull().default('[]'),updatedBy:text('updated_by').notNull(),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[index('voice_desk_profile_workspace_idx').on(t.workspaceId,t.updatedAt)]);
+export const voiceDeskCases=sqliteTable('voice_desk_cases',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),profileId:text('profile_id').notNull(),source:text('source').notNull(),
+  language:text('language').notNull().default(''),transcript:text('transcript').notNull(),transcriptSha256:text('transcript_sha256').notNull(),
+  audioSha256:text('audio_sha256').notNull().default(''),audioBytes:integer('audio_bytes').notNull().default(0),audioType:text('audio_type').notNull().default(''),
+  sttRouteId:text('stt_route_id').notNull().default(''),sttProvider:text('stt_provider').notNull().default(''),sttModel:text('stt_model').notNull().default(''),
+  readingJson:text('reading_json').notNull(),aiState:text('ai_state').notNull().default('not-requested'),aiJson:text('ai_json').notNull().default(''),
+  status:text('status').notNull().default('new'),statusNote:text('status_note').notNull().default(''),calledBackAt:text('called_back_at'),
+  createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[index('voice_desk_case_workspace_idx').on(t.workspaceId,t.createdAt),index('voice_desk_case_status_idx').on(t.workspaceId,t.status,t.createdAt)]);
+export const voiceDeskReviews=sqliteTable('voice_desk_reviews',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),caseId:text('case_id').notNull(),field:text('field').notNull(),
+  extracted:text('extracted').notNull().default(''),verdict:text('verdict').notNull(),corrected:text('corrected').notNull().default(''),
+  critical:integer('critical').notNull().default(1),reviewedBy:text('reviewed_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[index('voice_desk_review_case_idx').on(t.workspaceId,t.caseId,t.createdAt)]);

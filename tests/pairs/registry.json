@@ -833,6 +833,22 @@
         }
       ],
       "receipt": "tests/completed/studio-intelligence-20261210115607528.json"
+    },
+    {
+      "id": "voice-desk",
+      "purpose": "Voice desk in shadow mode: a Lithuanian and English call reader (request, name, phone, date, time, party size, menu items or services, each with the words it came from, checked against the business profile), speech to text through an AI Router transcription route (multipart upload, audio type read from the bytes, recording not stored, only its hash), an optional AI second reading that keeps only quoted values, staff reviews that are append-only with a gate of 95% over 50 reviewed calls, workspace and role limits, and the Studio chat opening the Calls panel",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/voice-desk/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/voice-desk/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/voice-desk-20261210163147575.json"
     }
   ]
 }

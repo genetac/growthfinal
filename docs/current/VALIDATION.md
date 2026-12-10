@@ -21,6 +21,62 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Voice desk — 10 December 2026
+
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `1a63a51` with the voice desk uncommitted. No speech-to-text or AI provider was called. In the tests, both routes are a fetch stub on a loopback custom route, and the browser copy had no AI route. What the desk does is in the [project context](PROJECT-CONTEXT.md#voice-desk-shadow-mode-10-december-2026).
+
+**New pair `voice-desk`, 16 of 16 passed** with `npm run test:pair` and in `npm run test:complete` (receipt `tests/completed/voice-desk-20261210163147575.json`). The first `test:pair` run passed 15 of 16. The test sent the 8.4 MB upload as a streamed form; when the size limit stopped reading it, Node's form encoder raised `ERR_INVALID_STATE`, an error in the test harness rather than the route. The fixture now sends the encoded bytes, as the worker passes them on. The route was not changed.
+- 9 behavior tests:
+  - a Lithuanian reservation: the request, the name, the phone written as +370, the date, the time ("pusę aštuonių") and the party size, each with its exact words;
+  - a Lithuanian takeaway order with quantities, an English booking, a cancellation with the phone said as words, and a price question recognised as Lithuanian;
+  - checks against the profile: a closed day, a time outside the hours and a party over the limit. A date already past moves to next year with a note, and relative days count from the call's own time;
+  - the AI second reading keeps only values with an exact quote, the comparison shows where the readings agree and differ, and a non-JSON reply is refused;
+  - the route flow: profile, typed call, overview, review, a second review (the first rows kept), a missed field, the call-back status, and deletion together with the reviews;
+  - the gate: 49 reviewed calls are still collecting. At 50 it is met at 96%, and one more wrong review saved in the same instant takes it to 94%;
+  - a recording through the stub: only its SHA-256, size and type are stored. The request carries the file, the model, the language and the words to listen for, and no authorization header. A WAV declared as MP3 is stored as WAV, automatic language sends none, and each transcription is a router run;
+  - with an extraction route connected, the second reading is used and names the route;
+  - the Studio: three "try" messages open the Calls panel, while a price question, "Add voice receptionist" and a bare "test" keep their earlier answers.
+- 7 boundary tests:
+  - a viewer can read but not write or upload, and a member limited to one business is refused. Nothing is stored;
+  - another workspace sees nothing. It gets 404 when it reviews, changes the status of or deletes a call, types a call against the profile, or edits the profile;
+  - no route (409 `AI_ROUTE_REQUIRED`), a failing route (502) and silence (422) store no case;
+  - refused before the provider is asked: an image or a script (415), an empty file (400), a file over 7 MB (413), a body over 8 MB (413), no file (400), an unknown profile (404), an unsupported language (400) and a JSON body (415);
+  - invalid profiles, transcripts, reviews and statuses, and invalid JSON (400). The trigger refuses a direct `UPDATE` of a review;
+  - multipart is accepted only on `/api/voice-desk/audio`, a cross-site upload is refused (403), and the worker's longer read deadline covers only this path;
+  - transcription is refused for Anthropic and for a speech-endpoint route that also has text tasks. A route saved without tasks excludes it, and a speech route that was saved but not tested is not offered.
+
+**Kept tests revised.** Migration `0084` changed the counts pinned in two kept stage-1 tests:
+- `tests/d1-migration-chain.test.mjs`: 83 migrations, the last file and the trigger list;
+- `tests/d1-upgrade-transition.test.mjs`: 42 applied migrations, 218 tables and the trigger list.
+
+Both revisions are recorded in `tests/archive/stage-1.json` with the previous and new SHA-256. Run alone, the two files passed 12 of 12.
+
+**Also found and fixed in this change:**
+- The atlas graph (`lib/atlas.generated.ts`) had been stale since `5c39754`: its source digest no longer matched `lib/`. `npm run atlas:build` rebuilt it, and only the digest changed. `npm run verify:atlas` passes, and so does the `atlas-graph` pair (10 of 10).
+- Reviews saved in the same millisecond were ordered by their random ids. They now count in save order, which the gate test covers.
+- A speech route's connection test was logged as a classification run. It is now a transcription run.
+- Found in the browser check:
+  - the AI Router form, edited in this change, started every new route with `transcription` ticked. The router refuses transcription on a route that cannot take it alone, so every new route except a Gemini one would have been refused when saved. New routes start with the seven text tasks again, and the form explains the speech task;
+  - the accuracy card did not change after a review until the page was reloaded. The page now reads the overview again after each review or status change;
+  - with no speech route, Record and Upload were disabled without saying why. Each now says where to connect a route.
+
+**Browser check.** A throwaway copy of the working tree with its own local database, the Vite dev server, the local owner and no AI route. `node scripts/migrate-local.mjs` applied `0084` to the copy's local D1 (9 commands); the owner's local database was not touched. Widths: the pane (731–1009 px) and 375×812.
+- Saved the example restaurant's profile, then read the Lithuanian reservation example: six fields, each highlighted in the transcript.
+- Reviewed it with three fields right and the time wrong (20:00), then marked the time right. The accuracy card read 75% (3 of 4), then 100% (4 of 4), with 49 more calls to review before the gate.
+- In the Studio, "Noriu išbandyti skambučių atsiliepimą" opened the Calls tab with the desk inside it, showing the same profile and call.
+- Record and Upload were disabled and said why. In AI Router, a new route's task list started without transcription, with the note.
+- Nothing overflowed at either width, and the header links were visible. The final pages logged no console errors; the two listed came from loads before the server restart and the migration.
+
+**Full runs.**
+- `npm run typecheck`: exit 0. eslint on the 22 changed source and test files: 0 errors and 0 warnings. Both ran after the last edit.
+- `node tests/run-all-tests.cjs`, the current stage: 376 tests, 374 passed, 2 failed. The two failures are the Growth Rules tests, because `ast-grep` is not installed, as in earlier runs. The first run also failed the atlas test (above). The last two page edits (the route hints and the AI Router default) came after this run; no test reads those files.
+- `npm run test:regression` with `PYTHONUTF8=1`:
+  - run 1: 524 tests, 518 passed, 4 failed, 2 skipped. The four were the migration counts above;
+  - run 2, after the revisions: 521 passed, 1 failed, 2 skipped. The failure was Scrapling's `test_concurrency_cap_holds` timing check (2 != 1), run while the preview server was starting. It passed alone (1 of 1), and the Scrapling code is unchanged;
+  - run 3, after every edit and with the preview server stopped: 524 tests, 522 passed, 0 failed, 2 skipped.
+
+**Not verified:** a real speech-to-text or AI provider, a real microphone, accuracy on real Lithuanian callers or consented recordings, telephony, a hosted deployment and screen readers. The desk is a Growth OS host feature, not a client kit, so it has no PHP side.
+
 ## Studio — 10 December 2026
 
 Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `45da19f` with the studio uncommitted. No AI provider was called. The tests use a fake runner, or a fresh database with no AI route. The browser copy had no AI route and no provider connection. What the studio does is in the [project context](PROJECT-CONTEXT.md#studio-10-december-2026).
