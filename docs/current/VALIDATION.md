@@ -61,7 +61,7 @@ Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `45da19f` with the 
 
 **Full runs.**
 - `node tests/run-all-tests.cjs`, the current stage: 360 tests, 358 passed, 2 failed. The two failures are the Growth Rules tests, because `ast-grep` is not installed, as in earlier runs.
-- `npm run test:regression` with `PYTHONUTF8=1`: 524 tests, 521 passed, 1 failed and 2 skipped. The failure was the generator's stale-pack check after the W1 type fix (above). After the packs were regenerated, that test file passed on its own (3 of 3). A full rerun was started, but its result is not recorded here.
+- `npm run test:regression` with `PYTHONUTF8=1`: 524 tests, 521 passed, 1 failed and 2 skipped. The failure was the generator's stale-pack check after the W1 type fix (above). After the packs were regenerated, that test file passed on its own (3 of 3). The full rerun then passed: 524 tests, 522 passed, 0 failed and 2 skipped.
 
 **Browser check.** A throwaway copy of the working tree with its own local database (the owner's local database was not touched), the Vite dev server, the local owner. Widths: an 800 px pane, 1440×900 and 375×812.
 - Conversations: a restaurant plan, "Add all 6", a CRM question, a price question and a furniture-workshop search. The Map, Solution, Leads and Work tabs followed each answer. The totals matched the arithmetic (€4,030 one-time for seven areas).
