@@ -21,6 +21,62 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Studio — 10 December 2026
+
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `45da19f` with the studio uncommitted. No AI provider was called. The tests use a fake runner, or a fresh database with no AI route. The browser copy had no AI route and no provider connection. What the studio does is in the [project context](PROJECT-CONTEXT.md#studio-10-december-2026).
+
+**New pair `studio-intelligence`, 17 of 17 passed** with `npm run test:pair` and in `npm run test:complete` (receipt `tests/completed/studio-intelligence-20261210115607528.json`).
+- 9 behavior tests:
+  - suggestions for a restaurant owner. The module asked for comes first, then the usual set minus what is already chosen, each with its reason and starting price. The foundations they would add are named, and nothing is selected;
+  - Lithuanian: a café owner in Kaunas, and a furniture maker who needs cutting plans and quotes;
+  - lead searches in English and Lithuanian: an accented town, a town abroad, no town, and a bare "restaurants in Vilnius";
+  - an owner who wants more customers gets a plan, not a search for competitors;
+  - a module's links, from the catalog: what it adds, what needs it, what is chosen with it;
+  - prices: the totals by cadence equal the welcome catalog's estimate; areas sold after a consultation are named; packages cover two or more chosen areas;
+  - add and remove: automatic foundations, and a module that stays because another choice needs it;
+  - the AI hint is used only for a message the planner did not understand, and unknown ids are dropped. The prompt carries the catalog and the message, nothing from the workspace;
+  - the endpoint answers same-origin JSON with the planner's answer and stores nothing.
+- 8 boundary tests:
+  - no selection change unless the message says add or remove: 19 messages, including a search that names a module;
+  - unknown ids in the selection, actions and hints are ignored; frozen inputs stay unchanged; the same message gives the same answer;
+  - only the first 2,000 characters are read, and the planner makes no network request;
+  - place names are validated: script tags, query syntax and an over-long hint are refused; Lithuanian town forms are recognised;
+  - a business type remembered from earlier drives suggestions only when the message asks for them;
+  - an AI hint cannot override the planner. A missing route, non-JSON, an array, null, a string and a thrown error all fall back to the planner; fenced JSON is accepted;
+  - the endpoint refuses a cross-site post (403); bad JSON, a non-object, an empty or over-long message (400); and a body over 16 KiB (413). None of these stores anything. With no AI route it falls back and says so. A read-only member gets 403 for the AI and 200 for the planner;
+  - the page sends one kind of POST, to the planner, and the Work panel only reads. A prepared search only fills the form. `/studio` and `/api/studio` are workspace paths, and `/app` stays public.
+
+**Mutation check.** Three deliberate defects were put in one at a time, and each made tests fail. The files were restored byte for byte after each. This ran when the pair had 16 tests; the 17th was added after the browser check.
+- Suggestions selected automatically: 4 failing tests.
+- AI ids not checked against the catalog: 2.
+- The AI permission check removed: 1.
+
+**Also found and fixed in this change:**
+- `npm run typecheck` failed on W1's `client-runtime-adapters/modules/workshop/store.ts`: `largestOffcut` was typed as `never`. A type annotation fixes it; the JavaScript after type stripping is unchanged, and the type check now passes.
+  - Generated client kits embed the pack's source, so the generator's `--check` in the regression suite reported stale packs. `node scripts/generate-client-module-packs.mjs` regenerated `lib/client-module-packs.generated.ts` and its metadata.
+  - Only the workshop pack's SHA-256 changed. Its version stays 1.0.0, because W1 was never pushed or released.
+  - The PHP twin is unchanged. The pairs `workshop-node` (7 of 7) and `workshop-php` (2 of 2) passed again.
+- eslint on the changed files found three `react-hooks/set-state-in-effect` errors in `app/leads/lead-finder.tsx`. Two came from the committed lead finder (`45da19f`) and one from the new prefill. The effects now defer their updates with `queueMicrotask`, as other screens do. The changed files now show 0 errors and 0 warnings.
+- The workspace area switch overflowed the collapsed 70 px sidebar (701–1000 px wide), already with two links. It now stacks.
+
+**Full runs.**
+- `node tests/run-all-tests.cjs`, the current stage: 360 tests, 358 passed, 2 failed. The two failures are the Growth Rules tests, because `ast-grep` is not installed, as in earlier runs.
+- `npm run test:regression` with `PYTHONUTF8=1`: 524 tests, 521 passed, 1 failed and 2 skipped. The failure was the generator's stale-pack check after the W1 type fix (above). After the packs were regenerated, that test file passed on its own (3 of 3). A full rerun was started, but its result is not recorded here.
+
+**Browser check.** A throwaway copy of the working tree with its own local database (the owner's local database was not touched), the Vite dev server, the local owner. Widths: an 800 px pane, 1440×900 and 375×812.
+- Conversations: a restaurant plan, "Add all 6", a CRM question, a price question and a furniture-workshop search. The Map, Solution, Leads and Work tabs followed each answer. The totals matched the arithmetic (€4,030 one-time for seven areas).
+- The prepared search filled the Leads form with carpenter, Kaunas and LT. No search ran: the page made only GET requests, plus `POST /api/studio` when the AI box was ticked. Ticked, an unrelated request fell back without a route and said so. The console showed no errors from the page.
+- It found five problems, now fixed:
+  - a search for other businesses changed the planned business's type;
+  - "Best for: all" now reads "Any kind of business";
+  - a remembered business type answered every later message with suggestions, so unrelated requests never reached the AI router (now covered by the pair);
+  - on phones, cramped header pills, card headers and price lists;
+  - the area-switch overflow above.
+- A deliberately damaged stored conversation rendered its valid messages as text. The invalid entries were dropped, and the page kept working.
+- No lead search, website check or AI provider call was made.
+
+**Not verified:** a real AI route, a hosted deployment and screen readers. The studio itself is a Growth OS host feature, not a client kit, so it has no PHP side.
+
 ## Lead finder — 10 December 2026
 
 Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `d1df21a` with the lead finder uncommitted. Controlled fixtures only: a recorded Overpass answer and fake websites. No request went to the live Overpass API or to a real website. What the finder does is in the [project context](PROJECT-CONTEXT.md#lead-finder-10-december-2026).

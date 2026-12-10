@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "studio-intelligence",
+  "status": "completed",
+  "completedAt": "2026-12-10T11:56:07.528Z",
+  "sourceBaseCommit": "45da19f3a40a7ad5305ae3122e98bbd0a392b808",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/studio-intelligence/behavior.test.mjs tests/pairs/studio-intelligence/boundaries.test.mjs",
+  "result": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "c65d3d8492be6a037095586989616f64fac24ebc1f1dd94a0bfccf228f43a717",
+  "testFiles": [
+    {
+      "path": "tests/pairs/studio-intelligence/behavior.test.mjs",
+      "sha256": "697aec74db4927607fc36c1ef75a82c1df8f0e68361ac357f03a10412115ce43"
+    },
+    {
+      "path": "tests/pairs/studio-intelligence/boundaries.test.mjs",
+      "sha256": "896c7c35a3703c6313cf4e0323ee76a69a428ee6351e89c3754a69102d548fa8"
+    }
+  ]
+}

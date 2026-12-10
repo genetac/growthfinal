@@ -6,6 +6,8 @@
 .ws-area-switch{display:flex;background:#edf1eb;border:1px solid #dce4d9;padding:4px;margin:18px 16px 25px;border-radius:10px;gap:4px}
 .ws-area-switch a{flex:1;text-align:center;font-size:13px;font-weight:650;padding:8px;border-radius:6px;color:#596b61;text-decoration:none}
 .ws-area-switch a[aria-current=page]{background:#fff;color:#173e31;box-shadow:0 1px 4px #25382a15}
+/* The collapsed 70px sidebar (701-1000px) stacks the area links instead of letting them overflow. */
+@media(min-width:701px) and (max-width:1000px){.ws-area-switch{flex-direction:column;margin:14px 0 18px;padding:3px;gap:2px}.ws-area-switch a{padding:6px 0;font-size:11px}}
 .ws-tools summary{font-size:12px;font-weight:650;padding:14px 8px;cursor:pointer;color:#617467}
 .ws-tools nav{display:grid;gap:3px}.ws-tools nav button,.ws-tools nav a{font-size:12px!important}
 .ms-workspace{padding:32px clamp(18px,2.6vw,46px) 50px;max-width:1900px;margin:auto}

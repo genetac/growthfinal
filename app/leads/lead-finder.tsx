@@ -24,10 +24,17 @@ async function api<T>(body?: Record<string, unknown>, query = ''): Promise<T> {
   return result as T;
 }
 
-export function LeadFinder({ embedded = false }: { embedded?: boolean }) {
+/** A search the studio prepared. It only fills the form: the search runs when the user presses the button. */
+export type LeadSearchPrefill = { typeId: string; area: string; country: string; nonce: number };
+
+export function LeadFinder({ embedded = false, prefill }: { embedded?: boolean; prefill?: LeadSearchPrefill | null }) {
   const [overview, setOverview] = useState<Overview | null>(null);
   const [page, setPage] = useState<LeadPage>({ leads: [], total: 0, limit: 100, offset: 0 });
   const [search, setSearch] = useState({ typeId: 'restaurant', customTag: '', areaKind: 'name', name: '', country: 'LT', south: '', west: '', north: '', east: '', limit: '200' });
+  useEffect(() => {
+    if (!prefill || !leadTypes.some(type => type.id === prefill.typeId)) return;
+    queueMicrotask(() => setSearch(current => ({ ...current, typeId: prefill.typeId, areaKind: 'name', name: prefill.area || current.name, country: prefill.country || current.country })));
+  }, [prefill]);
   const [list, setList] = useState({ csv: '', listName: '', typeId: '', country: 'LT' });
   const [filters, setFilters] = useState({ runId: '', status: '', website: 'any', search: '', offset: 0 });
   const [selected, setSelected] = useState<string[]>([]);
@@ -42,8 +49,8 @@ export function LeadFinder({ embedded = false }: { embedded?: boolean }) {
     setPage(result);
     setSelected(current => current.filter(id => result.leads.some(lead => lead.id === id)));
   }, [query]);
-  useEffect(() => { loadOverview().catch(problem => setError(problem.message)); }, [loadOverview]);
-  useEffect(() => { loadLeads().catch(problem => setError(problem.message)); }, [loadLeads]);
+  useEffect(() => { queueMicrotask(() => { loadOverview().catch(problem => setError(problem.message)); }); }, [loadOverview]);
+  useEffect(() => { queueMicrotask(() => { loadLeads().catch(problem => setError(problem.message)); }); }, [loadLeads]);
 
   const act = async (name: string, work: () => Promise<string>) => {
     setBusy(name); setError(''); setNotice('');

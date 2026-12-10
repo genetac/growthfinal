@@ -817,6 +817,22 @@
         }
       ],
       "receipt": "tests/completed/lead-finder-20261210111330612.json"
+    },
+    {
+      "id": "studio-intelligence",
+      "purpose": "Chat-first studio: a built-in planner (English and Lithuanian) that infers module suggestions with prices, prepares lead searches, explains how modules connect and prices a selection separately or as packages; an optional AI router hint checked against the catalog; refusals for automatic selection changes, unknown ids, unsafe place names, cross-site, malformed, oversized and read-only AI requests.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/studio-intelligence/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/studio-intelligence/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/studio-intelligence-20261210115607528.json"
     }
   ]
 }

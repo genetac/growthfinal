@@ -91,6 +91,14 @@ Not built yet:
 - **Tests.** Pair `engine-approvals`, 11 tests ([validation](VALIDATION.md#engine-approval-screen--9-december-2026)).
 - **Not built.** Notifying owners of new requests (the screen shows them only when opened), standing approvals for live channels (U-9), and a security review by a second person.
 
+### Chat-first studio (10 December 2026)
+
+**Status: built and tested locally on `feature/engine-atlas`. Not pushed, merged or deployed.** `/studio` is a first Studio view on Growth OS data and permissions, as I2 proposes. Nothing was copied from Connect's shell.
+- **What it is.** A chat with a deterministic planner on the left; the Atlas map, the solution with prices, the lead finder and engine approvals on the right.
+- **AI.** An optional AI-router hint is checked against the catalog and cannot change the selection.
+- **Not wired.** Connect's builder and generation commands, and Survibe's gateway.
+- **Details.** See the [project context](PROJECT-CONTEXT.md#studio-10-december-2026).
+
 ### Audit findings checked on 8 December
 
 | Finding | Status | Evidence |

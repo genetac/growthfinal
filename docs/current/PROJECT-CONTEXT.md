@@ -42,6 +42,32 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
   - one activity-event append helper.
 - **Open.** U-2 and U-4 to U-8 are not decided. Phases I0–I6 are not started here, and M0 plus W0-01/W0-02 stay first. The Growth OS side of the decision is built locally since 8 December (next section).
 
+## Studio (10 December 2026)
+
+The owner asked for one package that behaves first as an AI agent chat, with every module, the module map and the integrations on the right, so the system helps people choose and connect business solutions. The first slice is built and tested locally on `feature/engine-atlas`. It is not pushed, merged or deployed.
+
+- **Page:** `/studio`, a signed-in workspace path (unlike the public `/app`). Admins reach it from the area switch: User · Admin · Studio. The chat is on the left. The right panel has four tabs:
+  - **Map:** the Atlas map, with the focused module's outcome, starting price and Add or Remove.
+  - **Solution:** the chosen areas and the foundations added automatically. It shows starting prices for each area, totals by cadence, and the packages that cover two or more chosen areas. It links to the module workspace and the quote request.
+  - **Leads:** the lead finder, embedded.
+  - **Work:** open engine approvals, recent lead searches with today's budget, and links to research, the AI router and settings.
+  - On narrow screens one side shows at a time, with a Chat/Panel switch.
+- **Planner:** `lib/studio-intelligence.ts` is deterministic and reads English and Lithuanian. Accents are folded by `lib/text-fold.ts`, now shared with the lead finder. It reads one message with the current selection and answers with one of these:
+  - Suggested modules for a described business. Each is inferred, with its reason and starting price. Nothing is chosen until the person presses Add.
+  - A prepared lead search (type, place, country). It only fills the Leads form; the search runs when the person presses Search.
+  - How a module connects: what it adds automatically, what needs it and what is often chosen with it.
+  - Prices for the selection, as above. Areas sold after a consultation are named. Prices are proposals for a scope review; nothing is charged.
+  - Only "add …" and "remove …" messages change the selection. The reply says when a module stays because another choice needs it.
+  - A business type remembered from earlier drives suggestions only when the message asks for them.
+- **Shared selection:** the studio and the module workspace (`/app`) use the same session-storage key, so a selection made in one shows in the other in the same browser session. The conversation is kept in session storage only; the server stores nothing.
+- **Optional AI:** with "Use my AI router for unclear requests" ticked, a message the planner did not understand goes to `POST /api/studio`.
+  - Only owners and admins may use it; a read-only member gets 403.
+  - The endpoint calls the AI router with task class `classification`: JSON, temperature 0, one attempt.
+  - The answer is only a hint. Ids the catalog does not know are dropped. It cannot change the selection or override what the planner understood.
+  - With no route connected, the planner answers and says so.
+- **Tests:** pair `studio-intelligence`, 17 of 17 ([validation](VALIDATION.md#studio--10-december-2026)).
+- **Not built:** answers written by a language model (the AI only classifies), server-side conversation history, a confirmed business's dossier in the chat, design generation, the CAD-style workshop editor in the panel, Connect or Survibe commands, and voice input.
+
 ## Lead finder (10 December 2026)
 
 The owner asked for a bulk business finder: choose a business type and an area, get every match with its contact details, see which modules could help each one, and send the right ones to research. It is built and tested locally on `feature/engine-atlas`. It is not pushed, merged or deployed, and it has never run against the live map service or a real website.
@@ -64,6 +90,7 @@ The owner directed the Workshop OS intelligence (Connect's [master plan](https:/
 
 - **Code:** client module pack `workshop` (Node and PHP twin) with solution `furniture-workshop`, industry starter `furniture`, wave W3 and a runbook card. Commands `import-project` and `resize-module`; nine read views; append-only revisions with input and result hashes.
 - **Tests:** pairs `workshop-node` (7) and `workshop-php` (2 parity runs). Three completed pairs and two kept tests were revised for the 62nd catalog area, with new receipts and ledger revisions ([validation](VALIDATION.md#furniture-workshop-pack-w1--9-december-2026)). The current stage passes apart from the two Growth Rules tests (`ast-grep` is not installed), and the regression suite passes.
+- **Type fix (10 December):** `npm run typecheck` failed on `store.ts`, because `largestOffcut` was typed as `never`. A type annotation fixed it during the studio change; the stripped JavaScript is the same. The generated kits embed the source, so they were regenerated: only the pack's SHA-256 changed, and its version stays 1.0.0 because W1 was never released ([validation](VALIDATION.md#studio--10-december-2026)).
 - **Not built:** the 3D workspace (W2, proposed next), quotes, edge banding, catalogs, offcut stock, DXF, CNC, production links and workshop MCP tools. The release manifests need the deliberate re-freeze after this change.
 
 ## Engine host (8 December 2026, `feature/engine-atlas` @ `62cebeb`)

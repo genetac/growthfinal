@@ -12,6 +12,9 @@ import { customLeadSelector, leadType, leadTypes, type LeadSelector } from './le
 import { parseCsv, toCsv } from './lead-finder-csv';
 import { robotsVerdict } from './lead-finder-robots';
 import { industryStarters } from './solution-catalog';
+import { searchFold } from './text-fold';
+
+export { searchFold };
 
 export const LEAD_FINDER_AGENT = 'GrowthOS-LeadFinder';
 export const LEAD_FINDER_USER_AGENT = 'GrowthOS-LeadFinder/1.0';
@@ -340,12 +343,6 @@ export function possibleDuplicate(lead: Pick<LeadObservation, 'name' | 'city' | 
 
 async function workspaceBusinesses(ctx: LeadFinderContext): Promise<BusinessRow[]> {
   return await all(ctx.db.prepare('SELECT id, name, city, phone, website FROM businesses WHERE workspace_id = ?1').bind(ctx.workspaceId)) as BusinessRow[];
-}
-
-/** Lower case without accents, so "zalias" or "žalias" finds "Žalias": SQLite LIKE folds ASCII letters only. */
-const UNFOLDED: Record<string, string> = { ß: 'ss', æ: 'ae', œ: 'oe', ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i' };
-export function searchFold(text: string): string {
-  return text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[ßæœøłđðþı]/g, char => UNFOLDED[char]).replace(/\s+/g, ' ').trim();
 }
 
 /** "1 business", "3 businesses". */

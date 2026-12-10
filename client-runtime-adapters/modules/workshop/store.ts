@@ -220,7 +220,7 @@ function measure(sheets:Sheet[],W:number,H:number,minLeft:number){
   for(const r of offcuts){const a=r[2]*r[3];offcutArea+=a;if(!largest||a>largest.w*largest.h)largest={w:r[2],h:r[3]};}
   return {placements:s.placed,offcuts,cuts:s.cuts,partsArea:used};});
  const total=sheets.length*W*H;
- return {sheets:out,summary:{sheets:sheets.length,partsArea:parts,offcutArea,scrapArea:Math.max(0,total-parts-offcutArea),largestOffcut:largest,cuts}};
+ return {sheets:out,summary:{sheets:sheets.length,partsArea:parts,offcutArea,scrapArea:Math.max(0,total-parts-offcutArea),largestOffcut:largest as {w:number;h:number}|null,cuts}};
 }
 type Measured=ReturnType<typeof measure>;
 /** Fewer sheets, then less scrap, then a larger single offcut, then fewer cuts; the first strategy wins a tie. */
