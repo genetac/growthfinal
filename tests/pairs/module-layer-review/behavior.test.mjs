@@ -6,9 +6,10 @@ import {execFileSync} from 'node:child_process';
 import {allModuleLayerPlans,moduleLayerIds} from '../../../lib/module-layer-review.ts';
 import {solutions} from '../../../lib/solution-catalog.ts';
 
-test('all 61 catalogue areas retain the runbook and have ten separately inspectable layers',()=>{
+test('all 62 catalogue areas retain the runbook and have ten separately inspectable layers',()=>{
  const plans=allModuleLayerPlans(),digest=createHash('sha256').update(readFileSync('docs/current/MODULE-IMPLEMENTATION-RUNBOOK.md')).digest('hex');
- assert.equal(plans.length,61);assert.deepEqual(plans.map(p=>p.id),solutions.map(s=>s.id));
+ // Revision 2026-12-09: the furniture-workshop solution (workshop pack) makes 62 catalog areas.
+ assert.equal(plans.length,62);assert.deepEqual(plans.map(p=>p.id),solutions.map(s=>s.id));
  for(const plan of plans){assert.deepEqual(plan.layers.map(l=>l.id),[...moduleLayerIds]);assert.equal(plan.buildSteps.length,3);assert.ok(plan.standaloneResult);assert.ok(plan.criticalProof);assert.equal(plan.runbookSourceSha256,digest);assert.match(plan.boundary,/do not certify/);}
  execFileSync(process.execPath,['scripts/generate-module-runbook-plan.mjs','--check']);
 });

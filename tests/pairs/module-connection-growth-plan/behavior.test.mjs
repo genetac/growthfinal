@@ -9,7 +9,8 @@ import {moduleWorkspaceModel} from '../../../lib/module-workspace.ts';
 import {buildBusinessGrowthPlan} from '../../../lib/business-growth-plan.ts';
 
 test('every capability exposes all declared requirements and recommendations, with source-backed read bindings',()=>{
- assert.equal(solutions.length,61);
+ // Revision 2026-12-09: the furniture-workshop solution (workshop pack) makes 62 catalog areas.
+ assert.equal(solutions.length,62);
  for(const s of solutions){
   for(const id of [...s.requires,...s.recommends])assert.ok(moduleConnections.some(c=>c.from===s.id&&c.to===id),s.id+' -> '+id);
   for(const id of moduleWorkspaceModel([s.id]).selected)assert.ok(solutions.some(row=>row.id===id));
@@ -18,7 +19,7 @@ test('every capability exposes all declared requirements and recommendations, wi
  for(const binding of nativeModuleBindings){assert.ok(solutions.some(s=>internalModuleConnections(s.id).includes(binding))||moduleConnections.some(c=>c.sourceBindings.includes(binding)),binding.consumer+' is navigable within or between capabilities');assert.ok(existsSync(new URL('../../../'+binding.node,import.meta.url)));assert.ok(existsSync(new URL('../../../'+binding.php,import.meta.url)));}
  for(const c of moduleConnections.filter(c=>c.implementation==='native-source')){assert.ok(c.sourceBindings.length);assert.match(c.dataFlow,/read model/);assert.match(c.dataFlow,/does not imply automatic writes/);}
  const report=JSON.parse(execFileSync(process.execPath,['scripts/audit-module-connections.mjs'],{cwd:new URL('../../../',import.meta.url),encoding:'utf8'}));
- assert.equal(report.capabilities,61);assert.deepEqual(report.missing,[]);assert.equal(report.liveVerified,0);
+ assert.equal(report.capabilities,62);assert.deepEqual(report.missing,[]);assert.equal(report.liveVerified,0);
 });
 
 test('business goals, industry and existing systems produce different proposed workflows and separate support choices',()=>{

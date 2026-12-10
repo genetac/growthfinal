@@ -18,8 +18,9 @@ test('one public website observation supports two distinct client proposals',asy
   const [visibility,rebuild]=await Promise.all(['visibility','rebuild'].map(direction=>
     buildWebsiteImplementationPlan(source,{...input,direction})
   ));
-  assert.equal(visibility.features.length,61);
-  assert.equal(rebuild.features.length,61);
+  // Revision 2026-12-09: the furniture-workshop solution (workshop pack) makes 62 catalog areas.
+  assert.equal(visibility.features.length,62);
+  assert.equal(rebuild.features.length,62);
   assert.deepEqual(visibility.source,rebuild.source);
   assert.notEqual(visibility.version,rebuild.version);
   assert.equal(visibility.recipe.runtime,null);

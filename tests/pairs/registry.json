@@ -464,7 +464,7 @@
           "path": "tests/pairs/website-proposal-directions/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/website-proposal-directions-20261108124845286.json"
+      "receipt": "tests/completed/website-proposal-directions-20261209133841897.json"
     },
     {
       "id": "collector-website-repair",
@@ -512,7 +512,7 @@
           "path": "tests/pairs/connected-module-workspace/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/connected-module-workspace-20261108193232114.json"
+      "receipt": "tests/completed/connected-module-workspace-20261209133834381.json"
     },
     {
       "id": "client-website-review",
@@ -532,7 +532,7 @@
     },
     {
       "id": "module-connection-growth-plan",
-      "purpose": "All 61 capabilities expose required and recommended connections, source-backed read models and honest runtime boundaries; individual business workflows preserve owner reports, optional scope and separately agreed connection support.",
+      "purpose": "All 62 capabilities expose required and recommended connections, source-backed read models and honest runtime boundaries; individual business workflows preserve owner reports, optional scope and separately agreed connection support.",
       "status": "completed",
       "tests": [
         {
@@ -544,7 +544,7 @@
           "path": "tests/pairs/module-connection-growth-plan/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/module-connection-growth-plan-20261109013934386.json"
+      "receipt": "tests/completed/module-connection-growth-plan-20261209133838051.json"
     },
     {
       "id": "php-runtime-preflight",
@@ -769,6 +769,38 @@
         }
       ],
       "receipt": "tests/completed/engine-approvals-20261208222501736.json"
+    },
+    {
+      "id": "workshop-node",
+      "purpose": "Workshop pack (Node): the configurator calibration chest reproduces its cut list, hardware, sheets and estimate; imports and size changes save append-only revisions whose hashes recalculate; 120 seeded random projects pass the sheet plan validator (every piece placed once or listed, inside the sheet, a kerf apart, turned only where allowed); invalid files, stale revisions, oversize requests and foreign access are refused.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/workshop-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/workshop-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/workshop-node-20261209171024581.json"
+    },
+    {
+      "id": "workshop-php",
+      "purpose": "Workshop pack PHP twin: request-by-request parity with Node, including stored result hashes, 30-module sheet plans, size changes and every refusal; revisions stay append-only in PHP.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/workshop-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/workshop-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/workshop-php-20261209171030796.json"
     }
   ]
 }

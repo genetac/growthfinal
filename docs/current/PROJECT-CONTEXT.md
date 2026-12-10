@@ -42,6 +42,14 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
   - one activity-event append helper.
 - **Open.** U-2 and U-4 to U-8 are not decided. Phases I0–I6 are not started here, and M0 plus W0-01/W0-02 stay first. The Growth OS side of the decision is built locally since 8 December (next section).
 
+## Furniture workshop pack, W1 (9 December 2026, uncommitted on `feature/engine-atlas`)
+
+The owner directed the Workshop OS intelligence (Connect's [master plan](https://github.com/gottogreatgod-cmyk/Connect/blob/feat/workshop-terminal-foundation/docs/WORKSHOP-OS-MASTER-PLAN.md) and the Lithuanian cabinet configurator `Baldu-projektuokle-shop-ready-v1.0.html`) into this repository, and asked for easier size changes from the 3D view. W1 is built and tested locally, not committed or deployed. The [platform plan](UNIFIED-PLATFORM-PLAN.md#workshop-os-in-growthfinal-9-december-2026) has the design, the stage-by-stage check against the master plan and the next steps.
+
+- **Code:** client module pack `workshop` (Node and PHP twin) with solution `furniture-workshop`, industry starter `furniture`, wave W3 and a runbook card. Commands `import-project` and `resize-module`; nine read views; append-only revisions with input and result hashes.
+- **Tests:** pairs `workshop-node` (7) and `workshop-php` (2 parity runs). Three completed pairs and two kept tests were revised for the 62nd catalog area, with new receipts and ledger revisions ([validation](VALIDATION.md#furniture-workshop-pack-w1--9-december-2026)). The current stage passes apart from the two Growth Rules tests (`ast-grep` is not installed), and the regression suite passes.
+- **Not built:** the 3D workspace (W2, proposed next), quotes, edge banding, catalogs, offcut stock, DXF, CNC, production links and workshop MCP tools. The release manifests need the deliberate re-freeze after this change.
+
 ## Engine host (8 December 2026, `feature/engine-atlas` @ `62cebeb`)
 
 Growth OS now implements the production side of the engine's Host Integration Port v1, as shipped in Survibe Connect 0.3.0. It is committed as `62cebeb` and pushed on `feature/engine-atlas`, with no pull request yet. It is not merged or deployed. Its HTTP interface (R1, `/api/v1/engine`) was built, tested and committed as `ac49b6d` on the same branch later that day, then pushed with the re-frozen release manifests. On 9 December the approval screen, where people decide the engine's approval requests, was built, tested and committed as `6ebb030`, then pushed. The [unified platform plan](UNIFIED-PLATFORM-PLAN.md#review-update-8-december-2026) has the details, the limits and the audit of the same day, [R1](UNIFIED-PLATFORM-PLAN.md#workshop-os-and-the-tool-router-proposed) the interface and the [approval screen](UNIFIED-PLATFORM-PLAN.md#approval-screen-9-december-2026) its own section.

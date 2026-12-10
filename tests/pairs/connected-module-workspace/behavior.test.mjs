@@ -7,7 +7,8 @@ import {projection} from './fixtures.mjs';
 
 
 test('all catalog modules have navigable relationships and build selection closes over required dependencies',()=>{
-  assert.equal(solutions.length,61);
+  // Revision 2026-12-09: the furniture-workshop solution (workshop pack) makes 62 catalog areas.
+  assert.equal(solutions.length,62);
   for(const solution of solutions){
     const model=moduleWorkspaceModel([solution.id]);
     assert.deepEqual(model.explicit,[solution.id]);

@@ -31874,9 +31874,9 @@
     "reviewedAt": "2026-11-09",
     "method": "Catalog and declared connection source audit. Literal integration() reads are indexed from all pack stores; matching view names are checked for presence in PHP source. This does not prove arbitrary event delivery, provider operation or client acceptance.",
     "summary": {
-      "capabilities": 61,
-      "backendPacks": 60,
-      "relationships": 141,
+      "capabilities": 62,
+      "backendPacks": 61,
+      "relationships": 143,
       "nativeReadBindings": 11,
       "liveVerified": 0
     },
@@ -33927,6 +33927,56 @@
             "phpSourcePresent": true
           }
         ],
+        "liveVerified": false
+      },
+      {
+        "id": "furniture-workshop",
+        "title": "Furniture workshop: cut lists, sheet plans & estimates",
+        "delivery": "client-kit",
+        "modules": [
+          "workshop"
+        ],
+        "sourceSlices": [
+          {
+            "pack": "workshop",
+            "partial": false,
+            "note": ""
+          }
+        ],
+        "node": [
+          {
+            "id": "workshop",
+            "status": "limited",
+            "note": "Generated Node source imports a cabinet configurator project (Baldų projektuoklė, schema 3) into immutable, append-only revisions that record the engine version and SHA-256 hashes of the input and the result. It calculates parts with stable IDs, hardware counts, the cut list, deterministic sheet plans and an estimate in integer tenths of a millimetre and minor currency units, and checks the configurator's calibration project. Changing a module's width, height or depth saves the next revision. Edge banding, offcut stock, quotes, DXF and CNC output are not included; links to quotes and inventory are planned. Actual build, host and client acceptance remain open."
+          }
+        ],
+        "php": [
+          {
+            "id": "workshop",
+            "status": "limited",
+            "note": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack, including the stored result hashes, is checked in tests/pairs/workshop-php. Actual PHP host acceptance remains open."
+          }
+        ],
+        "required": [],
+        "recommended": [
+          "quotes",
+          "inventory"
+        ],
+        "connections": [
+          {
+            "id": "furniture-workshop--quotes",
+            "to": "quotes",
+            "relation": "recommended",
+            "implementation": "review-required"
+          },
+          {
+            "id": "furniture-workshop--inventory",
+            "to": "inventory",
+            "relation": "recommended",
+            "implementation": "review-required"
+          }
+        ],
+        "internalBindings": [],
         "liveVerified": false
       },
       {

@@ -44,6 +44,7 @@ const specs:Record<string,Spec>={
  'table-reservations':['in-kit',['reservations'],'Table requests with menu selections share the order lifecycle.',['Capacity and table allocation remain staff-reviewed; no automatic table-capacity engine is claimed.']],
  appointments:['not-in-kit',[],'Restaurant requests do not implement a general appointment calendar.',['Resource availability, time zones, cancellations and double-booking protection.']],
  classes:['not-in-kit',[],'Classes and personal training are not restaurant kit features.',['A separate scheduling and participant-capacity implementation.']],
+ 'furniture-workshop':['not-in-kit',[],'Cabinet cut lists and sheet plans are not in the restaurant kit.',['Configurator import, revisions, cut list, sheet plans and estimate.']],
  'field-service':['not-in-kit',[],'Field dispatch is not in the restaurant kit.',['Job estimates, technician assignment and field completion workflow.']],
  memberships:['not-in-kit',[],'Loyalty points are not recurring membership billing.',['Plans, renewals, failed billing, cancellation and entitlements.']],
  'check-in':['not-in-kit',[],'Front-desk membership check-in is not in the kit.',['Eligibility checks, scanning and manual fallback.']],

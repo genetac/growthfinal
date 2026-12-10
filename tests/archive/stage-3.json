@@ -1318,7 +1318,7 @@
     },
     {
       "path": "tests/pairs/module-layer-review/behavior.test.mjs",
-      "sha256": "261961e5570aa077428549639b58ea3a97ed7431f594e94409ec3295c0880309",
+      "sha256": "52172f976540438762fac6385088fe3e9d825f54f0ac4a499dee6b7e61c3202a",
       "state": "run",
       "origin": {
         "kind": "pair",
@@ -2219,6 +2219,13 @@
       "to": "6824634503023923d07cc02b56b0a2ab4c6bd9dced8364245ba4437f9fa7a3b6",
       "at": "2026-11-04",
       "why": "PHP appointments were implemented (PHP twin on the PHP module kernel, pair appointments-php), so the check that a PHP build refuses appointments now checks that the PHP kit ships the twin and no Node route."
+    },
+    {
+      "path": "tests/pairs/module-layer-review/behavior.test.mjs",
+      "from": "261961e5570aa077428549639b58ea3a97ed7431f594e94409ec3295c0880309",
+      "to": "52172f976540438762fac6385088fe3e9d825f54f0ac4a499dee6b7e61c3202a",
+      "at": "2026-12-09",
+      "why": "The furniture-workshop solution (workshop pack, Node and PHP) makes 62 catalog areas; the count follows the catalog. All other checks are unchanged."
     }
   ]
 }

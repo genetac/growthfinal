@@ -213,7 +213,7 @@ Suggested order (proposed):
 ### Workshop OS and the tool router (proposed)
 
 Connect's Workshop OS plan (`docs/WORKSHOP-OS-MASTER-PLAN.md` on `feat/workshop-terminal-foundation`, PR #3) adds cabinet-making to Connect: quote, engineering, nesting, DXF and CAM, and production. Read against this plan:
-- **Records.** Connect keeps the Workshop production records, and the deterministic engines only calculate. This fits independent layers if Connect is a client of the one host and keeps no approval, budget or receipt ledger of its own (U-12).
+- **Records.** The Workshop plan has Connect keep the production records, with the deterministic engines only calculating (U-12). *Updated 9 December:* the owner directed the Workshop intelligence into this repository, and its first slice keeps its records in the `workshop` pack ([Workshop OS in growthfinal](#workshop-os-in-growthfinal-9-december-2026)).
 - **Ownership wording.** The Workshop plan gives Survibe the approval policy and budgets. Under Host Integration Port v1 the engine asks, and the host decides and keeps the records. Read "Survibe" there as the engine together with its production host.
 - **The eight repositories** stay behind adapters, as the Workshop plan sets out: WoodworkingShop and Cut List Optimizer for parts and nesting (one default after a benchmark), ezdxf as a Python service, OneManLabs CAM as an isolated worker with operator release, and Three.js in the browser. Better Auth, Hono and libSQL wait for the reassessment that the Workshop plan itself requires.
 - **The uploaded configurator** (`Baldu-projektuokle-shop-ready-v1.0.html`) is a Lithuanian cabinet configurator on Three.js r128, loaded from a CDN, with its data in `localStorage` and no network calls. It matches the prototype that the Workshop plan's Stage 2 migrates. Keep it as the parity reference, and serve Three.js locally rather than from a CDN.
@@ -232,6 +232,62 @@ Connect's Workshop OS plan (`docs/WORKSHOP-OS-MASTER-PLAN.md` on `feat/workshop-
 - **Host additions.** `getApproval` lets a credential read the approvals it requested; other credentials get 404. `publicApiPepper` is exported so the host checks credentials with the public API's pepper.
 - **Tests.** Pair `engine-http`, 24 tests ([validation](VALIDATION.md#engine-http-interface-r1--8-december-2026)). 11 of the 13 conformance cases run over HTTP, through `RemoteHost`, a test client that implements the port over the routes. The two cases about secrets stay with `engine-host-port`, because no route serves secrets; the run and artifact isolation they also check is a boundary test here.
 - **Not built.** The read-only MCP; running queued plans over HTTP (leases and node results) and a queue consumer; human sessions as principals (people decide approvals on the [approval screen](#approval-screen-9-december-2026), a workspace view that no engine route serves); entries for these routes in `/api/v1/openapi.json` (the manifest describes them); the engine-side adapter in Survibe; a security review by a second person.
+
+### Workshop OS in growthfinal (9 December 2026)
+
+**Owner direction.** With the configurator attached and the Workshop plan pasted, the owner asked to make the system "completed and fully supported in all modules list integrations" and to "make this now all growthfinal engine as complete survibe/connect and also this intelligence". After a look at the configurator's 3D view, the owner asked to "customize width more easily in 3d menu" or for "some better integration model for easier workflows creation". The owner then asked to check the full [master plan](https://github.com/gottogreatgod-cmyk/Connect/blob/feat/workshop-terminal-foundation/docs/WORKSHOP-OS-MASTER-PLAN.md) again so that all of it connects. Applied here: the Workshop intelligence is a client module pack of this repository, so a workshop's records live in its own kit database, tenant-scoped like every pack. Connect becomes a surface, not the keeper of Workshop records (U-12).
+
+**W1, built and tested locally on 9 December; not committed, merged or deployed.**
+- **Pack `workshop`** (`client-runtime-adapters/modules/workshop/`): Node `store.ts` and `api.ts`, PHP twin `php/Pack.php`. Solution `furniture-workshop` ("Orders, stock & bookings", recommends quotes and inventory), industry starter `furniture` (matched before retail and trades), build wave W3, runbook card, Atlas graph and connection audit (62 capabilities, 143 relationships, none missing).
+- **Import.** A configurator file (Baldų projektuoklė, schema 3) is validated and converted exactly to integers: tenths of a millimetre, minor currency units, basis points and hundredths of an hour. A value finer than 0.1 mm is refused rather than rounded. Customer details and display colours are reported as not stored.
+- **Revisions.** `workshop_revisions` is append-only. Each revision records the engine version `growth-workshop/1.0.0`, the actor and time, and the input and result JSON with their SHA-256. A re-import or a size change saves the next revision. A stale revision is refused, and a retried request is saved once.
+- **Calculation.** It is a port of the configurator's rules and produces:
+  - parts with stable IDs (`m3.side`);
+  - hardware counts;
+  - the cut list;
+  - deterministic guillotine sheet plans with kerf, trim and grain. There are 36 strategies, or 72 when rotation is allowed, ranked by sheets, then scrap, largest offcut and cuts. Pieces that cannot fit a sheet are listed as unplaced;
+  - an estimate with markup and VAT.
+
+  A board piece is turned only when the grain rule allows it. Large projects were sped up without changing any result. Free areas too small for every remaining piece are set aside, and a strategy stops once it cannot beat the best plan so far. Result hashes were compared on five stress projects.
+- **Size change** (`resize-module`). Sets one module's width, height or depth, optionally moving the modules to its right in the same row, and saves the recalculated result as the next revision with a change record. This is the one command a 3D workspace, the console and later workflows share.
+- **Views** in the growth console: projects, modules (with a Change size action), cut list, sheets, hardware, estimate, revisions (with what changed), export (it recalculates and compares both hashes) and calibration.
+- **Tests:** pairs `workshop-node` and `workshop-php` ([validation](VALIDATION.md#furniture-workshop-pack-w1--9-december-2026)). The configurator's calibration chest reproduces all eight of its parts. 122 projects (two fixtures and 120 seeded random ones, 10,435 pieces) pass a sheet plan validator. It checks that each piece is placed once or listed, stays inside the sheet, keeps a kerf apart and is turned only where allowed. PHP gives the same responses and stored hashes as Node.
+
+**The master plan, checked stage by stage.** "Exists" means in this repository and tested locally. Nothing here is deployed.
+
+| Plan stage | What exists | What is missing |
+|---|---|---|
+| 0 Definition and baseline | Configurator kept outside as the parity reference; its calibration chest reproduced exactly; 2 fixtures and 120 seeded random projects | Eight real workshop calibration examples; the first customer type, machine and standard sheet materials |
+| 1 Platform, identity and tenancy | Workspaces, roles, the engine host and approvals; tenant-scoped, idempotent pack commands; revisions with actor and time | Workshop roles (designer, planner, machine operator; the pack uses the `orders` permission); customer and supplier links; correlation IDs; durable jobs for long runs |
+| 2 Configurator and 3D model | Import into revisions with stable part IDs; module list; size change as a new revision with a change record | A 2D/3D workspace here; part selection and highlighting; a full revision diff |
+| 3 Materials, hardware, edge banding and costing | Hardware counts; estimate with sheets, hardware, labour, other, markup and VAT in integer money | Material and hardware catalogs with provenance; supplier import; per-edge banding; waste and overhead lines; a quote from the estimate |
+| 4 Cut lists, nesting and offcuts | One deterministic engine with kerf, trim and grain; per-sheet placements and offcuts; unplaced pieces listed; the validator | A benchmark against WoodworkingShop and Cut List Optimizer; stock defects; labels; offcuts as stock through the inventory ledger after operator approval; kept alternatives |
+| 5 DXF and drawings | — | Everything; ezdxf as a separate service |
+| 6 CAM and CNC preparation | — | Everything; a named machine, a postprocessor and operator release first |
+| 7 Orders, planning and operations | Packs exist for quotes, order operations, field jobs, delivery quality, staff planning and signatures | Their link to workshop revisions |
+| 8 Terminal UI and commands | The growth console (one module per view) and the Atlas map | A workshop project workspace with tabs and a dashboard |
+| 9 AI copilot and MCP | Engine host with approvals and the approval screen | The read-only MCP; workshop tools |
+| 10 Hardening, licensing and release | Validation gates and release manifests; no upstream code copied, so no third-party notices are needed yet | SBOM and licence scan for future upstream code; a pilot |
+
+Data rules: millimetres become integer tenths, and money is integer minor units with a currency on every revision. Revisions are immutable and an export recalculates them. Every result carries the engine version, warnings and a validation. A correlation ID and elapsed time are not recorded yet. Of the engine adapter contract's ten points, the one not yet met is point 5, elapsed time and a correlation ID. Point 2's licence notice applies once upstream code is used. The plan's first end-to-end acceptance test is covered up to the sheet plan. Customer, quote, offcut stock, a cutting-plan file, the CNC job, production and reconciliation remain.
+
+**Next, proposed in the plan's order:**
+1. **W2, the 3D design workspace, which the owner asked for.**
+   - Three.js served locally, not from a CDN.
+   - A panel for the selected module's width, height and depth, and drag handles that snap to 10 mm. Every change goes through `resize-module`.
+   - A 2D front view, and parts highlighted by their stable IDs.
+   - Checked against the configurator's views for the fixtures.
+2. **W3.**
+   - A quote draft from an estimate, bound to its revision as the price snapshot. Other packs would read revisions through a published view (proposed `growth_workshop_revisions_v1`), as the online store reads inventory.
+   - Edge banding as owner-configured rules per part type.
+   - Material and hardware catalogs with provenance.
+3. **W4.** Offcuts as stock in the inventory ledger, committed only after operator approval; labels and cutting sheets.
+4. **W5.** DXF through ezdxf, then a CNC beta for one named machine with operator release; read-only workshop tools through the host.
+
+**Limits.**
+- PHP is slower than Node. The 100-module stress projects (932–950 board pieces) take 1.0–2.0 s in PHP CLI without OPcache and 0.14–0.33 s in Node on this machine.
+- The release manifests are stale until the deliberate re-freeze.
+- The generated catalogue documents (`ALL-IN-ONE-CATALOG`, `MODULE-BUILD-PLAN`, `MODULE-AUDIT.md`) were already older than catalogue version 2026-11-03.1 and were not regenerated. `MODULE-AUDIT.json` was updated by the connection audit.
 
 ### Recommended order
 
@@ -436,7 +492,7 @@ Three names collide today. Resolve them before any import, so later readers can 
 | U-9 | Standing approvals for live channels (receptionist, messages) | Allow an owner-approved command with input bounds, hours and daily caps instead of one approval per input. Off by default; every use recorded and budgeted; never for publishing, payments or destructive commands |
 | U-10 | Discovery data sources | Owner lists and OpenStreetMap (ODbL, with attribution and share-alike) as bulk sources. Google Places only to confirm one business. A terms review before any other source |
 | U-11 | Identity authority across surfaces | Growth OS credentials, and later Growth OS sessions, are the only principals the host accepts (U-1). Connect, the voice desk and Workshop OS map their users to a Growth OS principal. A Connect-only session never acts on the host, so NextAuth or Better Auth in Connect is only a sign-in front end |
-| U-12 | Connect's role, given Workshop OS | Connect may keep Workshop production records as an independent layer, as a client of this host, with no approval, budget or receipt ledger of its own. This changes U-3, which said Connect should not be a second product |
+| U-12 | Connect's role, given Workshop OS | Connect may keep Workshop production records as an independent layer, as a client of this host, with no approval, budget or receipt ledger of its own. This changes U-3, which said Connect should not be a second product. *9 December:* the owner directed the Workshop intelligence into this repository; the `workshop` pack keeps its records ([Workshop OS in growthfinal](#workshop-os-in-growthfinal-9-december-2026)) |
 | U-13 | One router | Survibe's command registry routes engine work. `lib/ai-task-router.ts` (per-workspace provider routes for Growth OS's own AI text tasks) stays until those tasks move behind engine commands. Never two routes for one command |
 | U-14 | Receptionist base | 0.3.0's Communications pack and voice desk, with the VoiceOps carry-over listed in [VoiceOps and the 0.3.0 voice desk](#voiceops-and-the-030-voice-desk-compared-8-december). The VoiceOps archive stays unchanged as the source record |
 

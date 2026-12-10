@@ -228,6 +228,12 @@
     "beyondUnit": "Fleet telematics, automated route planning, offline driver app or transport compliance."
   },
   {
+    "id": "furniture-workshop",
+    "unit": "One workshop with board and HDF sheet materials: configurator import, revisions, cut list, sheet plans and estimate, up to 1,000 pieces per material.",
+    "reviewRelation": "Add-on",
+    "beyondUnit": "Edge banding rules, offcut stock, supplier catalogs, DXF and CNC programs, production planning or machine integration."
+  },
+  {
     "id": "memberships",
     "unit": "One membership plan family, one supported billing provider and standard failed-payment states.",
     "reviewRelation": "Add-on",

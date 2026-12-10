@@ -21,6 +21,76 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Furniture workshop pack (W1) — 9 December 2026
+
+Local Windows run, Node 24.22.0, PHP 8.3.36 (CLI, no OPcache), Python 3.12.10, on `feature/engine-atlas` @ `530fcf4` with the pack uncommitted. What the pack does is in the [platform plan](UNIFIED-PLATFORM-PLAN.md#workshop-os-in-growthfinal-9-december-2026). Receipt names use UTC.
+
+**New pair `workshop-node`, 7 of 7 passed** with `npm run test:pair` and in `npm run test:complete` (receipt `tests/completed/workshop-node-20261209171024581.json`).
+- 3 behavior tests:
+  - the configurator's calibration chest: revision 1 and all eight calibration parts; legs 8, runner pairs 350 mm × 4, handles 4; one board sheet (29 pieces) and one HDF sheet (8), 72 strategies each; estimate 275.99 EUR, markup 55.20, VAT 69.55, total 400.74 EUR; customer details not stored;
+  - a re-import and two size changes as revisions 2 to 4: a retried change saved once, the modules to the right moved, the change text, and every export recalculating to its stored hashes;
+  - 120 seeded random projects and both fixtures pass the sheet plan validator, no board piece is turned against the grain, and repeated runs are identical.
+- 4 boundary tests:
+  - refused files, currency and requests, with nothing stored. Files: wrong format or schema, an unknown key, a control character, a finer decimal, a negative size, more than 1,000 pieces, more than 1,000 extras. Also an unknown currency, a missing key, a project without its revision, and an oversized body (413);
+  - a changed retry (409), a stale import (409), ten refused size changes, and `UPDATE`/`DELETE` refused as `append_only`;
+  - anonymous callers (401), a disabled module (404), and another business that sees nothing;
+  - the validator itself reports missing, duplicated, turned, misplaced and too-close pieces. Pieces exactly one kerf apart pass; 0.1 mm closer fails.
+
+**New pair `workshop-php`, 2 of 2 passed** (receipt `tests/completed/workshop-php-20261209171030796.json`). `firstDifference` is null in both, and PHP refuses `UPDATE` and `DELETE` with `append_only`.
+- 26 steps: imports, every view, two size changes, exports, three random projects, and two 30-module projects with 427 and 552 board pieces.
+- 25 boundary steps: 22 refusals, the two imports they rely on, and another business's empty project list.
+
+**Mutation check.** Three deliberate defects were put into `store.ts` one at a time, and each made a test fail:
+- kerf dropped from one cut: the random-project and validator tests;
+- board pieces turned against the grain: the random-project, revision and validator tests;
+- the stale check removed from size changes: the boundary test.
+
+The file was restored after each, and its SHA-256 matched the original. The check ran while a full run of the current stage was in progress; that run is described under the regression results.
+
+**Revised for the 62nd catalog area** (counts only; every other check unchanged):
+- Completed pairs, reopened, given a dated note and completed again; their earlier receipts are kept:
+  - `connected-module-workspace`, 4 of 4 (receipt `…-20261209133834381.json`);
+  - `module-connection-growth-plan`, 4 of 4 (`…-20261209133838051.json`), purpose now "All 62 capabilities";
+  - `website-proposal-directions`, 3 of 3 (`…-20261209133841897.json`).
+- Kept tests, with revisions recorded in their ledgers:
+  - `tests/alma-kit-capabilities.test.mjs` (stage 1);
+  - `tests/pairs/module-layer-review/behavior.test.mjs` (stage 3).
+
+**Generators and checks.**
+- `scripts/generate-client-module-packs.mjs --check`: 61 packs, all with PHP twins.
+- `scripts/generate-module-runbook-plan.mjs --check`: 62 cards.
+- `npm run verify:atlas`: PASS, and the engine roadmap is current. In the generated graph the solution is node `cap:furniture-workshop`, built from `pack:workshop` and recommending quotes and inventory; the pack depends on the admin module. There is no data edge yet, because the pack neither reads nor publishes an integration view.
+- `npm run verify:module-connections`: 62 capabilities, 61 backend packs, 143 relationships, none missing. `--write` updated `MODULE-AUDIT.json`.
+- **Growth Rules.** `ast-grep` is still not installed, so the scan did not run. A text search of the pack for the three rule patterns (`new DatabaseSync`, `fetch(`, `curl_init`) found none.
+
+**Performance on this machine**, calculation only, two runs each with nothing else running:
+
+| Project | Node | PHP |
+|---|---|---|
+| Three 100-module stress projects (932–950 board pieces each) | 0.14–0.33 s | 1.0–2.0 s |
+| 30 modules (284 board pieces) | 0.04 s | 0.36 s |
+| 7 modules (68 board pieces) | 5–7 ms | 34–40 ms |
+
+Before the speed-ups, importing one 100-module project through the PHP test harness took 54 s. The result hashes of the five stress projects were the same before and after the speed-ups, and the same in both runtimes.
+
+**Regression and current stage.**
+- **First regression run:** 524 tests, 517 passed, 5 failed, 2 skipped. The machine slept during it; the run took 3.5 hours.
+  - Two failures were the catalog counts revised above.
+  - Two were PHP `spawnSync` timeouts after about three hours, in `client-operations` and `commerce-authorities`.
+  - One, in `engagement-ledger`, failed after 22 minutes: one of its nested engine test files ran no tests and exited with code 1.
+  - Those five files were rerun: 15 of 15 passed.
+- **First full run of the current stage:** 324 tests, 320 passed, 4 failed. It overlapped the mutation check:
+  - the Node and PHP workshop boundary tests loaded `store.ts` while the stale-check defect was in place, so a stale size change returned 500 instead of 409;
+  - the other two failures are the Growth Rules tests below.
+- **Current stage, rerun after the restore:** 324 tests, 322 passed, 2 failed. Both failures are the Growth Rules tests, which need `ast-grep`; it is not installed here, as recorded before.
+- **Second regression run:** 524 tests, 522 passed, 0 failed, 2 skipped.
+
+**Not done:**
+- The release manifests were not re-frozen; that needs the owner's go-ahead.
+- Nothing is committed.
+- The kit's console views were not opened in a browser. The local Atlas page did not open in the browser preview either, because the site policy check did not complete; the graph above was read from the generated file.
+- The generated catalogue documents that were already stale were not regenerated.
+
 ## Full local validation after the approval screen and release manifests — 9 December 2026
 
 Local Windows run of gates 2 to 8 of `.github/workflows/growth-os-validation.yml`, on a clean detached checkout of `feature/engine-atlas` @ `6ebb030`, the approval screen commit. Node 24.22.0 (CI pins 24.22.1), PHP 8.3.36, Python 3.12.10 with `PYTHONUTF8=1`. The method is the one of the [R1 run](#full-local-validation-after-r1-and-release-manifests--8-december-2026):

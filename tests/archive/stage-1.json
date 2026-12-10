@@ -148,7 +148,7 @@
     },
     {
       "path": "tests/alma-kit-capabilities.test.mjs",
-      "sha256": "4bd45043d5c95858cc81c2dbe4ca9af77a8d63addb2f5171e6cac04c55ac6216",
+      "sha256": "b90da6a3362d5dcf52843fd97d71437f36740d51f505c00993e27d561ecefac2",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2628,6 +2628,13 @@
       "previousSha256": "9a1c013e5fcbcd65d4148c5324694df314492765cba0a2abe4da7b1a730b70b1",
       "sha256": "92cf1edb6c23b66da23f22e28a089ab6a2ac6385687b961b13613ff2d30de738",
       "reason": "Add migration 0082 engine host (five tables, already in the runtime schema, and three guard triggers) to baseline, trigger list and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-09",
+      "path": "tests/alma-kit-capabilities.test.mjs",
+      "previousSha256": "4bd45043d5c95858cc81c2dbe4ca9af77a8d63addb2f5171e6cac04c55ac6216",
+      "sha256": "b90da6a3362d5dcf52843fd97d71437f36740d51f505c00993e27d561ecefac2",
+      "reason": "The furniture-workshop solution (workshop pack, Node and PHP) makes 62 catalog areas; the count follows the catalog. All other checks are unchanged."
     }
   ],
   "deletion": {
