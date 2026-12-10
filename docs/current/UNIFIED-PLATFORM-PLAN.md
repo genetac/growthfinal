@@ -117,7 +117,9 @@ Each system stays independent and talks to the others through one contract:
 
 A business type is then a configuration: the packs and connectors it uses and its approval bounds. No layer reaches into another layer's database.
 
-### Crawler plan (proposed)
+### Crawler plan (proposed; first slice built)
+
+**Built locally on 10 December 2026: the [lead finder](PROJECT-CONTEXT.md#lead-finder-10-december-2026).** It covers sources 1 and 2: owner CSV lists, and OpenStreetMap through the Overpass API rather than a Geofabrik extract. For source 4 it adds a home page check on request. Its own requests follow the frontier rules: robots.txt first, a fetch error read as disallow, one request at a time per host, crawl-delay, and a daily budget per workspace. Everything else in this section is still proposed.
 
 Sources, in order of licence safety:
 1. Lists the owner supplies (CSV import). Re-create the missing patch as a pair.
@@ -296,7 +298,7 @@ Data rules: millimetres become integer tenths, and money is integer minor units 
    - push `feature/engine-atlas` (done 8 December) and open its pull request;
    - reconcile PR #9's Code Atlas with the Atlas graph;
    - re-freeze the release manifests (`SHA256SUMS.txt` and `SHA256SUMS-COMMERCIAL.txt`) with the explicit release operation in [Release inventory](VALIDATION.md#release-inventory), once the current regression and artifact checks pass (done for this branch on 8 December, and again after R1). CI deliberately only verifies them, in Gate 2, and stops there while they are stale, so no later gate runs. *Corrected 8 December: this plan first proposed generating them inside the release build, which would remove that deliberate manual step.*
-2. W0-02 (a robots.txt fetch error means disallow) and the CSV import pair.
+2. W0-02 (a robots.txt fetch error means disallow) in the Scrapling sidecar. The CSV import pair and the same rule for the lead finder's own checks are built (10 December).
 3. I1 on the host: the HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed), built locally on 8 December), then the read-only MCP through the same authorization path.
 4. I2 BuildSpec, so the Build stage closes from a receipt.
 5. The crawler frontier, then a receptionist pilot on the 0.3.0 desk with the VoiceOps carry-over (U-14), behind U-9 and its gates, in the [0.4.0 order](#survibe-040-milestone-proposed-after-030).

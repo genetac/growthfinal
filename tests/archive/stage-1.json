@@ -4,7 +4,7 @@
   "status": "archived",
   "archivedAt": "2026-10-28T11:55:03.401Z",
   "sourceCommit": "a8fff76a0bb762b0e176ff2108db71c4d10327a0",
-  "meaning": "Record of finished tests. The files were deleted on 28 October 2026 at the owner\u2019s request; path, hash, origin and the last passing run are kept here as proof of what was tested.",
+  "meaning": "Record of finished tests. The files were deleted on 28 October 2026 at the owner’s request; path, hash, origin and the last passing run are kept here as proof of what was tested.",
   "lastRun": {
     "total": 883,
     "passed": 881,
@@ -15,8 +15,8 @@
     "command": "node scripts/archive-test-stage.mjs",
     "runLogSha256": "f1a7ce6a2f6ba0a0694c6c3f3aec8c9908bb60a89c10430a8ed3e22e9ba7d21d",
     "skippedTests": [
-      "historical pre-refactor byte identity (external fixture) \u2014 Historical capture is not in the source repository; current migration, retry and upgrade contracts run separately.",
-      "historical pre-refactor schema census (external fixture) \u2014 Historical capture unavailable; do not fabricate it from current code."
+      "historical pre-refactor byte identity (external fixture) — Historical capture is not in the source repository; current migration, retry and upgrade contracts run separately.",
+      "historical pre-refactor schema census (external fixture) — Historical capture unavailable; do not fabricate it from current code."
     ]
   },
   "files": [
@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "84694986f18e3a46c6d4985ccf3098d0b4bc03a617aed77e9f0dff519017b13e",
+      "sha256": "f2ac81ebb4f0b18eeddd933f9382251c90b595a7a578693a1b7f99bb3fb6843c",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "92cf1edb6c23b66da23f22e28a089ab6a2ac6385687b961b13613ff2d30de738",
+      "sha256": "ad8cc03a193a88577987246ebb506eff6cde7deb925e83619981e9d76e2f99d8",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2126,7 +2126,7 @@
         "kind": "pair",
         "pair": "module-overview",
         "role": "behavior",
-        "purpose": "Show each selected module\u2019s workflow, kit relationship and truthful sample type.",
+        "purpose": "Show each selected module’s workflow, kit relationship and truthful sample type.",
         "receipt": "tests/completed/module-overview-20261027121418305.json"
       }
     },
@@ -2138,7 +2138,7 @@
         "kind": "pair",
         "pair": "module-overview",
         "role": "boundaries",
-        "purpose": "Show each selected module\u2019s workflow, kit relationship and truthful sample type.",
+        "purpose": "Show each selected module’s workflow, kit relationship and truthful sample type.",
         "receipt": "tests/completed/module-overview-20261027121418305.json"
       }
     },
@@ -2635,6 +2635,20 @@
       "previousSha256": "4bd45043d5c95858cc81c2dbe4ca9af77a8d63addb2f5171e6cac04c55ac6216",
       "sha256": "b90da6a3362d5dcf52843fd97d71437f36740d51f505c00993e27d561ecefac2",
       "reason": "The furniture-workshop solution (workshop pack, Node and PHP) makes 62 catalog areas; the count follows the catalog. All other checks are unchanged."
+    },
+    {
+      "date": "2026-12-10",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "84694986f18e3a46c6d4985ccf3098d0b4bc03a617aed77e9f0dff519017b13e",
+      "sha256": "f2ac81ebb4f0b18eeddd933f9382251c90b595a7a578693a1b7f99bb3fb6843c",
+      "reason": "Add migration 0083 lead finder (runs, leads and website checks; three guard triggers) to explicit chain and trigger list. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-10",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "92cf1edb6c23b66da23f22e28a089ab6a2ac6385687b961b13613ff2d30de738",
+      "sha256": "ad8cc03a193a88577987246ebb506eff6cde7deb925e83619981e9d76e2f99d8",
+      "reason": "Count migration 0083 lead finder: one more applied file, three more tables (also in the runtime schema) and three guard triggers. Preserve upgrade decisions and idempotency checks."
     }
   ],
   "deletion": {

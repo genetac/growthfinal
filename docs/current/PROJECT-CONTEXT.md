@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 9 December 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
+Updated: 10 December 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
 
 ## Baseline and priorities
 
@@ -42,9 +42,25 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
   - one activity-event append helper.
 - **Open.** U-2 and U-4 to U-8 are not decided. Phases I0–I6 are not started here, and M0 plus W0-01/W0-02 stay first. The Growth OS side of the decision is built locally since 8 December (next section).
 
-## Furniture workshop pack, W1 (9 December 2026, uncommitted on `feature/engine-atlas`)
+## Lead finder (10 December 2026)
 
-The owner directed the Workshop OS intelligence (Connect's [master plan](https://github.com/gottogreatgod-cmyk/Connect/blob/feat/workshop-terminal-foundation/docs/WORKSHOP-OS-MASTER-PLAN.md) and the Lithuanian cabinet configurator `Baldu-projektuokle-shop-ready-v1.0.html`) into this repository, and asked for easier size changes from the 3D view. W1 is built and tested locally, not committed or deployed. The [platform plan](UNIFIED-PLATFORM-PLAN.md#workshop-os-in-growthfinal-9-december-2026) has the design, the stage-by-stage check against the master plan and the next steps.
+The owner asked for a bulk business finder: choose a business type and an area, get every match with its contact details, see which modules could help each one, and send the right ones to research. It is built and tested locally on `feature/engine-atlas`. It is not pushed, merged or deployed, and it has never run against the live map service or a real website.
+
+- **Page and API:** `/leads` (owners and admins; a member limited to some businesses is refused) and `/api/lead-finder` (`find`, `import`, `decide`, `check`, `promote`; CSV at `/api/lead-finder/export`). Code in `lib/lead-finder*.ts`. Migration `0083_lead_finder.sql`: runs, leads and website checks, with three guard triggers.
+- **Sources (U-10):** OpenStreetMap through the public Overpass API (ODbL). Every lead keeps its source URL, licence, attribution and map data time. Owner CSV lists: comma, semicolon or tab, with English and Lithuanian headers. 44 business types in 8 groups, or one custom `key=value` tag. Google Places and Scout are not used.
+- **Website check:** only when asked, at most 8 per call and 300 per workspace a day.
+  - robots.txt first (RFC 9309). A fetch error reads as disallow: the W0-02 rule, applied to this check only.
+  - At least 1 s between requests, or the site's crawl-delay; a delay over 10 s skips the site.
+  - The home page only, public addresses only, and no redirects to another site.
+  - What the page shows is recorded with its SHA-256 in an append-only receipt.
+- **Facts and suggestions stay apart.** Map and list fields are observed facts. The "Could use" module chips are inferred suggestions with their reason. A possible duplicate of a confirmed business is only a flag.
+- **Hand-off:** "Send to research" puts the business in the existing discovery approval queue (`pending-approval`, identity key `osm:<type>/<id>`). An owner or admin still confirms it.
+- **Tests:** pair `lead-finder`, 19 of 19 ([validation](VALIDATION.md#lead-finder--10-december-2026)).
+- **Not built:** sitemap seeding, re-crawl monitoring, conditional requests, R2 snapshots, extraction into `evidence_claims`, official registers and Overpass mirrors. The Scrapling sidecar repair (W0-02 itself) stays open.
+
+## Furniture workshop pack, W1 (9 December 2026, committed locally as `d1df21a`)
+
+The owner directed the Workshop OS intelligence (Connect's [master plan](https://github.com/gottogreatgod-cmyk/Connect/blob/feat/workshop-terminal-foundation/docs/WORKSHOP-OS-MASTER-PLAN.md) and the Lithuanian cabinet configurator `Baldu-projektuokle-shop-ready-v1.0.html`) into this repository, and asked for easier size changes from the 3D view. W1 is built, tested and committed locally on `feature/engine-atlas`; it is not pushed, merged or deployed. The [platform plan](UNIFIED-PLATFORM-PLAN.md#workshop-os-in-growthfinal-9-december-2026) has the design, the stage-by-stage check against the master plan and the next steps.
 
 - **Code:** client module pack `workshop` (Node and PHP twin) with solution `furniture-workshop`, industry starter `furniture`, wave W3 and a runbook card. Commands `import-project` and `resize-module`; nine read views; append-only revisions with input and result hashes.
 - **Tests:** pairs `workshop-node` (7) and `workshop-php` (2 parity runs). Three completed pairs and two kept tests were revised for the 62nd catalog area, with new receipts and ledger revisions ([validation](VALIDATION.md#furniture-workshop-pack-w1--9-december-2026)). The current stage passes apart from the two Growth Rules tests (`ast-grep` is not installed), and the regression suite passes.

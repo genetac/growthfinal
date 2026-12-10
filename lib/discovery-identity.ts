@@ -35,9 +35,19 @@ export function normalizeDiscoveryObservation(raw: Record<string, unknown>, mark
   };
 }
 
+/** An OpenStreetMap element (node, way or relation) anchors a mapped place the way a Maps place id does. */
+export function osmElementOf(sourceUrl: unknown): string {
+  try {
+    const url = new URL(text(sourceUrl));
+    return url.protocol === "https:" && url.hostname === "www.openstreetmap.org" && /^\/(node|way|relation)\/[1-9]\d{0,15}$/.test(url.pathname) && !url.search ? url.pathname.slice(1) : "";
+  } catch { return ""; }
+}
+
 export function discoveryIdentityKey(candidate: Partial<DiscoveryObservation>): string {
   if (candidate.placeId) return `maps-place:${candidate.placeId}`;
   if (candidate.mapsUrl) return `maps-url:${candidate.mapsUrl}`;
+  const osm = osmElementOf(candidate.sourceUrl);
+  if (osm) return `osm:${osm}`;
   if (candidate.name && candidate.address) return `location:${JSON.stringify([candidate.name, candidate.country, candidate.city, candidate.address].map(normalized))}`;
   return "";
 }
@@ -50,6 +60,8 @@ export function discoveryObservationKey(candidate: Partial<DiscoveryObservation>
 export function sameBusinessLocation(a: Partial<DiscoveryObservation>, b: Partial<DiscoveryObservation>): boolean {
   if (a.placeId && b.placeId) return a.placeId === b.placeId;
   if (a.mapsUrl && b.mapsUrl) return a.mapsUrl === b.mapsUrl;
+  const osmA = osmElementOf(a.sourceUrl), osmB = osmElementOf(b.sourceUrl);
+  if (osmA && osmB) return osmA === osmB;
   for (const field of ["country", "city", "address"] as const) {
     if (a[field] && b[field] && normalized(a[field]) !== normalized(b[field])) return false;
   }

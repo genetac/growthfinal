@@ -21,6 +21,55 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Lead finder — 10 December 2026
+
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `d1df21a` with the lead finder uncommitted. Controlled fixtures only: a recorded Overpass answer and fake websites. No request went to the live Overpass API or to a real website. What the finder does is in the [project context](PROJECT-CONTEXT.md#lead-finder-10-december-2026).
+
+**New pair `lead-finder`, 19 of 19 passed** with `npm run test:pair` and in `npm run test:complete` (receipt `tests/completed/lead-finder-20261210111330612.json`).
+- 10 behavior tests:
+  - the Overpass query for a named area with a country filter, for a bounding box and for a custom tag;
+  - a map search that stores three named places once each, with source URL, licence, attribution, map data time, address and the first phone number. An unnamed place, a repeated element, a negative id and a changeset are skipped. A confirmed business with the same phone is flagged as a possible duplicate;
+  - a repeated search that keeps the operator's decision and resets the website check when the website changed;
+  - inferred module suggestions, each with its reason;
+  - a website check that reads robots.txt first, waits the 2 s crawl delay and records the page facts with a SHA-256 receipt;
+  - RFC 9309 matching: own group first, longest rule, Allow on a tie, `*` and `$`;
+  - a Lithuanian semicolon list with quoted values and a skipped row, imported twice without new leads;
+  - the hand-off into the discovery approval queue: identity key `osm:way/2002`, linked both ways, never queued twice;
+  - the CSV export: source and licence on every row, formulas neutralised;
+  - the HTTP route for the local owner: overview, search, decision and an export with a byte order mark.
+- 9 boundary tests:
+  - injected tags, place names and country codes refused before any query is built;
+  - ten failed Overpass answers kept as failed runs with no leads: 429, 504, 500, a redirect, not JSON, a runtime-error remark, no elements, a non-object, a network error, and more than 12 MB;
+  - daily budgets per workspace: 40 searches, 300 website checks, at most 8 per call;
+  - another workspace sees and changes nothing;
+  - runs and checks are append-only, a promoted lead stays linked to its business, and only the two licensed sources are accepted;
+  - refused decisions and promotions;
+  - website checks stopped by a robots.txt error (503 or network), a disallow group for this agent, a 30 s crawl delay, a cross-site redirect, a redirect to a private address, five private or local addresses (no request sent) and a non-HTML page;
+  - owner lists bounded in size, rows and columns, with a required name column;
+  - the route refuses cross-site posts (403), other content types (415), oversized bodies (413), bad JSON and unknown actions.
+- Search ignores case and accents through a folded `search_text` column, because SQLite `LIKE` folds ASCII letters only. It was added after the first run showed "žalias" not finding "Žalias".
+
+**Mutation check.** Four deliberate defects were put in one at a time, and each made a test fail. The files were restored after each.
+- A robots.txt 503 read as allow: 1 failing test.
+- Decisions ignoring the workspace: 1.
+- Formulas not neutralised in the export: 2.
+- Cross-site redirects followed: 1.
+
+**Kept tests revised for migration 0083** (counts and trigger lists only), with the revisions recorded in `tests/archive/stage-1.json`: `tests/d1-migration-chain.test.mjs` and `tests/d1-upgrade-transition.test.mjs`, 12 of 12. Also run: `tests/d1-runtime-bootstrap.test.mjs` and `tests/managed-site-releases.test.mjs`, 7 passed and 2 skipped (the historical fixtures, skipped as before).
+
+**Full runs.** These ran before the last wording fix, which touched only the finder's own files; the pair was rerun after it.
+- `node tests/run-all-tests.cjs`, the current stage: 343 tests, 341 passed, 2 failed. The two failures are the Growth Rules tests, because `ast-grep` is not installed, as in earlier runs.
+- `npm run test:regression` with `PYTHONUTF8=1`: 524 tests, 522 passed, 2 skipped, 0 failed. A first run without `PYTHONUTF8=1` failed the same 20 PHP kit and engine-copy tests as on 8 December: Python read a source file in the Windows code page.
+- `scripts/local-verify-env.sh` sets `PYTHONUTF8=1`, but its generated `php.ini` left out `intl`, which the test prerequisites require, so a run with it selected no tests. `intl` is now in its extension list, and `npm run verify:php` passes with it.
+
+**Browser check.** A throwaway copy of the working tree with its own local database (all migrations applied there; the owner's local database was not touched), the Vite dev server, the local owner, 800 px wide.
+- `/leads` rendered with the 44 types. A pasted three-row Lithuanian list was imported, showing contact links, website badges, suggestion chips and status badges.
+- A shortlist decision, the accent-insensitive search ("zalias") and "Send to research" into the discovery approval queue all worked. The console showed no errors.
+- It found two wording bugs, now fixed and covered by the pair: a list lead without a website said "No website is listed on the map", and one result read "1 businesses".
+- No map search or website check was run from the browser.
+
+**Not verified:** a live Overpass search, a live website check, and the page on a hosted deployment. PHP is not involved: the lead finder is a Growth OS host feature, not a client kit.
+
 ## Furniture workshop pack (W1) — 9 December 2026
 
 Local Windows run, Node 24.22.0, PHP 8.3.36 (CLI, no OPcache), Python 3.12.10, on `feature/engine-atlas` @ `530fcf4` with the pack uncommitted. What the pack does is in the [platform plan](UNIFIED-PLATFORM-PLAN.md#workshop-os-in-growthfinal-9-december-2026). Receipt names use UTC.

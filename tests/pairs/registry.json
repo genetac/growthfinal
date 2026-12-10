@@ -801,6 +801,22 @@
         }
       ],
       "receipt": "tests/completed/workshop-php-20261209171030796.json"
+    },
+    {
+      "id": "lead-finder",
+      "purpose": "Lead finder: bulk business finding from OpenStreetMap (ODbL) and owner CSV lists with source and licence per lead, duplicate flags, polite robots.txt-first website checks, inferred module fit, CSV export with attribution, and hand-off to the discovery approval queue; refusals for injected tags, failed or oversized map answers, daily budgets, private addresses, cross-workspace access and changes to receipts.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/lead-finder/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/lead-finder/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/lead-finder-20261210111330612.json"
     }
   ]
 }

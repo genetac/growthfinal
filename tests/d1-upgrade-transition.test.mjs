@@ -82,7 +82,7 @@ test("baseline plan over a bootstrap-built database: no blocker post-F-04, every
   // reachable the plan extends: 0062/0063 are fully redundant in the fixture
   // (drift-recorded), the remaining 9 files carry new work.
   assert.equal(plan.markedCount, 41); // +1 each: 0077 engagement_blueprints and 0078 market_observations are already part of the runtime schema the fixture is built from
-  assert.equal(plan.appliedNewCount, 40); // 0079 safely ensures the public-review partial index; 0080 adds the business case tables; 0081 adds rate limits and activity seals; 0082 adds the engine host guards (its tables are already in the runtime schema)
+  assert.equal(plan.appliedNewCount, 41); // 0079 safely ensures the public-review partial index; 0080 adds the business case tables; 0081 adds rate limits and activity seals; 0082 adds the engine host guards (its tables are already in the runtime schema); 0083 adds the lead finder guards (its tables are also in the runtime schema)
   assert.equal(plan.decisions.filter((d) => d.status === "blocked" || d.status === "unreachable").length, 0);
 
   // Coherent-prefix invariant: prefixMarkedFiles are exactly the leading marked run.
@@ -176,9 +176,9 @@ test("after full-set marking, the real chain completes end-to-end (0056/0060 inc
   assert.equal(sentinel.entity_json, '{"kind":"sentinel"}', "existing records must survive the whole upgrade");
   // The upgrade preserves the old schema and adds the research workflow and five integrity tables.
   const tableCount = db.prepare("SELECT COUNT(*) AS count FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name != 'd1_migrations'").get().count;
-  assert.equal(tableCount, 212, "the upgrade must reach the full schema including the recovery outbox, three delivery operations tables, the engagement blueprints table, the two scan-archive tables, the two business case tables, the three security hardening tables and the five engine host tables");
+  assert.equal(tableCount, 215, "the upgrade must reach the full schema including the recovery outbox, three delivery operations tables, the engagement blueprints table, the two scan-archive tables, the two business case tables, the three security hardening tables, the five engine host tables and the three lead finder tables");
   const triggers = db.prepare("SELECT name FROM sqlite_master WHERE type='trigger' ORDER BY name").all().map((r) => r.name);
-  assert.deepEqual(triggers, ["activity_event_chain_no_delete","activity_event_chain_no_update","activity_event_seals_no_delete","activity_event_seals_no_update","activity_events_no_update","activity_events_sealed_no_delete","canonical_scan_delete","canonical_scan_insert","canonical_scan_update","engine_artifacts_no_update","engine_command_approvals_decide_once","engine_runs_plan_final","rc36_ledger_no_delete","rc36_ledger_no_update"]);
+  assert.deepEqual(triggers, ["activity_event_chain_no_delete","activity_event_chain_no_update","activity_event_seals_no_delete","activity_event_seals_no_update","activity_events_no_update","activity_events_sealed_no_delete","canonical_scan_delete","canonical_scan_insert","canonical_scan_update","engine_artifacts_no_update","engine_command_approvals_decide_once","engine_runs_plan_final","lead_finder_promoted_final","lead_finder_runs_no_update","lead_finder_site_checks_no_update","rc36_ledger_no_delete","rc36_ledger_no_update"]);
   const views = db.prepare("SELECT name FROM sqlite_master WHERE type='view' ORDER BY name").all().map((r) => r.name);
   assert.deepEqual(views, ["canonical_scan_snapshots", "rc40_action_outcome_lineage", "rc40_experiment_lineage", "rc40_twin_field_provenance"]);
   // The append-only rule is live on the upgraded database.

@@ -3841,3 +3841,31 @@ export const engineArtifacts=sqliteTable('engine_artifacts',{
   kind:text('kind').notNull(),mediaType:text('media_type').notNull(),sha256:text('sha256').notNull(),sizeBytes:integer('size_bytes').notNull(),
   content:text('content').notNull(),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
 },t=>[index('engine_artifact_scope_idx').on(t.workspaceId,t.scopeKey,t.createdAt)]);
+// Lead finder (drizzle/0083_lead_finder.sql): bulk business finding with source and licence per lead.
+export const leadFinderRuns=sqliteTable('lead_finder_runs',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),source:text('source').notNull(),typeId:text('type_id').notNull().default(''),
+  queryJson:text('query_json').notNull().default('{}'),queryText:text('query_text').notNull().default(''),endpoint:text('endpoint').notNull().default(''),
+  status:text('status').notNull(),detail:text('detail').notNull().default(''),resultCount:integer('result_count').notNull().default(0),
+  newCount:integer('new_count').notNull().default(0),truncated:integer('truncated').notNull().default(0),responseSha256:text('response_sha256').notNull().default(''),
+  sourceTimestamp:text('source_timestamp').notNull().default(''),license:text('license').notNull().default(''),attribution:text('attribution').notNull().default(''),
+  requestedBy:text('requested_by').notNull(),createdAt:text('created_at').notNull(),finishedAt:text('finished_at').notNull(),
+},t=>[index('lead_finder_run_workspace_idx').on(t.workspaceId,t.createdAt)]);
+export const leadFinderLeads=sqliteTable('lead_finder_leads',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),source:text('source').notNull(),sourceKey:text('source_key').notNull(),
+  firstRunId:text('first_run_id').notNull(),lastRunId:text('last_run_id').notNull(),typeId:text('type_id').notNull().default(''),name:text('name').notNull(),
+  category:text('category').notNull().default(''),address:text('address').notNull().default(''),city:text('city').notNull().default(''),
+  postcode:text('postcode').notNull().default(''),country:text('country').notNull().default(''),phone:text('phone').notNull().default(''),
+  email:text('email').notNull().default(''),website:text('website').notNull().default(''),linksJson:text('links_json').notNull().default('[]'),
+  openingHours:text('opening_hours').notNull().default(''),lat:real('lat'),lon:real('lon'),sourceUrl:text('source_url').notNull().default(''),
+  license:text('license').notNull().default(''),attribution:text('attribution').notNull().default(''),observedAt:text('observed_at').notNull(),
+  tagsJson:text('tags_json').notNull().default('{}'),searchText:text('search_text').notNull().default(''),status:text('status').notNull().default('new'),businessId:text('business_id'),
+  duplicateBusinessId:text('duplicate_business_id'),duplicateReason:text('duplicate_reason').notNull().default(''),
+  siteState:text('site_state').notNull().default('not-checked'),siteJson:text('site_json').notNull().default('{}'),siteCheckedAt:text('site_checked_at'),
+  decidedBy:text('decided_by').notNull().default(''),decidedAt:text('decided_at'),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[uniqueIndex('lead_finder_lead_source_idx').on(t.workspaceId,t.sourceKey),index('lead_finder_lead_status_idx').on(t.workspaceId,t.status,t.updatedAt),index('lead_finder_lead_run_idx').on(t.workspaceId,t.lastRunId)]);
+export const leadFinderSiteChecks=sqliteTable('lead_finder_site_checks',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),leadId:text('lead_id').notNull(),requestedUrl:text('requested_url').notNull(),
+  finalUrl:text('final_url').notNull().default(''),robotsStatus:integer('robots_status'),robotsRule:text('robots_rule').notNull().default(''),
+  pageStatus:integer('page_status'),state:text('state').notNull(),detail:text('detail').notNull().default(''),factsJson:text('facts_json').notNull().default('{}'),
+  contentSha256:text('content_sha256').notNull().default(''),checkedBy:text('checked_by').notNull(),checkedAt:text('checked_at').notNull(),
+},t=>[index('lead_finder_site_check_time_idx').on(t.workspaceId,t.checkedAt),index('lead_finder_site_check_lead_idx').on(t.workspaceId,t.leadId,t.checkedAt)]);
