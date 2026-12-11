@@ -42,6 +42,26 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
   - one activity-event append helper.
 - **Open.** U-2 and U-4 to U-8 are not decided. Phases I0–I6 are not started here, and M0 plus W0-01/W0-02 stay first. The Growth OS side of the decision is built locally since 8 December (next section).
 
+## Survey design system (11 December 2026)
+
+The owner asked for one design for the whole system once Studio, Leads and the Voice desk were connected. It is built and checked locally on `feature/engine-atlas`; it is not pushed or deployed.
+
+- **Idea.** The interface reads like a surveyor's plan, because the product's core promise is telling observed facts, owner confirmations, suggestions, example data and missing evidence apart. One line grammar carries that everywhere: observed is a solid ink line, confirmed a solid green line, suggested a dashed green line, example data a dotted line, missing evidence is hatched, and the evidence itself is marked in yellow.
+- **Where it lives.** `app/design-tokens.css` loads before every stylesheet (palette, type scale, radii, focus, line grammar). `app/design-system.css` loads after all of them (element defaults, one focus ring, reduced motion, the certainty classes `.gx-is-observed|confirmed|suggested|example|missing`, the evidence badges `.truth.*`, the shared header, the map grid). Palette: paper `#F2F4F0`, sheet `#FFFFFF`, ink `#16261F`, green `#0B6B4F`, marker `#F5CF4A`, red `#B42318`. Type: Bahnschrift (DIN) for structure, Segoe UI for reading text, Consolas for code. These are local faces: Geist (`next/font/google`) is gone, and no font is downloaded. Other systems fall back to DIN Next or D-DIN if installed, then Helvetica Neue or Arial.
+- **Sweep of the existing stylesheets** (all 23 under `app/`): every colour was mapped to a token by its role (text, background or line), hue and lightness. Georgia and the serif stacks became the plan face. The decorative shadows were removed; only floating layers keep one. Radii follow role (4, 8, 12 and pill). Every `text-transform: uppercase` became sentence case. 1,003 font sizes under 12px were raised to 12px, and 68 wide letter-spacing values made for capitals were reset. In 49 components, 136 all-caps labels became sentence case, keeping acronyms and names. 139 arrow glyphs appended to link and button text were removed (110 `↗`, 29 `→`); flow arrows such as "Scan → Review" stay.
+- **Shared header.** `app/ui/app-bar.tsx` gives Studio, Leads and the Voice desk one header with the same work-area links (Studio, Leads, Voice desk, Module workspace, Admin); the current area carries the green line. Leads had no navigation before. The header is not shown inside the Studio's embedded Leads and Calls panels, nor on the public client workspace `/app`.
+- **Fixes found while checking.**
+  - Inside `/app?view=plan`, the welcome page no longer repeats its own brand and Admin link under the frame.
+  - Headline phrases are no longer picked out in green italics.
+  - On phones, `/app` and `/admin` were 677px wide because the map explorer grid had no column limit. That was already the case before this work; `.at-explorer` now has `minmax(0,1fr)`.
+  - The Studio header no longer widens the page on phones.
+  - The admin sidebar's three-way area switch has its own row on phones.
+- **Test pair** `survey-design-system` (stage 4) guards all of the above.
+- **Open.**
+  - The `.gx-is-*` classes exist, but so far only the evidence badges and the module map use the grammar. Applying it to research findings, dossiers and lead sources is the next design step.
+  - The 16 stand-alone `↗` icons and most middle-dot meta strings are unchanged.
+  - Full `npm run lint` fails while Claude worktrees sit under `.claude/worktrees/`, which ESLint does not ignore. The repository itself lints with 0 errors.
+
 ## Studio (10 December 2026)
 
 The owner asked for one package that behaves first as an AI agent chat, with every module, the module map and the integrations on the right, so the system helps people choose and connect business solutions. The first slice is built and tested locally on `feature/engine-atlas`. It is not pushed, merged or deployed.

@@ -161,7 +161,7 @@ export function EngineApprovalsPanel({
     <>
       <section className="gw-page-heading">
         <div>
-          <p className="cui-eyebrow">ENGINE APPROVALS</p>
+          <p className="cui-eyebrow">Engine approvals</p>
           <h1>Decide what the engine may do.</h1>
           <p>A connected engine asks here before it runs a command that needs approval. The workspace owner, or an admin with access to the business, approves or rejects each request.</p>
         </div>

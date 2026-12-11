@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 import { AtlasMap } from '../atlas/atlas-map';
 import { LeadFinder, type LeadSearchPrefill } from '../leads/lead-finder';
 import { VoiceDesk } from '../voice-desk/voice-desk';
+import { AppBar } from '../ui/app-bar';
 import { atlasSelection } from '@/lib/atlas-workspace';
 import { moduleDraftStorageKey, normalizeModuleDraft } from '@/lib/module-workspace';
 import { industryStarters, solutions } from '@/lib/solution-catalog';
@@ -147,20 +148,16 @@ export function Studio() {
 
   return (
     <main className="studio" data-view={view}>
-      <header className="studio-top">
-        <Link href="/studio" className="studio-brand" aria-label="Growthfinal Studio"><span aria-hidden="true">G</span><div><strong>Growthfinal Studio</strong><small>ONE ASSISTANT · EVERY MODULE</small></div></Link>
+      <AppBar area="studio" title="Studio" className="studio-top">
         <div className="studio-context" aria-label="Conversation context">
           {industry && <span className="studio-pill">{industryLabel(industry)}<button type="button" onClick={() => setIndustry(null)} aria-label="Forget the business type">×</button></span>}
-          <button type="button" className="studio-pill is-link" onClick={() => openPanel('solution')}>{selection.length} chosen · {automatic.length} added automatically</button>
+          <button type="button" className="studio-pill is-link" onClick={() => openPanel('solution')}>{selection.length} chosen, {automatic.length} added automatically</button>
         </div>
-        <nav className="studio-links" aria-label="Other workspaces">
-          <Link href="/app">Module workspace</Link><Link href="/leads">Leads</Link><Link href="/admin">Admin</Link>
-        </nav>
         <div className="studio-switch" role="group" aria-label="Show">
           <button type="button" aria-pressed={view === 'chat'} onClick={() => setView('chat')}>Chat</button>
           <button type="button" aria-pressed={view === 'panel'} onClick={() => setView('panel')}>Panel</button>
         </div>
-      </header>
+      </AppBar>
 
       <div className="studio-body">
         <section className="studio-chat" aria-label="Assistant">

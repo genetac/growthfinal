@@ -14,10 +14,10 @@ export function AtlasKit({explicit,existing=[],runtime='node',audience='user',on
   onInspect?:(key:string)=>void;onAdd?:(key:string)=>void;onExisting?:(key:string,inPlace:boolean)=>void;showBuild?:boolean;title?:string;
 }){
   const kit=atlasKitModel({explicit,existing,runtime,audience});
-  if(!kit)return <section className="at-kit is-empty" aria-label="Full kit"><p className="ms-eyebrow">FULL KIT</p><p>Choose an area to see everything it brings with it: what is added automatically, what you need to provide and what it costs to start.</p></section>;
+  if(!kit)return <section className="at-kit is-empty" aria-label="Full kit"><p className="ms-eyebrow">Full kit</p><p>Choose an area to see everything it brings with it: what is added automatically, what you need to provide and what it costs to start.</p></section>;
   const link=(key:string,label:string)=>onInspect?<button type="button" className="at-link" onClick={()=>onInspect(key)}>{label}</button>:<strong>{label}</strong>;
   return <section className="at-kit" aria-label="Full kit">
-    <header><div><p className="ms-eyebrow">FULL KIT · PROPOSAL</p><h3>{title??`${kit.explicit.length} chosen ${kit.explicit.length===1?'area':'areas'} → ${kit.explicit.length+kit.auto.length} in the package`}</h3></div>
+    <header><div><p className="ms-eyebrow">Full kit · proposal</p><h3>{title??`${kit.explicit.length} chosen ${kit.explicit.length===1?'area':'areas'} → ${kit.explicit.length+kit.auto.length} in the package`}</h3></div>
       <div className="at-price"><strong>{euro(kit.price.total)}</strong><small>proposed starting price{kit.price.unpriced.length?` · ${kit.price.unpriced.length} quoted separately`:''}</small></div></header>
     <p className={'at-intake '+(kit.intake.within?'':'is-over')} role={kit.intake.within?undefined:'alert'}>{kit.intake.message}</p>
     <div className="at-kit-grid">

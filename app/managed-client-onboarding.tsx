@@ -188,7 +188,7 @@ export function ManagedClientOnboarding({ businessId }: { businessId: string }) 
 
     <section style={{ marginTop: 16, padding: 16, border: "1px solid #7775", borderRadius: 12 }}><h2>3. Compile the first growth decision</h2>
       <button disabled={!!busy} onClick={() => void operation("compile-strategy")}>{busy === "compile-strategy" ? "Compiling…" : "Compile Next Best Action"}</button>
-      {state.nextAction && <article style={{ marginTop: 12 }}><small>NEXT BEST ACTION</small><h3>{state.nextAction.objective}</h3><p>{state.nextAction.reason}</p><p>Confidence {Math.round(state.nextAction.confidence)} · risk {Math.round(state.nextAction.risk * 100)}%</p></article>}
+      {state.nextAction && <article style={{ marginTop: 12 }}><small>Next best action</small><h3>{state.nextAction.objective}</h3><p>{state.nextAction.reason}</p><p>Confidence {Math.round(state.nextAction.confidence)} · risk {Math.round(state.nextAction.risk * 100)}%</p></article>}
     </section>
 
     <section style={{ marginTop: 16, padding: 16, border: "1px solid #7775", borderRadius: 12 }}><h2>4. Policy + approval</h2>
@@ -198,14 +198,14 @@ export function ManagedClientOnboarding({ businessId }: { businessId: string }) 
     </section>
     <section style={{ marginTop: 16, padding: 16, border: "1px solid #7775", borderRadius: 12 }}><h2>5. Governed website execution</h2>
       <p>When the current Next Best Action requires a website change, bind it to an exact WordPress page/post and exact approved fields before execution. Generic recommendations are not directly writable.</p>
-      <p><a href={`/clients/${encodeURIComponent(businessId)}/website-execution`}>Open WordPress execution workspace →</a></p>
+      <p><a href={`/clients/${encodeURIComponent(businessId)}/website-execution`}>Open WordPress execution workspace</a></p>
     </section>
     <section style={{ marginTop: 16, padding: 16, border: "1px solid #7775", borderRadius: 12 }}><h2>6. Business outcome receipts</h2>
       <p>Record first-party or owner-confirmed leads, bookings, sales, revenue and gross profit. Growth OS keeps these observational and never converts “recorded after” into a causal claim.</p>
-      <p><a href={`/clients/${encodeURIComponent(businessId)}/outcomes`}>Open Leads → Bookings → Sales workspace →</a></p>
-      <p><a href={`/clients/${encodeURIComponent(businessId)}/allocation`}>Open Scenario Simulator + Resource Allocation →</a></p>
+      <p><a href={`/clients/${encodeURIComponent(businessId)}/outcomes`}>Open Leads → Bookings → Sales workspace</a></p>
+      <p><a href={`/clients/${encodeURIComponent(businessId)}/allocation`}>Open Scenario Simulator + Resource Allocation</a></p>
     </section>
     <p style={{ margin: "22px 0", opacity: .75 }}>{state.boundary}</p>
-    <p><a href="/launch-readiness">Check production launch readiness →</a></p>
+    <p><a href="/launch-readiness">Check production launch readiness</a></p>
   </main>;
 }

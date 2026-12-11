@@ -1,0 +1,66 @@
+/*
+ * Growth OS design tokens: the survey plan.
+ *
+ * A surveyor's plan separates what was measured from what was assumed by how a line is drawn.
+ * Growth OS keeps the same distinction between observed, confirmed, suggested, example and
+ * unavailable facts, so certainty has its own line grammar (--gx-line-*), used everywhere.
+ *
+ * One palette with one job per colour, taken from the Lithuanian flag:
+ *   survey green  actions, selection and confirmed values
+ *   marker yellow evidence: the exact words or source behind a value
+ *   boundary red  refusals and destructive actions
+ * The older token families (--ink, --clay, --sage, --gw-*, --dw-*, --lead-*, --research-*,
+ * --map-*, --at-*) are mapped onto these where they are defined.
+ */
+:root {
+  /* Colour */
+  --gx-paper: #f2f4f0;         /* plan paper: the canvas */
+  --gx-sheet: #ffffff;         /* sheets: working surfaces */
+  --gx-ink: #16261f;           /* field ink: text, 15.6:1 on sheet */
+  --gx-ink-2: #4f5e57;         /* secondary text, 6.8:1 on sheet */
+  --gx-ink-3: #6a7871;         /* quiet text and placeholders, 4.6:1 on sheet */
+  --gx-rule: #d2d9d3;          /* hairlines between areas */
+  --gx-rule-strong: #8a978f;   /* control outlines, 3:1 on sheet */
+  --gx-green: #0b6b4f;         /* survey green, white text 6.5:1 */
+  --gx-green-deep: #08513c;
+  --gx-green-wash: #e2efe8;
+  --gx-marker: #f5cf4a;        /* marker yellow, ink on it 10.6:1 */
+  --gx-marker-wash: #fcf1c7;
+  --gx-warn-ink: #7a5300;      /* text that needs attention, 6:1 on marker wash */
+  --gx-red: #b42318;           /* boundary red, white text 6.6:1 */
+  --gx-red-wash: #f9e3e0;
+  /* Map legend colours, only where categories must be told apart (graphs, families) */
+  --gx-cat-lake: #2f6690;
+  --gx-cat-heath: #6a5a9c;
+  --gx-cat-contour: #8a5a2b;
+
+  /* Type: DIN for structure (Bahnschrift ships with Windows and covers Lithuanian), a humanist sans for reading */
+  --gx-font-plan: Bahnschrift, "DIN Next", "D-DIN", "Helvetica Neue", Arial, sans-serif;
+  --gx-font-plan-narrow: "Bahnschrift SemiCondensed", Bahnschrift, "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --gx-font-read: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --gx-font-code: Consolas, "SF Mono", Menlo, monospace;
+  /* A major-third scale on a 15px base */
+  --gx-t-micro: 12px;
+  --gx-t-meta: 13px;
+  --gx-t-body: 15px;
+  --gx-t-h3: 19px;
+  --gx-t-h2: 24px;
+  --gx-t-h1: 30px;
+  --gx-t-display: 38px;
+
+  /* Shape: radius follows the element's role */
+  --gx-r-s: 4px;               /* inputs, chips, tags */
+  --gx-r-m: 8px;               /* panels and cards */
+  --gx-r-l: 12px;              /* dialogs and large sheets */
+  --gx-r-pill: 999px;          /* counts and toggles only */
+  --gx-float: 0 12px 32px rgba(22, 38, 31, 0.14), 0 1px 2px rgba(22, 38, 31, 0.08);
+  --gx-focus: 0 0 0 2px var(--gx-sheet), 0 0 0 4px var(--gx-green);
+
+  /* Certainty line grammar */
+  --gx-line-confirmed: 1.5px solid var(--gx-green);
+  --gx-line-observed: 1px solid var(--gx-ink-2);
+  --gx-line-suggested: 1.5px dashed var(--gx-green);
+  --gx-line-example: 1.5px dotted var(--gx-ink-3);
+  --gx-line-missing: 1px dashed var(--gx-rule-strong);
+  --gx-hatch: repeating-linear-gradient(135deg, transparent 0 5px, rgba(22, 38, 31, 0.1) 5px 6px);
+}

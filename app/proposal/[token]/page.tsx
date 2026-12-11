@@ -219,7 +219,7 @@ export default async function SharedAgencyProposal({
               <small>{new Date(claim.observedAt).toLocaleString()}</small>
               {claim.sourceUrl ? (
                 <a href={claim.sourceUrl} target="_blank" rel="noreferrer">
-                  Source ↗
+                  Source
                 </a>
               ) : (
                 <span>No public source URL</span>

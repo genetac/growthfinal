@@ -849,6 +849,22 @@
         }
       ],
       "receipt": "tests/completed/voice-desk-20261210163147575.json"
+    },
+    {
+      "id": "survey-design-system",
+      "purpose": "Survey-plan design system: tokens load first and the shared base layer last (no fetched web font); the palette, the 12px type floor and the certainty line grammar (observed solid, confirmed green, suggested dashed, example dotted, missing hatched, evidence in marker yellow) are tokens, and the evidence badges use them; one focus ring and reduced motion everywhere; one header with the same work-area links on Studio, Leads and Voice desk, never inside the embedded panels or on the public client workspace; the survey grid only on the module map; no capitals set by CSS, no text under 12px, no serif or Geist face, no arrow glyph ending link text; phone widths do not overflow.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/survey-design-system/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/survey-design-system/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/survey-design-system-20261211115320082.json"
     }
   ]
 }

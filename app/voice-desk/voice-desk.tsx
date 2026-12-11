@@ -7,6 +7,7 @@ import {
   VOICE_CRITICAL_FIELDS, VOICE_DAYS, VOICE_FIELD_LABELS, VOICE_FIELDS, VOICE_VERTICAL_LABELS, VOICE_VERTICALS,
   type VoiceDay, type VoiceFieldKey, type VoiceVertical,
 } from '@/lib/voice-desk-extract';
+import { AppBar } from '../ui/app-bar';
 import './voice-desk.css';
 
 type Overview = {
@@ -173,16 +174,7 @@ export function VoiceDesk({ embedded = false }: { embedded?: boolean }) {
 
   return (
     <div className={embedded ? 'vd is-embedded' : 'vd'}>
-      {!embedded && (
-        <header className="vd-top">
-          <Link className="vd-brand" href="/studio"><span aria-hidden="true">G</span><strong>Voice desk</strong></Link>
-          <nav className="vd-links" aria-label="Voice desk links">
-            <Link href="/studio">Studio</Link>
-            <Link href="/admin?view=ai">AI Router</Link>
-            <Link href="/admin">Admin</Link>
-          </nav>
-        </header>
-      )}
+      {!embedded && <AppBar area="calls" title="Voice desk" />}
       <div className="vd-body">
         <section className="vd-intro" aria-labelledby="vd-title">
           <div className="vd-title-row">

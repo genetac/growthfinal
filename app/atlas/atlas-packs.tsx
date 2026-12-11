@@ -24,7 +24,7 @@ export function AtlasPacks({audience='user',explicit,onFocus}:{audience?:AtlasAu
           {pack.connections.length>0&&<><dt>Needs a connection</dt><dd>{pack.connections.join(', ')}</dd></>}
           {pack.runtime&&<><dt>Runtimes</dt><dd>Node.js: {support[pack.runtime.node]??pack.runtime.node} · PHP: {support[pack.runtime.php]??pack.runtime.php}</dd></>}
         </dl>
-        {pack.admin&&<div className="at-admin"><small>INTERNAL</small><p>{pack.admin.scheduled?'Scheduled jobs · ':''}{pack.admin.webhook?'Webhook · ':''}Data: {pack.admin.dataClasses.join(', ')||'none declared'}</p>{pack.admin.notes.map(note=><p key={note}>{note}</p>)}</div>}
+        {pack.admin&&<div className="at-admin"><small>Internal</small><p>{pack.admin.scheduled?'Scheduled jobs · ':''}{pack.admin.webhook?'Webhook · ':''}Data: {pack.admin.dataClasses.join(', ')||'none declared'}</p>{pack.admin.notes.map(note=><p key={note}>{note}</p>)}</div>}
       </details>)}
     </div></section>)}
     {!groups.length&&<p className="mn-empty">No building blocks match this view.</p>}
@@ -34,7 +34,7 @@ export function AtlasPacks({audience='user',explicit,onFocus}:{audience?:AtlasAu
 
 /** Admin: the engine roadmap. A tick needs a completed test receipt; live gates stay open. */
 export function AtlasPlan(){
-  return <section className="at-plan" aria-label="Engine roadmap"><header><p className="ms-eyebrow">ENGINE ROADMAP</p><h3>{engineRoadmap.title}</h3><p>{engineRoadmap.rule}</p></header>
+  return <section className="at-plan" aria-label="Engine roadmap"><header><p className="ms-eyebrow">Engine roadmap</p><h3>{engineRoadmap.title}</h3><p>{engineRoadmap.rule}</p></header>
     <ol>{engineRoadmap.milestones.map(row=><li key={row.id} className={'is-'+row.state}>
       <span className="at-plan-id">{row.id}</span>
       <div><strong>{row.title}</strong><p>{row.scope}</p>

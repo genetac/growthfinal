@@ -113,7 +113,6 @@ export function LeadFinder({ embedded = false, prefill }: { embedded?: boolean; 
     <div className={'lead-finder' + (embedded ? ' lead-finder-embedded' : '')}>
       {!embedded && (
         <header className="lead-finder-intro">
-          <p className="lead-finder-eyebrow">FIND</p>
           <h1>Find businesses to work with</h1>
           <p>Search OpenStreetMap for any type of business in a town, or import your own list. Each business keeps its source. Check their websites, shortlist the ones that fit, then send them to research for confirmation.</p>
         </header>

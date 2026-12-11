@@ -29,11 +29,11 @@ export function CaseBar({businessId,onStep}:{businessId:string;onStep:(view:Case
     setBusy(true);
     try{setView(await businessCaseCommand(body));setError('');}catch(err){setError((err as Error).message);void load();}finally{setBusy(false);}
   }
-  if(error&&!view)return <section className="cb-bar is-error" role="status"><small>BUSINESS CASE</small><p>{error}</p></section>;
-  if(!view)return <section className="cb-bar is-loading" aria-busy="true"><small>BUSINESS CASE</small><p>Loading the case…</p></section>;
+  if(error&&!view)return <section className="cb-bar is-error" role="status"><small>Business Case</small><p>{error}</p></section>;
+  if(!view)return <section className="cb-bar is-loading" aria-busy="true"><small>Business Case</small><p>Loading the case…</p></section>;
   const assess=view.stages.find(row=>row.id==='assess');
   return <section className="cb-bar" aria-label={'Business case for '+view.business.name}>
-    <header><div><small>BUSINESS CASE</small><strong>{view.business.name}</strong><span>{[view.business.category,view.business.city].filter(Boolean).join(' · ')}</span></div>
+    <header><div><small>Business Case</small><strong>{view.business.name}</strong><span>{[view.business.category,view.business.city].filter(Boolean).join(' · ')}</span></div>
       <span className="cb-revision">{view.case?`Saved · revision ${view.case.revision}`:'Not opened yet'}</span></header>
     <ol className="cb-steps">{view.stages.map((stage,index)=><li key={stage.id} className={'is-'+stage.state} aria-current={view.current===stage.id?'step':undefined}>
       <button type="button" onClick={()=>onStep(caseStageTargets[stage.id].view)} title={stage.why}><b>{stage.state==='done'?'✓':index+1}</b><span>{stage.title}<small>{stateLabel[stage.state]}</small></span></button>
@@ -43,7 +43,7 @@ export function CaseBar({businessId,onStep}:{businessId:string;onStep:(view:Case
       <div>
         {!view.case&&view.canOperate&&<button type="button" className="cui-secondary" disabled={busy} onClick={()=>void run({command:'open',businessId})}>Open case</button>}
         {view.case&&view.canOperate&&assess&&assess.state==='needs-you'&&view.identityConfirmed&&<button type="button" className="cui-secondary" disabled={busy} onClick={()=>void run({command:'save-selection',businessId,revision:view.case!.revision,selection:view.case!.selection,runtime:view.case!.runtime,direction:'details-only'})}>No website · details only</button>}
-        {view.next&&<button type="button" className="cui-primary" onClick={()=>onStep(view.next!.view)}>{view.next.label} ↗</button>}
+        {view.next&&<button type="button" className="cui-primary" onClick={()=>onStep(view.next!.view)}>{view.next.label}</button>}
       </div>
     </div>
     {error&&<p className="cb-error" role="alert">{error}</p>}

@@ -21,6 +21,46 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Survey design system — 11 December 2026
+
+Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `bdbbf93` with the design system uncommitted. Nothing was deployed, no provider was called and no font was downloaded. What was built is in [the project context](PROJECT-CONTEXT.md#survey-design-system-11-december-2026).
+
+**New pair `survey-design-system`, 13 of 13 passed** with `npm run test:pair` and in `npm run test:complete` (receipt `tests/completed/survey-design-system-20261211115320082.json`).
+- 6 behavior tests:
+  - `app/layout.tsx` loads `design-tokens.css` first and `design-system.css` last, with no `next/font/google`;
+  - the palette, the faces, the 12px floor and the certainty line grammar are tokens;
+  - each certainty class draws its line, and the evidence badges use them: measured and observed are solid with the marker wash, calculated is dashed, not measured is hatched;
+  - one focus ring and the reduced-motion rule;
+  - Studio, Leads and the Voice desk use the shared header with the five work-area links in order, the current one marked green;
+  - only the module map draws the survey grid.
+- 7 boundary tests:
+  - no stylesheet sets `text-transform: uppercase`, and no letter-spacing of 0.05em or 0.8px or more is left. This test also checks that the sweep reads at least 20 stylesheets and 40 components, so the checks cannot pass on an empty tree;
+  - no font size from 7px up to 12px (smaller sizes are drawing marks);
+  - no Georgia, Times, Geist or bare serif stack;
+  - no `↗` or `→` ends link or button text in a component;
+  - the header stays out of the embedded lead finder and voice desk, and off the public `/app` page, its frame and the welcome experience;
+  - headline phrases are not restyled, and the welcome page's brand is hidden inside the workspace frame;
+  - the three grid fixes that keep phone widths from overflowing.
+
+**Runs**
+- `npm run typecheck`: passed.
+- `npm run lint`: failed, 317 errors and 3,637 warnings. Every error is in one of three Claude Code worktrees under `.claude/worktrees/`, which are other sessions' checkouts that `eslint.config.mjs` does not ignore. Outside `.claude/`: 1,438 files, 0 errors, 569 warnings (567 at the last record). The files this change touches and adds have no problems.
+- `node tests/run-all-tests.cjs`, the current stage: 389 tests, 387 passed, 2 failed. The two failures are the Growth Rules tests, because `ast-grep` is not installed, as in earlier runs. This change touches nothing under `client-runtime-adapters/`.
+- `npm run test:regression`: 524 tests, 522 passed, 0 failed, 2 skipped.
+- `node --test tests/campaign-blueprint.test.mjs`: 3 of 3. It pins `.implementation-kit` and `.campaign-window-controls` in `globals.css`.
+- `npm run verify:docs`: no problems.
+
+**Browser checks** in the app's browser pane, on the `growth-os-dev` server with the local D1:
+- **Desktop, 1280×800:** `/studio`, `/leads`, `/voice-desk`, `/app`, `/app?view=plan`, `/admin`, `/admin?view=ai` and `/research`. The tab's console showed one error: the 404 from opening `/services`, which is not a route in this build.
+- **Phone, 375×812:** the document width was measured against the viewport. `/studio`, `/leads`, `/voice-desk`, `/app`, `/app?view=plan` and `/admin` are all 375px wide. Before the fixes, `/app` and `/admin` measured 677px, because the map explorer grid had no column limit (already so at `bdbbf93`), and `/studio` measured 426px, because of the new header links. The area links and the sidebar tabs scroll inside their own rows.
+- **Dev server:** its worker lost its connection once, after many files changed at once ("Network connection lost"). It was restarted, and every page then answered 200.
+
+**Not checked:**
+- rendering on macOS and Linux, where Bahnschrift and Segoe UI are absent and the fallbacks apply;
+- screen readers;
+- the public services site;
+- pages that need data this local database does not hold, such as dossier tokens and client shares.
+
 ## Voice desk — 10 December 2026
 
 Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `1a63a51` with the voice desk uncommitted. No speech-to-text or AI provider was called. In the tests, both routes are a fetch stub on a loopback custom route, and the browser copy had no AI route. What the desk does is in the [project context](PROJECT-CONTEXT.md#voice-desk-shadow-mode-10-december-2026).

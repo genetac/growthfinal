@@ -47,7 +47,7 @@ export function AtlasMap({explicit,active,onActive,audience='user',businessName=
           {journeyPoints.length>1&&<path className="at-journey" d={journeyPoints.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ')}/>}
           {model.edges.map((edge,i)=>{const from=layout.anchors.get(edge.from),to=layout.anchors.get(edge.to);if(!from||!to)return null;return <path key={i} className={'mn-edge at-edge '+edgeClass[edge.kind]} d={`M${from.x} ${from.y} C${layout.hub.x} ${from.y} ${layout.hub.x} ${to.y} ${to.x} ${to.y}`}><title>{edge.label+(edge.when?' — '+edge.when:'')}</title></path>;})}
         </svg>
-        <div className="mn-business" style={{left:pct(layout.hub.x),top:layout.hub.y}}><span className="mn-business-icon">G<span>↗</span></span><small>BUSINESS SYSTEM</small><strong>{businessName}</strong><span>{model.counts.explicit} chosen · {model.counts.auto} added</span><small>One shared foundation</small></div></>}
+        <div className="mn-business" style={{left:pct(layout.hub.x),top:layout.hub.y}}><span className="mn-business-icon">G<span>↗</span></span><small>Business system</small><strong>{businessName}</strong><span>{model.counts.explicit} chosen · {model.counts.auto} added</span><small>One shared foundation</small></div></>}
         {layout.boxes.map(box=><section className="mn-group" key={box.id} style={mode==='map'?{left:pct(box.x),top:box.y,width:pct(box.width)}:undefined} aria-label={box.title}>
           <header><strong>{box.title}</strong><span>{box.nodes.length}</span></header>
           {box.nodes.map(node=>{

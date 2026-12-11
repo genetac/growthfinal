@@ -20,7 +20,7 @@ export function ScanArchivePanel({businessId}:{businessId:string}){
  useEffect(()=>{let live=true;fetchState().then(j=>{if(live)apply(j);}).catch(e=>{if(live)setMsg(e instanceof Error?e.message:'Scan archive unavailable.');});return()=>{live=false;};},[fetchState]);
  async function backfill(){setBusy(true);setMsg('');try{const r=await fetch('/api/scan-archive',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'backfill'})}),j=await r.json() as {backfill?:{created:number;scansWithProviderData:number};error?:string};setMsg(r.ok?`Archived ${j.backfill!.created} datasets from ${j.backfill!.scansWithProviderData} earlier scans.`:(j.error||'Failed'));await load();}finally{setBusy(false);}}
  const paid=spend.filter(s=>s.mode==='paid').reduce((n,s)=>n+s.costUsd,0),reused=spend.filter(s=>s.mode==='reused').reduce((n,s)=>n+s.count,0);
- return <section className="cui-view"><p className="cui-eyebrow">SCAN ARCHIVE</p><h3>What we already know{prior?` for ${prior.business.name}`:''}</h3>
+ return <section className="cui-view"><p className="cui-eyebrow">Scan archive</p><h3>What we already know{prior?` for ${prior.business.name}`:''}</h3>
   <p className="am-note">Every provider answer is kept with its date. Public market data is shared across this workspace and reused while it is fresh; a client&apos;s private data stays with that client.</p>
   {prior&&<>
    <p><small>Provider spend for this business: ${paid.toFixed(3)} paid · {reused} answers reused at no cost.</small></p>

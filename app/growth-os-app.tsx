@@ -1139,7 +1139,7 @@ function SearchEvidenceLab({
                 target="_blank"
                 rel="noreferrer"
               >
-                Open Gemini App ↗
+                Open Gemini App
               </a>
             </div>
             <details>
@@ -1240,10 +1240,10 @@ function SearchEvidenceLab({
                   </small>
                   <div>
                     <a href={query.googleSearchUrl} target="_blank" rel="noreferrer">
-                      Google Search ↗
+                      Google Search
                     </a>
                     <a href={query.googleMapsUrl} target="_blank" rel="noreferrer">
-                      Google Maps ↗
+                      Google Maps
                     </a>
                     <button
                       type="button"
@@ -1371,10 +1371,10 @@ function SearchEvidenceLab({
                       <small>{query.query} · {observation.resultType}</small>
                     </div>
                     <a href={observation.resultUrl} target="_blank" rel="noreferrer">
-                      Result ↗
+                      Result
                     </a>
                     <a href={observation.sourceUrl} target="_blank" rel="noreferrer">
-                      Repeat search ↗
+                      Repeat search
                     </a>
                   </article>
                 ))}
@@ -2281,7 +2281,7 @@ function DossierView({
               <header><div><p className="eyebrow">What is wrong?</p><h2>Top 3 problems</h2></div></header>
               <div className="growth-blueprint-card-grid compact">
                 {growthBlueprint.mondayMorning.topProblems.map((item, index) => <article key={item.id}>
-                  <header><div><small>#{index + 1} · {item.category} · priority {Math.round(item.priorityScore)}</small><h3>{item.title}</h3></div><i className="truth calculated">CALCULATED</i></header>
+                  <header><div><small>#{index + 1} · {item.category} · priority {Math.round(item.priorityScore)}</small><h3>{item.title}</h3></div><i className="truth calculated">Calculated</i></header>
                   <p>{item.detail}</p>
                   <footer className="monday-evidence-links">{item.evidenceRefs.slice(0,4).map((ref) => <button key={ref} type="button" onClick={() => openEvidence(ref)}>Evidence {ref}</button>)}</footer>
                 </article>)}
@@ -2293,7 +2293,7 @@ function DossierView({
               <header><div><p className="eyebrow">What is the upside?</p><h2>Top 3 opportunities</h2></div></header>
               <div className="growth-blueprint-card-grid compact">
                 {growthBlueprint.mondayMorning.topOpportunities.map((item, index) => <article key={item.id}>
-                  <header><div><small>#{index + 1} · {item.category} · priority {Math.round(item.priorityScore)}</small><h3>{item.title}</h3></div><i className="truth calculated">CALCULATED</i></header>
+                  <header><div><small>#{index + 1} · {item.category} · priority {Math.round(item.priorityScore)}</small><h3>{item.title}</h3></div><i className="truth calculated">Calculated</i></header>
                   <p>{item.reason}</p>
                   {item.expectedValue?.basis ? <small>{item.expectedValue.basis}</small> : null}
                   <footer className="monday-evidence-links">{item.evidenceRefs.slice(0,4).map((ref) => <button key={ref} type="button" onClick={() => openEvidence(ref)}>Evidence {ref}</button>)}</footer>
@@ -2801,7 +2801,7 @@ function DossierView({
             </div>
             {marketMemoryProjection?.currentActionMemory ? (
               <article className="provider-blueprint-summary">
-                <p className="eyebrow">CURRENT ACTION MEMORY</p>
+                <p className="eyebrow">Current action memory</p>
                 <h3>{marketMemoryProjection.currentActionMemory.actionType || "Current GrowthAction"} · {String(marketMemoryProjection.currentActionMemory.status || "no-memory-match").replaceAll("-", " ")}</h3>
                 <p>{marketMemoryProjection.currentActionMemory.note || "No matching memory context exists yet."}</p>
                 <small>Private same-type samples: {marketMemoryProjection.currentActionMemory.privateSameTypeSamples || 0}{marketMemoryProjection.currentActionMemory.exactPatternScore == null ? "" : ` · anonymous pattern score ${Number(marketMemoryProjection.currentActionMemory.exactPatternScore).toFixed(1)}/100`}</small>
@@ -2869,7 +2869,7 @@ function DossierView({
               <article><div><span>Contribution policy</span><strong>Workspace</strong></div><b>{outcomeLearning?.policy?.contributeAnonymizedOutcomes ? "OPTED IN" : "PRIVATE"}</b><small>Default is private / disabled</small></article>
             </div>
             <article className="provider-blueprint-summary">
-              <p className="eyebrow">EXPLICIT WORKSPACE CONSENT</p>
+              <p className="eyebrow">Explicit workspace consent</p>
               <h3>{outcomeLearning?.policy?.contributeAnonymizedOutcomes ? "Anonymized contribution is enabled" : "Private records are not contributing"}</h3>
               <p>{outcomeLearning?.policy?.contributeAnonymizedOutcomes
                 ? "Only category bands, action/metric dimensions and aggregate outcomes can enter the network projection. Business names, cities, raw events, record ids and evidence payloads are excluded."
@@ -2889,7 +2889,7 @@ function DossierView({
             </article>
             {currentLearningRecord ? (
               <article className="provider-blueprint-summary">
-                <p className="eyebrow">CURRENT PRIVATE LEARNING RECORD</p>
+                <p className="eyebrow">Current private learning record</p>
                 <h3>{String(currentLearningRecord.outcome || "inconclusive").toUpperCase()} · {currentLearningRecord.actionType || "action"}</h3>
                 <p>{currentLearningRecord.primaryMetric || "metric"}: {currentLearningRecord.baselineValue ?? "unknown"} → {currentLearningRecord.outcomeValue ?? "unknown"} · starting band {currentLearningRecord.startingStateBand || "unknown"} · {currentLearningRecord.timeHorizonDays || "?"} day(s).</p>
                 <small>Volume {currentLearningRecord.baselineSampleSize ?? 0} → {currentLearningRecord.outcomeSampleSize ?? 0} · evidence-confidence band {currentLearningRecord.confidenceBand || "unknown"} · lock {String(currentLearningRecord.learningHash || "").slice(0, 16)}.</small>
@@ -2911,7 +2911,7 @@ function DossierView({
             ) : <p className="muted">No exact anonymous pattern is visible yet. Required minimums: {outcomeLearning?.privacyThresholds?.minimumSamples ?? 5} samples, {outcomeLearning?.privacyThresholds?.minimumDistinctBusinesses ?? 5} businesses, {outcomeLearning?.privacyThresholds?.minimumDistinctWorkspaces ?? 3} workspaces and {outcomeLearning?.privacyThresholds?.minimumDirectionalSamples ?? 3} winner/regression observations.</p>}
             {currentPlaybookRecommendation ? (
               <article className="provider-blueprint-summary">
-                <p className="eyebrow">OUTCOME-BACKED PLAYBOOK · ADVISORY</p>
+                <p className="eyebrow">Outcome-backed playbook · advisory</p>
                 <h3>{currentPlaybookRecommendation.actionType || "Current action"} · score {Number(currentPlaybookRecommendation.score || 0).toFixed(1)}/100</h3>
                 <p>{currentPlaybookRecommendation.explanation || "An eligible exact observational pattern matched the current action context."}</p>
                 <small>Pattern {currentPlaybookRecommendation.sourcePatternId || "—"} · recommendation lock {String(currentPlaybookRecommendation.recommendationHash || "").slice(0, 16)}.</small>
@@ -3024,7 +3024,7 @@ function DossierView({
                 </div>
                 {canonicalStrategy.nextBestAction ? (
                   <article className="provider-blueprint-summary">
-                    <p className="eyebrow">NEXT BEST ACTION</p>
+                    <p className="eyebrow">Next best action</p>
                     <h3>{canonicalStrategy.opportunities?.find((item) => item.id === canonicalStrategy.nextBestOpportunityId)?.title || canonicalStrategy.nextBestAction.objective || canonicalStrategy.nextBestAction.actionType}</h3>
                     <p>{canonicalStrategy.nextBestAction.reason}</p>
                     <small>Target: {canonicalStrategy.nextBestAction.target || "business"} · connector: {canonicalStrategy.nextBestAction.executionConnector || "manual-operator"} · reversible: {canonicalStrategy.nextBestAction.reversible ? "yes, exact rollback locked" : "no"}.</small>
@@ -3093,7 +3093,7 @@ function DossierView({
                   <div className="dossier-studio-unavailable"><strong>Connector match is stale.</strong><p>The deterministic Next Best Action changed after this connector run. Refresh capabilities before relying on action-specific matches. No execution is possible from this panel.</p></div>
                 ) : canonicalConnectors.nextBestActionId ? (
                   <article className="provider-blueprint-summary">
-                    <p className="eyebrow">CURRENT CANONICAL ACTION</p>
+                    <p className="eyebrow">Current canonical action</p>
                     <h3>{canonicalConnectors.nextBestActionType || "Action type unavailable"}</h3>
                     <p>Action {canonicalConnectors.nextBestActionId}. Connector discovery is scoped to this exact current Next Best Action; rerun after strategy changes.</p>
                   </article>
@@ -3216,7 +3216,7 @@ function DossierView({
                   <article><div><span>Human approval</span><strong>Status</strong></div><b>{String(canonicalPolicy.authorization.approvalStatus || "none").toUpperCase()}</b><small>Approval is hash-bound to the protected action contract</small></article>
                 </div>
                 <article className="provider-blueprint-summary">
-                  <p className="eyebrow">CURRENT PROTECTED ACTION</p>
+                  <p className="eyebrow">Current protected action</p>
                   <h3>{canonicalPolicy.authorization.actionType || canonicalStrategy?.nextBestAction?.actionType || "No action"}</h3>
                   <p>Action {canonicalPolicy.authorization.actionId || "—"} · contract {canonicalPolicy.authorization.actionContractHash ? `${canonicalPolicy.authorization.actionContractHash.slice(0, 16)}…` : "unavailable"} · connector run {canonicalPolicy.authorization.connectorRunId || "none"}.</p>
                 </article>
@@ -3275,7 +3275,7 @@ function DossierView({
                     <article><div><span>Verification</span><strong>Required</strong></div><b>{canonicalExecution.verificationRequired ? "YES" : "PENDING"}</b><small>v9.31 success ≠ verified postcondition</small></article>
                   </div>
                   <article className="provider-blueprint-summary">
-                    <p className="eyebrow">IMMUTABLE EXECUTION SNAPSHOT</p>
+                    <p className="eyebrow">Immutable execution snapshot</p>
                     <h3>{canonicalExecution.workflow.actionType || canonicalStrategy?.nextBestAction?.actionType || "Canonical action"}</h3>
                     <p>Authorization run {canonicalExecution.workflow.authorizationRunId || "—"} · authorization snapshot {canonicalExecution.workflow.authorizationSnapshotHash ? `${canonicalExecution.workflow.authorizationSnapshotHash.slice(0, 16)}…` : "—"} · action hash {canonicalExecution.workflow.actionContractHash ? `${canonicalExecution.workflow.actionContractHash.slice(0, 16)}…` : "—"}.</p>
                     {canonicalExecution.workflow.actionType === "website.release.rollback" ? (
@@ -3418,7 +3418,7 @@ function DossierView({
                 </div>
                 {(canonicalMonitoring.requiresStrategyRecompile || canonicalMonitoring.requiresPolicyReevaluation) ? (
                   <article className="provider-blueprint-summary">
-                    <p className="eyebrow">FOLLOW-UP REQUIRED</p>
+                    <p className="eyebrow">Follow-up required</p>
                     <h3>{canonicalMonitoring.requiresStrategyRecompile ? "Strategy evidence changed" : "Authorization context changed"}</h3>
                     <p>{canonicalMonitoring.requiresStrategyRecompile ? "Material monitored evidence changed. If Continuous Autopilot is enabled, Growth OS may recompile the deterministic Opportunity Compiler and then re-evaluate the existing policy; otherwise this remains an operator follow-up." : "Connector/verification state changed. Policy must be re-evaluated before relying on the old authorization result."}</p>
                     <p><strong>Monitoring never creates approval. Only an already-approved action or a Level 4/5 action proven automatic-eligible by deterministic policy can be dispatched.</strong></p>
@@ -3426,7 +3426,7 @@ function DossierView({
                 ) : null}
                 {canonicalMonitoring.autopilot ? (
                   <article className="provider-blueprint-summary">
-                    <p className="eyebrow">CONTINUOUS AUTOPILOT</p>
+                    <p className="eyebrow">Continuous autopilot</p>
                     <h3>{String(canonicalMonitoring.autopilot.status || "observed").toUpperCase()} · {String(canonicalMonitoring.autopilot.executionDisposition || "not-requested")}</h3>
                     <p>{canonicalMonitoring.autopilot.note || "Autopilot reaction recorded from the latest monitored drift."}</p>
                     <p><strong>Policy:</strong> {canonicalMonitoring.autopilot.policyDecision || "not evaluated"}{canonicalMonitoring.autopilot.workflowId ? ` · workflow ${canonicalMonitoring.autopilot.workflowId}` : ""}{canonicalMonitoring.autopilot.dispatchId ? ` · dispatch ${canonicalMonitoring.autopilot.dispatchId}` : ""}</p>
@@ -3464,8 +3464,8 @@ function DossierView({
               <>
                 <div className="provider-measurement-table">
                   <article><div><span>Entity checks</span><strong>MATCH</strong></div><b>{canonicalEntity.counts?.MATCH ?? 0}</b><small>Observed values agree after deterministic normalization</small></article>
-                  <article><div><span>Entity checks</span><strong>MISMATCH</strong></div><b>{canonicalEntity.counts?.MISMATCH ?? 0}</b><small>Both sides exist and disagree</small></article>
-                  <article><div><span>Entity checks</span><strong>MISSING</strong></div><b>{canonicalEntity.counts?.MISSING ?? 0}</b><small>Expected comparison side is absent</small></article>
+                  <article><div><span>Entity checks</span><strong>Mismatch</strong></div><b>{canonicalEntity.counts?.MISMATCH ?? 0}</b><small>Both sides exist and disagree</small></article>
+                  <article><div><span>Entity checks</span><strong>Missing</strong></div><b>{canonicalEntity.counts?.MISSING ?? 0}</b><small>Expected comparison side is absent</small></article>
                   <article><div><span>Entity checks</span><strong>UNKNOWN</strong></div><b>{canonicalEntity.counts?.UNKNOWN ?? 0}</b><small>Insufficient or unsafe-to-normalize evidence</small></article>
                 </div>
                 <div className="dossier-studio-evidence">
@@ -3865,12 +3865,12 @@ function DossierView({
                 <div className="registry-actions">
                   {dossier.registry.searchUrl && (
                     <a className="button secondary" href={dossier.registry.searchUrl} target="_blank" rel="noreferrer">
-                      Open exact Google → Rekvizitai query ↗
+                      Open exact Google → Rekvizitai query
                     </a>
                   )}
                   {dossier.registry.sourceUrl && (
                     <a className="button ghost" href={dossier.registry.sourceUrl} target="_blank" rel="noreferrer">
-                      Open retained source ↗
+                      Open retained source
                     </a>
                   )}
                 </div>
@@ -3880,7 +3880,7 @@ function DossierView({
                       <article key={`${contact.kind}-${contact.value}`}>
                         <span>{contact.kind} · {contact.scope}</span>
                         <strong>{contact.value}</strong>
-                        <a href={contact.sourceUrl} target="_blank" rel="noreferrer">source ↗</a>
+                        <a href={contact.sourceUrl} target="_blank" rel="noreferrer">source</a>
                       </article>
                     ))}
                   </div>
@@ -4625,7 +4625,7 @@ function StructuredAuthorityBrief({ value }: { value: string }) {
       )}
       {link && (
         <a className="button secondary small" href={link} target="_blank" rel="noreferrer">
-          Open live prospect search ↗
+          Open live prospect search
         </a>
       )}
       <small>{recordText(brief, "truthBoundary")}</small>
@@ -5092,7 +5092,7 @@ function GrowthView({
                     {job.error && <small className="job-error">{job.error}</small>}
                     {job.targetUrl && (
                       <a href={job.targetUrl} target="_blank" rel="noreferrer">
-                        Open WordPress draft ↗
+                        Open WordPress draft
                       </a>
                     )}
                     <footer>
@@ -5197,7 +5197,7 @@ function GrowthView({
                   <strong>{draft.subject}</strong>
                   <pre>{draft.body}</pre>
                   <a href={draft.publisherUrl} target="_blank" rel="noreferrer">
-                    Verify publisher website ↗
+                    Verify publisher website
                   </a>
                   <footer>
                     {["draft", "rejected"].includes(draft.status) && (
@@ -5288,13 +5288,13 @@ function GrowthView({
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Verify call-to-action URL ↗
+                      Verify call-to-action URL
                     </a>
                   )}
                   {job.error && <small className="job-error">{job.error}</small>}
                   {job.targetUrl && (
                     <a href={job.targetUrl} target="_blank" rel="noreferrer">
-                      Open published Google post ↗
+                      Open published Google post
                     </a>
                   )}
                   <footer>
@@ -5808,7 +5808,7 @@ function AuthorityOperations({
                       </div>
                     </dl>
                     <a href={target.publisherUrl} target="_blank" rel="noreferrer">
-                      Inspect live publisher ↗
+                      Inspect live publisher
                     </a>
                     {target.status !== "qualified" ? (
                       <form
@@ -6127,7 +6127,7 @@ function AuthorityOperations({
                     )}
                     <div className="authority-placement-links">
                       <a href={placement.sourceUrl} target="_blank" rel="noreferrer">
-                        Open evidence page ↗
+                        Open evidence page
                       </a>
                       <button
                         className="button ghost small"
@@ -6253,7 +6253,7 @@ function GrowthBlueprint({ plan }: { plan: NinetyDayCampaign }) {
                   <i>Target: {item.targetAsset}</i>
                   {link && (
                     <a href={link} target="_blank" rel="noreferrer">
-                      Open live search ↗
+                      Open live search
                     </a>
                   )}
                 </article>
@@ -7660,7 +7660,7 @@ function MainAIConnectionControl({
             v9.28 separates Researcher, Strategist, Executor and Verifier permissions.
             The canonical Strategist can read only the locked GrowthAction evidence and create draft implementation augmentation; it cannot change canonical evidence, mutate the action contract, execute connectors, publish, deploy or bypass human approval. Search/Maps grounding remains a separate evidence capability when supported by the selected provider.
           </p>
-          <p><a href="/ai-router">Open AI Task Router →</a> · v0.56 can keep multiple verified routes and select by task, recent health, cost tier and quality tier.</p>
+          <p><a href="/ai-router">Open AI Task Router</a> · v0.56 can keep multiple verified routes and select by task, recent health, cost tier and quality tier.</p>
         </div>
         <span className={`status ${connection?.status === "connected" ? "connected" : connection?.status === "error" ? "error" : "required"}`}>
           {connection?.status || "setup required"}
@@ -9199,7 +9199,7 @@ function EmptyWorkspaceShell({
               ? "unlimited local use"
               : `${snapshot.entitlement.used.scans}/${snapshot.entitlement.limits.scans ?? "∞"} monthly scans`}
           </small>
-          <a href="/app">Open business workspace →</a>
+          <a href="/app">Open business workspace</a>
         </div>
       </aside>
       <div className="workspace">
@@ -11480,7 +11480,7 @@ export function GrowthOSApp() {
               ? "unlimited local use"
               : `${snapshot.entitlement.used.scans}/${snapshot.entitlement.limits.scans ?? "∞"} monthly scans`}
           </small>
-          <a href="/app">Open business workspace →</a>
+          <a href="/app">Open business workspace</a>
         </div>
       </aside>
 

@@ -167,7 +167,7 @@ export function WebsitePlanBuilder({
           <label><input type="radio" name="source" value="url" checked={source==='url'} onChange={()=>setSource('url')}/> Public website link</label>
           <label><input type="radio" name="source" value="zip" checked={source==='zip'} onChange={()=>setSource('zip')}/> Website ZIP</label>
         </div>
-        {source==='research'?<div className="ms-notice"><strong>{researchContext?.name||'Loading the saved business…'}</strong><p>{researchError||researchContext?.observation.scope||'Reading this business’s existing analyzer results. This does not start a new crawl.'}</p>{researchContext&&<small>{researchContext.boundary}</small>}<a href={'/admin?'+new URLSearchParams({view:'analysis',businessId:initialBusinessId})}>Open research and refresh evidence ↗</a></div>:source==='url'?<label key="url" className="wp-field">
+        {source==='research'?<div className="ms-notice"><strong>{researchContext?.name||'Loading the saved business…'}</strong><p>{researchError||researchContext?.observation.scope||'Reading this business’s existing analyzer results. This does not start a new crawl.'}</p>{researchContext&&<small>{researchContext.boundary}</small>}<a href={'/admin?'+new URLSearchParams({view:'analysis',businessId:initialBusinessId})}>Open research and refresh evidence</a></div>:source==='url'?<label key="url" className="wp-field">
           Website address
           <input name="website" inputMode="url" defaultValue={initialWebsite} placeholder="https://yourbusiness.com" maxLength={1000} required/>
           <small>Checks up to four public pages. Use a public address without login details, query parameters or a fragment.</small>
@@ -206,10 +206,10 @@ export function WebsitePlanBuilder({
       </fieldset>
     </form>
     {loading&&<p role="status">Preparing the evidence and checking the module catalog.</p>}
-    {error&&<div className="po-notice error" role="alert"><p>{error}</p>{clientScanToken?<p>Use a source ZIP, or ask your Growthfinal contact to check this invitation and the collector. A preliminary plan is available only after a collection failure.</p>:<>{!authRequired&&<p>For local scans, restart with <code>npm.cmd run local:start</code>. You can also choose a source ZIP or enable a preliminary plan above.</p>}<a href="/admin?view=system">Open system checks ↗</a></>}</div>}
+    {error&&<div className="po-notice error" role="alert"><p>{error}</p>{clientScanToken?<p>Use a source ZIP, or ask your Growthfinal contact to check this invitation and the collector. A preliminary plan is available only after a collection failure.</p>:<>{!authRequired&&<p>For local scans, restart with <code>npm.cmd run local:start</code>. You can also choose a source ZIP or enable a preliminary plan above.</p>}<a href="/admin?view=system">Open system checks</a></>}</div>}
     {plan&&<section className="wp-result" ref={resultRef} tabIndex={-1} aria-label="Website implementation proposal">
       <div className="wp-result-header">
-        <div><p className="cui-eyebrow">PROPOSAL FOR REVIEW</p><h4>{plan.businessName}</h4>
+        <div><p className="cui-eyebrow">Proposal for review</p><h4>{plan.businessName}</h4>
           {plan.direction&&<p><strong>{plan.direction.title}</strong></p>}<code>{plan.version}</code></div>
         <div className="wp-options">
           <button className="cui-primary" type="button" onClick={download}>Download client proposal</button>
