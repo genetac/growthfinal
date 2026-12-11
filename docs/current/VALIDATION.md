@@ -19,6 +19,42 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## robots.txt fails closed (W0-02 robots slice) — 10 December 2026
+
+Base `9c3fe8d`, uncommitted worktree change. Windows 10, Node 24.22.0, Python 3.12.10, PHP 8.3.36 (WinGet). Scrapling itself is not installed; crawl tests replace its page fetcher. The [project context](PROJECT-CONTEXT.md#robotstxt-fails-closed-w0-02-robots-slice-10-december-2026) describes the contract.
+
+- `npm run test:pair -- robots-fail-closed` passed 11 of 11 tests (behavior 5, boundaries 6). `npm run test:complete -- robots-fail-closed` saved the receipt `tests/completed/robots-fail-closed-20261208105839600.json`. The first run found two defects in the new test files, both fixed before the receipt: a wrong read count, and stdin that Windows decoded with the console code page instead of UTF-8.
+- The kept sidecar suite (`python -m unittest tests.test_security_f06` in `scrapling-service/`) still passes all 63 tests, both alone and inside the full run through `tests/scrapling-security-f06.test.mjs`.
+- `npm run typecheck` passed. ESLint passed on the changed TypeScript and JavaScript files. The whole-repository `npm run lint` was not run.
+- Full release list: `node --test --test-concurrency=4 --test-timeout=120000` over `node tests/run-all-tests.cjs --all --list`, run in a plain shell without `source scripts/local-verify-env.sh`.
+  - **Before** (8 December, unmodified tree): 638 tests, 446 passed, 190 failed, 2 skipped. Most failures were in PHP-dependent tests, because PHP then loaded neither PDO SQLite nor cURL.
+  - **After** (10 December, with the change): 649 tests (the same 638 plus the pair's 11), 615 passed, 32 failed, 2 skipped (the same two historical-fixture skips). No test that passed before fails now.
+  - **Why 158 earlier failures pass now:** this machine's system `php.ini` was changed on 8 December at 12:39, after the baseline. It now loads PDO SQLite, SQLite3 and cURL.
+  - **The 32 remaining failures:**
+    - 20 files stop in `scripts/upgrade-client-kits.py`, which reads the engine files with the Windows code page (cp1252) instead of UTF-8. Rerun with `PYTHONUTF8=1`, as `scripts/local-verify-env.sh` sets, those 20 files pass all 57 of their tests.
+    - 10 need the Universal Engine component's dependencies, which are not installed here (`pg` is missing; `npm --prefix universal-engine ci`).
+    - 2 (`growth-rules`) need ast-grep, which is not on PATH.
+
+    These 12 files cover `universal-engine/` and `client-runtime-adapters/`; this change touches neither.
+- Before and after, against the same stand-in: the unchanged sidecar's `robots_allowed()` allowed crawling when robots.txt returned 503, 500 or 429, and when the connection was refused. The fixed sidecar blocks all four cases. 404 and parsed rules give the same result in both. The Worker's former fail-open (a failed or non-2xx robots.txt became empty text, which allowed everything) was established by reading the code, not by a run.
+
+What the pair checks, for both runtimes, against a local stand-in on 127.0.0.1 with injected DNS (no real website is contacted):
+- **Rules:** Allow/Disallow with the longest match, `*` and `$`, queries, product-token groups, percent-encoding and an implicitly allowed `/robots.txt`. 21 rule vectors give identical verdicts in Python and TypeScript.
+- **Availability:** 404 and 410 allow. 500, 503, 429, a timeout, a refused connection and a DNS failure block.
+- **Crawls:** each crawl reads robots.txt once. A disallowed page is neither fetched nor link-checked. A 503 robots.txt blocks the crawl after requesting only `/robots.txt`.
+- **Redirects:** a self-redirect is followed five times, then read as unavailable. Five cross-host hops reach the rules, with each hop dialled at its own validated address. A sixth hop is not followed.
+- **Size:** a 600 KiB file is parsed to its first 500 KiB, and a rule straddling the cut is dropped. For a 1.6 MB file the Worker is blocked by the 1.5 MB cap in `collector/public-fetch.mjs`, while the sidecar parses its first 500 KiB.
+- **Content type:** rules served as text/html or as application/octet-stream are honoured. An HTML page served as robots.txt applies no rules. A BOM is stripped, and a PNG body (NUL bytes) blocks.
+- **Deadlines and edge statuses:** a spent deadline blocks without any request, and so does a deadline that expires during the read. A 302 without Location blocks. 401 and 403 count as unavailable. A URL on another origin is refused.
+
+Limits:
+- urllib timeouts apply per socket operation, so a server that trickles bytes can outlast the timeout. This behaviour predates the change.
+- The Worker reads robots.txt through `fetchPublicWebsite` (14 s deadline) with a 12 s policy timeout.
+- No real CDN, TLS or HTTP/2 behaviour, Scrapling engine or host was exercised.
+- There is no PHP collector twin, so no PHP run applies.
+- The fingerprints of `scrapling-service/server.py`, `scrapling-service/guard.py` and `lib/providers.ts` in `integration-plan-v2/execution-readiness.json` are now stale. `validate_unified_spec.py --repo .` already stopped at HEAD on the missing test pointer `tests/research-requests.test.mjs`, before reaching them.
+- The items still open in W0-02 are listed in the project context.
+
 ## Website implementation proposal — 7 November 2026
 
 Base tree `3b4d95406a95ba5e758c2a9c5f5efca83438db0d` from review revision `5b46af1e60c3cf276982bd822ca9aedd07b067d0`. Run `npm run test:pair -- website-implementation-plan` to repeat the controlled cases. The completed pair verifies URL/ZIP parity, per-area explanations, catalog prerequisites, selected runtime and repeatable proposal version, blocked egress, bounded ZIP and HTML reads, and the escaped client export. All 61 catalog areas and the catalog mappings for the 60 generated packs are checked.

@@ -18,9 +18,10 @@ Responsibilities (ledger SCRAPE-001, remediation F-06):
     and connection, while TLS keeps verifying the original hostname
     certificate (SNI + check_hostname preserved).
   * Redirect handling: every hop is re-validated (scheme + resolved
-    addresses) before the next connection is opened; a small explicit limit
-    applies; unsupported schemes and credentials in redirect targets are
-    rejected.
+    addresses) before the next connection is opened, and connects only to the
+    addresses validated for its own host; at most MAX_REDIRECTS hops are
+    followed (a self-redirect too) before "redirect-limit"; unsupported
+    schemes and credentials in redirect targets are rejected.
   * Bearer service-credential verification (constant-time) and the fail-closed
     bind rule: a non-loopback bind without a configured credential is a boot
     error, never a warning.
@@ -293,30 +294,50 @@ def _pinned_connection_class(addresses: tuple, connect_factory, tls: bool):
     )
 
 
+def _plan_for_request(plan: DestinationPlan, req) -> DestinationPlan:
+    """The validated plan of the hop being opened. Every hop connects to the addresses
+    validated for its own host: a redirect to another host never reuses the first
+    host's addresses, and a request that no plan covers is refused."""
+    parts = urllib.parse.urlsplit(req.full_url)
+    try:
+        port = parts.port or _default_port(parts.scheme.lower())
+    except ValueError:
+        port = None
+    if (parts.hostname or "") != plan.host or port != plan.port:
+        raise GuardError("egress-blocked", "no validated destination address available")
+    return plan
+
+
 class _PinnedHTTPHandler(urllib.request.HTTPHandler):
-    def __init__(self, plan: DestinationPlan, connect_factory) -> None:
+    def __init__(self, plans, connect_factory) -> None:
         super().__init__()
-        self._plan = plan
+        self._plans = plans  # the redirect handler: its .plan is the hop being opened
         self._connect_factory = connect_factory
 
     def http_open(self, req):
-        cls = _pinned_connection_class(tuple(self._plan.addresses), self._connect_factory, tls=False)
+        plan = _plan_for_request(self._plans.plan, req)
+        cls = _pinned_connection_class(tuple(plan.addresses), self._connect_factory, tls=False)
         return self.do_open(cls, req)
 
 
 class _PinnedHTTPSHandler(urllib.request.HTTPSHandler):
-    def __init__(self, plan: DestinationPlan, connect_factory) -> None:
+    def __init__(self, plans, connect_factory) -> None:
         super().__init__(context=ssl.create_default_context())
-        self._plan = plan
+        self._plans = plans  # the redirect handler: its .plan is the hop being opened
         self._connect_factory = connect_factory
 
     def https_open(self, req):
-        cls = _pinned_connection_class(tuple(self._plan.addresses), self._connect_factory, tls=True)
+        plan = _plan_for_request(self._plans.plan, req)
+        cls = _pinned_connection_class(tuple(plan.addresses), self._connect_factory, tls=True)
         return self.do_open(cls, req, context=self._context)
 
 
 class _ValidatedRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Re-validates every redirect hop before the next connection is opened."""
+
+    # urllib's own loop detection would end a self-redirect after four repeats with
+    # the 3xx response; MAX_REDIRECTS hops are followed before "redirect-limit".
+    max_repeats = MAX_REDIRECTS
 
     def __init__(self, plan: DestinationPlan, resolver, connect_factory) -> None:
         super().__init__()
@@ -359,8 +380,8 @@ def guarded_urlopen(url: str, *, timeout_s: float = 12.0,
     # not become an unvalidated egress path.
     opener = urllib.request.build_opener(
         urllib.request.ProxyHandler({}),
-        _PinnedHTTPHandler(plan, connect_factory),
-        _PinnedHTTPSHandler(plan, connect_factory),
+        _PinnedHTTPHandler(redirect_handler, connect_factory),
+        _PinnedHTTPSHandler(redirect_handler, connect_factory),
         redirect_handler,
     )
     headers = {"User-Agent": "GrowthOS-Scout-PublicResearch/1.0",

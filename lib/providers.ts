@@ -1,6 +1,7 @@
 import { d1ObservationArchive } from "./market-observations";
 import {researchWebsite} from "./business-link-classification";
 import { fetchPublicWebsite } from "./public-web-fetch";
+import { fetchRobotsPolicy, type RobotsFetch, type RobotsPolicy } from "./robots-policy";
 import type {
   Business,
   DiscoveredBusinessContact,
@@ -419,21 +420,20 @@ function sitemapCandidates(xml: string, origin: string) {
   );
 }
 
-function robotsAllows(robotsText: string, targetUrl: string) {
-  if (!robotsText.trim()) return true;
-  const path = `${new URL(targetUrl).pathname}${new URL(targetUrl).search}`;
-  let applies = false;
-  const disallows: string[] = [];
-  for (const rawLine of robotsText.split(/\r?\n/)) {
-    const line = rawLine.replace(/#.*$/, "").trim();
-    const match = line.match(/^([^:]+):\s*(.*)$/);
-    if (!match) continue;
-    const key = match[1].toLowerCase().trim();
-    const value = match[2].trim();
-    if (key === "user-agent") applies = value === "*";
-    else if (applies && key === "disallow" && value) disallows.push(value);
+// robots.txt is read through the same public-egress adapter and URL checks as pages.
+const robotsFetch: RobotsFetch = (url, signal) =>
+  fetchPublicWebsite(normalizedUrl(url), signal);
+
+// W0-02: a robots.txt that cannot be retrieved blocks collection (RFC 9309 unreachable).
+function assertRobotsAllow(policy: RobotsPolicy, url: string, disallowed: string) {
+  const decision = policy.decision(url);
+  if (decision.allowed) return;
+  if (decision.availability === "unreachable") {
+    throw new Error(
+      `The website's robots.txt could not be retrieved (${decision.reason}); collection stays blocked until it can be read.`,
+    );
   }
-  return !disallows.some((rule) => rule === "/" || path.startsWith(rule));
+  throw new Error(disallowed);
 }
 
 const genericEmailLocalParts = new Set([
@@ -687,20 +687,14 @@ export async function collectSurgicalWebsiteEvidence(
   const target=researchWebsite(rawUrl);
   if(!target)throw Error("This link is an ordering, booking, social or directory service, not a client website target.");
   const website = normalizedUrl(target);
-  const originalOrigin = new URL(website).origin;
   const observedAt = new Date().toISOString();
-  let [robots, sitemap] = await Promise.all([
-    publicWebsiteFetch(`${originalOrigin}/robots.txt`).catch(() => null),
-    publicWebsiteFetch(`${originalOrigin}/sitemap.xml`).catch(() => null),
-  ]);
-  const robotsText = robots?.ok
-    ? (await robots.text()).slice(0, 500_000)
-    : "";
-  if (!robotsAllows(robotsText, website)) {
-    throw new Error(
-      "The public robots.txt policy blocks this requested website path.",
-    );
-  }
+  // robots.txt is read once per origin, before anything else on that origin.
+  let robots = await fetchRobotsPolicy(website, robotsFetch);
+  assertRobotsAllow(
+    robots,
+    website,
+    "The public robots.txt policy blocks this requested website path.",
+  );
   const homeTrace = await publicWebsiteFetchTrace(website);
   if (!homeTrace.response.ok) {
     throw new Error(`The website returned HTTP ${homeTrace.response.status}.`);
@@ -712,21 +706,18 @@ export async function collectSurgicalWebsiteEvidence(
   const html = (await homeTrace.response.text()).slice(0, 1_500_000);
   const finalUrl = homeTrace.finalUrl;
   const finalOrigin = new URL(finalUrl).origin;
-  let finalRobotsText = robotsText;
-  if (finalOrigin !== originalOrigin) {
-    [robots, sitemap] = await Promise.all([
-      publicWebsiteFetch(`${finalOrigin}/robots.txt`).catch(() => null),
-      publicWebsiteFetch(`${finalOrigin}/sitemap.xml`).catch(() => null),
-    ]);
-    finalRobotsText = robots?.ok
-      ? (await robots.text()).slice(0, 500_000)
-      : "";
-    if (!robotsAllows(finalRobotsText, finalUrl)) {
-      throw new Error(
-        "The redirect destination robots.txt policy blocks this website path.",
-      );
-    }
+  if (finalOrigin !== robots.origin) {
+    robots = await fetchRobotsPolicy(finalUrl, robotsFetch);
+    assertRobotsAllow(
+      robots,
+      finalUrl,
+      "The redirect destination robots.txt policy blocks this website path.",
+    );
   }
+  const sitemapUrl = `${finalOrigin}/sitemap.xml`;
+  const sitemap = robots.allows(sitemapUrl)
+    ? await publicWebsiteFetch(sitemapUrl).catch(() => null)
+    : null;
   const sitemapText = sitemap?.ok
     ? (await sitemap.text()).slice(0, 1_000_000)
     : "";
@@ -736,7 +727,7 @@ export async function collectSurgicalWebsiteEvidence(
   ]
     .filter((candidate, index, all) => all.indexOf(candidate) === index)
     .filter((candidate) => candidate !== finalUrl)
-    .filter((candidate) => robotsAllows(finalRobotsText, candidate))
+    .filter((candidate) => robots.allows(candidate))
     .sort((a, b) => candidatePriority(a) - candidatePriority(b))
     .slice(0, 4);
 
@@ -768,7 +759,7 @@ export async function collectSurgicalWebsiteEvidence(
   const alreadyFetched = new Set(pageRecords.flatMap((page) => [page.requestedUrl, page.finalUrl]));
   const linkCheckUrls = [...linkCandidates]
     .filter((candidate) => !alreadyFetched.has(candidate))
-    .filter((candidate) => robotsAllows(finalRobotsText, candidate))
+    .filter((candidate) => robots.allows(candidate))
     .slice(0, 12);
   const linkCheckResults = (await Promise.all(
     linkCheckUrls.map(async (candidate) => {
@@ -806,7 +797,7 @@ export async function collectSurgicalWebsiteEvidence(
     ],
   ];
   checks.push(
-    ["robots.txt", Boolean(robots?.ok)],
+    ["robots.txt", robots.availability === "available"],
     ["XML sitemap", Boolean(sitemap?.ok)],
   );
   const observed = checks.filter(([, available]) => available).map(([label]) => label);
@@ -832,9 +823,10 @@ export async function collectSurgicalWebsiteEvidence(
         cms: home.cms,
         https: new URL(finalUrl).protocol === "https:",
         canonical: home.canonical,
-        robotsStatus: robots?.ok
+        // Reaching this point means robots.txt was read or is unavailable (RFC 9309).
+        robotsStatus: robots.availability === "available"
           ? "available"
-          : robots?.status === 404
+          : robots.httpStatus === 404 || robots.httpStatus === 410
             ? "missing"
             : "unavailable",
         sitemapStatus: sitemap?.ok

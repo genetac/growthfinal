@@ -5,7 +5,7 @@ This service adds Scrapling as the public-web evidence layer beneath Scout.
 - Google Search / Maps remain visible browser evidence surfaces.
 - Scrapling handles target websites, competitor websites, public page discovery and observed market language.
 - The extension falls back to its existing browser crawler when the service is unavailable.
-- `robots.txt` is respected by the service.
+- `robots.txt` is respected by the service and fails closed (RFC 9309, ticket W0-02): a `robots.txt` that cannot be retrieved blocks the crawl. See [robots.txt](#robotstxt-rfc-9309-ticket-w0-02).
 - **F-06 hardening:** every non-public endpoint authenticates the caller, every outbound fetch passes an SSRF egress guard, and every resource dimension (pages, body size, redirects, response bytes, crawl duration, concurrency) is bounded server-side. See `docs/SECURITY.md` for the trust-boundary statement.
 
 ## Trust boundary and deployment model
@@ -64,6 +64,38 @@ node --test tests/scrapling-security-f06.test.mjs      # runs the suite + client
 The suite exercises the real request-to-network decision path with a stub
 origin and injected DNS; no external network access is needed.
 
+`npm run test:pair -- robots-fail-closed` checks the robots.txt policy of this
+service and of the Worker website collector against a local stand-in origin.
+
+## robots.txt (RFC 9309, ticket W0-02)
+
+`robots_policy(url)` reads the robots.txt of the URL's origin once per crawl
+(and again for the final origin when the home page redirects to another one).
+`robots_allowed(url)` is the same decision for a single URL.
+
+| robots.txt outcome | Availability | Crawl |
+|---|---|---|
+| 2xx | available | the first 500 KiB are parsed (complete lines only) and obeyed, whatever the content type; a body containing a NUL byte is not text and blocks |
+| 4xx other than 429 (404, 410, 401, 403 …) | unavailable | no rules: allowed |
+| more than 5 redirects (also a self-redirect) | unavailable | no rules: allowed |
+| 5xx, 429, network error, timeout, spent deadline, a 3xx that cannot be followed, a guard rejection | unreachable | complete disallow: `status: "blocked"` |
+
+A blocked result carries `robotsStatus: "blocked"` and `robotsDecision`
+(availability, reason code such as `http-503` or `deadline-exceeded`, HTTP
+status, final URL, content type, matched rule). A complete result carries
+`robotsDecision` for the home page; `robots.status` stays `available`,
+`missing` or `error`. Groups are selected by the product token of
+`SCRAPLING_USER_AGENT` (case-insensitive, merged groups, `*` only as the
+fallback), with `*` and `$` patterns, percent-encoding normalisation and the
+longest match (allow wins a tie). The rules decide the candidate pages, the
+internal link checks and the sitemap URL redirect probes.
+
+Origin-level probes (sitemap XML files, favicon/manifest, the deliberate 404
+probe, the `http://` and `www.` host variants) are not matched against the
+rules yet; they remain part of the open W0-02 collector work, as do the
+stealth/browser fallback in `fetch_page`, pacing and a robots cache across
+crawls.
+
 ## Environment variables
 
 | Variable | Default | Purpose |
@@ -107,13 +139,15 @@ Responses keep the rc.31–rc.34 contract (`status`, `requestedUrl`, `finalUrl`,
   embedded IPv4 decoded and checked. A hostname resolving to several
   addresses is allowed only if **every** address is allowed; resolution
   failure fails closed.
-- Redirects: every hop re-validated (scheme + resolved addresses), explicit
-  limit of 5, unsupported schemes and credentials in redirect targets
-  rejected.
+- Redirects: every hop re-validated (scheme + resolved addresses) and
+  connected to the addresses validated for its own host; explicit limit of 5
+  (a redirect to the same URL counts too, then `redirect-limit`); unsupported
+  schemes and credentials in redirect targets rejected.
 - DNS rebinding: the transport connects to the validated address (pinning)
   while TLS keeps verifying the original hostname certificate.
-- Response bytes capped (120 KB for metadata probes); decompression avoided
-  (`Accept-Encoding: identity`) on guarded fetches.
+- Response bytes capped (120 KB for metadata probes, 500 KiB for
+  `/robots.txt`); decompression avoided (`Accept-Encoding: identity`) on
+  guarded fetches.
 
 ## RC33 site-excellence audit
 

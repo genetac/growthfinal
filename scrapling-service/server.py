@@ -21,8 +21,7 @@ import threading
 import time
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urljoin, urlparse
-from urllib.robotparser import RobotFileParser
+from urllib.parse import urljoin, urlparse, urlsplit
 
 import guard
 from guard import RequestValidationError
@@ -42,6 +41,14 @@ PORT = int(os.getenv("SCRAPLING_PORT", "8765"))
 DEFAULT_MAX_PAGES = int(os.getenv("SCRAPLING_MAX_PAGES", "25"))
 DEFAULT_DELAY = float(os.getenv("SCRAPLING_DELAY", "0.35"))
 USER_AGENT = os.getenv("SCRAPLING_USER_AGENT", "GrowthOS-Scout-PublicResearch/1.0")
+
+# robots.txt (RFC 9309; ticket W0-02): see robots_policy(). The first 500 KiB are parsed;
+# the product token that groups are matched against comes from the page User-Agent.
+ROBOTS_PARSE_LIMIT_BYTES = 500 * 1024
+ROBOTS_FETCH_TIMEOUT_SECONDS = 12
+_PRODUCT_TOKEN_MATCH = re.match(r"[A-Za-z_-]+", USER_AGENT)
+ROBOTS_PRODUCT_TOKEN = _PRODUCT_TOKEN_MATCH.group(0) if _PRODUCT_TOKEN_MATCH else "GrowthOS-Scout-PublicResearch"
+META_MAX_BYTES = 120_000
 
 # Default allowed browser origin: the bundled extension's stable origin,
 # derived from the chrome Web Store key embedded in manifest.json.
@@ -166,19 +173,259 @@ def fetch_page(url: str, stealth: bool = False):
 
 
 
-def robots_allowed(url: str, deadline: float | None = None) -> bool:
+# ---------------------------------------------------------------------------
+# robots.txt (RFC 9309; ticket W0-02)
+#
+# A robots.txt that cannot be retrieved is never read as permission:
+#   * 2xx: the first 500 KiB (complete lines only) are parsed and obeyed, whatever the
+#     declared content type, because a wrong type must not hide real rules. A body that
+#     is not text (it contains a NUL byte) cannot be read as rules and blocks crawling.
+#   * "unavailable" (4xx other than 429, or more than guard.MAX_REDIRECTS redirects):
+#     no rules apply.
+#   * "unreachable" (5xx, 429, a network error, a timeout, a spent deadline, a redirect
+#     that cannot be followed, a guard rejection): complete disallow.
+# Rules use RFC 9309 group selection (case-insensitive product token, merged groups,
+# "*" only when no group names the token), "*" and "$" patterns and the longest match,
+# with allow winning a tie. lib/robots-policy.ts applies the same contract to the
+# Worker's public website collection.
+# ---------------------------------------------------------------------------
+
+_ROBOTS_RAW = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~:/?#[]@!$&'()*+,;=")
+_ROBOTS_UNRESERVED = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+_HEX_DIGITS = frozenset(b"0123456789ABCDEFabcdef")
+_ROBOTS_SPACE = " \t\v\f"
+
+
+def normalize_robots_path(value: str) -> str:
+    """Percent-encoding normalisation before matching (RFC 9309 section 2.2.2)."""
+    data = value.encode("utf-8", errors="replace")
+    out = []
+    index = 0
+    while index < len(data):
+        byte = data[index]
+        if byte == 0x25 and index + 2 < len(data) and data[index + 1] in _HEX_DIGITS and data[index + 2] in _HEX_DIGITS:
+            escape = data[index + 1:index + 3].decode("ascii").upper()
+            decoded = int(escape, 16)
+            out.append(chr(decoded) if decoded in _ROBOTS_UNRESERVED else "%" + escape)
+            index += 3
+            continue
+        out.append(chr(byte) if byte in _ROBOTS_RAW else "%%%02X" % byte)
+        index += 1
+    return "".join(out)
+
+
+def _robots_agent_token(value: str) -> str:
+    if value == "*" or re.match(r"\*[ \t\v\f]", value):
+        return "*"
+    match = re.match(r"[A-Za-z_-]+", value)
+    return match.group(0).lower() if match else ""
+
+
+def parse_robots_txt(text: str) -> list[dict]:
+    """Groups and rules of a robots.txt body (RFC 9309 sections 2.1 and 2.2)."""
+    groups: list[dict] = []
+    current = None
+    collecting_agents = False
+    if text.startswith("﻿"):
+        text = text[1:]
+    for raw_line in re.split(r"\r\n|\r|\n", text):
+        line = raw_line.split("#", 1)[0].strip(_ROBOTS_SPACE)
+        if ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        key = key.strip(_ROBOTS_SPACE).lower()
+        value = value.strip(_ROBOTS_SPACE)
+        if key == "user-agent":
+            if current is None or not collecting_agents:
+                current = {"agents": [], "global": False, "rules": []}
+                groups.append(current)
+                collecting_agents = True
+            agent = _robots_agent_token(value)
+            if agent == "*":
+                current["global"] = True
+            elif agent:
+                current["agents"].append(agent)
+        elif key in ("allow", "disallow"):
+            collecting_agents = False
+            if current is None or not value:
+                continue
+            pattern = normalize_robots_path(value)
+            current["rules"].append({
+                "allow": key == "allow",
+                "pattern": pattern,
+                "source": f"{'Allow' if key == 'allow' else 'Disallow'}: {value}",
+                "minLength": len(pattern) - pattern.count("*") - (1 if pattern.endswith("$") else 0),
+            })
+    return groups
+
+
+def robots_pattern_matches(pattern: str, path: str) -> bool:
+    """"*" matches any sequence and a final "$" anchors the end; otherwise a prefix match."""
+    anchored = pattern.endswith("$")
+    segments = (pattern[:-1] if anchored else pattern).split("*")
+    first = segments[0]
+    if not path.startswith(first):
+        return False
+    if len(segments) == 1:
+        return not anchored or len(path) == len(first)
+    position = len(first)
+    for segment in segments[1:-1]:
+        if not segment:
+            continue
+        found = path.find(segment, position)
+        if found < 0:
+            return False
+        position = found + len(segment)
+    last = segments[-1]
+    if anchored:
+        return len(path) - len(last) >= position and path.endswith(last)
+    return not last or path.find(last, position) >= 0
+
+
+def _robots_target(url: str) -> str:
+    parts = urlsplit(url)
+    return normalize_robots_path((parts.path or "/") + ("?" + parts.query if parts.query else ""))
+
+
+def evaluate_robots_rules(groups: list[dict], url: str, token: str | None = None) -> dict:
+    """The verdict of parsed rules for one URL and product token."""
+    target = _robots_target(url)
+    if target == "/robots.txt":
+        return {"allowed": True, "reason": "robots-txt", "rule": None}
+    token = (token or ROBOTS_PRODUCT_TOKEN).lower()
+    selected = [group for group in groups if token in group["agents"]]
+    if not selected:
+        selected = [group for group in groups if group["global"]]
+    best = None
+    for group in selected:
+        for rule in group["rules"]:
+            if rule["minLength"] > len(target) or not robots_pattern_matches(rule["pattern"], target):
+                continue
+            if (best is None or len(rule["pattern"]) > len(best["pattern"])
+                    or (len(rule["pattern"]) == len(best["pattern"]) and rule["allow"] and not best["allow"])):
+                best = rule
+    if best is None:
+        return {"allowed": True, "reason": "no-matching-rule", "rule": None}
+    return {"allowed": best["allow"], "reason": "rule-allows" if best["allow"] else "rule-disallows", "rule": best["source"]}
+
+
+def _robots_origin(url: str) -> str:
+    """scheme://host[:port] of an http(s) URL, the scope of one robots.txt; "" when invalid."""
     try:
-        origin = f"{urlparse(url).scheme}://{urlparse(url).netloc}"
-        meta = fetch_http_meta(f"{origin}/robots.txt", deadline=deadline)
-        if meta.get("status") == "error":
-            # If robots cannot be retrieved, do not invent a disallow rule.
-            return True
-        parser = RobotFileParser()
-        parser.parse(meta.get("body", b"").decode("utf-8", errors="ignore").splitlines())
-        return parser.can_fetch(USER_AGENT, url)
+        parts = urlsplit(url)
+        scheme = parts.scheme.lower()
+        host = (parts.hostname or "").lower()
+        port = parts.port
+    except ValueError:
+        return ""
+    if scheme not in ("http", "https") or not host:
+        return ""
+    if ":" in host:
+        host = f"[{host}]"
+    default_port = 443 if scheme == "https" else 80
+    return f"{scheme}://{host}" if port in (None, default_port) else f"{scheme}://{host}:{port}"
+
+
+class RobotsPolicy:
+    """The robots.txt policy of one origin, read once per crawl."""
+
+    __slots__ = ("origin", "robots_url", "availability", "reason", "http_status", "final_url",
+                 "content_type", "truncated", "text", "groups", "token", "captured_at")
+
+    def __init__(self, origin: str, availability: str, reason: str, *, http_status: int | None = None,
+                 final_url: str | None = None, content_type: str | None = None,
+                 truncated: bool = False, text: str = "", token: str | None = None) -> None:
+        self.origin = origin
+        self.robots_url = f"{origin}/robots.txt"
+        self.availability = availability
+        self.reason = reason
+        self.http_status = http_status
+        self.final_url = final_url
+        self.content_type = content_type
+        self.truncated = truncated
+        self.text = text if availability == "available" else ""
+        self.groups = parse_robots_txt(self.text) if availability == "available" else []
+        self.token = token or ROBOTS_PRODUCT_TOKEN
+        self.captured_at = int(time.time() * 1000)
+
+    def decision(self, url: str) -> dict:
+        base = {"robotsUrl": self.robots_url, "availability": self.availability,
+                "httpStatus": self.http_status, "finalUrl": self.final_url,
+                "contentType": self.content_type, "truncated": self.truncated}
+        if not self.origin or _robots_origin(url) != self.origin:
+            return {**base, "allowed": False, "reason": "other-origin", "rule": None}
+        if self.availability != "available":
+            return {**base, "allowed": self.availability == "unavailable", "reason": self.reason, "rule": None}
+        return {**base, **evaluate_robots_rules(self.groups, url, self.token)}
+
+    def allows(self, url: str) -> bool:
+        return bool(self.decision(url)["allowed"])
+
+    def audit_record(self) -> dict:
+        """The crawl result's "robots" entry: status stays available / missing / error."""
+        status = {"available": "available", "unavailable": "missing"}.get(self.availability, "error")
+        return {"status": status, "availability": self.availability, "reason": self.reason,
+                "httpStatus": self.http_status, "truncated": self.truncated, "content": self.text[:12000],
+                "sitemapReferences": [clean(x, 2000) for x in re.findall(r"^\s*Sitemap:\s*(\S+)", self.text, re.I | re.M)],
+                "capturedAt": self.captured_at}
+
+
+def robots_policy(url: str, deadline: float | None = None) -> RobotsPolicy:
+    """Read the robots.txt of url's origin once. guard.guarded_urlopen follows at most
+    guard.MAX_REDIRECTS redirects, each re-validated; beyond that robots.txt is unavailable."""
+    origin = _robots_origin(url)
+    if not origin:
+        return RobotsPolicy(origin, "unreachable", "invalid-url")
+    meta = fetch_http_meta(f"{origin}/robots.txt", timeout=ROBOTS_FETCH_TIMEOUT_SECONDS, deadline=deadline)
+    status_text = str(meta.get("status", ""))
+    if status_text == "error":
+        code = meta.get("errorCode") or "network-error"
+        if code == "redirect-limit":
+            return RobotsPolicy(origin, "unavailable", code)
+        return RobotsPolicy(origin, "unreachable", code)
+    if not status_text.isdigit():
+        return RobotsPolicy(origin, "unreachable", "invalid-response")
+    status = int(status_text)
+    details = {"http_status": status, "final_url": meta.get("url") or None,
+               "content_type": (meta.get("headers") or {}).get("content-type")}
+    if 200 <= status < 300:
+        body = meta.get("body") or b""
+        truncated = bool(meta.get("truncated")) or len(body) > ROBOTS_PARSE_LIMIT_BYTES
+        window = body[:ROBOTS_PARSE_LIMIT_BYTES]
+        if truncated:
+            # Past the parse limit only complete lines count: a cut rule could widen an allow.
+            window = window[:max(window.rfind(b"\n"), window.rfind(b"\r")) + 1]
+        if b"\x00" in window:
+            return RobotsPolicy(origin, "unreachable", "not-text", truncated=truncated, **details)
+        return RobotsPolicy(origin, "available", "parsed", truncated=truncated,
+                            text=window.decode("utf-8-sig", errors="replace"), **details)
+    if 300 <= status < 400:
+        return RobotsPolicy(origin, "unreachable", "unfollowable-redirect", **details)
+    if 400 <= status < 500 and status != 429:
+        return RobotsPolicy(origin, "unavailable", f"http-{status}", **details)
+    return RobotsPolicy(origin, "unreachable", f"http-{status}", **details)
+
+
+def robots_allowed(url: str, deadline: float | None = None) -> bool:
+    """True only when url's robots.txt was read and allows it, or is unavailable."""
+    try:
+        return robots_policy(url, deadline=deadline).allows(url)
     except Exception:
-        # If robots cannot be retrieved, do not invent a disallow rule.
-        return True
+        # Fail closed: an unexpected error is read as unreachable (complete disallow).
+        return False
+
+
+def _robots_blocked_result(url: str, requested_cap: int, decision: dict, final_url: str | None = None) -> dict:
+    if decision.get("availability") == "unreachable" and decision.get("reason") != "other-origin":
+        reason = "robots.txt could not be retrieved, so crawling is disallowed (RFC 9309 unreachable)"
+    else:
+        reason = "robots.txt disallowed the requested URL"
+    result = {"status": "blocked", "reason": reason, "requestedUrl": url, "pages": [],
+              "maxPagesRequested": requested_cap, "maxPagesApplied": 0,
+              "robotsStatus": "blocked", "robotsDecision": decision, "capturedAt": int(time.time() * 1000)}
+    if final_url:
+        result["finalUrl"] = final_url
+    return result
 
 
 
@@ -269,37 +516,43 @@ def extract_page(url: str, page) -> dict:
 
 
 
+def _meta_byte_cap(url: str) -> int:
+    # robots.txt is read up to the RFC 9309 parse limit; other probes keep the small cap.
+    try:
+        return ROBOTS_PARSE_LIMIT_BYTES if urlsplit(url).path == "/robots.txt" else META_MAX_BYTES
+    except ValueError:
+        return META_MAX_BYTES
+
+
+def _fetch_error_code(exc: BaseException, deadline_bound: bool) -> str:
+    """A stable reason code for a failed fetch; never addresses or raw error text."""
+    if isinstance(exc, RequestValidationError):
+        return "invalid-url"
+    if isinstance(exc, guard.GuardError):
+        code = exc.args[0] if exc.args else None
+        return code if isinstance(code, str) and re.fullmatch(r"[a-z-]+", code) else "egress-blocked"
+    if isinstance(exc, TimeoutError) or isinstance(getattr(exc, "reason", None), TimeoutError):
+        # A timeout set by the remaining crawl budget means the deadline was reached.
+        return "deadline-exceeded" if deadline_bound else "timeout"
+    return "network-error"
+
+
 def fetch_http_meta(url: str, timeout: int = 12, deadline: float | None = None) -> dict:
     started = time.time()
     remaining = None if deadline is None else deadline - time.monotonic()
     if remaining is not None and remaining <= 0:
-        return {"status": "error", "url": url, "elapsedMs": 0, "error": "crawl deadline exceeded", "headers": {}, "body": b""}
+        return {"status": "error", "url": url, "elapsedMs": 0, "error": "crawl deadline exceeded", "errorCode": "deadline-exceeded", "headers": {}, "body": b""}
     effective = float(timeout)
     if remaining is not None:
         effective = max(0.05, min(effective, remaining))
+    deadline_bound = remaining is not None and remaining <= float(timeout)
     try:
-        outcome = guard.guarded_urlopen(url, timeout_s=effective, max_bytes=120000)
-        return {"status": str(outcome.status), "url": outcome.url, "elapsedMs": int((time.time() - started) * 1000), "headers": outcome.headers, "body": outcome.body}
+        outcome = guard.guarded_urlopen(url, timeout_s=effective, max_bytes=_meta_byte_cap(url))
+        return {"status": str(outcome.status), "url": outcome.url, "elapsedMs": int((time.time() - started) * 1000), "headers": outcome.headers, "body": outcome.body, "truncated": outcome.truncated}
     except guard.GuardError as exc:
-        return {"status": "error", "url": url, "elapsedMs": int((time.time() - started) * 1000), "error": str(exc), "headers": {}, "body": b""}
-    except Exception:
-        return {"status": "error", "url": url, "elapsedMs": int((time.time() - started) * 1000), "error": "request failed", "headers": {}, "body": b""}
-
-
-
-def parse_robots(origin: str, deadline: float | None = None) -> dict:
-    result = {"status": "error", "sitemapReferences": [], "content": "", "capturedAt": int(time.time() * 1000)}
-    meta = fetch_http_meta(f"{origin}/robots.txt", deadline=deadline)
-    if meta.get("status") == "error":
-        result["status"] = "error"
-        return result
-    status = int(str(meta.get("status", "0"))) if str(meta.get("status", "0")).isdigit() else 0
-    body = meta.get("body", b"").decode("utf-8", errors="ignore")
-    result["status"] = "available" if 200 <= status < 400 else "missing"
-    result["httpStatus"] = status
-    result["content"] = body[:12000]
-    result["sitemapReferences"] = [clean(x, 2000) for x in re.findall(r"^\s*Sitemap:\s*(\S+)", body, re.I | re.M)]
-    return result
+        return {"status": "error", "url": url, "elapsedMs": int((time.time() - started) * 1000), "error": str(exc), "errorCode": _fetch_error_code(exc, deadline_bound), "headers": {}, "body": b""}
+    except Exception as exc:
+        return {"status": "error", "url": url, "elapsedMs": int((time.time() - started) * 1000), "error": "request failed", "errorCode": _fetch_error_code(exc, deadline_bound), "headers": {}, "body": b""}
 
 
 
@@ -353,12 +606,13 @@ def audit_assets(origin: str, home_page: dict) -> dict:
     return {"favicon": favicon, "manifest": manifest, "notFound": {"status": not_found.get("status"), "elapsedMs": not_found.get("elapsedMs")}}
 
 
-def audit_internal_links(pages: list[dict], limit: int = 30, deadline: float | None = None) -> list[dict]:
+def audit_internal_links(pages: list[dict], limit: int = 30, deadline: float | None = None, allows=None) -> list[dict]:
+    # allows: the crawl's robots.txt policy; a link it disallows is not requested.
     urls = []
     for page in pages:
         for link in page.get("links", []):
             url = link.get("url")
-            if url and url not in urls:
+            if url and url not in urls and (allows is None or allows(url)):
                 urls.append(url)
             if len(urls) >= limit:
                 break
@@ -409,19 +663,28 @@ def crawl(url: str, max_pages: int = DEFAULT_MAX_PAGES, stealth: bool = False, i
     if deadline is None:
         deadline = time.monotonic() + CONFIG.crawl_deadline_seconds
     started = time.time()
-    if not robots_allowed(url, deadline=deadline): return {"status":"blocked","reason":"robots.txt disallowed the requested URL","requestedUrl":url,"pages":[],"maxPagesRequested":requested_cap,"maxPagesApplied":0}
+    # W0-02: robots.txt is read once per origin and fails closed (RFC 9309): a
+    # robots.txt that cannot be retrieved blocks the crawl instead of allowing it.
+    policy = robots_policy(url, deadline=deadline)
+    if not policy.allows(url):
+        return _robots_blocked_result(url, requested_cap, policy.decision(url))
     if time.monotonic() >= deadline:
         return _cancelled_result(url, {"url": url}, [], requested_cap)
     first=fetch_page(url,stealth=stealth); home=extract_page(url,first); origin=f"{urlparse(home['url']).scheme}://{urlparse(home['url']).netloc}"
+    if _robots_origin(home["url"]) != policy.origin:
+        # The home page redirected to another origin: that origin's robots.txt decides.
+        policy = robots_policy(home["url"], deadline=deadline)
+    if not policy.allows(home["url"]):
+        return _robots_blocked_result(url, requested_cap, policy.decision(home["url"]), final_url=home["url"])
     if time.monotonic() >= deadline:
         # The first fetch may have consumed the remaining budget; stop here
         # instead of running the full probe battery past the deadline.
         return _cancelled_result(url, home, [home], requested_cap)
-    candidates=[x["url"] for x in home["links"]]; robots=parse_robots(origin,deadline=deadline); sitemap=parse_sitemap(origin,robots.get("sitemapReferences")); candidates.extend(sitemap.get("urls",[]))
+    candidates=[x["url"] for x in home["links"]]; robots=policy.audit_record(); sitemap=parse_sitemap(origin,robots.get("sitemapReferences")); candidates.extend(sitemap.get("urls",[]))
     uniq=[]; seen={home["url"]}
     for candidate in candidates:
         if candidate in seen or not same_origin(home["url"],candidate): continue
-        if not robots_allowed(candidate, deadline=deadline): continue
+        if not policy.allows(candidate): continue
         seen.add(candidate); uniq.append(candidate)
     uniq.sort(key=lambda u:(0 if role(u) in {"contact","services","products","pricing","about","faq","location"} else 1,len(u)))
     pages=[home]
@@ -448,7 +711,7 @@ def crawl(url: str, max_pages: int = DEFAULT_MAX_PAGES, stealth: bool = False, i
             v=link["url"]
             if v in page_map and v not in depths: depths[v]=d+1;queue.append(v)
     for p in pages: p["depth"]=depths.get(p["url"],0);p["internalLinksIn"]=incoming.get(p["url"],0);p["internalLinksOut"]=len(p.get("links",[]))
-    broken_links=audit_internal_links(pages,limit=min(60,max(15,requested_cap*2)),deadline=deadline)
+    broken_links=audit_internal_links(pages,limit=min(60,max(15,requested_cap*2)),deadline=deadline,allows=policy.allows)
     broken_targets={x.get("url") for x in broken_links}
     for p in pages: p["brokenResources"]=[]
     title_groups={}; meta_groups={}; content_groups={};
@@ -462,7 +725,7 @@ def crawl(url: str, max_pages: int = DEFAULT_MAX_PAGES, stealth: bool = False, i
     urls_not_indexable=sum(1 for u in sitemap_set if u in page_map and u not in indexable); urls_redirecting=0
     for u in list(sitemap_set)[:100]:
         if time.monotonic() >= deadline: break
-        if u not in page_map:
+        if u not in page_map and policy.allows(u):
             m=fetch_http_meta(u,timeout=8); st=str(m.get("status","")); urls_redirecting += int(st in {"301","302","303","307","308"})
     sitemap_missing=max(0,len(indexable-sitemap_set))
     home_http=fetch_http_meta(home["url"]); security_headers=home_http.get("headers",{}); http_probe=fetch_http_meta(url if url.startswith("http://") else "http://"+urlparse(home["url"]).netloc) if home["url"].startswith("https://") else {"status":"200"}
@@ -492,7 +755,7 @@ def crawl(url: str, max_pages: int = DEFAULT_MAX_PAGES, stealth: bool = False, i
         contacts.extend({"kind":"email","value":e,"sourceUrl":p["url"],"evidenceState":"observed"} for e in p["emails"]);contacts.extend({"kind":"phone","value":ph,"sourceUrl":p["url"],"evidenceState":"observed"} for ph in p["phones"])
     cookie=bool(re.search(r"cookie|consent|gdpr|privacy choices",home.get("text","") ,re.I))
     analytics=any(p.get("analyticsDetected") for p in pages); headers=security_headers
-    return {"status":"complete","requestedUrl":url,"finalUrl":home["url"],"cms":"Not detected","https":home["url"].startswith("https://"),"robotsStatus":"allowed","robots":robots,"sitemap":{**sitemap,"urlsNotIndexable":urls_not_indexable,"urlsRedirecting":urls_redirecting,"urlsMissingFromCrawl":sitemap_missing},"checkedPageCount":len(pages),"maxPageCount":requested_cap,"maxPagesRequested":requested_cap,"maxPagesApplied":len(pages),"limits":{"maxPagesRequested":requested_cap,"maxPagesApplied":len(pages),"timeoutMs":120000,"robotsRespected":True},"hasLocalBusinessSchema":any(x.lower()=="localbusiness" or x.lower().endswith("localbusiness") for x in schema),"hasOrganizationSchema":any(x.lower()=="organization" for x in schema),"hasFaqSchema":any(x.lower()=="faqpage" for x in schema),"schemaTypes":schema,"pages":pages,"contacts":contacts,"languageSignals":language,"capturedAt":int(time.time()*1000),"favicon":asset_audit["favicon"],"manifest":{**asset_audit["manifest"],"installable":bool(asset_audit["manifest"].get("found"))},"notFound":{**asset_audit["notFound"],"custom":str(asset_audit["notFound"].get("status")) in {"404","410"},"soft404Suspected":str(asset_audit["notFound"].get("status")) not in {"404","410"}},"openGraph":home.get("openGraph",{}),"hreflang":{ "clusters":[home.get("hreflang",[])],"reciprocal":None,"singleLanguageSite":len(set(x.get("lang") for p in pages for x in p.get("hreflang",[]) if x.get("lang")))<=1 },"analytics":{"detected":analytics,"vendors":[]},"cookieConsent":{"detected":cookie,"vendor":"unknown"},"imageAudit":{"images":image_count,"imagesMissingAlt":image_missing},"brokenInternalLinks":broken_links,"homeResponse":{"status":home_http.get("status"),"elapsedMs":home_http.get("elapsedMs"),"headers":security_headers},"security":{"https":home["url"].startswith("https://"),"hsts":bool(headers.get("strict-transport-security")),"contentSecurityPolicy":bool(headers.get("content-security-policy")),"xContentTypeOptions":str(headers.get("x-content-type-options","")).lower()=="nosniff","referrerPolicy":bool(headers.get("referrer-policy")),"mixedContent":[]},"httpToHttpsRedirect":"301" if https_redirect=="301" else ("ok" if https_redirect in {"301","308","200"} else https_redirect),"preferredHostRedirect":preferred,"responseTiming":{"homeElapsedMs":int(home_http.get("elapsedMs") or 0),"medianElapsedMs":median,"slowestPages":sorted([{"url":p["url"],"elapsedMs":0} for p in pages],key=lambda x:x["elapsedMs"],reverse=True)[:5]},"assetCaching":bool(headers.get("cache-control")),"compression":str(headers.get("content-encoding","")).lower() in {"br","gzip"},"mobileSignals":{"installable":bool(asset_audit["manifest"].get("found"))},"graph":{"orphanPages":sorted(sitemap_set-page_urls),"brokenInternalLinks":broken_links,"redirectChains":[],"duplicateTitleGroups":duplicate_titles,"duplicateMetaDescriptionGroups":duplicate_metas,"duplicateContentGroups":duplicate_content,"parameterUrls":[{"url":p["url"],"indexable":p.get("indexable")} for p in pages if "?" in p["url"]],"paginationSeries":[],"maxDepth":max(depths.values() or [0]),"depthHistogram":dict(Counter(depths.values()))},"evidenceBoundary":"Public same-origin pages only; robots.txt respected for crawl fetches; bounded technical probes; no ownership or business facts inferred."}
+    return {"status":"complete","requestedUrl":url,"finalUrl":home["url"],"cms":"Not detected","https":home["url"].startswith("https://"),"robotsStatus":"allowed","robotsDecision":policy.decision(home["url"]),"robots":robots,"sitemap":{**sitemap,"urlsNotIndexable":urls_not_indexable,"urlsRedirecting":urls_redirecting,"urlsMissingFromCrawl":sitemap_missing},"checkedPageCount":len(pages),"maxPageCount":requested_cap,"maxPagesRequested":requested_cap,"maxPagesApplied":len(pages),"limits":{"maxPagesRequested":requested_cap,"maxPagesApplied":len(pages),"timeoutMs":120000,"robotsRespected":True},"hasLocalBusinessSchema":any(x.lower()=="localbusiness" or x.lower().endswith("localbusiness") for x in schema),"hasOrganizationSchema":any(x.lower()=="organization" for x in schema),"hasFaqSchema":any(x.lower()=="faqpage" for x in schema),"schemaTypes":schema,"pages":pages,"contacts":contacts,"languageSignals":language,"capturedAt":int(time.time()*1000),"favicon":asset_audit["favicon"],"manifest":{**asset_audit["manifest"],"installable":bool(asset_audit["manifest"].get("found"))},"notFound":{**asset_audit["notFound"],"custom":str(asset_audit["notFound"].get("status")) in {"404","410"},"soft404Suspected":str(asset_audit["notFound"].get("status")) not in {"404","410"}},"openGraph":home.get("openGraph",{}),"hreflang":{ "clusters":[home.get("hreflang",[])],"reciprocal":None,"singleLanguageSite":len(set(x.get("lang") for p in pages for x in p.get("hreflang",[]) if x.get("lang")))<=1 },"analytics":{"detected":analytics,"vendors":[]},"cookieConsent":{"detected":cookie,"vendor":"unknown"},"imageAudit":{"images":image_count,"imagesMissingAlt":image_missing},"brokenInternalLinks":broken_links,"homeResponse":{"status":home_http.get("status"),"elapsedMs":home_http.get("elapsedMs"),"headers":security_headers},"security":{"https":home["url"].startswith("https://"),"hsts":bool(headers.get("strict-transport-security")),"contentSecurityPolicy":bool(headers.get("content-security-policy")),"xContentTypeOptions":str(headers.get("x-content-type-options","")).lower()=="nosniff","referrerPolicy":bool(headers.get("referrer-policy")),"mixedContent":[]},"httpToHttpsRedirect":"301" if https_redirect=="301" else ("ok" if https_redirect in {"301","308","200"} else https_redirect),"preferredHostRedirect":preferred,"responseTiming":{"homeElapsedMs":int(home_http.get("elapsedMs") or 0),"medianElapsedMs":median,"slowestPages":sorted([{"url":p["url"],"elapsedMs":0} for p in pages],key=lambda x:x["elapsedMs"],reverse=True)[:5]},"assetCaching":bool(headers.get("cache-control")),"compression":str(headers.get("content-encoding","")).lower() in {"br","gzip"},"mobileSignals":{"installable":bool(asset_audit["manifest"].get("found"))},"graph":{"orphanPages":sorted(sitemap_set-page_urls),"brokenInternalLinks":broken_links,"redirectChains":[],"duplicateTitleGroups":duplicate_titles,"duplicateMetaDescriptionGroups":duplicate_metas,"duplicateContentGroups":duplicate_content,"parameterUrls":[{"url":p["url"],"indexable":p.get("indexable")} for p in pages if "?" in p["url"]],"paginationSeries":[],"maxDepth":max(depths.values() or [0]),"depthHistogram":dict(Counter(depths.values()))},"evidenceBoundary":"Public same-origin pages only; robots.txt respected for crawl fetches; bounded technical probes; no ownership or business facts inferred."}
 
 
 def aggregate_language(results: list[dict]) -> dict:

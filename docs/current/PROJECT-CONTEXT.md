@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 7 November 2026. Repository: **genetac/growthfinal**, private, `main`.
+Updated: 10 December 2026. Repository: **genetac/growthfinal**, private, `main`.
 
 ## Baseline and priorities
 
@@ -24,7 +24,24 @@ Do not load every verification report or every versioned contract into context. 
 
 rc40.7 documents 61 solution areas, nine categories, 12 starter sets, selected scope/provider choices, client-safe exports, service-request handoff and imported runtime foundations. Source availability and a catalog entry are not live client verification. Sender currently has a bounded encrypted workspace-admin account-read check; campaign sending, contact sync and SMS are separate implementation work.
 
-The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. Current Python stealth/error rendering fallback and robots-error allow were observed, not fixed by the planning update. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+The v3 blueprint contains eight disabled workflows, seven unbound connection drafts and ten source-policy descriptors. Its 112 application stress scenarios remain not-run. The [readiness ledger](integration-plan-v2/execution-readiness.json) is a partial source reconciliation and 12-ticket execution graph: 16 capability rows, eight collector groups and 89 static network-surface candidate files. Inventory completeness and release certification remain false. Its first work is W0-01 capability/collector reconciliation, then W0-02 collector repairs. The robots-error allow is fixed for the Scrapling sidecar and the Worker website collector ([robots slice of W0-02](#robotstxt-fails-closed-w0-02-robots-slice-10-december-2026)); the Python stealth/error rendering fallback and the rest of W0-02 remain open. Artifact consistency checks are not application or provider certification. Preserve current [backend/visual review](BACKEND-VISUAL-ALIGNMENT.md), client acceptance and privacy/authorization gates.
+
+## robots.txt fails closed (W0-02 robots slice, 10 December 2026)
+
+Both crawlers now follow RFC 9309 when `robots.txt` cannot be read. The Scrapling sidecar (`scrapling-service/server.py`: `robots_policy()`, `robots_allowed()`) and the Worker website collector (`lib/robots-policy.ts`, used by `collectSurgicalWebsiteEvidence` in `lib/providers.ts`) share one contract:
+- 2xx: the first 500 KiB are parsed, complete lines only, whatever the content type. A body with a NUL byte is not text and blocks.
+- 4xx other than 429 (404, 410, 401, 403) and more than five redirects mean "unavailable": no rules, crawling allowed.
+- 5xx, 429, network errors, timeouts, a spent deadline, a redirect that cannot be followed and a guard rejection mean "unreachable": complete disallow. The sidecar returns `status: "blocked"` with a `robotsDecision`. The Worker refuses the scan with the reason code.
+
+Rules use case-insensitive product-token groups (merged; `*` only as fallback), `*` and `$`, percent-encoding normalisation and the longest match (allow wins a tie). robots.txt is read once per origin, and again for the final origin after a cross-origin home redirect. The rules decide crawled pages and link checks in both runtimes, the sidecar's sitemap URL probes, and whether the Worker reads `/sitemap.xml`. The sidecar's egress guard now connects each redirect hop to the addresses validated for its own host, and it follows a self-redirect for five hops before `redirect-limit`; before this change, urllib's loop detection returned the 3xx after four repeats. Pair `robots-fail-closed` covers both runtimes against a local stand-in origin; results and limits are in [validation](VALIDATION.md#robotstxt-fails-closed-w0-02-robots-slice--10-december-2026).
+
+Still open within W0-02:
+- Collector tickets COL-01..12.
+- Removing the stealth/browser fallback in `fetch_page`.
+- Pacing, and a robots cache across crawls.
+- Origin-level sidecar probes not matched against the rules: sitemap XML files, favicon/manifest, the 404 probe, and the `http://` and `www.` variants.
+- Single-page Worker readers without a robots check: `observeWebsiteCandidate`, `observeWebsiteUrl` and `fetchPublicEvidencePage`.
+- The Scout extension's own browser crawler in `background.js`, which still allows on a robots error. It is the fallback when the sidecar is down or a crawl is cancelled.
 
 ## Website implementation proposals (7 November 2026)
 
@@ -110,7 +127,7 @@ Customer project registration uses the existing agency order/inbox records and a
 
 Optional ZIP/RAR source uploads require private R2 and the existing encryption key. Intake-specific tickets expire after 24 hours, uploads are limited to 8 MiB and a matching signature, and write-once archives are never extracted/executed. RAR requires manual review. Same-byte retries recover an activity receipt without duplicating files. Archive reads fail closed after the 30-day retention expiry; bounded cleanup is connected to the existing scheduled handler, but intended-host scheduler execution still needs operational verification. New terms propose 50% before work and 50% after completion/acceptance, 30 calendar days after deposit + approved scope + required inputs, and 30 days of small adjustments/tutorials/reported-defect support after final payment. The separate two-month technical warranty begins at acceptance. Existing accepted agreements and immutable historical client shares are not changed. New client-plan/HTML exports use the same four 30-day delivery windows as the welcome view. Custom projects need their own reviewed schedule.
 
-The 26 October audit repaired scoped AI-receipt disclosure, workspace credential/provider management by restricted admins, cross-business history starvation, registry lookalike provenance and gateway redirect following. Python collector robots-error allow/stealth/fallback/DNS concerns remain OPEN. Generic generated client frontends, AI monetary budgets, external notifications, actual providers and public multi-tenant acceptance remain open. See [the alignment review](BACKEND-VISUAL-ALIGNMENT.md) and [current validation](VALIDATION.md). Voice stays unconnected; rc15 client kits are staging foundations. All 112 proposed stress scenarios remain not-run.
+The 26 October audit repaired scoped AI-receipt disclosure, workspace credential/provider management by restricted admins, cross-business history starvation, registry lookalike provenance and gateway redirect following. The Python collector robots-error allow was fixed on 10 December 2026 (robots slice of W0-02); its stealth/fallback/DNS concerns remain OPEN. Generic generated client frontends, AI monetary budgets, external notifications, actual providers and public multi-tenant acceptance remain open. See [the alignment review](BACKEND-VISUAL-ALIGNMENT.md) and [current validation](VALIDATION.md). Voice stays unconnected; rc15 client kits are staging foundations. All 112 proposed stress scenarios remain not-run.
 
 The chosen managed/custom voice approach, LT/EN content languages and GA4/GSC measurement preferences are strictly validated, snapshotted with current terms and payment figures at intake, and imported into the confirmed business’s versioned dossier selection. Same-key changes fail; retries return the original terms. Preferences do not authorize provider activation or imply inclusion in the website price. Reference scope: adapted 11-page outline, at least seven content units, two reasonable revision cycles, a lawful backlink goal, instructions and up to 60 minutes of training; extra content up to 20 units requires written agreement. Feedback is voluntary.
 

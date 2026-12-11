@@ -458,6 +458,22 @@
         }
       ],
       "receipt": "tests/completed/website-proposal-directions-20261108124845286.json"
+    },
+    {
+      "id": "robots-fail-closed",
+      "purpose": "Ticket W0-02: robots.txt fails closed in the Scrapling sidecar and the Worker website collector (RFC 9309). 404/410 allow, 5xx, 429, timeouts, network errors and spent deadlines block, at most five redirects are followed, the first 500 KiB are parsed, and the rules decide crawled pages and link checks; checked against a local stand-in origin.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/robots-fail-closed/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/robots-fail-closed/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/robots-fail-closed-20261208105839600.json"
     }
   ]
 }
