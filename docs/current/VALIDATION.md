@@ -21,6 +21,40 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Full local validation after the design system and release manifests — 14 December 2026
+
+Local Windows run of gates 2 to 8 of `.github/workflows/growth-os-validation.yml`, on a clean detached checkout of `feature/engine-atlas` @ `169c31e`, the design system commit and the head of [pull request #10](https://github.com/genetac/growthfinal/pull/10). Node 24.22.0 (CI pins 24.22.1), PHP 8.3.36, Python 3.12.10 with `PYTHONUTF8=1`. The method is the one of the [approval screen run](#full-local-validation-after-the-approval-screen-and-release-manifests--9-december-2026):
+- dependencies linked from this checkout's install, so Gate 1 was not run;
+- every gate ran even when an earlier one failed.
+
+| Gate | Result |
+|---|---|
+| 2: frozen manifests | Failed, as expected before the re-freeze: 118 of the 2,972 entries in each manifest, exactly the files that the six commits since `530fcf4` changed (W1, the lead finder, the studio and its regression record, the voice desk and the design system). The two manifests are identical |
+| 3: runtime checksums and release identity | Pass. `runtime-file-checksums-v9660.sha256` 30 of 30 |
+| 4: F-02 authentication regression | Pass, 13 of 13 |
+| 5: schema conformance, module connections, Atlas, client kits | Pass. 143 module relationships, none missing; the engine roadmap is current |
+| 5b: PHP runtime and golden vectors | Pass, 1,125 vectors and 5 ledger scenarios |
+| 6: typecheck, lint, verified build | Pass. Lint: 0 errors, 569 warnings. The build verified 47 emitted RSC browser assets and the Sites artifact |
+| 7: current stage | 389 tests: 387 passed, 2 failed (below) |
+| 7: regression, the kept tests of finished stages | 524 tests and the 2 historical skips in each run. Run 1: 521 passed, 1 failed (below). Run 2: 522 passed, none failed |
+| 7: artifact, packages, archive checks | Pass. Unified and Scout share source fingerprint `a7f3614e…`, as after the approval screen |
+| 8: read-only audit with the finding policy | PASS, no failures |
+
+No gate changed a tracked file.
+
+**The two current-stage failures** are again the `growth-rules` pair: `@ast-grep/cli`, a declared dev dependency, is still not installed in this machine's `node_modules`, so the scan did not run.
+
+**The regression failure in run 1** was Scrapling's `test_concurrency_cap_holds` timing check (2 != 1) in `tests/scrapling-security-f06.test.mjs`, the known timing flake under load. It passed alone (1 of 1), and no commit since `530fcf4` touches the Scrapling code. The whole regression suite then ran again on the same checkout.
+
+**Release manifests re-frozen.** After this run and the documentation updates, `SHA256SUMS.txt`, `SHA256SUMS-COMMERCIAL.txt` and `COMMERCIAL-CLEAN-MANIFEST.json` were re-frozen with the release operation in [Release inventory](#release-inventory), as operation `design-system-full-local-validation`.
+- 3,032 entries, up from 2,972: the 60 files that the six commits added. None was removed.
+- The untracked `.claude/` folder, which is not part of the source tree, was excluded for that one command through a temporary `core.excludesFile`.
+- Afterwards Gate 2 (`sha256sum -c --strict` on both files, and `cmp`) and Gate 3 passed in this checkout.
+
+**Hosted CI.** Pull request #10 was opened on 14 December. Its first run of this workflow did not start: GitHub reported that the account is locked because of a billing issue. No hosted gate has run for this branch.
+
+**Not verified:** Gate 1's clean install, Node 24.22.1, Linux, the `growth-rules` scan, a hosted CI run and any deployment.
+
 ## Survey design system — 11 December 2026
 
 Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `bdbbf93` with the design system uncommitted. Nothing was deployed, no provider was called and no font was downloaded. What was built is in [the project context](PROJECT-CONTEXT.md#survey-design-system-11-december-2026).
@@ -49,6 +83,7 @@ Local Windows run, Node 24.22.0, on `feature/engine-atlas` @ `bdbbf93` with the 
 - `npm run test:regression`: 524 tests, 522 passed, 0 failed, 2 skipped.
 - `node --test tests/campaign-blueprint.test.mjs`: 3 of 3. It pins `.implementation-kit` and `.campaign-window-controls` in `globals.css`.
 - `npm run verify:docs`: no problems.
+- The build and gates 2 to 5b and 8 of the validation workflow were not run before the commit. They ran afterwards on the commit, `169c31e` ([full local validation after the design system](#full-local-validation-after-the-design-system-and-release-manifests--14-december-2026)).
 
 **Browser checks** in the app's browser pane, on the `growth-os-dev` server with the local D1:
 - **Desktop, 1280×800:** `/studio`, `/leads`, `/voice-desk`, `/app`, `/app?view=plan`, `/admin`, `/admin?view=ai` and `/research`. The tab's console showed one error: the 404 from opening `/services`, which is not a route in this build.
@@ -287,7 +322,7 @@ Before the speed-ups, importing one 100-module project through the PHP test harn
 - **Second regression run:** 524 tests, 522 passed, 0 failed, 2 skipped.
 
 **Not done:**
-- The release manifests were not re-frozen; that needs the owner's go-ahead.
+- The release manifests were not re-frozen; that needs the owner's go-ahead. They were re-frozen on 14 December, after the [full local validation of the design system commit](#full-local-validation-after-the-design-system-and-release-manifests--14-december-2026).
 - Nothing is committed.
 - The kit's console views were not opened in a browser. The local Atlas page did not open in the browser preview either, because the site policy check did not complete; the graph above was read from the generated file.
 - The generated catalogue documents that were already stale were not regenerated.
