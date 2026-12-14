@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "existing-site-enrichment",
+  "status": "completed",
+  "completedAt": "2026-11-09T12:15:38.140Z",
+  "sourceBaseCommit": "9345c86c8ca286320628f26a82b3e921e7fa0abb",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/existing-site-enrichment/behavior.test.mjs tests/pairs/existing-site-enrichment/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "b8ac2117c18b94e3cb969d3f7b919f76ce110a7afe53c3d707a8e4060b5d2e1e",
+  "testFiles": [
+    {
+      "path": "tests/pairs/existing-site-enrichment/behavior.test.mjs",
+      "sha256": "9d5c0202f91984f8229bb4221082de83fd2fc4931907b19812ab5e7995c90101"
+    },
+    {
+      "path": "tests/pairs/existing-site-enrichment/boundaries.test.mjs",
+      "sha256": "fd463a88356e72cc8437c268c77c16dc0f0f256e3890bdafb976f18bad038e56"
+    }
+  ]
+}

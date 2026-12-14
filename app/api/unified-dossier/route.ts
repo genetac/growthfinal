@@ -6,6 +6,7 @@ import { ownerFromRequest, principalEmailFromRequest } from '@/lib/runtime';
 import { loadUnifiedDossier } from '@/lib/unified-dossier';
 import { runDossierAnalysis } from '@/lib/dossier-analysis';
 import { aiRouteErrorResponse } from '@/lib/ai-route-response';
+import { websiteResearchContext } from '@/lib/website-research-context';
 
 export async function GET(request: Request) {
   try {
@@ -18,6 +19,7 @@ export async function GET(request: Request) {
     if (!business) return NextResponse.json({ error: 'Business was not found in this workspace.' }, { status: 404 });
     const download = new URL(request.url).searchParams.get('download') === '1';
     const dossier=await loadUnifiedDossier(owner, workspace, business);
+    if(new URL(request.url).searchParams.get('purpose')==='website-proposal')return NextResponse.json(websiteResearchContext(dossier),{headers:{'Cache-Control':'private, no-store'}});
     const exported=exportableResearchEvidence(dossier.evidence);
     // A restricted dataset does not block exporting unrelated owner/public facts.
     // Derived plans stay in the authenticated dossier until the source agreement is reviewed.

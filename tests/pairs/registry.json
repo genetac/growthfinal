@@ -441,7 +441,14 @@
           "path": "tests/pairs/website-implementation-plan/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/website-implementation-plan-20261107132045482.json"
+      "revisions": [
+        {
+          "previousReceipt": "tests/completed/website-implementation-plan-20261107132045482.json",
+          "date": "2026-11-08",
+          "reason": "Assessment route now imports typed collector failure diagnostics; keep the permission-before-egress test with the new dependency."
+        }
+      ],
+      "receipt": "tests/completed/website-implementation-plan-20261108193233772.json"
     },
     {
       "id": "website-proposal-directions",
@@ -457,7 +464,407 @@
           "path": "tests/pairs/website-proposal-directions/boundaries.test.mjs"
         }
       ],
-      "receipt": "tests/completed/website-proposal-directions-20261108124845286.json"
+      "receipt": "tests/completed/website-proposal-directions-20261209133841897.json"
+    },
+    {
+      "id": "collector-website-repair",
+      "purpose": "Node family-autoselection DNS pinning, bounded gzip/deflate/Brotli decoding and actionable collector failure diagnostics without exposing response details.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/collector-website-repair/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/collector-website-repair/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/collector-website-repair-20261108193230099.json"
+    },
+    {
+      "id": "website-gap-assessment",
+      "purpose": "Multi-page URL and bounded ZIP inspection identify concrete page gaps and declared module source, keep unknown workflows unknown, and produce evidence-specific plans.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/website-gap-assessment/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/website-gap-assessment/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/website-gap-assessment-20261108193231162.json"
+    },
+    {
+      "id": "connected-module-workspace",
+      "purpose": "The shared catalog map resolves prerequisites and preserves selections, public User routes remain separate from protected Admin APIs, and missing dossier scores remain null.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/connected-module-workspace/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/connected-module-workspace/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/connected-module-workspace-20261209133834381.json"
+    },
+    {
+      "id": "client-website-review",
+      "purpose": "Client invitation website review without workspace access: bounded collection, persistent atomic workspace/invitation budgets, scoped authority, safe collector failures and denied inputs.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/client-website-review/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/client-website-review/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/client-website-review-20261109013933793.json"
+    },
+    {
+      "id": "module-connection-growth-plan",
+      "purpose": "All 62 capabilities expose required and recommended connections, source-backed read models and honest runtime boundaries; individual business workflows preserve owner reports, optional scope and separately agreed connection support.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/module-connection-growth-plan/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/module-connection-growth-plan/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/module-connection-growth-plan-20261209133838051.json"
+    },
+    {
+      "id": "php-runtime-preflight",
+      "purpose": "Fail once with actionable CLI version/extension requirements before running PHP-dependent tests; no failures hidden or replaced with skips.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/php-runtime-preflight/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/php-runtime-preflight/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/php-runtime-preflight-20261109121353863.json"
+    },
+    {
+      "id": "business-growth-workflow",
+      "purpose": "Explicit area subset confirmation, saved SEO/GEO evidence into client module plans, local keyword/content planning and isolated client/staff request examples with permission, source, replay and export boundaries.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/business-growth-workflow/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/business-growth-workflow/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/business-growth-workflow-20261109121352896.json"
+    },
+    {
+      "id": "existing-site-enrichment",
+      "purpose": "Explicit existing-website feature enrichment reuses the visibility route while preserving visibility-only defaults, independent rebuild scope and unknown installation evidence.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/existing-site-enrichment/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/existing-site-enrichment/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/existing-site-enrichment-20261109121538140.json"
+    },
+    {
+      "id": "proposal-review-handoff",
+      "purpose": "Keep displayed proposal direction/version aligned with the map and preserve the chosen Node/PHP review target in exported module scope without rewriting assessment evidence.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/proposal-review-handoff/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/proposal-review-handoff/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/proposal-review-handoff-20261112075053452.json"
+    },
+    {
+      "id": "atlas-graph",
+      "purpose": "One generated Atlas graph of capabilities, packs, kit modules, connections, providers, journeys and drafting aids, with closure equal to the scope compiler, full-kit recommendations, a build preview on the backbone compiler, a customer view without internal paths and a stale-graph refusal.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/atlas-graph/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/atlas-graph/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/atlas-graph-20261130181117999.json"
+    },
+    {
+      "id": "atlas-workspace",
+      "purpose": "One shared Atlas workspace (Map, Connect, Packs/Building blocks, Plan) and full kit, used by User /app, Admin modules, project maps and the customer scope map, with a customer view without internal facts, required areas that cannot be unticked, the twelve-line intake limit explained and a roadmap ticked only by passing receipts.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/atlas-workspace/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/atlas-workspace/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/atlas-workspace-20261130195730082.json"
+    },
+    {
+      "id": "business-case",
+      "purpose": "One persisted Business Case per business (migration 0080) with stage states derived only from saved records, revision-checked commands with append-only receipts, versioned assessment and proposal artifacts that turn stale when evidence, identity or selection change, workspace and member-scope isolation, and the Case bar plus module workspace reading and saving through it.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/business-case/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/business-case/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/business-case-20261130202706959.json"
+    },
+    {
+      "id": "security-headers",
+      "purpose": "Every worker response carries nosniff, referrer, permissions, opener and framing headers; rendered HTML gets a per-request nonce Content-Security-Policy that vinext stamps on its scripts (no unsafe-inline scripts), HSTS only on hosted HTTPS, and existing policies (sandboxed site previews) and static asset HTML are left as they are.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/security-headers/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/security-headers/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/security-headers-20261201101451480.json"
+    },
+    {
+      "id": "public-write-guard",
+      "purpose": "Unauthenticated writes (intake, upload, public website check, orders, plan requests, proposal and dossier replies, analytics) are rate limited per client and hour in D1 without storing raw addresses, and the intake, website check, order and plan-request forms send a Cloudflare Turnstile token that the worker verifies and fails closed on once the secret is configured.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/public-write-guard/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/public-write-guard/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/public-write-guard-20261201101458334.json"
+    },
+    {
+      "id": "vault-rotation",
+      "purpose": "The credential vault writes key-id tagged values with the header bound as authenticated data, still opens older values with the current or a previous key, re-encrypts every stored encrypted column onto the current key with compare-and-swap updates, and never clears or reveals what it cannot read.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/vault-rotation/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/vault-rotation/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/vault-rotation-20261201101505945.json"
+    },
+    {
+      "id": "activity-seal",
+      "purpose": "Activity events are append-only and sealed in hash-chained batches (migration 0081); edits, sealed deletes and seal changes are refused by triggers, and verification pinpoints the first seal broken by an edited, removed or moved event or an edited or relinked seal.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/activity-seal/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/activity-seal/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/activity-seal-20261201101513523.json"
+    },
+    {
+      "id": "engine-host-port",
+      "purpose": "Growth OS hosts the engine's Host Integration Port v1 (lib/engine-host.ts, migration 0082): the engine's 13 conformance cases pass on the real migrated database; identity comes only from a live API credential and scope is re-derived from the database on every call; approvals are bound to scope, requesting credential, command version and exact input digest, expire, and are decided once by the owner or an admin covering the business, never the requester; budgets reserve idempotently within owner-set per-run and monthly limits; runs are idempotent, approval-checked at enqueue and again before each write node, executed once in dependency order and cancellable; artifacts are bounded JSON with SHA-256 checked on read; secrets open only from the workspace vault by ai:<provider>; every receipt goes to the sealed activity log; database triggers keep decided approvals, run plans, finished runs and artifacts unchanged",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engine-host-port/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engine-host-port/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/engine-host-port-20261208031151949.json"
+    },
+    {
+      "id": "engine-http",
+      "purpose": "The engine reaches the Growth OS engine host over HTTP (R1, /api/v1/engine, lib/engine-host-api.ts): 11 of the engine's 13 conformance cases pass through the real route modules, the two about secrets staying with the in-process pair because no route serves secrets; every request needs one live API credential (actions:read to read, actions:execute to write) and writes are signed over the exact body, single-use by nonce, idempotent by operation key and bounded in size; the host resolves the principal again from the same credential and re-derives the scope, so actor, tenant, permission or autonomy fields in a request change nothing; another workspace, an unknown business, a business outside the credential and a workspace-wide scope for a business-limited credential are refused; runs and artifacts are found only in their scope and approvals only by the credential that asked; invalid input is a stored 400 with no effect, a reused run key a 409, and an unexpected failure after a write starts stays an unknown outcome; no route decides approvals, opens secrets or runs plans, and the Worker lets only the twelve declared method and path pairs through on a credential",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engine-http/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engine-http/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/engine-http-20261208201645797.json"
+    },
+    {
+      "id": "engine-approvals",
+      "purpose": "People decide the engine's approval requests in Growth OS (lib/engine-approvals.ts, /api/engine-approvals, the admin view /admin?view=approvals): the owner and admins see the open requests of their businesses, soonest expiry first, with the command, its declared risk and permissions, the business, the requesting credential and the input digest, and approve or reject with a note; the decision goes through the engine host, is recorded against the signed-in person's email in the request and the activity log, and lets the engine queue only the reviewed input; members and viewers see their businesses' requests read-only; a business-limited admin sees and decides only its businesses; a decision is bound to the person's current workspace and to the reviewed digest, is final, races to one winner and is refused after expiry; malformed, cross-site, oversized and unauthenticated requests change nothing; fields in the request never choose the decider; the engine's credential cannot decide and no /api/v1 route does; an unexpected failure is a 500 without detail, and a database without migration 0082 a 503 that says to apply it",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/engine-approvals/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/engine-approvals/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/engine-approvals-20261208222501736.json"
+    },
+    {
+      "id": "workshop-node",
+      "purpose": "Workshop pack (Node): the configurator calibration chest reproduces its cut list, hardware, sheets and estimate; imports and size changes save append-only revisions whose hashes recalculate; 120 seeded random projects pass the sheet plan validator (every piece placed once or listed, inside the sheet, a kerf apart, turned only where allowed); invalid files, stale revisions, oversize requests and foreign access are refused.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/workshop-node/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/workshop-node/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/workshop-node-20261209171024581.json"
+    },
+    {
+      "id": "workshop-php",
+      "purpose": "Workshop pack PHP twin: request-by-request parity with Node, including stored result hashes, 30-module sheet plans, size changes and every refusal; revisions stay append-only in PHP.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/workshop-php/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/workshop-php/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/workshop-php-20261209171030796.json"
+    },
+    {
+      "id": "lead-finder",
+      "purpose": "Lead finder: bulk business finding from OpenStreetMap (ODbL) and owner CSV lists with source and licence per lead, duplicate flags, polite robots.txt-first website checks, inferred module fit, CSV export with attribution, and hand-off to the discovery approval queue; refusals for injected tags, failed or oversized map answers, daily budgets, private addresses, cross-workspace access and changes to receipts.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/lead-finder/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/lead-finder/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/lead-finder-20261210111330612.json"
+    },
+    {
+      "id": "studio-intelligence",
+      "purpose": "Chat-first studio: a built-in planner (English and Lithuanian) that infers module suggestions with prices, prepares lead searches, explains how modules connect and prices a selection separately or as packages; an optional AI router hint checked against the catalog; refusals for automatic selection changes, unknown ids, unsafe place names, cross-site, malformed, oversized and read-only AI requests.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/studio-intelligence/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/studio-intelligence/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/studio-intelligence-20261210115607528.json"
+    },
+    {
+      "id": "voice-desk",
+      "purpose": "Voice desk in shadow mode: a Lithuanian and English call reader (request, name, phone, date, time, party size, menu items or services, each with the words it came from, checked against the business profile), speech to text through an AI Router transcription route (multipart upload, audio type read from the bytes, recording not stored, only its hash), an optional AI second reading that keeps only quoted values, staff reviews that are append-only with a gate of 95% over 50 reviewed calls, workspace and role limits, and the Studio chat opening the Calls panel",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/voice-desk/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/voice-desk/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/voice-desk-20261210163147575.json"
+    },
+    {
+      "id": "survey-design-system",
+      "purpose": "Survey-plan design system: tokens load first and the shared base layer last (no fetched web font); the palette, the 12px type floor and the certainty line grammar (observed solid, confirmed green, suggested dashed, example dotted, missing hatched, evidence in marker yellow) are tokens, and the evidence badges use them; one focus ring and reduced motion everywhere; one header with the same work-area links on Studio, Leads and Voice desk, never inside the embedded panels or on the public client workspace; the survey grid only on the module map; no capitals set by CSS, no text under 12px, no serif or Geist face, no arrow glyph ending link text; phone widths do not overflow.",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/survey-design-system/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/survey-design-system/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/survey-design-system-20261211115320082.json"
     }
   ]
 }

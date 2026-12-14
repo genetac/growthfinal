@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "lead-finder",
+  "status": "completed",
+  "completedAt": "2026-12-10T11:13:30.612Z",
+  "sourceBaseCommit": "d1df21a162fde38f1fa45824bf89cba7362faa66",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/lead-finder/behavior.test.mjs tests/pairs/lead-finder/boundaries.test.mjs",
+  "result": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "0bc7672abedea18786180779455ef3391328c9588991c9fcb2b48854444fff88",
+  "testFiles": [
+    {
+      "path": "tests/pairs/lead-finder/behavior.test.mjs",
+      "sha256": "c59a0368f4cbe01b1ed519af75cc568118430807bef43eeee9141c5a04dd7234"
+    },
+    {
+      "path": "tests/pairs/lead-finder/boundaries.test.mjs",
+      "sha256": "6dccf82253ae1a5ec55669b4db3aba21fb2697cc02902a064fbeb53c75123f4e"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+/*
+ * Growth OS base layer: the survey plan applied to what every page shares.
+ * Loaded after every other stylesheet. Element defaults use :where() so page styles still win;
+ * the certainty classes and the page headers are meant to win.
+ */
+
+/* Reading text in a humanist sans; structure (headings, labels, controls, figures) stays in DIN. */
+:where(p, li, dd, blockquote, figcaption, .gx-read) { font-family: var(--gx-font-read); }
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--gx-font-plan);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+:where(p) { text-wrap: pretty; }
+:where(label, legend, th, summary, small, button, select, input, textarea) { font-family: var(--gx-font-plan); }
+:where(code, kbd, samp, pre) { font-family: var(--gx-font-code); font-size: 0.92em; }
+
+/* Links in running text: ink, with a green rule under them. */
+:where(p, li, dd) :where(a:not([class])) {
+  color: var(--gx-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gx-green);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+:where(p, li, dd) :where(a:not([class])):hover { color: var(--gx-green-deep); }
+
+/* One focus ring everywhere. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--gx-green);
+  outline-offset: 2px;
+}
+:where(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--gx-green); }
+::selection { background: var(--gx-marker-wash); color: var(--gx-ink); }
+:where(input, textarea)::placeholder { color: var(--gx-ink-3); opacity: 1; }
+
+/*
+ * Certainty line grammar. How sure a value is, drawn the way a surveyor draws it:
+ *   observed  solid ink line       what a source or scan showed
+ *   confirmed solid green line     what the owner or staff confirmed
+ *   suggested dashed green line    what the system infers; not yet confirmed
+ *   example   dotted line          example or test data, never a real business
+ *   missing   hatched, dashed edge evidence that is not available
+ * Evidence (the exact words or source behind a value) is marked in yellow.
+ */
+.gx-is-observed { border: var(--gx-line-observed); }
+.gx-is-confirmed { border: var(--gx-line-confirmed); }
+.gx-is-suggested { border: var(--gx-line-suggested); }
+.gx-is-example { border: var(--gx-line-example); }
+.gx-is-missing { border: var(--gx-line-missing); background-image: var(--gx-hatch); }
+:where(mark), .gx-evidence {
+  background: var(--gx-marker-wash);
+  box-shadow: inset 0 -2px 0 var(--gx-marker);
+  color: inherit;
+  border-radius: 2px;
+}
+
+/* Evidence badges use the same grammar: what a scan measured is drawn solid and marked as evidence,
+   what the system calculated is dashed, and what could not be measured is hatched. */
+.truth { border: 1px solid transparent; font-weight: 600; }
+.truth.observed,
+.truth.measured { border: var(--gx-line-observed); background: var(--gx-marker-wash); color: var(--gx-ink); }
+.truth.calculated { border: var(--gx-line-suggested); background: var(--gx-sheet); color: var(--gx-green-deep); }
+.truth.not-measured { border: var(--gx-line-missing); background-color: var(--gx-paper); background-image: var(--gx-hatch); color: var(--gx-ink-2); }
+
+/* Section labels read as the title block of a drawing: quiet, never a second headline. */
+.eyebrow,
+[class*="-eyebrow"] { color: var(--gx-ink-2); font-weight: 600; }
+
+/*
+ * The header of the standalone pages (Studio, Leads, Voice desk). The current work area carries the
+ * solid green line: the one place that says "you are here".
+ */
+.gx-appbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--gx-rule);
+  background: var(--gx-sheet);
+}
+.gx-appbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gx-ink);
+  text-decoration: none;
+}
+.gx-appbar-brand > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--gx-r-s);
+  background: var(--gx-green);
+  color: var(--gx-sheet);
+  font: 600 17px/1 var(--gx-font-plan);
+}
+.gx-appbar-brand strong { font: 600 17px/1.2 var(--gx-font-plan); }
+.gx-area-nav {
+  display: flex;
+  align-self: stretch;
+  gap: 2px;
+  margin-left: auto;
+}
+.gx-area-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--gx-ink-2);
+  font: 500 14px/1 var(--gx-font-plan);
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+.gx-area-nav a:hover { color: var(--gx-ink); box-shadow: inset 0 -2px 0 var(--gx-rule-strong); }
+.gx-area-nav a[aria-current="page"] { color: var(--gx-ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--gx-green); }
+.gx-area-nav a:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 720px) {
+  .gx-appbar { flex-wrap: wrap; gap: 0 12px; padding: 0 14px; }
+  .gx-appbar-brand { min-height: 52px; }
+  .gx-area-nav {
+    order: 10;
+    flex-basis: calc(100% + 28px);
+    margin: 0 -14px;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-top: 1px solid var(--gx-rule);
+  }
+  .gx-area-nav::-webkit-scrollbar { display: none; }
+  .gx-area-nav a { min-height: 42px; white-space: nowrap; }
+}
+
+/* A headline is one statement: no phrase is picked out in another colour, weight or slant. */
+.dg-hero h2,
+.me-delivery-head h2 { color: var(--gx-ink); }
+:is(.cp-intro h1, .so-site h1, .so-site h2, .dg-hero h2, .me-delivery-head h2, .we-site h1, .we-site h2) em {
+  font-style: normal;
+  font-weight: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+/* Inside the workspace frame the plan pages use the frame's brand and area switch, not a second copy. */
+.gw-main .we-header .so-brand,
+.gw-main .we-header .we-admin-link { display: none; }
+
+/* On phones the workspace sidebar's area switch takes its own row, so three areas fit as well as two. */
+@media (max-width: 700px) {
+  .connected-shell .ws-area-switch { position: static; width: auto; margin: 0 0 10px; }
+}
+
+/* The module map is the one drawing surface, so it is the one place with the survey grid. */
+.mn-viewport:not(.is-list) {
+  background-color: var(--gx-paper);
+  background-image:
+    linear-gradient(to right, rgba(22, 38, 31, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 38, 31, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(22, 38, 31, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 38, 31, 0.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-attachment: local;
+}
+
+/* Motion answers actions only, and stops when people ask for less. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -10,8 +10,9 @@ import {almaReviewReference} from '../lib/alma-review-reference.ts';
 
 test('Alma coverage preserves all categories and distinguishes code, services, missing work and excluded scope',()=>{
  assert.deepEqual(moduleCategories.map(c=>c.id),['visibility','website','sales','messaging','commerce','members','team','automation','care']);
- assert.equal(almaCatalogCoverage.length,61);assert.deepEqual(almaCatalogCoverage.map(c=>c.id),solutions.map(s=>s.id));
- assert.equal(new Set(almaCatalogCoverage.map(c=>c.id)).size,61);assert.ok(almaCatalogCoverage.every(c=>c.liveVerified===false));
+ // Revision 2026-12-09: the furniture-workshop solution (workshop pack) makes 62 catalog areas.
+ assert.equal(almaCatalogCoverage.length,62);assert.deepEqual(almaCatalogCoverage.map(c=>c.id),solutions.map(s=>s.id));
+ assert.equal(new Set(almaCatalogCoverage.map(c=>c.id)).size,62);assert.ok(almaCatalogCoverage.every(c=>c.liveVerified===false));
  assert.equal(almaCapability('restaurant-menu').presence,'in-kit');assert.equal(almaCapability('inventory').presence,'not-in-kit');
  assert.equal(almaCapability('hosting').presence,'service');assert.equal(almaCapability('voice-receptionist').presence,'outside-scope');
  assert.match(almaCapability('inventory').note,/sold-out flag/);assert.throws(()=>almaCapability('fabricated-feature'));

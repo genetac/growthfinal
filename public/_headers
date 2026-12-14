@@ -1,7 +1,16 @@
+# Static assets are served by Cloudflare without running the worker, so they get the
+# base security headers here. Rendered pages get them (plus the nonce CSP) from
+# lib/security-headers.ts in the worker. Keep the two lists in step.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: SAMEORIGIN
+
 /client-kits/*.zip
   Content-Type: application/zip
   Content-Disposition: attachment
-  X-Content-Type-Options: nosniff
 
 /client-reference/*
   X-Robots-Tag: noindex, nofollow

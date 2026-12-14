@@ -11,7 +11,7 @@ if [ -z "$php_bin" ]; then echo "PHP is not on PATH; PHP checks will fail rather
  ext="$(dirname "$php_bin")/ext"; ini_dir="$root/.sites-runtime/php"; mkdir -p "$ini_dir"
  win() { if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else printf '%s' "$1"; fi; }
  if [ -d "$ext" ]; then
-  { printf 'extension_dir="%s"\n' "$(win "$ext")"; for e in pdo_sqlite sqlite3 mbstring openssl sodium fileinfo curl gd zip; do printf 'extension=%s\n' "$e"; done; printf 'memory_limit=512M\n'; } > "$ini_dir/php.ini"
+  { printf 'extension_dir="%s"\n' "$(win "$ext")"; for e in pdo_sqlite sqlite3 mbstring openssl sodium fileinfo curl gd zip intl; do printf 'extension=%s\n' "$e"; done; printf 'memory_limit=512M\n'; } > "$ini_dir/php.ini"
   export PHPRC="$(win "$ini_dir")"
  fi
 fi

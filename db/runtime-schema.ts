@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS activity_events (
   id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text,
   actor text NOT NULL, action text NOT NULL, detail text NOT NULL, created_at text NOT NULL
 );
+CREATE INDEX IF NOT EXISTS website_review_budget_idx ON activity_events (workspace_id, created_at, detail) WHERE action = 'website.public-assessment';
 CREATE TABLE IF NOT EXISTS authority_prospects (
   id text PRIMARY KEY NOT NULL, business_id text NOT NULL, opportunity_type text NOT NULL,
   name text NOT NULL, rationale text NOT NULL, status text DEFAULT 'research' NOT NULL,
@@ -1894,6 +1895,76 @@ CREATE TABLE IF NOT EXISTS observation_uses (
 CREATE INDEX IF NOT EXISTS observation_use_run_idx ON observation_uses (workspace_id,run_id);
 CREATE INDEX IF NOT EXISTS observation_use_spend_idx ON observation_uses (workspace_id,provider,used_at);
 CREATE UNIQUE INDEX IF NOT EXISTS observation_use_once_idx ON observation_uses (run_id,observation_id);
+CREATE TABLE IF NOT EXISTS business_cases (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	business_id text NOT NULL,
+	direction text NOT NULL DEFAULT '',
+	runtime text NOT NULL DEFAULT 'node',
+	selection_json text NOT NULL DEFAULT '{"explicit":[],"existing":[]}',
+	assessment_artifact_id text NOT NULL DEFAULT '',
+	assessment_evidence_hash text NOT NULL DEFAULT '',
+	assessment_identity_ref text NOT NULL DEFAULT '',
+	proposal_artifact_id text NOT NULL DEFAULT '',
+	proposal_evidence_hash text NOT NULL DEFAULT '',
+	proposal_identity_ref text NOT NULL DEFAULT '',
+	proposal_selection_hash text NOT NULL DEFAULT '',
+	revision integer NOT NULL DEFAULT 1,
+	created_by text NOT NULL,
+	created_at text NOT NULL,
+	updated_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS business_case_business_idx ON business_cases (workspace_id,business_id);
+CREATE INDEX IF NOT EXISTS business_case_updated_idx ON business_cases (workspace_id,updated_at);
+CREATE TABLE IF NOT EXISTS business_case_events (
+	id text PRIMARY KEY NOT NULL,
+	workspace_id text NOT NULL,
+	case_id text NOT NULL,
+	revision integer NOT NULL,
+	command text NOT NULL,
+	actor text NOT NULL,
+	attribution text NOT NULL DEFAULT 'worker',
+	payload_hash text NOT NULL,
+	payload_json text NOT NULL DEFAULT '{}',
+	created_at text NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS business_case_event_revision_idx ON business_case_events (case_id,revision);
+CREATE INDEX IF NOT EXISTS business_case_event_workspace_idx ON business_case_events (workspace_id,created_at);
+
+CREATE TABLE IF NOT EXISTS public_rate_limits (bucket_key text NOT NULL, window_start text NOT NULL, hits integer NOT NULL DEFAULT 0, expires_at text NOT NULL, PRIMARY KEY (bucket_key,window_start));
+CREATE INDEX IF NOT EXISTS public_rate_limit_expiry_idx ON public_rate_limits (expires_at);
+CREATE TABLE IF NOT EXISTS activity_event_seals (seq integer PRIMARY KEY NOT NULL, event_count integer NOT NULL, first_created_at text NOT NULL, last_created_at text NOT NULL, events_hash text NOT NULL, previous_hash text NOT NULL, seal_hash text NOT NULL, sealed_at text NOT NULL);
+CREATE TABLE IF NOT EXISTS activity_event_chain (event_id text PRIMARY KEY NOT NULL, seal_seq integer NOT NULL);
+CREATE INDEX IF NOT EXISTS activity_event_chain_seal_idx ON activity_event_chain (seal_seq);
+CREATE INDEX IF NOT EXISTS activity_event_created_idx ON activity_events (created_at,id);
+CREATE TABLE IF NOT EXISTS engine_command_approvals (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text, project_id text, scope_key text NOT NULL, command_id text NOT NULL, command_version text NOT NULL, input_digest text NOT NULL, risk text NOT NULL, permissions_json text NOT NULL DEFAULT '[]', status text NOT NULL DEFAULT 'pending', requested_by text NOT NULL, decided_by text NOT NULL DEFAULT '', decision_note text NOT NULL DEFAULT '', expires_at text NOT NULL, decided_at text, created_at text NOT NULL, CHECK (status IN ('pending', 'approved', 'rejected')));
+CREATE INDEX IF NOT EXISTS engine_approval_binding_idx ON engine_command_approvals (workspace_id,scope_key,command_id,command_version,input_digest,status);
+CREATE INDEX IF NOT EXISTS engine_approval_workspace_idx ON engine_command_approvals (workspace_id,created_at);
+CREATE TABLE IF NOT EXISTS engine_budgets (workspace_id text PRIMARY KEY NOT NULL, per_run_usd_micros integer NOT NULL, period_total_usd_micros integer NOT NULL, updated_by text NOT NULL DEFAULT '', updated_at text NOT NULL, CHECK (per_run_usd_micros >= 0 AND period_total_usd_micros >= 0));
+CREATE TABLE IF NOT EXISTS engine_budget_reservations (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text, scope_key text NOT NULL, reservation_key text NOT NULL, command_id text NOT NULL, cost_usd_micros integer NOT NULL, period_start text NOT NULL, status text NOT NULL DEFAULT 'reserved', created_by text NOT NULL, created_at text NOT NULL, CHECK (status IN ('reserved', 'settled', 'released')), CHECK (cost_usd_micros >= 0));
+CREATE UNIQUE INDEX IF NOT EXISTS engine_budget_reservation_key_idx ON engine_budget_reservations (workspace_id,reservation_key);
+CREATE INDEX IF NOT EXISTS engine_budget_reservation_period_idx ON engine_budget_reservations (workspace_id,period_start,status);
+CREATE TABLE IF NOT EXISTS engine_runs (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text, project_id text, scope_key text NOT NULL, idempotency_key text NOT NULL, plan_id text NOT NULL, plan_digest text NOT NULL, task_digest text NOT NULL, plan_json text NOT NULL, state text NOT NULL DEFAULT 'queued', results_json text NOT NULL DEFAULT '[]', requested_by text NOT NULL, lease_token text NOT NULL DEFAULT '', created_at text NOT NULL, updated_at text NOT NULL, started_at text, completed_at text, cancelled_at text, CHECK (state IN ('queued', 'running', 'succeeded', 'failed', 'cancelled')));
+CREATE UNIQUE INDEX IF NOT EXISTS engine_run_idempotency_idx ON engine_runs (workspace_id,idempotency_key);
+CREATE INDEX IF NOT EXISTS engine_run_scope_time_idx ON engine_runs (workspace_id,scope_key,updated_at);
+CREATE TABLE IF NOT EXISTS engine_artifacts (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, business_id text, project_id text, scope_key text NOT NULL, kind text NOT NULL, media_type text NOT NULL, sha256 text NOT NULL, size_bytes integer NOT NULL, content text NOT NULL, created_by text NOT NULL, created_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS engine_artifact_scope_idx ON engine_artifacts (workspace_id,scope_key,created_at);
+CREATE TABLE IF NOT EXISTS lead_finder_runs (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, source text NOT NULL, type_id text NOT NULL DEFAULT '', query_json text NOT NULL DEFAULT '{}', query_text text NOT NULL DEFAULT '', endpoint text NOT NULL DEFAULT '', status text NOT NULL, detail text NOT NULL DEFAULT '', result_count integer NOT NULL DEFAULT 0, new_count integer NOT NULL DEFAULT 0, truncated integer NOT NULL DEFAULT 0, response_sha256 text NOT NULL DEFAULT '', source_timestamp text NOT NULL DEFAULT '', license text NOT NULL DEFAULT '', attribution text NOT NULL DEFAULT '', requested_by text NOT NULL, created_at text NOT NULL, finished_at text NOT NULL, CHECK (source IN ('openstreetmap', 'owner-list')), CHECK (status IN ('succeeded', 'failed')));
+CREATE INDEX IF NOT EXISTS lead_finder_run_workspace_idx ON lead_finder_runs (workspace_id,created_at);
+CREATE TABLE IF NOT EXISTS lead_finder_leads (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, source text NOT NULL, source_key text NOT NULL, first_run_id text NOT NULL, last_run_id text NOT NULL, type_id text NOT NULL DEFAULT '', name text NOT NULL, category text NOT NULL DEFAULT '', address text NOT NULL DEFAULT '', city text NOT NULL DEFAULT '', postcode text NOT NULL DEFAULT '', country text NOT NULL DEFAULT '', phone text NOT NULL DEFAULT '', email text NOT NULL DEFAULT '', website text NOT NULL DEFAULT '', links_json text NOT NULL DEFAULT '[]', opening_hours text NOT NULL DEFAULT '', lat real, lon real, source_url text NOT NULL DEFAULT '', license text NOT NULL DEFAULT '', attribution text NOT NULL DEFAULT '', observed_at text NOT NULL, tags_json text NOT NULL DEFAULT '{}', search_text text NOT NULL DEFAULT '', status text NOT NULL DEFAULT 'new', business_id text, duplicate_business_id text, duplicate_reason text NOT NULL DEFAULT '', site_state text NOT NULL DEFAULT 'not-checked', site_json text NOT NULL DEFAULT '{}', site_checked_at text, decided_by text NOT NULL DEFAULT '', decided_at text, created_at text NOT NULL, updated_at text NOT NULL, CHECK (source IN ('openstreetmap', 'owner-list')), CHECK (status IN ('new', 'shortlisted', 'rejected', 'promoted')), CHECK (status <> 'promoted' OR business_id IS NOT NULL), CHECK (site_state IN ('not-checked', 'observed-working', 'observed-error', 'observed-unreachable', 'robots-disallowed', 'no-website', 'skipped')));
+CREATE UNIQUE INDEX IF NOT EXISTS lead_finder_lead_source_idx ON lead_finder_leads (workspace_id,source_key);
+CREATE INDEX IF NOT EXISTS lead_finder_lead_status_idx ON lead_finder_leads (workspace_id,status,updated_at);
+CREATE INDEX IF NOT EXISTS lead_finder_lead_run_idx ON lead_finder_leads (workspace_id,last_run_id);
+CREATE TABLE IF NOT EXISTS lead_finder_site_checks (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, lead_id text NOT NULL, requested_url text NOT NULL, final_url text NOT NULL DEFAULT '', robots_status integer, robots_rule text NOT NULL DEFAULT '', page_status integer, state text NOT NULL, detail text NOT NULL DEFAULT '', facts_json text NOT NULL DEFAULT '{}', content_sha256 text NOT NULL DEFAULT '', checked_by text NOT NULL, checked_at text NOT NULL);
+CREATE INDEX IF NOT EXISTS lead_finder_site_check_time_idx ON lead_finder_site_checks (workspace_id,checked_at);
+CREATE INDEX IF NOT EXISTS lead_finder_site_check_lead_idx ON lead_finder_site_checks (workspace_id,lead_id,checked_at);
+CREATE TABLE IF NOT EXISTS voice_desk_profiles (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, name text NOT NULL, vertical text NOT NULL, timezone text NOT NULL DEFAULT 'Europe/Vilnius', hours_json text NOT NULL DEFAULT '{}', max_party integer NOT NULL DEFAULT 0, vocabulary_json text NOT NULL DEFAULT '[]', updated_by text NOT NULL, created_at text NOT NULL, updated_at text NOT NULL, CHECK (vertical IN ('restaurant', 'beauty', 'trades', 'automotive', 'professional', 'other')), CHECK (max_party >= 0 AND max_party <= 500));
+CREATE INDEX IF NOT EXISTS voice_desk_profile_workspace_idx ON voice_desk_profiles (workspace_id,updated_at);
+CREATE TABLE IF NOT EXISTS voice_desk_cases (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, profile_id text NOT NULL, source text NOT NULL, language text NOT NULL DEFAULT '', transcript text NOT NULL, transcript_sha256 text NOT NULL, audio_sha256 text NOT NULL DEFAULT '', audio_bytes integer NOT NULL DEFAULT 0, audio_type text NOT NULL DEFAULT '', stt_route_id text NOT NULL DEFAULT '', stt_provider text NOT NULL DEFAULT '', stt_model text NOT NULL DEFAULT '', reading_json text NOT NULL, ai_state text NOT NULL DEFAULT 'not-requested', ai_json text NOT NULL DEFAULT '', status text NOT NULL DEFAULT 'new', status_note text NOT NULL DEFAULT '', called_back_at text, created_by text NOT NULL, created_at text NOT NULL, updated_at text NOT NULL, CHECK (source IN ('recording', 'upload', 'typed')), CHECK (ai_state IN ('not-requested', 'used', 'unavailable', 'failed')), CHECK (status IN ('new', 'called-back', 'closed')));
+CREATE INDEX IF NOT EXISTS voice_desk_case_workspace_idx ON voice_desk_cases (workspace_id,created_at);
+CREATE INDEX IF NOT EXISTS voice_desk_case_status_idx ON voice_desk_cases (workspace_id,status,created_at);
+CREATE TABLE IF NOT EXISTS voice_desk_reviews (id text PRIMARY KEY NOT NULL, workspace_id text NOT NULL, case_id text NOT NULL, field text NOT NULL, extracted text NOT NULL DEFAULT '', verdict text NOT NULL, corrected text NOT NULL DEFAULT '', critical integer NOT NULL DEFAULT 1, reviewed_by text NOT NULL, created_at text NOT NULL, CHECK (verdict IN ('correct', 'wrong', 'missed')));
+CREATE INDEX IF NOT EXISTS voice_desk_review_case_idx ON voice_desk_reviews (workspace_id,case_id,created_at);
 
 `
   .replace(/\s+/g, " ")

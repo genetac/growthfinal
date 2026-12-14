@@ -540,6 +540,48 @@
       "when": 1793239200000,
       "tag": "0078_market_observations",
       "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "6",
+      "when": 1794182400000,
+      "tag": "0079_public_website_review_budget",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "6",
+      "when": 1796083200000,
+      "tag": "0080_business_cases",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "6",
+      "when": 1796169600000,
+      "tag": "0081_security_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "6",
+      "when": 1796774400000,
+      "tag": "0082_engine_host",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "6",
+      "when": 1796947200000,
+      "tag": "0083_lead_finder",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "6",
+      "when": 1796950800000,
+      "tag": "0084_voice_desk",
+      "breakpoints": true
     }
   ]
 }

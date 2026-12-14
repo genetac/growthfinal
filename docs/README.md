@@ -8,11 +8,13 @@ Read [project context](current/PROJECT-CONTEXT.md) first, then select the releva
 - [Canonical state and authority](current/CANONICAL-STATE.md)
 - [Current release notes](current/RELEASE-NOTES.md)
 - [Current intelligence and integrations plan](current/integration-plan-v2/Growth-OS-Unified-Integration-Master-Plan.md)
+- [Unified platform plan: Growth OS × Connect × Survibe (review, the engine host built locally on 8 December, and proposed phases I0–I6)](current/UNIFIED-PLATFORM-PLAN.md)
 - [Current source reconciliation and ordered implementation tickets](current/integration-plan-v2/execution-readiness.json)
 - [Disabled proposed blueprint](current/integration-plan-v2/Growth-OS-Integration-Blueprint.proposed.json) and [112 unexecuted acceptance scenarios](current/integration-plan-v2/Growth-OS-Stress-Test-Specification.json)
 
 ## Implemented product and retained reviews
 
+- [Engine, Atlas and Business Case: graph schema, query API and M0–M7 roadmap](current/ENGINE-ATLAS.md)
 - [Module journey audit and per-module completion roadmap](current/MODULE-AUDIT.md), [structured audit ledger](current/MODULE-AUDIT.json)
 - [Growthfinal ↔ Universal Engine bridge: audit, decisions, protocol and remaining gates](current/UE-BRIDGE.md)
 - [Expansion capabilities: native integration record](current/EXPANSION-CAPABILITY-RECORD.md) and the [operator-side Universal Engine component](../universal-engine/README.md)

@@ -1,5 +1,5 @@
 import {keywordPageIntent} from "./keyword-page-map.ts";
-import { localKeywordSeeds } from "./local-search-scope";
+import { localKeywordSeeds } from "./local-search-scope.ts";
 import type {
   AIRouterSummary,
   IntegrationState,
@@ -67,7 +67,13 @@ function assetFor(keyword: string, intent: string) {
 }
 
 
-function phraseCandidates(input: ZeroBudgetGrowthInput) {
+export type LocalKeywordInput = {
+  business: Pick<Business, 'name' | 'category' | 'city' | 'country'>;
+  blueprint: {keywords:Array<Pick<UnifiedGrowthBlueprint['keywords'][number], 'keyword'|'source'|'evidenceState'|'evidenceRefs'>>} | null;
+  evidence: EvidenceInput[];
+};
+
+function phraseCandidates(input: LocalKeywordInput) {
   const rows: Array<{ keyword: string; source: string; evidenceState: EvidenceState; evidenceRefs: string[] }> = [];
   const business = input.business;
   const category = clean(business.category, 100);
@@ -106,7 +112,7 @@ function phraseCandidates(input: ZeroBudgetGrowthInput) {
   return rows;
 }
 
-function scoreKeyword(input: { keyword: string; source: string; evidenceState: EvidenceState; business: Business }) {
+function scoreKeyword(input: { keyword: string; source: string; evidenceState: EvidenceState; business: LocalKeywordInput['business'] }) {
   const keyword = lower(input.keyword);
   const categoryTerms = lower(input.business.category).split(/\s+/).filter((term) => term.length > 2);
   const city = lower(input.business.city);
@@ -123,7 +129,7 @@ function scoreKeyword(input: { keyword: string; source: string; evidenceState: E
   };
 }
 
-function compileKeywords(input: ZeroBudgetGrowthInput): ZeroBudgetKeywordOpportunity[] {
+export function compileLocalKeywordOpportunities(input: LocalKeywordInput): ZeroBudgetKeywordOpportunity[] {
   const seen = new Set<string>();
   const output: ZeroBudgetKeywordOpportunity[] = [];
   for (const row of phraseCandidates(input)) {
@@ -215,7 +221,7 @@ function roadmap(input: ZeroBudgetGrowthInput): ZeroBudgetConnectionRoadmapItem[
 }
 
 export function compileZeroBudgetGrowthPlan(input: ZeroBudgetGrowthInput): ZeroBudgetGrowthPlan {
-  const keywords = compileKeywords(input);
+  const keywords = compileLocalKeywordOpportunities(input);
   const authorityResearch = authorityPaths(input);
   const topActions = [
     ...keywords.slice(0, 5).map((row) => ({ id: `zb_action_${row.id}`, priority: "P1" as const, actionAuthority: "proposal" as const, area: "Search & content", title: `Validate and map “${row.keyword}”`, why: `${row.intent}; opportunity score ${row.opportunityScore}/100. ${row.recommendedAsset}.`, firstStep: `Confirm destination ownership and inspect current Google/competitor evidence before publishing.` })),

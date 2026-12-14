@@ -324,12 +324,16 @@ test("legitimately public endpoints remain public even in locked strict deployme
     "../lib/cloudflare-access": loadTsInto(lockedContext, "../lib/cloudflare-access.ts", {}),
     "../lib/request-auth-policy": loadTsInto(lockedContext, "../lib/request-auth-policy.ts", {}),
     "../lib/request-boundary": boundary, "../lib/local-session": localSession, "../lib/public-api-receipts": {},
+    "../lib/security-headers": loadTsInto(lockedContext, "../lib/security-headers.ts", {}),
+    "../lib/public-write-guard": loadTsInto(lockedContext, "../lib/public-write-guard.ts", {}),
+    "../lib/activity-seal": {},
   }).default;
   const lockedEnv = { GROWTH_OS_REQUIRE_AUTH: "true", ASSETS: { fetch: async () => new Response("missing", { status: 404 }) } };
 
   const health = await worker.fetch(new Request("https://growth.test/_health/live"), lockedEnv, {});
   assert.equal(health.status, 200);
   assert.equal((await health.json()).ok, true, "liveness probe stays public");
+  assert.equal(health.headers.get("x-content-type-options"), "nosniff", "public responses carry the security headers");
 
   const openapi = await worker.fetch(new Request("https://growth.test/api/v1/openapi.json"), lockedEnv, {});
   assert.equal(openapi.status, 200);

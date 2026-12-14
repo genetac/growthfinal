@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "connected-module-workspace",
+  "status": "completed",
+  "completedAt": "2026-12-09T13:38:34.381Z",
+  "sourceBaseCommit": "530fcf43c11d96f91aa5088f7fec8d2eb91cc7d4",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/connected-module-workspace/behavior.test.mjs tests/pairs/connected-module-workspace/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "18827f12caca2b3715c81d49288c61493b08a0fd4fe2ff202e4ad8536b30da16",
+  "testFiles": [
+    {
+      "path": "tests/pairs/connected-module-workspace/behavior.test.mjs",
+      "sha256": "e9e225920856eb69415247045bf43720494be742aabebfff4bce99a3be758e42"
+    },
+    {
+      "path": "tests/pairs/connected-module-workspace/boundaries.test.mjs",
+      "sha256": "b23270a00b811331fdcf5d5257c3e55de27d11a55d4e568c43646c8225c2d77a"
+    }
+  ]
+}

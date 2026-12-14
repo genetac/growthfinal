@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "php-runtime-preflight",
+  "status": "completed",
+  "completedAt": "2026-11-09T12:13:53.863Z",
+  "sourceBaseCommit": "9345c86c8ca286320628f26a82b3e921e7fa0abb",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/php-runtime-preflight/behavior.test.mjs tests/pairs/php-runtime-preflight/boundaries.test.mjs",
+  "result": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "1353457a684a1afdea41a10234a00505d6a61ee311d7bc2697175e793c5f704f",
+  "testFiles": [
+    {
+      "path": "tests/pairs/php-runtime-preflight/behavior.test.mjs",
+      "sha256": "9eb540e7241619018ef472916d69db8c63cd802a3859af641a18ab418bcc8380"
+    },
+    {
+      "path": "tests/pairs/php-runtime-preflight/boundaries.test.mjs",
+      "sha256": "d9cc77973b10480352ff7ca1c97616ac088e0ee81dec49145f50ac661265945d"
+    }
+  ]
+}

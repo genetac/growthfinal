@@ -1,4 +1,4 @@
-import {evaluateEvidenceFreshness} from './evidence-field-registry';
+import {evaluateEvidenceFreshness} from './evidence-field-registry.ts';
 export type SourcePolicy={id:string;use:'private-review'|'owner-authorized-measurement';export:'attributed-private-review'|'contract-review-required';attribution:'source-url-and-observed-time';refresh:'explicit-recollection';regionalReview:string;retention:string};
 /** Operational defaults, not a claim that accessing a public page grants a
  * database licence. Commercial reuse requires the adapter's actual agreement. */

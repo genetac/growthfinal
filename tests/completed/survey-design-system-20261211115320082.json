@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "survey-design-system",
+  "status": "completed",
+  "completedAt": "2026-12-11T11:53:20.082Z",
+  "sourceBaseCommit": "bdbbf9327a2deaa998f2d31260aa3db69886a23a",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/survey-design-system/behavior.test.mjs tests/pairs/survey-design-system/boundaries.test.mjs",
+  "result": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "1e95d2c14884a19044e8ccc86f3df419016ff176820072924f03d83fc60f202b",
+  "testFiles": [
+    {
+      "path": "tests/pairs/survey-design-system/behavior.test.mjs",
+      "sha256": "2d3a6661a97b6585fbf0e9ce0fe182a180449aeccf509535653c7440647c9dab"
+    },
+    {
+      "path": "tests/pairs/survey-design-system/boundaries.test.mjs",
+      "sha256": "ac87cc5bacd99ca0763bdade2488f1a37b3f601508253d51775f57b255540d89"
+    }
+  ]
+}

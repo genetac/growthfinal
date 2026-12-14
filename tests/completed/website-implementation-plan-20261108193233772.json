@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "website-implementation-plan",
+  "status": "completed",
+  "completedAt": "2026-11-08T19:32:33.772Z",
+  "sourceBaseCommit": "eb5293028c905651ee46e5ebad948e5027658b76",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.1",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/website-implementation-plan/behavior.test.mjs tests/pairs/website-implementation-plan/boundaries.test.mjs",
+  "result": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "44bfa6da1860b8b835530db383a0d661fd82c8f66139db250eb06f460055061c",
+  "testFiles": [
+    {
+      "path": "tests/pairs/website-implementation-plan/behavior.test.mjs",
+      "sha256": "2a558d96960c8baad2a3f7fe3f7fa8beebb2c9220c99976874566e9ca8f7c8f4"
+    },
+    {
+      "path": "tests/pairs/website-implementation-plan/boundaries.test.mjs",
+      "sha256": "6dddd562851ba3f639f0021d60987d5105ee6d38b416ed50eaff1cb44cf71708"
+    }
+  ]
+}

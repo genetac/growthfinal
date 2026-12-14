@@ -705,7 +705,7 @@ export function HostedProspectQueue() {
     <main className="hosted-prospect-page">
       <header className="hosted-prospect-header">
         <div>
-          <p className="eyebrow">HOSTED MOBILE PROSPECT PIPELINE</p>
+          <p className="eyebrow">Hosted mobile prospect pipeline</p>
           <h1>Prospects</h1>
           <p>Scout captures. Growth OS keeps the durable queue, follow-ups, suppression and outreach receipts.</p>
         </div>
@@ -773,7 +773,7 @@ export function HostedProspectQueue() {
             <>
               <div className="hosted-prospect-detail-head">
                 <div>
-                  <p className="eyebrow">NEXT PROSPECT</p>
+                  <p className="eyebrow">Next prospect</p>
                   <h2>{selected.name}</h2>
                   <p>{selected.address || "Address not captured"}</p>
                 </div>
@@ -783,8 +783,8 @@ export function HostedProspectQueue() {
               {selected.doNotContact && <div className="hosted-prospect-warning">Do not contact is active. Outreach actions are disabled.</div>}
 
               <div className="hosted-prospect-links">
-                {safeHttpHref(selected.mapsUrl) && <a href={safeHttpHref(selected.mapsUrl)} target="_blank" rel="noreferrer">Google Maps ↗</a>}
-                {safeHttpHref(selected.websiteUrl) && <a href={safeHttpHref(selected.websiteUrl)} target="_blank" rel="noreferrer">Website ↗</a>}
+                {safeHttpHref(selected.mapsUrl) && <a href={safeHttpHref(selected.mapsUrl)} target="_blank" rel="noreferrer">Google Maps</a>}
+                {safeHttpHref(selected.websiteUrl) && <a href={safeHttpHref(selected.websiteUrl)} target="_blank" rel="noreferrer">Website</a>}
               </div>
 
               <section className="hosted-prospect-card">
@@ -825,7 +825,7 @@ export function HostedProspectQueue() {
                           const sourceUrl = safeHttpHref(entry.sourceUrl);
                           return <li key={`${kind}:${value}:${index}`}>
                             <b>{label}:</b> {value || "value retained"}
-                            {sourceUrl && <> · <a href={sourceUrl} target="_blank" rel="noreferrer">source ↗</a></>}
+                            {sourceUrl && <> · <a href={sourceUrl} target="_blank" rel="noreferrer">source</a></>}
                           </li>;
                         })}
                       </ul>
@@ -837,7 +837,7 @@ export function HostedProspectQueue() {
               <section className="hosted-prospect-card">
                 <div className="hosted-prospect-row-top">
                   <div>
-                    <p className="eyebrow">MOBILE SALES CLOSE</p>
+                    <p className="eyebrow">Mobile sales close</p>
                     <h3>Proposal & client conversion</h3>
                     <p className="field-help">The proposal reuses the canonical Digital Twin, current Strategy Compiler run and immutable public-evidence boundary. It does not approve implementation.</p>
                   </div>
@@ -920,7 +920,7 @@ export function HostedProspectQueue() {
                         {["draft", "sent"].includes(salesClose.latestProposal.effectiveStatus) && (
                           <button disabled={busy || !salesClose.canApprove} onClick={() => void issueProposalLink()}>Create / rotate review link</button>
                         )}
-                        {proposalReviewUrl && <a className="button secondary" href={proposalReviewUrl} target="_blank" rel="noreferrer">Open proposal ↗</a>}
+                        {proposalReviewUrl && <a className="button secondary" href={proposalReviewUrl} target="_blank" rel="noreferrer">Open proposal</a>}
                       </div>
 
                       {["draft", "sent"].includes(salesClose.latestProposal.effectiveStatus) && (
@@ -943,7 +943,7 @@ export function HostedProspectQueue() {
                       )}
                       {safeText(salesClose.lifecycle?.mode) === "managed-client" && salesClose.business?.id && (
                         <div className="hosted-prospect-actions">
-                          <a className="button primary" href={`/clients/${encodeURIComponent(salesClose.business.id)}/onboarding`}>Open managed-client launch →</a>
+                          <a className="button primary" href={`/clients/${encodeURIComponent(salesClose.business.id)}/onboarding`}>Open managed-client launch</a>
                         </div>
                       )}
                       {salesClose.latestProposal.effectiveStatus === "declined" && (
@@ -977,7 +977,7 @@ export function HostedProspectQueue() {
                     contactEmail: draft.contactEmail,
                     contactPhone: draft.contactPhone,
                   }, "Lead update saved in Growth OS.")}>{busy ? "Saving…" : "Save update"}</button>
-                  {next && <button onClick={() => setSelectedId(next.id)}>Next lead →</button>}
+                  {next && <button onClick={() => setSelectedId(next.id)}>Next lead</button>}
                   {!selected.doNotContact && <button className="danger-soft" onClick={() => {
                     if (window.confirm("Mark this prospect Do not contact? Outreach will be disabled in the hosted queue.")) {
                       void savePatch({ doNotContact: true, doNotContactReason: "operator-do-not-contact" }, "Do not contact saved.");

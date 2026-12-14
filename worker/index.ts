@@ -12,6 +12,9 @@ import { assertWorkspaceMutation, localRequestAllowed, readBoundedBytes, Request
 import { hasLocalSession, localSessionCookie } from '../lib/local-session';
 import {purgeExpiredWelcomeArchives} from '../lib/welcome-intake';
 import {processApiReceiptOutbox} from '../lib/public-api-receipts';
+import {createCspNonce, requestWithCsp, withSecurityHeaders, type SecurityHeaderOptions} from '../lib/security-headers';
+import {guardPublicWrite, guardRefusal, purgeExpiredRateLimits, type GuardDb} from '../lib/public-write-guard';
+import {sealActivityLog, type SealDb} from '../lib/activity-seal';
 
 export { BusinessCoordinator, GrowthActionWorkflow } from "./orchestration";
 
@@ -67,12 +70,11 @@ function validEmail(value: string) {
 // dangerouslyAllowSVG: true in next.config.js and uncomment below:
 // const imageConfig: ImageConfig = { dangerouslyAllowSVG: true };
 
-const worker = {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+async function route(request: Request, env: Env, ctx: ExecutionContext, security: SecurityHeaderOptions): Promise<Response> {
     const initialUrl = new URL(request.url);
     const authPolicy = requestAuthPolicy(request);
     const readEnv = (name: string) => String((env as unknown as Record<string, unknown>)[name] || '').trim();
-    const local = localRequestAllowed(request, readEnv);
+    const local = security.local;
     if (authPolicy === "public" && initialUrl.pathname === "/_health/live") {
       return Response.json({ ok: true, service: "growth-os", release: String(env.GROWTH_OS_RELEASE_VERSION || ""), workerVersion: env.CF_VERSION_METADATA ? { id: String(env.CF_VERSION_METADATA.id || ""), tag: String(env.CF_VERSION_METADATA.tag || ""), timestamp: String(env.CF_VERSION_METADATA.timestamp || "") } : null }, {
         headers: { "Cache-Control": "no-store" },
@@ -120,7 +122,9 @@ const worker = {
           const multipart = (request.headers.get('content-type') || '').startsWith('multipart/form-data');
           const projectArchive = initialUrl.pathname === '/api/project-archive' && (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() === 'application/octet-stream';
           if (request.body) {
-            const body = await readBoundedBytes(request, multipart || projectArchive ? 8_388_608 : 524_288, projectArchive ? 30_000 : 10_000);
+            // Archives and call recordings may be several megabytes, so they get a longer read deadline.
+            const longUpload = projectArchive || (multipart && initialUrl.pathname === '/api/voice-desk/audio');
+            const body = await readBoundedBytes(request, multipart || projectArchive ? 8_388_608 : 524_288, longUpload ? 30_000 : 10_000);
             request = new Request(request, {body: new Uint8Array(body).buffer});
           }
         }
@@ -136,6 +140,11 @@ const worker = {
     // Never fall back to application routing for publicly served asset paths.
     if (authPolicy === "asset") return env.ASSETS.fetch(request);
 
+    if (authPolicy === 'capability' || authPolicy === 'public') {
+      const guarded = await guardPublicWrite({request, db: env.DB as unknown as GuardDb, turnstileSecret: readEnv('GROWTH_OS_TURNSTILE_SECRET_KEY')});
+      if (guarded && !guarded.ok) return guardRefusal(guarded);
+    }
+
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       return handleImageOptimization(request, {
@@ -147,18 +156,31 @@ const worker = {
       }, allowedWidths);
     }
 
-    const response = await handler.fetch(request, env, ctx);
+    const response = await handler.fetch(requestWithCsp(request, security), env, ctx);
     if (local && authPolicy === 'workspace' && request.method === 'GET') {
       const headers = new Headers(response.headers);
       headers.append('Set-Cookie', await localSessionCookie(request, readEnv('GROWTH_OS_LOCAL_SESSION_KEY')));
       return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
     }
     return response;
+}
+
+const worker = {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const readEnv = (name: string) => String((env as unknown as Record<string, unknown>)[name] || '').trim();
+    const security: SecurityHeaderOptions = {
+      nonce: createCspNonce(),
+      local: localRequestAllowed(request, readEnv),
+      https: new URL(request.url).protocol === 'https:',
+      turnstile: Boolean(readEnv('GROWTH_OS_TURNSTILE_SITE_KEY')),
+      staticAsset: requestAuthPolicy(request) === 'asset',
+    };
+    return withSecurityHeaders(await route(request, env, ctx, security), security);
   },
   async queue(batch: MessageBatch<GrowthOrchestrationEnvelope>, env: Env): Promise<void> {
     await consumeExecutionDispatchBatch(batch, env);
   },
-  async scheduled(_controller: ScheduledController, _env: Env, ctx: ExecutionContext): Promise<void> {
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil((async () => {
       const tasks = [
         ["scan-projections", () => processDueScanProjections(5)],
@@ -168,6 +190,8 @@ const worker = {
         ['welcome-archive-retention', () => purgeExpiredWelcomeArchives()],
         ["agency-batches", () => processAgencyBatchQueue({ limit: 10 })],
         ["continuous-monitoring", () => processDueContinuousMonitoring({ limit: 5 })],
+        ['activity-seal', () => sealActivityLog(env.DB as unknown as SealDb)],
+        ['rate-limit-purge', () => purgeExpiredRateLimits(env.DB)],
       ] as const;
       const results = await Promise.allSettled(tasks.map(([, run]) => run()));
       results.forEach((result, index) => {

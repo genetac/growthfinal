@@ -4,7 +4,7 @@
   "status": "archived",
   "archivedAt": "2026-10-28T11:55:03.401Z",
   "sourceCommit": "a8fff76a0bb762b0e176ff2108db71c4d10327a0",
-  "meaning": "Record of finished tests. The files were deleted on 28 October 2026 at the owner\u2019s request; path, hash, origin and the last passing run are kept here as proof of what was tested.",
+  "meaning": "Record of finished tests. The files were deleted on 28 October 2026 at the owner’s request; path, hash, origin and the last passing run are kept here as proof of what was tested.",
   "lastRun": {
     "total": 883,
     "passed": 881,
@@ -15,8 +15,8 @@
     "command": "node scripts/archive-test-stage.mjs",
     "runLogSha256": "f1a7ce6a2f6ba0a0694c6c3f3aec8c9908bb60a89c10430a8ed3e22e9ba7d21d",
     "skippedTests": [
-      "historical pre-refactor byte identity (external fixture) \u2014 Historical capture is not in the source repository; current migration, retry and upgrade contracts run separately.",
-      "historical pre-refactor schema census (external fixture) \u2014 Historical capture unavailable; do not fabricate it from current code."
+      "historical pre-refactor byte identity (external fixture) — Historical capture is not in the source repository; current migration, retry and upgrade contracts run separately.",
+      "historical pre-refactor schema census (external fixture) — Historical capture unavailable; do not fabricate it from current code."
     ]
   },
   "files": [
@@ -148,7 +148,7 @@
     },
     {
       "path": "tests/alma-kit-capabilities.test.mjs",
-      "sha256": "4bd45043d5c95858cc81c2dbe4ca9af77a8d63addb2f5171e6cac04c55ac6216",
+      "sha256": "b90da6a3362d5dcf52843fd97d71437f36740d51f505c00993e27d561ecefac2",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -928,7 +928,7 @@
     },
     {
       "path": "tests/d1-migration-chain.test.mjs",
-      "sha256": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
+      "sha256": "76a348112b6a838b1f30b72350ea6b59eea667014e443df1e11bdf6890b6c4c6",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -954,7 +954,7 @@
     },
     {
       "path": "tests/d1-upgrade-transition.test.mjs",
-      "sha256": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
+      "sha256": "25898e60c8bb9e7747884e16aba37b2de72b88640b4f9e83c3709edd82899ac0",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -1246,7 +1246,7 @@
     },
     {
       "path": "tests/fail-closed-auth-f02.test.mjs",
-      "sha256": "f38231aa0f08123c36aa866786d666dcfda1e3744248e8424ecb42bd4b5bc4f8",
+      "sha256": "0b4d8ad361b74432ae49d5aa3b10e050b9c1982389379deaaceb14c1ca3c842e",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2126,7 +2126,7 @@
         "kind": "pair",
         "pair": "module-overview",
         "role": "behavior",
-        "purpose": "Show each selected module\u2019s workflow, kit relationship and truthful sample type.",
+        "purpose": "Show each selected module’s workflow, kit relationship and truthful sample type.",
         "receipt": "tests/completed/module-overview-20261027121418305.json"
       }
     },
@@ -2138,7 +2138,7 @@
         "kind": "pair",
         "pair": "module-overview",
         "role": "boundaries",
-        "purpose": "Show each selected module\u2019s workflow, kit relationship and truthful sample type.",
+        "purpose": "Show each selected module’s workflow, kit relationship and truthful sample type.",
         "receipt": "tests/completed/module-overview-20261027121418305.json"
       }
     },
@@ -2297,7 +2297,7 @@
     },
     {
       "path": "tests/request-auth-policy.test.mjs",
-      "sha256": "41c1498de9c9ac381f3b3c9b7a512cf5edc8df9f2198a6372da59ad0bf985451",
+      "sha256": "e703f2e8577745c6feea6bd0124eb1c6ec371c1c4c90099982fbdac683068b63",
       "state": "run",
       "origin": {
         "kind": "baseline",
@@ -2558,6 +2558,111 @@
       "previousSha256": "ddcbb55468e76508a1dc2d9d888db1131d7f4930334cd3ae78acfeca86eff916",
       "sha256": "377c87e720e1d16a4b9db239f869dca9c8f8994856e930bfe2f88b3de0ae9aed",
       "reason": "Windows portability: the script path is built with fileURLToPath instead of URL.pathname (which gave C:\\C:\\...%20 on Windows). The assertions are unchanged."
+    },
+    {
+      "date": "2026-11-08",
+      "path": "tests/request-auth-policy.test.mjs",
+      "previousSha256": "41c1498de9c9ac381f3b3c9b7a512cf5edc8df9f2198a6372da59ad0bf985451",
+      "sha256": "e703f2e8577745c6feea6bd0124eb1c6ec371c1c4c90099982fbdac683068b63",
+      "reason": "The public User catalog moves from /welcome to exact GET/HEAD /app. Operator views redirect to protected /admin. Keep POST, nested paths, scanner API and all operational routes protected."
+    },
+    {
+      "date": "2026-11-09",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "7f8ddd9f78431af2030947cf034ae02c764b62fd4d1d4620b750b47c149a7e2a",
+      "sha256": "6c1a72f789871182704ea03b429b456db87a80d1b49ca8d09f3e78b4ca54c98d",
+      "reason": "Add migration 0079 public website review budget index to explicit chain and baseline counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-11-09",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "fbb25772aaafdbcabcaae81f5e3a97f1927a759e8f1b4cc6244146c724a0bf54",
+      "sha256": "00915e76b063467034c30e60e37afe62a9741f5042abb7c74b5e4f853c7338a6",
+      "reason": "Add migration 0079 public website review budget index to explicit chain and baseline counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-11-30",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "6c1a72f789871182704ea03b429b456db87a80d1b49ca8d09f3e78b4ca54c98d",
+      "sha256": "9263eb0e1a26395ecef047604229581dbaaa28dca34810d89ad08a34906fc33a",
+      "reason": "Add migration 0080 business cases (two tables) to explicit chain, baseline and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-11-30",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "00915e76b063467034c30e60e37afe62a9741f5042abb7c74b5e4f853c7338a6",
+      "sha256": "c0532be02f632d16ad4a8e13598408da708eb9291a2755e078e6ba186c1680c3",
+      "reason": "Add migration 0080 business cases (two tables) to explicit chain, baseline and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "9263eb0e1a26395ecef047604229581dbaaa28dca34810d89ad08a34906fc33a",
+      "sha256": "29a479ec80be39a4ac0fcec2e6cf68a80554f08a57b15a8a394b945ce6c80aa5",
+      "reason": "Add migration 0081 security hardening (rate-limit counters, activity seals and chain, six append-only triggers) to explicit chain, trigger list, baseline and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "c0532be02f632d16ad4a8e13598408da708eb9291a2755e078e6ba186c1680c3",
+      "sha256": "9a1c013e5fcbcd65d4148c5324694df314492765cba0a2abe4da7b1a730b70b1",
+      "reason": "Add migration 0081 security hardening (rate-limit counters, activity seals and chain, six append-only triggers) to explicit chain, trigger list, baseline and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-01",
+      "path": "tests/fail-closed-auth-f02.test.mjs",
+      "previousSha256": "f38231aa0f08123c36aa866786d666dcfda1e3744248e8424ecb42bd4b5bc4f8",
+      "sha256": "0b4d8ad361b74432ae49d5aa3b10e050b9c1982389379deaaceb14c1ca3c842e",
+      "reason": "The worker now imports the security header and public write guard modules (security hardening, phase 2); add them to the explicit import map and assert that a public response carries the security headers. Preserve every fail-closed and public-endpoint check."
+    },
+    {
+      "date": "2026-12-08",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "29a479ec80be39a4ac0fcec2e6cf68a80554f08a57b15a8a394b945ce6c80aa5",
+      "sha256": "84694986f18e3a46c6d4985ccf3098d0b4bc03a617aed77e9f0dff519017b13e",
+      "reason": "Add migration 0082 engine host (command approvals, budgets, budget reservations, runs and artifacts; three guard triggers) to explicit chain and trigger list. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-08",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "9a1c013e5fcbcd65d4148c5324694df314492765cba0a2abe4da7b1a730b70b1",
+      "sha256": "92cf1edb6c23b66da23f22e28a089ab6a2ac6385687b961b13613ff2d30de738",
+      "reason": "Add migration 0082 engine host (five tables, already in the runtime schema, and three guard triggers) to baseline, trigger list and table counts. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-09",
+      "path": "tests/alma-kit-capabilities.test.mjs",
+      "previousSha256": "4bd45043d5c95858cc81c2dbe4ca9af77a8d63addb2f5171e6cac04c55ac6216",
+      "sha256": "b90da6a3362d5dcf52843fd97d71437f36740d51f505c00993e27d561ecefac2",
+      "reason": "The furniture-workshop solution (workshop pack, Node and PHP) makes 62 catalog areas; the count follows the catalog. All other checks are unchanged."
+    },
+    {
+      "date": "2026-12-10",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "84694986f18e3a46c6d4985ccf3098d0b4bc03a617aed77e9f0dff519017b13e",
+      "sha256": "f2ac81ebb4f0b18eeddd933f9382251c90b595a7a578693a1b7f99bb3fb6843c",
+      "reason": "Add migration 0083 lead finder (runs, leads and website checks; three guard triggers) to explicit chain and trigger list. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-10",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "92cf1edb6c23b66da23f22e28a089ab6a2ac6385687b961b13613ff2d30de738",
+      "sha256": "ad8cc03a193a88577987246ebb506eff6cde7deb925e83619981e9d76e2f99d8",
+      "reason": "Count migration 0083 lead finder: one more applied file, three more tables (also in the runtime schema) and three guard triggers. Preserve upgrade decisions and idempotency checks."
+    },
+    {
+      "date": "2026-12-10",
+      "path": "tests/d1-migration-chain.test.mjs",
+      "previousSha256": "f2ac81ebb4f0b18eeddd933f9382251c90b595a7a578693a1b7f99bb3fb6843c",
+      "sha256": "76a348112b6a838b1f30b72350ea6b59eea667014e443df1e11bdf6890b6c4c6",
+      "reason": "Add migration 0084 voice desk (profiles, cases and reviews; one append-only trigger on reviews) to explicit chain and trigger list. Preserve full migration, drift and authorization checks."
+    },
+    {
+      "date": "2026-12-10",
+      "path": "tests/d1-upgrade-transition.test.mjs",
+      "previousSha256": "ad8cc03a193a88577987246ebb506eff6cde7deb925e83619981e9d76e2f99d8",
+      "sha256": "25898e60c8bb9e7747884e16aba37b2de72b88640b4f9e83c3709edd82899ac0",
+      "reason": "Count migration 0084 voice desk: one more applied file, three more tables (also in the runtime schema) and one append-only trigger. Preserve upgrade decisions and idempotency checks."
     }
   ],
   "deletion": {

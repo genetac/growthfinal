@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "atlas-workspace",
+  "status": "completed",
+  "completedAt": "2026-11-30T19:57:30.082Z",
+  "sourceBaseCommit": "8f83fc29c3a1bfa798ef330234f1855beaee84e5",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/atlas-workspace/behavior.test.mjs tests/pairs/atlas-workspace/boundaries.test.mjs",
+  "result": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "6107a8751733100e462eb5ec6e002e151a320c40af3281f471698d886aa6b226",
+  "testFiles": [
+    {
+      "path": "tests/pairs/atlas-workspace/behavior.test.mjs",
+      "sha256": "a22cb95e01b2efa3c91d56f38403baedf4d325f8df4be691b8a5bc03045b82bc"
+    },
+    {
+      "path": "tests/pairs/atlas-workspace/boundaries.test.mjs",
+      "sha256": "a17ed8daad3bc080184f77bd0941deb986479622e99472512714957a8ad1edcf"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import * as observation from '../../../lib/website-plan-observation.ts';
 import {buildWebsiteImplementationPlan} from '../../../lib/website-implementation-plan.ts';
 import {exportWebsiteImplementationPlan} from '../../../lib/website-plan-export.ts';
 import {makeZip} from './fixtures.mjs';
+import * as publicWebError from '../../../lib/public-web-error.ts';
 
 test('malformed archives and unsafe entries are refused; oversized static markup is skipped',async()=>{
   const inspect=bytes=>observation.observeWebsiteZip(bytes,'source.zip');
@@ -62,6 +63,7 @@ test('assessment route runs the workspace boundary and project admission before 
     }},
     '@/lib/request-boundary':boundary,
     '@/lib/website-plan-observation':observation,
+    '@/lib/public-web-error':publicWebError,
   };
   const target={exports:{}};
   new Function('require','module','exports',compiled)(name=>{

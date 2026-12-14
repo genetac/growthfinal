@@ -83,6 +83,7 @@ function factScore(snapshot: CanonicalBusinessEvidenceSnapshot, field: string) {
   const fact = latestFact(snapshot, field);
   if (!fact) return null;
   const value = object(fact.value);
+  if(value.score===null||value.score===undefined||value.score==='')return null;
   const score = Number(value.score);
   return Number.isFinite(score) ? Math.max(0, Math.min(100, Math.round(score))) : null;
 }
@@ -100,7 +101,7 @@ function score(
   value: number | null,
   state: EvidenceState,
 ): DossierPresentation["scores"][number] {
-  return { key, label, value: value ?? 0, evidenceState: value === null ? "not-measured" : state };
+  return { key, label, value: state==='not-measured'?null:value, evidenceState: value === null ? "not-measured" : state };
 }
 
 function severityFor(priorityScore: number) {

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "website-proposal-directions",
+  "status": "completed",
+  "completedAt": "2026-12-09T13:38:41.897Z",
+  "sourceBaseCommit": "530fcf43c11d96f91aa5088f7fec8d2eb91cc7d4",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/website-proposal-directions/behavior.test.mjs tests/pairs/website-proposal-directions/boundaries.test.mjs",
+  "result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "3f6a83f9f0863c2551eb3e440f7fe7ddaa3b579ec0bdd964522407190c34f973",
+  "testFiles": [
+    {
+      "path": "tests/pairs/website-proposal-directions/behavior.test.mjs",
+      "sha256": "53a49e2beb05339bdcc1c5bd631366a208e3d48f4a08570ef83c00aa8e0c2a5f"
+    },
+    {
+      "path": "tests/pairs/website-proposal-directions/boundaries.test.mjs",
+      "sha256": "1daaf33e82279940577939d24df3e82bd39f8ee6b1f8d2fd258d2e76a2c87cfa"
+    }
+  ]
+}

@@ -211,7 +211,7 @@ export default async function SharedDossier({
                 <article key={`${contact.kind}-${contact.value}`}>
                   <span>Observed public business {contact.kind}</span>
                   <strong>{contact.value}</strong>
-                  <a href={contact.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>
+                  <a href={contact.sourceUrl} target="_blank" rel="noreferrer">Source</a>
                 </article>
               ))}
           </div>
@@ -337,10 +337,10 @@ export default async function SharedDossier({
                 <h3>{query.query}</h3>
                 <div>
                   <a href={query.googleSearchUrl} target="_blank" rel="noreferrer">
-                    Repeat Google Search ↗
+                    Repeat Google Search
                   </a>
                   <a href={query.googleMapsUrl} target="_blank" rel="noreferrer">
-                    Open Google Maps ↗
+                    Open Google Maps
                   </a>
                 </div>
                 <small>
@@ -403,7 +403,7 @@ export default async function SharedDossier({
                     <small>rel: {placement.relAttributes}</small>
                   )}
                   <a href={placement.sourceUrl} target="_blank" rel="noreferrer">
-                    Open verified page ↗
+                    Open verified page
                   </a>
                   <time>
                     Checked {placement.checkedAt

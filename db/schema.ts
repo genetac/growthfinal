@@ -2,6 +2,7 @@ import {
   check,
   index,
   integer,
+  primaryKey,
   real,
   sqliteTable,
   text,
@@ -2638,7 +2639,7 @@ export const activityEvents = sqliteTable("activity_events", {
   action: text("action").notNull(),
   detail: text("detail").notNull(),
   createdAt: createdAt(),
-});
+}, table => [index("website_review_budget_idx").on(table.workspaceId, table.createdAt, table.detail).where(sql`${table.action} = 'website.public-assessment'`), index("activity_event_created_idx").on(table.createdAt, table.id)]);
 
 export const publicApiCredentials = sqliteTable(
   "public_api_credentials",
@@ -3781,3 +3782,110 @@ export const observationUses = sqliteTable('observation_uses', {
   id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),runId:text('run_id').notNull(),observationId:text('observation_id').notNull(),
   provider:text('provider').notNull(),capability:text('capability').notNull(),mode:text('mode').notNull(),costUsd:real('cost_usd').notNull().default(0),usedAt:text('used_at').notNull(),
 },t=>[index('observation_use_run_idx').on(t.workspaceId,t.runId),index('observation_use_spend_idx').on(t.workspaceId,t.provider,t.usedAt),uniqueIndex('observation_use_once_idx').on(t.runId,t.observationId)]);
+
+/** Business Case (engine M3): one persisted case per business; stage states are derived from these references. */
+export const businessCases=sqliteTable('business_cases',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id').notNull(),
+  direction:text('direction').notNull().default(''),runtime:text('runtime').notNull().default('node'),
+  selectionJson:text('selection_json').notNull().default('{"explicit":[],"existing":[]}'),
+  assessmentArtifactId:text('assessment_artifact_id').notNull().default(''),assessmentEvidenceHash:text('assessment_evidence_hash').notNull().default(''),assessmentIdentityRef:text('assessment_identity_ref').notNull().default(''),
+  proposalArtifactId:text('proposal_artifact_id').notNull().default(''),proposalEvidenceHash:text('proposal_evidence_hash').notNull().default(''),proposalIdentityRef:text('proposal_identity_ref').notNull().default(''),proposalSelectionHash:text('proposal_selection_hash').notNull().default(''),
+  revision:integer('revision').notNull().default(1),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[uniqueIndex('business_case_business_idx').on(t.workspaceId,t.businessId),index('business_case_updated_idx').on(t.workspaceId,t.updatedAt)]);
+
+/** Append-only receipts for accepted Business Case commands. */
+export const businessCaseEvents=sqliteTable('business_case_events',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),caseId:text('case_id').notNull(),revision:integer('revision').notNull(),
+  command:text('command').notNull(),actor:text('actor').notNull(),attribution:text('attribution').notNull().default('worker'),
+  payloadHash:text('payload_hash').notNull(),payloadJson:text('payload_json').notNull().default('{}'),createdAt:text('created_at').notNull(),
+},t=>[uniqueIndex('business_case_event_revision_idx').on(t.caseId,t.revision),index('business_case_event_workspace_idx').on(t.workspaceId,t.createdAt)]);
+
+// Security hardening (migration 0081). Triggers that make the activity log append-only live in the migration.
+export const publicRateLimits=sqliteTable('public_rate_limits',{
+  bucketKey:text('bucket_key').notNull(),windowStart:text('window_start').notNull(),hits:integer('hits').notNull().default(0),expiresAt:text('expires_at').notNull(),
+},t=>[primaryKey({columns:[t.bucketKey,t.windowStart]}),index('public_rate_limit_expiry_idx').on(t.expiresAt)]);
+export const activityEventSeals=sqliteTable('activity_event_seals',{
+  seq:integer('seq').primaryKey(),eventCount:integer('event_count').notNull(),firstCreatedAt:text('first_created_at').notNull(),lastCreatedAt:text('last_created_at').notNull(),
+  eventsHash:text('events_hash').notNull(),previousHash:text('previous_hash').notNull(),sealHash:text('seal_hash').notNull(),sealedAt:text('sealed_at').notNull(),
+});
+export const activityEventChain=sqliteTable('activity_event_chain',{
+  eventId:text('event_id').primaryKey(),sealSeq:integer('seal_seq').notNull(),
+},t=>[index('activity_event_chain_seal_idx').on(t.sealSeq)]);
+
+// Engine host (migration 0082, lib/engine-host.ts). Status checks and the guard triggers live in the migration.
+export const engineCommandApprovals=sqliteTable('engine_command_approvals',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),projectId:text('project_id'),
+  scopeKey:text('scope_key').notNull(),commandId:text('command_id').notNull(),commandVersion:text('command_version').notNull(),inputDigest:text('input_digest').notNull(),
+  risk:text('risk').notNull(),permissionsJson:text('permissions_json').notNull().default('[]'),status:text('status').notNull().default('pending'),
+  requestedBy:text('requested_by').notNull(),decidedBy:text('decided_by').notNull().default(''),decisionNote:text('decision_note').notNull().default(''),
+  expiresAt:text('expires_at').notNull(),decidedAt:text('decided_at'),createdAt:text('created_at').notNull(),
+},t=>[index('engine_approval_binding_idx').on(t.workspaceId,t.scopeKey,t.commandId,t.commandVersion,t.inputDigest,t.status),index('engine_approval_workspace_idx').on(t.workspaceId,t.createdAt)]);
+export const engineBudgets=sqliteTable('engine_budgets',{
+  workspaceId:text('workspace_id').primaryKey(),perRunUsdMicros:integer('per_run_usd_micros').notNull(),periodTotalUsdMicros:integer('period_total_usd_micros').notNull(),
+  updatedBy:text('updated_by').notNull().default(''),updatedAt:text('updated_at').notNull(),
+});
+export const engineBudgetReservations=sqliteTable('engine_budget_reservations',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),scopeKey:text('scope_key').notNull(),
+  reservationKey:text('reservation_key').notNull(),commandId:text('command_id').notNull(),costUsdMicros:integer('cost_usd_micros').notNull(),
+  periodStart:text('period_start').notNull(),status:text('status').notNull().default('reserved'),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[uniqueIndex('engine_budget_reservation_key_idx').on(t.workspaceId,t.reservationKey),index('engine_budget_reservation_period_idx').on(t.workspaceId,t.periodStart,t.status)]);
+export const engineRuns=sqliteTable('engine_runs',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),projectId:text('project_id'),scopeKey:text('scope_key').notNull(),
+  idempotencyKey:text('idempotency_key').notNull(),planId:text('plan_id').notNull(),planDigest:text('plan_digest').notNull(),taskDigest:text('task_digest').notNull(),
+  planJson:text('plan_json').notNull(),state:text('state').notNull().default('queued'),resultsJson:text('results_json').notNull().default('[]'),
+  requestedBy:text('requested_by').notNull(),leaseToken:text('lease_token').notNull().default(''),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+  startedAt:text('started_at'),completedAt:text('completed_at'),cancelledAt:text('cancelled_at'),
+},t=>[uniqueIndex('engine_run_idempotency_idx').on(t.workspaceId,t.idempotencyKey),index('engine_run_scope_time_idx').on(t.workspaceId,t.scopeKey,t.updatedAt)]);
+export const engineArtifacts=sqliteTable('engine_artifacts',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),businessId:text('business_id'),projectId:text('project_id'),scopeKey:text('scope_key').notNull(),
+  kind:text('kind').notNull(),mediaType:text('media_type').notNull(),sha256:text('sha256').notNull(),sizeBytes:integer('size_bytes').notNull(),
+  content:text('content').notNull(),createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[index('engine_artifact_scope_idx').on(t.workspaceId,t.scopeKey,t.createdAt)]);
+// Lead finder (drizzle/0083_lead_finder.sql): bulk business finding with source and licence per lead.
+export const leadFinderRuns=sqliteTable('lead_finder_runs',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),source:text('source').notNull(),typeId:text('type_id').notNull().default(''),
+  queryJson:text('query_json').notNull().default('{}'),queryText:text('query_text').notNull().default(''),endpoint:text('endpoint').notNull().default(''),
+  status:text('status').notNull(),detail:text('detail').notNull().default(''),resultCount:integer('result_count').notNull().default(0),
+  newCount:integer('new_count').notNull().default(0),truncated:integer('truncated').notNull().default(0),responseSha256:text('response_sha256').notNull().default(''),
+  sourceTimestamp:text('source_timestamp').notNull().default(''),license:text('license').notNull().default(''),attribution:text('attribution').notNull().default(''),
+  requestedBy:text('requested_by').notNull(),createdAt:text('created_at').notNull(),finishedAt:text('finished_at').notNull(),
+},t=>[index('lead_finder_run_workspace_idx').on(t.workspaceId,t.createdAt)]);
+export const leadFinderLeads=sqliteTable('lead_finder_leads',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),source:text('source').notNull(),sourceKey:text('source_key').notNull(),
+  firstRunId:text('first_run_id').notNull(),lastRunId:text('last_run_id').notNull(),typeId:text('type_id').notNull().default(''),name:text('name').notNull(),
+  category:text('category').notNull().default(''),address:text('address').notNull().default(''),city:text('city').notNull().default(''),
+  postcode:text('postcode').notNull().default(''),country:text('country').notNull().default(''),phone:text('phone').notNull().default(''),
+  email:text('email').notNull().default(''),website:text('website').notNull().default(''),linksJson:text('links_json').notNull().default('[]'),
+  openingHours:text('opening_hours').notNull().default(''),lat:real('lat'),lon:real('lon'),sourceUrl:text('source_url').notNull().default(''),
+  license:text('license').notNull().default(''),attribution:text('attribution').notNull().default(''),observedAt:text('observed_at').notNull(),
+  tagsJson:text('tags_json').notNull().default('{}'),searchText:text('search_text').notNull().default(''),status:text('status').notNull().default('new'),businessId:text('business_id'),
+  duplicateBusinessId:text('duplicate_business_id'),duplicateReason:text('duplicate_reason').notNull().default(''),
+  siteState:text('site_state').notNull().default('not-checked'),siteJson:text('site_json').notNull().default('{}'),siteCheckedAt:text('site_checked_at'),
+  decidedBy:text('decided_by').notNull().default(''),decidedAt:text('decided_at'),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[uniqueIndex('lead_finder_lead_source_idx').on(t.workspaceId,t.sourceKey),index('lead_finder_lead_status_idx').on(t.workspaceId,t.status,t.updatedAt),index('lead_finder_lead_run_idx').on(t.workspaceId,t.lastRunId)]);
+export const leadFinderSiteChecks=sqliteTable('lead_finder_site_checks',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),leadId:text('lead_id').notNull(),requestedUrl:text('requested_url').notNull(),
+  finalUrl:text('final_url').notNull().default(''),robotsStatus:integer('robots_status'),robotsRule:text('robots_rule').notNull().default(''),
+  pageStatus:integer('page_status'),state:text('state').notNull(),detail:text('detail').notNull().default(''),factsJson:text('facts_json').notNull().default('{}'),
+  contentSha256:text('content_sha256').notNull().default(''),checkedBy:text('checked_by').notNull(),checkedAt:text('checked_at').notNull(),
+},t=>[index('lead_finder_site_check_time_idx').on(t.workspaceId,t.checkedAt),index('lead_finder_site_check_lead_idx').on(t.workspaceId,t.leadId,t.checkedAt)]);
+// Voice desk (drizzle/0084_voice_desk.sql): shadow-mode call cases; recordings are never stored, reviews are append-only.
+export const voiceDeskProfiles=sqliteTable('voice_desk_profiles',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),name:text('name').notNull(),vertical:text('vertical').notNull(),
+  timezone:text('timezone').notNull().default('Europe/Vilnius'),hoursJson:text('hours_json').notNull().default('{}'),maxParty:integer('max_party').notNull().default(0),
+  vocabularyJson:text('vocabulary_json').notNull().default('[]'),updatedBy:text('updated_by').notNull(),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[index('voice_desk_profile_workspace_idx').on(t.workspaceId,t.updatedAt)]);
+export const voiceDeskCases=sqliteTable('voice_desk_cases',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),profileId:text('profile_id').notNull(),source:text('source').notNull(),
+  language:text('language').notNull().default(''),transcript:text('transcript').notNull(),transcriptSha256:text('transcript_sha256').notNull(),
+  audioSha256:text('audio_sha256').notNull().default(''),audioBytes:integer('audio_bytes').notNull().default(0),audioType:text('audio_type').notNull().default(''),
+  sttRouteId:text('stt_route_id').notNull().default(''),sttProvider:text('stt_provider').notNull().default(''),sttModel:text('stt_model').notNull().default(''),
+  readingJson:text('reading_json').notNull(),aiState:text('ai_state').notNull().default('not-requested'),aiJson:text('ai_json').notNull().default(''),
+  status:text('status').notNull().default('new'),statusNote:text('status_note').notNull().default(''),calledBackAt:text('called_back_at'),
+  createdBy:text('created_by').notNull(),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[index('voice_desk_case_workspace_idx').on(t.workspaceId,t.createdAt),index('voice_desk_case_status_idx').on(t.workspaceId,t.status,t.createdAt)]);
+export const voiceDeskReviews=sqliteTable('voice_desk_reviews',{
+  id:text('id').primaryKey(),workspaceId:text('workspace_id').notNull(),caseId:text('case_id').notNull(),field:text('field').notNull(),
+  extracted:text('extracted').notNull().default(''),verdict:text('verdict').notNull(),corrected:text('corrected').notNull().default(''),
+  critical:integer('critical').notNull().default(1),reviewedBy:text('reviewed_by').notNull(),createdAt:text('created_at').notNull(),
+},t=>[index('voice_desk_review_case_idx').on(t.workspaceId,t.caseId,t.createdAt)]);

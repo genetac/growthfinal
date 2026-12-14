@@ -1,6 +1,6 @@
 # Growth OS — Module Implementation Runbook
 
-This guide translates the final implementation plan and the supplied master plan into practical work for every one of the 61 catalog areas. The steps are a backlog, not a claim that the modules are finished or deployed. Re-audit the current source before starting each card.
+This guide translates the final implementation plan and the supplied master plan into practical work for every one of the 62 catalog areas. The steps are a backlog, not a claim that the modules are finished or deployed. Re-audit the current source before starting each card.
 
 ## Ground rules
 
@@ -448,6 +448,17 @@ Status markers below describe the earlier source audit: **P** partly present, **
 3. Connect scheduling, quotes, inventory or invoices as separate optional steps.
 
 **Critical proof:** Concurrent assignment, offline changes and customer separation.
+
+### furniture-workshop — X · W3 (added 9 December 2026)
+
+**Standalone result:** Configurator import, immutable revisions, cut list, sheet plans and estimate; quotes, offcut stock, DXF and CNC follow as separate steps.
+
+**Build steps:**
+1. Import configurator projects into append-only revisions with stable part IDs, input and result hashes and the engine version (built locally as the `workshop` pack, Node and PHP).
+2. Add owner-configured edge banding, offcut stock through the inventory ledger and a quote draft from the estimate.
+3. Add the 3D design workspace, then DXF and a CNC beta for one named machine, released by an operator.
+
+**Critical proof:** The calibration project matches the configurator's cut list, and a changed size never rewrites an earlier revision.
 
 ## Membership and access
 

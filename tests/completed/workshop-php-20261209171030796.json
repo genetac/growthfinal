@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "workshop-php",
+  "status": "completed",
+  "completedAt": "2026-12-09T17:10:30.796Z",
+  "sourceBaseCommit": "530fcf43c11d96f91aa5088f7fec8d2eb91cc7d4",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/workshop-php/behavior.test.mjs tests/pairs/workshop-php/boundaries.test.mjs",
+  "result": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "1894a69d105af7b4ad94e3b999b32593eef2a6ea03481d842c42f142ca55197f",
+  "testFiles": [
+    {
+      "path": "tests/pairs/workshop-php/behavior.test.mjs",
+      "sha256": "98228606462c9a27bdaf7f338fee71e8ddd90213743f05e94274c41cea9df73f"
+    },
+    {
+      "path": "tests/pairs/workshop-php/boundaries.test.mjs",
+      "sha256": "ad8a2f9ee362c1c72158a05020af4524e77434e30a93846c802823b0208df443"
+    }
+  ]
+}

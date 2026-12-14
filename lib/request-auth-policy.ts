@@ -19,9 +19,9 @@ export function requestAuthPolicy(request: Request): RequestAuthPolicy {
   if (["POST", "OPTIONS"].includes(method) && path === "/api/analytics/events") return "public";
   if (read && path === "/_health/live") return "public";
   // The services landing contains public catalog data only. All workspace/admin APIs remain protected.
-  if (read && ["/", "/welcome", "/project"].includes(path)) return "public";
+  if (read && ["/", "/welcome", "/app", "/project"].includes(path)) return "public";
   if (read && path === "/api/project-status") return "capability";
-  if (method === "POST" && ["/api/welcome-intake", "/api/welcome-upload"].includes(path)) return "capability";
+  if (method === "POST" && ["/api/welcome-intake", "/api/welcome-upload", "/api/website-assessment/public"].includes(path)) return "capability";
   if (read && new RegExp(`^/(proposal|grow|dossier)/${segment}$`).test(path)) return "capability";
   if (read && /^\/(?:api\/)?client-plan\/[A-Za-z0-9_-]{40,160}$/.test(path)) return "capability";
   if (method === 'POST' && /^\/api\/client-plan\/[A-Za-z0-9_-]{40,160}\/request$/.test(path)) return 'capability';
@@ -35,10 +35,15 @@ export function requestAuthPolicy(request: Request): RequestAuthPolicy {
   if (read && (
     /^\/api\/v1\/(businesses|actions|evidence|metrics|opportunities|outcomes|scenarios)$/.test(apiPath)
     || new RegExp(`^/api/v1/(businesses|scans)/${segment}$`).test(apiPath)
+    // The engine's HTTP interface (R1): credential-only, handled by lib/engine-host-api.ts.
+    || /^\/api\/v1\/engine(?:\/(?:scope|authorize))?$/.test(apiPath)
+    || new RegExp(`^/api/v1/engine/(approvals|runs|artifacts)/${segment}$`).test(apiPath)
   )) return "api-credential";
   if (method === "POST" && (
     /^\/api\/v1\/(businesses|outcomes|scenarios|scans)$/.test(apiPath)
     || new RegExp(`^/api/v1/actions/${segment}/(approve|execute)$`).test(apiPath)
+    || /^\/api\/v1\/engine\/(approvals|reservations|runs|events|artifacts)$/.test(apiPath)
+    || new RegExp(`^/api/v1/engine/runs/${segment}/cancel$`).test(apiPath)
   )) return "api-credential";
   return "workspace";
 }

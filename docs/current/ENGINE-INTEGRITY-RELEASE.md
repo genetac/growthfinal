@@ -103,6 +103,56 @@ SMTP/push delivery cannot be called exactly once from a local transaction.
 The Node live event bus is process-local; use existing polling fallback for a
 single instance and verify shared transport before scaling multiple instances.
 
+## Security controls (phase 2 hardening, 1 December 2026)
+
+Implemented in code and covered by the pairs `security-headers`, `public-write-guard`, `vault-rotation` and `activity-seal`. Not yet observed on a hosted deployment.
+
+**Response headers.** `lib/security-headers.ts`, applied by `worker/index.ts` to every response:
+
+- `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` (camera, microphone, geolocation and payment off), `Cross-Origin-Opener-Policy` and `X-Frame-Options: SAMEORIGIN`.
+- Rendered HTML gets a per-request nonce `Content-Security-Policy`. vinext reads the nonce from the request's policy header and stamps it on its scripts, so scripts need no `'unsafe-inline'`. Styles keep `'unsafe-inline'` because React renders `style` attributes.
+- HSTS is sent only over HTTPS on a non-local host.
+- A response with its own policy keeps it (the sandboxed `/api/site` previews). Static asset HTML gets only the base headers.
+- Cloudflare serves static assets without running the worker, so `public/_headers` repeats the base headers for `/*`. Keep the two lists in step; the `security-headers` pair checks them.
+- When the receptionist starts using the browser microphone, `Permissions-Policy` must allow `microphone=(self)` on that page only.
+
+**Public writes.** `lib/public-write-guard.ts` runs in the worker before every unauthenticated write: intake, upload, the public website check, orders, plan requests, proposal and dossier replies, and analytics.
+
+- Per-minute and per-hour limits per client, counted in `public_rate_limits` (migration 0081). Over the limit the worker returns 429 with `Retry-After`.
+- Keys are SHA-256 hashes of bucket, address and hour; raw addresses are not stored. The scheduled task purges rows after two hours.
+- If the counter cannot be written the request continues and the failure is logged. This is an availability control, not an access control.
+- **Bot check.** Set `GROWTH_OS_TURNSTILE_SITE_KEY` (public) and the Worker secret `GROWTH_OS_TURNSTILE_SECRET_KEY`. The intake, website check, order and plan-request forms then show Cloudflare Turnstile and send its token in `x-turnstile-token`. The worker verifies it and fails closed. Without the keys only the rate limits apply, and `GET /api/security` reports the bot check as not configured.
+
+**Credential vault key rotation.** `lib/credential-vault.ts`:
+
+- New values are `v2.<key id>.<iv>.<ciphertext>`, with the header bound as AES-GCM additional data.
+- Older `v1` values are tried against the current key and then each previous key.
+- To rotate:
+  1. Copy the current `GROWTH_OS_CREDENTIAL_ENCRYPTION_KEY` into `GROWTH_OS_CREDENTIAL_ENCRYPTION_PREVIOUS_KEYS` (comma-separated).
+  2. Set a new current key.
+  3. As the owner, send `POST /api/security` with `{"command":"rotate-vault"}`. It re-encrypts the eight stored encrypted columns with compare-and-swap updates.
+  4. Remove the old key only when `GET /api/security` shows `pending: 0`.
+- A value the vault cannot read is reported, never cleared.
+- Customer project-status links already issued keep working while their key stays in the previous keys.
+
+**Tamper-evident activity log.** `lib/activity-seal.ts` and migration 0081:
+
+- Triggers refuse any edit of `activity_events` and any delete of a sealed event. The seal and chain tables are append-only.
+- The scheduled task seals settled events (older than one minute) in batches of up to 500. Each seal hashes its events and links to the previous seal's hash.
+- `GET /api/security` recomputes the whole chain and names the first broken seal (`events-hash`, `event-count`, `seal-hash`, `seal-link` or `sequence`).
+- Limit: someone with direct database access could drop the triggers and rebuild the whole chain. Copying `latestSealHash` outside the database closes that gap; this is a manual step until it is automated.
+- Demo cleanup deletes only unsealed demo events.
+
+**Owner security route.** `GET /api/security` returns the vault key ids and backlog, the activity log verification and the bot-check state. `POST` accepts `rotate-vault` or `seal-activity`. Only the unrestricted workspace owner may use it, and it returns no secrets or key material. There is no screen for it yet.
+
+**Outside the application.** These are configured in Cloudflare, not in code:
+
+- Sign-in MFA and passkeys: require them in the Cloudflare Access policy for the Growth OS application.
+- WAF and managed rules.
+- Zone-level rate limits.
+
+Their state is not visible to these checks.
+
 ## Audit disposition
 
 | Finding | Implementation |

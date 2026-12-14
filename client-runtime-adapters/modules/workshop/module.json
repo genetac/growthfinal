@@ -1,0 +1,14 @@
+{
+  "id": "workshop",
+  "version": "1.0.0",
+  "title": "Furniture workshop",
+  "solutions": ["furniture-workshop"],
+  "permission": "orders",
+  "node": "Generated Node source imports a cabinet configurator project (Baldų projektuoklė, schema 3) into immutable, append-only revisions that record the engine version and SHA-256 hashes of the input and the result. It calculates parts with stable IDs, hardware counts, the cut list, deterministic sheet plans and an estimate in integer tenths of a millimetre and minor currency units, and checks the configurator's calibration project. Changing a module's width, height or depth saves the next revision. Edge banding, offcut stock, quotes, DXF and CNC output are not included; links to quotes and inventory are planned. Actual build, host and client acceptance remain open.",
+  "php": "PHP twin on the shared PHP module kernel (native PDO SQLite, the same contract.json, guards and error codes); request-by-request parity with the Node pack, including the stored result hashes, is checked in tests/pairs/workshop-php. Actual PHP host acceptance remains open.",
+  "story": {"group": "operations", "icon": "settings", "headline": "Turn a cabinet design into a cut list and a price.", "plain": "Import a project from the cabinet configurator and get its parts, hardware, sheet plans and an estimate for every saved revision.", "benefit": "Every number traces back to one saved revision, and changing a size saves a new revision instead of overwriting the old one.", "example": "A kitchen of nine cabinets is imported and needs five board sheets and two HDF sheets", "steps": ["Owner sets sheet sizes and prices in the configurator", "Staff import the project and check the calibration", "Staff change module sizes and compare revisions"], "question": "Which sheet materials, sizes, kerf and prices does the workshop use?"},
+  "adminLabel": "Workshop",
+  "acceptance": "Workshop: as staff import a configurator project at /growth-console.html?module=workshop and check that the calibration view matches the configurator's own cut list for the same project. Revisions are append-only and share the engagement SQLite file; include it in backups. A sheet plan is not a machine program: no DXF, CNC output, quote or stock movement is produced.",
+  "dataClasses": ["business-operational"],
+  "optional": ["quotes", "inventory"]
+}

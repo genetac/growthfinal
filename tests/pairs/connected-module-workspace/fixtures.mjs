@@ -1,0 +1,2 @@
+import {buildCanonicalDossierProjection} from '../../../lib/canonical-dossier-projection.ts';
+export const projection=facts=>buildCanonicalDossierProjection({id:'business',name:'Example',category:'Restaurant',website:'https://site.example/'},{snapshot:{resolvedFacts:Object.fromEntries(facts.map((fact,index)=>[index,{observedAt:'2026-11-08',confidence:80,provenance:'observed',...fact}])),selectedClaims:[],selectedClaimCount:1,totalClaimCount:1,resolvedFactCount:facts.length,conflictedFactCount:0,evidenceHash:'test'},compilerRun:null,opportunities:[],actions:[]});

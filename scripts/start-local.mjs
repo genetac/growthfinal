@@ -360,7 +360,7 @@ async function main() {
   const localEnvironment = ensureLocalCredentialVault();
 
   const port = await choosePort();
-  const url = `http://127.0.0.1:${port}/app?view=scan`;
+  const url = `http://127.0.0.1:${port}/admin`;
   writeFileSync(resolve(root, "GROWTH_OS_URL.txt"), `${url}\r\n`, "utf8");
 
   log(`Growth OS will use ${url}`);

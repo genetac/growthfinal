@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { createPublicFetcher } from './public-fetch.mjs';
+import { createPublicFetcher, publicCollectionFailure } from './public-fetch.mjs';
 import { createMapsBrowserCollector } from './maps-browser.mjs';
 
 export function createCollectorServer({ token, collect, frame, input: browserInput, origin = '', workspaceId = '' }) {
@@ -25,7 +25,7 @@ export function createCollectorServer({ token, collect, frame, input: browserInp
         const input=JSON.parse(body);
         if(typeof input.url!=='string'||input.url.length>2048)return reply(response,400,{error:'A bounded public URL is required.'});
         return reply(response,200,await publicFetch(input.url));
-      } catch(error) {return reply(response,502,{error:error instanceof Error?error.message:'Public collection failed.'});}
+      } catch(error) {return reply(response,502,publicCollectionFailure(error));}
     }
     if(workspaceId&&request.url.startsWith('/v1/')&&request.url!=='/v1/fetch'&&request.headers['x-growth-workspace']!==workspaceId)return reply(response,403,{error:'Collector workspace assignment mismatch.'});
     if (request.method === 'GET' && request.url === '/health') return reply(response, 200, { ok: true, extensionRequired: false, busy, browserVerified: false, workspaceView: Boolean(frame && browserInput), progress:workspaceId&&request.headers['x-growth-workspace']!==workspaceId?{stage:'isolated',detail:'Dedicated workspace collector.'}:progress });

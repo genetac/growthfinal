@@ -402,7 +402,7 @@ export function AgencyOrderCenter({
                   <p>{order.contactName}</p>
                   <a href={`mailto:${order.contactEmail}`}>{order.contactEmail}</a>
                   {order.contactPhone && <a href={`tel:${order.contactPhone}`}>{order.contactPhone}</a>}
-                  {order.website && <a href={order.website} target="_blank" rel="noreferrer">Website ↗</a>}
+                  {order.website && <a href={order.website} target="_blank" rel="noreferrer">Website</a>}
                 </section>
                 <section>
                   <h4>Receipt</h4>
