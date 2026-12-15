@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { assertRequestPermission } from "@/lib/access";
 import { runAITaskText } from "@/lib/ai-task-router";
+import type { AiRouteUse } from "@/lib/intelligence-result";
 import { ensureWorkspaceIdentity } from "@/lib/product-data";
 import { readBoundedBytes, RequestBoundaryError } from "@/lib/request-boundary";
 import { principalEmailFromRequest } from "@/lib/runtime";
 import { parseStudioAiHint, STUDIO_AI_TASK, studioAnswer } from "@/lib/studio-agent";
 import { STUDIO_MESSAGE_MAX } from "@/lib/studio-intelligence";
+import { studioPlanResult } from "@/lib/studio-result";
 
 export const dynamic = "force-dynamic";
 const MAX_BODY = 16_384;
@@ -36,9 +38,9 @@ function failure(error: unknown) {
 }
 
 /**
- * POST { message, selection, industry?, useAi? } → the planner's answer. Nothing is stored and no lead search
- * or website check runs here. With useAi, an owner or admin may let the AI router interpret a request the
- * planner did not understand; that call is governed and recorded by the router.
+ * POST { message, selection, industry?, useAi? } → the planner's answer, and the same answer in the shared result
+ * format (result). Nothing is stored and no lead search or website check runs here. With useAi, an owner or admin may
+ * let the AI router interpret a request the planner did not understand; that call is governed and recorded by the router.
  */
 export async function POST(request: Request) {
   try {
@@ -57,12 +59,22 @@ export async function POST(request: Request) {
     const useAi = fields.useAi === true;
     if (useAi) await gate(() => assertRequestPermission(request, "operate"));
     // The workspace is resolved only when the AI router is actually called.
-    const answer = await studioAnswer(message, { selection, industry }, useAi, async input => (await runAITaskText({
-      workspaceId: (await ensureWorkspaceIdentity(access.ownerEmail)).id, taskClass: STUDIO_AI_TASK, system: input.system, prompt: input.prompt,
-      jsonOutput: true, temperature: 0, maxTokens: 800, riskClass: "low", maxAttempts: 1,
-      validateText: text => { parseStudioAiHint(text); },
-    })).text);
-    return NextResponse.json(answer, { headers: NO_STORE });
+    let workspaceId: string | null = null;
+    let route: AiRouteUse | null = null;
+    const answer = await studioAnswer(message, { selection, industry }, useAi, async input => {
+      workspaceId = (await ensureWorkspaceIdentity(access.ownerEmail)).id;
+      const reply = await runAITaskText({
+        workspaceId, taskClass: STUDIO_AI_TASK, system: input.system, prompt: input.prompt,
+        jsonOutput: true, temperature: 0, maxTokens: 800, riskClass: "low", maxAttempts: 1,
+        validateText: text => { parseStudioAiHint(text); },
+      });
+      route = { task: STUDIO_AI_TASK, routeId: reply.route.id, provider: reply.route.providerId, model: reply.route.model };
+      return reply.text;
+    });
+    // The same answer in the shared result format; the page does not use it yet, and a result that cannot be built is null.
+    const result = await studioPlanResult({ message, context: { selection, industry }, outcome: answer, route, workspaceId, createdAt: new Date().toISOString() })
+      .catch(() => null);
+    return NextResponse.json({ ...answer, result }, { headers: NO_STORE });
   } catch (error) {
     return failure(error);
   }

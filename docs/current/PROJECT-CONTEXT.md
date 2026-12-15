@@ -1,6 +1,6 @@
 # Growth OS — project context
 
-Updated: 10 December 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
+Updated: 15 December 2026. Repository: **genetac/growthfinal**, private. Connected-workspace changes are on review branch `codex/connected-module-workspace` ([draft PR #8](https://github.com/genetac/growthfinal/pull/8)); not deployed or merged by this review.
 
 ## Baseline and priorities
 
@@ -41,6 +41,41 @@ The v3 blueprint contains eight disabled workflows, seven unbound connection dra
   - a per-run cost check;
   - one activity-event append helper.
 - **Open.** U-2 and U-4 to U-8 are not decided. Phases I0–I6 are not started here, and M0 plus W0-01/W0-02 stay first. The Growth OS side of the decision is built locally since 8 December (next section).
+
+## Intelligence layer, phase 1 (15 December 2026)
+
+The owner asked that every skill and agent give its results in one shape, to become one intelligence layer that the AI receptionist and other integrations can use. Phase 1 of the [plan](UNIFIED-PLATFORM-PLAN.md#intelligence-layer-proposed-first-slice-built) is built and tested locally on `feature/intelligence-layer`, branched from `feature/engine-atlas` at `0887c84`, the head of pull request #10. It is not pushed, merged or deployed.
+
+- **Format:** `lib/intelligence-result.ts`, `growthfinal-result/1`. A result has:
+  - the skill and its version, a scope (workspace, business, subject) and the SHA-256 of the input it read;
+  - the AI routes that answered (task, route, provider, model), and the cost as far as it is known: none, unavailable or measured. The AI router records which route answered, not what the call cost, so a result with routes says unavailable;
+  - a summary and notes;
+  - claims. Each has a label, a value with its display and an optional unit, a certainty, who it is by (rules, ai or person) and its evidence: an exact quote with its position, or a stored record. A person's claim says who confirmed it and when. A missing claim says what would settle it;
+  - proposed actions. Each has a namespaced command, its input, one of the engine host's risk classes, and who decides: a person, or the engine host for actions that cost money, publish or destroy;
+  - a seal: the SHA-256 of the canonical JSON of everything else, made with the engine host's `digestOf`.
+- **Certainties** are the design system's five lines: observed, confirmed, suggested, example and missing. `certaintyLine()` gives the token for each.
+- **Rules.** `checkIntelligenceResult` lists every problem. `buildIntelligenceResult` settles a draft before sealing it, and refuses one it cannot settle:
+  - an AI route can only suggest. An AI claim marked observed or confirmed becomes a suggestion, with a note saying why;
+  - only a named person confirms. A rules claim marked confirmed becomes observed if it has evidence, otherwise suggested;
+  - observed needs evidence, and a suggestion needs evidence or a note;
+  - a number without evidence becomes missing, and its value is dropped. A person's confirmed number and example data may stand without evidence;
+  - a skill only proposes. An action reported as run, approved or done is refused, as are an unknown risk class, a command without a namespace and extra fields such as a receipt;
+  - unknown fields, duplicate ids, quotes whose positions do not match their text, and a broken seal are refused.
+- **Producers.** Each result is returned beside the existing output, which is unchanged. Nothing is stored, and a result that cannot be built is `null`.
+  - **Voice desk** (`lib/voice-desk-result.ts`, skill `voice-desk.reading`). A field is observed when the transcript really has its quoted words. Values the reader assumed or inferred, an unclear menu item, and everything heard by speech to text are suggestions. Other checks, such as a time outside opening hours, are notes on what the caller said. Gaps the checks name are missing, with what settles them. Staff reviews become a person's confirmed or corrected claims. The second AI reading adds suggestions only where it reads something else. A new call proposes the call-back status change, for a person to decide. `GET /api/voice-desk` and every case action return `result` with each case.
+  - **Studio planner** (`lib/studio-result.ts`, skill `studio.planner`). It covers what the planner understood and its suggestions, which quote the owner's words or name the catalog's usual set for the business. Catalog prices are observed, citing the catalog record. Totals are suggested sums that list what they add up. The buttons become proposed actions; the lead search is `lead-finder.find`, which writes data, so a person decides. With the AI hint, the understanding is by the AI and stays suggested. `POST /api/studio` returns `result` beside the plan.
+  - **Technical QA AI job** (`lib/internal-ai-job-result.ts`, skill `ai-job.technical_qa`). Issues stay suggestions even when the recipe calls them confirmed, and their evidence is limited to the references the job was given. The severity score becomes missing, as a number without evidence. Recommended checks are proposed read-only actions. A failed run is a missing answer. `GET` and `POST /api/internal-ai-jobs` add `result` to Technical QA receipts; receipts of the other nine recipes are unchanged.
+- **Small changes to existing code.** The voice desk now saves the second reading's route (id, provider, model) in the case's existing AI column, so no migration was needed. Older cases list that route with empty names. The Studio's AI reason text is a shared constant.
+- **PHP:** no change. The PHP runtime has no Studio, voice desk or AI job endpoints.
+- **Tests:** pair `intelligence-result`, 23 of 23 ([validation](VALIDATION.md#intelligence-layer-phase-1--15-december-2026)).
+- **Not built:**
+  - phases 2 to 5 of the plan;
+  - a page that shows results with the certainty lines: today they are only in the API responses;
+  - storing results, or listing them in one place;
+  - results from the other nine AI job recipes, the lead finder, research and the dossier;
+  - a PHP equivalent.
+
+  U-9, U-13 and U-14 remain open, and nothing authorizes a live call.
 
 ## Survey design system (11 December 2026)
 

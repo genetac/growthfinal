@@ -865,6 +865,22 @@
         }
       ],
       "receipt": "tests/completed/survey-design-system-20261211115320082.json"
+    },
+    {
+      "id": "intelligence-result",
+      "purpose": "Shared result format for skills (intelligence layer, phase 1): one sealed result whose claims are observed, confirmed, suggested, example or missing, each with its evidence (exact quotes or stored records), and whose actions are only proposed, with the engine host risk classes; an AI route can only suggest, only a named person confirms, a number without evidence becomes missing, and a later change breaks the seal. Produced by the voice desk call reader (with staff reviews, the second AI reading and speech to text), the studio planner (understanding, suggestions, catalog prices, totals and buttons) and the Technical QA AI job, and returned beside the existing output by the studio, voice desk and internal AI job endpoints",
+      "status": "completed",
+      "tests": [
+        {
+          "role": "behavior",
+          "path": "tests/pairs/intelligence-result/behavior.test.mjs"
+        },
+        {
+          "role": "boundaries",
+          "path": "tests/pairs/intelligence-result/boundaries.test.mjs"
+        }
+      ],
+      "receipt": "tests/completed/intelligence-result-20261214222723028.json"
     }
   ]
 }

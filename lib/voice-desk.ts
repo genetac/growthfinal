@@ -11,6 +11,8 @@ import {
   VOICE_TRANSCRIPT_MAX, VOICE_VERTICALS, foldSameLength,
   type VoiceAiReading, type VoiceComparison, type VoiceDay, type VoiceFieldKey, type VoiceProfile, type VoiceReading, type VoiceVertical,
 } from './voice-desk-extract';
+import type { IntelligenceResult } from './intelligence-result';
+import { voiceCaseResult } from './voice-desk-result';
 
 type Statement = { bind(...values: unknown[]): BoundStatement };
 type BoundStatement = {
@@ -173,10 +175,14 @@ export type VoiceCaseView = {
   audio: { sha256: string; bytes: number; type: string } | null;
   stt: { routeId: string; provider: string; model: string } | null;
   reading: VoiceReading;
-  ai: { state: VoiceAiState; reading?: VoiceAiReading; comparison?: VoiceComparison[]; note?: string };
+  ai: { state: VoiceAiState; reading?: VoiceAiReading; comparison?: VoiceComparison[]; note?: string; route?: VoiceAiRoute };
   status: VoiceStatus; statusNote: string; calledBackAt: string | null; createdBy: string; createdAt: string; updatedAt: string;
   reviews: Partial<Record<VoiceFieldKey, VoiceReview>>;
+  /** The reading, reviews and AI reading in the shared result format (lib/voice-desk-result.ts); null if it could not be built. */
+  result?: IntelligenceResult | null;
 };
+/** The AI route that read a call a second time, as the AI router recorded it. */
+export type VoiceAiRoute = { routeId: string; provider: string; model: string };
 
 function caseFromRow(row: Record<string, unknown>, reviews: Record<string, unknown>[]): VoiceCaseView {
   const latest: Partial<Record<VoiceFieldKey, VoiceReview>> = {};
@@ -201,7 +207,8 @@ function caseFromRow(row: Record<string, unknown>, reviews: Record<string, unkno
 
 const CASE_SELECT = 'SELECT c.*, p.name AS profile_name FROM voice_desk_cases c LEFT JOIN voice_desk_profiles p ON p.id = c.profile_id AND p.workspace_id = c.workspace_id';
 
-export async function voiceCase(ctx: VoiceDeskContext, id: unknown): Promise<VoiceCaseView> {
+/** The case as stored, without the shared-format result. */
+async function storedCase(ctx: VoiceDeskContext, id: unknown): Promise<VoiceCaseView> {
   const value = text(id);
   const row = CASE_ID.test(value) ? await first(ctx.db.prepare(`${CASE_SELECT} WHERE c.workspace_id = ?1 AND c.id = ?2`).bind(ctx.workspaceId, value)) : null;
   if (!row) throw new VoiceDeskError('That call is not in this workspace.', 404);
@@ -209,12 +216,25 @@ export async function voiceCase(ctx: VoiceDeskContext, id: unknown): Promise<Voi
   return caseFromRow(row, reviews);
 }
 
+/** Adds the shared-format result. A result that cannot be built is left out (null); the case itself is always shown. */
+async function withResult(ctx: VoiceDeskContext, view: VoiceCaseView): Promise<VoiceCaseView> {
+  try {
+    return { ...view, result: await voiceCaseResult(view, ctx.workspaceId) };
+  } catch {
+    return { ...view, result: null };
+  }
+}
+
+export async function voiceCase(ctx: VoiceDeskContext, id: unknown): Promise<VoiceCaseView> {
+  return withResult(ctx, await storedCase(ctx, id));
+}
+
 export async function listVoiceCases(ctx: VoiceDeskContext, limit = VOICE_CASES_SHOWN): Promise<VoiceCaseView[]> {
   const rows = await all(ctx.db.prepare(`${CASE_SELECT} WHERE c.workspace_id = ?1 ORDER BY c.created_at DESC, c.rowid DESC LIMIT ?2`).bind(ctx.workspaceId, Math.max(1, Math.min(VOICE_CASES_SHOWN, limit))));
   if (!rows.length) return [];
   const reviews = await all(ctx.db.prepare('SELECT * FROM voice_desk_reviews WHERE workspace_id = ?1 AND case_id IN (SELECT value FROM json_each(?2)) ORDER BY created_at ASC, rowid ASC')
     .bind(ctx.workspaceId, JSON.stringify(rows.map(row => text(row.id)))));
-  return rows.map(row => caseFromRow(row, reviews.filter(review => review.case_id === row.id)));
+  return Promise.all(rows.map(row => withResult(ctx, caseFromRow(row, reviews.filter(review => review.case_id === row.id)))));
 }
 
 /** Cleans a transcript as received: control characters removed, length checked. */
@@ -233,7 +253,7 @@ export type NewVoiceCase = {
   at?: Date;
   audio?: { sha256: string; bytes: number; type: string };
   stt?: { routeId: string; provider: string; model: string };
-  ai?: { state: VoiceAiState; reading?: VoiceAiReading; comparison?: VoiceComparison[]; note?: string };
+  ai?: { state: VoiceAiState; reading?: VoiceAiReading; comparison?: VoiceComparison[]; note?: string; route?: VoiceAiRoute };
 };
 
 /** Stores one call as a case. The reading is made here, from the transcript, the profile and the time now. */
@@ -256,7 +276,7 @@ export async function createVoiceCase(ctx: VoiceDeskContext, input: NewVoiceCase
 
 /** Staff mark each field right or wrong (with the right value), or add one the reading missed. Appended, never edited. */
 export async function reviewVoiceCase(ctx: VoiceDeskContext, caseId: unknown, raw: unknown): Promise<VoiceCaseView> {
-  const current = await voiceCase(ctx, caseId);
+  const current = await storedCase(ctx, caseId);
   if (!Array.isArray(raw) || !raw.length) throw new VoiceDeskError('Mark at least one field.');
   if (raw.length > VOICE_FIELDS.length) throw new VoiceDeskError('Mark each field at most once.');
   const stamp = clock(ctx).toISOString();
@@ -284,7 +304,7 @@ export async function reviewVoiceCase(ctx: VoiceDeskContext, caseId: unknown, ra
 }
 
 export async function setVoiceCaseStatus(ctx: VoiceDeskContext, caseId: unknown, status: unknown, note: unknown): Promise<VoiceCaseView> {
-  const current = await voiceCase(ctx, caseId);
+  const current = await storedCase(ctx, caseId);
   const next = text(status) as VoiceStatus;
   if (!VOICE_STATUSES.includes(next)) throw new VoiceDeskError('Choose new, called back or closed.');
   const statusNote = text(note).replace(/\s+/g, ' ').trim();
@@ -297,7 +317,7 @@ export async function setVoiceCaseStatus(ctx: VoiceDeskContext, caseId: unknown,
 
 /** Erases a call: its transcript, reading and reviews. */
 export async function deleteVoiceCase(ctx: VoiceDeskContext, caseId: unknown): Promise<{ deleted: string }> {
-  const current = await voiceCase(ctx, caseId);
+  const current = await storedCase(ctx, caseId);
   await ctx.db.batch([
     ctx.db.prepare('DELETE FROM voice_desk_reviews WHERE workspace_id = ?1 AND case_id = ?2').bind(ctx.workspaceId, current.id),
     ctx.db.prepare('DELETE FROM voice_desk_cases WHERE workspace_id = ?1 AND id = ?2').bind(ctx.workspaceId, current.id),

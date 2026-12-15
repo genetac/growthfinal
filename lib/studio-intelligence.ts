@@ -17,6 +17,8 @@ import { foldedWords } from './text-fold';
 export const STUDIO_PLANNER = 'growthfinal-studio-planner/1';
 export const STUDIO_MESSAGE_MAX = 2000;
 export const STUDIO_SUGGESTION_MAX = 8;
+/** The reason on a module only the optional AI hint named. */
+export const STUDIO_AI_REASON = 'Your connected AI read this from the request';
 
 export type StudioPanel = 'map' | 'solution' | 'leads' | 'calls' | 'work';
 export type StudioIntent = 'plan' | 'find-leads' | 'try-calls' | 'explain' | 'price' | 'add' | 'remove' | 'help';
@@ -399,7 +401,7 @@ export function planStudioMessage(message: string, context: StudioContext, aiHin
   const moduleMatches = matches(words, { ...MODULE_KEYWORDS, '__booking': BOOKING_WORDS });
   const mentioned = unique(moduleMatches.map(match => match.key === '__booking' ? bookingModule(industry) : match.key));
   const reasons = new Map(moduleMatches.map(match => [match.key === '__booking' ? bookingModule(industry) : match.key, `You mentioned “${match.phrase}”`]));
-  for (const id of hint?.modules ?? []) if (!mentioned.includes(id)) { mentioned.push(id); reasons.set(id, 'Your connected AI read this from the request'); }
+  for (const id of hint?.modules ?? []) if (!mentioned.includes(id)) { mentioned.push(id); reasons.set(id, STUDIO_AI_REASON); }
 
   const area = studioArea(text) ?? (hint?.area ? { area: hint.area, country: '' } : null);
   const owner = has(words, OWNERSHIP_WORDS);

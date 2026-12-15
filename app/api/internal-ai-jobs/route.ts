@@ -2,9 +2,16 @@ import { NextResponse } from "next/server";
 import { aiRouteErrorResponse } from "@/lib/ai-route-response";
 import { getWorkspaceSnapshot } from "@/lib/product-data";
 import { listInternalAIJobDraftReceipts, runInternalAIJobDraft } from "@/lib/internal-ai-job-runner";
+import { AI_JOB_RESULT_RECIPES, internalAIJobResult } from "@/lib/internal-ai-job-result";
 import { ownerFromRequest } from "@/lib/runtime";
 import {workspaceAccessFromRequest} from '@/lib/access';
-import type { InternalAIJobDraftRequest } from "@/lib/types";
+import type { InternalAIJobDraftReceipt, InternalAIJobDraftRequest } from "@/lib/types";
+
+/** A receipt of a mapped recipe also carries its shared-format result; one that cannot be built is null. Nothing is stored. */
+async function withResult(receipt: InternalAIJobDraftReceipt) {
+  if (!AI_JOB_RESULT_RECIPES.includes(receipt.recipeId)) return receipt;
+  return { ...receipt, result: await internalAIJobResult(receipt).catch(() => null) };
+}
 
 function assertBusinessAccess(snapshot: Awaited<ReturnType<typeof getWorkspaceSnapshot>>, businessId: string) {
   if (!snapshot.businesses.some((business) => business.id === businessId)) {
@@ -20,14 +27,13 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const businessId = url.searchParams.get("businessId") || undefined;
     if (businessId) assertBusinessAccess(snapshot, businessId);
-    return NextResponse.json({
-      receipts: await listInternalAIJobDraftReceipts({
-        workspaceId: snapshot.workspace.id,
-        businessId,
-        allowedBusinessIds: access.businessIds === null ? undefined : snapshot.businesses.map(row => row.id),
-        limit: Number(url.searchParams.get("limit") || 30),
-      }),
+    const receipts = await listInternalAIJobDraftReceipts({
+      workspaceId: snapshot.workspace.id,
+      businessId,
+      allowedBusinessIds: access.businessIds === null ? undefined : snapshot.businesses.map(row => row.id),
+      limit: Number(url.searchParams.get("limit") || 30),
     });
+    return NextResponse.json({ receipts: await Promise.all(receipts.map(withResult)) });
   } catch (error) {
     const aiRoute = aiRouteErrorResponse(error);
     if (aiRoute) return aiRoute;
@@ -46,10 +52,10 @@ export async function POST(request: Request) {
     if (!input.request) throw new Error("A compiled internal AI job request is required.");
     if (input.request.workspaceId !== snapshot.workspace.id) throw new Error("Internal AI job workspace mismatch.");
     assertBusinessAccess(snapshot, input.request.businessId);
-    return NextResponse.json(await runInternalAIJobDraft({
+    return NextResponse.json(await withResult(await runInternalAIJobDraft({
       request: input.request,
       verificationMode: input.verificationMode || "recipe-default",
-    }));
+    })));
   } catch (error) {
     // GOLDEN-WALKTHROUGH-2026-10-16 GW-1: the POST handler is the only path on
     // this route that can raise AiRouteRequiredError (runInternalAIJobDraft →

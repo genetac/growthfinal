@@ -52,7 +52,11 @@ export async function voiceSecondReading(workspaceId: string, transcript: string
       validateText: text => { parseVoiceAiReading(text, transcript); },
     });
     const ai = parseVoiceAiReading(result.text, transcript);
-    return { state: "used", reading: ai, comparison: compareVoiceReadings(reading, ai), note: `Read again by your AI route (${result.route.providerId} · ${result.route.model}). Values without an exact quote from the call were dropped.` };
+    return {
+      state: "used", reading: ai, comparison: compareVoiceReadings(reading, ai),
+      note: `Read again by your AI route (${result.route.providerId} · ${result.route.model}). Values without an exact quote from the call were dropped.`,
+      route: { routeId: result.route.id, provider: result.route.providerId, model: result.route.model },
+    };
   } catch (error) {
     if (error instanceof AiRouteRequiredError) return { state: "unavailable", note: "No AI route is connected for extraction, so only the built-in reading is shown. Connect one in AI Router." };
     return { state: "failed", note: "The AI route did not answer usefully, so only the built-in reading is shown." };

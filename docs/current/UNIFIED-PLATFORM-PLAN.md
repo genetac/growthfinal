@@ -1,7 +1,8 @@
 # Unified platform plan: Growth OS × Connect × Survibe
 
-Review and integration plan, 1 December 2026, updated 14 December 2026. **Status: mostly proposed.**
+Review and integration plan, 1 December 2026, updated 15 December 2026. **Status: mostly proposed.**
 - **Implemented:** the Growth OS engine host (8 December update), committed as `62cebeb` and pushed on `feature/engine-atlas`, and its HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed)), built, tested and committed as `ac49b6d` on the same branch later that day, then pushed with the re-frozen release manifests. The [approval screen](#approval-screen-9-december-2026) was built, tested and committed as `6ebb030` on 9 December, then pushed. None of these is merged or deployed; the branch's pull request, [#10](https://github.com/genetac/growthfinal/pull/10), was opened on 14 December.
+- **Built locally on its own branch:** phase 1 of the [intelligence layer](#intelligence-layer-proposed-first-slice-built), on `feature/intelligence-layer` (15 December). It is not pushed or merged.
 - **Everything else** in this document is proposed.
 - **Owner decisions** in section 7 are open except where marked.
 
@@ -211,6 +212,29 @@ What it does not do:
 - It calls providers directly through the AI Router routes the owner connects, as the Studio's optional AI does: speech to text with the new `transcription` task, and the optional second reading with `extraction`. Each request is in the router's run log, but there is no transcription budget. It is not yet an engine command with a cost and an approval rule (the R1 path below).
 - It does not decide U-14. If 0.3.0's desk is chosen, these cases and reviews are the measured record to carry over.
 
+### Intelligence layer (proposed; first slice built)
+
+The owner asked that every skill and agent in the system give its results in one shape, so that together they work as one intelligence layer that the AI receptionist and other integrations can use. Until now each skill answered in its own shape: the voice desk's reading, the Studio planner's plan, and the output of each AI job recipe.
+
+**Phase 1 is built and tested locally on `feature/intelligence-layer`,** branched from `feature/engine-atlas` at `0887c84`. It is not pushed, merged or deployed. Details are in the [project context](PROJECT-CONTEXT.md#intelligence-layer-phase-1-15-december-2026).
+- **One result format,** `growthfinal-result/1`. A result names its skill, its scope and the SHA-256 of its input. It lists the AI routes that answered, its claims and its proposed actions, and it is sealed with a SHA-256, so a later change shows.
+- **Claims use the design system's five certainties:** observed, confirmed, suggested, example and missing. Each cites exact quotes or stored records.
+- **Rules:**
+  - an AI route can only suggest;
+  - only a named person confirms;
+  - a number without evidence becomes missing;
+  - a skill only proposes actions, in the engine host's risk classes.
+- **Three producers,** returned beside their current output: the voice desk's call reading, the Studio planner, and the Technical QA AI job. Nothing is stored, and no page shows the results yet.
+
+Proposed next phases, each needing the owner's go-ahead:
+
+2. **One route for skills.** Skills are registered in the Atlas and run as engine commands through the host, with one router for engine work (U-13). The other nine AI job recipes get their mappings.
+3. **Business knowledge.** One view per business, built from confirmed and observed claims with their evidence. Skills read it instead of keeping their own copies.
+4. **Receptionist in shadow mode.** The [receptionist path](#ai-receptionist-path-proposed) reads that knowledge and the voice desk's results, with one telephony provider, once U-14 is decided. It still answers no caller.
+5. **Live pilot.** It needs the owner's explicit go-ahead, U-9's bounded approvals and every gate of the receptionist path, including the voice desk's 95% key-field accuracy over 50 reviewed calls.
+
+U-9, U-13 and U-14 remain open. Nothing here authorizes a live call, message or deployment.
+
 ### Survibe 0.4.0 milestone (proposed after 0.3.0)
 
 The next engine milestone, proposed after 0.3.0 and not part of that package, is 0.4.0, "production communication intelligence": real telephone connectivity, Lithuanian speech accuracy, calendar integration, employee notifications and persistent execution governance. Against what exists:
@@ -322,6 +346,7 @@ Data rules: millimetres become integer tenths, and money is integer minor units 
 3. I1 on the host: the HTTP interface ([R1](#workshop-os-and-the-tool-router-proposed), built locally on 8 December), then the read-only MCP through the same authorization path.
 4. I2 BuildSpec, so the Build stage closes from a receipt.
 5. The crawler frontier, then a receptionist pilot on the 0.3.0 desk with the VoiceOps carry-over (U-14), behind U-9 and its gates, in the [0.4.0 order](#survibe-040-milestone-proposed-after-030).
+6. The [intelligence layer](#intelligence-layer-proposed-first-slice-built): phase 1 is built on its own branch. Phase 2 goes with I1, because skills become engine commands there (U-13). Phase 4 waits for U-14, and phase 5 for U-9 and the receptionist gates.
 
 Commercial wedge (recommendation): one city and one vertical, for example dental clinics in Vilnius.
 - **Offer:** a website rebuild or enrichment and review and CRM follow-up, on a monthly price. The receptionist joins once its gates pass.

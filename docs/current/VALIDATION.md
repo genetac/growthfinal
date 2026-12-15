@@ -21,6 +21,54 @@ For controlled browser/extension checks use [the browser guide](../../tests/brow
 
 The v3 [blueprint validator](integration-plan-v2/validate_unified_spec.py) checks planning-artifact consistency only. Its [112 scenarios](integration-plan-v2/Growth-OS-Stress-Test-Specification.json) remain not-run.
 
+## Intelligence layer, phase 1 — 15 December 2026
+
+Local Windows run, Node 24.22.0, on `feature/intelligence-layer` from `0887c84`, with the change uncommitted. The worktree links `node_modules` and `universal-engine/node_modules` from the main checkout's install, so no clean install ran. No AI provider was called. The tests use written examples, controlled receipts in the AI job runner's shape, and fresh databases with no AI route. What was built is in the [project context](PROJECT-CONTEXT.md#intelligence-layer-phase-1-15-december-2026).
+
+**Base checked first.** On `0887c84`, the re-frozen head of pull request #10, Gate 2 (`sha256sum -c --strict` on both manifests, and `cmp`, 3,032 entries) and Gate 3 passed again. `origin/feature/engine-atlas` was at that commit.
+
+**New pair `intelligence-result`, 23 of 23 passed** with `npm run test:pair` and in `npm run test:complete` (receipt `tests/completed/intelligence-result-20261214222723028.json`).
+- 13 behavior tests:
+  - the five certainties are the design system's line tokens. A result seals itself, and it still passes the check after a trip through JSON;
+  - voice desk, on written calls:
+    - a typed Lithuanian reservation is observed field by field, each value quoting the caller's exact words;
+    - an assumed date is a suggestion, and the missing phone number says what settles it;
+    - staff reviews become a person's confirmed, corrected and added claims;
+    - a second AI reading adds a suggestion only where it reads something else, and names its route;
+    - a transcript heard by speech to text gives no observed claims;
+  - Studio: a restaurant owner's message (quotes, the catalog's usual set, buttons as proposals), catalog prices and totals, a lead search proposed for a person to decide, and a message it cannot read;
+  - Technical QA: issues stay suggestions with only the evidence the job was given, the severity score becomes missing, and checks are proposed read-only actions;
+  - endpoints: `POST /api/studio`, the voice desk's case actions and list, and `GET /api/internal-ai-jobs` return results that pass the check. Each equals the builder's result for what the endpoint returns, and none stores anything.
+- 10 boundary tests:
+  - an AI claim marked observed or confirmed is settled to a suggestion, and the check refuses one sealed that way;
+  - only a named person confirms, with who and when;
+  - numbers without evidence become missing and their values are dropped; a person's and an example's numbers stand;
+  - an action reported as done, approved or running is refused. So are a person deciding a publishing action, an unknown risk class, a command without a namespace and a receipt field;
+  - any change after sealing breaks the seal, and unknown fields are refused;
+  - quotes whose positions do not match, records without a name, suggestions without a reason, gaps without what settles them, and duplicate ids are refused;
+  - voice: words that are not in the transcript are not evidence, and a person's ruling stands over the AI reading;
+  - Studio: an answer the AI route helped with is never observed;
+  - AI jobs: an unmapped recipe is refused, a failed run is a missing answer, and references the job was not given are left out;
+  - the four result modules make no network, database or AI calls, and each endpoint gives `null` if a result cannot be built.
+
+**Mutation check.** Each of the three rules the owner asked for was removed in turn from `lib/intelligence-result.ts`, in both the builder and the check, and each made tests fail. The file was restored byte for byte after each run, and its SHA-256 was compared.
+- AI claims allowed to be observed or confirmed: 2 failing tests.
+- Numbers without evidence kept: 2.
+- Actions accepted as run, approved or done: 1.
+
+**Also run:**
+- the pairs of the changed code: `voice-desk` 16 of 16, `studio-intelligence` 17 of 17 and `engine-host-port` 36 of 36;
+- `npm run typecheck`: pass;
+- `npm run lint`: 0 errors and 569 warnings, as on `169c31e`. A first run had 573, from 4 unused names in the new test files, since removed;
+- `node tests/run-all-tests.cjs`, the current stage: 412 tests, 410 passed, 2 failed. The failures are the `growth-rules` pair, because `ast-grep` is not installed. A first run in this worktree also failed 10 Universal Engine test files on the missing `pg` package: only the root `node_modules` had been linked. With `universal-engine/node_modules` linked as well, they passed;
+- `npm run test:regression` with `PYTHONUTF8=1`: 524 tests, 522 passed, none failed, and the 2 historical skips.
+
+No run changed a tracked file.
+
+**Release manifests.** Not re-frozen on this branch. Gate 2 fails here until the release operation runs again after review, because the new and changed files are not in `SHA256SUMS.txt` and `SHA256SUMS-COMMERCIAL.txt`.
+
+**Not verified:** a real AI route, the browser (no page shows results yet), the whole gate run on this branch, Linux, hosted CI and any deployment.
+
 ## Full local validation after the design system and release manifests — 14 December 2026
 
 Local Windows run of gates 2 to 8 of `.github/workflows/growth-os-validation.yml`, on a clean detached checkout of `feature/engine-atlas` @ `169c31e`, the design system commit and the head of [pull request #10](https://github.com/genetac/growthfinal/pull/10). Node 24.22.0 (CI pins 24.22.1), PHP 8.3.36, Python 3.12.10 with `PYTHONUTF8=1`. The method is the one of the [approval screen run](#full-local-validation-after-the-approval-screen-and-release-manifests--9-december-2026):

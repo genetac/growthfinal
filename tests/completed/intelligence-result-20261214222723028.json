@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "pairId": "intelligence-result",
+  "status": "completed",
+  "completedAt": "2026-12-14T22:27:23.028Z",
+  "sourceBaseCommit": "0887c8453444f506daf4bb8836372ee56affce09",
+  "scope": "Controlled run against the working tree; test-file hashes pin this pair. This is not live-provider acceptance.",
+  "node": "v24.22.0",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 --test-timeout=120000 tests/pairs/intelligence-result/behavior.test.mjs tests/pairs/intelligence-result/boundaries.test.mjs",
+  "result": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "runLogSha256": "24dce61c6e722bac64c9f92c3ba57d579321e736be49f60d45043fe1d3be6bfe",
+  "testFiles": [
+    {
+      "path": "tests/pairs/intelligence-result/behavior.test.mjs",
+      "sha256": "e890d755b1c836c2591c6565c01d9dfff63665d20b57a1896138aca238e564d5"
+    },
+    {
+      "path": "tests/pairs/intelligence-result/boundaries.test.mjs",
+      "sha256": "cdf3e13195227b94889fa880bbb91b982dc091aadb8b108fbfcc1e9bce86b6fb"
+    }
+  ]
+}
